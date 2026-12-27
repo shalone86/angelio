@@ -3,7 +3,7 @@
 // service worker saves its own files when it's installed here, and kit/sw-offline.js plays the saved videos back.
 import {
   CACHES, SAVE_KEY, workers, versionOf, staleWorkers, watchRows, defaultTicks, filesFor, sizeOf, fmtBytes, rowLine,
-  storageLine, DATA_URLS, artUrls, voiceUrls, hostUrls, HOST_APPS, whenLine, mediaKey, IDLE_MS, WORKER_MS, idleTimer, withTimeout,
+  storageLine, DATA_URLS, artUrls, voiceUrls, hostUrls, HOST_APPS, HOST_CACHE, packPlan, HOST_MB, whenLine, mediaKey, IDLE_MS, WORKER_MS, idleTimer, withTimeout,
 } from "/js/trip.js";
 
 const $ = (s) => document.querySelector(s);
@@ -61,7 +61,7 @@ function drawTotals() {
   const files = filesFor(rows, [...ticked]);
   const { bytes, unknown } = sizeOf(files, sizes);
   const vids = files.length ? `the videos you ticked (${unknown ? "about " : ""}${fmtBytes(bytes)})` : "no videos (tick some above)";
-  $("#sizes").textContent = `Every app and game (about 45 MB), the recorded voices and ${vids}.`;
+  $("#sizes").textContent = `Every app and game (about 45 MB), the recorded voices (about ${HOST_MB} MB) and ${vids}.`;
 }
 
 function drawState() {
@@ -144,6 +144,33 @@ async function saveFile(cache, url, onBytes, init) {
   } finally { dog.stop(); }
 }
 
+/** Save the recordings of one pack, each at its own address. Every one that couldn't be saved is given back. */
+async function savePack(cache, { url, bytes, clips }, onSaved) {
+  const ctl = new AbortController(), dog = idleTimer(IDLE_MS, () => ctl.abort()), left = new Set(clips.map(([u]) => u));
+  try {
+    const res = await fetch(url, { cache: "no-store", signal: ctl.signal });
+    if (!res.ok || !res.body) return [...left];
+    const all = new Uint8Array(bytes), reader = res.body.getReader();
+    let at = 0;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      dog.poke();
+      if (at + value.length > bytes) return [...left]; // not the pack the list tells of
+      all.set(value, at); at += value.length;
+    }
+    dog.stop();
+    if (at !== bytes) return [...left];
+    await pool(clips, 12, async ([u, from, to]) => {
+      try {
+        await cache.put(u, new Response(all.slice(from, to), { status: 200, headers: { "content-type": "audio/mp4", "content-length": String(to - from) } }));
+        left.delete(u); onSaved();
+      } catch { /* given back below */ }
+    });
+  } catch { /* the ones left are saved one by one */ } finally { dog.stop(); }
+  return [...left];
+}
+
 async function download() {
   busy = true;
   try { await downloadNow(); }
@@ -162,7 +189,7 @@ async function downloadNow() {
   const files = filesFor(rows, [...ticked]);
   const want = files.filter((f) => !have.has(f));
   const total = sizeOf(want, sizes).bytes || want.length;
-  const weights = want.length ? [0.15, 0.1, 0.75] : [0.6, 0.4, 0];
+  const weights = want.length ? [0.1, 0.4, 0.5] : [0.2, 0.8, 0];
   let doneBytes = 0;
 
   // 1. every app, the Games page and the hub's pages
@@ -192,16 +219,37 @@ async function downloadNow() {
         await data.put(u, res);
       } catch { /* that one stays online-only */ } finally { dog.stop(); }
     }
+    try { // the songs from the Song Maker: where the Songbook and Watch & Sing look for them offline
+      const own = await withTimeout((async () => (await fetch("/api/songs", { cache: "no-store" })).json())(), IDLE_MS);
+      if (own?.songs) { localStorage.setItem("belltower:songs", JSON.stringify(own.songs)); localStorage.setItem("watch:song-cards", JSON.stringify(own.cards)); }
+    } catch { /* those stay online-only */ }
     try { await data.put("/watch/data/sizes.json", new Response(JSON.stringify(sizes), { headers: { "content-type": "application/json" } })); } catch { /* fine */ }
-    const haveVoice = new Set((await voice.keys()).map((r) => new URL(r.url).pathname + new URL(r.url).search));
-    const hosts = (await Promise.all(HOST_APPS.map((a) => import(`/${a}/js/host-lines.js`).then((h) => hostUrls(h.HOST_LINES, h.HOST_VERSION, a)).catch(() => [])))).flat();
-    const voices = [...voiceUrls(clips?.clips, get("angelio:voice") || "f", code), ...hosts].filter((u) => !haveVoice.has(u));
+    const saved = async (c) => { try { return (await c.keys()).map((r) => new URL(r.url).pathname + new URL(r.url).search); } catch { return []; } };
+    const inVoice = await saved(voice), haveVoice = new Set(inVoice);
+    const hosts = [], packs = [];
+    for (const a of HOST_APPS) { // the learning apps' animals: what's new is saved, what no lesson plays any more goes
+      const h = await import(`/${a}/js/host-lines.js`).catch(() => null);
+      if (!h) continue; // couldn't be read: it keeps what it has
+      const c = await caches.open(HOST_CACHE + a), want = hostUrls(h.HOST_LINES, h.HOST_VERSION, a), wanted = new Set(want), got = new Set(await saved(c));
+      for (const u of inVoice.filter((u) => u.startsWith(`/${a}/said/`))) { // from an older trip, when they were all kept together
+        try { if (wanted.has(u) && !got.has(u)) { await c.put(u, await voice.match(u)); got.add(u); } await voice.delete(u); } catch { /* it's downloaded again */ }
+      }
+      for (const u of got) if (!wanted.has(u)) await c.delete(u);
+      const missing = want.filter((u) => !got.has(u));
+      const list = missing.length > 30 ? await fetch(`/${a}/said/packs.json`, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null) : null;
+      const plan = packPlan(list, h.HOST_VERSION, a, missing);
+      packs.push(...plan.packs.map((x) => [c, x])); hosts.push(...plan.left.map((u) => [c, u]));
+    }
+    const voices = voiceUrls(clips?.clips, get("angelio:voice") || "f", code).filter((u) => !haveVoice.has(u));
     const models = artUrls(art);
-    const small = [...models.map((u) => [data, u]), ...voices.map((u) => [voice, u])];
+    const small = [...models.map((u) => [data, u]), ...voices.map((u) => [voice, u]), ...hosts];
+    const count = small.length + packs.reduce((s, [, x]) => s + x.clips.length, 0);
     let m = 0;
+    const saved1 = () => { if (++m % 10 === 0 || m === count) setProgress(weights[0] + (m / count) * weights[1], `Saving voices and models: ${m} of ${count}`); };
+    await pool(packs, 3, async ([c, x]) => { for (const u of await savePack(c, x, saved1)) small.push([c, u]); });
     await pool(small, 6, async ([c, u]) => {
       try { await saveFile(c, u); } catch { /* one missing line or model is read or drawn another way */ }
-      if (++m % 10 === 0 || m === small.length) setProgress(weights[0] + (m / small.length) * weights[1], `Saving voices and models: ${m} of ${small.length}`);
+      saved1();
     });
   } catch (e) { errors.push("voices"); }
 
@@ -259,7 +307,7 @@ async function downloadNow() {
 async function removeAll() {
   if (!confirm("Remove the saved videos, voices and the home pages from this device? The apps still work online.")) return;
   for (const c of Object.values(CACHES)) await caches.delete(c).catch(() => {});
-  for (const k of await caches.keys()) if (k.startsWith("hub-shell-")) await caches.delete(k);
+  for (const k of await caches.keys()) if (k.startsWith("hub-shell-") || k.startsWith(HOST_CACHE)) await caches.delete(k);
   const hub = await navigator.serviceWorker.getRegistration("/").catch(() => null);
   if (hub && new URL(hub.scope).pathname === "/") await hub.unregister().catch(() => {});
   try { localStorage.removeItem(SAVE_KEY); } catch { /* fine */ }

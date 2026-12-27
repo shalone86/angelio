@@ -798,63 +798,6 @@
    ],
    "dur": 12.55
   },
-  "quote-2": {
-   "text": "as I have done for you, you should also do.",
-   "key": "qwen:presenter-woman|0.9|as I have done for you, you should also do.",
-   "words": [
-    [
-     0.293,
-     0.489,
-     "as"
-    ],
-    [
-     0.501,
-     0.697,
-     "I"
-    ],
-    [
-     0.709,
-     0.98,
-     "have"
-    ],
-    [
-     0.997,
-     1.268,
-     "done"
-    ],
-    [
-     1.285,
-     1.556,
-     "for"
-    ],
-    [
-     1.573,
-     1.769,
-     "you,"
-    ],
-    [
-     1.994,
-     2.199,
-     "you"
-    ],
-    [
-     2.213,
-     2.496,
-     "should"
-    ],
-    [
-     2.515,
-     2.956,
-     "also"
-    ],
-    [
-     2.985,
-     3.19,
-     "do."
-    ]
-   ],
-   "dur": 3.41
-  },
   "explain-2": {
    "text": "In those days, washing feet was a servant's job. But Jesus is God, and he did it with love! He wants us to help each other like that. And on that same night, Jesus gave us the Eucharist, his own Body and Blood.",
    "key": "qwen:presenter-woman|1.0|In those days, washing feet was a servant's job. But Jesus is God, and he did it with love! He wants us to help each other like that. And on that same night, Jesus gave us the Eucharist, his own Body and Blood.",
@@ -1357,28 +1300,6 @@
     ]
    ],
    "dur": 7.67
-  },
-  "quote-3": {
-   "text": "It is finished.",
-   "key": "qwen:presenter-woman|0.9|It is finished.",
-   "words": [
-    [
-     0.592,
-     0.756,
-     "It"
-    ],
-    [
-     0.766,
-     0.93,
-     "is"
-    ],
-    [
-     0.941,
-     1.357,
-     "finished."
-    ]
-   ],
-   "dur": 1.632
   },
   "explain-3": {
    "text": "Jesus finished his work of saving us. He gave his life because he loves us so much. That's why we call this sad day good! At church, Roman Catholics kiss the cross. Byzantine Catholics kiss the holy Shroud, a cloth that shows Jesus laid in the tomb.",
@@ -2830,6 +2751,85 @@
     ]
    ],
    "dur": 8.55
+  },
+  "quote-2": {
+   "text": "as I have done for you, you should also do.",
+   "key": "qwen:presenter-woman|0.9|as I have done for you, you should also do.|[[\"as I have done for you, you should also do.\", \"qwen:jesus\", 0.95]]",
+   "words": [
+    [
+     0.936,
+     1.123,
+     "as"
+    ],
+    [
+     1.135,
+     1.322,
+     "I"
+    ],
+    [
+     1.334,
+     1.593,
+     "have"
+    ],
+    [
+     1.61,
+     1.869,
+     "done"
+    ],
+    [
+     1.886,
+     2.145,
+     "for"
+    ],
+    [
+     2.161,
+     2.348,
+     "you,"
+    ],
+    [
+     2.36,
+     2.547,
+     "you"
+    ],
+    [
+     2.559,
+     2.819,
+     "should"
+    ],
+    [
+     2.835,
+     3.238,
+     "also"
+    ],
+    [
+     3.264,
+     3.451,
+     "do."
+    ]
+   ],
+   "dur": 3.672
+  },
+  "quote-3": {
+   "text": "It is finished.",
+   "key": "qwen:presenter-woman|0.9|It is finished.|[[\"It is finished.\", \"qwen:jesus\", 0.95]]",
+   "words": [
+    [
+     0.541,
+     0.696,
+     "It"
+    ],
+    [
+     0.706,
+     0.86,
+     "is"
+    ],
+    [
+     0.87,
+     1.263,
+     "finished."
+    ]
+   ],
+   "dur": 1.426
   }
  }
 }

@@ -16,7 +16,7 @@ voice:
   speed: 0.95
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
     beggar: { speaker: "qwen:saint-andrew", speed: 0.95 }
-    tours: { speaker: "qwen:saint-thomas", speed: 1.0 }
+    t1: { speaker: "qwen:saint-thomas", speed: 1.0 }
     martin: { speaker: "qwen:saint-lawrence", speed: 0.95 }
     jesus: { speaker: "qwen:jesus", speed: 0.95 }
   respell: { "325": three twenty five, "371": three seventy one }
@@ -34,6 +34,7 @@ thumb:
     - { figure: child-idle, size: 1.25, pos: [-1.2, 0, 0.1], face: 0.35, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#4a7ab8", shoes: "#5a3b26" } }
     - { figure: child-girl-idle, size: 1.25, pos: [1.2, 0, 0.1], face: -0.35, look: { hair: "#c8904a", eyes: "#2a1a10", skin: "#f0c69a", dress: "#d8a03a", shoes: "#5a3b26" } }
 stage:
+  mouths: true                # small block mouths (his yes, Dec 26)
   set: martin-camp
   cast:
     martin: { body: man, figure: martin-cloak-idle, mark: martin, look: { hair: "#5a3a20", eyes: "#2a1a10", skin: "#d8a878" } }
@@ -193,7 +194,7 @@ sections:
   - id: lead-4
     say: >-
       Jesus! So Martin hurried to be baptized. After a while, he told the emperor, I am the soldier of Christ. He stopped being a soldier, and he became a monk. He lived in a quiet place, and he prayed. But the people of the city of Tours loved him. They said, Be our bishop! Martin did not want to be important. But around the year 371, they made him their bishop anyway! And even as a bishop, he lived in a little wooden hut.
-    voices: { "I am the": martin, "Be our": tours }
+    voices: { "I am the": martin, "Be our": t1 }
     cues:
       - { at: 0, go: font, camera: near, bishop-f: hold-out }
       - { at: he told the emperor, martin-f: hold-wide, bishop-f: stand }
@@ -222,6 +223,7 @@ sections:
     cues:
       - { at: 0, go: heaven, camera: wide, martin-h: pray }
       - { at: And today, go: lane, camera: wide, holds: { lantern-1: k-1, lantern-2: k-2, lantern-3: k-3 }, k-1: { walk: k1, pose: hold-out }, k-2: { walk: k2, pose: hold-out }, k-3: { walk: k3, pose: hold-out }, mom-l: hands-back, dad-l: hands-back }
+      - { at: and they sing, sing: true }
 
   - id: lantern-tap
     say: >-

@@ -39,7 +39,7 @@
   // Jesus sends his apostles: keys-hill, one apostle a step further from his neighbour (their shoulders touched)
   SETS["mission-hill"] = function (THREE, scene, opts) {
     const base = SETS["keys-hill"](THREE, scene, opts), a = base.marks.p5.pos, b = base.marks.p10, d = b.pos[0] >= a[0] ? 0.02 : -0.02;
-    return { ...base, marks: { ...base.marks, p10: { ...b, pos: [b.pos[0] + d, b.pos[1], b.pos[2] - 0.14] } } };
+    return { ...base, marks: { ...base.marks, p10: { ...b, pos: [b.pos[0] + d, b.pos[1], b.pos[2] - 0.14] }, p9: { ...base.marks.p9, pos: [-0.16, base.marks.p9.pos[1], -3.85] }, p5: { ...base.marks.p5, pos: [1.62, base.marks.p5.pos[1], -3.8] }, p11: { ...base.marks.p11, pos: [2.46, base.marks.p11.pos[1], -3.85] } } };
   };
 
   // the Gospel read at the ambo, the reader's face clear of it

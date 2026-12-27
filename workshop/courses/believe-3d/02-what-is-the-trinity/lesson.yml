@@ -24,6 +24,7 @@ thumb:
     - { kit: trinity, place: [father, son, spirit] }
 
 stage:
+  mouths: true                # small block mouths (his yes, Dec 26)
   set: classroom
   cast:
     dad: { body: man-beard, figure: man-beard-idle, mark: host, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
@@ -71,7 +72,7 @@ sections:
     say: Last time we learned that God made everything. But who is God on the inside? The Catechism tells us something amazing.
     cues:
       - { at: 0, camera: host, card: none, dad: wave }
-      - { at: The Catechism, dad: point }
+      - { at: The Catechism, dad: point, kid: think }
 
   - id: quote-1
     say: We do not confess three Gods, but one God in three persons
@@ -112,7 +113,7 @@ sections:
   - id: lead-2
     say: When did God show us the Trinity? At the river Jordan, when Jesus was baptized. An Eastern Catholic catechism tells us.
     cues:
-      - { at: 0, camera: host, dad: point }
+      - { at: 0, camera: host, dad: point, kid: hands-back }
 
   - id: quote-2
     say: Worship of the Trinity was revealed; the voice of the Father bore witness to You, naming you the beloved Son, and the Spirit in the form of a dove confirmed the word’s certainty.
@@ -147,7 +148,7 @@ sections:
   - id: lead-3
     say: A dove! And when you were baptized, the Trinity was there too. The Catechism says
     cues:
-      - { at: 0, camera: host, dad: point }
+      - { at: 0, camera: host, dad: point, kid: think }
 
   - id: quote-3
     say: Christians are baptized in the name of the Father and of the Son and of the Holy Spirit
@@ -163,7 +164,8 @@ sections:
     cues:
       - { at: 0, camera: close, light: font.water, priest: bless }
       - { at: Now every time, go: home, camera: host, dad: wave }
-      - { at: In the name of the Father, camera: picture }
+      - { at: In the name of the Father, camera: wide, dad: stand, kid: { head: ahead } }
+      - { at: "the Father, and", dad: { pose: cross-east, head: ahead }, kid: { pose: cross-east, head: ahead } }
 
   - id: tap-son
     say: Jesus is the Son. Tap the Son on our picture!
@@ -231,18 +233,18 @@ sections:
   - id: taught
     say: Your class learned it! One God in three Persons. You're a great teacher.
     cues:
-      - { at: 0, camera: class }
+      - { at: 0, camera: class, dad: hold-wide, kid: hands-up }
 
   - id: remember
     say: Let's remember! Four quick questions.
     recap: all
     cues:
-      - { at: 0, camera: wide, kid: stand }
+      - { at: 0, camera: wide, kid: hands-back, dad: hands-back }
 
   - id: goodbye
     say: Great remembering! One God, three Persons, the Father, the Son, and the Holy Spirit. Next time, we learn about the angels!
     cues:
-      - { at: 0, camera: end, dad: wave }
+      - { at: 0, camera: end, dad: wave, kid: wave }
 
 sources:
   - { id: ccc, label: Catechism of the Catholic Church, url: "https://www.vatican.va/archive/ENG0015/__P17.HTM" }

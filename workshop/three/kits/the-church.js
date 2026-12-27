@@ -275,9 +275,9 @@
   PROPS["rome-basilica"] = function (THREE, { spec } = {}) { const group = new THREE.Group(); group.add(centered(THREE, spec?.cells?.length ? own(spec) : basilicaVox(), spec?.size ?? 0.115, 0.5, 0)); return { group }; };
   PROPS["rome-basilica"].vox = basilicaVox;
 
-  SETS["rome-square"] = function (THREE, scene) {
+  SETS["rome-square"] = function (THREE, scene, opts = {}) {
     scene.background = new THREE.Color("#92c8f2"); scene.fog = new THREE.Fog("#c6e2f6", 24, 60);
-    const beasts = critters ? critters(THREE, scene, [{ is: "bird-b", from: [8, 4.6, -7], to: [-8, 5.4, -6.4], first: 3, every: 17 }]) : () => {};
+    const beasts = critters && !opts.night ? critters(THREE, scene, [{ is: "bird-b", from: [8, 4.6, -7], to: [-8, 5.4, -6.4], first: 3, every: 17 }]) : () => {};
     const box = boxer(THREE, scene), BZ = -13;
     // the square: small dark paving stones with pale bands running out from the middle
     box(60, 0.1, 44, "#b0a89c", 0, -0.05, -8, { cast: false });

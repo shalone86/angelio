@@ -4,14 +4,16 @@
 // his voice for that hymn; a hymn with no recording keeps its choir and bells.
 // The hymns, their words and their timing come from Bell Tower itself (/belltower/js/), so what he sings to here is
 // what the Songbook plays.
-import { HYMNS, versesOf, wordsOf, languagesOf, LANG_NAMES } from "/belltower/js/hymns.js";
+import { versesOf, wordsOf, languagesOf, LANG_NAMES } from "/belltower/js/hymns.js";
 import { buildTrack, singableHymns } from "/belltower/js/songbook.js";
+import { loadSongs } from "/belltower/js/songs.js";
 import { COUNT_IN, SAVE_RATE, guidePlan, lineTimes, mixMono, cutTake, encodeWav, takeLead } from "./take.js";
 
 const $ = (id) => document.getElementById(id);
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* fine */ } } };
 let key = store.get("angelio:admin") || "";
 
+await loadSongs(); // the songs he wrote in the Song Maker, once they are on the site
 const hymns = singableHymns();
 let sung = {};            // the saved list: { [id]: { [lang]: { lead, saved, bytes } } }
 let hymn = null, lang = "en", track = null;
@@ -309,6 +311,6 @@ addEventListener("beforeunload", (e) => { if (take?.fresh) e.preventDefault(); }
 (async () => {
   try { const r = await fetch("/api/hymns/sung", { cache: "no-store" }); if (r.ok) sung = await r.json(); } catch { /* the list stays empty; saving still works */ }
   drawList();
-  const last = HYMNS.find((h) => h.id === store.get("angelio:studio-hymn"));
-  if (last && hymns.includes(last)) pick(last, languagesOf(last)[0]);
+  const last = hymns.find((h) => h.id === (new URLSearchParams(location.search).get("song") || store.get("angelio:studio-hymn")));
+  if (last) pick(last, languagesOf(last)[0]);
 })();

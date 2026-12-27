@@ -301,3 +301,13 @@ test("Silk on a TV asks for a computer's page: no touch screen gives it away, an
   assert.ok(rule("../../kit/gamepad.js")); assert.equal(rule("../../workshop/three/core.js"), rule("../../kit/gamepad.js"));
 });
 
+
+test("the TV's Home button: voice and music stop, and the music comes back", async () => {
+  const { quietWhenHidden } = await import("../public/js/gamepad.js"), heard = []; let on;
+  class AudioContext { state = "running"; suspend() { this.state = "suspended"; } resume() { this.state = "running"; } }
+  class HTMLMediaElement { paused = true; play() { this.paused = false; heard.push("play"); } pause() { this.paused = true; } }
+  const win = { document: { hidden: false, addEventListener: (_, f) => { on = f; } }, AudioContext, HTMLMediaElement }; quietWhenHidden(win);
+  const music = new win.AudioContext(), voice = new HTMLMediaElement(); voice.play();
+  win.document.hidden = true; on(); assert.equal(music.state, "suspended"); assert.equal(voice.paused, true);
+  win.document.hidden = false; on(); assert.equal(music.state, "running"); assert.equal(voice.paused, true, "the voice isn't started again by itself"); assert.deepEqual(heard, ["play"]);
+});

@@ -474,15 +474,15 @@ videos:
   - {id: history-martin-and-rose, title: "Saint Martin de Porres and Saint Rose of Lima", course: history, era: missions, status: done, lesson: history-missions-3d/04-saint-martin-de-porres-and-saint-rose-of-lima, note: "Approved by the owner Dec 26, 2026"}
   - {id: history-kateri, title: "Saint Kateri Tekakwitha", course: history, era: missions, status: done, lesson: history-missions-3d/05-saint-kateri-tekakwitha, note: "Approved by the owner Dec 26, 2026"}
   # · Modern ·
-  - {id: history-therese, title: "Saint Thérèse", course: history, era: modern, status: todo}
-  - {id: history-lourdes-and-fatima, title: "Lourdes and Fátima", course: history, era: modern, status: todo}
+  - {id: history-therese, title: "Saint Thérèse", course: history, era: modern, status: done, lesson: history-modern-3d/01-saint-therese-and-the-little-way, note: "Approved by the owner Dec 26, 2026"}
+  - {id: history-lourdes-and-fatima, title: "Lourdes and Fátima", course: history, era: modern, status: done, lesson: history-modern-3d/02-lourdes-and-fatima, note: "Approved by the owner Dec 26, 2026"}
   - id: the-story-of-blessed-stepinac
     title: "Martyrs Under Communism"
     course: history
     era: modern
-    status: todo
-    replaces: [the-story-of-blessed-stepinac]
-    note: "Blessed Stepinac and the Greek Catholic martyrs"
+    status: done
+    lesson: history-modern-3d/03-martyrs-under-communism
+    note: "Blessed Stepinac and the Greek Catholic martyrs. Approved by the owner Dec 26, 2026; the old video stays in Classic Videos"
     voxels:
       characters:
         - {slug: bl-stepinac-idle, label: Blessed Aloysius Stepinac, note: "Red cardinal / archbishop cassock and biretta, courageous shepherd"}
@@ -493,9 +493,9 @@ videos:
         - {slug: cardinal-hat, label: Red cardinal biretta, note: "Named cardinal while under house arrest"}
         - {slug: prison-bars, label: Prison window / bars, note: "Imprisonment and house arrest for the faith"}
         - {slug: cross-stand, label: Cross of fidelity, note: "Standing firm in love and faith (shared across lessons)"}
-  - {id: history-vatican-ii, title: "The Second Vatican Council", course: history, era: modern, status: todo}
-  - {id: history-john-paul-and-teresa, title: "Saint John Paul II and Saint Teresa of Calcutta", course: history, era: modern, status: todo}
-  - {id: history-today, title: "Today: One Church in Every Country", course: history, era: modern, status: todo}
+  - {id: history-vatican-ii, title: "The Second Vatican Council", course: history, era: modern, status: done, lesson: history-modern-3d/04-the-second-vatican-council, note: "Approved by the owner Dec 26, 2026"}
+  - {id: history-john-paul-and-teresa, title: "Saint John Paul II and Saint Teresa of Calcutta", course: history, era: modern, status: done, lesson: history-modern-3d/05-saint-john-paul-ii-and-saint-teresa-of-calcutta, note: "Approved by the owner Dec 26, 2026"}
+  - {id: history-today, title: "Today: One Church in Every Country", course: history, era: modern, status: done, lesson: history-modern-3d/06-today-one-church-in-every-country, note: "Approved by the owner Dec 26, 2026"}
 
   # ── Side series: feasts and fasts, East and West (owner, Dec 16, 2026) ──
   - {id: what-is-midnight-mass, title: "What Is Midnight Mass at Christmas?", course: feasts, status: done, note: "Latin: the Mass during the Night (Christmas). Made as a 3D click-along Dec 19, 2026 (celebrate-3d/08-midnight-mass); he approved it the same day."}

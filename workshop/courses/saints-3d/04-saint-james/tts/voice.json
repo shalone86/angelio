@@ -891,376 +891,396 @@
    "dur": 6.024
   },
   "lead-3": {
-   "text": "On a mountain! After Jesus went up to heaven, James told everyone the good news. Jesus is risen! That took courage. King Herod wanted the friends of Jesus to stop. Be quiet! But James would not be quiet about Jesus. So the king had him killed. James was the first of the twelve apostles to give his life for Jesus. That makes him a martyr, and now he is with Jesus in heaven.",
-   "key": "qwen:men-saints|0.95|On a mountain! After Jesus went up to heaven, James told everyone the good news. Jesus is risen! That took courage. King Herod wanted the friends of Jesus to stop. Be quiet! But James would not be quiet about Jesus. So the king had him killed. James was the first of the twelve apostles to give his life for Jesus. That makes him a martyr, and now he is with Jesus in heaven.|[[\"On a mountain!\", \"qwen:men-saints\", 0.95], [\"After Jesus went up to heaven, James told everyone the good news.\", \"qwen:men-saints\", 0.95], [\"Jesus is risen!\", \"qwen:saint-james\", 0.95], [\"That took courage.\", \"qwen:men-saints\", 0.95], [\"King Herod wanted the friends of Jesus to stop.\", \"qwen:men-saints\", 0.95], [\"Be quiet!\", \"qwen:king-herod\", 0.95], [\"But James would not be quiet about Jesus.\", \"qwen:men-saints\", 0.95], [\"So the king had him killed.\", \"qwen:men-saints\", 0.95], [\"James was the first of the twelve apostles to give his life for Jesus.\", \"qwen:men-saints\", 0.95], [\"That makes him a martyr, and now he is with Jesus in heaven.\", \"qwen:men-saints\", 0.95]]",
+   "text": "On a mountain! After Jesus went up to heaven, James told everyone the good news. Jesus is risen! That took courage. King Herod wanted the friends of Jesus to stop. Be quiet! But James would not be quiet about Jesus. So, around the year 44, the king had him killed. James was the first of the twelve apostles to give his life for Jesus. That makes him a martyr, and now he is with Jesus in heaven.",
+   "key": "qwen:men-saints|0.95|On a mountain! After Jesus went up to heaven, James told everyone the good news. Jesus is risen! That took courage. King Herod wanted the friends of Jesus to stop. Be quiet! But James would not be quiet about Jesus. So, around the year 44, the king had him killed. James was the first of the twelve apostles to give his life for Jesus. That makes him a martyr, and now he is with Jesus in heaven.|[[\"On a mountain!\", \"qwen:men-saints\", 0.95], [\"After Jesus went up to heaven, James told everyone the good news.\", \"qwen:men-saints\", 0.95], [\"Jesus is risen!\", \"qwen:saint-james\", 0.95], [\"That took courage.\", \"qwen:men-saints\", 0.95], [\"King Herod wanted the friends of Jesus to stop.\", \"qwen:men-saints\", 0.95], [\"Be quiet!\", \"qwen:king-herod\", 0.95], [\"But James would not be quiet about Jesus.\", \"qwen:men-saints\", 0.95], [\"So, around the year 44, the king had him killed.\", \"qwen:men-saints\", 0.95], [\"James was the first of the twelve apostles to give his life for Jesus.\", \"qwen:men-saints\", 0.95], [\"That makes him a martyr, and now he is with Jesus in heaven.\", \"qwen:men-saints\", 0.95]]",
    "words": [
     [
-     0.512,
+     0.513,
      0.628,
      "On"
     ],
     [
-     0.635,
-     0.75,
+     0.636,
+     0.751,
      "a"
     ],
     [
      0.758,
-     1.095,
+     1.094,
      "mountain!"
     ],
     [
-     1.967,
-     2.21,
+     1.939,
+     2.181,
      "After"
     ],
     [
-     2.226,
-     2.574,
+     2.197,
+     2.546,
      "Jesus"
     ],
     [
-     2.597,
-     2.839,
+     2.568,
+     2.811,
      "went"
     ],
     [
-     2.855,
-     2.992,
+     2.826,
+     2.964,
      "up"
     ],
     [
-     3.001,
-     3.138,
+     2.972,
+     3.11,
      "to"
     ],
     [
-     3.147,
-     3.443,
+     3.118,
+     3.414,
      "heaven,"
     ],
     [
-     3.74,
-     4.225,
+     3.714,
+     4.198,
      "James"
     ],
     [
-     4.256,
-     4.667,
+     4.229,
+     4.64,
      "told"
     ],
     [
-     4.693,
-     5.251,
+     4.666,
+     5.224,
      "everyone"
     ],
     [
-     5.286,
-     5.477,
+     5.259,
+     5.45,
      "the"
     ],
     [
-     5.489,
-     5.754,
+     5.462,
+     5.726,
      "good"
     ],
     [
-     5.77,
-     6.035,
+     5.743,
+     6.007,
      "news."
     ],
     [
-     7.011,
-     7.732,
+     6.95,
+     7.67,
      "Jesus"
     ],
     [
-     7.778,
-     8.062,
+     7.716,
+     7.999,
      "is"
     ],
     [
-     8.08,
-     8.692,
+     8.017,
+     8.628,
      "risen!"
     ],
     [
-     9.598,
-     9.852,
+     9.518,
+     9.773,
      "That"
     ],
     [
-     9.868,
-     10.123,
+     9.789,
+     10.043,
      "took"
     ],
     [
-     10.139,
-     10.606,
+     10.06,
+     10.526,
      "courage."
     ],
     [
-     11.525,
-     11.734,
+     11.441,
+     11.65,
      "King"
     ],
     [
-     11.748,
-     12.074,
+     11.664,
+     11.99,
      "Herod"
     ],
     [
-     12.095,
-     12.479,
+     12.011,
+     12.395,
      "wanted"
     ],
     [
-     12.504,
-     12.655,
+     12.42,
+     12.571,
      "the"
     ],
     [
-     12.665,
-     13.049,
+     12.581,
+     12.965,
      "friends"
     ],
     [
-     13.074,
-     13.225,
+     12.99,
+     13.141,
      "of"
     ],
     [
-     13.235,
-     13.619,
+     13.151,
+     13.536,
      "Jesus"
     ],
     [
-     13.644,
-     13.795,
+     13.56,
+     13.712,
      "to"
     ],
     [
-     13.805,
-     14.073,
+     13.721,
+     13.989,
      "stop."
     ],
     [
-     14.855,
-     15.076,
+     14.741,
+     14.959,
      "Be"
     ],
     [
-     15.09,
-     15.651,
+     14.973,
+     15.526,
      "quiet!"
     ],
     [
-     16.327,
-     16.532,
+     16.181,
+     16.386,
      "But"
     ],
     [
-     16.545,
-     16.921,
+     16.399,
+     16.775,
      "James"
     ],
     [
-     16.945,
-     17.15,
+     16.799,
+     17.004,
      "would"
     ],
     [
-     17.163,
-     17.368,
+     17.017,
+     17.222,
      "not"
     ],
     [
-     17.381,
-     17.529,
+     17.235,
+     17.383,
      "be"
     ],
     [
-     17.538,
-     17.914,
+     17.392,
+     17.768,
      "quiet"
     ],
     [
-     17.938,
-     18.257,
+     17.792,
+     18.111,
      "about"
     ],
     [
-     18.277,
-     18.653,
+     18.131,
+     18.507,
      "Jesus."
     ],
     [
-     19.568,
-     19.801,
-     "So"
+     19.378,
+     19.597,
+     "So,"
     ],
     [
-     19.815,
-     19.983,
+     19.611,
+     20.012,
+     "around"
+    ],
+    [
+     20.038,
+     20.196,
      "the"
     ],
     [
-     19.994,
-     20.226,
+     20.206,
+     20.426,
+     "year"
+    ],
+    [
+     20.44,
+     20.963,
+     "44,"
+    ],
+    [
+     20.996,
+     21.155,
+     "the"
+    ],
+    [
+     21.165,
+     21.384,
      "king"
     ],
     [
-     20.241,
-     20.473,
+     21.398,
+     21.617,
      "had"
     ],
     [
-     20.488,
-     20.72,
+     21.631,
+     21.85,
      "him"
     ],
     [
-     20.735,
-     21.032,
+     21.864,
+     22.144,
      "killed."
     ],
     [
-     21.947,
-     22.332,
+     23.193,
+     23.578,
      "James"
     ],
     [
-     22.356,
-     22.566,
+     23.603,
+     23.813,
      "was"
     ],
     [
-     22.58,
-     22.731,
+     23.826,
+     23.978,
      "the"
     ],
     [
-     22.741,
-     23.01,
+     23.988,
+     24.256,
      "first"
     ],
     [
-     23.027,
-     23.178,
+     24.273,
+     24.425,
      "of"
     ],
     [
-     23.188,
-     23.34,
+     24.434,
+     24.586,
      "the"
     ],
     [
-     23.349,
-     23.676,
+     24.596,
+     24.923,
      "twelve"
     ],
     [
-     23.697,
-     24.14,
+     24.943,
+     25.387,
      "apostles"
     ],
     [
-     24.169,
-     24.32,
+     25.415,
+     25.567,
      "to"
     ],
     [
-     24.33,
-     24.54,
+     25.576,
+     25.787,
      "give"
     ],
     [
-     24.554,
-     24.764,
+     25.8,
+     26.01,
      "his"
     ],
     [
-     24.777,
-     25.045,
+     26.023,
+     26.292,
      "life"
     ],
     [
-     25.062,
-     25.273,
+     26.309,
+     26.519,
      "for"
     ],
     [
-     25.286,
-     25.671,
+     26.532,
+     26.917,
      "Jesus."
     ],
     [
-     26.607,
-     26.797,
+     27.848,
+     28.038,
      "That"
     ],
     [
-     26.809,
-     27.104,
+     28.05,
+     28.345,
      "makes"
     ],
     [
-     27.123,
-     27.312,
+     28.364,
+     28.553,
      "him"
     ],
     [
-     27.324,
-     27.461,
+     28.566,
+     28.703,
      "a"
     ],
     [
-     27.47,
-     27.765,
+     28.711,
+     29.006,
      "martyr,"
     ],
     [
-     28.161,
-     28.365,
+     29.402,
+     29.606,
      "and"
     ],
     [
-     28.378,
-     28.581,
+     29.619,
+     29.822,
      "now"
     ],
     [
-     28.594,
-     28.741,
+     29.835,
+     29.982,
      "he"
     ],
     [
-     28.751,
-     28.898,
+     29.992,
+     30.139,
      "is"
     ],
     [
-     28.907,
-     29.111,
+     30.148,
+     30.352,
      "with"
     ],
     [
-     29.124,
-     29.497,
+     30.365,
+     30.738,
      "Jesus"
     ],
     [
-     29.521,
-     29.668,
+     30.762,
+     30.909,
      "in"
     ],
     [
-     29.677,
-     29.994,
+     30.918,
+     31.235,
      "heaven."
     ]
    ],
-   "dur": 30.263
+   "dur": 31.504
   },
   "martyr-q": {
    "text": "What is a martyr? Someone who catches fish, someone who climbs mountains, or someone who gives his life for Jesus?",
@@ -1475,6 +1495,283 @@
     ]
    ],
    "dur": 8.539
+  },
+  "lead-4": {
+   "text": "Someone who gives his life for Jesus! Old stories say that James once went all the way to Spain to tell people about Jesus, and that his friends brought his body back there. Today, people walk for many days to pray at his church, in the city of Santiago. They follow a special sign.",
+   "key": "qwen:men-saints|0.95|Someone who gives his life for Jesus! Old stories say that James once went all the way to Spain to tell people about Jesus, and that his friends brought his body back there. Today, people walk for many days to pray at his church, in the city of Santiago. They follow a special sign.",
+   "words": [
+    [
+     0.458,
+     0.848,
+     "Someone"
+    ],
+    [
+     0.873,
+     1.027,
+     "who"
+    ],
+    [
+     1.036,
+     1.308,
+     "gives"
+    ],
+    [
+     1.325,
+     1.538,
+     "his"
+    ],
+    [
+     1.552,
+     1.824,
+     "life"
+    ],
+    [
+     1.841,
+     2.054,
+     "for"
+    ],
+    [
+     2.067,
+     2.457,
+     "Jesus!"
+    ],
+    [
+     3.305,
+     3.566,
+     "Old"
+    ],
+    [
+     3.582,
+     3.956,
+     "stories"
+    ],
+    [
+     3.98,
+     4.184,
+     "say"
+    ],
+    [
+     4.197,
+     4.401,
+     "that"
+    ],
+    [
+     4.414,
+     4.789,
+     "James"
+    ],
+    [
+     4.813,
+     5.073,
+     "once"
+    ],
+    [
+     5.09,
+     5.351,
+     "went"
+    ],
+    [
+     5.367,
+     5.515,
+     "all"
+    ],
+    [
+     5.524,
+     5.672,
+     "the"
+    ],
+    [
+     5.681,
+     5.885,
+     "way"
+    ],
+    [
+     5.898,
+     6.045,
+     "to"
+    ],
+    [
+     6.055,
+     6.372,
+     "Spain"
+    ],
+    [
+     6.393,
+     6.54,
+     "to"
+    ],
+    [
+     6.549,
+     6.754,
+     "tell"
+    ],
+    [
+     6.767,
+     7.084,
+     "people"
+    ],
+    [
+     7.104,
+     7.422,
+     "about"
+    ],
+    [
+     7.442,
+     7.816,
+     "Jesus,"
+    ],
+    [
+     8.327,
+     8.487,
+     "and"
+    ],
+    [
+     8.497,
+     8.656,
+     "that"
+    ],
+    [
+     8.667,
+     8.826,
+     "his"
+    ],
+    [
+     8.836,
+     9.128,
+     "friends"
+    ],
+    [
+     9.147,
+     9.351,
+     "brought"
+    ],
+    [
+     9.364,
+     9.523,
+     "his"
+    ],
+    [
+     9.533,
+     9.737,
+     "body"
+    ],
+    [
+     9.75,
+     9.909,
+     "back"
+    ],
+    [
+     9.919,
+     10.079,
+     "there."
+    ],
+    [
+     11.041,
+     11.35,
+     "Today,"
+    ],
+    [
+     11.37,
+     11.678,
+     "people"
+    ],
+    [
+     11.698,
+     11.896,
+     "walk"
+    ],
+    [
+     11.909,
+     12.107,
+     "for"
+    ],
+    [
+     12.12,
+     12.373,
+     "many"
+    ],
+    [
+     12.389,
+     12.643,
+     "days"
+    ],
+    [
+     12.659,
+     12.802,
+     "to"
+    ],
+    [
+     12.811,
+     13.065,
+     "pray"
+    ],
+    [
+     13.081,
+     13.224,
+     "at"
+    ],
+    [
+     13.233,
+     13.431,
+     "his"
+    ],
+    [
+     13.444,
+     13.753,
+     "church,"
+    ],
+    [
+     13.772,
+     13.916,
+     "in"
+    ],
+    [
+     13.925,
+     14.068,
+     "the"
+    ],
+    [
+     14.077,
+     14.33,
+     "city"
+    ],
+    [
+     14.347,
+     14.49,
+     "of"
+    ],
+    [
+     14.499,
+     15.028,
+     "Santiago."
+    ],
+    [
+     15.934,
+     16.132,
+     "They"
+    ],
+    [
+     16.144,
+     16.452,
+     "follow"
+    ],
+    [
+     16.471,
+     16.614,
+     "a"
+    ],
+    [
+     16.623,
+     16.985,
+     "special"
+    ],
+    [
+     17.008,
+     17.26,
+     "sign."
+    ]
+   ],
+   "dur": 17.698
   },
   "shell-q": {
    "text": "Tap the shell that shows them the way!",
@@ -2174,283 +2471,6 @@
     ]
    ],
    "dur": 13.431
-  },
-  "lead-4": {
-   "text": "Someone who gives his life for Jesus! Old stories say that James once went all the way to Spain to tell people about Jesus, and that his friends brought his body back there. Today, people walk for many days to pray at his church, in the city of Santiago. They follow a special sign.",
-   "key": "qwen:men-saints|0.95|Someone who gives his life for Jesus! Old stories say that James once went all the way to Spain to tell people about Jesus, and that his friends brought his body back there. Today, people walk for many days to pray at his church, in the city of Santiago. They follow a special sign.",
-   "words": [
-    [
-     0.458,
-     0.848,
-     "Someone"
-    ],
-    [
-     0.873,
-     1.027,
-     "who"
-    ],
-    [
-     1.036,
-     1.308,
-     "gives"
-    ],
-    [
-     1.325,
-     1.538,
-     "his"
-    ],
-    [
-     1.552,
-     1.824,
-     "life"
-    ],
-    [
-     1.841,
-     2.054,
-     "for"
-    ],
-    [
-     2.067,
-     2.457,
-     "Jesus!"
-    ],
-    [
-     3.305,
-     3.566,
-     "Old"
-    ],
-    [
-     3.582,
-     3.956,
-     "stories"
-    ],
-    [
-     3.98,
-     4.184,
-     "say"
-    ],
-    [
-     4.197,
-     4.401,
-     "that"
-    ],
-    [
-     4.414,
-     4.789,
-     "James"
-    ],
-    [
-     4.813,
-     5.073,
-     "once"
-    ],
-    [
-     5.09,
-     5.351,
-     "went"
-    ],
-    [
-     5.367,
-     5.515,
-     "all"
-    ],
-    [
-     5.524,
-     5.672,
-     "the"
-    ],
-    [
-     5.681,
-     5.885,
-     "way"
-    ],
-    [
-     5.898,
-     6.045,
-     "to"
-    ],
-    [
-     6.055,
-     6.372,
-     "Spain"
-    ],
-    [
-     6.393,
-     6.54,
-     "to"
-    ],
-    [
-     6.549,
-     6.754,
-     "tell"
-    ],
-    [
-     6.767,
-     7.084,
-     "people"
-    ],
-    [
-     7.104,
-     7.422,
-     "about"
-    ],
-    [
-     7.442,
-     7.816,
-     "Jesus,"
-    ],
-    [
-     8.327,
-     8.487,
-     "and"
-    ],
-    [
-     8.497,
-     8.656,
-     "that"
-    ],
-    [
-     8.667,
-     8.826,
-     "his"
-    ],
-    [
-     8.836,
-     9.128,
-     "friends"
-    ],
-    [
-     9.147,
-     9.351,
-     "brought"
-    ],
-    [
-     9.364,
-     9.523,
-     "his"
-    ],
-    [
-     9.533,
-     9.737,
-     "body"
-    ],
-    [
-     9.75,
-     9.909,
-     "back"
-    ],
-    [
-     9.919,
-     10.079,
-     "there."
-    ],
-    [
-     11.041,
-     11.35,
-     "Today,"
-    ],
-    [
-     11.37,
-     11.678,
-     "people"
-    ],
-    [
-     11.698,
-     11.896,
-     "walk"
-    ],
-    [
-     11.909,
-     12.107,
-     "for"
-    ],
-    [
-     12.12,
-     12.373,
-     "many"
-    ],
-    [
-     12.389,
-     12.643,
-     "days"
-    ],
-    [
-     12.659,
-     12.802,
-     "to"
-    ],
-    [
-     12.811,
-     13.065,
-     "pray"
-    ],
-    [
-     13.081,
-     13.224,
-     "at"
-    ],
-    [
-     13.233,
-     13.431,
-     "his"
-    ],
-    [
-     13.444,
-     13.753,
-     "church,"
-    ],
-    [
-     13.772,
-     13.916,
-     "in"
-    ],
-    [
-     13.925,
-     14.068,
-     "the"
-    ],
-    [
-     14.077,
-     14.33,
-     "city"
-    ],
-    [
-     14.347,
-     14.49,
-     "of"
-    ],
-    [
-     14.499,
-     15.028,
-     "Santiago."
-    ],
-    [
-     15.934,
-     16.132,
-     "They"
-    ],
-    [
-     16.144,
-     16.452,
-     "follow"
-    ],
-    [
-     16.471,
-     16.614,
-     "a"
-    ],
-    [
-     16.623,
-     16.985,
-     "special"
-    ],
-    [
-     17.008,
-     17.26,
-     "sign."
-    ]
-   ],
-   "dur": 17.698
   }
  }
 }

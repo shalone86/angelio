@@ -146,9 +146,31 @@ export function artUrls(art) {
 }
 
 /** Learning apps whose animals read their own lessons. */
-export const HOST_APPS = ["snap", "fractions", "maps", "measure", "doubles"];
+export const HOST_APPS = ["snap", "fractions", "maps", "measure", "doubles", "grammar", "regroup", "write", "letters", "read", "spell"];
+/** About how much all of those recordings take, for the page's line (test/trip.test.js keeps it honest). */
+export const HOST_MB = 550;
 /** One app's animals' recordings (apps/<app>/public/js/host-lines.js: { animal: "id id …" } and their version). */
 export const hostUrls = (lines = {}, version = "", app = "snap") => Object.entries(lines).flatMap(([who, ids]) => ids.split(" ").filter(Boolean).map((id) => `/${app}/said/${who}/line-${id}.m4a?v=${version}`));
+/** Each app's animals have a cache of their own: with all of them in one (40,000 files), Chrome won't list it ("Operation too large"). */
+export const HOST_CACHE = "angelio-hosts-";
+/**
+ * The packs worth downloading for one app (tools/host-packs.mjs: said/packs.json), when at least a third of a pack is missing here:
+ * [{ url, clips: [[address, start, end], …] }] with only the missing recordings, and the addresses left to save one by one.
+ * list: packs.json, or null when it can't be read or is from another version (then every one is saved by itself).
+ */
+export function packPlan(list, version, app, missing) {
+  const left = new Set(missing), packs = [];
+  if (list?.v !== version) return { packs, left: [...left] };
+  for (const [who, n, ids] of list.packs ?? []) {
+    let at = 0;
+    const all = ids.split(" ").map((x) => { const [id, size] = x.split(":"), from = at; at += Number(size); return [`/${app}/said/${who}/line-${id}.m4a?v=${version}`, from, at]; });
+    const clips = all.filter(([u]) => left.has(u));
+    if (clips.length * 3 < all.length || !clips.length) continue;
+    packs.push({ url: `/${app}/said/${who}.${n}.pack?v=${version}`, bytes: at, clips });
+    for (const [u] of clips) left.delete(u);
+  }
+  return { packs, left: [...left] };
+}
 
 /**
  * Every recorded line a game might play, at the address the games ask for it (kit/tts.js, the reading apps' clips.js):

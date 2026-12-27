@@ -21,7 +21,7 @@ music:
   song: holy-god
   volume: 0.08
 thumb:
-  bg: ["#0f5a63", "#2f9c98", "#ffe2a0"]
+  bg: ["#6a4410", "#c8922e", "#ffe9b0"]
   title: "Saint Patrick"
   cam: [0.0, 0.06, 1.0]
   zoom: 1.45
@@ -34,6 +34,7 @@ thumb:
     - { figure: child-idle, size: 1.15, pos: [1.2, 0, 0.4], face: -0.35, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4a6a9a", shoes: "#3a2a20" } }
 
 stage:
+  mouths: true                # small block mouths (his yes, Dec 26)
   set: grandpas-study
   cast:
     grandpa: { body: old-man, figure: old-man-idle, mark: host, hidden: true, poses: { sheet: old-man-poses }, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#8a5638", shirt: "#8c3b46", belt: "#3a2820", shoes: "#3a2a20" } }
@@ -211,6 +212,7 @@ sections:
       - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
       - { at: People tell, go: fire, camera: wide, pat-fire: stand }
       - { at: on the night, light: slane.fire, monk-s: pray-standing }
+      - { at: They sang, sing: true }
       - { at: And he baptized, sl-2: pray-standing, sl-3: hands-back }
       - { at: Far away, go: georgia, camera: wide, holds: { vine-cross: nina }, nina: hold-low }
       - { at: Jesus tells, camera: card, ease: 4 }

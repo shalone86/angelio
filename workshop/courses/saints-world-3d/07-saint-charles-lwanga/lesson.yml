@@ -32,6 +32,7 @@ thumb:
     - { figure: child-idle, size: 1.25, pos: [-1.38, 0, 0.1], face: 0.35, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#6f4329", shirt: "#c8843c", shoes: "#5a3b26" } }
     - { figure: child-idle, size: 1.25, pos: [1.38, 0, 0.1], face: -0.35, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#5a3520", shirt: "#a85a34", shoes: "#5a3b26" } }
 stage:
+  mouths: true                # small block mouths (his yes, Dec 26)
   set: buganda-court
   cast:
     king-v: { body: man, figure: king-mwanga-idle, mark: king, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#6f4329" } }
@@ -256,6 +257,7 @@ sections:
       They prayed and sang! And they were on their way to heaven. Now Saint Charles and Saint Kizito are with Jesus for ever! In the year 1964, Pope Paul named them saints, with twenty of their friends. And other Christians, called Anglicans, died for Jesus, right beside them.
     cues:
       - { at: 0, camera: wide, f-1: hands-up, f-2: hands-up }
+      - { at: They prayed, sing: [f-1, f-2, f-3, f-4, f-5] }
       - { at: Now Saint Charles, go: heaven, camera: wide, charles-h: pray-standing, kizito-h: pray-standing }
 
   - id: land-q

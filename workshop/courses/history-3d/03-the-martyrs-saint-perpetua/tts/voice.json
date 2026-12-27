@@ -943,78 +943,6 @@
    ],
    "dur": 20.623
   },
-  "quote-2": {
-   "text": "Neither can I call myself anything else than what I am, a Christian.",
-   "key": "qwen:history|0.81|Neither can I call myself anything else than what I am, a Christian.",
-   "words": [
-    [
-     0.573,
-     0.914,
-     "Neither"
-    ],
-    [
-     0.935,
-     1.202,
-     "can"
-    ],
-    [
-     1.219,
-     1.412,
-     "I"
-    ],
-    [
-     1.424,
-     1.691,
-     "call"
-    ],
-    [
-     1.708,
-     2.271,
-     "myself"
-    ],
-    [
-     2.307,
-     2.796,
-     "anything"
-    ],
-    [
-     2.827,
-     3.094,
-     "else"
-    ],
-    [
-     3.111,
-     3.378,
-     "than"
-    ],
-    [
-     3.395,
-     3.662,
-     "what"
-    ],
-    [
-     3.679,
-     3.872,
-     "I"
-    ],
-    [
-     3.884,
-     4.077,
-     "am,"
-    ],
-    [
-     4.758,
-     4.886,
-     "a"
-    ],
-    [
-     4.894,
-     5.317,
-     "Christian."
-    ]
-   ],
-   "dur": 5.642
-  },
   "explain-2": {
    "text": "A few days later, Perpetua and Felicity were baptized! Perpetua wrote about it all in her diary, and we can still read her words today!",
    "key": "qwen:history|0.9|A few days later, Perpetua and Felicity were baptized! Perpetua wrote about it all in her diary, and we can still read her words today!",
@@ -1610,55 +1538,277 @@
   },
   "quote-3": {
    "text": "Stand fast in the faith, and love one another",
-   "key": "qwen:history|0.81|Stand fast in the faith, and love one another",
+   "key": "qwen:history|0.81|Stand fast in the faith, and love one another|[[\"Stand fast in the faith, and love one another\", \"qwen:mary-magdalene\", 0.95]]",
    "words": [
     [
-     0.342,
-     0.755,
+     0.571,
+     1.024,
      "Stand"
     ],
     [
-     0.781,
-     1.12,
+     1.053,
+     1.425,
      "fast"
     ],
     [
-     1.142,
-     1.334,
+     1.448,
+     1.659,
      "in"
     ],
     [
-     1.346,
-     1.537,
+     1.672,
+     1.882,
      "the"
     ],
     [
-     1.55,
-     1.889,
+     1.896,
+     2.267,
      "faith,"
     ],
     [
-     2.55,
-     2.783,
+     2.943,
+     3.203,
      "and"
     ],
     [
-     2.797,
-     3.03,
+     3.22,
+     3.48,
      "love"
     ],
     [
-     3.045,
-     3.278,
+     3.496,
+     3.756,
      "one"
     ],
     [
-     3.293,
-     3.655,
+     3.773,
+     4.177,
      "another"
     ]
    ],
-   "dur": 3.963
+   "dur": 4.421
+  },
+  "explain-3": {
+   "text": "Perpetua, Felicity, and their friends stayed true to Jesus. They gave each other the kiss of peace. The Roman governor had them killed, because they would not stop following Jesus. They trusted his promise: he will raise us up on the last day.",
+   "key": "qwen:history|0.9|Perpetua, Felicity, and their friends stayed true to Jesus. They gave each other the kiss of peace. The Roman governor had them killed, because they would not stop following Jesus. They trusted his promise: he will raise us up on the last day.",
+   "words": [
+    [
+     0.383,
+     1.169,
+     "Perpetua,"
+    ],
+    [
+     1.812,
+     2.54,
+     "Felicity,"
+    ],
+    [
+     2.94,
+     3.161,
+     "and"
+    ],
+    [
+     3.175,
+     3.396,
+     "their"
+    ],
+    [
+     3.41,
+     3.815,
+     "friends"
+    ],
+    [
+     3.84,
+     4.184,
+     "stayed"
+    ],
+    [
+     4.206,
+     4.426,
+     "true"
+    ],
+    [
+     4.441,
+     4.6,
+     "to"
+    ],
+    [
+     4.61,
+     5.015,
+     "Jesus."
+    ],
+    [
+     5.556,
+     5.794,
+     "They"
+    ],
+    [
+     5.81,
+     6.114,
+     "gave"
+    ],
+    [
+     6.133,
+     6.371,
+     "each"
+    ],
+    [
+     6.387,
+     6.625,
+     "other"
+    ],
+    [
+     6.64,
+     6.812,
+     "the"
+    ],
+    [
+     6.823,
+     7.061,
+     "kiss"
+    ],
+    [
+     7.076,
+     7.248,
+     "of"
+    ],
+    [
+     7.259,
+     7.497,
+     "peace."
+    ],
+    [
+     8.221,
+     8.385,
+     "The"
+    ],
+    [
+     8.396,
+     8.812,
+     "Roman"
+    ],
+    [
+     8.839,
+     9.255,
+     "governor"
+    ],
+    [
+     9.282,
+     9.509,
+     "had"
+    ],
+    [
+     9.523,
+     9.751,
+     "them"
+    ],
+    [
+     9.765,
+     10.055,
+     "killed,"
+    ],
+    [
+     10.446,
+     10.828,
+     "because"
+    ],
+    [
+     10.852,
+     11.098,
+     "they"
+    ],
+    [
+     11.113,
+     11.359,
+     "would"
+    ],
+    [
+     11.375,
+     11.62,
+     "not"
+    ],
+    [
+     11.636,
+     11.95,
+     "stop"
+    ],
+    [
+     11.97,
+     12.488,
+     "following"
+    ],
+    [
+     12.521,
+     12.972,
+     "Jesus."
+    ],
+    [
+     13.688,
+     13.897,
+     "They"
+    ],
+    [
+     13.91,
+     14.352,
+     "trusted"
+    ],
+    [
+     14.38,
+     14.589,
+     "his"
+    ],
+    [
+     14.602,
+     14.986,
+     "promise:"
+    ],
+    [
+     15.446,
+     15.626,
+     "he"
+    ],
+    [
+     15.637,
+     15.886,
+     "will"
+    ],
+    [
+     15.902,
+     16.22,
+     "raise"
+    ],
+    [
+     16.241,
+     16.421,
+     "us"
+    ],
+    [
+     16.432,
+     16.612,
+     "up"
+    ],
+    [
+     16.623,
+     16.803,
+     "on"
+    ],
+    [
+     16.815,
+     16.995,
+     "the"
+    ],
+    [
+     17.006,
+     17.325,
+     "last"
+    ],
+    [
+     17.345,
+     17.594,
+     "day."
+    ]
+   ],
+   "dur": 18.239
   },
   "ladder-q": {
    "text": "What did Perpetua see in her dream? A flying ship, a talking fish, or a golden ladder up to heaven?",
@@ -2760,227 +2910,77 @@
    ],
    "dur": 14.594
   },
-  "explain-3": {
-   "text": "Perpetua, Felicity, and their friends stayed true to Jesus. They gave each other the kiss of peace. The Roman governor had them killed, because they would not stop following Jesus. They trusted his promise: he will raise us up on the last day.",
-   "key": "qwen:history|0.9|Perpetua, Felicity, and their friends stayed true to Jesus. They gave each other the kiss of peace. The Roman governor had them killed, because they would not stop following Jesus. They trusted his promise: he will raise us up on the last day.",
+  "quote-2": {
+   "text": "Neither can I call myself anything else than what I am, a Christian.",
+   "key": "qwen:history|0.81|Neither can I call myself anything else than what I am, a Christian.|[[\"Neither can I call myself anything else than what I am, a Christian.\", \"qwen:mary-magdalene\", 0.95]]",
    "words": [
     [
-     0.383,
-     1.169,
-     "Perpetua,"
+     0.485,
+     0.808,
+     "Neither"
     ],
     [
-     1.812,
-     2.54,
-     "Felicity,"
+     0.829,
+     1.082,
+     "can"
     ],
     [
-     2.94,
-     3.161,
-     "and"
+     1.098,
+     1.281,
+     "I"
     ],
     [
-     3.175,
-     3.396,
-     "their"
+     1.293,
+     1.546,
+     "call"
     ],
     [
-     3.41,
-     3.815,
-     "friends"
+     1.562,
+     2.096,
+     "myself"
     ],
     [
-     3.84,
-     4.184,
-     "stayed"
+     2.13,
+     2.594,
+     "anything"
     ],
     [
-     4.206,
-     4.426,
-     "true"
+     2.624,
+     2.877,
+     "else"
     ],
     [
-     4.441,
-     4.6,
-     "to"
+     2.893,
+     3.147,
+     "than"
     ],
     [
-     4.61,
-     5.015,
-     "Jesus."
+     3.163,
+     3.416,
+     "what"
     ],
     [
-     5.556,
-     5.794,
-     "They"
+     3.432,
+     3.615,
+     "I"
     ],
     [
-     5.81,
-     6.114,
-     "gave"
+     3.626,
+     3.809,
+     "am,"
     ],
     [
-     6.133,
-     6.371,
-     "each"
+     4.193,
+     4.353,
+     "a"
     ],
     [
-     6.387,
-     6.625,
-     "other"
-    ],
-    [
-     6.64,
-     6.812,
-     "the"
-    ],
-    [
-     6.823,
-     7.061,
-     "kiss"
-    ],
-    [
-     7.076,
-     7.248,
-     "of"
-    ],
-    [
-     7.259,
-     7.497,
-     "peace."
-    ],
-    [
-     8.221,
-     8.385,
-     "The"
-    ],
-    [
-     8.396,
-     8.812,
-     "Roman"
-    ],
-    [
-     8.839,
-     9.255,
-     "governor"
-    ],
-    [
-     9.282,
-     9.509,
-     "had"
-    ],
-    [
-     9.523,
-     9.751,
-     "them"
-    ],
-    [
-     9.765,
-     10.055,
-     "killed,"
-    ],
-    [
-     10.446,
-     10.828,
-     "because"
-    ],
-    [
-     10.852,
-     11.098,
-     "they"
-    ],
-    [
-     11.113,
-     11.359,
-     "would"
-    ],
-    [
-     11.375,
-     11.62,
-     "not"
-    ],
-    [
-     11.636,
-     11.95,
-     "stop"
-    ],
-    [
-     11.97,
-     12.488,
-     "following"
-    ],
-    [
-     12.521,
-     12.972,
-     "Jesus."
-    ],
-    [
-     13.688,
-     13.897,
-     "They"
-    ],
-    [
-     13.91,
-     14.352,
-     "trusted"
-    ],
-    [
-     14.38,
-     14.589,
-     "his"
-    ],
-    [
-     14.602,
-     14.986,
-     "promise:"
-    ],
-    [
-     15.446,
-     15.626,
-     "he"
-    ],
-    [
-     15.637,
-     15.886,
-     "will"
-    ],
-    [
-     15.902,
-     16.22,
-     "raise"
-    ],
-    [
-     16.241,
-     16.421,
-     "us"
-    ],
-    [
-     16.432,
-     16.612,
-     "up"
-    ],
-    [
-     16.623,
-     16.803,
-     "on"
-    ],
-    [
-     16.815,
-     16.995,
-     "the"
-    ],
-    [
-     17.006,
-     17.325,
-     "last"
-    ],
-    [
-     17.345,
-     17.594,
-     "day."
+     4.363,
+     4.892,
+     "Christian."
     ]
    ],
-   "dur": 18.239
+   "dur": 5.075
   }
  }
 }
