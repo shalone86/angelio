@@ -43,7 +43,14 @@ series that is easy to get around, a search, seasonal pop-ups; every party open 
 | A lesson not filmed, or sent again since | plays in 3D, as before (choppy on his TV) until it is filmed |
 | The player | `apps/watch/public/js/tv/clips.js`, tests `apps/watch/test/tv-clips.test.js` |
 
-**Still 3D on the TV:** the parties and Which Way, Lord?. Not known yet if they run well enough in the app.
+**Still 3D on the TV:** Which Way, Lord? plays smoothly on his Fire TV ("no glitches at all"), but takes long to load the first time (73 small files).
+So it stays 3D. The parties aren't tried yet. Why the game is fine and a 3D lesson isn't (same engine, processor slowed 6 times):
+
+| Every second | Which Way, Lord? | A 3D lesson |
+|---|---|---|
+| Processor busy | 4% | 31% |
+| Separate things drawn | 1,300 | 5,700 |
+| Words painted over the picture | none | 113, on a second picture |
 
 | Where | |
 |---|---|
