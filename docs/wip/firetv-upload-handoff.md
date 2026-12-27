@@ -1,6 +1,18 @@
 # Handoff: put Angelio on his Fire TV (Amazon test upload)
 
-**Status (Dec 27, 2026):** the app is built and tried on a pretend TV. He has an Amazon developer account. **Next step:** upload it to **Live App Testing** with computer control, then he installs it on his TV.
+**Status (Dec 26, 2026, evening):** uploaded. **Test 1** (version 1) shows **"Test submitted"** in Live App Testing. Not on the public store. **Next step:** wait for Amazon (up to 24 hours for the first one), then he installs it on his TV (below).
+
+**What Amazon asked or said**
+| | Answer or meaning |
+|---|---|
+| Red banner: "Account Identity Verification Required for Appstore. Please complete identity verification to continue with your Appstore app submission." | It didn't stop the test from being submitted. If the test stalls, this is the first suspect. He does it himself (ID photo) |
+| Wide TV icon, 1280x720 | `tv/firetv/store/tv-icon-1280x720.png` |
+| Amazon DRM | No |
+| Touch / works offline | No / no |
+| "Your App file does not meet the minimum target API requirements" | Only 6 new tablets are left out, no TVs. Devices: 98 Fire TVs, no tablets, no cars |
+| Content rating (he confirmed) | Cartoon violence moderate (tick its sub-box too); personal information yes; academic yes; the rest none or no |
+| Export compliance | He certified it |
+| Support contact | support@angelio.org, not his own email |
 
 **Who you're helping:** Shalone (he/him). He has little time: do the clicking, ask only what's below, in a question box. Never send him to hidden TV menus or developer mode.
 

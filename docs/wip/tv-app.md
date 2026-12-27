@@ -6,7 +6,7 @@
 |---|---|---|
 | 1 ✅ live (Dec 26) | Remote arrows and OK work in Which Way, Lord? and in the 3D lessons (on the site, so keyboards get it too) | a whole life and a whole lesson can be played with only arrows, OK and Back |
 | 2 ⏳ round two (speed-up live Dec 26, Watch v220) | Try both on his Fire TV. Round one (Dec 26): slow to start, very low frame rate; picking answers was easy, he wants left and right only | he says the 3D runs smoothly |
-| 3 ⏳ built, waiting for his upload | Fire TV app around the site, in Amazon's app store (he asked: families must not need Silk instructions).  Below | it opens from his TV's home screen |
+| 3 ⏳ uploaded Dec 26, waiting for Amazon | Fire TV app around the site, in Amazon's app store (he asked: families must not need Silk instructions).  Below | it opens from his TV's home screen |
 | 4 | Roku: **one** lesson made into video clips that stop at each question | he plays it on his Roku |
 | 5 | Roku: the rest of the lessons, then the game | |
 
@@ -50,7 +50,7 @@ Try it on any computer: add `?tv=1` to the address (`?tv=0` turns it off), then 
 
 **Tried on an Android 11 pretend TV (Dec 27):** arrows, OK, play/pause, Back, Home, closing from the first page, the no-internet page. Not tried: the real site and 3D speed inside the app (no internet there); his TV will show it.
 
-**Status:** he has the developer account; a chat on his Mac does the upload with computer control: `docs/wip/firetv-upload-handoff.md`.
+**Status (Dec 26, evening):** Test 1 is submitted to Live App Testing (up to 24 hours). Then he gets it from Appstore Beta Hub on his TV. What Amazon asked: `docs/wip/firetv-upload-handoff.md`.
 
 | For the store | Known |
 |---|---|
