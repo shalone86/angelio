@@ -22,3 +22,16 @@ test("a host reads its lesson whether Dad or Mom reads the rest, not when a frie
   for (const v of ["m", "f"]) { store["angelio:voice"] = v; assert.deepEqual(clip("Great job!"), ["crab"]); }
   store["angelio:voice"] = "v-aunt"; assert.match(clip("Great job!")[0], /said\/f\//);
 });
+test("a line said the moment a game opens waits for the lists of recordings, but not forever; a stopped one stays quiet", async () => {
+  const { speak, stop, setVoicesReady } = await import("../../kit/tts.js"), said = [], tick = (ms) => new Promise((r) => setTimeout(r, ms));
+  const had = globalThis.speechSynthesis, U = globalThis.SpeechSynthesisUtterance;
+  globalThis.SpeechSynthesisUtterance = class { constructor(t) { this.text = t; } };
+  globalThis.speechSynthesis = { cancel() {}, getVoices: () => [], speak(u) { said.push(u.text); setTimeout(() => u.onend?.(), 0); } };
+  try {
+    let come; setVoicesReady(new Promise((r) => { come = r; }));
+    const p = speak("Welcome!", { force: true }); await tick(40); assert.deepEqual(said, []);
+    come(); await p; assert.equal(said.length, 1);
+    setVoicesReady(new Promise((r) => { come = r; })); const q = speak("Never mind!", { force: true }); await tick(10); stop({ count: false }); come(); await q; assert.equal(said.length, 1);
+    setVoicesReady(new Promise(() => {})); const t0 = Date.now(); await speak("Hello!", { force: true }); assert.equal(said.length, 2); assert.ok(Date.now() - t0 < 4000);
+  } finally { setVoicesReady(Promise.resolve([])); globalThis.speechSynthesis = had; globalThis.SpeechSynthesisUtterance = U; }
+});
