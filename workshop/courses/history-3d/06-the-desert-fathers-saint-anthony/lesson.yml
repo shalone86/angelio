@@ -21,7 +21,7 @@ music:
   song: holy-god
   volume: 0.08
 thumb:
-  bg: ["#0f5a63", "#2f9c98", "#ffe2a0"]
+  bg: ["#6a4410", "#c8922e", "#ffe9b0"]
   lead: "The Desert Fathers"
   title: "Saint Anthony"
   cam: [0.0, 0.06, 1.0]
