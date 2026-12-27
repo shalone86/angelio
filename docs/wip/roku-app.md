@@ -1,8 +1,9 @@
 # Angelio on Roku
 
-**Status (Dec 26, 2026):** the app and its first lesson are made (step 4 of the TV plan, `tv-app.md` on branch
-`claude/festive-bell-lc398m`). Played start to end in a Roku simulator; **not yet on a real Roku**. Branch: `claude/roku-app`.
-**Next step:** he picks how to put it on his Roku (below) and plays it. Only then: more lessons, then the game (step 5).
+**Status (Dec 27, 2026):** he played the first lesson on his living room Roku: "It works great. Very smooth. Clicks are easy and
+remote works perfect. No slow downs." Branch: `claude/roku-app`.
+**Next step:** the TV menu (`tv-menu.md`) drawn in the Roku app, then the other 127 lessons filmed (the first, the shortest, is 92 MB, so well over 12 GB in all,
+to be kept where the videos are; his yes first), then the parties and Which Way, Lord?.
 
 ![The world to pick, the answer cards, the review, the end](../img/roku-app.jpg)
 
@@ -36,7 +37,6 @@ answer cards in the picture. It also writes `lesson.json` (each question, its an
 | Clips come from | The Mac (same Wi-Fi) | A website, so they must go online first |
 | Lasts | Until another test app replaces it | 120 days |
 
-**To look for on the real Roku:** how fast it starts, a black blink between clips, how quickly OK answers.
 **Before the public store:** the * button must open Roku's own menu while a video plays, direct links to a lesson, voice "play", Roku's caption setting, store pictures and text.
 
 **Roku's rules** (developer.roku.com, read Dec 26, 2026)
