@@ -2,6 +2,7 @@
 // Watch & Sing. The rules (few notes, syllables, repeating, MIDI) are in /js/song-maker.js; this is the page.
 // Every change is kept on this device right away; Save sends the song to the Studio (/api/admin/studio/songs).
 import * as M from "/js/song-maker.js";
+import { chordColor, parseChord } from "/js/leadsheet.js";
 import { HYMNS, DRAFTS } from "/belltower/js/hymns.js";
 import { PREVIEW, PREVIEW_ID } from "/belltower/js/songs.js";
 
@@ -26,6 +27,7 @@ let at = { p: 0, l: 0 }, cur = 0;       // the line he's on, and where the next 
 let picked = false;                     // a note he tapped: the notes and lengths change that one
 let len = 1, clip = null, sel = null;   // the length for the next note; copied notes; [from, to] while choosing what to copy
 let sung = {}, undo = [];
+let chording = false;                   // 🎸 on: the note bar shows chords, and they go on the note he taps
 
 const say = (msg, bad = false) => { $("status").textContent = msg; $("status").classList.toggle("bad", bad); };
 const lineAt = () => song.parts[at.p]?.lines?.[at.l] ?? null;
@@ -52,13 +54,14 @@ const openId = (id) => { const d = kept.drafts[id]; if (d) return open(d.song, d
 const ink = (d) => ([1, 2].includes(((d % 7) + 7) % 7) ? "#1f1606" : "#fff"); // dark words on orange and yellow
 const paint = (d) => `--c:${M.colorOf(d)};--t:${ink(d)}`;
 const lenName = (b) => ({ 0.25: "¼", 0.5: "½", 0.75: "¾", 1.5: "1½" })[b] ?? String(b);
-function noteHtml(n, i, on) {
+function noteHtml(n, i, on, withChords) {
   const word = n.s === "_" ? (n.d === null ? "" : "—") : n.s || "·", long = n.b === 1 ? "" : ` ${lenName(n.b)}`;
   const cls = ["n", n.d === null ? "rest" : n.d === "?" ? "wait" : song.pads.includes(n.d) ? "" : "off", on && !sel && i === cur ? "cur" : "", on && sel && i >= sel[0] && i <= sel[1] ? "sel" : ""].filter(Boolean).join(" ");
   const up = M.isNote(n) ? song.pads.indexOf(M.nearest(song.pads, n.d)) * 5 : 0;
-  return `<button type="button" class="${cls}" data-n="${i}" style="width:${Math.round(30 + 14 * Math.min(4, n.b))}px"><b style="margin-bottom:${up}px;${M.isNote(n) ? paint(n.d) : ""}">${n.d === null ? "rest" : n.d === "?" ? "?" : M.tokenOf(n.d)}${long}</b><i>${esc(word)}</i></button>`;
+  const c = n.c ? M.chordIn(n.c, song.key) : "";
+  return `<button type="button" class="${cls}" data-n="${i}" style="width:${Math.round(30 + 14 * Math.min(4, n.b))}px">${withChords ? `<em${c ? ` style="background:${chordColor(c)}"` : ""}>${esc(c)}</em>` : ""}<b style="margin-bottom:${up}px;${M.isNote(n) ? paint(n.d) : ""}">${n.d === null ? "rest" : n.d === "?" ? "?" : M.tokenOf(n.d)}${long}</b><i>${esc(word)}</i></button>`;
 }
-const stripHtml = (l, on) => (l.notes.length ? l.notes.map((n, i) => noteHtml(n, i, on)).join("") + (on && !sel ? `<button type="button" class="n end${cur >= l.notes.length ? " cur" : ""}" data-n="${l.notes.length}" aria-label="Add at the end"><b>+</b><i></i></button>` : "")
+const stripHtml = (l, on) => (l.notes.length ? l.notes.map((n, i) => noteHtml(n, i, on, chording || l.notes.some((x) => x.c))).join("") + (on && !sel ? `<button type="button" class="n end${cur >= l.notes.length ? " cur" : ""}" data-n="${l.notes.length}" aria-label="Add at the end"><b>+</b><i></i></button>` : "")
   : `<span class="empty">${on ? "Type the words, then tap the notes below. Or tap the notes first." : "Empty line. Tap to write."}</span>`);
 const hintHtml = (l) => M.hints(l).map((h) => `<p class="hint">💡 ${h}</p>`).join("");
 function lineHtml(l, p, i) {
@@ -83,6 +86,7 @@ function draw() {
   $("padsBtn").textContent = `🎵 ${pre?.label ?? `${song.pads.length} notes`}`;
   $("speedBtn").textContent = `⏱️ ${M.SPEEDS.find((x) => x.bpm === song.bpm)?.label ?? `${song.bpm} beats`}`;
   $("seasonBtn").textContent = `📅 ${M.SEASONS.find(([k]) => k === song.season)[1]}`;
+  $("chordBtn").setAttribute("aria-pressed", chording);
   const off = M.offPads(song);
   $("fit").hidden = !off;
   if (off) $("fit").innerHTML = `<span>${off} ${off === 1 ? "note isn't" : "notes aren't"} in your ${song.pads.length} notes.</span><button type="button" class="pillb" id="fitGo">Move to the nearest</button>`;
@@ -97,7 +101,7 @@ function draw() {
 }
 function drawFinish() {
   const no = M.problems(song), rec = sung[song.id];
-  $("finish").innerHTML = `<div class="row"><button type="button" class="pillb" id="tryIt">🎤 Try it as a sing-along</button></div>
+  $("finish").innerHTML = `<div class="row"><button type="button" class="pillb" id="tryIt">🎤 Try it as a sing-along</button><button type="button" class="pillb" id="leadSheet">📄 Lead sheet</button></div>
     ${song.live ? `<b>🌐 On the site</b><p class="note">In the Songbook, and on Watch &amp; Sing. Press Save after a change and it shows there too.</p>
       <div class="row"><a class="pillb" href="/belltower/?from=studio#/songs/${song.id}" style="text-decoration:none">Open it ↗</a><a class="pillb" href="/studio/hymns/?song=${song.id}" style="text-decoration:none">🎙️ Record my voice</a><button type="button" class="pillb danger" id="offSite">Take it off</button></div>`
     : no.length ? "" : `<button type="button" class="btn primary big" id="onSite">🌐 Put it on the site</button>`}
@@ -106,6 +110,16 @@ function drawFinish() {
 }
 function drawDock() {
   const l = lineAt(), n = picked && l ? l.notes[cur] : null, b = n && n.d !== "?" ? n.b : len;
+  if (chording && !live) {
+    const has = l?.notes[cur]?.c ?? "", any = song.parts.some((p) => p.lines?.some((x) => x.notes.some((y) => y.c)));
+    $("tools").innerHTML = `<button type="button" data-ct="guess"><small>Guess line</small></button><button type="button" data-ct="all"><small>${any ? "Guess all" : "Guess song"}</small></button><button type="button" data-ct="key"><small>Key: ${song.key ?? "C"}</small></button><button type="button" data-ct="beats"><small>${song.beats === 3 ? 3 : 4} beats</small></button><button type="button" data-ct="done"><small>Done</small></button>`;
+    $("pads").dataset.now = ""; $("pads").classList.add("chords");
+    const own = has && !M.CHORDS.includes(has) ? has : "";
+    $("pads").innerHTML = M.CHORDS.map((c) => { const n = M.chordIn(c, song.key); return `<button type="button" data-chord="${c}" aria-pressed="${c === has}" style="background:${chordColor(n)}">${n}</button>`; }).join("")
+      + `<button type="button" class="none" data-ct="other" aria-pressed="${!!own}">${own ? esc(M.chordIn(own, song.key)) : "Other"}</button><button type="button" class="none" data-chord="" aria-label="No chord here">✕</button>`;
+    $("clip").hidden = true; return;
+  }
+  $("pads").classList.remove("chords");
   $("tools").innerHTML = live ? `<button type="button" class="rec" data-t="live">■ Stop</button>`
     : M.LENGTHS.map((x) => `<button type="button" data-len="${x}" aria-pressed="${x === b}" aria-label="${x} beats">${lenName(x)}</button>`).join("")
     + `<button type="button" data-t="rest"><small>rest</small></button><button type="button" data-t="hold" aria-label="Another note on the same word"><small>hold</small></button><button type="button" data-t="del" aria-label="Delete the note">⌫</button><button type="button" data-t="copy" aria-pressed="${!!sel}" aria-label="Copy notes"><small>copy</small></button><button type="button" data-t="live" aria-label="Play it in time"><small>live</small></button>`;
@@ -122,6 +136,7 @@ const showLine = () => lineEl()?.scrollIntoView({ block: "nearest", behavior: "s
 
 // ── putting notes in ──
 function put(d) {
+  if (chording) return; // a keyboard key while he does the chords: heard, not written
   const l = lineAt();
   if (!l) return say("Tap a line first.");
   if (l.notes.length >= M.MAX_NOTES && cur >= l.notes.length) return say("That's a long line. Start a new one.");
@@ -157,6 +172,7 @@ function tool(t) {
 $("tools").addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b) return;
+  if (b.dataset.ct) return chordTool(b.dataset.ct);
   if (b.dataset.t) return tool(b.dataset.t);
   const x = Number(b.dataset.len), n = picked ? lineAt()?.notes[cur] : null;
   len = x;
@@ -168,9 +184,45 @@ $("clip").addEventListener("click", (e) => {
   if (!b?.dataset.paste || !lineAt()) return;
   change(() => { const l = M.paste(lineAt(), Math.min(cur, lineAt().notes.length), clip, b.dataset.paste); l.notes = l.notes.slice(0, M.MAX_NOTES); setLine(l); cur = b.dataset.paste === "same" ? Math.min(cur + clip.length, l.notes.length) : firstWaiting(l); picked = false; });
 });
-$("pads").addEventListener("pointerdown", (e) => { const b = e.target.closest("button"); if (!b) return; e.preventDefault(); b.setPointerCapture?.(e.pointerId); b.classList.add("down"); down(Number(b.dataset.d)); });
-for (const t of ["pointerup", "pointercancel"]) $("pads").addEventListener(t, (e) => { const b = e.target.closest("button"); if (b) { b.classList.remove("down"); up(Number(b.dataset.d)); } });
-$("pads").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b && e.detail === 0) { down(Number(b.dataset.d)); up(Number(b.dataset.d)); } }); // from the keyboard
+$("pads").addEventListener("pointerdown", (e) => { const b = e.target.closest("button"); if (!b || chording) return; e.preventDefault(); b.setPointerCapture?.(e.pointerId); b.classList.add("down"); down(Number(b.dataset.d)); });
+for (const t of ["pointerup", "pointercancel"]) $("pads").addEventListener(t, (e) => { const b = e.target.closest("button"); if (b && !chording) { b.classList.remove("down"); up(Number(b.dataset.d)); } });
+$("pads").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b && chording) return b.dataset.ct ? chordTool(b.dataset.ct) : putChord(b.dataset.chord); if (b && e.detail === 0) { down(Number(b.dataset.d)); up(Number(b.dataset.d)); } }); // from the keyboard
+
+// ── chords, for the lead sheet: kept as if the song were in C, shown in the key he picks ──
+const strum = (c, t, dur, out) => { const x = parseChord(c); if (!x) return; const q = x.quality, minor = /^(m|min)(?!aj)/.test(q); for (const s of [x.root, x.root + (minor || /^(dim|°)/.test(q) ? 3 : 4), x.root + (/^(dim|°)/.test(q) ? 6 : 7)]) tone(130.81 * 2 ** (s / 12), t, dur, out, 0.09); };
+/** The note a chord goes on: the one he tapped, or the first. */
+const chordSpot = () => { const l = lineAt(); return l?.notes[cur] && l.notes[cur].d !== null ? cur : l?.notes.findIndex((n) => n.d !== null) ?? -1; };
+function putChord(c) {
+  const i = chordSpot();
+  if (i < 0) return say("Tap a note first, then its chord.");
+  change(() => { const n = lineAt().notes[i]; cur = i; picked = true; if (c) n.c = c; else delete n.c; });
+  if (c) { sound(); strum(c, ac.currentTime + 0.01, 0.9); }
+}
+function setChording(on) { if (live) endLive(); stopPlay(); chording = on; sel = null; if (on) { const i = chordSpot(); if (i >= 0) { cur = i; picked = true; } } else picked = false; draw(); say(on ? "Tap a note, then its chord. Or let it guess, and change what you like." : ""); if (on) showLine(); }
+function chordTool(t) {
+  if (t === "done") return setChording(false);
+  if (t === "guess" || t === "all") {
+    const lines = t === "all" ? song.parts.flatMap((p) => p.lines ?? []) : [lineAt()];
+    if (!lines.some((l) => l?.notes.some(M.isNote))) return say("Put in the notes first, then it can guess the chords.");
+    if (lines.some((l) => l?.notes.some((n) => n.c)) && !confirm(t === "all" ? "Replace the chords in the whole song?" : "Replace the chords on this line?")) return;
+    change(() => { for (const p of song.parts) if (p.lines) p.lines = p.lines.map((l) => (lines.includes(l) && l.notes.some(M.isNote) ? M.suggestChords(l, song.beats) : l)); });
+    return say("That's a first guess. Tap a note to change its chord.");
+  }
+  if (t === "beats") return change(() => { song.beats = song.beats === 3 ? 4 : 3; });
+  if (t === "key") return show(`<h2>Lead sheet key</h2><p class="note">For the chords and the printed notes. The sing-along stays where it is.</p><div class="own keys">${M.KEYS.map((k) => `<button type="button" data-key="${k}" aria-pressed="${k === (song.key ?? "C")}" style="--c:${chordColor(k)};--t:#fff">${k}</button>`).join("")}</div>`, (b) => { sheet.close(); change(() => { song.key = b.dataset.key; }); });
+  if (t === "other") {
+    const i = chordSpot();
+    if (i < 0) return say("Tap a note first, then its chord.");
+    show(`<h2>Another chord</h2><p class="note" id="chordMsg">Type it in the key of ${song.key ?? "C"}, like G7, Dm7 or F/C.</p><input class="field" id="chordIn" value="${esc(M.chordIn(lineAt().notes[i].c ?? "", song.key))}" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="10" aria-label="Chord"><button type="button" class="btn primary" id="chordGo">Done</button>`, () => {
+      const v = $("chordIn").value.trim().replace(/^[a-g]/, (x) => x.toUpperCase());
+      if (v && !M.okChord(v)) { $("chordMsg").textContent = "I can't read that one. Try something like G7, Dm7 or F/C."; $("chordMsg").classList.add("bad"); return; }
+      sheet.close(); putChord(v && M.chordFrom(v, song.key));
+    });
+    $("chordIn").onkeydown = (e) => { if (e.key === "Enter") $("chordGo").click(); };
+    $("chordIn").focus();
+  }
+}
+$("chordBtn").onclick = () => setChording(!chording);
 
 // ── the song: tapping lines, words, repeats ──
 $("song").addEventListener("click", (e) => {
@@ -312,12 +364,15 @@ function play(where) {
   const beat = 60 / song.bpm, t0 = ac.currentTime + 0.1, evs = [];
   bus = ac.createGain(); bus.connect(ac.destination);
   let t = 0;
+  const chords = [];
   for (const { p, l } of where) for (const { turn, notes } of M.turnsOf(song.parts[p].lines[l])) notes.forEach((n, i) => {
     const dur = n.b * beat;
     if (M.isNote(n)) { tone(hz(n.d, turn === "call"), t0 + t, dur * 0.95, bus); evs.push({ t, end: t + dur, p, l, i }); }
+    if (n.c) chords.push({ t, c: n.c });
     t += dur;
   });
   if (!evs.length) { bus = null; return say("There are no notes to play yet."); }
+  chords.forEach((x, i) => { const dur = (chords[i + 1]?.t ?? t) - x.t; for (let k = 0; k < Math.min(dur, 16 * beat) - 0.01; k += 2 * beat) strum(x.c, t0 + x.t + k, Math.min(2 * beat, dur - k) * 0.95, bus); }); // a soft strum every two beats
   playing = { bus }; $("playAll").textContent = "■"; $("playAll").setAttribute("aria-label", "Stop");
   let last = null, line = "";
   const step = () => {
@@ -382,7 +437,7 @@ function endLive() {
 }
 const typing = () => document.activeElement?.matches?.("input") || sheet.open;
 addEventListener("keydown", (e) => {
-  if (typing() || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
+  if (typing() || chording || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
   const d = song.pads[Number(e.key) - 1];
   if (d !== undefined) return down(d);
   if (e.key === "Backspace") { e.preventDefault(); tool("del"); }
@@ -494,6 +549,11 @@ $("finish").addEventListener("click", (e) => {
   const id = e.target.closest("button")?.id;
   if (id === "onSite") save({ live: true });
   if (id === "offSite") save({ live: false });
+  if (id === "leadSheet") {
+    const s = M.toLeadSheet(song);
+    if (!s.sheet.sections.some((x) => x.lines.length)) return say("Put in a few notes first.", true);
+    keep(); store.set("angelio:sheet-preview", s); location.href = "/leadsheet/?id=draft";
+  }
   if (id === "tryIt") {
     const h = M.toHymn(song);
     if (!h.lines.length) return say("Put in a few notes first.", true);
