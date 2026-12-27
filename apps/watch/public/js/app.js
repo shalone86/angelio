@@ -406,16 +406,17 @@ function viewAll(kind) {
         <h1 class="watch-title collection-heading">All ${L.title.toLowerCase()}<span class="muted small course-of">${cards.length} ${L.title.toLowerCase()}</span></h1></div>
       ${kind === "hymns" ? hymnSections().map((s) => `<h2 class="shelf-title">${s.title}</h2><div class="video-grid">${s.cards.join("")}</div>`).join("") : kind === "lessons" ? faithGroups().map(lessonGroup).join("") + sectionLinks() : `<div class="video-grid">${cards.join("")}</div>`}
     </section>`;
+  wireParties();
   speak(`All the ${L.title.toLowerCase()}.`);
   return mountCourseThumbs(app);
 }
 
-// A course's lessons under its name, in order; and at the end of all the lessons, the way on to the Saints and History.
+// A course's lessons under its name, in order, then its party, locked or open (his ask, Dec 26, 2026); and at the end of all the lessons, the way on to the Saints and History.
 const inCourse = (c, l) => lessonCard(l).replace(`#/lesson/${l.id}`, `#/course/${c.id}/${l.id}`);
 const lessonGroup = ({ course: c, lessons }) => `
       <div class="shelf-head saints-group"><h2 class="shelf-title">${c ? `<span aria-hidden="true">${c.emoji ?? "📚"}</span> ${esc(c.title)}` : "More lessons"}</h2>
         ${c ? `<a class="btn small see-all" href="#/course/${c.id}">In order ▸</a>` : ""}</div>
-      <div class="video-grid">${lessons.map((l) => c ? inCourse(c, l) : lessonCard(l)).join("")}</div>`;
+      <div class="video-grid">${lessons.map((l) => c ? inCourse(c, l) : lessonCard(l)).join("")}</div>${((p) => p ? partyCard(p) : "")(partyOf(c))}`;
 const sectionLinks = () => { const links = [[saintSections(LIB).length, SAINTS, "saints"], [historyGroups(LIB).length, HISTORY, "history"]].filter((x) => x[0]); return links.length ? `<p class="center lessons-more">${links.map(([, s, to]) => `<a class="btn" href="#/${to}"><span aria-hidden="true">${s.emoji}</span> ${s.title} ▸</a>`).join(" ")}</p>` : ""; };
 
 // ───────── History: the story of the Church, oldest first (history.js) ─────────
@@ -433,7 +434,7 @@ function viewHistory() {
         <h1 class="watch-title collection-heading">${HISTORY.title}<span class="muted small course-of">${n} lessons</span></h1></div>
       <p class="muted center">${HISTORY.blurb}</p>
       <div class="video-grid">${groups.map((g) => courseCard(g.course)).join("")}</div>
-      ${groups.map((g) => { const party = partyOf(g.course); return lessonGroup(g) + (party ? partyCard(party) : ""); }).join("")}
+      ${groups.map(lessonGroup).join("")}
     </section>`;
   wireParties();
   speak(`${HISTORY.title}. ${HISTORY.blurb}`);
