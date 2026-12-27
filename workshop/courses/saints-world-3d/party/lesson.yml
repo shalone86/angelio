@@ -44,7 +44,7 @@ stage:
     # the musicians: Charles Lwanga at the steel drum, one of the martyrs of Libya with a thumb piano, Rafqa with a tambourine
     charles: { plays: drum, taps: true, saint: true, body: man, figure: saint-lwanga-idle, mark: steel, halo: add, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#5e3822" }, party: [[0, play]] }
     martyr-1: { tattoo: true, plays: thumb-piano, hold: hold-close, saint: true, body: man-beard, figure: martyr-libya-beard-idle, mark: thumb, halo: add, look: { hair: "#241812", eyes: "#2a1a10", skin: "#d0a078", shoes: "#4a3020" }, party: [[0, play]] }
-    rafqa: { plays: tambourine, hold: hold-out, holdAt: [-0.42, 0.35, 0.2], saint: true, body: woman, figure: saint-rafqa-idle, mark: tambourine, halo: add, look: { eyes: "#2a1a10", skin: "#dcae84" }, party: [[0, play]] }
+    rafqa: { plays: tambourine, hold: hold-out, holdAt: [-0.38, 0.34, 0.41], saint: true, body: woman, figure: saint-rafqa-idle, mark: tambourine, halo: add, look: { eyes: "#2a1a10", skin: "#dcae84" }, party: [[0, play]] }
     # at the feast table: Charbel the farmer carries the bread round
     charbel: { plays: basket, saint: true, walks: true, body: man-beard, figure: saint-charbel-idle, mark: table-3, halo: add, look: { hair: "#eceae4", eyes: "#2a1a10", skin: "#dcae84" },
       party: [[0, sway], [14, go, lane-f, 0.7, [lane-t]], [40, sway], [70, go, table-3, 0.7, [lane-t]], [92, look], [116, sway]] }
