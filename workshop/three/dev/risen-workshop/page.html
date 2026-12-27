@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Risen Jesus workshop</title>
+<meta name="claude:search" content="A workshop for choosing how the risen Jesus' white robe looks in the 3D voxel lessons: four moving effects side by side (light from within, gold thread, pearl, Easter sunrise). Tap one to see it large, turn the figure, change the place, compare with the plain robe, then save a pick or a note.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+/*CSS*/
+<style>
+#grid{grid-template-columns:repeat(2,minmax(0,1fr))}#grid canvas{aspect-ratio:1}
+@media(min-width:840px){#big{aspect-ratio:1.08}#grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head><body><main>
+<h1>Risen Jesus workshop</h1><p>Four ways to make his robe special. Tap one below to see it large. Drag the picture to turn him.</p>
+<div class="top"><canvas id="big" aria-label="The chosen robe, large"></canvas>
+<div><p id="name"></p><p id="about"></p>
+<div class="row"><button id="now" aria-pressed="false">Show the robe we have now</button></div>
+<div class="row" id="who"></div><div class="row" id="where"></div>
+<label for="amt">Strength<input id="amt" type="range" min="0.3" max="1.5" step="0.05" value="1"></label>
+<label for="spd">Speed<input id="spd" type="range" min="0" max="2.5" step="0.1" value="1"></label>
+<textarea id="note" aria-label="A note" placeholder="A note, if you like"></textarea>
+<div class="row"><button class="go" id="pick">Pick this robe</button><button id="save">Save note only</button></div><p id="msg" role="status"></p></div></div>
+<h2>All four, side by side</h2><div class="grid" id="grid"></div>
+<h2>Your picks and notes</h2><ul id="saved"><li>Nothing saved yet.</li></ul>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>/*CORE*/</script>
+<script>{
+const DATA=/*DATA*/null, LOOK=DATA.look;
+const $=(i)=>document.getElementById(i), still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Each effect gets: q (place on the robe, in blocks, x 0 is his middle), uv (place on one side of one block), g (the same in 9 x 9 little squares),
+// n (which way the side faces), view (0 facing us, 1 edge on), slide (moves as he turns), shade (light and shadow), belt, cuff, T (time). It sets col.
+const FX=[
+["light","Light from within","The robe is light itself. Gold shines through the seams, and a wave of light rises through it. He lights the ground around him.",`
+ float edge=max(abs(uv.x-.5),abs(uv.y-.5))*2.;
+ float wave=pow(.5+.5*cos(q.y*1.5-T*1.5),3.);
+ vec3 core=mix(vec3(1.,.965,.84),vec3(1.,1.,.96),wave);
+ vec3 seam=mix(vec3(1.,.76,.28),vec3(1.,.9,.55),wave);
+ col=mix(core,seam,smoothstep(.62,1.,edge)*(.8-.25*wave));
+ col=mix(col,vec3(1.,.83,.42),belt*.45);
+ col*=mix(.9,1.,shade);`],
+["thread","Gold thread","White cloth sewn with small gold crosses, and gold at the hem, belt and sleeves. The gold glints as he moves.",`
+ vec2 c=abs(g-4.);
+ float odd=mod(floor(q.x+.01)+floor(q.y+.01)+floor(q.z+.01),2.);
+ float cross=step(min(c.x,c.y),.5)*step(max(c.x,c.y),2.5);
+ float dot1=step(c.x+c.y,1.5);
+ float gold=mix(dot1,cross,odd);
+ if(abs(n.y)>.7)gold=0.;
+ float hem=step(q.y,1.)*step(g.y,2.5)*(1.-step(.5,g.y)*step(g.y,1.5)*step(.5,mod(g.x,2.)));
+ gold=max(gold*(1.-belt),max(hem,cuff));
+ gold=max(gold,belt*step(1.5,g.y)*step(g.y,6.5)*(1.-step(3.5,g.y)*step(g.y,4.5)*step(.5,mod(g.x,2.))));
+ float e=(q.x+q.y*.7)*.75+slide*2.6+T*.9;
+ float shine=pow(max(0.,cos(e)),10.),band=smoothstep(-.5,1.,cos(e*.5+.6));
+ vec3 au=mix(vec3(.84,.56,.14),vec3(1.,.83,.38),band)+vec3(1.,.95,.78)*shine*.6;
+ col=mix(vec3(1.,.985,.95)*mix(.7,1.,shade),au*mix(.75,1.,shade),gold);`],
+["pearl","Pearl","Soft pink, sky blue and gold slide over the white, like the inside of a seashell.",`
+ float a=q.x*.55+q.y*.8+q.z*.4+slide*1.6+T*.28;
+ float m=sin(a*1.7+sin(q.y*1.3-T*.35)*1.1);
+ float k=a*.33+m*.16;
+ float f=fract(k)*3.;vec3 pk=vec3(1.,.77,.86),bl=vec3(.74,.88,1.),go=vec3(1.,.92,.7);
+ vec3 hue=f<1.?mix(pk,bl,smoothstep(0.,1.,f)):f<2.?mix(bl,go,smoothstep(0.,1.,f-1.)):mix(go,pk,smoothstep(0.,1.,f-2.));
+ vec3 pearl=mix(vec3(1.,.99,.98),hue,.85);
+ float sheen=pow(max(0.,cos(a*1.15+.6)),14.);
+ col=pearl*mix(.74,1.,shade)+vec3(1.,.97,.93)*sheen*.35;
+ col=mix(col,col*vec3(1.,.9,.7),belt*.7);`],
+["sunrise","Easter sunrise","The first morning on his robe: rose and gold at the hem, pure white at the shoulders. Little lights rise from it.",`
+ float up=clamp(q.y/4.+.07*sin(q.x*1.2+T*.7)+.05*sin(T*.9),0.,1.);
+ col=mix(vec3(1.,.7,.64),vec3(1.,.87,.58),smoothstep(0.,.36,up));
+ col=mix(col,vec3(1.,.985,.94),smoothstep(.3,.74,up));
+ float ray=pow(max(0.,cos(q.y*1.1-T*.9)),12.);
+ col=col*mix(.8,1.,shade)+vec3(1.,.93,.75)*ray*.22;
+ col=mix(col,vec3(1.,.82,.42),belt*.35);`]];
+const NOW=FX.length, clock={value:0}, amt={value:1}, ROBE=[["#f2efe4",1],["#e6dfcc",2]].map(([c,k])=>[new THREE.Color(c),k]), SKIN=new THREE.Color(LOOK.skin);
+const like=(c,A,i)=>Math.abs(c.r-A[i*3])+Math.abs(c.g-A[i*3+1])+Math.abs(c.b-A[i*3+2])<.004;
+const mats=FX.map(([id,,,fx])=>{const m=new THREE.MeshLambertMaterial({color:0xffffff,emissive:new THREE.Color("#fff2c0"),emissiveIntensity:.12});
+ m.onBeforeCompile=(sh)=>{sh.uniforms.T=clock;sh.uniforms.amt=amt;
+  sh.vertexShader="attribute vec4 robe;varying vec4 vR;varying vec3 vQ,vL,vN2,vW;\n"+sh.vertexShader.replace("#include <fog_vertex>",`#include <fog_vertex>
+   vR=robe;vL=position*BLOCK;vQ=robe.xyz+vL;vN2=normal;vW=(modelMatrix*instanceMatrix*vec4(position,1.)).xyz;`.replace("BLOCK","("+(1/VOX).toFixed(6)+")"));
+  sh.vertexShader=sh.vertexShader.replace("varying vec4 vR;","varying vec4 vR;varying vec3 vT2;").replace("vN2=normal;","vN2=normal;vT2=normalize(mat3(modelMatrix)*vec3(0.,0.,1.));");
+  sh.fragmentShader="uniform float T,amt;varying vec4 vR;varying vec3 vT2,vQ,vL,vN2,vW;\n"+sh.fragmentShader.replace("#include <tonemapping_fragment>",`
+   if(vR.w>.5){vec3 n=normalize(vN2),q=vQ,V3=normalize(cameraPosition-vW),was=gl_FragColor.rgb,col=was;
+    vec2 uv=(abs(n.z)>.7?vL.xy:abs(n.x)>.7?vL.zy:vL.xz)+.5,g=floor(clamp(uv,0.,.999)*9.);
+    float kind=mod(vR.w,10.),side=floor(vR.w/10.),belt=step(1.5,kind);
+    float slide=vT2.x*1.45+(V3.x+V3.y)*.35,shade=clamp(dot(was,vec3(.34))/dot(diffuseColor.rgb,vec3(.34)),0.,1.1);
+    float cuff=(side>.5&&side<1.5?step(.67,vL.x+.5):side>1.5?step(vL.x+.5,.33):0.);
+    ${fx}
+    gl_FragColor.rgb=clamp(was+(col-was)*amt,0.,1.);}
+   #include <tonemapping_fragment>`)};
+ m.customProgramCacheKey=()=>"risen-"+id;return m});
+// soft light, always turned to the camera
+const glow=(color,size)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(size,size),new THREE.ShaderMaterial({uniforms:{color:{value:new THREE.Color(color)},amt:{value:1},push:{value:0}},transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,vertexShader:"varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",fragmentShader:"uniform vec3 color;uniform float amt;varying vec2 u;void main(){float a=pow(max(0.,1.-length(u-.5)*2.),2.2)*amt;gl_FragColor=vec4(color*a,a);}"}));m.userData.face=true;return m};
+// the places, painted in blocks (x across 64, y down 48)
+const paint=(f)=>{const c=document.createElement("canvas");c.width=1024;c.height=768;const x=c.getContext("2d");f((col,a,y,m,n)=>{x.fillStyle=col;x.fillRect(a*16,y*16,m*16+.5,n*16+.5)});const t=new THREE.CanvasTexture(c);t.magFilter=THREE.NearestFilter;return t};
+const PLACES={
+garden:["Easter garden","#86b866",(b)=>{for(let y=0;y<48;y++)b(`hsl(${y<20?205:38} ${y<20?58:78}% ${y<20?62+y*.9:92-(y-20)*.5}%)`,0,y,64,1);b("#7da873",0,29,22,4);b("#8bb57c",44,28,20,5);for(let y=0;y<17;y++)for(let a=0;a<23;a++){if((a-11)**2/132+(y-17)**2/300>1)continue;b(["#9b9184","#a69c8e","#8f8578"][(a*5+y*3)%3],38+a,17+y,1,1)}for(let y=0;y<10;y++)for(let a=0;a<8;a++)if(y>2||Math.abs(a-3.5)<3-(2-y))b("#4b4038",45+a,24+y,1,1);b("#86b866",0,34,64,14);for(let i=0;i<40;i++)b(["#ffffff","#f3c94e","#e98aa4","#74a457"][i%4],(i*29)%63,35+(i*7)%12,1,1)}],
+room:["Upper room","#a87d54",(b)=>{for(let y=0;y<48;y++)for(let a=0;a<64;a+=2)b(["#c9ab80","#c2a378","#cdb088"][(a*3+y*5)%3],a,y,2,1);b("#7a5636",0,3,64,2);b("#7a5636",6,10,14,16);b("#8fb8d6",8,12,10,12);b("#7a5636",12.5,12,1,12);b("#6b4a2e",46,9,12,26);b("#825c3a",48,11,8,24);b("#d9ae4a",49,23,1,1);b("#a87d54",0,35,64,13)}],
+heaven:["Bright clouds","#fff6e2",(b)=>{for(let y=0;y<48;y++)b(`hsl(${y<26?206:44} ${y<26?70:88}% ${y<26?70+y*.8:92}%)`,0,y,64,1);for(let i=0;i<16;i++)b(i%2?"#ffffff":"#fdf3df",(i*23)%60-6,24+(i*7)%20,14+(i%4)*3,4)}],
+night:["At night","#33445c",(b)=>{for(let y=0;y<48;y++)b(`hsl(${230-y*.3} 50% ${12+y*.4}%)`,0,y,64,1);for(let i=0;i<46;i++)b(i%5?"#cfd8ff":"#fff2b8",(i*37)%64,(i*23)%30,.5,.5);b("#26354c",0,33,64,15);b("#1e2a3e",4,27,14,6);b("#1e2a3e",46,25,12,8)}]};
+const tex={};for(const k in PLACES)tex[k]=paint(PLACES[k][2]);
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,30),turn=new THREE.Group();scene.add(turn);
+const wall=new THREE.Mesh(new THREE.PlaneGeometry(6.8,5.1),new THREE.MeshBasicMaterial({map:tex.garden}));wall.position.set(0,.95,-2.6);scene.add(wall);
+const ground=new THREE.Mesh(new THREE.CircleGeometry(.95,44),new THREE.MeshBasicMaterial());ground.rotation.x=-Math.PI/2;ground.position.y=-.005;scene.add(ground);
+const pool=new THREE.Mesh(new THREE.PlaneGeometry(2.1,2.1),glow("#ffdf8a",1).material);pool.rotation.x=-Math.PI/2;pool.position.y=.004;scene.add(pool);
+const aura=glow("#ffe09a",2.5);aura.position.set(0,.55,-.55);scene.add(aura);
+const hemi=new THREE.HemisphereLight("#fff4e0","#8a7a70",.75),sun=new THREE.DirectionalLight("#fff0d4",.6);sun.position.set(-2,4,5);scene.add(hemi,sun);
+const VOX=(()=>{const f=LessonCore.voxFigure(THREE,DATA.cells.idle,"size",1,false,{},{eyes:LOOK.eyes});let v=.15;f.group.traverse((o)=>{if(o.isInstancedMesh&&o.geometry.parameters&&o.geometry.parameters.width)v=o.geometry.parameters.width});return v})();
+const figs={};
+for(const k in DATA.cells){const f=LessonCore.voxFigure(THREE,DATA.cells[k],k,1,false,{},{halo:true,glow,eyes:LOOK.eyes,hair:LOOK.hair,skin:LOOK.skin}),robes=[],M=new THREE.Matrix4();
+ const ex=DATA.cells[k][0].filter((c)=>c[3]===LOOK.eyes).map((c)=>c[0]),mid=(Math.min(...ex)+Math.max(...ex))/2;
+ f.group.traverse((o)=>{if(!o.isMesh||!o.material.emissive)return;o.material.emissive=new THREE.Color("#fff2c0");o.material.emissiveIntensity=.12;
+  if(!o.isInstancedMesh||!o.instanceColor)return;const A=o.instanceColor.array,a=new Float32Array(o.count*4),at=[],skin=new Set();let any=false;
+  for(let i=0;i<o.count;i++){o.getMatrixAt(i,M);const e=M.elements,p=[12,13,14].map((j)=>Math.round(e[j]/VOX*2)/2);at.push(p);if(like(SKIN,A,i))skin.add(p.join())}
+  for(let i=0;i<o.count;i++){const r=ROBE.find(([c])=>like(c,A,i));if(!r)continue;any=true;const [x,y,z]=at[i],arm=y>1.9;a.set([x-mid,y,z,r[1]+(arm&&skin.has([x+1,y,z].join())?10:arm&&skin.has([x-1,y,z].join())?20:0)],i*4)}
+  if(!any)return;o.geometry=o.geometry.clone();o.geometry.setAttribute("robe",new THREE.InstancedBufferAttribute(a,4));robes.push([o,o.material])});
+ f.group.position.x=-mid*VOX;f.group.visible=false;turn.add(f.group);figs[k]={f,robes}}
+// little lights that rise from the robe (Easter sunrise)
+const N=26,motes=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshBasicMaterial({color:"#fff0b4",transparent:true,opacity:.95}),N),mm=new THREE.Matrix4();motes.frustumCulled=false;turn.add(motes);
+const h1=(i,k)=>{const s=Math.sin(i*127.1+k*311.7)*43758.5453;return s-Math.floor(s)};
+function rise(t){for(let i=0;i<N;i++){const p=(t*(.1+.07*h1(i,1))+h1(i,2))%1,a=h1(i,3)*6.283+t*.15,r=.36+.2*h1(i,4)+p*.1,s=.026*Math.sin(p*3.14159)*(.6+.8*h1(i,5))*amt.value;mm.makeScale(s,s,s).setPosition(Math.cos(a)*r,.05+p*1.25,Math.sin(a)*r);motes.setMatrixAt(i,mm)}motes.instanceMatrix.needsUpdate=true}
+const st={fx:0,now:false,who:"orans",where:"garden",yaw:0,t:0},AURA=[.62,.12,.2,.4,0],POOL=[.6,.08,.12,.35,0];
+const gl=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}),dpr=Math.min(2,devicePixelRatio||1),size=new THREE.Vector2();gl.setPixelRatio(1);
+function draw(cv,i,big){const w=Math.round(cv.clientWidth*dpr),h=Math.round(cv.clientHeight*dpr);if(!w||!h)return;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+ gl.getSize(size);if(size.x!==w||size.y!==h)gl.setSize(w,h,false);
+ for(const k in figs)figs[k].f.group.visible=k===st.who;for(const [o,plain] of figs[st.who].robes)o.material=i===NOW?plain:mats[i];
+ const night=st.where==="night",pulse=1+.12*Math.sin(st.t*1.5);clock.value=st.t;amt.value=+$("amt").value;
+ aura.material.uniforms.amt.value=AURA[i]*pulse*amt.value;pool.material.uniforms.amt.value=POOL[i]*pulse*amt.value*(night?1.3:1);
+ motes.visible=i===3;if(i===3)rise(st.t);
+ turn.rotation.y=(big?st.yaw:0)+(down?0:Math.sin(st.t*.55)*.3);wall.material.map=tex[st.where];ground.material.color.set(PLACES[st.where][1]).multiplyScalar(.93);hemi.intensity=night?.6:.75;sun.intensity=night?.34:.6;
+ const d=big?3.05:3.35;cam.aspect=w/h;cam.position.set(0,.98,d);cam.lookAt(0,.7,0);cam.updateProjectionMatrix();aura.quaternion.copy(cam.quaternion);
+ gl.render(scene,cam);cv.getContext("2d").drawImage(gl.domElement,0,0,w,h)}
+let dirty=true,last=0,n=0,down=null,bigOn=true;
+const tiles=FX.map(([,name],i)=>{const b=document.createElement("button"),c=document.createElement("canvas"),s=document.createElement("span");b.className="tile";s.textContent=name;b.append(c,s);b.onclick=()=>{st.fx=i;st.now=false;ui();if(innerWidth<840)$("big").scrollIntoView({behavior:still?"auto":"smooth",block:"center"})};$("grid").append(b);return{b,c,on:false}});
+const io=new IntersectionObserver((es)=>{for(const e of es){const x=tiles.find((q)=>q.c===e.target);if(x)x.on=e.isIntersecting;else bigOn=e.isIntersecting}});tiles.forEach((x)=>io.observe(x.c));io.observe($("big"));
+const row=(el,items)=>{for(const [k,name] of items){const b=document.createElement("button");b.textContent=name;b.dataset.k=k;b.onclick=()=>{st[el]=k;ui()};$(el).append(b)}};
+row("who",[["orans","Arms out"],["idle","Arms down"]]);row("where",Object.entries(PLACES).map(([k,v])=>[k,v[0]]));
+function ui(){$("name").textContent=st.now?"The robe we have now":FX[st.fx][1];$("about").textContent=st.now?"Plain white cloth, as in every lesson today.":FX[st.fx][2];
+ $("now").setAttribute("aria-pressed",st.now);$("now").textContent=st.now?"Back to "+FX[st.fx][1]:"Show the robe we have now";$("pick").disabled=st.now;$("pick").style.opacity=st.now?.5:1;
+ tiles.forEach((x,i)=>x.b.setAttribute("aria-pressed",!st.now&&i===st.fx));for(const k of["who","where"])for(const b of $(k).children)b.setAttribute("aria-pressed",b.dataset.k===st[k]);dirty=true}
+$("now").onclick=()=>{st.now=!st.now;ui()};
+$("big").onpointerdown=(e)=>{down=[e.clientX,st.yaw+Math.sin(st.t*.55)*.3];st.yaw=down[1];$("big").setPointerCapture(e.pointerId)};
+$("big").onpointermove=(e)=>{if(down){st.yaw=down[1]+(e.clientX-down[0])*.01;dirty=true}};
+$("big").onpointerup=$("big").onpointercancel=()=>{if(down)st.yaw-=Math.sin(st.t*.55)*.3;down=null};
+if(still)$("spd").value=0;$("amt").oninput=()=>{dirty=true};addEventListener("resize",()=>{dirty=true});
+function frame(now){requestAnimationFrame(frame);if(now-last<32)return;const dt=Math.min(.1,(now-last)/1000),sp=+$("spd").value;last=now;if(!sp&&!dirty)return;st.t+=dt*sp;n++;
+ const F=figs[st.who].f,p=(st.t+1.4)%4.1;try{F.pose("stand",1,null,st.t);F.eyes&&F.eyes("normal",st.t);F.blink&&F.blink(p<.09?p/.09:p<.2?1:p<.3?1-(p-.2)/.1:0)}catch(e){}
+ if(bigOn||dirty)draw($("big"),st.now?NOW:st.fx,true);tiles.forEach((x,i)=>{if(dirty||(x.on&&(i+n)%2===0))draw(x.c,i,false)});dirty=false}
+ui();requestAnimationFrame(frame);window.ST=st;window.UI=ui;
+let db=null;const msg=$("msg");
+function put(kind){const v=$("note").value.trim();if(kind==="note"&&!v){msg.textContent="Type a note first.";return}if(!db){msg.textContent="This can't be saved in this view. Open the page signed in.";return}msg.textContent="Saving…";
+ const id=st.now?"now":FX[st.fx][0],name=st.now?"The robe we have now":FX[st.fx][1];
+ db.doc("notes/n"+Date.now()).set({kind,robe:id,name,text:v,strength:+$("amt").value,speed:+$("spd").value,who:st.who,place:st.where,at:Date.now()}).then(()=>{$("note").value="";msg.textContent=kind==="pick"?"Picked. Claude can read it now.":"Saved. Claude can read it now."},()=>{msg.textContent="Could not save. Try again."})}
+$("pick").onclick=()=>put("pick");$("save").onclick=()=>put("note");
+if(window.claude&&claude.use)claude.use("db").then((d)=>{db=d;if(!d)return;d.collection("notes").onSnapshot((s)=>{const ul=$("saved");ul.textContent="";const rows=s.docs.map((x)=>({id:x.id,d:x.data()||{}})).sort((a,b)=>(b.d.at||0)-(a.d.at||0));if(!rows.length){const li=document.createElement("li");li.textContent="Nothing saved yet.";ul.append(li)}
+ for(const r of rows){const li=document.createElement("li"),a=document.createElement("span"),b=document.createElement("button");a.textContent=(r.d.kind==="pick"?"Picked: ":"Note on ")+(r.d.name||"")+(r.d.text?". "+r.d.text:"");b.textContent="Delete";b.onclick=()=>db.doc("notes/"+r.id).delete().catch(()=>{msg.textContent="Could not delete."});li.append(a,b);ul.append(li)}},()=>{})}).catch(()=>{});
+}</script></body></html>
