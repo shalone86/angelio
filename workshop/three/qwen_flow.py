@@ -53,24 +53,38 @@ text0 = open(os.path.splitext(ref)[0] + ".txt", encoding="utf-8").read().strip()
 raw, rsr = audio_read(ref); raw = np.asarray(raw, np.float32); raw = raw.mean(axis=1) if raw.ndim > 1 else raw; REAL, SEED = pitch(raw, rsr), 11
 pick = os.path.splitext(ref)[0] + ".json"                     # the take he liked best: its pitch, how far it moves, its seed
 if os.path.exists(pick):
-    pick = json.load(open(pick)); REAL, SEED = (pick["pitch"], pick["moves"]), pick["seed"]
+    pick = json.load(open(pick)); REAL, SEED = (pick.get("pitch", REAL[0]), pick.get("moves", REAL[1])), pick["seed"]
+else: pick = {}
+# how much a take sounds like him: Qwen's own voice print of it, less what all voices share, beside his real readings' (1 is him, another man about 0.5; the main voice does the same)
+prints = os.path.join(os.path.dirname(ref), "own-likeness.npz"); him = np.load(prints) if pick.get("mood") and os.path.exists(prints) else None; AT_LEAST = 5 if him is not None else 1
+
+
+def like(a):
+    e = np.array(m.extract_speaker_embedding(mx.array(a * (0.1 / (np.sqrt((a ** 2).mean()) + 1e-9)))).astype(mx.float32)).reshape(-1)
+    e = e / np.linalg.norm(e) - him["mean"]; return float(e @ him[pick["mood"]] / np.linalg.norm(e))
+
+
 for n, sents in enumerate(json.load(sys.stdin)):              # (his Take 1 goes first)
     best = None
     for s in range(TAKES + 4):
-        if best and (s >= TAKES or best[0] <= GOOD): break
+        if best and (s >= TAKES or (s >= AT_LEAST and best[0] <= GOOD)): break
         # the model likes to stop on the last word: every other take says one sentence more, which is cut off again
         say = [*sents, "That is good to know."] if s % 2 else sents
         mx.random.seed(SEED + s // 2); res = list(m.generate(text=" ".join(say), ref_audio=ref, ref_text=text0))
         if not res: continue
         a = np.concatenate([np.array(r.audio).reshape(-1) for r in res]).astype(np.float32); sr = res[0].sample_rate; p = pitch(a, sr); c = cuts(a, sr, say)
         if c is None: continue
-        if len(say) > len(sents): a = a[:int(c.pop() * sr)]
+        if len(say) > len(sents):                              # cut off again, whole: a short rest means the cut fell inside it ("in the beginning ... that is")
+            end = int(c.pop() * sr); rest = a[end:]; heard = np.nonzero(np.abs(rest) > 0.02)[0]; a = a[:end]
+            if not len(heard) or (heard[-1] - heard[0]) / sr < 0.85: continue
         # (under 0.056 s a letter it had skipped words: "God made the and the earth")
         last = a[int(c[-1] * sr) if c else 0:]; cut = max(ending(last, sr, sents[-1]), -99 if chopped(last, sr, sents[-1]) is None else -10); pace = len(a) / sr / max(1, len(" ".join(sents)))
         far = (abs(12 * np.log2(p[0] / REAL[0])) + 0.4 * abs(p[1] - REAL[1]) if p else 9) + (4 + max(0, cut - CUT) * 0.2 if cut > CUT else 0) + (6 if not 0.056 < pace < 0.11 else 0)
-        if best is None or far < best[0]: best = (far, a, c, sr, p)
+        near = like(a) if him is not None else None
+        if near is not None: far = far * 0.5 + 30 * max(0, 0.95 - near)
+        if best is None or far < best[0]: best = (far, a, c, sr, p, near, s + 1)
     if best is None: print(f"  passage {n + 1}: NO GOOD TAKE: {sents}", flush=True); continue
-    far, a, c, sr, p = best; end, k = np.nonzero(np.abs(a) > 0.002)[0][-1] + 1, int(sr * 0.05); a = a.copy(); a[end - k:end] *= np.cos(np.linspace(0, np.pi / 2, k)) ** 2
+    far, a, c, sr, p, near, took = best; end, k = np.nonzero(np.abs(a) > 0.002)[0][-1] + 1, int(sr * 0.05); a = a.copy(); a[end - k:end] *= np.cos(np.linspace(0, np.pi / 2, k)) ** 2
     at = [0, *[int(x * sr) for x in c], len(a)]
     for i in range(len(sents)): audio_write(os.path.join(out, f"{n}-{i}.wav"), a[at[i]:at[i + 1]], sr)
-    print(f"  passage {n + 1}: pitch {p[0]:.0f} moves {p[1]:.0f}, off by {far:.1f}, take {s if best[0] <= GOOD else TAKES}", flush=True)
+    print(f"  passage {n + 1}: pitch {p[0]:.0f} moves {p[1]:.0f}, off by {far:.1f}, take {took} of {s}" + (f", like him {near:.2f}" if near is not None else ""), flush=True)

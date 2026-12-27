@@ -11,7 +11,7 @@ excerpt: >-
 kits: [believe, how-we-live]
 kicker: What We Believe · Lesson 1
 voice:
-  speaker: "qwen:own-b"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
+  speaker: "qwen:own-f"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
 music:
   song: holy-god
   volume: 0.08
