@@ -10,7 +10,7 @@ number: 12
 excerpt: >-
   The Church is more than a building. It is God's family, East and West, with Jesus as its head and the Pope in Rome to serve it. For kids.
 watch_id: what-is-the-church
-kits: [believe, places-bible, places-world, east, latin, the-cross, town, risen, the-church]
+kits: [believe, places-bible, places-world, east, latin, the-cross, town, risen, the-church, advent, places, ascension, after-christmas, life-of-jesus, how-we-live, heaven-home, fine-places]
 kicker: What We Believe · Lesson 12
 voice:
   speaker: "qwen:own-f"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
@@ -148,17 +148,15 @@ stage:
         east-2: { kit: open-church, model: church-byzantine, mark: east }
         latin-2: { kit: latin-parish, mark: latin }
     heaven:
-      set: heaven
+      set: heaven-gates   # the detailed one from lesson 15
       cast:
-        jesus-g: { body: man-beard, figure: jesus-risen-orans, mark: center, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", skin: "#c89060", eyes: "#2a1a10" } }
-        mary-g: { body: woman, figure: mary-idle, mark: saint-l2, pose: pray, halo: add, poses: { kneel: mary-pray }, look: { hair: "#3a2414", skin: "#d8a878", eyes: "#2a1a10" } }
-        nicholas-g: { body: man-beard, figure: saint-nicholas-idle, mark: saint-l4, pose: pray-standing, halo: add, look: { hair: "#d8d8d8", skin: "#c89060", eyes: "#2a1a10" } }
-        bakhita-g: { body: woman, figure: saint-bakhita-idle, mark: saint-l3, pose: pray-standing, halo: add, look: { hair: "#141014", skin: "#6f4329", eyes: "#2a1a10" } }
-        carlo-g: { body: man, figure: saint-carlo-idle, mark: saint-r2, pose: pray-standing, halo: add, look: { hair: "#2a1c14", skin: "#e2b085", eyes: "#2a1a10" } }
-        olga-g: { body: woman, figure: saint-olga-idle, mark: saint-r3, pose: pray-standing, halo: add, look: { hair: "#5a3a1e", skin: "#f0c69a", eyes: "#2a1a10" } }
-        kateri-g: { body: woman, figure: saint-kateri-idle, mark: saint-r4, pose: pray-standing, halo: add, look: { hair: "#1a171c", skin: "#c08050", eyes: "#2a1a10" } }
-        ang-l: { body: woman, figure: angel-halo-pray, mark: angel-l, look: { hair: "#e8c060", skin: "#f0c69a", eyes: "#2a1a10" } }
-        ang-r: { body: woman, figure: angel-halo-pray, mark: angel-r, look: { hair: "#3a2414", skin: "#8a5a3a", eyes: "#2a1a10" } }
+        jesus-g: { body: man-beard, figure: jesus-risen-orans, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", skin: "#c89060", eyes: "#2a1a10" } }
+        mary-g: { body: woman, figure: mary-idle, mark: l1, pose: pray, halo: add, poses: { kneel: mary-pray }, look: { hair: "#3a2414", skin: "#d8a878", eyes: "#2a1a10" } }
+        nicholas-g: { body: man-beard, figure: saint-nicholas-idle, mark: l3, pose: pray-standing, halo: add, look: { hair: "#d8d8d8", skin: "#c89060", eyes: "#2a1a10" } }
+        bakhita-g: { body: woman, figure: saint-bakhita-idle, mark: l2, pose: pray-standing, halo: add, look: { hair: "#141014", skin: "#6f4329", eyes: "#2a1a10" } }
+        carlo-g: { body: man, figure: saint-carlo-idle, mark: r1, pose: pray-standing, halo: add, look: { hair: "#2a1c14", skin: "#e2b085", eyes: "#2a1a10" } }
+        olga-g: { body: woman, figure: saint-olga-idle, mark: r2, pose: pray-standing, halo: add, look: { hair: "#5a3a1e", skin: "#f0c69a", eyes: "#2a1a10" } }
+        kateri-g: { body: woman, figure: saint-kateri-idle, mark: r3, pose: pray-standing, halo: add, look: { hair: "#1a171c", skin: "#c08050", eyes: "#2a1a10" } }
 
 sections:
   - id: title
@@ -205,11 +203,11 @@ sections:
   # 2. Jesus, Peter and the Pope
   - id: lead-2
     say: >-
-      By being baptized! And who started the Church? Jesus did! He chose twelve apostles, and he gave one of them, Peter, something special. The Catechism says
+      By being baptized! And who started the Church? Jesus did! He chose twelve apostles, and he gave Peter something special. The Catechism says
     cues:
       - { at: 0, go: home, camera: wide, dad: pockets, kid: hands-back }
       - { at: Jesus did, go: keys-hill, camera: wide }
-      - { at: he gave one, james-k: { head: right }, john-k: { head: left }, thomas-k: { head: left } }
+      - { at: he gave Peter, james-k: { head: right }, john-k: { head: left }, thomas-k: { head: left } }
 
   - id: quote-2
     say: He gave him the keys of his Church
@@ -296,14 +294,14 @@ sections:
 
   - id: explain-4
     say: >-
-      A mission is a big job, and you can help! We are the Church at home, when we pray, and at school, when we are kind. When we share our food, help someone, or tell a friend about Jesus, we are the Church! The saints in heaven are in this family, too, and they pray for us.
+      A mission is a big job, and you can help! We are the Church at home, when we pray, and at school, when we are kind. When we share our food, help someone, or tell a friend about Jesus, we are the Church! The saints in heaven are in this family too, and they pray for us.
     cues:
       - { at: 0, camera: table }
       - { at: We are the Church at home, go: family, camera: wide, dad-m: { head: down }, boy-m: { head: down }, sis-m: { head: down } }
       - { at: and at school, go: home, camera: wide, show: [s1, s2], dad: hands-back, kid: { pose: wave, head: ahead }, s1: wave, s2: hands-back }
       - { at: When we share, go: share, camera: table, old: hold-out, holds: { loaf: old } }
       - { at: or tell a friend, giver: hands-back, t1: point }
-      - { at: The saints, go: heaven, camera: wide, light: heaven.glory }
+      - { at: The saints, go: heaven, camera: wide, light: gates.open }
 
   - id: help-q
     say: "What can you do in God's family? Keep Jesus a secret, help others, or do nothing at all?"
@@ -319,7 +317,7 @@ sections:
   - id: teach
     say: >-
       Now you're the teacher! What is the Church? Which sentence goes on the board?
-      The Church is a big ship. The Church is only for grown-ups. Or, the Church is God's family.
+      The Church is a big ship. The Church is only for grown-ups. Or the Church is God's family.
     ask:
       choose:
         - { text: The Church is a big ship., say: The Church is a big ship }
