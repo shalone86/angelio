@@ -499,25 +499,22 @@
     const box = boxer(THREE, scene);
     // sandy/pebbled riverbed below the river + green grass and golden desert banks
     const sand = new Vox(), bed = new Vox();
-    const waterStrips = Array.from({ length: 6 }, () => new Vox());
+    const river = root.LessonCore.voxels.fineLayer(0.25);                    // one smooth sheet; it runs in under the sand, so no edge of it shows
     for (let x = -40; x <= 40; x++) for (let z = -40; z <= 20; z++) {
       const bank = Math.abs(z + 2 + Math.sin(x * 0.12) * 2);
+      if (bank < 7.4) river.set(x, 0, z, "#3f8fd0");
       if (bank < 6) {
         bed.set(x, 0, z, hash(x, 2, z) > 0.72 ? "#9c8052" : "#b69866");
-        const row = Math.min(5, Math.max(0, Math.floor(bank)));
-        waterStrips[row].set(x, 0, z, hash(x, 0, z) > 0.78 ? "#5aa8e0" : "#3f8fd0");
       } else {
         sand.set(x, bank < 8 ? 0 : Math.round(hash(x, 1, z) * 0.6), z, bank < 9 ? tint("#8aa84a", 0.1)(x, 0, z) : tint("#d8bc8a", 0.08)(x, 0, z));
       }
     }
     const sandM = sand.mesh(THREE, 0.25), bedM = bed.mesh(THREE, 0.25);
     sandM.position.y = -0.25; bedM.position.y = -0.60; scene.add(sandM, bedM);
-    const stripMeshes = waterStrips.map((v) => {
-      const m = v.mesh(THREE, 0.25, { shadow: false, mat: { transparent: true, opacity: 0.70, depthWrite: false } });
-      m.position.y = -0.42; m.renderOrder = 2; scene.add(m); return m;
-    });
+    const stripMeshes = [root.LessonCore.voxels.liveWater(THREE, river.mesh(THREE, { cast: false, recv: false }), { deep: "#2f7fae", light: "#66bcdc", flow: [0.22, 0.05], clear: 0.8 })];
+    stripMeshes[0].position.y = -0.42; stripMeshes[0].userData.ignoreBounds = true; scene.add(stripMeshes[0]);
     // drifting pale-cyan water glints & Diorama-style white surface ripple rings around Jesus and John
-    const glints = Array.from({ length: 10 }, (_, i) => {
+    const glints = Array.from({ length: 0 }, (_, i) => {
       const m = box(0.32 + hash(i, 1, 2) * 0.25, 0.02, 0.08, "#bce8ff", 0, -0.17, -1.6 + hash(i, 3, 4) * 2.2, { cast: false });
       m.material = new THREE.MeshBasicMaterial({ color: "#dcf4ff", transparent: true, opacity: 0.55, depthWrite: false });
       m.renderOrder = 3; return { m, x0: -5 + i * 1.1, spd: 0.35 + hash(i, 5, 6) * 0.2 };
@@ -594,7 +591,7 @@
     const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.28, 0.25, 8), stone); bowl.position.set(fx, 0.8, fz); bowl.castShadow = true; bowl.receiveShadow = true; scene.add(bowl);
     const rim = new THREE.Mesh(new THREE.RingGeometry(0.35, 0.42, 8), stone); rim.rotation.x = -Math.PI / 2; rim.rotation.z = Math.PI / 8; rim.position.set(fx, 0.927, fz); scene.add(rim);
     const bed = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 0.01, 8), new THREE.MeshLambertMaterial({ color: "#2d608a" })); bed.position.set(fx, 0.912, fz); scene.add(bed);
-    const pool = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.02, 8), new THREE.MeshLambertMaterial({ color: "#58ace8", emissive: new THREE.Color("#204868"), transparent: true, opacity: 0.74, depthWrite: false }));
+    const pool = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.02, 8), root.LessonCore.voxels.waterMat(THREE, { fine: 4, clear: 0.82, flow: [0.02, 0.02] }));
     pool.position.set(fx, 0.926, fz); pool.renderOrder = 2; scene.add(pool);
     const fontRip = new THREE.Mesh(new THREE.RingGeometry(0.12, 0.16, 16), new THREE.MeshBasicMaterial({ color: "#eefbff", transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false }));
     fontRip.rotation.x = -Math.PI / 2; fontRip.position.set(fx, 0.938, fz); fontRip.renderOrder = 3; scene.add(fontRip);

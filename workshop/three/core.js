@@ -1067,7 +1067,7 @@
     };
     let still = false;
     function update(t, idle = t) {
-      const st = state(t); flicker(idle);
+      const st = state(t); flicker(idle); root.LessonCore.waterClock.value = (idle || 0) % 3600;
       // camera: ease from the last shot to this one
       const here = st.place ? away[st.place] : null;
       active = here ? here.scene : scene;
@@ -3061,6 +3061,7 @@
 
   root.LessonCore = { compile, buildStage, pace, onTv, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, furnish, critters, animal, walkWay, walkAlong, onlyBobs, bobInfo, splitHead, voxFigure, eyeShines, ASH, ASH_V, INK, INK_V, inkSpot, madeFrame, UP_FRONT, haloLight, hasHalo, HALO, METALS, shineMetal, SICK, healing, livingFire };
   // ───────── building blocks for the kits: small voxels drawn as one skin, cut stone, trees, jars, things for a hand ─────────
+  root.LessonCore.waterClock = { value: 0 };       // moves all the water (waterMat, below)
   root.LessonCore.voxels = (() => {
   const hash = (i, j, k = 0) => (((Math.imul(i + 11, 73856093) ^ Math.imul(j + 7, 19349663) ^ Math.imul(k + 3, 83492791)) >>> 0) % 1000) / 1000;
   const toward = (x, z, tx, tz) => Math.atan2(tx - x, tz - z);
@@ -3288,6 +3289,43 @@
     if (o.far !== null) { const W = fineLayer(0.4); for (const [z, b, a, cs] of o.far || [[-58, 15, 6, ["#bcd2dc", "#b4ccd6"]], [-46, 9, 4.4, ["#a2c890", "#9abf88", "#aad098"]], [-38, 4.6, 2.6, ["#86b468", "#7eac60", "#8ebc70"]]]) for (let x = -72; x <= 72; x++) { const h = Math.round(b + Math.sin(x * 0.13 + z) * a * 0.6 + Math.sin(x * 0.31 + z * 2) * a * 0.35); for (let y = -2; y <= h; y++) W.set(x, y, z, pick(cs, x >> 1, y >> 1)); if (z > -50 && hash(x, z, 77) > 0.72) W.ball(x * 0.4, (h + 1) * 0.4, (z + 1) * 0.4, 0.7, 0.6, 0.4, "#6e9e58"); } const w = W.mesh(THREE, { cast: false, recv: false, ...tint }); w.position.y = -0.3; scene.add(w); }
     scene.add(aside(G.mesh(THREE, { cast: false, ...tint }), 0.4), aside(F.mesh(THREE, tint), 0.8)); return ground;
   };
-  return { meadow, palmVox, desertRange, riverBank, plantVox, again, hash, toward, boxer, sun, fineLayer, aside, mix, pick, ashlar, heldVox, putBack, asProp, treeVox, cypressVox, oliveVox, jarVox, soupVox, wellVox, CREAM, WARM, ROOF, LEAF, BLOOM };
+  // ───────── living water, for every river, brook, lake, fountain and font (his note, Dec 27: "all water should be new water") ─────────
+  // The look of the Lake of Galilee (kits/life-of-jesus.js) as a skin: put it on any flat shape and the shape stays. Rolling light and
+  // dark, small ripples, the sky on it at a low angle, sun glints. It moves by itself: `update` in core.js runs its clock.
+  //   deep, light, sky, sun: its colors (dusk or night: give darker ones); flow: [x, z] which way it runs, in meters a second;
+  //   fine: how small the ripples are (a river 1, a brook 1.6, a font 4, a bowl 9); clear: 1 = nothing seen through it
+  const waterMat = (THREE, { deep = "#2b7fae", light = "#62b9d8", sky = "#cfeaf7", sun: glint = "#fff6dc", flow = [0.12, 0.08], fine = 1, clear = 1, shine = 1 } = {}) => {
+    const C = (c) => ({ value: new THREE.Color(c) }), glow = new THREE.Color(0, 0, 0), tint = new THREE.Color(1, 1, 1);
+    const m = new THREE.ShaderMaterial({ transparent: clear < 1, depthWrite: clear >= 1, fog: true,
+      uniforms: { t: root.LessonCore.waterClock, deep: C(deep), light: C(light), sky: C(sky), glint: C(glint), glow: { value: glow }, tint: { value: tint }, flow: { value: new THREE.Vector2(...flow) }, fine: { value: fine }, clear: { value: clear }, shine: { value: shine }, fogColor: C("#ffffff"), fogNear: { value: 1 }, fogFar: { value: 1000 } },
+      vertexShader: `varying vec3 vP, vN; varying float vD;
+        void main(){ vec4 q = vec4(position, 1.0); vec3 n = normal;
+          #ifdef USE_INSTANCING
+            q = instanceMatrix * q;
+          #endif
+          q = modelMatrix * q; vP = q.xyz; vN = normalize(mat3(modelMatrix) * n); vec4 v = viewMatrix * q; vD = -v.z; gl_Position = projectionMatrix * v; }`,
+      fragmentShader: `uniform float t, fine, clear, shine, fogNear, fogFar; uniform vec2 flow; uniform vec3 deep, light, sky, glint, glow, tint, fogColor; varying vec3 vP, vN; varying float vD;
+        float h2(vec2 p){ p = mod(p, 289.0); return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+        float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h2(i), h2(i + vec2(1,0)), f.x), mix(h2(i + vec2(0,1)), h2(i + vec2(1,1)), f.x), f.y); }
+        void main(){
+          vec2 p = (vP.xz - flow * t) * fine; float e = 0.06, fade = 1.0 / (1.0 + vD * 0.06 * sqrt(fine));
+          vec2 q1 = p * 2.3 + vec2(t * 0.22, t * 0.16), q2 = p * 5.1 - vec2(t * 0.30, -t * 0.22);
+          #define N(o) (noise(q1 + (o) * 2.3) * 0.7 + noise(q2 + (o) * 5.1) * 0.3)
+          float n0 = N(vec2(0.0)), roll = sin(p.x * 0.82 + p.y * 0.24 + t * 1.1) * 0.5 + sin(p.y * 1.05 - p.x * 0.48 + t * 0.9) * 0.34; vec2 g = vec2(N(vec2(e, 0.0)) - n0, N(vec2(0.0, e)) - n0) / e;
+          vec3 nn = normalize(vec3(-g.x * 0.18 * fade, 1.0, -g.y * 0.18 * fade)), v = normalize(cameraPosition - vP), s = normalize(vec3(0.25, 0.62, -0.74));
+          vec3 c = mix(deep, light, clamp(0.42 + roll * 0.30 + (n0 - 0.5) * 0.55, 0.0, 1.0));
+          c = mix(c, sky, clamp(0.05 + 0.8 * pow(1.0 - max(dot(nn, v), 0.0), 3.0), 0.0, 0.7));
+          float ripple = smoothstep(0.70, 0.86, noise(p * 3.1 + vec2(t * 0.35, -t * 0.25)) * 0.6 + noise(p * 6.7 - t * 0.3) * 0.4);
+          c += glint * (pow(max(dot(reflect(-s, nn), v), 0.0), 70.0) * 0.7 + ripple * 0.30 * fade) * shine;
+          c = mix(c * 0.86, c, step(0.5, vN.y)) * tint + glow * 0.5;                     // a side that shows is a little darker
+          gl_FragColor = vec4(mix(c, fogColor, smoothstep(fogNear, fogFar, vD)), clear); }` });
+    m.emissive = glow; m.emissiveIntensity = 1; m.color = tint; return m;             // as on a plain material: sets that change these keep working
+  };
+  /** Put the water skin on a mesh (a layer, a box, a circle). */
+  const liveWater = (THREE, mesh, o) => { mesh.material = waterMat(THREE, o); mesh.castShadow = mesh.receiveShadow = false; mesh.userData.water = true; if ((o?.clear ?? 1) < 1) mesh.renderOrder = Math.max(mesh.renderOrder, 2); return mesh; };
+  /** Take the water out of a layer that mixes it with land, by its colors, and give it back as a mesh with the water skin. Call it before `layer.mesh`. */
+  const drain = (THREE, layer, colors, o = {}) => { const W = fineLayer(layer.V), take = new Set(colors); for (const [k, c] of [...layer.m]) if (take.has(c[3])) { W.m.set(k, [c[0], c[1], c[2], "#4a9ec0"]); layer.m.delete(k); } const m = liveWater(THREE, W.mesh(THREE, { cast: false, recv: false }), o); m.userData.ignoreBounds = true; return m; };
+
+  return { liveWater, waterMat, drain, meadow, palmVox, desertRange, riverBank, plantVox, again, hash, toward, boxer, sun, fineLayer, aside, mix, pick, ashlar, heldVox, putBack, asProp, treeVox, cypressVox, oliveVox, jarVox, soupVox, wellVox, CREAM, WARM, ROOF, LEAF, BLOOM };
   })();
 })(typeof window !== "undefined" ? window : globalThis);

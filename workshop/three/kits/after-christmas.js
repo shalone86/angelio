@@ -103,9 +103,7 @@
       const ripple = Math.sin(z * 5.2 + Math.sin(x * 0.8) * 1.6) > 0.72;
       for (let y = Math.max(-1, Math.min(low, h - 1)); y <= h - 1; y++) land.set(ix, y, iz, h > 0 ? (y < h - 1 ? "#453d5c" : pick(["#57507a", "#514a72", "#5d5680"], ix, iz)) : bank ? pick(["#40504e", "#3a4a4a", "#475652"], ix, iz) : road ? (Math.abs(r - 0.42) < 0.11 ? "#625670" : pick(["#74687a", "#6e6276", "#7a6e80"], ix, iz)) : ripple ? "#524862" : pick(["#5a5068", "#5e546c", "#584e66"], ix, iz));
     }
-    const landM = land.mesh(THREE, G, { shadow: false }); landM.receiveShadow = true; scene.add(landM); scene.add(water.mesh(THREE, G, { shadow: false }));
-    const glintM = new THREE.MeshBasicMaterial({ color: "#c8d2ff" }), glints = [];                 // the moon on the water
-    for (let i = 0; i < 26; i++) { const x = -5.4 + (hash(i, 61) - 0.5) * 2.6 * (0.5 + i / 26), z = -6.3 - i * 0.09; const m = new THREE.Mesh(new THREE.BoxGeometry(0.18 + hash(i, 62) * 0.3, 0.012, 0.035), glintM); m.position.set(x, -0.188, z); scene.add(m); glints.push(m); }
+    const landM = land.mesh(THREE, G, { shadow: false }); landM.receiveShadow = true; scene.add(landM); scene.add(root.LessonCore.voxels.liveWater(THREE, water.mesh(THREE, G, { shadow: false }), { deep: "#1c2a5c", light: "#3a4c8c", sky: "#6a7ab8", sun: "#dfe6ff", flow: [0.18, 0] }));
     const reeds = new Vox();                                                                        // papyrus along both banks
     for (let i = 0; i < 230; i++) { const x = -9.5 + hash(i, 41) * 22, far = hash(i, 42) < 0.35, z = (far ? bankF(x) : bankN(x)) + (hash(i, 43) - 0.5) * 0.5, a = Math.round(x / 0.05), c = Math.round(z / 0.05), h = 9 + Math.floor(hash(i, 44) * 11);
       for (let y = -3; y < h; y++) reeds.set(a, y, c, y % 5 ? "#3c5a48" : "#35503f"); for (const [p, q] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) reeds.set(a + p, h, c + q, "#5a7a52"); reeds.set(a, h, c, "#6a8a5a"); }
@@ -168,7 +166,6 @@
       tick(t, idle) {
         const f = 1 + Math.sin(idle * 11) * 0.14 + Math.sin(idle * 17.3) * 0.08;
         burn(idle); fire.intensity = 1.1 * f;
-        glints.forEach((g, i) => { g.scale.x = 0.7 + Math.sin(idle * 1.6 + i * 1.7) * 0.3; });
         stars.forEach((s, i) => { if (i % 5 === 0) s.visible = Math.sin(idle * 1.3 + i) > -0.85; });
       },
     };

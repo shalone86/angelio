@@ -155,7 +155,7 @@
     cyl(0.3, 0.34, 0.06, 0.03); cyl(0.09, 0.12, 0.32, 0.22); cyl(0.2, 0.09, 0.1, 0.43);
     cyl(0.46, 0.3, 0.44, 0.7); cyl(0.5, 0.5, 0.045, 0.94);
     cyl(0.42, 0.42, 0.01, 0.955, new THREE.MeshLambertMaterial({ color: "#2d608a" }));
-    const pool = cyl(0.425, 0.425, 0.012, 0.968, new THREE.MeshLambertMaterial({ color: "#58ace8", emissive: new THREE.Color("#204868"), transparent: true, opacity: 0.78, depthWrite: false }), 20); pool.renderOrder = 2;
+    const pool = cyl(0.425, 0.425, 0.012, 0.968, root.LessonCore.voxels.waterMat(THREE, { fine: 4, clear: 0.85, flow: [0.02, 0.02] }), 20); pool.renderOrder = 2;
     const rip = new THREE.Mesh(new THREE.RingGeometry(0.14, 0.18, 18), new THREE.MeshBasicMaterial({ color: "#eefbff", transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false }));
     rip.rotation.x = -Math.PI / 2; rip.position.set(fx, 0.98, fz); rip.renderOrder = 3; scene.add(rip);
     box(0.05, 0.2, 0.02, GOLD2, fx, 0.72, fz + 0.4, { cast: false }); box(0.14, 0.05, 0.02, GOLD2, fx, 0.75, fz + 0.401, { cast: false });

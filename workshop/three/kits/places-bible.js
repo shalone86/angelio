@@ -304,9 +304,9 @@
     // the lake behind, and hills across it
     // (`lake: false`: a set that wraps this one brings its own water and far shore: life-of-jesus.js galilee-day)
     const own = opts.lake === false, water = own ? null : box(60, 0.06, 26, "#4a86c0", 0, -0.1, -19, { cast: false, emissive: new THREE.Color("#0c2038") });
-    const glints = Array.from({ length: own ? 0 : 30 }, (_, i) => box(0.5 + hash(i, 1) * 0.6, 0.012, 0.06, "#dff0ff", (hash(i, 2) - 0.5) * 34, -0.06, -8 - hash(i, 3) * 18, { cast: false, recv: false }));
     if (!own) for (let i = 0; i < 9; i++) box(7, 1.6 + hash(i, 5) * 2.2, 2, i % 2 ? "#8aa07a" : "#7a906a", -28 + i * 7, 0.6, -33 - hash(i, 6) * 2, { cast: false, recv: false });
     box(40, 0.1, 1.6, "#d8c89a", 0, -0.045, -5.6, { cast: false });                          // the beach
+    if (water) root.LessonCore.voxels.liveWater(THREE, water, { deep: "#2f74b0", light: "#5fb0dc", sky: "#bfe2f8" });
     // the hillside rises to the left in grassy terraces; a rock on the rise to sit or stand by
     for (let k = 0; k < 4; k++) box(7.5 - k * 1.5, 0.22, 5.4 - k * 0.9, G[(k + 1) % 4], -4.4 - k * 0.5, 0.11 + k * 0.22, -1.6 - k * 0.2);
     box(0.7, 0.4, 0.5, "#a8a08e", -3.75, 0.66 + 0.2, -2.8); box(0.4, 0.26, 0.4, "#989080", -3.4, 0.66 + 0.13, -3.15);   // on the third terrace (top 0.66): at 0.88 they and Jesus floated (his note, Dec 21)
@@ -342,7 +342,7 @@
         group: { pos: [1.9, 1.5, 1.9], look: [1.9, 0.6, -2.7] },               // the walker and three more round him                // on the two travelers at walk-1 and walk-2, the sea behind
         boat: { pos: [1.2, 1.9, -1.2], look: [3.2, 0.7, -5.2] },
       },
-      tick(t, idle) { glints.forEach((g, i) => { g.visible = Math.sin(idle * 1.4 + i * 2.1) > 0; g.position.x += Math.sin(idle * 0.5 + i) * 0.001; }); if (water) water.material.emissiveIntensity = 0.9 + Math.sin(idle * 0.8) * 0.1; },
+      tick(t, idle) {  },
     };
   };
 
@@ -410,6 +410,8 @@
   SETS.eden = function (THREE, scene) {
     scene.background = new THREE.Color("#bfe6ff"); scene.fog = new THREE.Fog("#d8f0ff", 20, 48);
     const { meadow, plantVox, treeVox, fineLayer, BLOOM } = root.LessonCore.voxels, river = (x) => -5.4 + Math.sin(x * 0.55) * 0.8, wet = (x, z) => Math.abs(z - river(x)) < 0.6;
+    const { liveWater } = root.LessonCore.voxels, RW = fineLayer(0.1); for (let i = -130; i < 130; i++) for (let k = -80; k < -30; k++) if (wet((i + 0.5) * 0.1, (k + 0.5) * 0.1)) RW.set(i, 0, k, "#4a9ec0");
+    { const w = liveWater(THREE, RW.mesh(THREE, { cast: false }), { deep: "#3a94c4", light: "#7accec", flow: [0.3, 0.02], fine: 1.5 }); w.position.y = -0.085; w.userData.ignoreBounds = true; scene.add(w); }
     meadow(THREE, scene, { high: (x, z) => (z > -6.6 ? 0 : Math.min(1.4, (-6.6 - z) * 0.3) * (0.75 + 0.25 * Math.sin(x * 0.6))), clear: (x, z) => Math.abs(z - river(x)) < 0.85 || (Math.abs(x) < 1.7 && z > -1.6 && z < 0.1) || Math.hypot(Math.abs(x) - 2.6, z - 0.4) < 0.5,
       grass: ["#74b84e", "#6aae46", "#7ec458", "#62a43e"], paint: (x, z, i, k) => (wet(x, z) ? pick2(["#58b0dc", "#64bae2", "#4ca4d2", "#bfe6f6"], i >> 2, k) : Math.abs(z - river(x)) < 0.8 ? pick2(["#c8b080", "#bca474"], i >> 1, k) : null),
       drifts: [[-2.6, -0.7, BLOOM[0]], [2.7, -0.8, BLOOM[1]], [-1.4, 0.7, BLOOM[2]], [1.3, 0.8, BLOOM[4]], [-3.9, 0.6, BLOOM[3]], [4.0, 0.7, BLOOM[5]], [-1.3, -3.2, BLOOM[4]], [1.5, -3.3, BLOOM[2]], [-5.8, -1.0, BLOOM[1]], [6.0, -1.6, BLOOM[0]], [0.2, 1.9, BLOOM[1]], [-2.4, 2.0, BLOOM[5]], [2.6, 2.1, BLOOM[3]]],

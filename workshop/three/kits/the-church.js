@@ -207,9 +207,8 @@
     }
     const cm = cliff.mesh(THREE, 0.2); cm.position.set(0, 0, -5.9); scene.add(cm);
     // the spring and its stream, running off to the right in the grass
-    const wat = new THREE.MeshLambertMaterial({ color: "#4a90c0", emissive: new THREE.Color("#0c2434"), transparent: true, opacity: 0.86 });
-    const glints = [];
-    for (let k = 0; k < 13; k++) { const u = k / 12, x = 2.7 + u * 2.6 + Math.sin(u * 5) * 0.25, z = -5.9 + u * 5.4; const w = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.02, 0.62), wat); w.position.set(x, 0.012 + k * 0.0012, z); w.receiveShadow = true; scene.add(w); if (k % 2) glints.push([box(0.3, 0.008, 0.05, "#e8f6ff", x, 0.036, z, { cast: false, emissive: new THREE.Color("#8ab8d8") }), x, z]); for (const s of [-1, 1]) if (hash(k, s + 4) < 0.6) box(0.2 + hash(k, 5) * 0.14, 0.14, 0.2, ["#a8a08e", "#989080"][k & 1], x + s * 0.56, 0.06, z + (hash(k, 6) - 0.5) * 0.3, { ry: k }); }
+    const wat = root.LessonCore.voxels.waterMat(THREE, { fine: 1.7, flow: [0.12, 0.28] });
+    for (let k = 0; k < 13; k++) { const u = k / 12, x = 2.7 + u * 2.6 + Math.sin(u * 5) * 0.25, z = -5.9 + u * 5.4; const w = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.02, 0.62), wat); w.position.set(x, 0.012 + k * 0.0012, z); w.receiveShadow = true; scene.add(w); for (const s of [-1, 1]) if (hash(k, s + 4) < 0.6) box(0.2 + hash(k, 5) * 0.14, 0.14, 0.2, ["#a8a08e", "#989080"][k & 1], x + s * 0.56, 0.06, z + (hash(k, 6) - 0.5) * 0.3, { ry: k }); }
     // the snowy mountain far behind, trees and flowers
     const mt = new Vox(); for (let x = -46; x <= 46; x++) for (let z = -5; z <= 5; z++) { const h = Math.round(31 - Math.abs(x) * 0.66 - Math.abs(z) * 1.5 + Math.sin(x * 0.5 + z) * 1.8 + Math.sin(x * 0.17) * 2); for (let y = Math.max(0, h - 5); y <= h; y++) mt.set(x, y, z, y > 19 + Math.sin(x * 0.7) * 2.5 ? (hash(x, y, z) < 0.5 ? "#ffffff" : "#eef4fc") : hash(x, y, z) < 0.5 ? "#8fa4b8" : "#859ab0"); }
     const mm = mt.mesh(THREE, 0.48, { shadow: false }); mm.position.set(-5, -1.5, -34); scene.add(mm);
@@ -233,7 +232,7 @@
       marks: { jesus: { pos: [-0.62, 0, 0.1], face: 0.55 }, peter: { pos: [0.66, 0, 0.1], face: -0.5 }, ...Object.fromEntries(rows.map(([x, z, y = 0], i) => [`p${i + 1}`, { pos: [x, y, z], face: Math.max(-0.7, Math.min(0.7, toward(x, z, 0, 0.6) * 0.8)) }])) },
       solids: [[4.1, -3.3, 1.2, 4, 0.05]], solidNames: ["the stream"],
       shots: { wide: { pos: [0.2, 2.3, 5.9], look: [0, 1.3, -1.4] }, keys: { pos: [0.0, 1.65, 4.4], look: [-0.2, 0.88, -0.2] }, gift: { pos: [0.05, 1.8, 5.0], look: [0.02, 1.42, -0.2] } },
-      tick(t, idle) { beasts(idle); drift(idle); restAll(held); glints.forEach(([m, x, z], i) => { const k = (idle * 0.25 + i * 0.37) % 1; m.position.z = z + (k - 0.5) * 0.7; m.scale.x = Math.sin(k * Math.PI); }); },
+      tick(t, idle) { beasts(idle); drift(idle); restAll(held); },
     };
   };
 
