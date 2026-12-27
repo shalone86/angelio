@@ -211,7 +211,7 @@ sections:
   - id: explain-5
     say: >-
       This is your guardian angel. Your angel stays beside you all day and all night, watches over you, and prays for
-      you. You can talk to your guardian angel any time. Angel of God, my guardian dear, be at my side today!
+      you. You can talk to your guardian angel any time. Angel of God, my guardian dear. Be at my side today!
     cues:
       - { at: 0, camera: bed, guardian: { head: down } }
 

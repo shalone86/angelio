@@ -11,6 +11,7 @@
 //   SETS["bedtime-prayer"]  the family bedroom (places-world.js) from across the bed. Marks: kneel-1, kneel-2, stand-1, stand-2.
 //                           Shot: praying.
 //   SETS["sick-day"]        the family bedroom by day. Marks: by-bed, at-foot. Shot: care. Held: soup.
+//   SETS["tobias-road"]     beatitude-hill with a stone path by the water, tall grass, flowers, reeds and an olive tree (Tobias and Raphael). Marks as there.
 //   SETS["beatitude-hill"]  the lake of life-of-jesus.js `galilee-day` with a fine hillside. Marks and shots as there.
 //   schoolyard options      `truck: true` (held: truck, in the grass; `truck: broken`: a wheel is off), `talk: true` (the ball between talk-l and talk-r).
 //                           More marks: talk-l, talk-r, talk-mid, talk-in, come-in, far-l, far-r. Shot: talk.
@@ -393,6 +394,34 @@
     return { ...base, marks: { ...base.marks, jesus: { pos: [J[0], top, J[1]], face: 0.9 } },
       solids: [[3.4, -5.4, 3.2, 1.4, 0.6], [5.6, -2.6, 0.4, 0.4, 2]], solidNames: ["the boat", "an olive tree"],
       shots: { ...base.shots, wide: { pos: [0.9, 2.5, 6.0], look: [-0.7, 1.05, -2.4] }, jesus: { pos: [-1.5, top + 1.05, 0.9], look: [-3.55, top + 0.72, -1.9] } } };
+  };
+
+  // ───────── the road by the water, where Tobias and Raphael walk (his note, Dec 27: "the bg needs details"): the shore above with a
+  // stone path along it, tall grass, small flowers, round rocks, reeds, an olive tree and clouds ─────────
+  SETS["tobias-road"] = function (THREE, scene, opts = {}) {
+    const before = new Set(scene.children), base = SETS["beatitude-hill"](THREE, scene, opts), at = (o, x, z, q) => Math.hypot(o.position.x - x, o.position.z - z) < q;
+    for (const o of scene.children) {                                                                    // the square stones, and the basket that showed through the angel, make room
+      if (before.has(o)) continue; const g = o.geometry?.parameters || {};
+      if (at(o, 0.4, -3.9, 0.12) || (o.isMesh && g.depth === 0.3 && g.height < 0.31 && o.position.z < -3.7 && o.position.z > -4.5)) o.visible = false;
+    }
+    const F = fineLayer(0.04), S = fineLayer(0.08), way = (x) => -2.62 + Math.sin(x * 1.1) * 0.12, feet = (x, z) => Math.hypot(x - 0.35, z + 2.7) < 0.5 || Math.hypot(x - 1.7, z + 2.7) < 0.5;
+    const ST = ["#b8a888", "#ac9c7c", "#c2b292", "#a29272"], GR = ["#5a9040", "#6aa04a", "#4e8438", "#78ac52"];
+    for (let i = -14; i < 82; i++) for (let k = -46; k < -20; k++) {                                   // the path: worn stones with grass between
+      const x = (i + 0.5) * 0.08, z = (k + 0.5) * 0.08, e = Math.abs(z - way(x)); if (e > 0.62 || (e > 0.5 && hash(i >> 1, k >> 1, 4) < 0.5)) continue;
+      const u = ((i + (Math.floor(k / 4) % 2 ? 3 : 0)) % 6 + 6) % 6, w = ((k % 4) + 4) % 4; if (u === 0 || w === 0) continue;
+      S.set(i, 0, k, ST[Math.floor(hash(Math.floor((i + (Math.floor(k / 4) % 2 ? 3 : 0)) / 6), Math.floor(k / 4), 5) * 4)]);
+    }
+    for (let i = 0; i < 520; i++) {                                                                      // tall grass and small flowers, thick beside the path and by the sand
+      const x = -1.2 + hash(i, 1, 8) * 6.6, z = -4.75 + hash(i, 2, 8) * 5.0; if (Math.abs(z - way(x)) < 0.66 || feet(x, z) || (x > 1.6 && z < -4.1)) continue;
+      const h = 0.06 + hash(i, 3, 8) * (z < -3.5 ? 0.22 : 0.1), c = GR[i % 4]; F.box(x, 0, z, x + 0.03, h, z + 0.03, c); F.box(x + 0.05, 0, z + 0.03, x + 0.08, h * 0.7, z + 0.06, c);
+      if (i % 5 === 0) F.box(x, h, z, x + 0.05, h + 0.05, z + 0.05, ["#f6f0e2", "#f0c040", "#e8574a", "#b07ad0"][(i / 5) % 4]);
+    }
+    for (const [x, z, q] of [[-0.75, -4.35, 0.2], [-0.35, -4.5, 0.13], [0.95, -4.4, 0.17], [1.3, -4.5, 0.11], [2.5, -3.75, 0.13]]) F.ball(x, q * 0.4, z, q, q * 0.7, q * 0.85, (a, b, c) => ["#b4ac9a", "#a8a08e", "#c0b8a6"][Math.floor(hash(a >> 1, b >> 1, c >> 1) * 3)], 0.12);
+    for (let i = 0; i < 26; i++) { const x = -2.9 + hash(i, 6, 2) * 1.3, z = -6.2 - hash(i, 7, 2) * 0.5, h = 0.4 + hash(i, 8, 2) * 0.45; F.box(x, -0.08, z, x + 0.03, h, z + 0.03, GR[i % 3]); if (i % 3 === 0) F.box(x - 0.02, h - 0.14, z - 0.02, x + 0.05, h, z + 0.05, "#7a4e2a"); }   // reeds in the shallows
+    const path = S.mesh(THREE, { cast: false }), green = aside(F.mesh(THREE)); path.position.y = -0.055; scene.add(path, green);
+    const tree = oliveVox(11).mesh(THREE, 0.075); tree.position.set(-1.45, 0, -4.5); tree.rotation.y = 0.8; scene.add(tree);
+    for (const [x, y, z, s] of [[14, 4.6, -40, 0.5], [21, 5.2, -41, 0.4], [-7, 5.1, -41, 0.42], [-16, 4.7, -40, 0.5]]) { const L = fineLayer(0.3); for (const [a, b, q] of [[0, 0, 1.3], [1.4, 0.3, 1.6], [3, 0, 1.2], [-1.3, -0.1, 0.9]]) L.ball(a * s, b * s, 0, q * s, q * s * 0.62, 0.9, (i, j) => (j < 0 ? "#dfe9f2" : "#ffffff"), 0.1); const m = L.mesh(THREE, { cast: false }); m.position.set(x, y, z); m.castShadow = false; m.material.emissive = new THREE.Color("#5a6068"); m.material.fog = false; scene.add(m); }
+    return { ...base, solids: [...base.solids, [-1.45, -4.5, 0.4, 0.4, 2]], solidNames: [...base.solidNames, "an olive tree"] };
   };
 
   // ───────── a sick day at home: the family bedroom (places-world.js) by day, and a bowl of soup ─────────

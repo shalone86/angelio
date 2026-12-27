@@ -11,7 +11,7 @@ number: 4
 excerpt: >-
   The Bible names three angels: Michael, who defends us, Gabriel, who brings God's messages, and Raphael, who heals. For kids.
 replaces: [who-is-saint-michael-the-archangel, who-is-saint-gabriel-the-archangel, who-is-saint-raphael-the-archangel]
-kits: [believe, after-christmas, places-bible, places-world]
+kits: [believe, places-bible, places-world, latin, the-cross, east, town, places, after-christmas, life-of-jesus, how-we-live]
 kicker: What We Believe · Lesson 4
 voice:
   speaker: "qwen:own-f"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
@@ -58,7 +58,7 @@ stage:
         gabriel: { body: woman, figure: gabriel-orans, mark: angel, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
         mary:    { body: woman, figure: mary-idle, mark: mary, poses: { kneel: mary-pray }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
     shore:
-      set: galilee
+      set: tobias-road   # the road by the water (his note, Dec 27: the background needs details)
       cast:
         # Raphael travels disguised as a man (Tobit 5): the traveler is shown until he says who he is, then the angel
         traveler: { body: man-beard, figure: man-beard-idle, mark: walk-1, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a", shirt: "#3f7a5a", belt: "#c9a640", shoes: "#5a3b26" } }
