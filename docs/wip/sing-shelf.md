@@ -123,6 +123,19 @@ One button in the sing-along steps through them and remembers the last:
   Before using a voice: read its terms for use in a free app. Slavonic: try AI too; real voices only if it says the words wrong. Bell Tower's "no AI voices" line is gone
   (his rule, Dec 21: AI wherever it does the job, no notes about AI on the site; see CLAUDE.md).
 
+## His own voice, cloned (his ask, Dec 27, 2026)
+
+**Status:** two test takes of Holy, Holy, Holy verse 1 made and sent to him; waiting for his ear. **Next step:** if it's close, he records a clean sample.
+
+- **Tool:** SoulX-Singer (github.com/Soul-AILab/SoulX-Singer, Apache 2.0): notes + words + a few seconds of a voice; it makes its own English, so no
+  accent carried over from CHiAKi or Lem. No graphics card needed: about 2.5 to 3 minutes per line, 11 a verse. Python 3.10, torch 2.2, `model.pt`
+  (the faster `model-mf.pt` has no published code yet). There is also a Mac app from the same makers, Loxi Singer Studio (not tried).
+- **Sample used:** 8 seconds, three leader lines of "Who Are the Saints?", separated from the music.
+- **Measured:** notes within a half step 47 of 48 (A, whole words) and 46 of 48 (B, split by syllable). Speech-to-text heard every word but one in each:
+  A "persons" as "burns"; B "and mighty" as "Almighty".
+- **Scripts:** `sing-tryout/clone/` (`make.py` notes and sample, `run.py` sings, `chk.py` checks). Paths inside are that session's.
+- **His voice stays out of the repo** and off outside services unless he says so.
+
 ## Stand-in until he records: the tune on "la" or "doo" (his idea, Dec 21): no
 
 Tried on Holy, Holy, Holy verse 1 with CHiAKi and Lem (`docs/wip/sing-tryout/holy-verse1-{chiaki,lem}-{la,doo}.m4a`).
