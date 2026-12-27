@@ -1,6 +1,7 @@
 """Records the main Angelio voice (lines-main.json from say-main.mjs): the owner's own voice, copied from two readings that stay on his Mac
 (~/catechism-voices/refs-own: own-f calm, own-h excited: his picks on Dec 26, read again without the fan), never in the repo. Calm for home pages and directions, excited for praise and the games.
-Qwen's takes of one line differ a lot in pitch, so each line is made a few times (excited 6, calm 3) and the take nearest the one he picked is kept.
+Qwen's takes of one line differ a lot in pitch, so each line is made a few times (excited 6, calm 5) and the take that sounds most like him is kept: Qwen's own voice print of it, less what all voices share, beside his real readings'
+(~/catechism-voices/refs-own/own-likeness.npz: mean, calm, excited), with a little taken off for a pitch far from his.
 Run: ~/catechism-voices/.venv/bin/python tools/host-voices/record-main.py <out folder> [calm|excited] [how many]. Safe to run again: only missing lines."""
 import json, os, re, sys, time
 HERE, HOME = os.path.dirname(os.path.abspath(__file__)), os.path.expanduser("~/catechism-voices"); SHOP = os.path.join(HERE, "../../workshop/three"); REFS = HOME + "/refs-own/"; sys.path[:0] = [HERE, SHOP]
@@ -11,7 +12,7 @@ DIRECT = re.compile(r"^(Tap|Find|Get|Pick|Write|Play|Finish|Choose|Look|Drag|Hol
 def mood(app, x): return "excited" if app in GAMES and x.rstrip('"”').endswith("!") and not DIRECT.match(x) else "calm"
 # the reading each mood copies, the middle and the high (Hz) to aim for, the takes to make, and how freely Qwen speaks (None: its own setting).
 # The middle and the high are each reading's own.
-MOODS = {"excited": ("own-h", (220, 273), range(11, 17), .6), "calm": ("own-f", (108, 192), (13, 12, 14), None)}
+MOODS = {"excited": ("own-h", (220, 273), range(11, 17), .6), "calm": ("own-f", (108, 192), (13, 12, 14, 11, 15), None)}
 def far(a, sr, REAL):
     import numpy as np
     n, o = sr // 25, []; top = max((float(np.sqrt((a[i:i + n] ** 2).mean())) for i in range(0, max(1, len(a) - n), n)), default=0)
@@ -38,6 +39,11 @@ def main():
             from mlx_audio.tts import load
             from clip_check import chopped, ending, CUT
             q = load("mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16"); ref, real, seeds, free = MOODS[m]; words = open(f"{REFS}{ref}.txt").read().strip()
+            him = np.load(REFS + "own-likeness.npz")
+            def like(a):  # 1 is him; another man is about 0.5
+                n = np.sqrt((a ** 2).mean()) + 1e-9; e = np.array(q.extract_speaker_embedding(mx.array(a * (.1 / n))).astype(mx.float32)).reshape(-1); e = e / np.linalg.norm(e) - him["mean"]
+                return float(e @ him[m] / np.linalg.norm(e))
+            scores = []
             for i, (k, x) in enumerate(todo, 1):
                 say, best = spoken(x), None
                 for seed in seeds:
@@ -45,10 +51,10 @@ def main():
                     if not r: continue
                     a = np.concatenate([np.array(p.audio).reshape(-1) for p in r]).astype(np.float32); sr = r[0].sample_rate
                     long = len(a) / sr > 2.5 + .14 * len(say); cut = chopped(a, sr, say) is not None or ending(a, sr, say) > CUT
-                    s = far(a, sr, real) + 20 * cut + 20 * long
-                    if best is None or s < best[0]: best = (s, a, sr)
-                if best: write(f"{d}/_{k}.wav", best[1], best[2]); os.replace(f"{d}/_{k}.wav", f"{d}/{k}.wav")
-                if i % 20 == 0 or i == len(todo): print(m, i, "of", len(todo), round(time.time() - t0), "s", flush=True); time.sleep(4)
+                    near = like(a); s = -near + .02 * min(far(a, sr, real), 10) + 20 * cut + 20 * long
+                    if best is None or s < best[0]: best = (s, a, sr, near)
+                if best: write(f"{d}/_{k}.wav", best[1], best[2]); os.replace(f"{d}/_{k}.wav", f"{d}/{k}.wav"); scores.append(best[3]); open(f"{d}/scores.txt", "a").write(f"{k} {best[3]:.2f} {best[0]:.2f}\n")
+                if i % 20 == 0 or i == len(todo): print(m, i, "of", len(todo), round(time.time() - t0), "s, like him", round(float(np.median(scores or [0])), 2), "lowest", round(min(scores or [0]), 2), flush=True); time.sleep(2)
             del q
         left += sum(not os.path.exists(f"{d}/{i}.wav") for i in want[m])
     print("ALL DONE" if not left else f"{left} still to make", flush=True)
