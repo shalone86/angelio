@@ -4,12 +4,16 @@
 // The saved document: { songs: [song], splits: { word: "Je-sus" } } (splits: words he has divided his own way).
 // A song: { id, title, bpm, pads, season, live, parts, saved }
 //   pads   the only notes it may use (degrees as in Bell Tower's notes.js: do = 0, high do = 7, low sol = -3), 8 at most
+//   key    the lead sheet's key ("C" when none); beats: beats in a bar, 4 or 3
 //   season "" (all year) or one of SEASONS; live: on the site
 //   parts  { id, name, lines } or { id, repeat: "<part id>" }: "sing the chorus again", so a change shows in both
 // A line: { who, notes, eb? }. who: "echo" (leader, then kids sing it back), "call" (leader), "answer" (kids), "all".
 //   eb: the echo's own last-note length, only on songs brought in from before (a breath before the next line).
 // A note: { d, b, s }. d: the note, null for a rest, "?" for a word with no note yet. b: beats.
+//   c: a chord that starts on it, always written as if the song were in C ("G"); shown in the song's own key.
 //   s: its syllable ("Je-" goes on, "sus" ends the word), "_" holds the one before, "" has no word yet.
+
+import { parseChord, transposeChord } from "./leadsheet.js";
 
 export const MAX_PADS = 8, MAX_LINES = 60, MAX_NOTES = 40;
 export const PRESETS = [
@@ -22,6 +26,8 @@ export const PRESETS = [
 export const LENGTHS = [0.5, 1, 1.5, 2, 3, 4];
 export const SPEEDS = [{ bpm: 76, label: "Slow" }, { bpm: 96, label: "Medium" }, { bpm: 120, label: "Quick" }];
 export const SEASONS = [["", "All year"], ["advent", "Advent"], ["christmas", "Christmas"], ["lent", "Lent"], ["easter", "Easter"]];
+export const KEYS = ["C", "D", "Eb", "E", "F", "G", "A", "Bb"];
+export const CHORDS = ["C", "F", "G", "Am", "Dm", "Em"]; // the easy ones, one tap each
 export const WHO = { echo: "🙌 Echo", call: "🎤 Leader", answer: "🧒 Kids", all: "🎵 Everyone" };
 export const LOW = -3, HIGH = 11; // Bell Tower's lowest and highest bell
 
@@ -129,7 +135,7 @@ export const plainWords = (line) => line.notes.filter((n) => n.s && n.s !== "_")
 // ───────── making and changing lines ─────────
 export const emptyLine = (who = "echo") => ({ who, notes: [] });
 export const newPart = (name, who) => ({ id: uid(), name, lines: [emptyLine(who)] });
-export const newSong = () => ({ id: `song-${uid()}`, title: "", bpm: 96, pads: [...PRESETS[1].pads], season: "", live: false, parts: [newPart("Chorus")] });
+export const newSong = () => ({ id: `song-${uid()}`, title: "", bpm: 96, pads: [...PRESETS[1].pads], season: "", live: false, key: "C", beats: 4, parts: [newPart("Chorus")] });
 /** Put words on a line: they go on its notes in order; words left over wait for a note ("?"), notes left over wait for a word. */
 export function setWords(line, tokens) {
   const left = [...tokens], out = [];
@@ -171,7 +177,7 @@ export function paste(line, at, clip, how = "same") {
         else l.notes.splice(i, 0, { ...n, s: "_" });
       } else {
         while (l.notes[i] && l.notes[i].d === null) i++;
-        l.notes[i] = { d: n.d, b: n.b, s: l.notes[i]?.s ?? "" };
+        l.notes[i] = { d: n.d, b: n.b, s: l.notes[i]?.s ?? "", ...(n.c ? { c: n.c } : {}) };
       }
       i++;
     }
@@ -180,7 +186,7 @@ export function paste(line, at, clip, how = "same") {
   let i = at;
   for (const s of c.map((x) => x.s).filter((x) => x && x !== "_")) {
     while (l.notes[i] && (l.notes[i].d === null || l.notes[i].s === "_")) i++;
-    l.notes[i] = { d: l.notes[i]?.d ?? "?", b: l.notes[i]?.b ?? 1, s };
+    l.notes[i] = { d: "?", b: 1, ...l.notes[i], s };
     i++;
   }
   return l;
@@ -206,6 +212,8 @@ export function turnsOf(line) {
 // ───────── checking, and the sing-along ─────────
 const isObj = (x) => !!x && typeof x === "object" && !Array.isArray(x);
 const okLen = (b) => Number.isFinite(b) && b >= 0.25 && b <= 8 && Number.isInteger(b * 4);
+/** A chord we can read and move to another key ("G", "Dm7", "F/C"). */
+export const okChord = (c) => typeof c === "string" && c.length <= 10 && !!parseChord(c);
 const lineIsEmpty = (l) => !l.notes.length;
 
 /** What still stops a song going on the site, in words he can act on: [] when it's ready. */
@@ -256,7 +264,7 @@ export function cleanSongs(doc) {
           const d = n.d === null || n.d === "?" ? n.d : Number.isInteger(n.d) && n.d >= LOW && n.d <= HIGH ? n.d : undefined;
           if (d === undefined) return [];
           const s = str(n.s, 40).replace(/[\s~]+/g, "");
-          return [{ d, b: okLen(Number(n.b)) ? Number(n.b) : 1, s: d === null ? "_" : s }];
+          return [{ d, b: okLen(Number(n.b)) ? Number(n.b) : 1, s: d === null ? "_" : s, ...(d !== null && okChord(n.c) ? { c: n.c } : {}) }];
         });
         return { who: Object.hasOwn(WHO, l.who) ? l.who : "echo", notes, ...(okLen(Number(l.eb)) ? { eb: Number(l.eb) } : {}) };
       });
@@ -265,6 +273,7 @@ export function cleanSongs(doc) {
     songs.push({
       id, title: str(x.title, 80).trim(), bpm: Math.round(Math.max(50, Math.min(160, Number(x.bpm) || 96))), pads: pads.length >= 2 ? pads : [...PRESETS[1].pads],
       season: SEASONS.some(([s]) => s === x.season) ? x.season : "", live: x.live === true,
+      key: KEYS.includes(x.key) ? x.key : "C", beats: x.beats === 3 ? 3 : 4,
       parts: parts.filter((p) => !p.repeat || parts.some((o) => o.id === p.repeat && !o.repeat)), saved: str(x.saved, 30),
     });
   }
@@ -299,6 +308,74 @@ export function toHymn(song) {
     shelf: song.season || (echo ? "echo" : "ours"), lines,
   };
 }
+// ───────── chords and the lead sheet ─────────
+const SHIFT = { C: 0, D: 2, Eb: 3, E: 4, F: 5, G: 7, A: 9, Bb: 10 };
+/** A chord kept in C, as it's called in the song's key; and back. */
+export const chordIn = (c, key = "C") => transposeChord(c, SHIFT[key] ?? 0, "C");
+export const chordFrom = (c, key = "C") => transposeChord(c, -(SHIFT[key] ?? 0), key);
+const TONES = { C: [0, 2, 4], F: [3, 5, 0], G: [4, 6, 1], Am: [5, 0, 2] };
+/** A first guess at a line's chords: one a bar, the easy chord that shares the most with the tune; an ending on do goes home to C. */
+export function suggestChords(line, beats = 4) {
+  const l = copy(line), bars = [];
+  let t = 0;
+  l.notes.forEach((n, i) => { delete n.c; const k = Math.floor(t / beats); if (isNote(n)) (bars[k] ??= []).push({ n, i, strong: (t % beats) === 0 }); t += n.b; });
+  let before = "";
+  const full = bars.filter(Boolean);
+  full.forEach((bar, k) => {
+    const end = last(bar).n, score = (c) => bar.reduce((a, { n, strong }) => a + (TONES[c].includes(mod(n.d)) ? n.b + (strong ? 1 : 0) : 0), 0) + (c === "C" ? 0.6 : c === "Am" ? -0.4 : 0) + (k === full.length - 1 && mod(end.d) === 0 && c === "C" ? 2 : 0);
+    const c = Object.keys(TONES).reduce((a, x) => (score(x) > score(a) ? x : a), "C");
+    if (c !== before) bar[0].n.c = c;
+    before = c;
+  });
+  return l;
+}
+/**
+ * The song as a lead sheet for renderSheet (leadsheet.js): words with chords, and each part's tune in its key. An echo line
+ * is written once, marked "echo". A part sung again is named, not written out; a part with a tune already shown keeps
+ * just its words. A line that doesn't fill its last bar gets a rest, unless the next line finishes the bar.
+ */
+export function toLeadSheet(song) {
+  const key = SHIFT[song.key] === undefined ? "C" : song.key, bar = (song.beats === 3 ? 3 : 4) * 4;
+  const sung = song.parts.flatMap((p) => p.lines ?? []).flatMap((l) => l.notes).filter(isNote);
+  const mean = sung.reduce((a, n) => a + semis(n.d), 60 * sung.length) / (sung.length || 1);
+  const up = [SHIFT[key], SHIFT[key] - 12].reduce((a, x) => (Math.abs(mean + x - 69) < Math.abs(mean + a - 69) ? x : a)); // the octave that sits best on the staff
+  const total = {}, count = {}, names = new Map(), sections = [], melodies = {}, tunes = new Set();
+  for (const p of song.parts) if (p.lines) total[p.name] = (total[p.name] ?? 0) + 1;
+  for (const p of song.parts) if (p.lines) { count[p.name] = (count[p.name] ?? 0) + 1; names.set(p.id, total[p.name] > 1 ? `${p.name} ${count[p.name]}` : p.name || "Song"); }
+  for (const p of song.parts) {
+    const name = names.get(p.repeat ?? p.id), kind = (name ?? "").toLowerCase().replace(/[\s\d]+$/, "") || "song";
+    if (p.repeat) { if (name) sections.push({ name, kind, repeat: true, lines: [] }); continue; }
+    const used = p.lines.map((l) => ({ who: l.who, notes: last(turnsOf(l)).notes.filter((n) => n.d !== "?") })).filter((l) => l.notes.some(isNote));
+    if (!used.length) continue;
+    const lines = [], mel = [];
+    let t = 0;
+    used.forEach((l, li) => {
+      let text = "";
+      const chords = [], sylls = [], noteChords = [];
+      l.notes.forEach((n) => {
+        const len = n.b * 4;
+        if (n.d !== null) {
+          const hold = !n.s || n.s === "_", more = n.s?.endsWith("-");
+          if (n.c) { const chord = chordIn(n.c, key); chords.push({ at: hold ? text.trimEnd().length : text.length, chord }); noteChords.push([sylls.length, chord]); }
+          sylls.push(hold ? { hold: true, text: "_" } : { text: more ? n.s.slice(0, -1) : n.s, end: !more });
+          if (!hold) text += more ? n.s.slice(0, -1) : `${n.s} `;
+          mel.push([60 + semis(n.d) + up, t, len]);
+        }
+        t += len;
+      });
+      lines.push({ type: "words", text: text.trim(), chords, sylls, noteChords, note: { echo: "echo", call: "leader", answer: "kids" }[l.who] ?? "" });
+      const next = used[li + 1] ? used[li + 1].notes.reduce((a, n) => a + n.b * 4, 0) : 0;
+      if (t % bar && (t + next) % bar) t = Math.ceil(t / bar) * bar;
+    });
+    sections.push({ name, kind, lines });
+    const tune = JSON.stringify([mel, lines.map((x) => x.noteChords)]);
+    if (!tunes.has(tune)) { tunes.add(tune); melodies[name] = mel; }
+  }
+  return { title: song.title || "My song", credit: "Words and music by Shalone Cason", key, meter: `${bar / 4}/4`, tempo: song.bpm, sheet: { meta: {}, sections }, melodies };
+}
+/** The lead sheet of a song on the site, or null. */
+export function liveSheet(doc, id) { const s = cleanSongs(doc).songs.find((x) => x.id === id && x.live && !problems(x).length); return s ? toLeadSheet(s) : null; }
+
 /** The songs on the site, ready to sing. */
 export const liveHymns = (doc) => cleanSongs(doc).songs.filter((s) => s.live && !problems(s).length).map(toHymn);
 
@@ -345,7 +422,9 @@ export function tidyTaps(taps, grid = 0.5) {
 /** Lay played notes over a line's words, from its start: each note takes the next syllable. */
 export function layTaps(line, notes) {
   const words = line.notes.map((n) => n.s).filter((s) => s && s !== "_");
-  return setWords({ ...line, notes }, words);
+  const old = line.notes.filter((n) => n.d !== null && n.s !== "_").map((n) => n.c); // chords stay on their syllables
+  let i = 0;
+  return setWords({ ...line, notes: notes.map((n) => { const c = isNote(n) ? old[i++] : undefined; return c ? { ...n, c } : n; }) }, words);
 }
 /** A piano key → the nearest allowed note. Middle C is do. */
 export function keyToPad(midi, pads) {

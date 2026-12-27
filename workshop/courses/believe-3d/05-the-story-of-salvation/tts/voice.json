@@ -1752,261 +1752,261 @@
    "dur": 4.566
   },
   "explain-4": {
-   "text": "God made a promise to King David. One day, a king from your family will rule forever. Then the prophets, like Isaiah, told the people more. The Savior will be born in Bethlehem. A virgin will be his mother. He will be called Emmanuel, which means God is with us.",
-   "key": "qwen:own-f|1.0|God made a promise to King David. One day, a king from your family will rule forever. Then the prophets, like Isaiah, told the people more. The Savior will be born in Bethlehem. A virgin will be his mother. He will be called Emmanuel, which means God is with us.",
+   "text": "God made a promise to King David. One day a king from your family will rule forever. Then the prophets, like Isaiah, told the people more. The Savior will be born in Bethlehem. A virgin will be his mother. He will be called Emmanuel, which means God is with us.",
+   "key": "qwen:own-f|1.0|God made a promise to King David. One day a king from your family will rule forever. Then the prophets, like Isaiah, told the people more. The Savior will be born in Bethlehem. A virgin will be his mother. He will be called Emmanuel, which means God is with us.",
    "words": [
     [
-     0.355,
-     0.559,
+     0.422,
+     0.639,
      "God"
     ],
     [
-     0.572,
-     0.832,
+     0.653,
+     0.93,
      "made"
     ],
     [
-     0.848,
-     0.995,
+     0.948,
+     1.105,
      "a"
     ],
     [
-     1.005,
-     1.378,
+     1.115,
+     1.512,
      "promise"
     ],
     [
-     1.402,
-     1.549,
+     1.538,
+     1.694,
      "to"
     ],
     [
-     1.558,
-     1.762,
+     1.704,
+     1.921,
      "King"
     ],
     [
-     1.775,
-     2.148,
+     1.935,
+     2.333,
      "David."
     ],
     [
-     2.844,
-     3.137,
+     2.913,
+     3.141,
      "One"
     ],
     [
      3.155,
-     3.448,
-     "day,"
+     3.383,
+     "day"
     ],
     [
-     3.919,
-     4.088,
+     3.398,
+     3.562,
      "a"
     ],
     [
-     4.099,
-     4.332,
+     3.573,
+     3.801,
      "king"
     ],
     [
-     4.347,
-     4.645,
+     3.815,
+     4.106,
      "from"
     ],
     [
-     4.664,
-     4.898,
+     4.125,
+     4.353,
      "your"
     ],
     [
-     4.913,
-     5.341,
+     4.367,
+     4.785,
      "family"
     ],
     [
-     5.368,
-     5.601,
+     4.812,
+     5.04,
      "will"
     ],
     [
-     5.616,
-     5.85,
+     5.054,
+     5.282,
      "rule"
     ],
     [
-     5.865,
-     6.293,
+     5.297,
+     5.714,
      "forever."
     ],
     [
-     7.145,
-     7.364,
+     6.454,
+     6.723,
      "Then"
     ],
     [
-     7.378,
-     7.536,
+     6.74,
+     6.934,
      "the"
     ],
     [
-     7.546,
-     8.008,
+     6.947,
+     7.515,
      "prophets,"
     ],
     [
-     8.037,
-     8.317,
+     7.551,
+     7.895,
      "like"
     ],
     [
-     8.335,
-     8.736,
+     7.917,
+     8.41,
      "Isaiah,"
     ],
     [
-     8.762,
-     9.102,
+     8.442,
+     8.861,
      "told"
     ],
     [
-     9.124,
-     9.282,
+     8.887,
+     9.082,
      "the"
     ],
     [
-     9.292,
-     9.633,
+     9.094,
+     9.513,
      "people"
     ],
     [
-     9.654,
-     9.873,
+     9.539,
+     9.808,
      "more."
     ],
     [
-     10.52,
-     10.67,
+     10.205,
+     10.365,
      "The"
     ],
     [
-     10.68,
-     11.06,
+     10.376,
+     10.782,
      "Savior"
     ],
     [
-     11.084,
-     11.291,
+     10.808,
+     11.03,
      "will"
     ],
     [
-     11.305,
-     11.454,
+     11.044,
+     11.204,
      "be"
     ],
     [
-     11.464,
-     11.729,
+     11.214,
+     11.498,
      "born"
     ],
     [
-     11.746,
-     11.895,
+     11.516,
+     11.676,
      "in"
     ],
     [
-     11.905,
-     12.4,
+     11.686,
+     12.216,
      "Bethlehem."
     ],
     [
-     12.949,
-     13.07,
+     12.771,
+     12.914,
      "A"
     ],
     [
-     13.077,
-     13.384,
+     12.924,
+     13.287,
      "virgin"
     ],
     [
-     13.404,
-     13.571,
+     13.311,
+     13.509,
      "will"
     ],
     [
-     13.582,
-     13.703,
+     13.522,
+     13.665,
      "be"
     ],
     [
-     13.711,
-     13.878,
+     13.674,
+     13.872,
      "his"
     ],
     [
-     13.889,
-     14.103,
+     13.885,
+     14.139,
      "mother."
     ],
     [
-     14.739,
-     14.92,
+     14.931,
+     15.124,
      "He"
     ],
     [
-     14.931,
-     15.182,
+     15.137,
+     15.404,
      "will"
     ],
     [
-     15.198,
-     15.379,
+     15.422,
+     15.615,
      "be"
     ],
     [
-     15.39,
-     15.71,
+     15.627,
+     15.97,
      "called"
     ],
     [
-     15.731,
-     16.19,
+     15.991,
+     16.482,
      "Emmanuel,"
     ],
     [
-     16.219,
-     16.539,
+     16.737,
+     17.02,
      "which"
     ],
     [
-     16.56,
-     16.88,
+     17.038,
+     17.321,
      "means"
     ],
     [
-     16.9,
-     17.15,
+     17.339,
+     17.56,
      "God"
     ],
     [
-     17.166,
-     17.347,
+     17.574,
+     17.734,
      "is"
     ],
     [
-     17.359,
-     17.609,
+     17.744,
+     17.966,
      "with"
     ],
     [
-     17.625,
-     17.806,
+     17.98,
+     18.14,
      "us."
     ]
    ],
-   "dur": 18.48
+   "dur": 18.86
   },
   "town": {
    "text": "Where did the prophets say the Savior would be born? Egypt, Rome, or Bethlehem?",

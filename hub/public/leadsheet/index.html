@@ -50,9 +50,9 @@
     let wide = innerWidth >= 700; // the staff has 3 bars to a line on wide screens, 2 on phones
     addEventListener("resize", () => { if (data && (innerWidth >= 700) !== wide) { wide = innerWidth >= 700; draw(); } });
     try {
-      const r = await fetch(`/api/leadsheet?id=${encodeURIComponent(id ?? "")}`);
-      if (!r.ok) throw new Error();
-      data = await r.json();
+      if (id === "draft") data = JSON.parse(localStorage.getItem("angelio:sheet-preview")); // the song open in the Song Maker
+      const r = data ? null : await fetch(`/api/leadsheet?id=${encodeURIComponent(id ?? "")}`);
+      if (r) { if (!r.ok) throw new Error(); data = await r.json(); }
       await document.fonts.ready;
       draw();
     } catch { el.innerHTML = `<p class="msg">This song doesn't have a lead sheet yet.</p>`; }

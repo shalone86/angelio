@@ -147,3 +147,34 @@ test("angelio.org/songs opens the Song Maker, and it can be put on a phone or co
   assert.equal(m.start_url, "/studio/songs/");
   for (const i of [...m.icons.map((x) => x.src), "apple-touch-icon.png"]) assert.ok(fs.existsSync(new URL(i, dir)), i);
 });
+
+test("chords: guessed from the tune, kept through edits and saving, moved to the song's key", () => {
+  const l = M.suggestChords(line("all", [[0], [2], [4], [2], [3], [5], [3], [3], [4], [4], [1], [1], [0, 4]], "a b c d e f g h i j k l m"));
+  assert.deepEqual(l.notes.map((n) => n.c ?? ""), ["C", "", "", "", "F", "", "", "", "G", "", "", "", "C"]);
+  assert.deepEqual(M.again(l, "tune").notes.filter((n) => n.c).length, 4, "new words keep the chords");
+  assert.equal(M.layTaps(l, l.notes.map(({ d }) => ({ d, b: 2, s: "" }))).notes[4].c, "F", "played again in time: still there");
+  const doc = M.cleanSongs({ songs: [song({ key: "G", beats: 3, parts: [{ id: "c", name: "Chorus", lines: [{ who: "all", notes: [{ d: 0, b: 1, s: "a", c: "C" }, { d: 1, b: 1, s: "b", c: "<b>" }] }] }] })] });
+  assert.equal(doc.songs[0].key, "G"); assert.equal(doc.songs[0].beats, 3);
+  assert.deepEqual(doc.songs[0].parts[0].lines[0].notes.map((n) => n.c), ["C", undefined]);
+  for (const k of M.KEYS) for (const c of M.CHORDS) assert.equal(M.chordFrom(M.chordIn(c, k), k), c, `${c} in ${k}`);
+  assert.equal(M.chordIn("G", "D"), "A"); assert.equal(M.chordIn("F", "F"), "Bb"); assert.equal(M.chordIn("F/A", "G"), "C/E");
+});
+
+test("the lead sheet: words, chords and notes line up in the key; an echo is written once; a repeat is named", async () => {
+  const s = song({ key: "D", parts: [
+    { id: "c", name: "Chorus", lines: [{ who: "echo", notes: [{ d: 4, b: 1, s: "Je-", c: "C" }, { d: 4, b: 1, s: "sus" }, { d: 5, b: 1, s: "_", c: "F" }, { d: null, b: 1, s: "_" }] }] },
+    { id: "v", name: "Verse", lines: [line("all", [[0], [1], [2, 2]], "loves you so")] }, { id: "r", repeat: "c" }] });
+  const sheet = M.toLeadSheet(s), [ch, v, rep] = sheet.sheet.sections;
+  assert.deepEqual([ch.name, v.name, rep.name, rep.repeat], ["Chorus", "Verse", "Chorus", true]);
+  assert.equal(ch.lines[0].text, "Jesus"); assert.equal(ch.lines[0].note, "echo");
+  assert.deepEqual(ch.lines[0].chords.map((c) => c.chord), ["D", "G"]);
+  const mel = sheet.melodies.Chorus;
+  assert.deepEqual(mel.map(([p]) => (p - 2) % 12), [7, 7, 9]); assert.deepEqual(mel.map(([, t]) => t), [0, 4, 8]);
+  const { melodyAbc } = await import("../public/js/leadsheet.js");
+  const abc = melodyAbc(mel, ch.lines, { key: "D" });
+  assert.equal(abc.notes, abc.syllables); assert.match(abc.abc, /"D"/); assert.match(abc.abc, /"G"/); assert.match(abc.abc, /w: Je-sus _/);
+  const env = { WATCH_MEDIA: { get: async () => ({ json: async () => ({ songs: [s, song({ id: "song-d", live: false })] }) }) }, CODES: { get: async () => null } };
+  const get = (id) => worker.fetch(new Request(`https://angelio.org/api/leadsheet?id=${id}`), env);
+  assert.equal((await (await get(s.id)).json()).key, "D");
+  assert.equal((await get("song-d")).status, 404, "a draft stays private");
+});
