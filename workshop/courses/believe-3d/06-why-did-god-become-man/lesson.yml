@@ -10,7 +10,7 @@ number: 6
 excerpt: >-
   The Son of God became a real man, Jesus. Why? To save us, to show us God's love, to show us how to live, and to make us God's children. For kids.
 watch_id: why-did-god-become-man
-kits: [believe, christmas, places-bible, places-world, latin, the-cross, east, town, places, risen, life-of-jesus, how-we-live]
+kits: [believe, christmas, places-bible, places-world, latin, the-cross, east, town, places, risen, life-of-jesus, how-we-live, fine-places]
 kicker: What We Believe · Lesson 6
 voice:
   speaker: "qwen:own-f"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
@@ -67,7 +67,7 @@ stage:
         mother: { body: woman, figure: manna-idle, mark: walk-4, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
     teach:
       # Jesus teaching the crowd on the hillside
-      set: beatitude-hill   # the detailed hillside
+      set: beatitude-land   # the detailed hillside, with hills and a village beyond (his note, Dec 27)
       cast:
         jesus-t: { body: man-beard, figure: jesus-teach, mark: jesus, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
         c1:  { body: man-beard, figure: manna-father-idle, mark: c1, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b08a5a" } }

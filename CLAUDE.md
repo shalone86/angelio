@@ -84,7 +84,8 @@
   (`docs/wip/sing-shelf.md`).
 
 - **Song Maker** (Dec 26, 2026, his ask: write songs on his phone that are sing-alongs by themselves): angelio.org/songs, installable
-  (`hub/public/studio/songs/`; rules in `hub/public/js/song-maker.js`). A song may use 8 notes at most (5 to start). Songs live only in the
+  (`hub/public/studio/songs/`; rules in `hub/public/js/song-maker.js`). A song may use 8 notes at most (5 to start). 🎸 Chords go on notes (kept in C, shown in the song's key) and
+  📄 Lead sheet prints words, chords and staff through the site's own lead sheet page (`toLeadSheet` → `hub/public/js/leadsheet.js`). Songs live only in the
   Studio (`content/songs/songs.json`, nightly copy `backup/songs.json`); the ones on the site come from `/api/songs` into Bell Tower's Songbook
   (`songs.js`) and Watch & Sing (`own-songs.js`), and win over a coded hymn with the same id. Never write his words.
 
