@@ -9,7 +9,7 @@ number: 10
 excerpt: >-
   Forty days after Easter, Jesus blessed his friends and went up into heaven. He is getting a place ready for us, and he is still with us! For kids.
 watch_id: what-is-the-ascension
-kits: [believe, christmas, places-bible, places-world, east, latin, town, advent, places, the-cross, risen, ascension, after-christmas, life-of-jesus, how-we-live, heaven-home, fine-places]
+kits: [believe, christmas, places-bible, places-world, east, latin, town, advent, places, the-cross, risen, ascension, pentecost, after-christmas, life-of-jesus, how-we-live, heaven-home, fine-places, sacraments]
 kicker: What We Believe · Lesson 10
 voice:
   speaker: "qwen:own-f"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
@@ -57,7 +57,7 @@ stage:
     olives:
       set: mount-of-olives
       cast:
-        jesus-h: { body: man-beard, mark: jesus, figure: jesus-risen-orans, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        jesus-h: { body: man-beard, mark: jesus, figure: jesus-risen-orans, poses: { bless: jesus-risen-bless }, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
         mary-h: { body: woman, figure: mary-idle, mark: r3, poses: { kneel: mary-pray }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
         peter-h: { body: man, figure: peter-fisherman-idle, mark: l1, pose: pray-standing, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
         john-h: { body: man, figure: john-fisherman-idle, mark: r1, pose: pray-standing, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
@@ -93,6 +93,15 @@ stage:
         girl-e: { body: child-girl, figure: child-girl-idle, mark: row2-d, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#f0b632", shoes: "#2a2020" } }
         boy-e: { body: child, figure: child-idle, mark: row2-c, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#e8574a", shoes: "#3a2a20" } }
         woman-e: { body: woman, figure: woman-idle, mark: row2-a, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#a83a4a", belt: "#2a2020", shoes: "#2a2020" } }
+    communion:   # Holy Communion, from lesson 15 of How We Celebrate
+      set: communion-east
+      cast:
+        priest-c: { body: man-beard, figure: east-priest-phelonion-idle, recolor: { "#000011": "#4a3020", "#ffff33": "#d4a436" }, mark: priest-c, pose: hold-close, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060", chasuble: "#4f9a48" } }
+        ma-c: { body: woman, figure: woman-idle, mark: receiver, pose: hold-out, recolor: { "#3399cc": "#c89060" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        c1: { body: child-girl, figure: child-girl-idle, mark: next-1, pose: arms-crossed, recolor: { "#3399cc": "#c89060" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#f0b632", shoes: "#3a2a20" } }
+        c2: { body: man, figure: old-man-idle, mark: next-2, pose: arms-crossed, recolor: { "#3399cc": "#c89060" }, look: { eyes: "#2a1a10", skin: "#c89060", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        c3: { body: man-beard, figure: man-beard-idle, mark: next-3, pose: arms-crossed, recolor: { "#3399cc": "#7a4a2a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        c4: { body: woman, figure: old-woman-idle, mark: next-4, recolor: { "#3399cc": "#e2b888" }, look: { eyes: "#2a1a10", skin: "#e2b888", dress: "#5a4a7a", belt: "#3a2a4a", shoes: "#3a2a20" } }
 
 sections:
   - id: title
@@ -156,6 +165,7 @@ sections:
       he is God.
     cues:
       - { at: 0, camera: bless, mary-h: pray }
+      - { at: and blessed his, jesus-h: bless }
       - { at: he went up, camera: up, light: ascend.rise, peter-h: { pose: pray-standing, head: up }, john-h: { pose: pray-standing, head: up }, andrew-h: { pose: pray-standing, head: up }, james-h: { pose: pray-standing, head: up }, philip-h: { pose: pray-standing, head: up }, bart-h: { pose: pray-standing, head: up }, matthew-h: { pose: pray-standing, head: up }, thomas-h: { pose: pray-standing, head: up }, james-2-h: { pose: pray-standing, head: up }, jude-h: { pose: pray-standing, head: up }, simon-h: { pose: pray-standing, head: up }, mary-h: { pose: pray, head: up } }
       - { at: until a cloud, light: ascend.cloud }
       - { at: We call this, hide: jesus-h, light: ascend.glory }
@@ -228,7 +238,7 @@ sections:
       himself to us in Holy Communion.
     cues:
       - { at: And he is not, go: east, camera: liturgy, light: church.candles }
-      - { at: And at Mass, camera: tetrapod }
+      - { at: And at Mass, go: communion, camera: communion-ask, holds: { chalice: priest-c, baby: ma-c } }
 
   - id: why
     say: "What is Jesus doing for us in heaven? Nothing at all, getting a place ready for us, or forgetting about us?"
