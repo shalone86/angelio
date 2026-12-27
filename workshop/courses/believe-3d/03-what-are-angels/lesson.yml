@@ -14,7 +14,7 @@ kits: [believe, after-christmas, places-bible, places-world]
 kicker: What We Believe · Lesson 3
 voice:
   speaker: "qwen:own-f"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
-  respell: { Raphael: Rah-fah-el }   # "rah-fah-EL" (his word, Dec 27, 2026); the plain spelling came out "RAF-ee-el"
+  respell: { Raphael: Rahfaell }   # "rah-fah-EL" (his word, Dec 27, 2026); plain came out "RAF-ee-el", with dashes there was a gap before the end
 music:
   song: holy-god
   volume: 0.08

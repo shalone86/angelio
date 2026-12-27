@@ -13,7 +13,7 @@ watch_id: what-is-the-church
 kits: [believe, places-bible, places-world, east, latin, the-cross, town, risen, the-church]
 kicker: What We Believe · Lesson 12
 voice:
-  speaker: "qwen:own-b"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
+  speaker: "qwen:own-f"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
 music:
   song: holy-god
   volume: 0.08
@@ -121,6 +121,7 @@ stage:
         n8: { body: woman, figure: woman-idle, mark: row2-d, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#a83a4a", belt: "#3a2820", shoes: "#2e2420" } }
     family:
       set: family
+      food: [supper-corn, supper-tacos, supper-tomato-soup, supper-fruit-bowl, supper-braided-bread, supper-strawberry-cake]   # the newer dinner dishes (his note, Dec 27)
       cast:
         dad-m: { body: man-beard, figure: man-beard-idle, mark: dad, pose: pray-standing, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", shirt: "#4f9a48", belt: "#3a2820", shoes: "#2e2420" } }
         mom-m: { body: woman, figure: woman-idle, mark: mom, pose: pray-standing, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#d8803a", belt: "#3a2820", shoes: "#2e2420" } }

@@ -919,147 +919,147 @@
   },
   "who": {
    "text": "Which angel brought God's message to the Virgin Mary? Michael, Gabriel, or Raphael?",
-   "key": "qwen:own-f|1.0|Which angel brought God's message to the Virgin Mary? Michael, Gabriel, or Raphael?|{\"Raphael\": \"Rah-fah-el\"}",
+   "key": "qwen:own-f|1.0|Which angel brought God's message to the Virgin Mary? Michael, Gabriel, or Raphael?|{\"Raphael\": \"Rahfaell\"}",
    "words": [
     [
-     0.251,
-     0.528,
+     0.409,
+     0.699,
      "Which"
     ],
     [
-     0.545,
-     1.003,
+     0.718,
+     1.197,
      "angel"
     ],
     [
-     1.032,
-     1.309,
+     1.228,
+     1.518,
      "brought"
     ],
     [
-     1.327,
-     1.604,
+     1.536,
+     1.827,
      "God's"
     ],
     [
-     1.621,
-     2.019,
+     1.845,
+     2.261,
      "message"
     ],
     [
-     2.044,
-     2.201,
+     2.288,
+     2.452,
      "to"
     ],
     [
-     2.211,
-     2.367,
+     2.462,
+     2.626,
      "the"
     ],
     [
-     2.377,
-     2.774,
+     2.637,
+     3.053,
      "Virgin"
     ],
     [
-     2.8,
-     3.077,
+     3.08,
+     3.37,
      "Mary?"
     ],
     [
-     3.72,
-     4.206,
+     3.844,
+     4.873,
      "Michael,"
     ],
     [
-     4.237,
-     4.796,
+     5.053,
+     5.417,
      "Gabriel,"
     ],
     [
-     4.832,
-     5.023,
+     5.54,
+     5.599,
      "or"
     ],
     [
-     5.035,
-     5.595,
+     5.603,
+     5.775,
      "Raphael?"
     ]
    ],
-   "dur": 5.96
+   "dur": 6.2
   },
   "who-recap": {
    "text": "Which angel brought God's message to the Virgin Mary? Michael, Gabriel, or Raphael?",
-   "key": "qwen:own-f|1.0|Which angel brought God's message to the Virgin Mary? Michael, Gabriel, or Raphael?|{\"Raphael\": \"Rah-fah-el\"}",
+   "key": "qwen:own-f|1.0|Which angel brought God's message to the Virgin Mary? Michael, Gabriel, or Raphael?|{\"Raphael\": \"Rahfaell\"}",
    "words": [
     [
-     0.251,
-     0.528,
+     0.409,
+     0.699,
      "Which"
     ],
     [
-     0.545,
-     1.003,
+     0.718,
+     1.197,
      "angel"
     ],
     [
-     1.032,
-     1.309,
+     1.228,
+     1.518,
      "brought"
     ],
     [
-     1.327,
-     1.604,
+     1.536,
+     1.827,
      "God's"
     ],
     [
-     1.621,
-     2.019,
+     1.845,
+     2.261,
      "message"
     ],
     [
-     2.044,
-     2.201,
+     2.288,
+     2.452,
      "to"
     ],
     [
-     2.211,
-     2.367,
+     2.462,
+     2.626,
      "the"
     ],
     [
-     2.377,
-     2.774,
+     2.637,
+     3.053,
      "Virgin"
     ],
     [
-     2.8,
-     3.077,
+     3.08,
+     3.37,
      "Mary?"
     ],
     [
-     3.72,
-     4.206,
+     3.844,
+     4.873,
      "Michael,"
     ],
     [
-     4.237,
-     4.796,
+     5.053,
+     5.417,
      "Gabriel,"
     ],
     [
-     4.832,
-     5.023,
+     5.54,
+     5.599,
      "or"
     ],
     [
-     5.035,
-     5.595,
+     5.603,
+     5.775,
      "Raphael?"
     ]
    ],
-   "dur": 5.96
+   "dur": 6.2
   },
   "lead-3": {
    "text": "Gabriel! But the angels' favorite thing to do is to praise God. The Catechism says",

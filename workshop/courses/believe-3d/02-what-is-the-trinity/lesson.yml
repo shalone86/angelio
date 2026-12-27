@@ -9,7 +9,7 @@ course: believe-3d
 number: 2
 excerpt: >-
   One God in three Persons: the Father, the Son, and the Holy Spirit, shown at Jesus' baptism and at ours. For kids.
-kits: [believe, latin]
+kits: [believe, latin, town]
 kicker: What We Believe · Lesson 2
 voice:                        # Cloudflare's Aura-2 voice, as on the website (his pick, Dec 16: Arcas for men, Helena for women)
   speaker: "qwen:own-f"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
@@ -49,6 +49,7 @@ stage:
         dad-font: { body: man-beard, figure: host-dad-idle, mark: dad, look: { hair: "#0e0c0d", eyes: "#120d0b", skin: "#94694e" } }
     family:
       set: family
+      food: [supper-roast-chicken, supper-corn, supper-varenyky, supper-fruit-bowl, supper-braided-bread, supper-berry-pie]   # his note, Dec 27: the newer dinner dishes
       table: 2.4   # his note, Dec 19: a big family, different in every video. Here: Mom, Dad, five kids (one a teen) and Grandpa
       cast:
         dad-home: { body: man-beard, figure: host-dad-idle, mark: dad-seat, look: { hair: "#0e0c0d", eyes: "#120d0b", skin: "#94694e" }, pose: sit }
