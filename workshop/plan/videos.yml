@@ -474,15 +474,15 @@ videos:
   - {id: history-martin-and-rose, title: "Saint Martin de Porres and Saint Rose of Lima", course: history, era: missions, status: done, lesson: history-missions-3d/04-saint-martin-de-porres-and-saint-rose-of-lima, note: "Approved by the owner Dec 26, 2026"}
   - {id: history-kateri, title: "Saint Kateri Tekakwitha", course: history, era: missions, status: done, lesson: history-missions-3d/05-saint-kateri-tekakwitha, note: "Approved by the owner Dec 26, 2026"}
   # · Modern ·
-  - {id: history-therese, title: "Saint Thérèse", course: history, era: modern, status: todo}
-  - {id: history-lourdes-and-fatima, title: "Lourdes and Fátima", course: history, era: modern, status: todo}
+  - {id: history-therese, title: "Saint Thérèse", course: history, era: modern, status: done, lesson: history-modern-3d/01-saint-therese-and-the-little-way, note: "Approved by the owner Dec 26, 2026"}
+  - {id: history-lourdes-and-fatima, title: "Lourdes and Fátima", course: history, era: modern, status: done, lesson: history-modern-3d/02-lourdes-and-fatima, note: "Approved by the owner Dec 26, 2026"}
   - id: the-story-of-blessed-stepinac
     title: "Martyrs Under Communism"
     course: history
     era: modern
-    status: todo
-    replaces: [the-story-of-blessed-stepinac]
-    note: "Blessed Stepinac and the Greek Catholic martyrs"
+    status: done
+    lesson: history-modern-3d/03-martyrs-under-communism
+    note: "Blessed Stepinac and the Greek Catholic martyrs. Approved by the owner Dec 26, 2026; the old video stays in Classic Videos"
     voxels:
       characters:
         - {slug: bl-stepinac-idle, label: Blessed Aloysius Stepinac, note: "Red cardinal / archbishop cassock and biretta, courageous shepherd"}

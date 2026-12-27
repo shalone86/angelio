@@ -6,7 +6,7 @@
 |---|---|---|
 | 1 ✅ live (Dec 26) | Remote arrows and OK work in Which Way, Lord? and in the 3D lessons (on the site, so keyboards get it too) | a whole life and a whole lesson can be played with only arrows, OK and Back |
 | 2 ⏳ round two (speed-up live Dec 26, Watch v220) | Try both on his Fire TV. Round one (Dec 26): slow to start, very low frame rate; picking answers was easy, he wants left and right only | he says the 3D runs smoothly |
-| 3 | Fire TV app around the site, in Amazon's app store (he asked: families must not need Silk instructions). To look up: the developer account's cost, the rules for children's apps | it opens from his TV's home screen |
+| 3 ⏳ built, waiting for his upload | Fire TV app around the site, in Amazon's app store (he asked: families must not need Silk instructions).  Below | it opens from his TV's home screen |
 | 4 | Roku: **one** lesson made into video clips that stop at each question | he plays it on his Roku |
 | 5 | Roku: the rest of the lessons, then the game | |
 
@@ -35,6 +35,30 @@ Try it on any computer: add `?tv=1` to the address (`?tv=0` turns it off), then 
 | Can it run angelio.org's lessons as they are? | Not that we found: apps are written in Roku's own language (BrightScript, SceneGraph) | Amazon supports web apps; its docs say 3D (WebGL) works on Fire TV but not on the Stick: test it |
 | Lessons | Each made into video clips: play, stop at a question, pick with the remote, play the answer | The same lessons, if the 3D runs well |
 | Work | A second app to build and look after | A wrapper, plus remote arrows moving the highlight (`kit/gamepad.js` already does it for controllers) |
+
+## The Fire TV app (started Dec 26, 2026)
+
+`tv/firetv/`: one full-screen page that opens angelio.org/watch/, with no address bar and no pointer. Build: `tv/firetv/build.sh` (needs Java and an Android SDK). Pictures: `node tools/firetv-pictures.mjs`.
+
+| It does | It doesn't |
+|---|---|
+| Arrows and OK go straight to the site; the play button plays and pauses | Work without internet (a "No internet, press OK" page shows) |
+| Back goes back; on the first page it closes the app | Open any other website |
+| The Home button stops the voice and music | Need an update when the site changes |
+
+**Onto his TV, no hidden menus** (Amazon's docs, read Dec 26): a free developer account; I give him the app file and the words to paste; he adds himself as a tester (Live App Testing); on the TV he installs Amazon's free **Appstore Beta Hub** and picks Angelio. It may take up to a day to show up (a 2023 staff post).
+
+**Tried on an Android 11 pretend TV (Dec 27):** arrows, OK, play/pause, Back, Home, closing from the first page, the no-internet page. Not tried: the real site and 3D speed inside the app (no internet there); his TV will show it.
+
+**Status:** he has the developer account. **Next step:** he uploads `out/angelio-firetv.apk` to Live App Testing (words: `tv/firetv/store/listing.md`), then tries it on his TV.
+
+| For the store | Known |
+|---|---|
+| Account | Free. A photo of his ID may be asked for. Bank and tax only for apps that earn money |
+| Review | About 3 to 5 days |
+| Pictures | 1280x720 icon, 512 and 114 icons (made: `tv/firetv/store/`), 3 to 10 screenshots 1920x1080, a 1920x1080 background |
+| Rating | A questionnaire. Privacy page: angelio.org/privacy.html |
+| **Watch out** | "We expect apps to provide users with an experience that goes beyond a simple website": the store words should say it is made for the remote and has 3D lessons that ask questions |
 
 - Fire TV (Amazon's docs, read Dec 26, 2026): an app can simply open angelio.org (https). The remote sends Enter and arrow keys; Back is key code 4 (older, Android) or 27 (newer, Vega). Home and Menu can't be used.
   Trying it needs no store: Amazon's free "Web App Tester" app on his own TV. **Doubt:** "WebGL is supported on Fire TV, but not supported on the Fire TV stick", so a Stick may need the video-clip way, like Roku.

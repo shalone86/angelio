@@ -367,7 +367,7 @@
     };
   };
 
-  // ───────── away scene: a kid's day. A bedroom (morning, then night with part day.night) and a schoolyard ─────────
+  // ───────── away scene: a kid's day: a bedroom (morning, then night with part day.night) ─────────
   SETS.day = function (THREE, scene, opts = {}) {
     scene.background = new THREE.Color("#bfe0f7");
     const box = boxer(THREE, scene);
@@ -413,19 +413,6 @@
     [["#e8574a", 0.02, 0.44], ["#4f9a48", 0.16, 0.44], ["#f0b632", 0.09, 0.57], ["#8a5ac2", 0.5, 0.44]].forEach(([c, x, y]) => box(0.12, 0.12, 0.12, c, x, y + 0.01, -1.9));
     { const flagC = ["#e8574a", "#f0b632", "#4f9a48", "#3a78c2"]; box(2.5, 0.012, 0.012, "#8a5a32", -1.5, 2.38, -2.125, { cast: false });
       for (let k = 0; k < 10; k++) { const f = box(0.15, 0.15, 0.01, flagC[k % 4], -2.6 + k * 0.25, 2.3 - Math.sin((k / 9) * Math.PI) * 0.06, -2.132 + (k % 2) * 0.004, { cast: false }); f.rotation.z = Math.PI / 4; } }
-    // the schoolyard, around x = 40: grass, a brick school with a bell tower and a cross, a tree, a fence
-    const S = 85;
-    box(14, 0.06, 12, "#7cc35a", S, -0.03, -1, { cast: false });
-    box(5.5, 2.4, 1.6, "#c0563f", S, 1.2, -4.2); box(5.7, 0.2, 1.8, "#8a3a2a", S, 2.45, -4.2);
-    box(1.0, 1.2, 1.0, "#c0563f", S, 3.1, -4.2); box(1.2, 0.15, 1.2, "#8a3a2a", S, 3.75, -4.2);
-    box(0.08, 0.6, 0.08, "#f0d060", S, 4.15, -4.2); box(0.32, 0.08, 0.08, "#f0d060", S, 4.25, -4.2);
-    box(0.4, 0.3, 0.3, "#f0b632", S, 3.1, -3.65);
-    box(0.8, 1.3, 0.05, "#6e4526", S, 0.65, -3.38);
-    for (const x of [-2, -1.1, 1.1, 2]) box(0.55, 0.55, 0.05, "#bfe3fb", S + x, 1.5, -3.38, { cast: false });
-    box(0.25, 1.4, 0.25, "#7a4b28", S - 4, 0.7, -2);
-    const leaves = new Vox(); for (let x = -6; x <= 6; x++) for (let y = -5; y <= 5; y++) for (let z = -6; z <= 6; z++) if (x * x / 36 + y * y / 25 + z * z / 36 <= 1) leaves.set(x, y, z, (x + y + z) % 3 ? "#3f8a36" : "#58a84a");
-    const leavesM = leaves.mesh(THREE, 0.15); leavesM.position.set(S - 4, 2.1, -2); scene.add(leavesM);
-    for (let i = -6; i <= 6; i++) box(0.08, 0.6, 0.08, "#ffffff", S + i, 0.3, 2.5); box(12.2, 0.06, 0.05, "#ffffff", S, 0.5, 2.5);
     // daylight, and at night only the lamp and the moon
     const hemi = new THREE.HemisphereLight("#ffffff", "#c9a67a", 0.8); scene.add(hemi);
     const sun = new THREE.DirectionalLight("#fff1d6", 0.6); sun.position.set(3, 5, 3); scene.add(sun);
@@ -435,13 +422,9 @@
       marks: {
         bedside: { pos: [-0.6, 0, -0.3], face: 0.35 },
         bed: { pos: [-1.6, 0.45, -1.42], face: 0 },   // his head on the pillow
-        "school-a": { pos: [S - 0.6, 0, -1.6], face: 0.2 },
-        "school-b": { pos: [S + 0.5, 0, -1.3], face: -0.3 },
-        "school-c": { pos: [S + 1.5, 0, -1.9], face: -0.5 },
       },
       shots: {
         morning: { pos: [0.6, 1.35, 2.3], look: [-0.8, 0.75, -1.2] },
-        school: { pos: [S + 0.3, 1.75, 4.7], look: [S, 1.65, -2.6] },
         night: { pos: [0.9, 2.2, 0.6], look: [-1.5, 0.55, -1.35] },
       },
       solids: [[0.25, -1.9, 0.84, 0.44, 0.6], [2.25, -1.98, 0.82, 0.32, 1.0]],

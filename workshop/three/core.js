@@ -371,8 +371,11 @@
   // Silk (his ask, Dec 26, 2026: Francis's rich clothes, "maybe like holographic"): cloth in one of these colors shimmers, and
   // colors slide over it like the holographic cards. 2 and up in the same block attribute. Nothing else may use these colors.
   const SILKS = { "#c02c4a": 3, "#6a35b0": 3, "#1f7fa8": 3, "#e6b03a": 2.7 };
+  // Cloth of light (his note, Dec 26, 2026: "the lady's clothes should be shimmering just like her halo"): the halo's gold band slides over white
+  // or blue cloth in one of these colors, which shines by itself. For Our Lady when she appears, and only then. 4 in the same block attribute.
+  const LIGHT_CLOTH = { "#fefaef": 4, "#f8f3e5": 4, "#f3ecda": 4, "#4a8bdb": 4 };
   const CLOCK = { value: 0 };                                                               // the idle time, for silk and clouds
-  const shineOf = (c) => { const k = String(c).toLowerCase().slice(0, 7); return METALS[k] || SILKS[k] || 0; };
+  const shineOf = (c) => { const k = String(c).toLowerCase().slice(0, 7); return METALS[k] || SILKS[k] || LIGHT_CLOTH[k] || 0; };
   function metalMat(THREE, params) {
     const mat = new THREE.MeshLambertMaterial(params);
     mat.onBeforeCompile = (sh) => {
@@ -385,7 +388,15 @@
         #endif
         vMetalP = (modelMatrix * metalP).xyz;`);
       sh.fragmentShader = "uniform float silkT;\nvarying vec4 vMetal;\nvarying vec3 vMetalN;\nvarying vec3 vMetalP;\n" + sh.fragmentShader.replace("#include <tonemapping_fragment>", `
-        if (vMetal.x > 1.5) {
+        if (vMetal.x > 3.5) {
+          vec3 mN = normalize(vMetalN), mV = normalize(cameraPosition - vMetalP), mC = diffuseColor.rgb, mLit = gl_FragColor.rgb;
+          float mShade = clamp(dot(mLit, vec3(0.34)) / dot(max(mC, vec3(0.02)), vec3(0.34)), 0.0, 1.1);
+          float mE = (vMetalP.x + vMetalP.y * 0.7) * 5.2 + (mN.x * 1.45 + mN.y * 1.15 + (mV.x + mV.y) * 0.35) * 0.5 + silkT * 1.1;
+          float mS = pow(max(0.0, cos(mE)), 10.0), mB = pow(max(0.0, cos(mE + 0.95)), 5.0), mW = smoothstep(0.35, 0.75, mC.r);   // white cloth takes the halo's gold beside the bright band; blue stays blue
+          float mSpark = pow(max(0.0, sin(silkT * 1.5 + vMetal.w * 21.0)), 24.0) * step(0.0, vMetal.z);
+          vec3 mOut = mix(mC * mix(0.72, 0.94, mShade), mix(mC * 1.25, vec3(1.0, 0.79, 0.2), mW), mB * 0.85);
+          gl_FragColor.rgb = mix(mOut, vec3(1.0, 0.985, 0.9), clamp(mS * mix(0.55, 1.0, mW) + mSpark * 0.5, 0.0, 1.0));
+        } else if (vMetal.x > 1.5) {
           vec3 mN = normalize(normalize(vMetalN) + vMetal.yzw * 0.1), mV = normalize(cameraPosition - vMetalP);
           float mA = 1.0 - max(dot(mN, mV), 0.0), mE = dot(vMetalP, vec3(1.9, 2.6, 1.2)) + mA * 1.6 + silkT * 0.22 + vMetal.y * 0.09;
           vec3 mC = max(diffuseColor.rgb, vec3(0.02)), mLit = gl_FragColor.rgb;
@@ -424,6 +435,14 @@
     mesh.geometry = mesh.geometry.clone(); mesh.geometry.setAttribute("metal", new THREE.InstancedBufferAttribute(a, 4));
     mesh.material = metalMat(THREE, { color: 0xffffff, ...params });
     return mesh;
+  }
+
+  /** Her veil is drawn as one skin, like hair: where it is cloth of light, it shimmers too. */
+  function lightVeil(THREE, geo) {
+    const c = geo.attributes.color, L = Object.keys(LIGHT_CLOTH).map((h) => new THREE.Color(h)), a = new Float32Array(c.count * 4); let any = false;
+    for (let i = 0; i < c.count; i++) if (L.some((q) => Math.abs(q.r - c.getX(i)) + Math.abs(q.g - c.getY(i)) + Math.abs(q.b - c.getZ(i)) < 0.002)) { any = true; a[i * 4] = 4; for (let k = 1; k < 4; k++) a[i * 4 + k] = hash(i >> 2, k, 7) * 2 - 1; }
+    if (!any) return null;
+    geo.setAttribute("metal", new THREE.BufferAttribute(a, 4)); return metalMat(THREE, { color: 0xffffff, vertexColors: true });
   }
 
   // ───────── clouds float across, in every lesson (his note, Dec 26, 2026) ─────────
@@ -623,7 +642,7 @@
     let by = /[?&]tv=([01])/.exec(location.search)?.[1]; try { by ??= sessionStorage.getItem("angelio-tv")?.slice(-1); } catch { /* private mode */ }
     if (by) return by === "1";
     const ua = navigator.userAgent || "";
-    return /\bAFT[A-Z0-9]+\b|SMART-TV|SmartTV|Tizen.*TV|Web0S|BRAVIA|CrKey|Google ?TV|Android TV/.test(ua) || (/\bSilk\//.test(ua) && !(navigator.maxTouchPoints ?? 1));
+    return /\bAFT[A-Z0-9]+\b|SMART-TV|SmartTV|Tizen.*TV|Web0S|BRAVIA|CrKey|Google ?TV|Android TV|AngelioTV/.test(ua) || (/\bSilk\//.test(ua) && !(navigator.maxTouchPoints ?? 1));
   }
   /** A TV's chip is far weaker than a phone's (his Fire TV, Dec 26, 2026: "the fps is real slow"), so there the picture has fewer pixels, quick
    *  shadows that are redrawn every few frames, and a steady 30 a second. While it keeps up, the picture gets sharper step by step, up to full
@@ -1856,7 +1875,7 @@
         if (hair.length) {
           // the hair is one skin over head and body: a corner that touches his face or hat stays on it, one below the head
           // follows its turn less and less, so nothing tears between the two
-          const k = skinOf(THREE, hair.map((h) => [h.x, h.y, h.z, (h.head ? split.head : torso)[h.j][3]]), V), sk = new THREE.Mesh(k.geo, opts.angel ? angelMat(THREE) : new THREE.MeshLambertMaterial({ color: 0xffffff }));
+          const k = skinOf(THREE, hair.map((h) => [h.x, h.y, h.z, (h.head ? split.head : torso)[h.j][3]]), V), sk = new THREE.Mesh(k.geo, opts.angel ? angelMat(THREE) : lightVeil(THREE, k.geo) || new THREE.MeshLambertMaterial({ color: 0xffffff }));
           sk.material.vertexColors = true; sk.castShadow = true; sk.receiveShadow = true; sk.frustumCulled = false; mesh.add(sk);
           if (opts.angel) { const d = new THREE.Mesh(k.geo, new THREE.MeshBasicMaterial({ colorWrite: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 4 })); d.frustumCulled = false; d.renderOrder = 1; d.userData.ignoreBounds = true; sk.add(d); }
           const mineHead = new Set(hair.filter((h) => h.head).map((h) => h.j)), pins = new Set(), near = (c, f) => { for (const a of [-0.5, 0.5]) for (const b of [-0.5, 0.5]) for (const d of [-0.5, 0.5]) f(placeKey(c[0] + a, c[1] + b, c[2] + d)); };
@@ -2978,5 +2997,5 @@
     c.restore();
   }
 
-  root.LessonCore = { compile, buildStage, pace, onTv, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, furnish, critters, animal, walkWay, walkAlong, onlyBobs, bobInfo, splitHead, voxFigure, eyeShines, ASH, ASH_V, INK, INK_V, inkSpot, haloLight, hasHalo, HALO, METALS, shineMetal, SICK, healing };
+  root.LessonCore = { compile, buildStage, pace, onTv, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, furnish, critters, animal, walkWay, walkAlong, onlyBobs, bobInfo, splitHead, voxFigure, eyeShines, ASH, ASH_V, INK, INK_V, inkSpot, madeFrame, UP_FRONT, haloLight, hasHalo, HALO, METALS, shineMetal, SICK, healing };
 })(typeof window !== "undefined" ? window : globalThis);
