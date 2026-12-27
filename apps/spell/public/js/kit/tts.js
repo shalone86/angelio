@@ -260,8 +260,8 @@ let clipFor = () => null;
 // Whole lines a real person recorded, found by their exact words: a whole thing to say, or one sentence of it
 // ("Great job!"). Mom and Dad record at angelio.org/admin/sounds; family and friends with their own recording link
 // (angelio.org/voice/; the hub's worker/voices.js). Whose voice reads is the child's pick, shared by every game on
-// angelio.org ("angelio:voice": a voice's id, or "robot"); Dad until somebody picks. A line that person didn't record is read by
-// Dad, else Mom, else the robot. Dad and Mom also read what they never recorded, in copies of their voices made ahead on the Mac
+// angelio.org ("angelio:voice": a voice's id, or "robot"); Mom until somebody picks (the owner, Dec 27: she is the apps' voice, he hosts the videos). A line that person didn't record is read by
+// Mom, else Dad, else the robot. Dad and Mom also read what they never recorded, in copies of their voices made ahead on the Mac
 // (the hub's voices/, tools/main-voice.mjs). The list of voices and recordings comes from the hub (/api/clips); family-only voices come
 // only with the family code (localStorage "angelio:code").
 let lineIndex = null, voiceList = [], copies = {};
@@ -273,7 +273,7 @@ export function lineId(text) {
 }
 const local = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
 /** Whose voice reads the lines: a voice id ("f", "m", "v-…") or "robot". */
-export const chosenVoice = () => { try { return local("angelio:voice") || settings().soundVoice || "m"; } catch { return "m"; } };
+export const chosenVoice = () => { try { return local("angelio:voice") || settings().soundVoice || "f"; } catch { return "f"; } };
 /** Pick whose voice reads, for every game on this site. */
 export function chooseVoice(id) { try { localStorage.setItem("angelio:voice", id); } catch { /* storage blocked */ } }
 const LONE = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
@@ -292,7 +292,7 @@ function lineClip(text) {
   const want = chosenVoice();
   if (want === "robot") return null;
   const id = lineId(text), code = local("angelio:code");
-  for (const set of [...new Set([want, "m", "f"])]) {
+  for (const set of [...new Set([want, "f", "m"])]) {
     const v = lineIndex?.[set]?.[id];
     if (v != null) return `/api/clip?set=${set}&id=${id}&v=${v}${set.startsWith("v-") && code ? `&code=${encodeURIComponent(code)}` : ""}`;
     const copy = copyClip(set, text);
@@ -305,7 +305,7 @@ function lineClip(text) {
 const NAME_ALSO = { a: "ay", e: "ee", i: "eye", o: "oh", r: "ar", u: "yoo" };
 export function nameClips(letters) {
   const want = chosenVoice();
-  for (const set of new Set([want, "m", "f"])) {
+  for (const set of new Set([want, "f", "m"])) {
     if (set.startsWith("v-")) continue; // family friends record lines only
     const ids = letters.map((l) => [`name-${l}`, NAME_ALSO[l]].find((id) => id && lineIndex?.[set]?.[id] != null));
     if (ids.every(Boolean)) return ids.map((id) => `/api/clip?set=${set}&id=${id}&v=${lineIndex[set][id]}`);
@@ -340,7 +340,7 @@ if (typeof fetch !== "undefined" && typeof location !== "undefined" && location.
 }
 /** The people who can read (Mom and Dad, then family and friends who recorded at least one line): [{ id, name, emoji, lines }]. */
 export const familyVoices = () => voicesReady.then(() => voiceList.map((v) => (copies[v.id] ? { ...v, lines: Math.max(v.lines, copies[v.id].ids.size) } : v)).filter((v) => v.lines > 0 || v.id === "f" || v.id === "m"));
-/** Has someone recorded this exact line (in the chosen voice, else Dad's or Mom's)? */
+/** Has someone recorded this exact line (in the chosen voice, else Mom's or Dad's)? */
 export const hasLine = (text) => Boolean(lineClip(text));
 /** A word sounded out part by part: ["ba", "na", "na"] → "ba · na · na". Said with a clear pause between the parts, or
  * as Mom's or Dad's recording of the whole sound-out when there is one (angelio.org/admin/sounds, "Sound-outs"). */
