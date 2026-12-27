@@ -86,8 +86,8 @@ stage:
     cell:
       set: white-cell
       cast:
-        pope-p: { body: man, figure: saint-john-paul-ii-idle, mark: pope, pose: sit, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#f0c69a" } }
-        man-p: { body: man, figure: man-idle, mark: man, pose: sit, eyes: sad, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#c89060", shirt: "#5a7a9a", belt: "#5a3020", shoes: "#5a4030" } }
+        pope-p: { body: man, figure: saint-john-paul-ii-idle, mark: pope, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#f0c69a" } }
+        man-p: { body: man, figure: man-idle, mark: man, eyes: sad, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#c89060", shirt: "#5a7a9a", belt: "#5a3020", shoes: "#5a4030" } }
     train:
       set: darjeeling-train
       cast:

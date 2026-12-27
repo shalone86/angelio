@@ -394,3 +394,9 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - **A council hall is choir dress, not mitres** (The Second Vatican Council, Dec 26): "it looks too cluttered and the pope is the only one not wearing a mitre". Bishops in purple, cardinals in red, Eastern bishops in black, so the pope in white stands out.
 - **"Methodius" needs no respell** (Dec 26): the plain word is said right, as in his own lesson.
 - **With mouths on, the crowd has mouths too** (Dec 26): `crowdAt` draws a small quiet one when the lesson has `stage: { mouths: true }`.
+- **A crowd is alive** (Saint John Paul II, Dec 26): "the big crowds aren't blinking or doing any other idles". `crowdAt` blinks, turns, leans, dips and cheers, one matrix a person (60 fps, 56 with the CPU at a quarter).
+- **People sit ON the seat** (Dec 26): "clipping thru the chairs", "not sitting on the chairs". The mark needs the seat's height: `at(x, z, angle, y)`. If a scene doesn't need chairs, leave them out.
+- **Houses far away are real houses** (Dec 26): "too low voxel". Small blocks, windows with shutters, a door, a tiled roof, a chimney (`cottage` in `modern-mercy.js`).
+- **Check the quotations before sending** (Dec 26): a PDF can't be read by the check; name a web page that has the words.
+- **The host's mouth moves too** (Today, Dec 26): "the narrator mouth isn't moving while he talks". Whoever stands on the mark `host` talks with every word that isn't somebody else's, in questions as well (`storyteller` in `core.js`; `stage: { host: name }` for another).
+- **"You do!" is a command** (Dec 26): respell it `YOU DO`, so it is loud and falls. Coptic: `Koptik` (two words, `Cop tick`, sounded strange).

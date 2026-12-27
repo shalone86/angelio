@@ -12,7 +12,7 @@ kicker: The Modern Church · Lesson 6
 voice:
   speaker: "qwen:history"
   speed: 0.9
-  respell: { Lwanga: Lwahnga, Byzantine: Bizenteen, Coptic: Cop tick, Maronite: Marronite, "2025": twenty twenty five, Uganda: Yougahnda }
+  respell: { Lwanga: Lwahnga, Byzantine: Bizenteen, Coptic: Koptik, Maronite: Marronite, "2025": twenty twenty five, Uganda: Yougahnda, "You do": YOU DO }
   cast:
     jesus: { speaker: "qwen:jesus", speed: 0.9 }
     pope: { speaker: "qwen:saint-andrew", speed: 0.92 }
@@ -210,7 +210,7 @@ sections:
 
   - id: lead-4
     say: >-
-      Before the sun comes up! Now, the Catholic Church is one big family. And in that family there are twenty four Churches! One is the Latin Church, in the West. And twenty three are Eastern Churches, like the Byzantine, and the Coptic, and the Maronite. We sing different songs, and we pray in different ways. But we have one faith, and one Lord, and one pope.
+      Before the sun comes up! Now, the Catholic Church is one big family. And in that family there are twenty four Churches! One is the Latin Church, in the West. And twenty three are Eastern Churches, like the Byzantine Church, and the Coptic Church, and the Maronite Church. We sing different songs, and we pray in different ways. But we have one faith, and one Lord, and one pope.
     cues:
       - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
       - { at: And in that family, go: world, camera: wide }
@@ -262,10 +262,10 @@ sections:
 
   - id: explain-3
     say: >-
-      That means that bad things won't win. Jesus wins! So who comes next in our story? You do! When you pray, and when you're kind, and when you tell a friend about Jesus, you are part of the story, too. And you're never alone. Jesus promised,
+      That means that bad things won't win. Jesus wins! Who comes next in our story? You do! When you pray, and when you're kind, and when you tell a friend about Jesus, you are part of the story, too. And you're never alone. Jesus promised,
     cues:
       - { at: 0, camera: wide, ease: 4, pope-b: hands-up }
-      - { at: So who, go: home, camera: talk, grandpa: think, kid: stand }
+      - { at: Who comes, go: home, camera: talk, grandpa: think, kid: stand }
       - { at: You do, grandpa: point, kid: hands-up }
       - { at: "And you're never", go: hill, camera: wide, jesus-m: bless }
 
