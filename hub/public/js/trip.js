@@ -146,7 +146,7 @@ export function artUrls(art) {
 }
 
 /** Learning apps whose animals read their own lessons. */
-export const HOST_APPS = ["snap", "fractions", "maps", "measure", "doubles", "grammar", "regroup", "write", "letters", "read", "spell"];
+export const HOST_APPS = ["snap", "fractions", "maps", "measure", "doubles", "grammar", "regroup", "write", "letters", "read", "spell", "articulate"];
 /** About how much all of those recordings take, for the page's line (test/trip.test.js keeps it honest). */
 export const HOST_MB = 680;
 /** One app's animals' recordings (apps/<app>/public/js/host-lines.js: { animal: "id id …" } and their version). */

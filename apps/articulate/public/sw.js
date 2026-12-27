@@ -18,7 +18,7 @@ const ASSETS = [
   "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png",
   "css/app.css", "css/looks.css",
   "js/app.js", "js/kids.js", "js/emoji-fallback.js", "js/api.js", "js/audio.js", "js/checkup.js", "js/decks.js", "js/score.js", "js/search.js",
-  "js/sound.js", "js/store.js", "js/jingle.js", "js/gamepad.js", "js/tts.js", "js/wav.js", "js/sentences.js",
+  "js/sound.js", "js/store.js", "js/jingle.js", "js/gamepad.js", "js/tts.js", "js/said.js", "js/host-lines.js", "js/wav.js", "js/sentences.js",
   "js/data/phonemes.js", "js/data/graphemes.js", "js/data/lessons.js",
   "js/data/homophones.js", "js/data/word-sentences.js", "js/data/languages.js", "js/data/l1-focus.js",
   "js/data/dense-sentences.js", "js/data/conversations.js",
@@ -72,6 +72,7 @@ self.addEventListener("fetch", (e) => {
   if (trip) return e.respondWith(trip);
   if (url.origin === location.origin && url.pathname.endsWith("/api/tts")) return e.respondWith(cacheFirst(req));
   if (url.origin === location.origin && url.pathname.includes("/api/")) return; // health etc.: live only
+  if (url.origin === location.origin && url.pathname.includes("/said/")) return e.respondWith(cacheFirst(req)); // a recording's address has its version
   if (/fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)) return e.respondWith(cacheFirst(req));
   if (url.origin === location.origin) e.respondWith(networkFirst(req));
 });

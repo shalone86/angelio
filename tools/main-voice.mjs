@@ -2,6 +2,7 @@
 // Dad's and Mom's copied voices, which read what the hosts don't (home pages, directions, praise, the games): takes the Mac's WAVs
 // (tools/host-voices/record-main.py: <folder>/calm and /excited, each <line id>.wav and lines.json) and makes the site's small files.
 //   node tools/main-voice.mjs m <Dad's folder>     node tools/main-voice.mjs f <Mom's folder>
+// With "articulate" at the end: Articulate's words and sentences, in apps/articulate/public/said and its js/host-lines.js (js/said.js reads it).
 // Writes hub/public/voices/said/<m or f>/<id>.m4a and hub/public/voices/js/host-lines.js (kit/tts.js reads it). A line that isn't in
 // the folder keeps the recording it has. Only these small files are in the repo, never the readings the voices are copied from. Needs ffmpeg.
 import fs from "node:fs";
@@ -11,8 +12,8 @@ import { createHash } from "node:crypto";
 import { promisify } from "node:util";
 import { lineId, lineKey } from "../kit/tts.js";
 
-const run = promisify(execFile), [who, from] = process.argv.slice(2), root = path.join(import.meta.dirname, "../hub/public/voices"), list = path.join(root, "js/host-lines.js");
-if (!/^[fm]$/.test(who ?? "") || !from) { console.error("node tools/main-voice.mjs m|f <folder>"); process.exit(1); }
+const run = promisify(execFile), [who, from, app] = process.argv.slice(2), root = path.join(import.meta.dirname, app ? `../apps/${app}/public` : "../hub/public/voices"), list = path.join(root, "js/host-lines.js");
+if (!/^[fm]$/.test(who ?? "") || !from) { console.error("node tools/main-voice.mjs m|f <folder> [articulate]"); process.exit(1); }
 const CUT = "silenceremove=start_periods=1:start_threshold=-48dB:start_silence=0.03,areverse,silenceremove=start_periods=1:start_threshold=-48dB:start_silence=0.09,areverse";
 // Dad reads close to the microphone, so his bass is turned down a little (he compared four sounds on Dec 27: "A and B are both good"; this is B).
 // TOPS hold the loudest moments down: without them 1 line in 16 went over full scale and could crackle.
@@ -21,7 +22,7 @@ const out = path.join(root, "said", who), ids = new Map();
 for (const mood of ["calm", "excited"]) {
   const dir = path.join(from, mood);
   if (!fs.existsSync(`${dir}/lines.json`)) continue;
-  for (const [id, words] of Object.entries(JSON.parse(fs.readFileSync(`${dir}/lines.json`, "utf8")))) if (fs.existsSync(`${dir}/${id}.wav`)) ids.set(lineId(lineKey(words)), `${dir}/${id}.wav`);
+  for (const [id, words] of Object.entries(JSON.parse(fs.readFileSync(`${dir}/lines.json`, "utf8")))) if (fs.existsSync(`${dir}/${id}.wav`)) ids.set(app ? id : lineId(lineKey(words)), `${dir}/${id}.wav`);
 }
 fs.mkdirSync(out, { recursive: true }); fs.mkdirSync(path.dirname(list), { recursive: true });
 const jobs = [...ids];
