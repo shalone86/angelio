@@ -1385,9 +1385,9 @@
     while (todo.length) { const c = todo.pop(); for (const [a, b, d] of [[1, 0, 0], [-1, 0, 0], [0, -1, 0], [0, 0, -1], [0, 0, 1], [0, -1, -1], [1, -1, 0], [-1, -1, 0]]) { const n = may.get(key(c[0] + a, c[1] + b, c[2] + d)); if (!n || got.has(n)) continue; if (low(n) === low(c)) { got.add(n); todo.push(n); } else if (hem(n) && a === 0 && b === -1 && d === 0) for (let m = n; m && hem(m); m = may.get(key(m[0], m[1] - 1, m[2]))) got.add(m); } }
     return got;
   }
-  // gray strands in dark hair or a dark beard (host-dad, host-mom): they go with the hair. A gray spot under his chin stayed
+  // gray strands in dark hair or a dark beard (host-dad, host-mom), and his beard itself (#2c292b): they go with the hair. A gray spot under his chin stayed
   // on the hoodie while the head bobbed (his note, Dec 26). Only these grays, so nobody's gray shirt is taken for hair.
-  const STRANDS = new Set(["#75716f", "#4e4b4a", "#8f8b8c", "#5f5b5d"]);
+  const STRANDS = new Set(["#75716f", "#4e4b4a", "#8f8b8c", "#5f5b5d", "#2c292b"]);
   function splitHead(cells, eyes, big = 1, hair = null) {
     const e = String(eyes || "").toLowerCase(); if (!e) return null;
     const topAll = Math.max(...cells.map((c) => c[1]));
