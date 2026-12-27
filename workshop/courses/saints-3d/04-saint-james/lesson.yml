@@ -17,6 +17,7 @@ voice:
     jesus: { speaker: "qwen:jesus", speed: 0.95 }
     james: { speaker: "qwen:saint-james", speed: 0.95 }
     herod: { speaker: "qwen:king-herod", speed: 0.95 }
+    god: { speaker: "qwen:saint-john-old", speed: 0.9, fx: sky }
 music:
   song: holy-god
   volume: 0.08
@@ -125,6 +126,7 @@ sections:
     say: >-
       This is my beloved Son. Listen to him.
     quote: { cite: "Mark 9:7", highlight: "my beloved Son" }
+    voices: { "This is my": god, "Listen to him": god }
     cues:
       - { at: 0, card: quote }
       - { at: end, card: none }
