@@ -137,6 +137,13 @@
     for (let i = 0; i < 90; i++) { const w = 0.24 + hash(i, 51) * 0.3, h = 0.14 + hash(i, 52) * 0.14, x = -HX + 0.2 + hash(i, 53) * (2 * HX - 0.4), y = 0.1 + hash(i, 54) * (H - 0.3); if (wins.some((wx) => Math.abs(x - wx) < WW / 2 + 0.3 && y > S0 - 0.2 && y < S1 + 0.2)) continue; box(w, h, 0.06, STONES[i % 5], x, y, WZ + 0.16 + hash(i, 55) * 0.02, { cast: false, recv: false }); }
     for (let i = 0; i < 7; i++) box(2 * HX, 0.16, 0.18, i % 2 ? "#5e3a1e" : "#6a4a2a", 0, H - 0.08, -2.2 + i * 0.9, { cast: false, recv: false });   // roof beams
     box(2 * HX + 0.3, 0.1, 6.6, "#8a7a5a", 0, H + 0.05, 0.6, { cast: false, recv: false });
+    // Jerusalem outside the windows: flat roofs, domes, stairs, a palm; dark blue with lit windows by night (the windows showed one flat color)
+    { const L = root.LessonCore.voxels.fineLayer(0.1), P = (q, i) => q[Math.floor(hash(i, 7) * q.length)], CC = night ? ["#3c4270", "#353a64", "#444a7a", "#2f345c"] : ["#e0cca4", "#d4be94", "#e8d6b2", "#c9b288"];
+      for (let i = 0; i < 26; i++) { const x = -9.5 + i * 0.76, w = 0.7 + hash(i, 61) * 0.7, h = 1.5 + hash(i, 62) * 0.5 + (i % 6 === 4 ? 0.25 : 0), z = -7.4 - (i % 3) * 0.8, c = P(CC, i); L.box(x, 0.4, z, x + w, h, z + 0.6, (a, b, d) => (hash(a >> 2, (b >> 1) * 7 + d) > 0.8 ? CC[(i + 1) % 4] : c)); L.box(x - 0.1, h, z, x + w + 0.1, h + 0.1, z + 0.7, CC[(i + 2) % 4]);
+        if (i % 6 === 4) L.ball(x + w / 2, h + 0.1, z + 0.3, 0.4, 0.36, 0.3, night ? "#4a5080" : "#cfa86a"); L.box(x + w * 0.4, h - 0.5, z + 0.6, x + w * 0.4 + 0.2, h - 0.2, z + 0.7, night ? (i % 3 ? "#ffcf70" : "#23284a") : "#8a7048"); }
+      const m = L.mesh(THREE, { cast: false, recv: false }); m.material = new THREE.MeshBasicMaterial({ vertexColors: true }); m.userData.land = m.userData.ignoreBounds = true; scene.add(m);
+      if (night) for (let i = 0; i < 40; i++) box(0.05, 0.05, 0.05, "#fff6d0", -9 + hash(i, 63) * 18, 1.9 + hash(i, 64) * 2.6, -10.5, { cast: false, recv: false, emissive: new THREE.Color("#fff0b0") });
+      else for (const [x, y, k] of [[-5.6, 2.9, 1], [0.9, 3.05, 1.2], [5.2, 2.85, 0.9]]) { const C = root.LessonCore.voxels.fineLayer(0.1); C.ball(0, 0, 0, 0.8 * k, 0.24 * k, 0.2, "#ffffff"); C.ball(0.4 * k, 0.16, 0, 0.45 * k, 0.24 * k, 0.2, "#ffffff"); const q = C.mesh(THREE, { cast: false, recv: false, under: true, mat: { emissive: new THREE.Color("#8a94a0") } }); q.position.set(x, y, -10.5); q.userData.land = q.userData.ignoreBounds = true; scene.add(q); } }
     // hanging oil lamps, tall jars, a basin and towel by the door side, a bench along the wall
     const flames = [], lamps = [];
     for (const [x, z] of [[-2.6, -0.5], [2.6, -0.5], [0, -1.7]]) {
@@ -268,7 +275,8 @@
     const tl = new THREE.PointLight("#ffe8a0", 0, 7, 1.3); tl.position.set(tx, 0.9, tz + 1.0); scene.add(tl);
     const stone = roundStone(THREE, dawn); stone.rotation.x = Math.PI / 2; stone.castShadow = true; scene.add(stone);
     box(2.6, 0.08, 0.3, ROCK[1], tx + 0.6, 0.04, tz + 0.72);                                 // the groove it rolls in
-    gardenByTheHill(THREE, scene, dawn, hx, hz, tx);
+    const was = scene.children.length; gardenByTheHill(THREE, scene, dawn, hx, hz, tx);
+    for (const o of scene.children.slice(was)) o.userData.land = true;     // the finer Good Friday (fine-places.js) brings its own ground
     scene.add(new THREE.HemisphereLight(dawn ? "#fff0dc" : "#b8a8d0", dawn ? "#a89a6a" : "#5a5468", dawn ? 0.85 : 0.78));
     const fill = new THREE.PointLight(dawn ? "#ffe8c8" : "#c8c0e8", 0.5, 12, 1.2); fill.position.set(0.5, 2.6, 3.2); scene.add(fill);
     sun(THREE, scene, dawn ? "#fff0d0" : "#c8b8e0", dawn ? 0.5 : 0.36, [1.0, 9, 3], [0, 0, -1.5], 9);

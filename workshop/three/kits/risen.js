@@ -284,12 +284,14 @@
     const S = night ? ["#6a6a7a", "#5e5e6e", "#747484"] : ["#c2b498", "#b4a688", "#ccbfa4"];
     for (let j = 0; j < 14; j++) for (let i = 0; i < 4; i++) box(0.4, 0.03, 0.46, S[Math.floor(hash(i, j + 20) * 3)], 0.15 + (i - 1.5) * 0.42, 0.028 + hash(i, j) * 0.006, -2.62 + j * 0.48, { cast: false });
     // grass, tulips and daisies beside it, round bushes, real trees, hills behind (meadow in core.js; by moonlight at night)
+    const was = scene.children.length;
     { const B = root.LessonCore.voxels.BLOOM, PP = [[-1.1, -2.1], [1.4, -2.1], [-1.5, -0.95], [-2.65, -0.75], [-1.7, 0.25], [-2.9, 0.55], [1.8, -0.95], [2.95, -0.75], [2.0, 0.25], [3.2, 0.55], [-1.3, 0.05], [1.6, 0.05]];
       root.LessonCore.voxels.meadow(THREE, scene, { x: [-13, 13], z: [-14, 6], tint: night ? "#6c78b4" : null, high: (x, z) => (Math.abs(x) > 6.4 ? Math.min(0.5, (Math.abs(x) - 6.4) * 0.16) : 0), tufts: 560,
         clear: (x, z) => Math.abs(x - 0.15) < 1.02 || (Math.abs(x) < 3.0 && z < -2.9 && z > -6.2) || PP.some(([a, b]) => Math.hypot(a - x, b - z) < 0.42),
         drifts: [[-1.75, 1.7, B[0]], [2.05, 1.7, B[1]], [-1.7, 3.0, B[1]], [2.0, 3.0, B[4]], [-1.75, 4.3, B[2]], [2.05, 4.3, B[0]], [-3.6, -1.9, B[2]], [3.8, -1.9, B[3]], [-4.2, 1.6, B[4]], [4.4, 1.6, B[2]], [-4.8, -0.2, B[1]], [5.0, 0.0, B[0]]],
         bushes: [[-1.9, -2.75, 0.24, "#fbf6ee"], [2.2, -2.75, 0.24, "#fbf6ee"], [-3.6, -3.2, 0.34, "#f0a0b8"], [3.9, -3.2, 0.34, "#f0a0b8"], [-5.6, -1.4, 0.4], [5.9, -1.2, 0.4]],
         trees: [[-4.4, -4.4, 0.085, 1], [4.9, -5.2, 0.1, 3], [-9.3, -3.2, 0.085, 4, "tree", "#f7b8cc"], [9.6, -2.6, 0.09, 5, "tree", "#f7b8cc"], [-11.0, -7.4, 0.11, 6], [11.2, -7.6, 0.11, 7], [-5.4, -8.6, 0.09, 2, "cypress"], [5.8, -9.0, 0.09, 5, "cypress"]] }); }
+    for (const o of scene.children.slice(was)) o.userData.land = true;   // the ground: the finer version in fine-places.js brings its own
     if (night) {
       const m = new THREE.MeshBasicMaterial({ color: "#fff6d8", fog: false });
       for (let i = 0; i < 110; i++) { const q = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, 0.06), m); q.position.set((hash(i, 51) - 0.5) * 40, 3.5 + hash(i, 52) * 11, -17 - hash(i, 53) * 3); q.scale.setScalar(0.6 + hash(i, 54)); scene.add(q); }

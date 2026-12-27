@@ -201,6 +201,7 @@
       const d = 0.22 + hash(i, 61 + side) * 0.3, h = 0.14 + hash(i, 62 + side) * 0.16, out = 0.02 + hash(i, 65) * 0.03;
       box(0.1, h, d, STONES[(i + 2) % 5], side * (HX - 0.04 - out), 0.1 + hash(i, 64 + side) * (H - 0.25), -1.7 + hash(i, 63 + side) * 3.2, { cast: false, recv: false });
     }
+    box(2 * HX + 0.6, 0.17, 0.28, "#8a7654", 0, H + 0.08, WZ, { cast: false, recv: false }); for (const x of [-1, 1]) box(0.28, 0.17, 3.7, "#7e6b4c", x * (HX + 0.15), H + 0.08, -0.1, { cast: false, recv: false });   // mud up to the reeds: a strip of sky showed
     // the roof: crooked poles, and reeds laid over them
     box(4.9, 0.08, 4.0, "#8a7a4a", 0, H + 0.2, -0.1, { cast: false, recv: false });
     for (let i = 0; i < 6; i++) box(4.8, 0.1 + hash(i, 71) * 0.05, 0.11 + hash(i, 72) * 0.05, i % 2 ? WOOD : DWOOD, 0, H + 0.08, -1.75 + i * 0.66 + hash(i, 73) * 0.1, { cast: false, recv: false, ry: (hash(i, 74) - 0.5) * 0.05 });

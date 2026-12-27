@@ -337,7 +337,9 @@
     // the cloud floor: a flat walk of cloud with puffs at its edges, and rising banks left and right
     box(7.4, 0.3, 9, "#f2f5fc", 0, -0.15, -1.6, { cast: false });
     const drift = [];
-    const puff = (x, y, z, s, k) => { const g = new THREE.Group(); g.position.set(x, y, z); scene.add(g); const b = boxer(THREE, g); b(1.6 * s, 0.6 * s, 1.2 * s, CL[k % 4], 0, 0, 0, { cast: false }); b(1.0 * s, 0.5 * s, 0.9 * s, CL[(k + 1) % 4], 0.5 * s, 0.3 * s, 0.1, { cast: false }); b(0.9 * s, 0.4 * s, 0.8 * s, CL[(k + 2) % 4], -0.55 * s, 0.24 * s, -0.1, { cast: false }); return g; };
+    // small round clouds in small blocks, white on top and blue-gray below: four shapes, used again and again
+    const shapes = [0, 1, 2, 3].map((n) => { const L = root.LessonCore.voxels.fineLayer(0.1); for (const [a, b, c, r] of [[0, 0, 0, 0.72], [0.62, 0.12, 0.08, 0.5], [-0.6, 0.02, -0.06, 0.52], [0.1 + n * 0.08, 0.32, 0, 0.42], [-0.25, 0.2, 0.3, 0.36 + n * 0.04]]) L.ball(a, b, c, r, r * 0.55, r * 0.72, (i, j) => (j < -1 ? "#d3def2" : j < 1 ? "#e9eefa" : n === 2 ? "#fff6e6" : "#ffffff"), 0.12); return L.mesh(THREE, { cast: false, under: true, mat: { emissive: new THREE.Color("#30343c") } }); });
+    const puff = (x, y, z, s, k) => { const g = new THREE.Group(), m = shapes[k % 4].clone(); m.scale.setScalar(s); m.rotation.y = (k * 2.4) % 6.28; g.add(m); g.position.set(x, y, z); scene.add(g); return g; };
     for (let i = 0; i < 26; i++) { const side = i % 2 ? 1 : -1, z = 3 - (i >> 1) * 0.95; puff(side * (4.0 + hash(i, 1) * 0.7), -0.1 + hash(i, 2) * 0.2, z, 0.8 + hash(i, 3) * 0.5, i); }
     for (let i = 0; i < 9; i++) puff(-4 + i * 1.0, -0.15, 3.3 + hash(i, 7) * 0.4, 0.8, i);
     for (const sx of [-1, 1]) { box(2.4, 0.3, 6.4, CL[1], sx * 3.2, 0.15, -2.6, { cast: false }); box(1.2, 0.3, 6.0, CL[2], sx * 3.8, 0.45, -2.8, { cast: false }); }   // two steps of cloud for the saints

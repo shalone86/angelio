@@ -772,14 +772,14 @@
     scene.background = new THREE.Color("#120c1e");
     scene.fog = new THREE.Fog("#120c1e", 7, 14);
     const camera = new THREE.PerspectiveCamera(38, 16 / 9, 0.05, 40);
-    const set = SETS[lesson.stage.set](THREE, scene, lesson.stage);
+    const set = SETS[lesson.stage.set](THREE, scene, lesson.stage); dressed(THREE, scene, lesson.stage.set);
     if (set.far) camera.far = set.far;   // a wide view over the sea or a plain: how far the camera sees
     // Away scenes (`stage.away: { creation: { set: creation } }`): whole other places the lesson cuts to with a cue
     // `go: creation`, and back with `go: home`. Each is its own scene with its own camera shots and parts.
     const away = {};
     for (const [name, a] of Object.entries(lesson.stage.away || {})) {
       const sc = new THREE.Scene(); sc.background = new THREE.Color("#000000");
-      away[name] = { scene: sc, set: SETS[a.set](THREE, sc, a), spec: a };
+      away[name] = { scene: sc, set: SETS[a.set](THREE, sc, a), spec: a }; dressed(THREE, sc, a.set);
     }
     const clouds = [[scene, set, lesson.stage.set], ...Object.values(away).map((a) => [a.scene, a.set, a.spec.set])].map(([sc, st, name]) => [name, floatClouds(THREE, sc, st)]);
     for (const sc of [scene, ...Object.values(away).map((a) => a.scene)]) sc.traverse((o) => { if (o.isLight && o.castShadow && o.shadow) softLight(o); });
@@ -1379,6 +1379,7 @@
   // ───────── 4b. his own character, from one of his idle .vox files (until his <body>-poses.vox has every pose) ─────────
   // `cells`: his idle's frames, each [[x, y, z, "#color"]] (y up, centered, standing on y = 0, facing +z), already in
   // the lesson's look. It plays its two idle frames; walking bobs it along. His other poses come with his poses file.
+  function dressed(THREE, scene, name) { const o = root.LessonCore.DRESS?.[name]; if (o && !scene.userData.dressed) { scene.userData.dressed = true; root.LessonCore.voxels.dress(THREE, scene, o); } }
   const FIG_V = 0.15;                                                   // one of his voxels: a grown-up (8 tall) is 1.2 high
   // His models are 8 blocks tall; one made at double detail (16 tall, like Mary holding Jesus) is drawn at half the
   // block size, so everyone stands the same height. `poses` ({ walk, kneel }: his walk and kneel models' frames) are
@@ -3061,6 +3062,12 @@
 
   root.LessonCore = { compile, buildStage, pace, onTv, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, furnish, critters, animal, walkWay, walkAlong, onlyBobs, bobInfo, splitHead, voxFigure, eyeShines, ASH, ASH_V, INK, INK_V, inkSpot, madeFrame, UP_FRONT, haloLight, hasHalo, HALO, METALS, shineMetal, SICK, healing, livingFire };
   // ───────── building blocks for the kits: small voxels drawn as one skin, cut stone, trees, jars, things for a hand ─────────
+  // Old places of big plain boxes, and how they are dressed in small blocks (`dress`, below). A name here is all it takes: no kit and no lesson changes.
+  const DRESS = root.LessonCore.DRESS = {
+    "jerusalem-gate": {}, "myra-house": { wall: "plaster" }, "nazareth-home": { wall: "plaster" }, "mary-home": { wall: "plaster" }, "nazareth-boy": { wall: "plaster" }, "macrina-house": { wall: "plaster" },
+    giving: {}, "kings-street": { ground: "paving" }, "kings-street-day": { ground: "paving" }, "hallow-street": { ground: "paving" }, "souling-lane": { ground: "paving" }, "mercy-street": { ground: "paving" },
+    heaven: {}, "apostles-room": {}, "last-supper": {}, "john-supper": {}, "eucharist-supper": {}, "forty-days": {}, "pentecost-room": {}, "upper-room-prayer": {}, "capernaum-house": {}, "matthews-house": {}, "temple-court": { ground: "paving" }, "temple-steps": { ground: "paving" }, "house-supper": {}, "bethany-home": {}, "thomas-room": {},
+  };
   root.LessonCore.waterClock = { value: 0 };       // moves all the water (waterMat, below)
   root.LessonCore.voxels = (() => {
   const hash = (i, j, k = 0) => (((Math.imul(i + 11, 73856093) ^ Math.imul(j + 7, 19349663) ^ Math.imul(k + 3, 83492791)) >>> 0) % 1000) / 1000;
@@ -3326,6 +3333,43 @@
   /** Take the water out of a layer that mixes it with land, by its colors, and give it back as a mesh with the water skin. Call it before `layer.mesh`. */
   const drain = (THREE, layer, colors, o = {}) => { const W = fineLayer(layer.V), take = new Set(colors); for (const [k, c] of [...layer.m]) if (take.has(c[3])) { W.m.set(k, [c[0], c[1], c[2], "#4a9ec0"]); layer.m.delete(k); } const m = liveWater(THREE, W.mesh(THREE, { cast: false, recv: false }), o); m.userData.ignoreBounds = true; return m; };
 
-  return { liveWater, waterMat, drain, meadow, palmVox, desertRange, riverBank, plantVox, again, hash, toward, boxer, sun, fineLayer, aside, mix, pick, ashlar, heldVox, putBack, asProp, treeVox, cypressVox, oliveVox, jarVox, soupVox, wellVox, CREAM, WARM, ROOF, LEAF, BLOOM };
+  // ───────── old places in small blocks (his note, Dec 27: "non-detailed backgrounds") ─────────
+  // The first places were built of big plain boxes. `dress` goes over a finished place and gives every big box a skin of small blocks, the same
+  // size and in the same spot, so marks, shots, solids and parts stay true: walls in cut stone or old plaster, planks, earth or paving underfoot,
+  // round leafy trees, turned jars. Boxes that glow, are see-through, thin as cloth, moving, or already in small blocks are left alone.
+  const shade = (hex, k) => "#" + [16, 8, 0].map((q) => Math.max(0, Math.min(255, Math.round(((hex >> q) & 255) * k))).toString(16).padStart(2, "0")).join("");
+  const dress = (THREE, scene, { wall = "stone", ground = "earth", least = 0.42 } = {}) => {
+    const md = (a, n) => ((a % n) + n) % n, hsl = { h: 0, s: 0, l: 0 }, done = [];
+    for (const o of [...scene.children]) {
+      const g = o.geometry?.type === "BoxGeometry" && !o.isInstancedMesh ? o.geometry.parameters : null, m = o.material;
+      if (!g || !o.visible || !m?.isMeshLambertMaterial || m.transparent || m.map || m.vertexColors || o.userData.flame || o.scale.x !== 1 || (m.emissive && m.emissive.getHex() !== 0)) continue;
+      if (["a8623a", "b8724a"].includes(m.color.getHexString()) && g.width === g.depth && g.width >= 0.18 && g.width <= 0.5 && g.height >= g.width * 0.95) {   // a jar made of two boxes: a turned one
+        const L = fineLayer(1), W = g.width * 1.2 / 19, Y = g.height * 1.25 / 21; for (const [x, y, z, c] of jarVox().m.values()) L.set(x, y, z, c); const q = L.mesh(THREE, { under: true }).geometry; q.translate(-0.5, 0, -0.5); q.scale(W, Y, W); q.translate(0, -g.height / 2, 0); q.parameters = g; o.geometry = q; o.material = new THREE.MeshLambertMaterial({ color: 0xffffff, vertexColors: true });
+        for (const n of scene.children) if (n !== o && n.geometry?.type === "BoxGeometry" && Math.abs(n.position.x - o.position.x) < 0.01 && Math.abs(n.position.z - o.position.z) < 0.01 && n.position.y > o.position.y && n.position.y < o.position.y + g.height) n.visible = false; continue;
+      }
+      if (g.height < 0.03 && g.width > 1 && g.depth > 0.6 && o.position.y < 0.1 && (m.color.getHSL(hsl), hsl.s > 0.25) && !(hsl.h > 0.17 && hsl.h < 0.6)) {   // a plain rug: a woven one, with a border and a row of diamonds
+        const c0 = m.color.getHex(), V = 0.05, L = fineLayer(V), X = Math.round(g.width / V), Z = Math.round(g.depth / V); for (let x = 0; x < X; x++) for (let z = 0; z < Z; z++) { const e = Math.min(x, z, X - 1 - x, Z - 1 - z), u = md(x - (X >> 1), 14) - 6.5, v = md(z - (Z >> 1) + 7, 14) - 6.5, q = Math.abs(u) + Math.abs(v); L.set(x, 0, z, e < 1 ? "#e8d6ac" : e < 3 ? shade(c0, 0.72) : e < 4 ? "#e0bc62" : q < 2 ? "#e8d6ac" : q < 4 ? "#3f5a72" : q < 5.2 ? "#e0bc62" : shade(c0, hash(x >> 1, z) > 0.5 ? 0.93 : 1)); }
+        const q = L.mesh(THREE).geometry; q.translate(-X * V / 2, -V / 2, -Z * V / 2); q.scale(g.width / (X * V), g.height / V, g.depth / (Z * V)); q.parameters = g; o.geometry = q; o.material = new THREE.MeshLambertMaterial({ color: 0xffffff, vertexColors: true }); continue;
+      }
+      const w = g.width, h = g.height, d = g.depth, big = Math.max(w, h, d), mid = w + h + d - big - Math.min(w, h, d), hex = m.color.getHex(); if (big < least || mid < 0.16 || Math.min(w, h, d) < 0.028) continue;
+      m.color.getHSL(hsl); const green = hsl.h > 0.17 && hsl.h < 0.46 && hsl.s > 0.1, brown = hsl.h > 0.02 && hsl.h < 0.13 && hsl.l < 0.42 && hsl.s > 0.18, flat = h < 0.4 && w * d > 3, far = o.position.z < -8 || big > 14, V = far ? 0.1 : 0.05, seed = Math.round(o.position.x * 37 + o.position.z * 91);
+      const T = [0.95, 1, 1.05, 0.9, 1.08].map((k) => shade(hex, k)), L = fineLayer(V), nx = Math.max(1, Math.round(w / V)), ny = Math.max(1, Math.round(h / V)), nz = Math.max(1, Math.round(d / V)); let f, x0 = 0, y0 = 0, z0 = 0;
+      if (green && !flat && Math.min(w, h, d) > 0.3) {                      // a block of leaves becomes a round, rough one, a little larger, so the parts of a tree grow together
+        const R = [w, h, d].map((q) => q * 0.62), cut = V < 0.1 && big > 1.6 ? 0.1 : V, B = fineLayer(cut); B.ball(0, 0, 0, ...R, (a, b, c) => (hash(a, b, c + seed) > 0.955 ? shade(hex, 1.25) : T[Math.floor(hash(a, b, c) * 5)]), 0.28); const q = B.mesh(THREE, { under: true }); o.geometry.dispose?.(); o.geometry = q.geometry;
+      } else {
+        if (nx * ny + ny * nz + nx * nz > 90000) continue;
+        if (flat) { const pave = ground === "paving", s2 = 7; f = pave ? (x, y, z) => { const r = Math.floor(z / s2), u = x + (r & 1) * 4; return md(u, 9) === 0 || md(z, s2) === 0 ? shade(hex, 0.82) : T[Math.floor(hash(Math.floor(u / 9), r, seed) * 5)]; } : (x, y, z) => { const q = hash(x >> 2, z >> 2, seed) * 0.6 + hash(x >> 1, z >> 1, seed + 1) * 0.4; return T[q < 0.3 ? 0 : q < 0.72 ? 1 : 2]; }; }
+        else if (brown || Math.min(w, d) < 0.13 && h < 0.13) { const along = w >= h && w >= d ? 0 : h >= d ? 1 : 2; f = (x, y, z) => { const q = [x, y, z], u = q[along], v = along === 0 ? y + z : along === 1 ? x + z : x + y, plank = v >> 2; return big > 0.9 && md(v, 4) === 0 ? shade(hex, 0.86) : T[Math.floor(hash(plank, (u + Math.floor(hash(plank, 3, seed) * 9)) >> 3, seed) * 3)]; }; }
+        else if (wall === "stone") { f = (x, y, z) => { const r = Math.floor(y / 6), u = x + z + (r & 1) * 6 + Math.floor(hash(r, 1, seed) * 3), n = 11; return md(u, n) === 0 || md(y, 6) === 0 ? shade(hex, 0.86) : T[Math.floor(hash(Math.floor(u / n), r, seed) * 5)]; }; }
+        else { f = (x, y, z) => { const u = x + z, Y = y * V, old = hash(Math.floor(u / 14), Math.floor(y / 9), seed) > 0.86 && hash(u >> 1, y >> 1, seed) > 0.25; if (Y < 0.12 && h > 1.4) return shade(hex, 0.8); if (old && h > 1.4) return md(y, 3) === 0 || md(u + (Math.floor(y / 3) & 1) * 3, 6) === 0 ? shade(hex, 0.84) : hash(Math.floor(u / 6), Math.floor(y / 3), seed) > 0.5 ? shade(hex, 0.93) : shade(hex, 0.97); const q = hash(u >> 3, y >> 3, seed) * 0.65 + hash(u >> 1, y >> 1, seed + 2) * 0.35; return q < 0.22 ? shade(hex, 0.965) : q > 0.8 ? shade(hex, 1.03) : T[1]; }; }
+        for (let x = 0; x < nx; x++) for (let y = 0; y < ny; y++) for (let z = 0; z < nz; z++) if (x === 0 || y === 0 || z === 0 || x === nx - 1 || y === ny - 1 || z === nz - 1) L.set(x, y, z, f(x, y, z));
+        const q = L.mesh(THREE, { under: true }); q.geometry.translate(-nx * V / 2, -ny * V / 2, -nz * V / 2); q.geometry.scale(w / (nx * V), h / (ny * V), d / (nz * V)); o.geometry.dispose?.(); o.geometry = q.geometry;
+      }
+      o.geometry.parameters = g; o.material = new THREE.MeshLambertMaterial({ color: 0xffffff, vertexColors: true, fog: m.fog }); done.push(o);
+    }
+    return done;
+  };
+
+  return { dress, liveWater, waterMat, drain, meadow, palmVox, desertRange, riverBank, plantVox, again, hash, toward, boxer, sun, fineLayer, aside, mix, pick, ashlar, heldVox, putBack, asProp, treeVox, cypressVox, oliveVox, jarVox, soupVox, wellVox, CREAM, WARM, ROOF, LEAF, BLOOM };
   })();
 })(typeof window !== "undefined" ? window : globalThis);
