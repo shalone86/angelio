@@ -173,7 +173,7 @@ lesson wants it and uses a stand-in until it's made.
 - `early-bishop-shaven-walk`: Bishop of the first centuries, no beard, walking (voxel variation; not used yet)
 - `early-bishop-walk`: Bishop of the first centuries, walking (voxel variation; not used yet)
 - `east-bishop-idle`: Eastern bishop: everyday (pixel art, voxel variation; Lesson: East and West Grow Apart (history-middle-3d), Lesson: Is Easter Pagan? (celebrate), Lesson: Is Halloween Pagan? (celebrate), Lesson: Married Priests (byzantine-rite-for-kids), Lesson: Martyrs Under Communism (history-modern-3d), Lesson: Saint Josaphat and the Spark of Fire (saints-world-3d), Lesson: Saint Nerses and the Riddle (saints-knights-3d), Lesson: Saints Peter and Paul in Rome (history-3d), Lesson: The Missions and Reform Party (history-missions-3d), Lesson: The Modern Church Party (history-modern-3d), Lesson: The Second Vatican Council (history-modern-3d), Lesson: The Union of Brest (history-missions-3d), Lesson: What Is the Church? (believe-3d), Watch & Sing)
-- `east-bishop-liturgy-idle`: Eastern bishop: Liturgy (voxel variation; Lesson: The Days After Christmas (celebrate-3d))
+- `east-bishop-liturgy-idle`: Eastern bishop: Liturgy (voxel variation; Lesson: The Days After Christmas (celebrate-3d), Lesson: The Second Vatican Council (history-modern-3d))
 - `east-bishop-liturgy-ordain`: Eastern bishop: Divine Liturgy, both hands out to lay on a man's head (Holy Orders) (voxel variation; Lesson: Bishops, Priests and Deacons (celebrate-3d), Watch & Sing)
 - `east-bishop-point`: East bishop point (pixel art; not used yet)
 - `east-bishop-run`: East bishop run (pixel art; not used yet)
@@ -1086,7 +1086,7 @@ lesson wants it and uses a stand-in until it's made.
 - `squirrel-idle`: Squirrel, sitting (built in code; Garden Givers)
 - `squirrel-walk`: Squirrel, scampering (built in code; Garden Givers)
 
-## Props (1343)
+## Props (1342)
 
 - `advent-wreath`: Advent wreath (built in code, SVG; Lesson: What Is Advent? (celebrate), Lesson: What Is Advent? (celebrate-3d), Monastery Porter, Sticker World, Voxel Diorama)
 - `agnus-dei`: Lamb of God (SVG; Sticker World)
@@ -1795,7 +1795,6 @@ lesson wants it and uses a stand-in until it's made.
 - `lesson-bell-basket`: Bread basket with a little bell (built in code; Watch & Sing 3D lessons)
 - `lesson-big-rosary`: Rosary (3D kit name `big-rosary`) (built in code; Lesson: The Rosary (pray-3d), Watch & Sing, Watch & Sing 3D lessons)
 - `lesson-birch-tree`: Lesson birch tree (built in code; Watch & Sing)
-- `lesson-bishop-rows`: Rows of bishops (built in code; Lesson: The Second Vatican Council (history-modern-3d), Watch & Sing 3D lessons)
 - `lesson-bishop-stole`: Bishop stole (3D kit name `bishop-stole`) (built in code; not used yet)
 - `lesson-block-tower`: Tower of wooden blocks (built in code; Watch & Sing 3D lessons)
 - `lesson-blossom-cross`: Cross of flowers (built in code; Watch & Sing, Watch & Sing 3D lessons)

@@ -7,7 +7,7 @@ number: 2
 excerpt: >-
   The Virgin Mary came to children who were poor and small, and she asked them to pray. For kids.
 watch_id: history-lourdes-and-fatima-3d
-kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, easter-vigil-night, soldiers, saints, brave-martyrs, teachers-monks, history-saints, clean-monday, teachers-monks-2, knights-friars, middle-benedict, middle-sophia, middle-gregory, middle-slavs, middle-friars, church-walk, knights-friars-2, history-saints, whole-world, whole-world-2, whole-world-3, missions-voyages, missions-lima, modern-carmel, modern-grotto, modern-hidden]
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, easter-vigil-night, soldiers, saints, brave-martyrs, teachers-monks, history-saints, clean-monday, teachers-monks-2, knights-friars, middle-benedict, middle-sophia, middle-gregory, middle-slavs, middle-friars, church-walk, knights-friars-2, history-saints, whole-world, whole-world-2, whole-world-3, missions-voyages, missions-lima, modern-carmel, modern-grotto, modern-hidden, modern-council]
 kicker: The Modern Church · Lesson 2
 voice:
   speaker: "qwen:history"
@@ -47,7 +47,7 @@ stage:
         bern-a: { body: child-girl, figure: kerchief-girl-idle, mark: girl-in, walks: true, recolor: { "#e8e4dc": "#f4efe4", "#d8d0c0": "#f8f4ea" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c" } }
         sister-a: { body: child-girl, figure: kerchief-girl-idle, mark: sister, recolor: { "#e8e4dc": "#c89a6a", "#d8d0c0": "#a86a5a" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e0b48c" } }
         friend-a: { body: child-girl, figure: kerchief-girl-idle, mark: friend, recolor: { "#e8e4dc": "#7a9ab0", "#d8d0c0": "#8a9a7a" }, look: { hair: "#c8903a", eyes: "#2a1a10", skin: "#f0c69a" } }
-        lady-a: { body: woman, figure: lady-of-lourdes-idle, mark: lady, pose: pray-standing, hidden: true, glow: "#fff2c0", glowAmount: 0.03, halo: add, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
+        lady-a: { body: woman, figure: lady-of-lourdes-idle, mark: lady, pose: pray-standing, hidden: true, glow: "#fff2c0", glowAmount: 0.03, halo: add, recolor: { "#fbf9f3": "#fefaef", "#efece2": "#f8f3e5", "#f3f0e6": "#f3ecda", "#4a8ad8": "#4a8bdb" }, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
       props:
         spring: { kit: muddy-spring, mark: spring }
         wood: { kit: fire-sticks, hidden: true, mark: friend }
@@ -69,7 +69,7 @@ stage:
         lucia-f: { body: child-girl, figure: kerchief-girl-idle, mark: lucia, recolor: { "#e8e4dc": "#f0e8d8", "#d8d0c0": "#8a4a5a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060" } }
         fran-f: { body: child, figure: stocking-boy-idle, mark: francisco, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
         jacin-f: { body: child-girl, figure: kerchief-girl-idle, mark: jacinta, recolor: { "#e8e4dc": "#e8c8b0", "#d8d0c0": "#5a6a9a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
-        lady-f: { body: woman, figure: lady-of-fatima-idle, mark: lady, pose: pray-standing, hidden: true, glow: "#fff2c0", glowAmount: 0.03, halo: add, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
+        lady-f: { body: woman, figure: lady-of-fatima-idle, mark: lady, pose: pray-standing, hidden: true, glow: "#fff2c0", glowAmount: 0.03, halo: add, recolor: { "#fbf9f3": "#fefaef", "#efece2": "#f8f3e5", "#f3f0e6": "#f3ecda", "#ecd078": "#e9ba42", "#e9c04a": "#c8992d" }, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
     sunday:
       set: cova-october
       cast:

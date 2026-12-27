@@ -420,7 +420,6 @@ export const LESSON3D_PROPS = {
   "wooden-church": { slug: "lesson-wooden-church", file: "modern-hidden.js", needs: ["how-we-live.js", "party.js", "party-live.js", "middle-benedict.js", "middle-friars.js", "missions-lima.js"] },
   "round-glasses": { slug: "lesson-round-glasses", file: "modern-hidden.js", needs: ["how-we-live.js", "party.js", "party-live.js", "middle-benedict.js", "middle-friars.js", "missions-lima.js"] },
   "pope-window": { slug: "lesson-pope-window", file: "modern-council.js", needs: ["how-we-live.js", "party.js", "party-live.js", "middle-benedict.js", "middle-friars.js", "missions-lima.js"] },
-  "bishop-rows": { slug: "lesson-bishop-rows", file: "modern-council.js", needs: ["how-we-live.js", "party.js", "party-live.js", "middle-benedict.js", "middle-friars.js", "missions-lima.js"] },
   "clay-cup": { slug: "lesson-clay-cup", file: "modern-mercy.js", needs: ["how-we-live.js", "party.js", "party-live.js", "middle-benedict.js", "middle-friars.js", "missions-lima.js", "modern-council.js"] },
   "stone-pick": { slug: "lesson-stone-pick", file: "modern-mercy.js", needs: ["how-we-live.js", "party.js", "party-live.js", "middle-benedict.js", "middle-friars.js", "missions-lima.js", "modern-council.js"] },
   "rickshaw": { slug: "lesson-rickshaw", file: "modern-mercy.js", needs: ["how-we-live.js", "party.js", "party-live.js", "middle-benedict.js", "middle-friars.js", "missions-lima.js", "modern-council.js"] },

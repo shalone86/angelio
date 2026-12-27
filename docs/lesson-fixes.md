@@ -380,3 +380,5 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - **Jesus is never smaller than the people around him** (Which Way, Dec 26): he stood farther back; put him level with them.
 - **What people do answers the danger** (Which Way, Dec 26): sandbags, high ground and help stop a river; soup and a prayer alone don't.
 - **It has to run on a TV** (his Fire TV, Dec 26): "pressing play takes so long to start and the fps is real slow". People build only the poses they take, the voice is made a section at a time, a TV gets a lighter picture (`LessonCore.pace`). Left and right step from answer to answer.
+- **A crowd is his own characters, never simple stand-ins** (Lourdes and Fátima, Dec 26): "they're simple stand-ins". `SET_CROWDS` and `C.council.crowdOf`; the Council, the square at night, the balcony and World Youth Day were changed with it.
+- **Our Lady's clothes shimmer like her halo when she appears** (Lourdes and Fátima, Dec 26): cloth of light, `LIGHT_CLOTH` in `core.js`; the veil too.

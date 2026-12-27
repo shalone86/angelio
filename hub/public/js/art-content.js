@@ -1135,7 +1135,6 @@ export const CHECKLISTS = [
       { slug: "lesson-wooden-church", label: "Wooden church of Ukraine", size: [64, 54], download: "lesson3d:lesson-wooden-church", note: "Modern, Martyrs Under Communism: three tops, a shingle roof, and three-bar crosses." },
       { slug: "lesson-round-glasses", label: "Round glasses", size: [35, 15], download: "lesson3d:lesson-round-glasses", note: "Modern, Martyrs Under Communism: they belonged to Father Vasyl." },
       { slug: "lesson-pope-window", label: "The pope's window", size: [52, 60], download: "lesson3d:lesson-pope-window", note: "Modern, The Second Vatican Council: green shutters. Tap them: warm light, and a red cloth rolls down." },
-      { slug: "lesson-bishop-rows", label: "Rows of bishops", size: [53, 56], download: "lesson3d:lesson-bishop-rows", note: "Modern, The Second Vatican Council: bishops of the East and the West on their benches, for the thumbnail." },
       { slug: "lesson-clay-cup", label: "Clay cup of water", size: [11, 9], download: "lesson3d:lesson-clay-cup", note: "Modern, Saint John Paul II and Saint Teresa: tap it: it goes to the sick man's lips." },
       { slug: "lesson-stone-pick", label: "Pickaxe", size: [27, 41], download: "lesson3d:lesson-stone-pick", note: "Modern, Saint John Paul II and Saint Teresa: Karol's tool in the quarry." },
       { slug: "lesson-rickshaw", label: "Rickshaw", size: [60, 56], download: "lesson3d:lesson-rickshaw", note: "Modern, Saint John Paul II and Saint Teresa: red and gold, in a street of Calcutta." },

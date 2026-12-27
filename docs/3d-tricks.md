@@ -182,7 +182,8 @@ Made a new one? Add a row here** (what it does, where the code is). His rule, De
 | **The same place shut and open** | one builder with a flag: `village(false)` / `village(true)` in `kits/modern-hidden.js` makes the locked church in autumn and the open one in spring. |
 | **A real map on a ball** | `LANDS` in `kits/modern-today.js`: outlines in longitude and latitude; every block of the globe (or of a flat window) asks `land(lon, lat)`. Dots are placed the same way, so a light sits on its city. |
 | **A ball or a lantern with holes in it** | blocks below y 0 lose their undersides unless the mesh gets `under: true`. Anything centered on 0 (a globe, a star) needs it. |
-| **A great crowd, cheap** | `C.council.crowdOf` in `kits/modern-council.js`: 8 to 12 bodies drawn once and repeated in rows; each bobs on its own. |
+| **A great crowd of his own characters** | List who is in it, dressed, under the set's name in `SET_CROWDS` (`workshop/scripts/three.mjs`); the set calls `C.council.crowdOf` (rows) or `crowdAt` (spots) in `kits/modern-council.js` with `opts.crowd`. Each kind is drawn once and repeated, with eye shine; everybody dips his head on his own clock; `up: true` raises both arms. Never draw stand-in people by hand. |
+| **Cloth of light** | Our Lady, when she appears: the halo's gold band slides over her white clothes, veil too. Recolor the figure to the colors in `LIGHT_CLOTH` (`#fefaef`, `#f8f3e5`, `#f3ecda`, blue `#4a8bdb`) in `core.js`. |
 | **A window that goes by** | `darjeeling-train` in `kits/modern-mercy.js`: three strips that repeat (near fast, hills slow, mountains almost still). |
 | **A night sky that shows** | the camera sees only 40 away: keep the sky, moon and stars nearer than z -32. |
 | **A sign in the sky, told honestly** | part `sunday.sun` in `cova-october` (`kits/modern-grotto.js`): the rain stops, the clouds part and the sun turns; the words say "many people said". |
