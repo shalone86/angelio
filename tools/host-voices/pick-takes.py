@@ -17,7 +17,7 @@ def digits(t):
     m = re.fullmatch(r"\W*(\d{1,3}(?:,\d{3})*|\d+)\W*", t)
     if not m: return t
     n = int(m[1].replace(",", "")); two = lambda v: ONES[v] if v < 20 else TENS[v // 10] + (" " + ONES[v % 10] if v % 10 else "")
-    return f"{two(n // 1000)} thousand" if n >= 1000 and n % 1000 == 0 and n < 100000 else f"{two(n // 100)} hundred" if 100 <= n < 1000 and n % 100 == 0 else two(n) if n < 100 else t
+    return f"{two(n // 1000)} thousand" if n >= 1000 and n % 1000 == 0 and n < 100000 else f"{two(n // 100)} hundred" if 100 <= n < 10000 and n % 100 == 0 else two(n) if n < 100 else t
 ALSO = {"lessen": ["lesson"], "rocket": ["rock it"], "doze": ["doe's"], "wed": ["we'd"], "buoy": ["booey", "bouie", "boo ee"]}  # other ways Whisper writes the right sound
 def pron(w): return set().union(*(PRON.get(x, set()) for x in ({"read": ["reed"], "lead": ["lead"]}.get(w, [w]))))
 def same(a, b): return plain(a).replace(" ", "") == plain(b).replace(" ", "") or bool(pron(plain(a)) & pron(plain(b)))

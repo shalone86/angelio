@@ -302,10 +302,11 @@ function lineClip(text) {
 }
 // A line with a number in it ("You scored 340."), which can't be recorded ahead: its words and the parts of its number, each a recording
 // (tools/host-voices/say-counts.mjs makes the list). A "#" in a key is where a number goes; "+" is a part with more to come after it.
-/** The parts of a number as it's said: 1340 → ["#+1 thousand", "#+3 hundred", "#40"]; more: words follow it. Null from 100,000 up. */
+/** The parts of a number as it's said: 1210 → ["#+12 hundred", "#10"] (the owner's way: "twelve hundred ten"), 2005 → ["#+2 thousand", "#5"]; more: words follow it. Null from 100,000 up. */
 export function numberKeys(n, more = false) {
   if (!Number.isInteger(n) || n < 0 || n > 99999) return null;
-  const out = [[Math.floor(n / 1000), " thousand"], [Math.floor((n % 1000) / 100), " hundred"], [n % 100, ""]].filter(([v]) => v).map(([v, w]) => v + w);
+  const hundreds = n > 1000 && n < 10000 && n % 1000 >= 100; // twelve hundred, not one thousand two hundred
+  const out = [[hundreds ? 0 : Math.floor(n / 1000), " thousand"], [Math.floor((hundreds ? n : n % 1000) / 100), " hundred"], [n % 100, ""]].filter(([v]) => v).map(([v, w]) => v + w);
   if (!out.length) out.push("0");
   return out.map((p, i) => `#${more || i < out.length - 1 ? "+" : ""}${p}`);
 }

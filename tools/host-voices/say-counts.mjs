@@ -15,7 +15,7 @@ for (const t of LINES) for (const k of countKeys(t)) if (!/^#\+?\d/.test(k)) { c
 for (let n = 0; n < 100; n++) for (const more of [true, false]) {
   add(`#${more ? "+" : ""}${n}`, word(n), more);
   if (n && n <= 20) add(`#${more ? "+" : ""}${n} thousand`, `${word(n)} thousand`, more);
-  if (n && n < 10) add(`#${more ? "+" : ""}${n} hundred`, `${word(n)} hundred`, more);
+  if (n % 10) add(`#${more ? "+" : ""}${n} hundred`, `${word(n)} hundred`, more);
 }
 fs.writeFileSync(new URL("lines-counts.json", import.meta.url), JSON.stringify(L, null, 1));
 console.log(Object.keys(L).length, "parts;", Object.values(L).filter((x) => !/^#\+?\d/.test(x.key)).map((x) => `${x.key} → ${x.say}`).join(" | "));
