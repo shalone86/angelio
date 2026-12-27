@@ -432,7 +432,7 @@
     if (!colors.some(shineOf)) return mesh;
     const a = new Float32Array(colors.length * 4);
     colors.forEach((c, i) => { a[i * 4] = shineOf(c); for (let k = 1; k < 4; k++) a[i * 4 + k] = hash(i, k, 7) * 2 - 1; });
-    mesh.geometry = mesh.geometry.clone(); mesh.geometry.setAttribute("metal", new THREE.InstancedBufferAttribute(a, 4));
+    const was = mesh.geometry.parameters; mesh.geometry = mesh.geometry.clone(); mesh.geometry.parameters ??= was; mesh.geometry.setAttribute("metal", new THREE.InstancedBufferAttribute(a, 4));
     mesh.material = metalMat(THREE, { color: 0xffffff, ...params });
     return mesh;
   }
@@ -1854,6 +1854,11 @@
         }
         f = flat;
       }
+      // a tall church candle is wax on a brass pole (his yellow voxels read as neon), and a censer is brass: its coal only shows as smoke
+      const at = new Map(f.map((c) => [`${c[0]},${c[1]},${c[2]}`, c])), wickAt = f.filter((c) => /^#ff(6666|8c00)$/i.test(c[3]) && String(at.get(`${c[0]},${c[1] - 1},${c[2]}`)?.[3]).toLowerCase() === "#ffff33" && !at.has(`${c[0]},${c[1] + 1},${c[2]}`)), paint = new Map();
+      for (const w of wickAt) for (let n = 1, c; (c = at.get(`${w[0]},${w[1] - n},${w[2]}`)) && String(c[3]).toLowerCase() === "#ffff33"; n++) paint.set(c, n < 3 ? "#f3e8cc" : n === 3 ? "#e9ba42" : "#c8992d");
+      for (const c of f) if (c[5] === 1) paint.set(c, "#c8992d");
+      if (paint.size) f = f.map((c) => (paint.has(c) ? Object.assign([...c], { 3: paint.get(c) }) : c));
       const haloCells = haloCol ? f.filter((c) => String(c[3]).toLowerCase() === haloCol) : [];
       const bodyCells = haloCells.length ? f.filter((c) => String(c[3]).toLowerCase() !== haloCol) : f;
       const drawCells = bodyCells.length ? bodyCells : f;
@@ -1899,7 +1904,7 @@
         if (h) for (const [x, y] of INK) { const m = new THREE.Mesh(plane, flatMat("#1f3a4a", 2)), o = (big - 1) / 2; m.scale.set(INK_V * big * V, INK_V * big * V, 1); m.position.set((h[0] + o + x * INK_V * big) * V, (h[1] + o + y * INK_V * big) * V, (h[2] + 0.5) * V + 0.02 * V); m.userData.ignoreBounds = true; mesh.add(m); }
       }
       if (!lie) mesh.userData.bob = bobInfo(drawCells, opts.eyes);
-      const on = new Map(drawCells.map((c) => [`${c[0]},${c[1]},${c[2]}`, String(c[3]).toLowerCase()])), wick = drawCells.filter((c) => /^#ff(6666|8c00)$/i.test(c[3]) && on.get(`${c[0]},${c[1] - 1},${c[2]}`) === "#ffff33" && !on.has(`${c[0]},${c[1] + 1},${c[2]}`));
+      const on = new Map(drawCells.map((c) => [`${c[0]},${c[1]},${c[2]}`, String(c[3]).toLowerCase()])), wick = wickAt;
       if (wick.length) mesh.userData.flames = wick.map((c) => [c[0] * V, c[1] * V, c[2] * V]);   // the candle in his hand (server-candle): it glows
       const crown = split ? drawCells.filter((c) => String(c[3]).toLowerCase() === "#ffcf6a" && on.get(`${c[0]},${c[1] - 1},${c[2]}`) === "#fffdf2" && !on.has(`${c[0]},${c[1] + 1},${c[2]}`)) : [];
       if (crown.length) split.mesh.userData.flames = crown.map((c) => [c[0] * V, (c[1] - split.neck) * V, (c[2] - split.mid) * V]);   // a crown of candles (saint-lucy) glows and turns with her head
