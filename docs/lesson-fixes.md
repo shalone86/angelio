@@ -391,3 +391,6 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - **Nothing on a table covers a face** (Dec 26): the prison table is lower and the glasses lie folded on it.
 - **A crowd has eye shine too** (Lourdes and Fátima, Dec 26): his figures stand on half blocks, so the shine has to move with the body or the face hides it. `crowdAt` does it; look at a crowd up close before a draft.
 - **Say what a big word means the first time** (Martyrs Under Communism, Dec 26): "did we explain what communism is?" A kind of government whose rulers wanted to control everything and taught that there is no God.
+- **A council hall is choir dress, not mitres** (The Second Vatican Council, Dec 26): "it looks too cluttered and the pope is the only one not wearing a mitre". Bishops in purple, cardinals in red, Eastern bishops in black, so the pope in white stands out.
+- **"Methodius" needs no respell** (Dec 26): the plain word is said right, as in his own lesson.
+- **With mouths on, the crowd has mouths too** (Dec 26): `crowdAt` draws a small quiet one when the lesson has `stage: { mouths: true }`.
