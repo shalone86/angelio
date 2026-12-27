@@ -26,7 +26,7 @@ test("a line said the moment a game opens waits for the lists of recordings, but
   const { speak, stop, setVoicesReady } = await import("../../kit/tts.js"), said = [], tick = (ms) => new Promise((r) => setTimeout(r, ms));
   const had = globalThis.speechSynthesis, U = globalThis.SpeechSynthesisUtterance;
   globalThis.SpeechSynthesisUtterance = class { constructor(t) { this.text = t; } };
-  globalThis.speechSynthesis = { cancel() {}, getVoices: () => [], speak(u) { said.push(u.text); setTimeout(() => u.onend?.(), 0); } };
+  globalThis.speechSynthesis = { cancel() {}, resume() {}, pause() {}, getVoices: () => [], speak(u) { said.push(u.text); setTimeout(() => u.onend?.(), 0); } };
   try {
     let come; setVoicesReady(new Promise((r) => { come = r; }));
     const p = speak("Welcome!", { force: true }); await tick(40); assert.deepEqual(said, []);
