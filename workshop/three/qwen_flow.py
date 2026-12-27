@@ -49,6 +49,24 @@ def cuts(a, sr, sents):
     return r[::-1]
 
 
+def flaws(a, sr, at, sents):
+    """What a listener would stop at (his notes, Dec 27, 2026): a sentence cut short ("You are here because God loves you" lasted 0.6 s), a pause where
+    there is no comma ("or ... God only made the stars")."""
+    bad = []; top = np.percentile(loud(a, sr), 98)
+    for s, b, e in zip(sents, at, at[1:]):
+        q = loud(a[b:e], sr) < 0.05 * top; on = np.nonzero(~q)[0]
+        if not len(on): bad.append(f"silent: {s}"); continue
+        q = q[on[0]:on[-1] + 1]; long = len(q) * 0.02
+        if long < 0.042 * len(re.sub(r"[^A-Za-z]", "", s)): bad.append(f"cut short: {s}")
+        gaps, i = 0, 0
+        while i < len(q):
+            j = i
+            while j < len(q) and q[j]: j += 1
+            gaps += j - i >= 14; i = max(j, i + 1)
+        if gaps > len(re.findall(r"[,;:\u2014\u2013\u2026.!?](?=\W*\s)", s)): bad.append(f"odd pause: {s}")
+    return bad
+
+
 text0 = open(os.path.splitext(ref)[0] + ".txt", encoding="utf-8").read().strip(); m = load("mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16")
 raw, rsr = audio_read(ref); raw = np.asarray(raw, np.float32); raw = raw.mean(axis=1) if raw.ndim > 1 else raw; REAL, SEED = pitch(raw, rsr), 11
 pick = os.path.splitext(ref)[0] + ".json"                     # the take he liked best: its pitch, how far it moves, its seed
@@ -76,15 +94,17 @@ for n, sents in enumerate(json.load(sys.stdin)):              # (his Take 1 goes
         if c is None: continue
         if len(say) > len(sents):                              # cut off again, whole: a short rest means the cut fell inside it ("in the beginning ... that is")
             end = int(c.pop() * sr); rest = a[end:]; heard = np.nonzero(np.abs(rest) > 0.02)[0]; a = a[:end]
-            if not len(heard) or (heard[-1] - heard[0]) / sr < 0.85: continue
+            if not len(heard) or not 0.85 < (heard[-1] - heard[0]) / sr < 1.9: continue      # (longer: some of his own words went with it, "... because | God loves you.")
         # (under 0.056 s a letter it had skipped words: "God made the and the earth")
         last = a[int(c[-1] * sr) if c else 0:]; cut = max(ending(last, sr, sents[-1]), -99 if chopped(last, sr, sents[-1]) is None else -10); pace = len(a) / sr / max(1, len(" ".join(sents)))
         far = (abs(12 * np.log2(p[0] / REAL[0])) + 0.4 * abs(p[1] - REAL[1]) if p else 9) + (4 + max(0, cut - CUT) * 0.2 if cut > CUT else 0) + (6 if not 0.056 < pace < 0.11 else 0)
         near = like(a) if him is not None else None
         if near is not None: far = far * 0.5 + 30 * max(0, 0.95 - near)
-        if best is None or far < best[0]: best = (far, a, c, sr, p, near, s + 1)
+        wrong = flaws(a, sr, [0, *[int(x * sr) for x in c], len(a)], sents); far += 12 * len(wrong)
+        if best is None or far < best[0]: best = (far, a, c, sr, p, near, s + 1, wrong)
     if best is None: print(f"  passage {n + 1}: NO GOOD TAKE: {sents}", flush=True); continue
-    far, a, c, sr, p, near, took = best; end, k = np.nonzero(np.abs(a) > 0.002)[0][-1] + 1, int(sr * 0.05); a = a.copy(); a[end - k:end] *= np.cos(np.linspace(0, np.pi / 2, k)) ** 2
+    far, a, c, sr, p, near, took, wrong = best; end, k = np.nonzero(np.abs(a) > 0.002)[0][-1] + 1, int(sr * 0.05); a = a.copy(); a[end - k:end] *= np.cos(np.linspace(0, np.pi / 2, k)) ** 2
     at = [0, *[int(x * sr) for x in c], len(a)]
     for i in range(len(sents)): audio_write(os.path.join(out, f"{n}-{i}.wav"), a[at[i]:at[i + 1]], sr)
+    for x in wrong: print(f"  FLAW {x}", flush=True)
     print(f"  passage {n + 1}: pitch {p[0]:.0f} moves {p[1]:.0f}, off by {far:.1f}, take {took} of {s}" + (f", like him {near:.2f}" if near is not None else ""), flush=True)
