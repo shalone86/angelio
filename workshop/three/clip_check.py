@@ -116,7 +116,7 @@ def main():
             raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", os.path.join(tts, name + ".m4a"), "-f", "s16le", "-ar", str(sr), "-ac", "1", "-"],
                                  capture_output=True, check=True).stdout
             x, words, i = np.frombuffer(raw, np.int16) / 32768, line["words"], 0
-            for sent in [s for s in re.split(r"(?<=[.!?])\s+", line["text"].strip()) if s]:
+            for sent in [s for s in re.split(r"(?<=[.!?])(?<!\.\.\.)\s+", line["text"].strip()) if s]:
                 j = i + len(sent.split())
                 piece = x[int(words[i][0] * sr): int((words[j][0] + 0.1) * sr) if j < len(words) else len(x)]
                 if j < len(words):

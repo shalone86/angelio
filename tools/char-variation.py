@@ -2322,6 +2322,12 @@ def jesus_risen_orans():
     return h, k, p, put_hat(his_pray(f, "out", bob=True), "halo")
 
 
+def jesus_risen_bless():
+    """The risen Jesus blessing with his right hand, as he went up to heaven (his note, Dec 27, 2026)."""
+    h, k, p, f = clergy([WHITE] * 4, "#e6dfcc", beard=True)
+    return h, k, p, put_hat(arms(f, "bless"), "halo")
+
+
 def king_david_staff():
     """King David holding a staff in his hand (his ask, Dec 21, 2026): his own one-hand hold on each idle frame, the
     sleeve in the robe's purple, and a wooden staff with a gold top that goes up and down with the hand."""
@@ -2453,7 +2459,7 @@ MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old
           "bishop-mass-bless": lambda: with_hat(lambda: (lambda m: (*m[:3], arms(m[3], "offer")))(recolor_top("priest-mass-idle", lambda *a: a[3])), "mitre-west"),   # the bishop at Mass, his right hand held out to anoint (Confirmation)
           "child-asleep": lambda: lying(lambda: read("child-idle")), "child-girl-asleep": lambda: lying(lambda: read("child-girl-idle")),   # his sleeper rule, for a bedroom
           "joseph-asleep": lambda: lying(joseph_idle), "mary-asleep": lambda: lying(mary_idle),
-          "jesus-risen-idle": jesus_risen_idle, "jesus-risen-orans": jesus_risen_orans, "king-david-staff-idle": king_david_staff, "jesus-crucified": lambda: crucified("man-beard-idle", blood=True, halo=True),
+          "jesus-risen-idle": jesus_risen_idle, "jesus-risen-orans": jesus_risen_orans, "jesus-risen-bless": jesus_risen_bless, "king-david-staff-idle": king_david_staff, "jesus-crucified": lambda: crucified("man-beard-idle", blood=True, halo=True),
           **{f"{b}-kneel-{p}": (lambda b=b, p=p: kneel_pray(b, p)) for b in ("man", "man-beard", "woman", "child") for p in HIS_PRAYER},
           # the girl: no arms raised, her side hair covers it (his note, Dec 20)
           "child-girl-kneel-forward": lambda: kneel_pray("child-girl", "forward"), "child-girl-kneel-up-front": lambda: kneel_pray("child-girl", "up-front"), "child-girl-kneel-out": lambda: kneel_pray("child-girl", "out"),

@@ -167,7 +167,7 @@
     const baby = new THREE.Group(), b = PROPS["swaddled-baby"](THREE).group; b.rotation.z = -0.2; b.position.set(-0.15, 0.17, 0.29); baby.add(b); scene.add(baby); baby.userData.box = new THREE.Vector3(0.8, 0.3, 0.26); baby.userData.grip = [0, -0.06, 0.02]; baby.position.set(0, -9, 0);
     return { ...base, held: { ...base.held, ...held, baby },
       marks: { ...base.marks, "priest-c": { pos: [-0.72, 0, 0.1], face: 0.75 }, receiver: { pos: [0.55, 0, 0.2], face: -0.2 }, "next-1": { pos: [1.5, 0, 0.3], face: -0.6 }, "next-2": { pos: [2.36, 0, 0.55], face: -0.6 }, "next-3": { pos: [-1.75, 0, -0.1], face: 0.6 }, "next-4": { pos: [-2.68, 0, 0.35], face: 0.7 } },
-      shots: { ...base.shots, communion: { pos: [0.1, 2.1, 4.5], look: [0.1, 0.78, 0.0] } },
+      shots: { ...base.shots, communion: { pos: [0.1, 2.1, 4.5], look: [0.1, 0.78, 0.0] }, "communion-ask": { pos: [-0.95, 2.1, 4.7], look: [-1.0, 0.85, 0.0] } },   // ask: the priest stays clear of the answers
       tick(t, idle, since) { base.tick?.(t, idle, since); putBack(held); baby.position.set(0, -9, 0); baby.quaternion.identity(); } };
   };
 })(typeof window !== "undefined" ? window : globalThis);

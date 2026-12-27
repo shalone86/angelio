@@ -137,6 +137,7 @@ frames are matched by the head drop, not by position.
 | `jesus-teach` | Jesus teaching: right hand up beside him, left hand held out (his ask, Dec 21, 2026) |
 | `jesus-risen-idle` | his Jesus all in white, for Easter (his note, Dec 20, 2026) |
 | `jesus-risen-orans` | the risen Jesus with his arms straight out (his arms-out prayer pose), bobbing with the idle (his ask, Dec 21, 2026) |
+| `jesus-risen-bless` | the risen Jesus with his right hand raised in blessing (the Ascension), bobbing with the idle (his note, Dec 27, 2026) |
 | `jesus-crucified`, `thief-crucified`, `thief-beard-crucified` | on the cross: his man in his own "arms straight out" prayer pose, the body skin color with one strip of cloth; Jesus has red hands and feet and his halo (`crucified()`; his note, Dec 20) |
 | `man-kneel-forward`, `-up-front`, `-raised`, `-out` (also `man-beard-`, `woman-`, `child-`) | kneeling with the arms of his standing prayer poses: his kneel frame, its joined hands taken off, his man-pray arms put on; a child's arm is one voxel shorter (`kneel_pray()`; his picks, Dec 20). Hands together is his own kneel frame. The girl has `child-girl-kneel-forward`, `-up-front` and `-out`, not raised: her side hair covers it (his note) |
 | `monk-black-writing` (also brown, white, orthodox) | a monk sitting with his hands forward, for a desk: his sit pose with the arms of his hold-close pose (`monk_writing()`; his note, Dec 20) |
