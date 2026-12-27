@@ -273,6 +273,52 @@
         { m: "G4 4", c: "G 4" },
       ],
     },
+    // The Teachers and Knights party's own (Dec 2026): a court dance with a tin whistle, a harp and a tabor
+    "crown-him-dance": {
+      title: "Crown Him with Many Crowns", style: "Medieval Court Dance", vibe: "Merry 112 BPM · tin whistle, harp, tabor and little bells (the party of Teachers and Knights)",
+      bpm: 112, beats: 4, key: "D", lead: "whistle", accent: "kalimba", keys: "harp", bass: "bassGuitar", drums: "tabor", reverb: "room", swing: 0,
+      bars: [   // Matthew Bridges, 1851; George Elvey's tune Diademata, 1868; the notes as in the Open Hymnal (from Hymns Ancient and Modern, 1869)
+        { m: "D4 1, D4 0.5, D4 0.5, F#4 1, F#4 1", c: "D 4" },
+        { m: "B4 3, B4 1", c: "G 4" },
+        { m: "A4 1, D4 1, G4 1, F#4 1", c: "D 2, G 1, D 1" },
+        { m: "E4 3, E4 1", c: "A 4" },
+        { m: "F#4 1, A4 1, B4 1, A4 1", c: "D 2, G 1, D 1" },
+        { m: "G#4 1, F#4 0.5, E4 0.5, A4 1, D5 1", c: "E7 2, A 1, D 1" },
+        { m: "C#5 1, D5 1, B4 1, B4 1", c: "A 1, D 1, E7 2" },
+        { m: "A4 3, A4 1", c: "A 2, A7 2" },
+        { m: "A4 1, F#4 1, E4 1, D4 1", c: "D 2, A 1, D 1" },
+        { m: "B4 3, B4 1", c: "G 4" },
+        { m: "B4 1, G#4 1, F#4 1, E4 1", c: "E7 4" },
+        { m: "C#5 3, C#5 1", c: "A 4" },
+        { m: "D5 1.5, C#5 0.5, B4 1, A4 1", c: "D 2, G 1, D 1" },
+        { m: "G4 1, E4 1, F#4 1, A4 1", c: "Em 2, D 2" },
+        { m: "G4 1, F#4 1, E4 1, E4 1", c: "Em 1, D 1, A7 2" },
+        { m: "D4 4", c: "D 4" },
+      ],
+    },
+    // The Saints of the Whole World party's own (Dec 2026): steel drums, a bell, hand drums and shakers
+    "for-all-the-saints-calypso": {
+      title: "For All the Saints", style: "Island Calypso", vibe: "Sunny 112 BPM · steel drums, bell, hand drums and shakers (the party of the Saints of the Whole World)",
+      bpm: 112, beats: 4, key: "G", lead: "steelpan", accent: "kalimba", keys: "harp", bass: "bassGuitar", drums: "calypso", reverb: "room", swing: 0,
+      bars: [   // William How, 1864; Ralph Vaughan Williams's tune Sine Nomine, 1906; the notes as in the Open Hymnal (from The English Hymnal, 1906)
+        { m: "r 1, D5 1, B4 1, A4 1", c: "G 4" },
+        { m: "G4 3, D4 1", c: "Em 2, G 2" },
+        { m: "E4 1, G4 1, A4 1, D4 1", c: "C 2, D 2" },
+        { m: "B4 4", c: "G 4" },
+        { m: "A4 3, G4 1", c: "Am 2, A7 2" },
+        { m: "F#4 2, F#4 2", c: "D 2, A7 2" },
+        { m: "G4 1, A4 1, F#4 1, E4 1", c: "Em 2, A7 2" },
+        { m: "D4 4", c: "D 2, D7 2" },
+        { m: "G4 2, G4 2", c: "G 4" },
+        { m: "D5 3, D5 1", c: "G 4" },
+        { m: "C5 1, D5 1, C5 0.5, B4 0.5, A4 0.5, G4 0.5", c: "Am 2, G 2" },
+        { m: "A4 2, D5 2", c: "D 2, G 2" },
+        { m: "E5 1, D5 0.5, C5 0.5, D5 2", c: "C 2, G 2" },
+        { m: "G4 3, A4 0.5, B4 0.5", c: "Em 4" },
+        { m: "C5 1, B4 1, A4 2", c: "Am 2, D7 2" },
+        { m: "G4 4", c: "G 4" },
+      ],
+    },
     "praise-bright": {
       title: "Praise to the Lord, the Almighty", style: "Bright Jazz Waltz", vibe: "Lively 116 BPM · piano + music box + walking bass",
       bpm: 116, beats: 3, key: "F", lead: "piano", accent: "musicBox", keys: "epiano", bass: "bassGuitar", drums: "brushes", reverb: "plate",
@@ -637,6 +683,13 @@
       fallbackBrush(ts, { dur: 0.09, vol: vel * 0.016, freq: f * 1.5, q: 1.6, attack: 0.02, bus });
     };
 
+    // a steel drum: a bright ring that starts a little sharp, its octave and the fifth above that, and fades like a bell; long notes are rolled with two sticks
+    const playSteelPan = (m, ts, dur, vel, bus) => {
+      const f = 440 * 2 ** ((m - 69) / 12), stroke = (at, v, len) => { for (const [k, a, d] of [[1, 1, 0.34], [2.003, 0.62, 0.22], [3.01, 0.2, 0.12], [4.02, 0.13, 0.07]]) { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.setValueAtTime(f * k * 1.012, at); o.frequency.exponentialRampToValueAtTime(f * k, at + 0.04);
+        g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(v * a, at + 0.004); g.gain.setTargetAtTime(0, at + 0.006, d * Math.min(1, 0.5 + len)); o.connect(g); g.connect(bus); o.start(at); o.stop(at + len + d * 5); } fallbackBrush(at, { dur: 0.02, vol: v * 0.25, freq: 3400, q: 1.2, bus }); };
+      const v = vel * 0.2; if (dur < 1.2) return stroke(ts, v, dur); const step = 0.134, n = Math.floor((dur - 0.1) / step); for (let i = 0; i < n; i++) stroke(ts + i * step, v * (i === 0 ? 1 : 0.34 + 0.16 * Math.sin((i / n) * Math.PI)), step);
+    };
+
     // a pan flute: a soft hollow tone with a puff of breath at the start, the breath heard all through, a slow shake on long notes
     const playPanFlute = (m, ts, dur, vel, bus) => {
       const f = 440 * 2 ** ((m + 12 - 69) / 12), g = ctx.createGain(), end = ts + Math.max(0.1, dur * 0.93), v = vel * 0.19;
@@ -649,6 +702,7 @@
     const playNote = (inst, m, t, dur, vel, bus, role = "lead") => {
       const ts = Math.max(0.005, t);
       if (role === "lead" && leadId === "whistle") return playWhistle(m, ts, dur, vel, bus);
+      if (role === "lead" && leadId === "steelpan") return playSteelPan(m, ts, dur, vel, bus);
       if (role === "lead" && leadId === "panflute") return playPanFlute(m, ts, dur, vel, bus);
       if (usePack && role === "keys" && keysId === "harp") return playSample("harp", m, ts, dur, vel, bus, 4800, 0.4, 0.95);
       if (usePack) {
@@ -1017,6 +1071,23 @@
           at([1, 3], "tomHi", 0.34); at([2.5], "tomHi", 0.22); at([3.5], "tomLo", 0.42); if (bar % 2) at([1.5, 2], "tomLo", 0.3);
           if (bar % 4 === 3) at([3, 3.25, 3.75], "tomHi", 0.36);
           hitDrum("shake1", t, 0.28); hitDrum("shake2", t + 0.5 * spb, 0.24);
+        }
+      } else if (song.drums === "tabor") {
+        // a court dance: the deep side of a tabor on one and three, light sticks between, finger cymbals, a roll at the end of each four bars
+        for (let b = 0; b < nBars * 4; b++) if (inR(b)) {
+          const bar = Math.floor(b / 4), inBar = b % 4, t = t0 + b * spb;
+          if (inBar === 0) hitDrum("floor", t, 0.6); if (inBar === 2) hitDrum("floor", t, 0.42);
+          hitDrum("tomLo", t + 0.5 * spb, inBar % 2 ? 0.3 : 0.2); if (inBar % 2) hitDrum("tomLo", t, 0.36); if (inBar === 1) hitDrum("tomLo", t + 0.75 * spb, 0.22);
+          if (inBar % 2) hitDrum("tamb", t, 0.24); if (inBar === 0 && bar % 2 === 0) hitDrum("bell", t, 0.13);
+          if (inBar === 3 && bar % 4 === 3) { hitDrum("tomLo", t + 0.25 * spb, 0.3); hitDrum("tomLo", t + 0.75 * spb, 0.42); }
+        }
+      } else if (song.drums === "calypso") {
+        // an island dance: a soft deep drum on every beat, shakers in fours, a bell off the beat, hand drums that push into the next bar
+        for (let b = 0; b < nBars * 4; b++) if (inR(b)) {
+          const bar = Math.floor(b / 4), inBar = b % 4, t = t0 + b * spb, at = (list, name, vol) => { for (const c of list) if (Math.floor(c) === inBar) hitDrum(name, t + (c - inBar) * spb, vol); };
+          hitDrum("kick2", t, inBar % 2 ? 0.34 : 0.5); hitDrum("shake1", t, 0.2); hitDrum("shake2", t + 0.5 * spb, 0.3); hitDrum("shake2", t + 0.75 * spb, 0.16);
+          at([0.5, 1.5, 2.5, 3.5], "bell", 0.12); at([0.75, 1.5, 2.75, 3.5], "tomHi", 0.3); at([1, 3], "rim", 0.28); at(bar % 2 ? [3.75] : [2.5], "tomLo", 0.4);
+          if (bar % 4 === 3) at([3, 3.25, 3.5, 3.75], "tomHi", 0.3);
         }
       } else if (song.drums === "bossa3") {
         for (let b = 0; b < nBars * 3; b++) if (inR(b)) {

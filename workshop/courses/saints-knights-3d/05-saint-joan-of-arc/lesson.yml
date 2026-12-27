@@ -17,7 +17,7 @@ voice:
   respell: { Orleans: Orlayon, Reims: Ranss, "1420": fourteen twenty, "1429": fourteen twenty nine, "1431": fourteen thirty one }
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
     joan: { speaker: "qwen:saint-martha", speed: 0.95 }
-    michael: { speaker: "qwen:saint-thomas", speed: 0.9 }
+    michael: { speaker: "qwen:saint-thomas", speed: 0.9, fx: soft }
 music:
   song: holy-god
   volume: 0.08

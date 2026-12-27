@@ -1385,6 +1385,9 @@
     while (todo.length) { const c = todo.pop(); for (const [a, b, d] of [[1, 0, 0], [-1, 0, 0], [0, -1, 0], [0, 0, -1], [0, 0, 1], [0, -1, -1], [1, -1, 0], [-1, -1, 0]]) { const n = may.get(key(c[0] + a, c[1] + b, c[2] + d)); if (!n || got.has(n)) continue; if (low(n) === low(c)) { got.add(n); todo.push(n); } else if (hem(n) && a === 0 && b === -1 && d === 0) for (let m = n; m && hem(m); m = may.get(key(m[0], m[1] - 1, m[2]))) got.add(m); } }
     return got;
   }
+  // gray strands in dark hair or a dark beard (host-dad, host-mom): they go with the hair. A gray spot under his chin stayed
+  // on the hoodie while the head bobbed (his note, Dec 26). Only these grays, so nobody's gray shirt is taken for hair.
+  const STRANDS = new Set(["#75716f", "#4e4b4a", "#8f8b8c", "#5f5b5d"]);
   function splitHead(cells, eyes, big = 1, hair = null) {
     const e = String(eyes || "").toLowerCase(); if (!e) return null;
     const topAll = Math.max(...cells.map((c) => c[1]));
@@ -1392,7 +1395,7 @@
     if (!eyeCells.length || eyeCells.length > 4 * big * big) return null;
     const top = Math.max(...eyeCells.map((c) => c[1])) + 2 * big, neck = top - 3.5 * big, key = (c) => placeKey(c[0], c[1], c[2]);
     // a beard hangs a row below the chin: it goes with the head (his note on Jesse), so it never stays behind on the shirt
-    const h = String(hair || "").toLowerCase(), isBeard = (c) => oldBeard?.has(c) || (h && c[1] > neck - big && c[1] <= neck && String(c[3]).toLowerCase().slice(0, 7) === h);
+    const h = String(hair || "").toLowerCase(), isBeard = (c) => oldBeard?.has(c) || (h && c[1] > neck - big && c[1] <= neck && (String(c[3]).toLowerCase().slice(0, 7) === h || STRANDS.has(String(c[3]).toLowerCase().slice(0, 7))));
     // An old man's white or gray beard is painted its own color, so the hair color misses it (Peter's stayed on his shirt
     // while his face turned; his note, Dec 21): blocks of one gray right under the chin, a color the body hardly has anywhere else.
     const exs = eyeCells.map((c) => c[0]), mx = (Math.min(...exs) + Math.max(...exs)) / 2, face = Math.max(...eyeCells.map((c) => c[2]));
@@ -1540,11 +1543,11 @@
       else if (!none && split.head.some((c) => low(c) === cover && c[1] < eyeY)) hc = cover;
     }
     if (split.cloth) return [];                                        // the cord holds it: it only bobs with him
-    const HC = new Set([hc, ...(split.hangCols || [])]); HC.delete(""); const isHair = (c) => HC.has(low(c));
+    const HC = new Set([hc, ...(split.hangCols || [])]); HC.delete(""); if (hc) for (const s of STRANDS) HC.add(s); const isHair = (c) => HC.has(low(c));
     const headHair = split.head.filter(isHair), solid = split.head.filter((c) => !isHair(c));
     if (!headHair.length || !solid.length) return [];
     const SIDES = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]], S = new Set(solid.map((c) => key(c[0], c[1], c[2])));
-    const H = new Map(), may = new Map(split.body.map((c, j) => [key(c[0], c[1], c[2]), [c, j]]).filter(([, v]) => low(v[0]) === hc && v[0][1] > split.neck - 2 * big));
+    const H = new Map(), may = new Map(split.body.map((c, j) => [key(c[0], c[1], c[2]), [c, j]]).filter(([, v]) => (low(v[0]) === hc || (hc && STRANDS.has(low(v[0])))) && v[0][1] > split.neck - 2 * big));
     split.head.forEach((c, j) => { if (isHair(c)) H.set(key(c[0], c[1], c[2]), { c, j, head: true }); });
     const grow = [...H.values()];
     while (grow.length) { const { c } = grow.pop(); for (const [a, b, d] of SIDES) { const k = key(c[0] + a, c[1] + b, c[2] + d); if (may.has(k) && !H.has(k)) { const [bc, j] = may.get(k), e = { c: bc, j, head: false }; H.set(k, e); grow.push(e); } } }

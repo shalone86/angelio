@@ -1,0 +1,88 @@
+# The party of the "Saints of the Whole World" (his plan, Dec 24, 2026: a dance party after every section of the Saints). Not a lesson: no questions, no quiz, no cards.
+# Under the tree of life Saint Josephine Bakhita says one welcome, then the song goes round and round and all the saints of the thirteen lessons sing, play and dance, for as long
+# as the child stays (kits/party-world.js). Everybody here is in heaven, so everybody has a halo.
+title: "The Whole World Party"
+slug: whole-world-party
+status: draft
+kind: party
+course: saints-world-3d
+excerpt: >-
+  A celebration for children who watched the saints of the whole world: they sing, play and dance together under the tree of life.
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party-pray, soldiers, saints, brave-martyrs, teachers-monks, teachers-monks-2, party-believe, knights-friars, knights-friars-2, history-saints, whole-world, clean-monday, whole-world-2, whole-world-3, whole-world-4, middle-benedict, whole-world-5, middle-friars, missions-mexico, missions-voyages, missions-lima, party, party-live, party-modern, party-world]
+kicker: Saints
+voice:
+  speaker: "qwen:mary-magdalene"
+  speed: 0.92
+# "For All the Saints" on steel drums, three times: everybody dances in a ring; the kalimba sings while the fruits light up; then quietly without the drums
+music:
+  song: for-all-the-saints-calypso
+  volume: 0.1
+  lift: 4
+  takes: [{}, { solo: accent, take: 1 }, { take: 2 }]
+
+stage:
+  set: nations-party
+  mouths: true
+  # `party:` is [beat, what, …] in beats of the song, 64 to the round, 192 in all (the words: kits/party-pray.js and kits/party.js)
+  # `stars: 2` or `stars: 3`: who comes only when the child has that many stars on every lesson
+  cast:
+    bakhita: { saint: true, walks: true, body: woman, figure: saint-bakhita-idle, mark: host, halo: add, look: { eyes: "#2a1a10", skin: "#6f4329" },
+      party: [[0, sway], [16, clap], [32, sway], [60, clap], [80, twirl], [92, look], [116, clap], [140, sway], [160, clap], [180, sway]] }
+    # six of the saints dance round her in a ring
+    carlo: { saint: true, walks: true, body: man, figure: saint-carlo-idle, mark: ring-1, halo: add, look: { eyes: "#2a1a10", skin: "#f0c69a" },
+      party: [[0, hop], [16, clap], [32, ring, 1], [60, hop, b], [76, twirl], [92, look], [112, clap], [128, ring, -1], [160, hop], [180, sway]] }
+    alphonsa: { saint: true, walks: true, body: woman, figure: saint-alphonsa-idle, mark: ring-2, halo: add, look: { eyes: "#2a1a10", skin: "#a86a40" },
+      party: [[0, sway], [16, clap], [32, ring, 1], [60, step], [76, clap], [92, look], [112, sway], [128, ring, -1], [160, clap], [180, sway]] }
+    kolbe: { saint: true, walks: true, body: man, figure: saint-kolbe-idle, mark: ring-3, halo: add, look: { hair: "#5a3a22", eyes: "#2a1a10", skin: "#f0c69a" },
+      party: [[0, hop, b], [16, clap], [32, ring, 1], [60, hop], [76, clap], [92, look], [112, hop, b], [128, ring, -1], [160, clap], [180, sway]] }
+    mariam: { saint: true, walks: true, body: woman, figure: saint-mariam-idle, mark: ring-4, halo: add, look: { eyes: "#2a1a10", skin: "#dcaa7c" },
+      party: [[0, sway], [16, clap], [32, ring, 1], [60, clap], [76, twirl], [92, look], [112, clap], [128, ring, -1], [160, sway], [180, sway]] }
+    gianna: { saint: true, walks: true, body: woman, figure: saint-gianna-idle, mark: ring-5, halo: add, look: { hair: "#3a2216", eyes: "#2a1a10", skin: "#f0c69a" },
+      party: [[0, hop, b], [16, clap], [32, ring, 1], [60, hop, b], [76, clap], [92, look], [112, step], [128, ring, -1], [160, hop, b], [180, sway]] }
+    seton: { saint: true, walks: true, body: woman, figure: saint-seton-idle, mark: ring-6, halo: add, look: { eyes: "#2a1a10", skin: "#f0c69a" },
+      party: [[0, clap], [16, sway], [32, ring, 1], [60, step, b], [76, clap], [92, look], [112, sway], [128, ring, -1], [160, clap], [180, sway]] }
+    # the musicians: Charles Lwanga at the steel drum, one of the martyrs of Libya with a thumb piano, Rafqa with a tambourine
+    charles: { plays: drum, taps: true, saint: true, body: man, figure: saint-lwanga-idle, mark: steel, halo: add, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#5e3822" }, party: [[0, play]] }
+    martyr-1: { tattoo: true, plays: thumb-piano, hold: hold-close, saint: true, body: man-beard, figure: martyr-libya-beard-idle, mark: thumb, halo: add, look: { hair: "#241812", eyes: "#2a1a10", skin: "#d0a078", shoes: "#4a3020" }, party: [[0, play]] }
+    rafqa: { plays: tambourine, hold: hold-out, holdAt: [-0.38, 0.34, 0.41], saint: true, body: woman, figure: saint-rafqa-idle, mark: tambourine, halo: add, look: { eyes: "#2a1a10", skin: "#dcae84" }, party: [[0, play]] }
+    # at the feast table: Charbel the farmer carries the bread round
+    charbel: { plays: basket, saint: true, walks: true, body: man-beard, figure: saint-charbel-idle, mark: table-3, halo: add, look: { hair: "#eceae4", eyes: "#2a1a10", skin: "#dcae84" },
+      party: [[0, sway], [14, go, lane-f, 0.7, [lane-t]], [40, sway], [70, go, table-3, 0.7, [lane-t]], [92, look], [116, sway]] }
+    josaphat: { saint: true, recolor: { "#ffff33": "#d4a436" }, body: man-beard, figure: saint-josaphat-idle, mark: table-1, halo: add, look: { hair: "#6a4426", eyes: "#2a1a10", skin: "#ecc4a0", chasuble: "#a02c34" },
+      party: [[0, sway], [24, clap], [48, sway], [92, look], [116, clap], [150, sway]] }
+    maloyan: { saint: true, body: man-beard, figure: saint-maloyan-idle, mark: table-2, halo: add, look: { hair: "#2a1c14", eyes: "#2a1a10", skin: "#d8a878" },
+      party: [[0, clap], [20, sway], [70, clap], [92, look], [112, sway], [140, clap], [170, sway]] }
+    # on the first step, under the tree: Jesus and his mother
+    jesus: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" }, party: [[0, sway], [40, clap], [64, sway], [150, clap], [174, sway]] }
+    mary: { body: woman, figure: mary-idle, halo: add, mark: mary, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" }, party: [[0, sway], [52, clap], [76, sway], [92, look], [120, sway], [158, clap], [180, sway]] }
+    # with 2 stars: more martyrs of Libya, Juan Diego of Mexico, Kateri, two angels
+    martyr-2: { stars: 2, tattoo: true, body: man, figure: martyr-libya-idle, mark: side-l, halo: add, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#dcb088", shoes: "#4a3020" }, party: [[0, sway], [24, clap], [50, sway], [92, look], [112, sway], [150, clap], [176, sway]] }
+    martyr-3: { stars: 2, tattoo: true, body: man, figure: martyr-libya-short-idle, mark: side-r, halo: add, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#5a3820", shoes: "#4a3020" }, party: [[0, sway], [30, clap], [56, sway], [92, look], [112, sway], [140, clap], [176, sway]] }
+    angel-1: { stars: 2, body: man, figure: angel-halo-idle, mark: step-l2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" }, party: [[0, sway], [92, look], [112, sway]] }
+    angel-2: { stars: 2, body: man, figure: angel-halo-idle, mark: step-r2, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#8a5a3a" }, party: [[0, sway], [92, look], [112, sway]] }
+    juan: { stars: 2, body: man, figure: saint-juan-diego-idle, mark: step-l1, halo: add, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e" }, party: [[0, sway], [20, clap], [46, sway], [92, look], [112, sway], [146, clap], [176, sway]] }
+    kateri: { stars: 2, body: woman, figure: saint-kateri-idle, mark: step-r1, halo: add, look: { hair: "#1a171c", eyes: "#2a1a10", skin: "#c08050" }, party: [[0, sway], [36, clap], [62, sway], [92, look], [112, sway], [156, clap], [176, sway]] }
+    # with 3 stars: more of the family of the saints, on the step above
+    john-paul: { stars: 3, body: man, figure: saint-john-paul-ii-idle, mark: high-l1, halo: add, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#f0c69a" }, party: [[0, sway], [92, look], [112, sway]] }
+    teresa: { stars: 3, body: woman, figure: saint-teresa-calcutta-idle, mark: high-r1, halo: add, look: { hair: "#8a8a8a", eyes: "#2a1a10", skin: "#b07a4a" }, party: [[0, sway], [92, look], [112, sway]] }
+    therese: { stars: 3, body: woman, figure: saint-therese-idle, mark: high-l2, halo: add, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a" }, party: [[0, sway], [92, look], [112, sway]] }
+    porres: { stars: 3, tonsure: crown, body: man, figure: saint-martin-de-porres-idle, mark: high-r2, halo: add, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2c" }, party: [[0, sway], [92, look], [112, sway]] }
+    martyr-4: { stars: 3, tattoo: true, body: man-beard, figure: martyr-libya-beard-idle, mark: high-l3, halo: add, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#c89060", shoes: "#4a3020" }, party: [[0, sway], [92, look], [112, sway]] }
+    martyr-5: { stars: 3, tattoo: true, body: man, figure: martyr-libya-short-idle, mark: high-r3, halo: add, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c08a5c", shoes: "#4a3020" }, party: [[0, sway], [92, look], [112, sway]] }
+  props: {}
+
+sections:
+  - id: welcome
+    say: >-
+      You did it! You met saints from all over the world, from Africa and India, from America and Lebanon, from Italy and Ukraine! Jesus calls every people to be his friends. He is calling you, too! Come and celebrate with us!
+    cues:
+      - { at: 0, camera: host }
+  - id: party
+    loop: { song: for-all-the-saints-calypso, bpm: 112, beats: 192 }
+    cues:
+      - { at: 0, camera: wide, ease: 9 }
+      - { at: 12, camera: music, ease: 8 }
+      - { at: 23, camera: things, ease: 7 }
+      - { at: 33, camera: table, ease: 7 }
+      - { at: 43, camera: end, ease: 7 }   # with 3 stars the big surprise, else the host
+      - { at: 94.5, camera: host, ease: 8 }   # back where the song starts, so the camera does not jump when it starts over

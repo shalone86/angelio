@@ -13,8 +13,7 @@ watch_id: why-did-jesus-die-on-the-cross
 kits: [believe, places-bible, places-world, east, latin, the-cross]
 kicker: What We Believe · Lesson 8
 voice:
-  speaker: "qwen:storyteller"
-  speed: 0.9
+  speaker: "qwen:own-b"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
 music:
   song: amazing-grace-lofi
   volume: 0.08
@@ -29,10 +28,11 @@ thumb:
     - { figure: mary-idle, size: 1.1, pos: [-1.05, 0, 0.1], face: 0.35, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
     - { figure: john-fisherman-idle, size: 1.1, pos: [1.05, 0, 0.1], face: -0.35, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
 stage:
+  mouths: true                # small block mouths
   set: classroom
   touch: [[m1, "a pew"], [m2, "a pew"], [m3, "a pew"], [m4, "a pew"], [m5, "a pew"], [m6, "a pew"], [m7, "a pew"], [m8, "a pew"], [priest, "the altar"], [priest, "the tabernacle"], [priest, "the sanctuary lamp"]]   # standing at their places
   cast:
-    dad: { body: man-beard, figure: man-beard-idle, mark: host, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
+    dad: { body: man-beard, figure: host-dad-idle, mark: host, look: { hair: "#0e0c0d", eyes: "#120d0b", skin: "#94694e" } }
     # the class is a mix of children (his note, Dec 21)
     kid: { body: child, figure: child-idle, mark: kid, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060", shirt: "#e8574a", shoes: "#3a2a20" } }
     s1:  { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#4f9a48", shoes: "#3a2a20" } }

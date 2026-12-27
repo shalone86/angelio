@@ -15,6 +15,8 @@ export const PARTIES = {
   celebrate: { title: "The Sacraments and the Mass Party", where: "the family's yard", sticker: "vox:party-celebrate" },
   "lent-easter": { title: "The Easter Party", where: "the family's yard, on Easter morning", sticker: "vox:party-easter" },
   "saints-friends-and-martyrs": { title: "The Friends and Martyrs Party", where: "the garden of heaven", sticker: "vox:party-saints" },   // a section of the Saints page, two story groups (saints.js SECTIONS)
+  "saints-teachers-and-knights": { title: "The Teachers and Knights Party", where: "the gates of heaven", sticker: "vox:party-knights", lessons: 12 },
+  "saints-whole-world": { title: "The Whole World Party", where: "the tree of life", sticker: "vox:party-world", lessons: 12 },
 };
 export const partyFile = (id) => `party/${id}.json`;
 export const partyPicture = (id) => `party/${id}.jpg`;
