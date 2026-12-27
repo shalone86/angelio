@@ -8,7 +8,7 @@ import { Quick } from "./quick.js";
 import { Meet } from "./meet.js";
 import { viewMat } from "./mat.js";
 import * as B from "./board.js";
-import { speak, stop, clearAutoMute, browserVoices, preload, whenQuiet } from "./kit/tts.js";
+import { speak, stop, clearAutoMute, browserVoices, preload, chosenVoice, whenQuiet } from "./kit/tts.js";
 import { stickerBook, wireVoiceToggle, stickerHtml, STICKERS } from "./kit/ui.js";
 import { health } from "./kit/api.js";
 import { sfx } from "./kit/sound.js";
@@ -447,7 +447,7 @@ keepDockVisible();
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 
 // Warm the voice for the words said over and over (praise, the usual lines, number names).
-preload([
+if (!/^[fm]$/.test(chosenVoice())) preload([ // Dad and Mom: the lesson's animal says these, from its own recordings
   "Yes!", "That's right!", "You got it!", "Great!", "Correct!", "Awesome!", "Super trading!", "Great job!", "Wow!",
   "You did it!", "Here's the answer.", "You did it! You got a new sticker!", "Now it's your turn!",
   "Ten ones make one ten. It moves to the left!",

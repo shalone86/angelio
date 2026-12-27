@@ -578,7 +578,7 @@ function viewPlay(stageId) {
   Promise.all([modelsPromise, housesPromise]).then(([models, houses]) => {
     if (!alive || !canvas.isConnected) return;
     try { road = createRoad(canvas, { models, houses, crewInfo: who, crews, together: two, flairId: activeFlair.id }); }
-    catch { road = null; say(bubble, "This screen can't show the road. Tap the ✕ to go back and pick another game!"); return; } // (no WebGL: a gentle message, the page stays usable)
+    catch { road = null; say(bubble, "This screen can't show the road. Tap the ✕ button to go back and pick another game!"); return; } // (no WebGL: a gentle message, the page stays usable)
     road.sync(g);
     syncHud();
     renderPins();
