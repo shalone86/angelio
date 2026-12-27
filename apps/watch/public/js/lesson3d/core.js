@@ -1198,9 +1198,9 @@
       const [prop, part] = key.split(".");
       return props[prop] && props[prop].hits && props[prop].hits[part];
     }
-    /** The one who tells the lesson: whoever stands on the mark `host` at home (or `stage: { host: name }`, `host: false` for nobody). His
+    /** The one who tells the lesson: whoever stands on the mark `host` (or `lectern-side`) at home (or `stage: { host: name }`, `host: false` for nobody). His
      *  mouth moves for every word that isn't somebody else's, questions too (the owner's note, Dec 26, 2026). */
-    const storyteller = lesson.stage.host === false ? null : lesson.stage.host ?? Object.keys(cast).find((n) => !cast[n].place && cast[n].spec.mark === "host") ?? null;
+    const storyteller = lesson.stage.host === false ? null : lesson.stage.host ?? Object.keys(cast).find((n) => !cast[n].place && /^(host|lectern-side)$/.test(cast[n].spec.mark)) ?? null;
     /** Who on stage now is the one talking: `who` is a name in voice.cast; the same person is `martha` at home and
      *  `martha-r` on the road. `as`: the name he goes by on stage, if it's another (voice.cast `on_stage`). */
     function speaker(who, st, as = who) {
