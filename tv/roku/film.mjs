@@ -3,6 +3,7 @@
 //   node tv/roku/film.mjs what-is-the-trinity          a published lesson, by its id on Watch & Sing, just as it is there (Fire TV and Roku play the same clips)
 //   node tv/roku/film.mjs believe-3d/01-who-is-god     a lesson in the workshop, before it is sent          [outdir] [--only=0,3] [--pages=3]
 // Needs `npm install` in workshop/, ffmpeg, Google Chrome, playwright-core (or PLAYWRIGHT=<its folder>) and the internet.
+import { join, VIDEO } from "./join.mjs";
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
@@ -148,8 +149,7 @@ try {
       const c = plan.clips[n], file = path.join(out, `clip-${n}.mp4`), len = Math.max(1, Math.round(c.seconds * FPS)) / FPS;
       const ff = spawn("ffmpeg", ["-y", "-v", "error", "-f", "image2pipe", "-framerate", String(FPS), "-c:v", "mjpeg", "-i", "-", "-ss", String(c.from), "-t", String(len), "-i", wav,
         "-map", "0:v", "-map", "1:a", "-af", `afade=t=in:d=0.03,afade=t=out:st=${Math.max(0, len - 0.12)}:d=0.12,apad`, "-t", String(len),
-        "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-maxrate", "8M", "-bufsize", "12M", "-profile:v", "high", "-level", "4.1", "-g", "60",
-        "-vf", "scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+        ...VIDEO,
         "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-ac", "2", "-movflags", "+faststart", file], { stdio: ["pipe", "inherit", "inherit"] });
       ff.stdin.on("error", () => {}); enc.set(String(n), ff);
       const closed = once(ff, "close"), frames = await p.evaluate((a) => film(...a), [n, c.from, c.to, FPS, W, H]);
@@ -162,6 +162,7 @@ try {
   const pages = Math.min(+(flags.pages || 3), jobs.length);
   await Promise.all(Array.from({ length: pages }, async (_, i) => work(i ? await open() : first)));
   fs.writeFileSync(path.join(out, "lesson.json"), JSON.stringify({ v: 1, title: plan.title, kicker: plan.kicker, quiz: plan.quiz, clips: plan.clips.map((c, i) => ({ video: `clip-${i}.mp4`, still: `still-${i}.jpg`, seconds: c.seconds })), asks: plan.asks }, null, 1));
+  if (!flags.only) { const f = join(out); console.log(`one video: ${f.mb.toFixed(1)} MB`); }
 } catch (e) { failed = true; console.error(e.message); }
 await b.close(); server.close(); if (!process.env.KEEP_SOUND) fs.rmSync(wav, { force: true }); fs.rmSync(path.join(out, ".work"), { recursive: true, force: true });
 process.exit(failed ? 1 : 0);
