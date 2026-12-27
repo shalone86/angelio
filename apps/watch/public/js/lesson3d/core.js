@@ -3071,9 +3071,9 @@
   // ───────── building blocks for the kits: small voxels drawn as one skin, cut stone, trees, jars, things for a hand ─────────
   // Old places of big plain boxes, and how they are dressed in small blocks (`dress`, below). A name here is all it takes: no kit and no lesson changes.
   const DRESS = root.LessonCore.DRESS = {
-    "jerusalem-gate": {}, "myra-house": { wall: "plaster" }, "nazareth-home": { wall: "plaster" }, "mary-home": { wall: "plaster" }, "nazareth-boy": { wall: "plaster" }, "macrina-house": { wall: "plaster" },
-    giving: {}, "kings-street": { ground: "paving" }, "kings-street-day": { ground: "paving" }, "hallow-street": { ground: "paving" }, "souling-lane": { ground: "paving" }, "mercy-street": { ground: "paving" },
-    heaven: {}, "chief-bed": {}, "monk-cell": {}, "macrina-evening": {}, "brothers-cell": {}, "dominic-cell": {}, "dunstan-cell": {}, "martin-dream": {}, "jericho-road": { wall: "rock" }, "thomas-road": { wall: "rock" }, wilderness: { wall: "rock" }, "lent-desert": { wall: "rock" }, sinai: { wall: "rock" }, "church-green": {}, santiago: {}, "mercy-green": {}, "cross-green": {}, "apostles-room": {}, "last-supper": {}, "john-supper": {}, "eucharist-supper": {}, "forty-days": {}, "pentecost-room": {}, "upper-room-prayer": {}, "capernaum-house": {}, "matthews-house": {}, "temple-court": { ground: "paving" }, "temple-steps": { ground: "paving" }, "house-supper": {}, "bethany-home": {}, "thomas-room": {},
+    "jerusalem-gate": { rug: false }, "myra-house": { wall: "plaster" }, "nazareth-home": { wall: "plaster" }, "mary-home": { wall: "plaster" }, "nazareth-boy": { wall: "plaster" }, "macrina-house": { wall: "plaster" },
+    giving: { rug: false }, "kings-street": { ground: "paving", rug: false }, "kings-street-day": { ground: "paving", rug: false }, "hallow-street": { ground: "paving", rug: false }, "souling-lane": { ground: "paving", rug: false }, "mercy-street": { ground: "paving", rug: false },
+    heaven: { rug: false }, "chief-bed": {}, "monk-cell": {}, "macrina-evening": {}, "brothers-cell": {}, "dominic-cell": {}, "dunstan-cell": {}, "martin-dream": {}, "jericho-road": { wall: "rock" }, "thomas-road": { wall: "rock" }, wilderness: { wall: "rock" }, "lent-desert": { wall: "rock" }, sinai: { wall: "rock" }, "church-green": { rug: false }, santiago: { rug: false }, "mercy-green": { rug: false }, "cross-green": { rug: false }, "apostles-room": {}, "last-supper": {}, "john-supper": {}, "eucharist-supper": {}, "forty-days": {}, "pentecost-room": {}, "upper-room-prayer": {}, "capernaum-house": {}, "matthews-house": {}, "temple-court": { ground: "paving", rug: false }, "temple-steps": { ground: "paving", rug: false }, "house-supper": {}, "bethany-home": {}, "thomas-room": {},
   };
   root.LessonCore.waterClock = { value: 0 };       // moves all the water (waterMat, below)
   root.LessonCore.voxels = (() => {
@@ -3345,7 +3345,7 @@
   // size and in the same spot, so marks, shots, solids and parts stay true: walls in cut stone or old plaster, planks, earth or paving underfoot,
   // round leafy trees, turned jars. Boxes that glow, are see-through, thin as cloth, moving, or already in small blocks are left alone.
   const shade = (hex, k) => "#" + [16, 8, 0].map((q) => Math.max(0, Math.min(255, Math.round(((hex >> q) & 255) * k))).toString(16).padStart(2, "0")).join("");
-  const dress = (THREE, scene, { wall = "stone", ground = "earth", least = 0.42 } = {}) => {
+  const dress = (THREE, scene, { wall = "stone", ground = "earth", least = 0.42, rug = true } = {}) => {
     const md = (a, n) => ((a % n) + n) % n, hsl = { h: 0, s: 0, l: 0 }, done = [];
     for (const o of [...scene.children]) {
       const g = o.geometry?.type === "BoxGeometry" && !o.isInstancedMesh ? o.geometry.parameters : null, m = o.material;
@@ -3354,7 +3354,7 @@
         const L = fineLayer(1), W = g.width * 1.2 / 19, Y = g.height * 1.25 / 21; for (const [x, y, z, c] of jarVox().m.values()) L.set(x, y, z, c); const q = L.mesh(THREE, { under: true }).geometry; q.translate(-0.5, 0, -0.5); q.scale(W, Y, W); q.translate(0, -g.height / 2, 0); q.parameters = g; o.geometry = q; o.material = new THREE.MeshLambertMaterial({ color: 0xffffff, vertexColors: true });
         for (const n of scene.children) if (n !== o && n.geometry?.type === "BoxGeometry" && Math.abs(n.position.x - o.position.x) < 0.01 && Math.abs(n.position.z - o.position.z) < 0.01 && n.position.y > o.position.y && n.position.y < o.position.y + g.height) n.visible = false; continue;
       }
-      if (wall !== "rock" && g.height < 0.03 && g.width > 1 && g.depth > 0.6 && o.position.y < 0.1 && (m.color.getHSL(hsl), hsl.s > 0.25 && hsl.l < 0.58) && !(hsl.h > 0.17 && hsl.h < 0.6)) {   // a plain rug: a woven one, with a border and a row of diamonds
+      if (rug && wall !== "rock" && g.height < 0.03 && g.width > 1 && g.depth > 0.6 && o.position.y < 0.1 && (m.color.getHSL(hsl), hsl.s > 0.25 && hsl.l < 0.58) && !(hsl.h > 0.17 && hsl.h < 0.6)) {   // a plain rug: a woven one, with a border and a row of diamonds
         const c0 = m.color.getHex(), V = 0.05, L = fineLayer(V), X = Math.round(g.width / V), Z = Math.round(g.depth / V); for (let x = 0; x < X; x++) for (let z = 0; z < Z; z++) { const e = Math.min(x, z, X - 1 - x, Z - 1 - z), u = md(x - (X >> 1), 14) - 6.5, v = md(z - (Z >> 1) + 7, 14) - 6.5, q = Math.abs(u) + Math.abs(v); L.set(x, 0, z, e < 1 ? "#e8d6ac" : e < 3 ? shade(c0, 0.72) : e < 4 ? "#e0bc62" : q < 2 ? "#e8d6ac" : q < 4 ? "#3f5a72" : q < 5.2 ? "#e0bc62" : shade(c0, hash(x >> 1, z) > 0.5 ? 0.93 : 1)); }
         const q = L.mesh(THREE).geometry; q.translate(-X * V / 2, -V / 2, -Z * V / 2); q.scale(g.width / (X * V), g.height / V, g.depth / (Z * V)); q.parameters = g; o.geometry = q; o.material = new THREE.MeshLambertMaterial({ color: 0xffffff, vertexColors: true }); continue;
       }
