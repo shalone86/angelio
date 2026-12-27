@@ -98,6 +98,9 @@
     [["#8a4a3a", -3.2], ["#5a6a8a", -1.0], ["#7a6a4a", 1.2], ["#6a3a4a", 3.4]].forEach(([c, x], i) => {
       box(2.0, 2.4 + (i % 2) * 0.5, 1.2, c, x, 1.2 + (i % 2) * 0.25, -3.6);
       box(2.2, 0.15, 1.4, "#f2f4f8", x, 2.45 + (i % 2) * 0.5, -3.6, { cast: false });
+      const q = 2.4 + (i % 2) * 0.5; for (const dx of [-0.5, 0.5]) { box(0.52, 0.57, 0.035, "#e8e0d0", x + dx, 1.5, -2.985, { cast: false }); for (const [w, h] of [[0.03, 0.45], [0.4, 0.03]]) box(w, h, 0.05, "#e8e0d0", x + dx, 1.5, -2.972, { cast: false }); box(0.56, 0.06, 0.12, "#f4f7fb", x + dx, 1.22, -2.95, { cast: false }); }   // frames, crossbars, snow on the sills
+      box(0.5, 0.95, 0.05, ["#3a5a4a", "#7a3a30", "#4a4a6a", "#5a3a28"][i], x, 0.475, -2.98, { cast: false }); box(0.05, 0.05, 0.05, "#d8b050", x + 0.16, 0.48, -2.94, { cast: false });
+      for (let k = 0; k < 4; k++) box(2.24 - k * 0.02, 0.2, 1.3 - k * 0.3, k === 3 ? "#f6f8fc" : "#e8edf6", x, q + 0.2 + k * 0.18, -3.6, { cast: false }); box(0.28, 0.7, 0.28, "#7a4a40", x + 0.55, q + 0.75, -3.7, { cast: false }); box(0.32, 0.08, 0.32, "#f6f8fc", x + 0.55, q + 1.14, -3.7, { cast: false });   // a door, a snowy roof, a chimney
       for (const dx of [-0.5, 0.5]) wins.push(box(0.4, 0.45, 0.04, "#ffd890", x + dx, 1.5, -2.98, { cast: false, emissive: new THREE.Color("#a07020") }));
     });
     // a lamp post and a bench

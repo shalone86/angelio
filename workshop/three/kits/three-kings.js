@@ -52,6 +52,14 @@
     // the houses across the street are his (props `{ kit: model }` on marks h1..h5); a dark lane behind them
     box(18, 0.1, 4, "#4a4a54", 0, -0.04, -7.6, { cast: false });
     const lights = [];
+    // the other side of the street, behind the camera: seen when it turns to the children at the front
+    { const HC = night ? ["#4a4468", "#5a4a5c", "#46506e", "#5c5448"] : ["#e2cfae", "#d8a890", "#b8c4d8", "#e8dcc0"], RC = night ? ["#3a2a3c", "#2e3450"] : ["#a85632", "#5a6478"];
+      for (let i = 0; i < 18; i++) { const x = -27 + i * 3, h = 2.7 + hash(i, 31) * 1.5, z = 11.4 + hash(i, 32) * 0.6; box(2.9, h, 1.6, HC[i % 4], x, h / 2, z, { cast: false });
+        for (let k = 0; k < 5; k++) box(3.1, 0.24, 1.9 - k * 0.36, RC[i & 1], x, h + 0.1 + k * 0.22, z, { cast: false });
+        for (const dx of [-0.8, 0.8]) for (const y of [1.0, 2.1]) if (y < h - 0.4) { const on = night && hash(i * 4 + (dx > 0 ? 1 : 0), y * 10) > 0.35; box(0.66, 0.76, 0.06, night ? "#2a2438" : "#f4ecdc", x + dx, y, z - 0.81, { cast: false }); for (const q of [-0.14, 0.14]) for (const r of [-0.17, 0.17]) box(0.22, 0.28, 0.08, on ? "#ffd890" : night ? "#232a4c" : "#a8d0e8", x + dx + q, y + r, z - 0.82, on ? glowing("#a07020") : { cast: false }); }
+        box(0.6, 1.3, 0.08, ["#5a3a28", "#2f5a4a", "#7a3030"][i % 3], x, 0.65, z - 0.82, { cast: false }); }
+      box(58, 0.1, 9, night ? "#565660" : "#8a8a92", 0, -0.052, 7.6, { cast: false });
+      for (let i = 0; i < (night ? 60 : 0); i++) box(0.05, 0.05, 0.05, "#fff6d0", -13 + hash(i, 35) * 26, 5.4 + hash(i, 36) * 4, 14, glowing("#fff0b0")); }
     // strings of little lights across the street, from house to house
     for (let s = 0; s < 3; s++) for (let i = 0; i < 26; i++) {
       const x = -7.5 + i * 0.6, y = 3.0 - Math.sin((i / 25) * Math.PI) * 0.5 + s * 0.05, z = -4.2 + s * 1.9;

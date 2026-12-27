@@ -99,7 +99,7 @@ test("the 3D kits don't take each other's rooms or props", () => {
   const owner = {};
   for (const k of KITS) {
     const C = loadCore([k]);
-    for (const name of [...Object.keys(C.SETS), ...Object.keys(C.PROPS)].filter((n) => !base.has(n))) {
+    for (const name of new Set([...Object.keys(C.SETS), ...Object.keys(C.PROPS)].filter((n) => !base.has(n)))) {   // (one kit may use a name for a room and for a prop: `found-cross`)
       assert.ok(!owner[name], `"${name}" is in both kits/${owner[name]}.js and kits/${k}.js`);
       owner[name] = k;
     }

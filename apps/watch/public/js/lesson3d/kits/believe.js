@@ -499,25 +499,22 @@
     const box = boxer(THREE, scene);
     // sandy/pebbled riverbed below the river + green grass and golden desert banks
     const sand = new Vox(), bed = new Vox();
-    const waterStrips = Array.from({ length: 6 }, () => new Vox());
+    const river = root.LessonCore.voxels.fineLayer(0.25);                    // one smooth sheet; it runs in under the sand, so no edge of it shows
     for (let x = -40; x <= 40; x++) for (let z = -40; z <= 20; z++) {
       const bank = Math.abs(z + 2 + Math.sin(x * 0.12) * 2);
+      if (bank < 7.4) river.set(x, 0, z, "#3f8fd0");
       if (bank < 6) {
         bed.set(x, 0, z, hash(x, 2, z) > 0.72 ? "#9c8052" : "#b69866");
-        const row = Math.min(5, Math.max(0, Math.floor(bank)));
-        waterStrips[row].set(x, 0, z, hash(x, 0, z) > 0.78 ? "#5aa8e0" : "#3f8fd0");
       } else {
         sand.set(x, bank < 8 ? 0 : Math.round(hash(x, 1, z) * 0.6), z, bank < 9 ? tint("#8aa84a", 0.1)(x, 0, z) : tint("#d8bc8a", 0.08)(x, 0, z));
       }
     }
     const sandM = sand.mesh(THREE, 0.25), bedM = bed.mesh(THREE, 0.25);
     sandM.position.y = -0.25; bedM.position.y = -0.60; scene.add(sandM, bedM);
-    const stripMeshes = waterStrips.map((v) => {
-      const m = v.mesh(THREE, 0.25, { shadow: false, mat: { transparent: true, opacity: 0.70, depthWrite: false } });
-      m.position.y = -0.42; m.renderOrder = 2; scene.add(m); return m;
-    });
+    const stripMeshes = [root.LessonCore.voxels.liveWater(THREE, river.mesh(THREE, { cast: false, recv: false }), { deep: "#2f7fae", light: "#66bcdc", flow: [0.22, 0.05], clear: 0.8 })];
+    stripMeshes[0].position.y = -0.42; stripMeshes[0].userData.ignoreBounds = true; scene.add(stripMeshes[0]);
     // drifting pale-cyan water glints & Diorama-style white surface ripple rings around Jesus and John
-    const glints = Array.from({ length: 10 }, (_, i) => {
+    const glints = Array.from({ length: 0 }, (_, i) => {
       const m = box(0.32 + hash(i, 1, 2) * 0.25, 0.02, 0.08, "#bce8ff", 0, -0.17, -1.6 + hash(i, 3, 4) * 2.2, { cast: false });
       m.material = new THREE.MeshBasicMaterial({ color: "#dcf4ff", transparent: true, opacity: 0.55, depthWrite: false });
       m.renderOrder = 3; return { m, x0: -5 + i * 1.1, spd: 0.35 + hash(i, 5, 6) * 0.2 };
@@ -531,19 +528,16 @@
       return { r1, r2, phase };
     };
     const ripples = [makeRipple(0, -0.5, 0), makeRipple(0.95, -0.75, 1.4)];
-    for (let i = 0; i < 14; i++) { const x = -6 + hash(i, 2, 3) * 12, z = (i % 2 ? -4.2 : 0.6) + hash(i, 4, 5) * 0.6; box(0.05, 0.6 + hash(i, 1, 1) * 0.5, 0.05, "#6a8a3a", x, 0.3, z); }
-    const palm = (x, z) => { for (let i = 0; i < 8; i++) box(0.2, 0.32, 0.2, "#8a6a3a", x + i * 0.04, 0.16 + i * 0.32, z);
-      for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1], [0.7, 0.7], [-0.7, -0.7]]) { const l = box(1.1, 0.08, 0.3, "#3f8a36", x + 0.3 + dx * 0.5, 2.6 - 0.1, z + dz * 0.5); l.rotation.y = Math.atan2(-dz, dx); l.rotation.z = -0.25; } };
-    palm(-5.5, -6); palm(6, -7);
-    const hills = new Vox(); for (let x = -60; x <= 60; x++) { const hh = Math.round(4 + Math.sin(x * 0.09) * 3 + Math.sin(x * 0.23) * 1.5); for (let y = 0; y < hh; y++) hills.set(x, y, 0, "#c8a878"); }
-    const hm = hills.mesh(THREE, 0.5, { shadow: false }); hm.position.set(0, -0.3, -18); scene.add(hm);
+    root.LessonCore.voxels.riverBank(THREE, scene);      // reeds, bushes, palms, olive trees and the desert range (core.js)
     // heaven opening: a bright gap in the clouds and warm, softer rays of light
     const clouds = new THREE.Group(); scene.add(clouds);
     const cl = [];
     for (let i = 0; i < 8; i++) { const c = new Vox(), r = 5 + (i % 3); for (let x = -r; x <= r; x++) for (let y = -2; y <= 2; y++) for (let z = -2; z <= 2; z++) if (x * x / (r * r) + (y * y + z * z) / 5 <= 1) c.set(x, y, z, "#ffffff");
       const m = c.mesh(THREE, 0.3, { shadow: false, mat: { emissive: new THREE.Color("#9a9a9a") } }); const a = (i / 8) * Math.PI * 2; m.userData.home = [Math.cos(a) * 2.5, 8, -0.5 + Math.sin(a) * 2]; m.position.set(...m.userData.home); clouds.add(m); cl.push(m); }
-    const rayMat = new THREE.MeshBasicMaterial({ color: "#ffe9a8", transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
-    const ray = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 1.6, 8, 24, 1, true), rayMat); ray.position.set(0, 4, -0.5); ray.renderOrder = 1; scene.add(ray);
+    // several soft shafts, bright at the middle and gone at the edge and the foot (one cone of light had hard sides)
+    const rayMat = { opacity: 0 }, ray = new THREE.Group(); ray.position.set(0, 4, -0.5); scene.add(ray);
+    const shaft = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { k: { value: 0 }, t: { value: 0 } }, vertexShader: "varying vec2 q; varying float s; void main(){ q = uv; s = position.z * 40.0; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }", fragmentShader: "uniform float k, t; varying vec2 q; varying float s; void main(){ float e = 1.0 - abs(q.x - 0.5) * 2.0; e = e * e * (3.0 - 2.0 * e); gl_FragColor = vec4(1.0, 0.95, 0.76, 1.7 * k * e * smoothstep(0.0, 0.4, q.y) * (1.0 - smoothstep(0.55, 1.0, q.y)) * (0.8 + 0.2 * sin(t * 1.3 + s))); }" });
+    for (const [x, w, z, r] of [[0, 2.6, -0.4, 0], [-0.75, 1.1, -0.55, 0.14], [0.7, 1.3, -0.65, -0.12], [-0.25, 0.7, 0.05, 0.05], [0.35, 0.8, -0.15, -0.05]]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, 11).translate(0, 0, z * 0.02), shaft); m.position.set(x, 0, z); m.rotation.z = r; m.renderOrder = 1; m.userData.ignoreBounds = true; ray.add(m); }
     // the belltower dove (`belfry.js` doveGrids): sculpted white body, orange beak, dark eyes, tail, flapping wings
     const { group: dove, wl, wr } = buildBelltowerDove(THREE);
     const doveGlow = new THREE.PointLight("#fff4c0", 0, 3); dove.add(doveGlow); scene.add(dove);
@@ -574,7 +568,7 @@
           r.r2.material.opacity = 0.52 * (1 - p2);
         });
         cl.forEach((m, i) => { const [x, y, z] = m.userData.home, k = 1 + open * 1.6; m.position.set(x * k + Math.sin(idle * 0.2 + i) * 0.2, y, -0.5 + (z + 0.5) * k); });
-        rayMat.opacity = open * (0.14 + Math.sin(idle * 2) * 0.03);
+        rayMat.opacity = open * (0.3 + Math.sin(idle * 2) * 0.03); shaft.uniforms.k.value = rayMat.opacity; shaft.uniforms.t.value = idle;
         const e = 1 - Math.pow(1 - come, 2);
         dove.visible = come > 0;
         dove.position.set(-0.04 + Math.sin(e * 2.2) * 0.35 * (1 - e), 8 - e * 6.38, -0.35);
@@ -597,7 +591,7 @@
     const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.28, 0.25, 8), stone); bowl.position.set(fx, 0.8, fz); bowl.castShadow = true; bowl.receiveShadow = true; scene.add(bowl);
     const rim = new THREE.Mesh(new THREE.RingGeometry(0.35, 0.42, 8), stone); rim.rotation.x = -Math.PI / 2; rim.rotation.z = Math.PI / 8; rim.position.set(fx, 0.927, fz); scene.add(rim);
     const bed = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 0.01, 8), new THREE.MeshLambertMaterial({ color: "#2d608a" })); bed.position.set(fx, 0.912, fz); scene.add(bed);
-    const pool = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.02, 8), new THREE.MeshLambertMaterial({ color: "#58ace8", emissive: new THREE.Color("#204868"), transparent: true, opacity: 0.74, depthWrite: false }));
+    const pool = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.02, 8), root.LessonCore.voxels.waterMat(THREE, { fine: 4, clear: 0.82, flow: [0.02, 0.02] }));
     pool.position.set(fx, 0.926, fz); pool.renderOrder = 2; scene.add(pool);
     const fontRip = new THREE.Mesh(new THREE.RingGeometry(0.12, 0.16, 16), new THREE.MeshBasicMaterial({ color: "#eefbff", transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false }));
     fontRip.rotation.x = -Math.PI / 2; fontRip.position.set(fx, 0.938, fz); fontRip.renderOrder = 3; scene.add(fontRip);

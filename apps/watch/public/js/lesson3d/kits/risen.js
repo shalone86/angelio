@@ -52,13 +52,16 @@
     const ROCK = "#9a8e7a", IN = "#b8a07c";
     for (const s of [-1, 1]) box(1.7, 2.4, 2.0, ROCK, tx + s * 1.35, 1.2, tz - 0.6);
     box(1.0, 1.107, 2.0, ROCK, tx, 1.8465, tz - 0.6); box(1.0, 1.3, 0.3, IN, tx, 0.65, tz - 1.35, { recv: false }); box(1.0, 0.02, 1.7, "#a08a68", tx, 0.012, tz - 0.4, { cast: false });
-    for (const s of [-1, 1]) box(0.02, 1.3, 1.6, "#a8906c", tx + s * 0.49, 0.65, tz - 0.4, { cast: false });
-    box(0.94, 0.32, 0.5, "#cdbb9a", tx, 0.16, tz - 0.94); box(0.94, 0.05, 0.56, "#dccbaa", tx, 0.345, tz - 0.93);
-    for (const [x, w, h, c] of [[-0.2, 0.34, 0.08, "#fbf8ee"], [-0.18, 0.28, 0.14, "#f1ecdc"], [0.26, 0.2, 0.1, "#ffffff"]]) box(w, h, 0.24, c, tx + x, 0.37 + h / 2, tz - 0.9 - h * 0.1, { cast: false });
+    // the room is cut out of the rock: chisel marks on its walls, a bench, and the linen cloths folded on it, the face cloth by itself
+    const { fineLayer, pick } = root.LessonCore.voxels, T = fineLayer(0.03), CUT = ["#a8906c", "#9e8662", "#b29a76", "#947c5a"], chisel = (a, y) => (pick(CUT, Math.floor((a + (Math.floor(y / 5) % 2) * 4) / 8), Math.floor(y / 5), 2));
+    for (let y = 0; y < 43; y++) { for (let i = -16; i < 16; i++) { T.set(T.r(tx) + i, y, T.r(tz - 1.2), chisel(i + 40, y)); } for (let k = T.r(tz - 1.2); k < T.r(tz + 0.38); k++) for (const s of [-1, 1]) T.set(T.r(tx) + (s < 0 ? -17 : 16), y, k, chisel(k + 200, y)); }
+    T.box(tx - 0.47, 0, tz - 1.19, tx + 0.47, 0.33, tz - 0.69, (x, y, z) => (y === 10 ? pick(["#cdbb9a", "#c4b290"], x >> 2, z >> 2) : pick(["#b8a684", "#ae9c7a"], x >> 3, y >> 2)));
+    T.box(tx - 0.41, 0.33, tz - 1.08, tx + 0.09, 0.42, tz - 0.8, (x, y, z) => (y === 12 ? "#d8d0bc" : (x + z) % 9 === 0 ? "#e4dcc8" : "#f4eedf")); T.box(tx - 0.35, 0.42, tz - 1.05, tx - 0.02, 0.48, tz - 0.83, (x, y, z) => (z % 5 === 0 ? "#e0d8c4" : "#f8f3e6")); T.box(tx + 0.21, 0.33, tz - 1.02, tx + 0.39, 0.39, tz - 0.84, (x) => (x % 4 === 0 ? "#dcd4c0" : "#fbf7ec")); T.box(tx + 0.24, 0.39, tz - 0.99, tx + 0.36, 0.42, tz - 0.87, "#efe8d8");
+    scene.add(T.mesh(THREE, { cast: false }));
     // no garden flower where someone stands
     const feet = [[2.0, -0.95], [1.15, -0.1], [0.25, 0.7], [4.45, -0.75], [2.1, 0.35], [0.3, 0.1]];
     for (const o of scene.children) { const g = o.geometry?.parameters; if (o.isMesh && g?.width <= 0.2 && g.height <= 0.2 && o.position.y < 0.35 && feet.some(([a, b]) => Math.hypot(o.position.x - a, o.position.z - b) < 0.42)) o.visible = false; }
-    const inside = new THREE.PointLight("#ffe6a8", 0.5, 1.5, 1.2); inside.position.set(tx, 0.95, tz - 0.6); scene.add(inside);
+    const inside = new THREE.PointLight("#ffe6b8", 0.32, 1.5, 1.2); inside.position.set(tx, 1.0, tz - 0.4); scene.add(inside);
     return {
       ...base, held,
       marks: {
@@ -276,18 +279,19 @@
   // ───────── the churchyard: Easter night, or a Sunday morning ─────────
   function yard(THREE, scene, night) {
     scene.background = new THREE.Color(night ? "#141a3c" : "#9fd0f4"); scene.fog = new THREE.Fog(night ? "#141a3c" : "#bfe0f6", 16, 38);
-    const box = boxer(THREE, scene), G = night ? ["#2f4a3a", "#2a4434", "#345040"] : ["#6aa04c", "#629646", "#74aa56"];
-    box(44, 0.1, 30, G[0], 0, -0.05, -4, { cast: false });
-    for (let i = 0; i < 60; i++) box(0.5 + hash(i, 1) * 0.9, 0.012, 0.4 + hash(i, 2) * 0.7, G[1 + (i & 1)], (hash(i, 3) - 0.5) * 18, 0.002 + i * 0.0004, -5 + hash(i, 4) * 9, { cast: false });
+    const box = boxer(THREE, scene);
     // a paved path to the doors, and a wide stone step
     const S = night ? ["#6a6a7a", "#5e5e6e", "#747484"] : ["#c2b498", "#b4a688", "#ccbfa4"];
     for (let j = 0; j < 14; j++) for (let i = 0; i < 4; i++) box(0.4, 0.03, 0.46, S[Math.floor(hash(i, j + 20) * 3)], 0.15 + (i - 1.5) * 0.42, 0.028 + hash(i, j) * 0.006, -2.62 + j * 0.48, { cast: false });
-    // flowers beside it, and round bushes and trees
-    for (let i = 0; i < 40; i++) { const s = i & 1 ? 1 : -1, x = 0.15 + s * (1.2 + hash(i, 31) * 0.35), z = -2.3 + hash(i, 32) * 6.2;
-      if ([[-1.1, -2.1], [1.4, -2.1], [-1.7, 0.25], [-1.3, 0.05], [-0.9, -0.15], [2.0, 0.25], [1.6, 0.05], [1.2, -0.15]].some(([a, b]) => Math.hypot(x - a, z - b) < 0.5)) continue;   // none where someone stands or walks
-      box(0.06, 0.13, 0.06, night ? "#3f6a4a" : "#4f8a45", x, 0.065, z, { cast: false }); box(0.11, 0.08, 0.11, ["#ffffff", "#f2a0b4", "#ffe07a", "#e8604e"][i % 4], x, 0.16 + i * 0.0012, z, { cast: false }); }
-    const tree = (x, z, s) => { box(0.26 * s, 1.4 * s, 0.26 * s, "#5a4030", x, 0.7 * s, z); for (const [dx, y, dz, k] of [[0, 1.7, 0, 1.4], [-0.5, 1.5, 0.2, 0.9], [0.5, 1.6, -0.1, 1.0], [0.1, 2.3, 0, 0.9]]) box(k * s, k * 0.7 * s, k * s, night ? (y > 2 ? "#3a6248" : "#2f543e") : (y > 2 ? "#6cae54" : "#5c9c48"), x + dx * s, y * s, z + dz * s); };
-    tree(-4.4, -4.4, 1.15); tree(4.9, -5.2, 1.3); tree(-9.3, -3.2, 1.0); tree(9.6, -2.6, 1.1);
+    // grass, tulips and daisies beside it, round bushes, real trees, hills behind (meadow in core.js; by moonlight at night)
+    const was = scene.children.length;
+    { const B = root.LessonCore.voxels.BLOOM, PP = [[-1.1, -2.1], [1.4, -2.1], [-1.5, -0.95], [-2.65, -0.75], [-1.7, 0.25], [-2.9, 0.55], [1.8, -0.95], [2.95, -0.75], [2.0, 0.25], [3.2, 0.55], [-1.3, 0.05], [1.6, 0.05]];
+      root.LessonCore.voxels.meadow(THREE, scene, { x: [-13, 13], z: [-14, 6], tint: night ? "#6c78b4" : null, high: (x, z) => (Math.abs(x) > 6.4 ? Math.min(0.5, (Math.abs(x) - 6.4) * 0.16) : 0), tufts: 560,
+        clear: (x, z) => Math.abs(x - 0.15) < 1.02 || (Math.abs(x) < 3.0 && z < -2.9 && z > -6.2) || PP.some(([a, b]) => Math.hypot(a - x, b - z) < 0.42),
+        drifts: [[-1.75, 1.7, B[0]], [2.05, 1.7, B[1]], [-1.7, 3.0, B[1]], [2.0, 3.0, B[4]], [-1.75, 4.3, B[2]], [2.05, 4.3, B[0]], [-3.6, -1.9, B[2]], [3.8, -1.9, B[3]], [-4.2, 1.6, B[4]], [4.4, 1.6, B[2]], [-4.8, -0.2, B[1]], [5.0, 0.0, B[0]]],
+        bushes: [[-1.9, -2.75, 0.24, "#fbf6ee"], [2.2, -2.75, 0.24, "#fbf6ee"], [-3.6, -3.2, 0.34, "#f0a0b8"], [3.9, -3.2, 0.34, "#f0a0b8"], [-5.6, -1.4, 0.4], [5.9, -1.2, 0.4]],
+        trees: [[-4.4, -4.4, 0.085, 1], [4.9, -5.2, 0.1, 3], [-9.3, -3.2, 0.085, 4, "tree", "#f7b8cc"], [9.6, -2.6, 0.09, 5, "tree", "#f7b8cc"], [-11.0, -7.4, 0.11, 6], [11.2, -7.6, 0.11, 7], [-5.4, -8.6, 0.09, 2, "cypress"], [5.8, -9.0, 0.09, 5, "cypress"]] }); }
+    for (const o of scene.children.slice(was)) o.userData.land = true;   // the ground: the finer version in fine-places.js brings its own
     if (night) {
       const m = new THREE.MeshBasicMaterial({ color: "#fff6d8", fog: false });
       for (let i = 0; i < 110; i++) { const q = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, 0.06), m); q.position.set((hash(i, 51) - 0.5) * 40, 3.5 + hash(i, 52) * 11, -17 - hash(i, 53) * 3); q.scale.setScalar(0.6 + hash(i, 54)); scene.add(q); }

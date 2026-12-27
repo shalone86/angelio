@@ -94,17 +94,6 @@
     for (let x = -2; x <= 2; x++) for (let y = 2; y <= 6; y++) if (Math.hypot(x, y - 4) <= 2.3) v.set(x, y, 6, Math.hypot(x, y - 4) < 1.2 ? "#e0ac10" : "#ffd84a");
     return v;
   };
-  // a tall coconut palm: a leaning ringed trunk, long drooping leaves, a bunch of coconuts
-  const palmVox = (seed = 1) => {
-    const v = new Vox(), H = 62, bend = (y) => Math.round(9 * (y / H) ** 1.7);
-    for (let y = 0; y <= H; y++) { const r = y < 4 ? 3.2 : 2.1 - y * 0.008; for (let x = -3; x <= 3; x++) for (let z = -3; z <= 3; z++) if (Math.hypot(x, z) <= r) v.set(bend(y) + x, y, z, y % 5 === 0 ? "#7a6448" : pick(["#a08a68", "#94805e", "#ac9674"], x + seed, y, z)); }
-    const cx = bend(H);
-    for (let k = 0; k < 11; k++) { const a = k / 11 * Math.PI * 2 + seed * 0.7, L = 25 + hash(k, seed) * 6, up = 5 + hash(k, seed + 2) * 4;
-      for (let t = 0; t <= L; t += 0.5) { const q = t / L, y = H + 1 + up * Math.sin(q * 2.0) - q * q * 17, w = Math.max(0, 3.6 * Math.sin(Math.PI * Math.min(1, 0.12 + q * 0.88)));
-        for (let s = -Math.ceil(w); s <= Math.ceil(w); s++) { if (Math.abs(s) > w || (s && Math.floor(t) % 3 === 2 && Math.abs(s) > 1)) continue; v.set(Math.round(cx + Math.cos(a) * t - Math.sin(a) * s), Math.round(y - Math.abs(s) * 0.7), Math.round(Math.sin(a) * t + Math.cos(a) * s), s === 0 ? "#a8b858" : pick(["#4f9440", "#5fa84c", "#438438", "#6cb456"], t | 0, s, k)); } } }
-    for (const [x, y, z] of [[4, -3, 0], [-3, -3, 3], [0, -4, -4], [1, -4, 4]]) for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) for (let c = -2; c <= 2; c++) if (Math.hypot(a, b, c) <= 2.4) v.set(cx + x + a, H + y + b, z + c, b > 0 ? "#8a9a3e" : pick(["#7a5a30", "#8a6838"], a, b, c));
-    return v;
-  };
   // a little church of red laterite stone with a white front, a tiled roof and a cross; double doors standing open
   const churchVox = () => {
     const v = new Vox(), L = ["#b0583a", "#a44e32", "#bc6444", "#98482e"], W = ["#f6f1e4", "#eee8d8", "#faf6ec"];
@@ -205,17 +194,17 @@
   // ───────── old Saint John's house in Ephesus ─────────
   SETS["john-ephesus"] = function (THREE, scene, opts) {
     const base = SETS["upper-room"](THREE, scene, { ...opts, night: false, table: false }), box = boxer(THREE, scene), fine = root.LessonCore.fine;
+    scene.traverse((o) => { if (o.userData.land) o.visible = false; });   // not Jerusalem's roofs: Ephesus is by the sea
     // the sea and an island outside the windows
-    box(44, 1.7, 0.1, "#4a92c8", 0, 0.85, -12, { cast: false, recv: false }); for (let i = 0; i < 16; i++) box(1.2 + hash(i, 1), 0.03, 0.02, "#a8d8f0", (hash(i, 2) - 0.5) * 22, 0.8 + hash(i, 3) * 0.8, -11.9, { cast: false, recv: false });
+    box(44, 1.7, 0.1, "#4a92c8", 0, 0.85, -12, { cast: false, recv: false }).userData.plain = true; for (let i = 0; i < 16; i++) box(1.2 + hash(i, 1), 0.03, 0.02, "#a8d8f0", (hash(i, 2) - 0.5) * 22, 0.8 + hash(i, 3) * 0.8, -11.9, { cast: false, recv: false });
     for (let i = 0; i < 9; i++) box(1.1, 0.5 + 0.5 * Math.sin(i * 0.4) + hash(i, 5) * 0.25, 0.4, i % 2 ? "#8aa884" : "#7a9a78", 1.8 + i * 0.9, 1.85, -11.6 - i * 0.011, { cast: false, recv: false });
     const X = 0.25, Z = -0.35, DT = 0.66, SZ = -1.02;
     box(1.5, 0.06, 0.62, "#7a4e2c", X, DT - 0.03, Z); box(1.42, 0.09, 0.03, "#6a4022", X, DT - 0.105, Z + 0.26); for (const a of [-1, 1]) for (const b of [-1, 1]) box(0.08, DT - 0.06, 0.08, "#5e3a1e", X + a * 0.67, (DT - 0.06) / 2, Z + b * 0.25);
     root.LessonCore.furnish.stool(THREE, scene, X, SZ, { h: 0.5, w: 0.44 });
-    // rolled books of Scripture in a chest and on the wall shelf, jars, a rug
+    // rolled books of Scripture in a chest and on the wall shelf, jars
     const roll = (x, y, z, i) => box(0.09, 0.09, 0.42, ["#efe2bc", "#e4d4a8", "#f4ead0"][i % 3], x, y, z, { ry: (hash(i, 8) - 0.5) * 0.3 });
     box(1.0, 0.44, 0.5, "#6e4526", -3.9, 0.22, -1.85); box(1.06, 0.05, 0.56, "#8a5a32", -3.9, 0.455, -1.85); for (let i = 0; i < 6; i++) roll(-4.22 + (i % 4) * 0.2, i > 3 ? 0.61 : 0.527, -1.85, i);
     for (const y of [1.25, 1.75]) { box(1.3, 0.05, 0.3, "#6e4526", 1.65, y, -2.3); for (let i = 0; i < 5; i++) box(0.1, 0.1, 0.26, ["#efe2bc", "#e4d4a8", "#f4ead0"][i % 3], 1.15 + i * 0.16, y + 0.075, -2.3, { cast: false }); fine.put(THREE, scene, "jug", 2.12, y + 0.025, -2.3, { size: 0.014 }); }
-    box(3.8, 0.014, 1.5, "#3f6a7a", 0.2, 0.008, 1.15, { cast: false }); box(3.5, 0.016, 1.24, "#c8a058", 0.2, 0.009, 1.15, { cast: false }); box(3.3, 0.018, 1.06, "#4a7a8a", 0.2, 0.01, 1.15, { cast: false });
     const face = new THREE.PointLight("#fff0d8", 0.55, 6, 1.2); face.position.set(0.3, 1.7, 2.0); scene.add(face);
     return { ...base,
       marks: { ...base.marks, scroll: { pos: [X - 0.05, DT + 0.004, Z + 0.04], face: 0 }, writer: { pos: [X, 0.5, SZ], face: 0 }, speaker: { pos: [1.75, 0, -0.75], face: -0.35 },
@@ -286,65 +275,11 @@
   /** The same marks, each at the height of the ground there. */
   const onGround = (marks, tall) => Object.fromEntries(Object.entries(marks).map(([k, m]) => [k, { ...m, pos: [m.pos[0], tall(m.pos[0], m.pos[2]), m.pos[2]] }]));
 
-  /** A range of desert mountains in three rows, each paler and bluer: ridges and gullies in blocks, bands of stone, a lit
-   *  side and a shaded side, bushes at the foot. */
-  const desertRange = (THREE, z0) => {
-    const rows = [
-      { z: z0, d: 12, cell: 0.5, y: -0.3, tall: 2.6, seed: 1, C: ["#c99c66", "#bd8e5a", "#d4aa74", "#b2834f"], pale: 0.08 },
-      { z: z0 - 6, d: 12, cell: 0.75, y: -0.4, tall: 6.2, seed: 4, C: ["#b88560", "#a97654", "#c4936a", "#9c6a4c"], pale: 0.26 },
-      { z: z0 - 15, d: 10, cell: 1.2, y: -0.5, tall: 10.5, seed: 9, C: ["#9a7f8c", "#8f7484", "#a68b94", "#846a7c"], pale: 0.42 }];
-    const list = [], col = new THREE.Color(), haze = new THREE.Color("#c4cfe0");
-    for (const R of rows) {
-      const nx = Math.ceil(30 / R.cell) * 2, H = [];
-      const high = (i, j) => { const x = (i - nx / 2) * R.cell, u = j / (R.d - 1), a = x * (0.5 / R.cell) * 0.42 + R.seed * 1.7;
-        const crest = 0.6 + 0.2 * Math.sin(a * 0.72) + 0.16 * Math.sin(a * 1.63 + 1.1) + 0.1 * Math.sin(a * 3.4 + 2.2) + 0.06 * (hash(i, R.seed) - 0.5);
-        const gully = 1 - 0.34 * Math.abs(Math.sin(a * 2.3 + j * 0.24 + Math.sin(a))) * (1 - u * 0.5);
-        return Math.max(1, Math.round(R.tall * crest * gully * Math.pow(Math.min(1, (j + 0.6) / (R.d * 0.72)), 0.85) / (R.cell * 0.5))); };
-      for (let i = 0; i < nx; i++) { H.push([]); for (let j = 0; j < R.d; j++) H[i].push(high(i, j)); }
-      for (let i = 0; i < nx; i++) for (let j = 0; j < R.d; j++) {
-        const st = R.cell * 0.5, h = H[i][j], front = j ? H[i][j - 1] : 0, x = (i - nx / 2 + 0.5) * R.cell, z = R.z - j * R.cell, lit = (H[i + 1]?.[j] ?? h) - (H[i - 1]?.[j] ?? h);
-        for (let y = Math.min(front, h - 1); y < h; y++) {                 // only the blocks that show from the front
-          const band = (y + R.seed) % 5 === 3 ? 0.88 : (y + R.seed) % 7 === 2 ? 1.08 : 1;
-          col.set(pick(R.C, i >> 1, y, j)).multiplyScalar(band * (lit > 0 ? 0.86 : lit < 0 ? 1.07 : 1)).lerp(haze, R.pale);
-          list.push([x, R.y + (y + 0.5) * st, z, R.cell, st, R.cell, col.getHex()]);
-        }
-        if (R.pale < 0.1 && hash(i, j, 31) > 0.86) { const s = 0.18 + hash(i, j, 32) * 0.22; for (const [a, b, q] of [[0, 0.4, 1], [0.35, 0.3, 0.7], [-0.3, 0.75, 0.6]]) list.push([x + a * s, R.y + h * st + b * s, z + 0.1, s * q, s * q, s * q, col.set(pick(["#7f8a4a", "#8a9452", "#6f7c40"], i, j, b * 10 | 0)).getHex()]); }
-      }
-    }
-    const m = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshLambertMaterial({ color: "#ffffff" }), list.length), d = new THREE.Object3D();
-    list.forEach(([x, y, z, a, b, c, k], i) => { d.position.set(x, y, z); d.scale.set(a, b, c); d.updateMatrix(); m.setMatrixAt(i, d.matrix); m.setColorAt(i, col.setHex(k)); });
-    m.frustumCulled = false; return m;
-  };
-
-  root.LessonCore.desertRange = desertRange;   // for the other kits (history-saints.js)
+  const { palmVox, desertRange } = root.LessonCore.voxels; root.LessonCore.desertRange = desertRange;   // for the other kits (history-saints.js)
 
   // ───────── the bank of the Jordan ─────────
   SETS["andrew-jordan"] = function (THREE, scene, opts) {
-    const base = SETS.jordan(THREE, scene, opts), m4 = new THREE.Matrix4();
-    scene.fog = new THREE.Fog("#e6dcc4", 16, 46);
-    scene.traverse((o) => {                                               // the sand by the water is trodden flat where they stand and walk
-      if (!o.isInstancedMesh || Math.abs(o.position.y + 0.25) > 0.001) return;
-      for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, m4); const e = m4.elements; if (e[13] > 0.25 && Math.abs(e[12]) < 5 && e[14] > 0.3) { e[13] -= 0.25; o.setMatrixAt(i, m4); } }
-      o.instanceMatrix.needsUpdate = true;
-    });
-    // the far side (his note, Dec 23: "needs details, especially the mountain range"): the flat row of hills and the plain palms
-    // make room for a mountain range, reeds along the water, willows, bushes, rocks and coconut-kit palms
-    for (const o of scene.children) { const g = o.geometry?.parameters; if (o.position.z === -18 || (g && ((g.width === 0.2 && g.height === 0.32) || (g.width === 1.1 && g.height === 0.08) || (g.width === 0.05 && g.depth === 0.05)))) o.visible = false; }
-    const { fineLayer, aside, oliveVox } = root.LessonCore.voxels, bank = again("jordan", () => {
-    const F = fineLayer(0.05), G = fineLayer(0.1), edge = (x, s) => (-2 - Math.sin(x * 4 * 0.12) * 2 + s * 6) * 0.25;   // the river's two edges
-    for (let i = 0; i < 150; i++) {                                        // reeds, some with brown heads
-      const far = i % 5 !== 0, x = -8.5 + hash(i, 41) * 17, z = edge(x, far ? -1 : 1) + (far ? -1 : 1) * (0.05 + hash(i, 42) * 0.3); if (!far && Math.abs(x) < 3.6) continue;
-      const t = 0.35 + hash(i, 43) * 0.55, lean = hash(i, 44) > 0.5 ? 0.05 : -0.05; F.box(x, 0, z, x + 0.05, t * 0.6, z + 0.05, pick(["#6a8a3a", "#7a9a44", "#5c7c34"], i, 1, 1)); F.box(x + lean, t * 0.6, z, x + lean + 0.05, t, z + 0.05, "#86a44e"); if (i % 3 === 0) F.box(x + lean, t, z, x + lean + 0.05, t + 0.15, z + 0.05, "#7a5030");
-    }
-    for (let i = 0; i < 46; i++) {                                         // green bushes near the water, dry ones and stones farther back
-      const z = -2.9 - hash(i, 51) * 6.4, x = -10 + hash(i, 52) * 20, q = 0.14 + hash(i, 53) * 0.2; if (hash(i, 54) > 0.42) F.ball(x, q * 0.5, z, q * 1.3, q, q * 1.1, (a, b, c) => pick(z > -5 ? ["#5f8f3e", "#6e9e48", "#528036"] : ["#9a9a56", "#8a8c4a", "#a8a662"], a, b, c), 0.3);
-      else F.ball(x, q * 0.3, z, q * 1.2, q * 0.8, q, (a, b, c) => pick(["#c2a47c", "#b0926a", "#d0b48c"], a >> 1, b >> 1, c >> 1), 0.12);
-    }
-    for (let x = -100; x < 100; x++) for (let k = 0; k < 7; k++) { const X = x * 0.1, z = edge(X, -1) - 0.45 - k * 0.1; if (hash(x >> 1, k, 61) > 0.25 + k * 0.1) G.set(x, 0, Math.round(z * 10), pick(["#7fa048", "#8aac52", "#73943f"], x >> 1, k, 2)); }   // grass along the far edge
-    return [desertRange(THREE, -10.4), aside(F.mesh(THREE)), aside(G.mesh(THREE, { cast: false }), 2)]; });
-    for (const m of bank) { const c = m.clone(); c.frustumCulled = m.frustumCulled; scene.add(c); }
-    [[-5.6, -4.6, 1, 0.05, 0.6], [-6.5, -5.3, 3, 0.042, 2.4], [5.9, -4.9, 2, 0.05, 2.9], [3.6, -6.4, 4, 0.04, 0.2]].forEach(([x, z, n, k, r]) => putOnce(THREE, scene, `palm${n}/${k}`, () => palmVox(n), k, x, 0, z, r));
-    [[-3.3, -5.0, 3, 0.07], [1.9, -5.4, 7, 0.062], [7.6, -4.0, 11, 0.075], [-8.2, -3.6, 5, 0.07]].forEach(([x, z, n, k], i) => { const t = putOnce(THREE, scene, `olive${n}/${k}`, () => oliveVox(n), k, x, 0, z, i * 1.3); t.castShadow = true; });
+    const base = SETS.jordan(THREE, scene, opts);     // believe.js: its bank (riverBank in core.js) was made for this lesson and is everybody's now
     return { ...base,
       marks: { ...base.marks, baptist: { pos: [-0.35, 0, 1.75], face: 0.9 }, andrew: { pos: [-1.45, 0, 2.15], face: 1.0 }, friend: { pos: [-2.5, 0, 1.7], face: 0.95 }, "pass-1": { pos: [4.4, 0, 1.75], face: -1.4 }, "pass-2": { pos: [2.0, 0, 1.85], face: -0.95 },
         "meet-2": { pos: [-0.45, 0, 1.85], face: 0.95 }, "meet-1": { pos: [0.72, 0, 2.2], face: 0.85 }, tell: { pos: [0.95, 0, 1.95], face: -0.9 } },
@@ -449,7 +384,8 @@
       const LY = -5.2; for (let x = -75; x < 75; x++) for (let z = -86; z < 14; z++) { const lake = Math.hypot((x - 26) / 20, (z + 66) / 9) < 1 + Math.sin(x * 0.3) * 0.06, f = hash(Math.floor((x + z * 0.3) / 7), Math.floor(z / 5), 4); L.set(x, Math.round(LY / 0.4), z, lake ? pick(["#7ab8d8", "#86c0de", "#70b0d2"], x >> 2, z) : (x + z) % 23 === 0 ? "#d8c89a" : pick(f < 0.3 ? ["#d8c474", "#d0bc6c"] : f < 0.65 ? ["#8cb45c", "#84ac56"] : ["#a4c070", "#9cb86a"], x >> 1, z >> 1)); }
       for (const [x, z, w, h, c] of [[-22, -30, 9, 3.6, 0], [-9, -33.5, 8, 2.6, 1], [5, -33.5, 7, 2.2, 0], [24, -31, 9, 3.8, 1], [-15, -24, 5, 2.2, 1], [15.5, -22.5, 4.4, 1.8, 0]]) L.ball(x, LY, z, w, h, w * 0.45, (a, b, q) => pick(c ? ["#8aa878", "#7f9e70", "#96b282"] : ["#94a68c", "#889a82", "#a0b096"], a >> 1, b, q >> 1), 0.1);
       for (let i = 0; i < 16; i++) { const x = -7 + (i % 6) * 0.9 + hash(i, 31) * 0.4, z = -24.5 - Math.floor(i / 6) * 1.1; C.box(x, LY + 0.2, z, x + 0.6, LY + 0.8, z + 0.6, "#efe4cc"); C.box(x, LY + 0.8, z, x + 0.6, LY + 1.0, z + 0.6, "#c0785a"); }
-      return [G.mesh(THREE, { cast: false }), aside(F.mesh(THREE)), L.mesh(THREE, { cast: false, recv: false }), C.mesh(THREE, { cast: false, recv: false })];
+      const lakeM = root.LessonCore.voxels.drain(THREE, L, ["#7ab8d8", "#86c0de", "#70b0d2"], { deep: "#5a9cc4", light: "#94cce4", fine: 0.5 });
+      return [lakeM, G.mesh(THREE, { cast: false }), aside(F.mesh(THREE)), L.mesh(THREE, { cast: false, recv: false }), C.mesh(THREE, { cast: false, recv: false })];
     });
     for (const m of parts) { const c = m.clone(); c.frustumCulled = false; scene.add(c); }
     // clouds lower than their feet
