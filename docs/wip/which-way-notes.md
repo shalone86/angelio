@@ -20,3 +20,13 @@
 | 14 | On the road: tapping the whole building should pick it, not only the emoji above it | ✅ Tap anywhere on a building |
 | 15 | "What we'll talk about" scene: someone stands on the couch. Stand on the floor, or raise a hand sitting down | ✅ They raise a hand sitting down; a test forbids standing on a seat |
 | 16 | Adoption should be rarer than having a baby (he got it 3 times in 4 lives) | ✅ Now 1 life in 9 (having a baby or twins: 8 in 9) |
+
+## Third round (Dec 27, 2026; live with his yes, Watch v236)
+
+![The water falls over the baby's head; families of three, seven and twelve](../img/which-way-family.jpg)
+
+| Note | Done |
+|---|---|
+| His wife: the baptism water sprays like a fountain instead of pouring over | ✅ The priest stands behind the font, his cup over the baby's head: the water falls straight down, over the head, into the font |
+| Only one child, twins or adoption: "my kids have 6 siblings, so we should allow much larger families" | ✅ Up to twelve children: another baby, adopt, or thank God for our family, as often as you like. Twins and one surprise baby can come by themselves. Everyone is in the picture |
+| The voice says "yours to live" like a live wire | ✅ "Your real life is still ahead of you!"; two buttons and a question said another way too, and a test keeps it so |

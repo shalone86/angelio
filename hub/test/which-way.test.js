@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { newLife, sceneOf, goOn, SCENES } from "../../apps/watch/public/js/which-way/story.js";
+import { newLife, sceneOf, goOn, SCENES, kidsOf, MOST } from "../../apps/watch/public/js/which-way/story.js";
 import { whenSaid, lessonOf, addCues } from "../../apps/watch/public/js/which-way/stage.js";
 import { dress } from "../../apps/watch/public/js/which-way/people.js";
 import { build, everyScene } from "../../tools/which-way-build.mjs";
@@ -142,4 +142,26 @@ test("it works offline, and Games and Watch & Sing both open it", () => {
   for (const m of read("js/which-way/main.js").matchAll(/from "\.\.\/(kit\/[\w-]+\.js)"/g)) assert.ok(sw.includes(`"js/${m[1]}"`), m[1]);
   assert.match(html, /<base href="\.\.\/">/); assert.match(read("js/app.js"), /href="which-way\/"/);
   assert.match(fs.readFileSync(new URL("../public/js/apps.js", import.meta.url), "utf8"), /name: "Which Way, Lord\?", href: "\/watch\/which-way\/"/);
+});
+
+test("large families (his ask, Dec 27: \"my kids have 6 siblings\"): babies, twins and adopted children, up to twelve, and everybody is there", () => {
+  const life = (seed, sex = "boy") => { const L = { ...newLife(seed), sex, rite: "west", job: "nurse", married: true, at: "children" }; let n = 0; while (L.at !== "more") { const s = sceneOf(L); goOn(L, s, s.choices[0] ?? null); assert.ok(++n < 6); } return L; };
+  let twins = 0, wonders = 0; const pick = (s, text) => s.choices.find((c) => text.test(c.text));
+  for (let seed = 0; seed < 120; seed++) {
+    const L = life(seed, seed % 2 ? "girl" : "boy"), first = kidsOf(L).length; assert.equal(first, L.family === "baby" ? 1 : 2);
+    let age = 0, n = first; for (let k = 0; k < 40 && kidsOf(L).length < MOST; k++) {
+      let s = sceneOf(L); goOn(L, s, pick(s, k % 3 === 2 ? /Adopt/ : /Another baby/)); if (L.at === "coming") { s = sceneOf(L); assert.ok(Object.values(s.cast).some((c) => c.belly)); goOn(L, s); }
+      s = sceneOf(L); const now = kidsOf(L).length, arms = Object.keys(s.props).filter((p) => /^baby/.test(p)).length; assert.ok(now > n && now <= MOST); twins += now - n === 2; assert.equal(arms, L.came === "adopted" ? 0 : now - n); n = now;
+      assert.equal(Object.keys(s.cast).filter((c) => /^k\d/.test(c)).length + arms, now, "every child is in the picture"); assert.ok(parseInt(s.age) > age); age = parseInt(s.age);
+      assert.equal(new Set(Object.values(s.cast).map((c) => c.mark)).size, Object.keys(s.cast).length);
+    }
+    const end = sceneOf(L); assert.match(end.say, /twelve children/); assert.equal(end.choices.length, 1); goOn(L, end, end.choices[0]); assert.equal(L.at, "surprise1"); assert.match(L.book.at(-1).page, /twelve children/); assert.ok(parseInt(sceneOf(L).age) >= age);
+    const few = life(seed), s = sceneOf(few), thanks = pick(s, /Thank God/); goOn(few, s, thanks); if (few.at === "coming") { wonders++; goOn(few, sceneOf(few)); assert.equal(few.at, "more"); goOn(few, sceneOf(few), pick(sceneOf(few), /Thank God/)); } assert.equal(few.at, "surprise1", "one surprise at the most");
+  }
+  assert.ok(twins > 20 && wonders > 5, `${twins} twins, ${wonders} surprises`);
+  const saved = { ...newLife(3), sex: "boy", rite: "east", married: true, at: "bigger" }; delete saved.kids; assert.equal(kidsOf(saved).length, 2, "a life saved before this has its two children"); sceneOf(saved);
+});
+
+test("the voice can't tell \"live\" (a life) from \"live\" (a wire) at the end of a sentence or alone on a button: said another way (his note, Dec 27)", () => {
+  for (const { scene: s } of scenes) for (const t of [s.say, ...s.choices.flatMap((c) => [c.text, c.reply ?? "", c.page ?? ""]), s.page ?? ""]) assert.doesNotMatch(t, /\blive[.!?,]|^live\b|[.!?] live\b/i, `${s.id}: ${t}`);
 });
