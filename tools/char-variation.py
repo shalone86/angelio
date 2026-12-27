@@ -4101,19 +4101,21 @@ MAKERS.update({"lady-of-lourdes-idle": lambda: lady_in_white("lourdes"), "lady-o
 
 def host_dad(pose="idle"):
     """The dad host in black (his picks, Dec 26, 2026): the plain man with a beard, a few gray spots in the beard, a black hoodie with the hood
-    down and gray strings, black trousers. Hair and skin are the usual markers; the clothes are a cooler, lighter black than the hair."""
+    down and black strings, black trousers (all black: his note, Dec 27, 2026). Hair and skin are the usual markers; the clothes are black, a touch cooler than the hair, so the arms and the hood still show."""
     h, k, p, fs = man_beard_poses() if pose == "poses" else read(f"man-beard-{pose}")
     out = []
     for f in fs:
         v = {(x, y, z): c for x, y, z, c in f if c != INSIDE}; e = max(z for (_, _, z), c in v.items() if c == "#0066ff")
         for q, c in v.items():
-            if c not in (HAIR, SKIN, "#0066ff", "#00ff00"): v[q] = "#15161a" if q[2] == 0 else "#23252b" if q[2] == 1 else "#2b2d34"
+            if c not in (HAIR, SKIN, "#0066ff", "#00ff00"): v[q] = "#08080a" if q[2] == 0 else "#0d0d10" if q[2] == 1 else "#121215"
+        for q in ((1, 2, e - 1), (1, 3, e - 1), (5, 2, e - 1), (5, 3, e - 1), (2, 2, e - 2), (3, 2, e - 2), (4, 2, e - 2)):
+            if v.get(q) == HAIR: v[q] = "#2c292b"                    # the beard, a little lighter than the hoodie (his note, Dec 27)
         for x, y, z, c in ((2, 2, e - 2, "#75716f"), (5, 2, e - 1, "#4e4b4a"), (5, 3, e - 1, "#75716f"), (1, 3, e, "#4e4b4a")):
-            if v.get((x, y, z)) == HAIR: v[(x, y, z)] = c
-        for x in (2, 3, 4): v.setdefault((x, 6, e - 2), "#23252b")   # the hood on his back
-        if (3, 5, e - 3) not in v and e > 4: v[(3, 5, e - 3)] = "#23252b"
+            if v.get((x, y, z)) in (HAIR, "#2c292b"): v[(x, y, z)] = c
+        for x in (2, 3, 4): v.setdefault((x, 6, e - 2), "#0d0d10")   # the hood on his back
+        if (3, 5, e - 3) not in v and e > 4: v[(3, 5, e - 3)] = "#0d0d10"
         if e > 4:                                                    # (his crouched frame hides the chest)
-            for x in (2, 4): v[(x, min(y for a, y, z in v if a == x and z == e - 3), e - 3)] = "#565a65"
+            for x in (2, 4): v[(x, min(y for a, y, z in v if a == x and z == e - 3), e - 3)] = "#08080a"
         out.append([(*q, c) for q, c in v.items()])
     return h, k, p, out
 

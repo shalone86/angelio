@@ -13,7 +13,8 @@ replaces: [what-are-angels, what-are-cherubim, what-are-seraphim, what-is-the-or
 kits: [believe, after-christmas, places-bible, places-world]
 kicker: What We Believe · Lesson 3
 voice:
-  speaker: "qwen:own-b"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
+  speaker: "qwen:own-f"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
+  respell: { Raphael: Rahfaell }   # "rah-fah-EL" (his word, Dec 27, 2026); plain came out "RAF-ee-el", with dashes there was a gap before the end
 music:
   song: holy-god
   volume: 0.08
@@ -163,14 +164,14 @@ sections:
       - { at: The angels closest, camera: wide }
 
   - id: sing
-    say: What do the angels sing to God? Happy birthday. Row, row, row your boat. Or holy, holy, holy?
+    say: What do the angels sing to God? Is it happy birthday? Is it row, row, row your boat? Or is it holy, holy, holy?
     ask:
       choose:
         - { text: Happy birthday, say: Happy birthday }
         - { text: "Row, row, row your boat", say: "row, row, row your boat" }
         - { text: "Holy, holy, holy", say: "Holy, holy, holy" }
       answer: 3
-      recap: { say: "What do the angels sing to God? Happy birthday. Row, row, row your boat. Or holy, holy, holy?", q: "What do the angels sing to God?" }
+      recap: { say: "What do the angels sing to God? Is it happy birthday? Is it row, row, row your boat? Or is it holy, holy, holy?", q: "What do the angels sing to God?" }
     cues: []
 
   # 4. Some angels said no; Michael stayed faithful
@@ -210,7 +211,7 @@ sections:
   - id: explain-5
     say: >-
       This is your guardian angel. Your angel stays beside you all day and all night, watches over you, and prays for
-      you. You can talk to your guardian angel any time. Angel of God, my guardian dear, be at my side today!
+      you. You can talk to your guardian angel any time. Angel of God, my guardian dear. Be at my side today!
     cues:
       - { at: 0, camera: bed, guardian: { head: down } }
 

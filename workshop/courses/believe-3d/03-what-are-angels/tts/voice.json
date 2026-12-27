@@ -1,2927 +1,2987 @@
 {
- "speaker": "qwen:storyteller",
+ "speaker": "qwen:own-f",
  "lines": {
   "lead-1": {
    "text": "God made everything we can see. And he made something we cannot see, too. The angels! What is an angel? The Catechism tells us.",
-   "key": "qwen:storyteller|0.9|God made everything we can see. And he made something we cannot see, too. The angels! What is an angel? The Catechism tells us.",
+   "key": "qwen:own-f|1.0|God made everything we can see. And he made something we cannot see, too. The angels! What is an angel? The Catechism tells us.",
    "words": [
     [
-     0.657,
-     0.863,
+     0.349,
+     0.531,
      "God"
     ],
     [
-     0.876,
-     1.14,
+     0.543,
+     0.776,
      "made"
     ],
     [
-     1.157,
-     1.594,
+     0.79,
+     1.175,
      "everything"
     ],
     [
-     1.621,
-     1.771,
+     1.199,
+     1.331,
      "we"
     ],
     [
-     1.78,
-     1.987,
+     1.339,
+     1.521,
      "can"
     ],
     [
-     2.0,
-     2.149,
+     1.533,
+     1.664,
      "see."
     ],
     [
-     3.232,
-     3.458,
+     1.821,
+     2.16,
      "And"
     ],
     [
-     3.472,
-     3.635,
+     2.182,
+     2.426,
      "he"
     ],
     [
-     3.646,
-     3.934,
+     2.442,
+     2.875,
      "made"
     ],
     [
-     3.952,
-     4.366,
+     2.902,
+     3.524,
      "something"
     ],
     [
-     4.392,
-     4.555,
+     3.563,
+     3.808,
      "we"
     ],
     [
-     4.565,
-     4.916,
+     3.823,
+     4.35,
      "cannot"
     ],
     [
-     4.939,
-     5.101,
+     4.384,
+     4.629,
      "see,"
     ],
     [
-     5.112,
-     5.275,
+     4.757,
+     5.023,
      "too."
     ],
     [
-     6.381,
-     6.552,
+     5.657,
+     5.767,
      "The"
     ],
     [
-     6.563,
-     7.13,
+     5.774,
+     6.14,
      "angels!"
     ],
     [
-     7.886,
-     8.075,
+     6.725,
+     6.899,
      "What"
     ],
     [
-     8.087,
-     8.223,
+     6.91,
+     7.036,
      "is"
     ],
     [
-     8.231,
-     8.367,
+     7.044,
+     7.17,
      "an"
     ],
     [
-     8.376,
-     8.774,
+     7.178,
+     7.545,
      "angel?"
     ],
     [
-     9.848,
-     10.0,
+     8.504,
+     8.649,
      "The"
     ],
     [
-     10.01,
-     10.631,
+     8.659,
+     9.25,
      "Catechism"
     ],
     [
-     10.671,
-     10.94,
+     9.288,
+     9.545,
      "tells"
     ],
     [
-     10.958,
-     11.11,
+     9.561,
+     9.706,
      "us."
     ]
    ],
-   "dur": 11.208
+   "dur": 10.16
   },
   "quote-1": {
    "text": "With their whole beings the angels are servants and messengers of God.",
-   "key": "qwen:storyteller|0.81|With their whole beings the angels are servants and messengers of God.",
+   "key": "qwen:own-f|0.9|With their whole beings the angels are servants and messengers of God.",
    "words": [
     [
-     0.528,
-     0.79,
+     0.276,
+     0.529,
      "With"
     ],
     [
-     0.807,
-     1.069,
+     0.545,
+     0.799,
      "their"
     ],
     [
-     1.086,
-     1.42,
+     0.815,
+     1.139,
      "whole"
     ],
     [
-     1.442,
-     1.849,
+     1.159,
+     1.553,
      "beings"
     ],
     [
-     1.875,
-     2.064,
+     1.579,
+     1.762,
      "the"
     ],
     [
-     2.076,
-     2.702,
+     1.773,
+     2.379,
      "angels"
     ],
     [
-     2.742,
-     2.931,
+     2.417,
+     2.6,
      "are"
     ],
     [
-     2.943,
-     3.496,
+     2.612,
+     3.147,
      "servants"
-    ],
-    [
-     3.531,
-     3.793,
-     "and"
-    ],
-    [
-     3.81,
-     4.508,
-     "messengers"
-    ],
-    [
-     4.552,
-     4.742,
-     "of"
-    ],
-    [
-     4.754,
-     5.015,
-     "God."
-    ]
-   ],
-   "dur": 5.16
-  },
-  "explain-1": {
-   "text": "Angels are spirits. They have no bodies like we do, so most of the time we cannot see them. But they are real. They are very smart and very strong, and they never die. Everything an angel does, it does for God.",
-   "key": "qwen:storyteller|0.9|Angels are spirits. They have no bodies like we do, so most of the time we cannot see them. But they are real. They are very smart and very strong, and they never die. Everything an angel does, it does for God.",
-   "words": [
-    [
-     0.657,
-     1.166,
-     "Angels"
-    ],
-    [
-     1.199,
-     1.353,
-     "are"
-    ],
-    [
-     1.362,
-     1.813,
-     "spirits."
-    ],
-    [
-     2.97,
-     3.185,
-     "They"
-    ],
-    [
-     3.199,
-     3.413,
-     "have"
-    ],
-    [
-     3.427,
-     3.641,
-     "no"
-    ],
-    [
-     3.655,
-     3.989,
-     "bodies"
-    ],
-    [
-     4.01,
-     4.284,
-     "like"
-    ],
-    [
-     4.302,
-     4.457,
-     "we"
-    ],
-    [
-     4.467,
-     4.622,
-     "do,"
-    ],
-    [
-     5.215,
-     5.409,
-     "so"
-    ],
-    [
-     5.421,
-     5.723,
-     "most"
-    ],
-    [
-     5.743,
-     5.883,
-     "of"
-    ],
-    [
-     5.892,
-     6.032,
-     "the"
-    ],
-    [
-     6.041,
-     6.289,
-     "time"
-    ],
-    [
-     6.305,
-     6.445,
-     "we"
-    ],
-    [
-     6.454,
-     6.756,
-     "cannot"
-    ],
-    [
-     6.775,
-     6.916,
-     "see"
-    ],
-    [
-     6.924,
-     7.119,
-     "them."
-    ],
-    [
-     8.168,
-     8.386,
-     "But"
-    ],
-    [
-     8.4,
-     8.619,
-     "they"
-    ],
-    [
-     8.633,
-     8.791,
-     "are"
-    ],
-    [
-     8.801,
-     9.08,
-     "real."
-    ],
-    [
-     10.256,
-     10.498,
-     "They"
-    ],
-    [
-     10.514,
-     10.688,
-     "are"
-    ],
-    [
-     10.699,
-     11.008,
-     "very"
-    ],
-    [
-     11.028,
-     11.404,
-     "smart"
-    ],
-    [
-     11.428,
-     11.67,
-     "and"
-    ],
-    [
-     11.686,
-     11.995,
-     "very"
-    ],
-    [
-     12.014,
-     12.391,
-     "strong,"
-    ],
-    [
-     12.768,
-     12.961,
-     "and"
-    ],
-    [
-     12.974,
-     13.167,
-     "they"
-    ],
-    [
-     13.179,
-     13.426,
-     "never"
-    ],
-    [
-     13.441,
-     13.635,
-     "die."
-    ],
-    [
-     14.656,
-     15.144,
-     "Everything"
-    ],
-    [
-     15.175,
-     15.342,
-     "an"
-    ],
-    [
-     15.353,
-     15.841,
-     "angel"
-    ],
-    [
-     15.873,
-     16.104,
-     "does,"
-    ],
-    [
-     16.573,
-     16.733,
-     "it"
-    ],
-    [
-     16.743,
-     16.965,
-     "does"
-    ],
-    [
-     16.98,
-     17.202,
-     "for"
-    ],
-    [
-     17.216,
-     17.438,
-     "God."
-    ]
-   ],
-   "dur": 17.521
-  },
-  "what": {
-   "text": "So what are angels? God's servants and messengers, little gods, or people with wings?",
-   "key": "qwen:storyteller|0.9|So what are angels? God's servants and messengers, little gods, or people with wings?",
-   "words": [
-    [
-     0.768,
-     0.978,
-     "So"
-    ],
-    [
-     0.991,
-     1.201,
-     "what"
-    ],
-    [
-     1.215,
-     1.366,
-     "are"
-    ],
-    [
-     1.376,
-     1.877,
-     "angels?"
-    ],
-    [
-     2.7,
-     2.983,
-     "God's"
-    ],
-    [
-     3.001,
-     3.468,
-     "servants"
-    ],
-    [
-     3.497,
-     3.719,
-     "and"
-    ],
-    [
-     3.733,
-     4.322,
-     "messengers,"
-    ],
-    [
-     4.799,
-     5.187,
-     "little"
-    ],
-    [
-     5.211,
-     5.53,
-     "gods,"
-    ],
-    [
-     5.962,
-     6.135,
-     "or"
-    ],
-    [
-     6.146,
-     6.518,
-     "people"
-    ],
-    [
-     6.541,
-     6.78,
-     "with"
-    ],
-    [
-     6.795,
-     7.101,
-     "wings?"
-    ]
-   ],
-   "dur": 7.189
-  },
-  "what-recap": {
-   "text": "What are angels? God's servants and messengers, little gods, or people with wings?",
-   "key": "qwen:storyteller|0.9|What are angels? God's servants and messengers, little gods, or people with wings?",
-   "words": [
-    [
-     0.344,
-     0.553,
-     "What"
-    ],
-    [
-     0.566,
-     0.717,
-     "are"
-    ],
-    [
-     0.726,
-     1.224,
-     "angels?"
-    ],
-    [
-     1.996,
-     2.279,
-     "God's"
-    ],
-    [
-     2.297,
-     2.764,
-     "servants"
-    ],
-    [
-     2.793,
-     3.014,
-     "and"
-    ],
-    [
-     3.029,
-     3.618,
-     "messengers,"
-    ],
-    [
-     4.095,
-     4.482,
-     "little"
-    ],
-    [
-     4.507,
-     4.826,
-     "gods,"
-    ],
-    [
-     5.258,
-     5.431,
-     "or"
-    ],
-    [
-     5.442,
-     5.814,
-     "people"
-    ],
-    [
-     5.837,
-     6.076,
-     "with"
-    ],
-    [
-     6.091,
-     6.397,
-     "wings?"
-    ]
-   ],
-   "dur": 6.485
-  },
-  "lead-2": {
-   "text": "God's servants and messengers! The word angel even means messenger. An Eastern Catholic catechism says",
-   "key": "qwen:storyteller|0.9|God's servants and messengers! The word angel even means messenger. An Eastern Catholic catechism says",
-   "words": [
-    [
-     0.934,
-     1.242,
-     "God's"
-    ],
-    [
-     1.262,
-     1.772,
-     "servants"
-    ],
-    [
-     1.804,
-     2.045,
-     "and"
-    ],
-    [
-     2.061,
-     2.704,
-     "messengers!"
-    ],
-    [
-     3.9,
-     4.069,
-     "The"
-    ],
-    [
-     4.079,
-     4.313,
-     "word"
-    ],
-    [
-     4.328,
-     4.82,
-     "angel"
-    ],
-    [
-     4.851,
-     5.15,
-     "even"
-    ],
-    [
-     5.169,
-     5.467,
-     "means"
-    ],
-    [
-     5.486,
-     6.043,
-     "messenger."
-    ],
-    [
-     6.8,
-     6.978,
-     "An"
-    ],
-    [
-     6.989,
-     7.372,
-     "Eastern"
-    ],
-    [
-     7.396,
-     7.848,
-     "Catholic"
-    ],
-    [
-     7.877,
-     8.602,
-     "catechism"
-    ],
-    [
-     8.648,
-     8.894,
-     "says"
-    ]
-   ],
-   "dur": 8.992
-  },
-  "quote-2": {
-   "text": "Angels manifest the presence of God in the world, announcing to human beings the will of God.",
-   "key": "qwen:storyteller|0.81|Angels manifest the presence of God in the world, announcing to human beings the will of God.",
-   "words": [
-    [
-     0.861,
-     1.428,
-     "Angels"
-    ],
-    [
-     1.464,
-     2.03,
-     "manifest"
-    ],
-    [
-     2.067,
-     2.238,
-     "the"
-    ],
-    [
-     2.249,
-     2.75,
-     "presence"
-    ],
-    [
-     2.782,
-     2.953,
-     "of"
-    ],
-    [
-     2.964,
-     3.201,
-     "God"
-    ],
-    [
-     3.216,
-     3.387,
-     "in"
-    ],
-    [
-     3.398,
-     3.57,
-     "the"
-    ],
-    [
-     3.581,
-     3.884,
-     "world,"
-    ],
-    [
-     4.367,
-     4.94,
-     "announcing"
-    ],
-    [
-     4.976,
-     5.149,
-     "to"
-    ],
-    [
-     5.16,
-     5.599,
-     "human"
-    ],
-    [
-     5.627,
-     6.0,
-     "beings"
-    ],
-    [
-     6.023,
-     6.196,
-     "the"
-    ],
-    [
-     6.207,
-     6.447,
-     "will"
-    ],
-    [
-     6.462,
-     6.635,
-     "of"
-    ],
-    [
-     6.646,
-     6.886,
-     "God."
-    ]
-   ],
-   "dur": 7.215
-  },
-  "explain-2": {
-   "text": "One day God sent the angel Gabriel to a town called Nazareth, to the Virgin Mary. Gabriel told her that she would be the Mother of Jesus, the Son of God. And she said yes!",
-   "key": "qwen:storyteller|0.9|One day God sent the angel Gabriel to a town called Nazareth, to the Virgin Mary. Gabriel told her that she would be the Mother of Jesus, the Son of God. And she said yes!",
-   "words": [
-    [
-     0.937,
-     1.16,
-     "One"
-    ],
-    [
-     1.175,
-     1.398,
-     "day"
-    ],
-    [
-     1.413,
-     1.636,
-     "God"
-    ],
-    [
-     1.651,
-     1.937,
-     "sent"
-    ],
-    [
-     1.955,
-     2.117,
-     "the"
-    ],
-    [
-     2.127,
-     2.599,
-     "angel"
-    ],
-    [
-     2.629,
-     3.102,
-     "Gabriel"
-    ],
-    [
-     3.132,
-     3.294,
-     "to"
-    ],
-    [
-     3.304,
-     3.466,
-     "a"
-    ],
-    [
-     3.476,
-     3.762,
-     "town"
-    ],
-    [
-     3.78,
-     4.066,
-     "called"
-    ],
-    [
-     4.084,
-     4.557,
-     "Nazareth,"
-    ],
-    [
-     4.941,
-     5.076,
-     "to"
-    ],
-    [
-     5.085,
-     5.22,
-     "the"
-    ],
-    [
-     5.229,
-     5.572,
-     "Virgin"
-    ],
-    [
-     5.594,
-     5.833,
-     "Mary."
-    ],
-    [
-     7.511,
-     7.972,
-     "Gabriel"
-    ],
-    [
-     8.002,
-     8.341,
-     "told"
-    ],
-    [
-     8.363,
-     8.521,
-     "her"
-    ],
-    [
-     8.531,
-     8.75,
-     "that"
-    ],
-    [
-     8.764,
-     8.921,
-     "she"
-    ],
-    [
-     8.932,
-     9.15,
-     "would"
-    ],
-    [
-     9.164,
-     9.322,
-     "be"
-    ],
-    [
-     9.332,
-     9.49,
-     "the"
-    ],
-    [
-     9.5,
-     9.779,
-     "Mother"
-    ],
-    [
-     9.797,
-     9.955,
-     "of"
-    ],
-    [
-     9.965,
-     10.366,
-     "Jesus,"
-    ],
-    [
-     10.847,
-     10.999,
-     "the"
-    ],
-    [
-     11.009,
-     11.22,
-     "Son"
-    ],
-    [
-     11.233,
-     11.385,
-     "of"
-    ],
-    [
-     11.395,
-     11.605,
-     "God."
-    ],
-    [
-     12.689,
-     13.003,
-     "And"
-    ],
-    [
-     13.023,
-     13.249,
-     "she"
-    ],
-    [
-     13.264,
-     13.578,
-     "said"
-    ],
-    [
-     13.598,
-     13.912,
-     "yes!"
-    ]
-   ],
-   "dur": 14.037
-  },
-  "lead-3": {
-   "text": "Gabriel! But the angels' favorite thing to do is to praise God. The Catechism says",
-   "key": "qwen:storyteller|0.9|Gabriel! But the angels' favorite thing to do is to praise God. The Catechism says",
-   "words": [
-    [
-     0.441,
-     0.851,
-     "Gabriel!"
-    ],
-    [
-     1.72,
-     1.957,
-     "But"
-    ],
-    [
-     1.972,
-     2.144,
-     "the"
-    ],
-    [
-     2.155,
-     2.722,
-     "angels'"
-    ],
-    [
-     2.758,
-     3.325,
-     "favorite"
-    ],
-    [
-     3.361,
-     3.599,
-     "thing"
-    ],
-    [
-     3.614,
-     3.785,
-     "to"
-    ],
-    [
-     3.796,
-     3.968,
-     "do"
-    ],
-    [
-     3.979,
-     4.15,
-     "is"
-    ],
-    [
-     4.161,
-     4.332,
-     "to"
-    ],
-    [
-     4.343,
-     4.713,
-     "praise"
-    ],
-    [
-     4.736,
-     4.974,
-     "God."
-    ],
-    [
-     6.147,
-     6.309,
-     "The"
-    ],
-    [
-     6.32,
-     6.983,
-     "Catechism"
-    ],
-    [
-     7.025,
-     7.251,
-     "says"
-    ]
-   ],
-   "dur": 7.634
-  },
-  "quote-3": {
-   "text": "In her liturgy, the Church joins with the angels to adore the thrice-holy God.",
-   "key": "qwen:storyteller|0.81|In her liturgy, the Church joins with the angels to adore the thrice-holy God.",
-   "words": [
-    [
-     0.892,
-     1.072,
-     "In"
-    ],
-    [
-     1.083,
-     1.263,
-     "her"
-    ],
-    [
-     1.274,
-     1.8,
-     "liturgy,"
-    ],
-    [
-     2.204,
-     2.372,
-     "the"
-    ],
-    [
-     2.383,
-     2.746,
-     "Church"
-    ],
-    [
-     2.769,
-     3.197,
-     "joins"
-    ],
-    [
-     3.224,
-     3.458,
-     "with"
-    ],
-    [
-     3.472,
-     3.641,
-     "the"
-    ],
-    [
-     3.652,
-     4.209,
-     "angels"
-    ],
-    [
-     4.245,
-     4.413,
-     "to"
-    ],
-    [
-     4.424,
-     4.722,
-     "adore"
-    ],
-    [
-     4.741,
-     4.909,
-     "the"
-    ],
-    [
-     4.92,
-     5.542,
-     "thrice-holy"
-    ],
-    [
-     5.582,
-     5.815,
-     "God."
-    ]
-   ],
-   "dur": 5.864
-  },
-  "explain-3": {
-   "text": "In heaven the angels stand around God and sing, Holy, holy, holy! The angels closest to him are called seraphim and cherubim. When we go to church, we sing Holy, holy, holy too. We are singing together with the angels!",
-   "key": "qwen:storyteller|0.9|In heaven the angels stand around God and sing, Holy, holy, holy! The angels closest to him are called seraphim and cherubim. When we go to church, we sing Holy, holy, holy too. We are singing together with the angels!",
-   "words": [
-    [
-     0.48,
-     0.673,
-     "In"
-    ],
-    [
-     0.685,
-     1.101,
-     "heaven"
-    ],
-    [
-     1.128,
-     1.321,
-     "the"
-    ],
-    [
-     1.333,
-     1.971,
-     "angels"
-    ],
-    [
-     2.012,
-     2.428,
-     "stand"
-    ],
-    [
-     2.455,
-     2.945,
-     "around"
-    ],
-    [
-     2.976,
-     3.243,
-     "God"
-    ],
-    [
-     3.26,
-     3.527,
-     "and"
-    ],
-    [
-     3.544,
-     3.812,
-     "sing,"
-    ],
-    [
-     3.829,
-     4.245,
-     "Holy,"
-    ],
-    [
-     4.271,
-     4.687,
-     "holy,"
-    ],
-    [
-     4.713,
-     5.129,
-     "holy!"
-    ],
-    [
-     6.406,
-     6.572,
-     "The"
-    ],
-    [
-     6.583,
-     7.133,
-     "angels"
-    ],
-    [
-     7.168,
-     7.718,
-     "closest"
-    ],
-    [
-     7.753,
-     7.919,
-     "to"
-    ],
-    [
-     7.93,
-     8.16,
-     "him"
-    ],
-    [
-     8.175,
-     8.341,
-     "are"
-    ],
-    [
-     8.352,
-     8.646,
-     "called"
-    ],
-    [
-     8.665,
-     9.151,
-     "seraphim"
-    ],
-    [
-     9.182,
-     9.412,
-     "and"
-    ],
-    [
-     9.427,
-     9.977,
-     "cherubim."
-    ],
-    [
-     11.172,
-     11.45,
-     "When"
-    ],
-    [
-     11.468,
-     11.668,
-     "we"
-    ],
-    [
-     11.681,
-     11.959,
-     "go"
-    ],
-    [
-     11.977,
-     12.178,
-     "to"
-    ],
-    [
-     12.191,
-     12.623,
-     "church,"
-    ],
-    [
-     12.651,
-     12.852,
-     "we"
-    ],
-    [
-     12.864,
-     13.142,
-     "sing"
-    ],
-    [
-     13.16,
-     13.593,
-     "Holy,"
-    ],
-    [
-     13.62,
-     14.053,
-     "holy,"
-    ],
-    [
-     14.08,
-     14.513,
-     "holy"
-    ],
-    [
-     14.54,
-     14.741,
-     "too."
-    ],
-    [
-     15.809,
-     15.966,
-     "We"
-    ],
-    [
-     15.976,
-     16.132,
-     "are"
-    ],
-    [
-     16.142,
-     16.479,
-     "singing"
-    ],
-    [
-     16.5,
-     16.897,
-     "together"
-    ],
-    [
-     16.922,
-     17.139,
-     "with"
-    ],
-    [
-     17.152,
-     17.309,
-     "the"
-    ],
-    [
-     17.319,
-     17.836,
-     "angels!"
-    ]
-   ],
-   "dur": 18.177
-  },
-  "lead-4": {
-   "text": "Holy, holy, holy! Now, God made every angel good. But long ago, some angels chose to turn away from God. The Catechism says",
-   "key": "qwen:storyteller|0.9|Holy, holy, holy! Now, God made every angel good. But long ago, some angels chose to turn away from God. The Catechism says",
-   "words": [
-    [
-     0.66,
-     1.079,
-     "Holy,"
-    ],
-    [
-     1.106,
-     1.525,
-     "holy,"
-    ],
-    [
-     1.552,
-     1.971,
-     "holy!"
-    ],
-    [
-     2.688,
-     2.92,
-     "Now,"
-    ],
-    [
-     2.935,
-     3.166,
-     "God"
     ],
     [
      3.181,
-     3.477,
-     "made"
-    ],
-    [
-     3.496,
-     3.792,
-     "every"
-    ],
-    [
-     3.811,
-     4.3,
-     "angel"
-    ],
-    [
-     4.331,
-     4.563,
-     "good."
-    ],
-    [
-     5.488,
-     5.954,
-     "But"
-    ],
-    [
-     5.984,
-     6.449,
-     "long"
-    ],
-    [
-     6.479,
-     7.074,
-     "ago,"
-    ],
-    [
-     7.225,
-     7.362,
-     "some"
-    ],
-    [
-     7.371,
-     7.698,
-     "angels"
-    ],
-    [
-     7.719,
-     7.932,
-     "chose"
-    ],
-    [
-     7.946,
-     8.045,
-     "to"
-    ],
-    [
-     8.051,
-     8.188,
-     "turn"
-    ],
-    [
-     8.197,
-     8.372,
-     "away"
-    ],
-    [
-     8.383,
-     8.558,
-     "from"
-    ],
-    [
-     8.569,
-     8.706,
-     "God."
-    ],
-    [
-     9.853,
-     10.016,
-     "The"
-    ],
-    [
-     10.026,
-     10.689,
-     "Catechism"
-    ],
-    [
-     10.731,
-     10.957,
-     "says"
-    ]
-   ],
-   "dur": 11.315
-  },
-  "quote-4": {
-   "text": "The devil and the other demons were indeed created naturally good by God, but they became evil by their own doing.",
-   "key": "qwen:storyteller|0.81|The devil and the other demons were indeed created naturally good by God, but they became evil by their own doing.",
-   "words": [
-    [
-     0.948,
-     1.134,
-     "The"
-    ],
-    [
-     1.146,
-     1.548,
-     "devil"
-    ],
-    [
-     1.574,
-     1.832,
+     3.434,
      "and"
     ],
     [
-     1.849,
-     2.035,
-     "the"
+     3.451,
+     4.126,
+     "messengers"
     ],
     [
-     2.047,
-     2.305,
-     "other"
+     4.169,
+     4.352,
+     "of"
     ],
     [
-     2.322,
-     2.795,
-     "demons"
-    ],
-    [
-     2.826,
-     3.012,
-     "were"
-    ],
-    [
-     3.024,
-     3.426,
-     "indeed"
-    ],
-    [
-     3.452,
-     4.069,
-     "created"
-    ],
-    [
-     4.108,
-     4.797,
-     "naturally"
-    ],
-    [
-     4.841,
-     5.099,
-     "good"
-    ],
-    [
-     5.116,
-     5.374,
-     "by"
-    ],
-    [
-     5.391,
-     5.649,
-     "God,"
-    ],
-    [
-     6.374,
-     6.589,
-     "but"
-    ],
-    [
-     6.603,
-     6.818,
-     "they"
-    ],
-    [
-     6.831,
-     7.225,
-     "became"
-    ],
-    [
-     7.25,
-     7.525,
-     "evil"
-    ],
-    [
-     7.542,
-     7.757,
-     "by"
-    ],
-    [
-     7.771,
-     7.985,
-     "their"
-    ],
-    [
-     7.999,
-     8.214,
-     "own"
-    ],
-    [
-     8.228,
-     8.502,
-     "doing."
+     4.364,
+     4.617,
+     "God."
     ]
    ],
-   "dur": 8.739
+   "dur": 5.277
   },
-  "explain-4": {
-   "text": "Those angels were proud. They wanted to be as great as God. But the good angels stayed with God, and their leader was the archangel Michael. We do not need to be afraid, because God is stronger than every bad angel, and the good angels are on our side.",
-   "key": "qwen:storyteller|0.9|Those angels were proud. They wanted to be as great as God. But the good angels stayed with God, and their leader was the archangel Michael. We do not need to be afraid, because God is stronger than every bad angel, and the good angels are on our side.",
+  "explain-1": {
+   "text": "Angels are spirits. They have no bodies like we do, so most of the time we cannot see them. But they are real. They are very smart and very strong, and they never die. Everything an angel does, it does for God.",
+   "key": "qwen:own-f|1.0|Angels are spirits. They have no bodies like we do, so most of the time we cannot see them. But they are real. They are very smart and very strong, and they never die. Everything an angel does, it does for God.",
    "words": [
     [
-     0.905,
-     1.145,
-     "Those"
+     0.309,
+     0.72,
+     "Angels"
     ],
     [
-     1.16,
-     1.61,
-     "angels"
+     0.747,
+     0.871,
+     "are"
     ],
     [
-     1.639,
-     1.775,
-     "were"
+     0.879,
+     1.243,
+     "spirits."
     ],
     [
-     1.783,
-     2.076,
-     "proud."
-    ],
-    [
-     3.366,
-     3.544,
+     1.863,
+     2.08,
      "They"
     ],
     [
-     3.555,
-     3.882,
-     "wanted"
+     2.094,
+     2.311,
+     "have"
     ],
     [
-     3.903,
-     4.032,
-     "to"
+     2.325,
+     2.542,
+     "no"
     ],
     [
-     4.04,
-     4.169,
-     "be"
+     2.556,
+     2.893,
+     "bodies"
     ],
     [
-     4.177,
-     4.305,
-     "as"
+     2.915,
+     3.192,
+     "like"
+    ],
+    [
+     3.21,
+     3.366,
+     "we"
+    ],
+    [
+     3.376,
+     3.533,
+     "do,"
+    ],
+    [
+     3.811,
+     3.996,
+     "so"
+    ],
+    [
+     4.008,
+     4.295,
+     "most"
     ],
     [
      4.314,
-     4.591,
-     "great"
+     4.447,
+     "of"
     ],
     [
-     4.609,
-     4.737,
-     "as"
+     4.456,
+     4.589,
+     "the"
     ],
     [
-     4.745,
-     4.924,
-     "God."
+     4.598,
+     4.834,
+     "time"
     ],
     [
-     6.24,
+     4.849,
+     4.982,
+     "we"
+    ],
+    [
+     4.991,
+     5.278,
+     "cannot"
+    ],
+    [
+     5.296,
+     5.43,
+     "see"
+    ],
+    [
+     5.438,
+     5.623,
+     "them."
+    ],
+    [
+     6.248,
      6.428,
      "But"
     ],
     [
-     6.44,
-     6.577,
-     "the"
+     6.439,
+     6.619,
+     "they"
     ],
     [
-     6.585,
-     6.774,
-     "good"
-    ],
-    [
-     6.786,
-     7.237,
-     "angels"
-    ],
-    [
-     7.266,
-     7.559,
-     "stayed"
-    ],
-    [
-     7.578,
-     7.767,
-     "with"
-    ],
-    [
-     7.779,
-     7.968,
-     "God,"
-    ],
-    [
-     8.487,
-     8.671,
-     "and"
-    ],
-    [
-     8.683,
-     8.867,
-     "their"
-    ],
-    [
-     8.879,
-     9.114,
-     "leader"
-    ],
-    [
-     9.129,
-     9.314,
-     "was"
-    ],
-    [
-     9.325,
-     9.458,
-     "the"
-    ],
-    [
-     9.467,
-     10.06,
-     "archangel"
-    ],
-    [
-     10.098,
-     10.436,
-     "Michael."
-    ],
-    [
-     11.499,
-     11.659,
-     "We"
-    ],
-    [
-     11.669,
-     11.829,
-     "do"
-    ],
-    [
-     11.839,
-     12.061,
-     "not"
-    ],
-    [
-     12.075,
-     12.297,
-     "need"
-    ],
-    [
-     12.311,
-     12.471,
-     "to"
-    ],
-    [
-     12.481,
-     12.641,
-     "be"
-    ],
-    [
-     12.651,
-     13.057,
-     "afraid,"
-    ],
-    [
-     13.502,
-     13.81,
-     "because"
-    ],
-    [
-     13.829,
-     14.027,
-     "God"
-    ],
-    [
-     14.04,
-     14.183,
-     "is"
-    ],
-    [
-     14.192,
-     14.61,
-     "stronger"
-    ],
-    [
-     14.637,
-     14.834,
-     "than"
-    ],
-    [
-     14.847,
-     15.1,
-     "every"
-    ],
-    [
-     15.116,
-     15.314,
-     "bad"
-    ],
-    [
-     15.327,
-     15.745,
-     "angel,"
-    ],
-    [
-     16.319,
-     16.487,
-     "and"
-    ],
-    [
-     16.497,
-     16.619,
-     "the"
-    ],
-    [
-     16.626,
-     16.794,
-     "good"
-    ],
-    [
-     16.805,
-     17.206,
-     "angels"
-    ],
-    [
-     17.231,
-     17.353,
+     6.63,
+     6.76,
      "are"
     ],
     [
-     17.36,
-     17.482,
-     "on"
+     6.768,
+     6.998,
+     "real."
     ],
     [
-     17.489,
-     17.657,
-     "our"
+     7.621,
+     7.833,
+     "They"
     ],
     [
-     17.668,
-     17.882,
-     "side."
-    ]
-   ],
-   "dur": 18.088
-  },
-  "lead-5": {
-   "text": "And here is the best part. God gave one of his angels to you! The Catechism says",
-   "key": "qwen:storyteller|0.9|And here is the best part. God gave one of his angels to you! The Catechism says",
-   "words": [
-    [
-     0.624,
-     0.788,
-     "And"
+     7.847,
+     8.0,
+     "are"
     ],
     [
-     0.799,
-     0.963,
-     "here"
+     8.009,
+     8.28,
+     "very"
     ],
     [
-     0.974,
-     1.093,
-     "is"
+     8.297,
+     8.627,
+     "smart"
     ],
     [
-     1.1,
-     1.219,
-     "the"
+     8.648,
+     8.86,
+     "and"
     ],
     [
-     1.226,
-     1.437,
-     "best"
+     8.873,
+     9.144,
+     "very"
     ],
     [
-     1.45,
-     1.66,
-     "part."
+     9.161,
+     9.491,
+     "strong,"
     ],
     [
-     2.32,
-     2.523,
-     "God"
+     9.619,
+     9.832,
+     "and"
     ],
     [
-     2.536,
-     2.794,
-     "gave"
+     9.845,
+     10.058,
+     "they"
     ],
     [
-     2.811,
-     3.013,
-     "one"
+     10.072,
+     10.343,
+     "never"
     ],
     [
-     3.026,
-     3.173,
-     "of"
+     10.36,
+     10.573,
+     "die."
     ],
     [
-     3.182,
-     3.384,
-     "his"
+     11.047,
+     11.7,
+     "Everything"
     ],
     [
-     3.397,
-     3.881,
-     "angels"
-    ],
-    [
-     3.912,
-     4.058,
-     "to"
-    ],
-    [
-     4.068,
-     4.214,
-     "you!"
-    ],
-    [
-     5.347,
-     5.509,
-     "The"
-    ],
-    [
-     5.52,
-     6.183,
-     "Catechism"
-    ],
-    [
-     6.225,
-     6.451,
-     "says"
-    ]
-   ],
-   "dur": 6.834
-  },
-  "quote-5": {
-   "text": "Beside each believer stands an angel as protector and shepherd leading him to life.",
-   "key": "qwen:storyteller|0.81|Beside each believer stands an angel as protector and shepherd leading him to life.",
-   "words": [
-    [
-     0.64,
-     1.126,
-     "Beside"
-    ],
-    [
-     1.156,
-     1.421,
-     "each"
-    ],
-    [
-     1.438,
-     1.924,
-     "believer"
-    ],
-    [
-     1.955,
-     2.44,
-     "stands"
-    ],
-    [
-     2.471,
-     2.663,
+     11.742,
+     11.965,
      "an"
     ],
     [
-     2.675,
-     3.234,
+     11.979,
+     12.632,
      "angel"
     ],
     [
-     3.27,
-     3.461,
-     "as"
+     12.674,
+     12.983,
+     "does,"
     ],
     [
-     3.473,
-     4.106,
-     "protector"
+     13.132,
+     13.203,
+     "it"
     ],
     [
-     4.146,
-     4.411,
-     "and"
+     13.208,
+     13.307,
+     "does"
     ],
     [
-     4.428,
-     4.84,
-     "shepherd"
-    ],
-    [
-     4.866,
-     5.278,
-     "leading"
-    ],
-    [
-     5.304,
-     5.569,
-     "him"
-    ],
-    [
-     5.586,
-     5.777,
-     "to"
-    ],
-    [
-     5.79,
-     6.128,
-     "life."
-    ]
-   ],
-   "dur": 6.351
-  },
-  "explain-5": {
-   "text": "This is your guardian angel. Your angel stays beside you all day and all night, watches over you, and prays for you. You can talk to your guardian angel any time. Angel of God, my guardian dear, be at my side today!",
-   "key": "qwen:storyteller|0.9|This is your guardian angel. Your angel stays beside you all day and all night, watches over you, and prays for you. You can talk to your guardian angel any time. Angel of God, my guardian dear, be at my side today!",
-   "words": [
-    [
-     0.566,
-     0.738,
-     "This"
-    ],
-    [
-     0.749,
-     0.874,
-     "is"
-    ],
-    [
-     0.882,
-     1.054,
-     "your"
-    ],
-    [
-     1.065,
-     1.429,
-     "guardian"
-    ],
-    [
-     1.453,
-     1.816,
-     "angel."
-    ],
-    [
-     2.76,
-     2.983,
-     "Your"
-    ],
-    [
-     2.997,
-     3.467,
-     "angel"
-    ],
-    [
-     3.497,
-     3.844,
-     "stays"
-    ],
-    [
-     3.866,
-     4.274,
-     "beside"
-    ],
-    [
-     4.3,
-     4.461,
-     "you"
-    ],
-    [
-     4.471,
-     4.632,
-     "all"
-    ],
-    [
-     4.643,
-     4.865,
-     "day"
-    ],
-    [
-     4.88,
-     5.102,
-     "and"
-    ],
-    [
-     5.116,
-     5.277,
-     "all"
-    ],
-    [
-     5.288,
-     5.572,
-     "night,"
-    ],
-    [
-     6.126,
-     6.528,
-     "watches"
-    ],
-    [
-     6.553,
-     6.834,
-     "over"
-    ],
-    [
-     6.852,
-     7.01,
-     "you,"
-    ],
-    [
-     7.499,
-     7.675,
-     "and"
-    ],
-    [
-     7.686,
-     7.96,
-     "prays"
-    ],
-    [
-     7.977,
-     8.153,
+     13.313,
+     13.412,
      "for"
     ],
     [
-     8.164,
-     8.291,
-     "you."
-    ],
-    [
-     9.102,
-     9.252,
-     "You"
-    ],
-    [
-     9.261,
-     9.469,
-     "can"
-    ],
-    [
-     9.482,
-     9.689,
-     "talk"
-    ],
-    [
-     9.702,
-     9.852,
-     "to"
-    ],
-    [
-     9.862,
-     10.069,
-     "your"
-    ],
-    [
-     10.082,
-     10.52,
-     "guardian"
-    ],
-    [
-     10.548,
-     10.985,
-     "angel"
-    ],
-    [
-     11.013,
-     11.221,
-     "any"
-    ],
-    [
-     11.234,
-     11.499,
-     "time."
-    ],
-    [
-     12.461,
-     12.997,
-     "Angel"
-    ],
-    [
-     13.032,
-     13.215,
-     "of"
-    ],
-    [
-     13.227,
-     13.48,
-     "God,"
-    ],
-    [
-     13.497,
-     13.751,
-     "my"
-    ],
-    [
-     13.767,
-     14.303,
-     "guardian"
-    ],
-    [
-     14.337,
-     14.591,
-     "dear,"
-    ],
-    [
-     14.607,
-     14.79,
-     "be"
-    ],
-    [
-     14.802,
-     14.985,
-     "at"
-    ],
-    [
-     14.997,
-     15.251,
-     "my"
-    ],
-    [
-     15.267,
-     15.592,
-     "side"
-    ],
-    [
-     15.612,
-     16.007,
-     "today!"
-    ]
-   ],
-   "dur": 16.221
-  },
-  "teach": {
-   "text": "Now you're the teacher! Your class wants to know about angels. Which sentence goes on the board? Angels are spirits who serve God. Angels are people who died. Or angels are little gods?",
-   "key": "qwen:storyteller|0.9|Now you're the teacher! Your class wants to know about angels. Which sentence goes on the board? Angels are spirits who serve God. Angels are people who died. Or angels are little gods?",
-   "words": [
-    [
-     0.614,
-     0.857,
-     "Now"
-    ],
-    [
-     0.873,
-     1.116,
-     "you're"
-    ],
-    [
-     1.132,
-     1.307,
-     "the"
-    ],
-    [
-     1.319,
-     1.697,
-     "teacher!"
-    ],
-    [
-     2.612,
-     2.81,
-     "Your"
-    ],
-    [
-     2.823,
-     3.076,
-     "class"
-    ],
-    [
-     3.093,
-     3.401,
-     "wants"
-    ],
-    [
-     3.421,
-     3.564,
-     "to"
-    ],
-    [
-     3.573,
-     3.772,
-     "know"
-    ],
-    [
-     3.784,
-     4.093,
-     "about"
-    ],
-    [
-     4.113,
-     4.587,
-     "angels."
-    ],
-    [
-     5.787,
-     6.037,
-     "Which"
-    ],
-    [
-     6.053,
-     6.466,
-     "sentence"
-    ],
-    [
-     6.493,
-     6.743,
-     "goes"
-    ],
-    [
-     6.759,
-     6.901,
-     "on"
-    ],
-    [
-     6.91,
-     7.051,
-     "the"
-    ],
-    [
-     7.06,
-     7.311,
-     "board?"
-    ],
-    [
-     8.058,
-     8.598,
-     "Angels"
-    ],
-    [
-     8.633,
-     8.796,
-     "are"
-    ],
-    [
-     8.807,
-     9.284,
-     "spirits"
-    ],
-    [
-     9.315,
-     9.478,
-     "who"
-    ],
-    [
-     9.489,
-     9.715,
-     "serve"
-    ],
-    [
-     9.729,
-     9.956,
+     13.418,
+     13.517,
      "God."
+    ]
+   ],
+   "dur": 14.0
+  },
+  "what": {
+   "text": "So what are angels? God's servants and messengers, little gods, or people with wings?",
+   "key": "qwen:own-f|1.0|So what are angels? God's servants and messengers, little gods, or people with wings?",
+   "words": [
+    [
+     0.404,
+     0.537,
+     "So"
     ],
     [
-     11.034,
-     11.494,
-     "Angels"
+     0.545,
+     0.678,
+     "what"
     ],
     [
-     11.524,
-     11.663,
+     0.686,
+     0.782,
      "are"
     ],
     [
-     11.672,
-     11.971,
-     "people"
+     0.788,
+     1.105,
+     "angels?"
     ],
     [
-     11.991,
-     12.13,
-     "who"
+     1.612,
+     1.888,
+     "God's"
     ],
     [
-     12.139,
-     12.385,
-     "died."
+     1.905,
+     2.361,
+     "servants"
     ],
     [
-     13.265,
-     13.434,
-     "Or"
-    ],
-    [
-     13.445,
-     14.005,
-     "angels"
-    ],
-    [
-     14.041,
-     14.21,
-     "are"
-    ],
-    [
-     14.221,
-     14.585,
-     "little"
-    ],
-    [
-     14.608,
-     14.908,
-     "gods?"
-    ]
-   ],
-   "dur": 14.991
-  },
-  "teach-recap": {
-   "text": "True or false? People turn into angels when they die.",
-   "key": "qwen:storyteller|0.9|True or false? People turn into angels when they die.",
-   "words": [
-    [
-     0.302,
-     0.561,
-     "True"
-    ],
-    [
-     0.578,
-     0.765,
-     "or"
-    ],
-    [
-     0.777,
-     1.107,
-     "false?"
-    ],
-    [
-     2.136,
-     2.447,
-     "People"
-    ],
-    [
-     2.467,
-     2.667,
-     "turn"
-    ],
-    [
-     2.68,
-     2.935,
-     "into"
-    ],
-    [
-     2.952,
-     3.429,
-     "angels"
-    ],
-    [
-     3.46,
-     3.66,
-     "when"
-    ],
-    [
-     3.673,
-     3.873,
-     "they"
-    ],
-    [
-     3.885,
-     4.085,
-     "die."
-    ]
-   ],
-   "dur": 4.341
-  },
-  "taught": {
-   "text": "Your class learned it! Angels are spirits who serve God. You're a great teacher.",
-   "key": "qwen:storyteller|0.9|Your class learned it! Angels are spirits who serve God. You're a great teacher.",
-   "words": [
-    [
-     0.682,
-     0.878,
-     "Your"
-    ],
-    [
-     0.891,
-     1.141,
-     "class"
-    ],
-    [
-     1.157,
-     1.407,
-     "learned"
-    ],
-    [
-     1.423,
-     1.565,
-     "it!"
-    ],
-    [
-     2.38,
-     2.921,
-     "Angels"
-    ],
-    [
-     2.955,
-     3.119,
-     "are"
-    ],
-    [
-     3.129,
-     3.607,
-     "spirits"
-    ],
-    [
-     3.637,
-     3.801,
-     "who"
-    ],
-    [
-     3.811,
-     4.037,
-     "serve"
-    ],
-    [
-     4.052,
-     4.278,
-     "God."
-    ],
-    [
-     5.082,
-     5.278,
-     "You're"
-    ],
-    [
-     5.291,
-     5.432,
-     "a"
-    ],
-    [
-     5.441,
-     5.746,
-     "great"
-    ],
-    [
-     5.766,
-     6.071,
-     "teacher."
-    ]
-   ],
-   "dur": 6.181
-  },
-  "remember": {
-   "text": "Let's remember! Four quick questions.",
-   "key": "qwen:storyteller|0.9|Let's remember! Four quick questions.",
-   "words": [
-    [
-     0.74,
-     1.056,
-     "Let's"
-    ],
-    [
-     1.076,
-     1.597,
-     "remember!"
-    ],
-    [
-     2.774,
-     3.008,
-     "Four"
-    ],
-    [
-     3.023,
-     3.322,
-     "quick"
-    ],
-    [
-     3.341,
-     3.965,
-     "questions."
-    ]
-   ],
-   "dur": 4.231
-  },
-  "goodbye": {
-   "text": "Great remembering! Angels serve God, and they watch over you. Say hello to your guardian angel today!",
-   "key": "qwen:storyteller|0.9|Great remembering! Angels serve God, and they watch over you. Say hello to your guardian angel today!",
-   "words": [
-    [
-     0.478,
-     0.741,
-     "Great"
-    ],
-    [
-     0.758,
-     1.256,
-     "remembering!"
-    ],
-    [
-     2.224,
-     2.852,
-     "Angels"
-    ],
-    [
-     2.892,
-     3.155,
-     "serve"
-    ],
-    [
-     3.172,
-     3.435,
-     "God,"
-    ],
-    [
-     3.936,
-     4.113,
+     2.39,
+     2.606,
      "and"
     ],
     [
-     4.124,
-     4.301,
-     "they"
+     2.62,
+     3.196,
+     "messengers,"
     ],
     [
-     4.313,
-     4.539,
-     "watch"
+     3.54,
+     3.882,
+     "little"
     ],
     [
-     4.553,
-     4.78,
-     "over"
+     3.904,
+     4.185,
+     "gods,"
     ],
     [
-     4.794,
-     4.922,
-     "you."
+     4.303,
+     4.438,
+     "or"
     ],
     [
-     6.187,
-     6.357,
-     "Say"
+     4.446,
+     4.736,
+     "people"
     ],
     [
-     6.368,
-     6.633,
-     "hello"
+     4.755,
+     4.942,
+     "with"
     ],
     [
-     6.65,
-     6.772,
-     "to"
+     4.954,
+     5.192,
+     "wings?"
+    ]
+   ],
+   "dur": 5.48
+  },
+  "what-recap": {
+   "text": "What are angels? God's servants and messengers, little gods, or people with wings?",
+   "key": "qwen:own-f|1.0|What are angels? God's servants and messengers, little gods, or people with wings?",
+   "words": [
+    [
+     0.309,
+     0.49,
+     "What"
     ],
     [
-     6.78,
-     6.95,
-     "your"
+     0.502,
+     0.633,
+     "are"
     ],
     [
-     6.961,
-     7.32,
-     "guardian"
+     0.641,
+     1.074,
+     "angels?"
     ],
     [
-     7.343,
-     7.702,
+     1.532,
+     1.808,
+     "God's"
+    ],
+    [
+     1.825,
+     2.281,
+     "servants"
+    ],
+    [
+     2.31,
+     2.526,
+     "and"
+    ],
+    [
+     2.54,
+     3.116,
+     "messengers,"
+    ],
+    [
+     3.46,
+     3.802,
+     "little"
+    ],
+    [
+     3.824,
+     4.105,
+     "gods,"
+    ],
+    [
+     4.223,
+     4.358,
+     "or"
+    ],
+    [
+     4.366,
+     4.656,
+     "people"
+    ],
+    [
+     4.675,
+     4.862,
+     "with"
+    ],
+    [
+     4.874,
+     5.112,
+     "wings?"
+    ]
+   ],
+   "dur": 5.4
+  },
+  "lead-2": {
+   "text": "God's servants and messengers! The word angel even means messenger. An Eastern Catholic catechism says",
+   "key": "qwen:own-f|1.0|God's servants and messengers! The word angel even means messenger. An Eastern Catholic catechism says",
+   "words": [
+    [
+     0.282,
+     0.525,
+     "God's"
+    ],
+    [
+     0.541,
+     0.943,
+     "servants"
+    ],
+    [
+     0.968,
+     1.159,
+     "and"
+    ],
+    [
+     1.171,
+     1.679,
+     "messengers!"
+    ],
+    [
+     2.241,
+     2.391,
+     "The"
+    ],
+    [
+     2.401,
+     2.609,
+     "word"
+    ],
+    [
+     2.622,
+     3.061,
      "angel"
     ],
     [
-     7.725,
-     7.989,
-     "today!"
+     3.089,
+     3.355,
+     "even"
+    ],
+    [
+     3.372,
+     3.638,
+     "means"
+    ],
+    [
+     3.655,
+     4.152,
+     "messenger."
+    ],
+    [
+     4.855,
+     5.032,
+     "An"
+    ],
+    [
+     5.044,
+     5.425,
+     "Eastern"
+    ],
+    [
+     5.45,
+     5.9,
+     "Catholic"
+    ],
+    [
+     5.928,
+     6.651,
+     "catechism"
+    ],
+    [
+     6.697,
+     6.942,
+     "says"
     ]
    ],
-   "dur": 8.168
+   "dur": 7.05
+  },
+  "quote-2": {
+   "text": "Angels manifest the presence of God in the world, announcing to human beings the will of God.",
+   "key": "qwen:own-f|0.9|Angels manifest the presence of God in the world, announcing to human beings the will of God.",
+   "words": [
+    [
+     0.265,
+     1.106,
+     "Angels"
+    ],
+    [
+     1.16,
+     2.001,
+     "manifest"
+    ],
+    [
+     2.055,
+     2.309,
+     "the"
+    ],
+    [
+     2.325,
+     3.068,
+     "presence"
+    ],
+    [
+     3.116,
+     3.37,
+     "of"
+    ],
+    [
+     3.386,
+     3.738,
+     "God"
+    ],
+    [
+     3.761,
+     4.015,
+     "in"
+    ],
+    [
+     4.031,
+     4.286,
+     "the"
+    ],
+    [
+     4.302,
+     4.752,
+     "world,"
+    ],
+    [
+     4.899,
+     5.039,
+     "announcing"
+    ],
+    [
+     5.048,
+     5.091,
+     "to"
+    ],
+    [
+     5.093,
+     5.201,
+     "human"
+    ],
+    [
+     5.208,
+     5.299,
+     "beings"
+    ],
+    [
+     5.305,
+     5.348,
+     "the"
+    ],
+    [
+     5.35,
+     5.409,
+     "will"
+    ],
+    [
+     5.413,
+     5.455,
+     "of"
+    ],
+    [
+     5.458,
+     5.517,
+     "God."
+    ]
+   ],
+   "dur": 6.243
+  },
+  "explain-2": {
+   "text": "One day God sent the angel Gabriel to a town called Nazareth, to the Virgin Mary. Gabriel told her that she would be the Mother of Jesus, the Son of God. And she said yes!",
+   "key": "qwen:own-f|1.0|One day God sent the angel Gabriel to a town called Nazareth, to the Virgin Mary. Gabriel told her that she would be the Mother of Jesus, the Son of God. And she said yes!",
+   "words": [
+    [
+     0.273,
+     0.493,
+     "One"
+    ],
+    [
+     0.507,
+     0.726,
+     "day"
+    ],
+    [
+     0.74,
+     0.96,
+     "God"
+    ],
+    [
+     0.974,
+     1.254,
+     "sent"
+    ],
+    [
+     1.272,
+     1.431,
+     "the"
+    ],
+    [
+     1.441,
+     1.904,
+     "angel"
+    ],
+    [
+     1.934,
+     2.397,
+     "Gabriel"
+    ],
+    [
+     2.427,
+     2.585,
+     "to"
+    ],
+    [
+     2.595,
+     2.754,
+     "a"
+    ],
+    [
+     2.764,
+     3.045,
+     "town"
+    ],
+    [
+     3.063,
+     3.343,
+     "called"
+    ],
+    [
+     3.361,
+     3.824,
+     "Nazareth,"
+    ],
+    [
+     4.292,
+     4.423,
+     "to"
+    ],
+    [
+     4.431,
+     4.562,
+     "the"
+    ],
+    [
+     4.571,
+     4.903,
+     "Virgin"
+    ],
+    [
+     4.924,
+     5.156,
+     "Mary."
+    ],
+    [
+     5.802,
+     6.256,
+     "Gabriel"
+    ],
+    [
+     6.285,
+     6.619,
+     "told"
+    ],
+    [
+     6.64,
+     6.796,
+     "her"
+    ],
+    [
+     6.805,
+     7.02,
+     "that"
+    ],
+    [
+     7.034,
+     7.189,
+     "she"
+    ],
+    [
+     7.199,
+     7.414,
+     "would"
+    ],
+    [
+     7.428,
+     7.583,
+     "be"
+    ],
+    [
+     7.593,
+     7.748,
+     "the"
+    ],
+    [
+     7.758,
+     8.033,
+     "Mother"
+    ],
+    [
+     8.05,
+     8.205,
+     "of"
+    ],
+    [
+     8.215,
+     8.609,
+     "Jesus,"
+    ],
+    [
+     8.729,
+     8.858,
+     "the"
+    ],
+    [
+     8.866,
+     9.045,
+     "Son"
+    ],
+    [
+     9.056,
+     9.185,
+     "of"
+    ],
+    [
+     9.194,
+     9.372,
+     "God."
+    ],
+    [
+     10.112,
+     10.341,
+     "And"
+    ],
+    [
+     10.356,
+     10.521,
+     "she"
+    ],
+    [
+     10.532,
+     10.761,
+     "said"
+    ],
+    [
+     10.776,
+     11.005,
+     "yes!"
+    ]
+   ],
+   "dur": 11.21
   },
   "who": {
    "text": "Which angel brought God's message to the Virgin Mary? Michael, Gabriel, or Raphael?",
-   "key": "qwen:storyteller|0.9|Which angel brought God's message to the Virgin Mary? Michael, Gabriel, or Raphael?",
+   "key": "qwen:own-f|1.0|Which angel brought God's message to the Virgin Mary? Michael, Gabriel, or Raphael?|{\"Raphael\": \"Rahfaell\"}",
    "words": [
     [
-     0.551,
-     0.806,
+     0.409,
+     0.699,
      "Which"
     ],
     [
-     0.822,
-     1.244,
+     0.718,
+     1.197,
      "angel"
     ],
     [
-     1.27,
-     1.526,
+     1.228,
+     1.518,
      "brought"
     ],
     [
-     1.542,
-     1.797,
+     1.536,
+     1.827,
      "God's"
     ],
     [
-     1.813,
-     2.179,
+     1.845,
+     2.261,
      "message"
     ],
     [
-     2.203,
-     2.347,
+     2.288,
+     2.452,
      "to"
     ],
     [
-     2.356,
-     2.5,
+     2.462,
+     2.626,
      "the"
     ],
     [
-     2.509,
-     2.875,
+     2.637,
+     3.053,
      "Virgin"
     ],
     [
-     2.899,
-     3.154,
+     3.08,
+     3.37,
      "Mary?"
     ],
     [
-     4.24,
-     4.804,
+     3.844,
+     4.873,
      "Michael,"
     ],
     [
-     4.84,
-     5.489,
+     5.053,
+     5.417,
      "Gabriel,"
     ],
     [
-     5.531,
-     5.753,
+     5.54,
+     5.599,
      "or"
     ],
     [
-     5.767,
-     6.416,
+     5.603,
+     5.775,
      "Raphael?"
     ]
    ],
-   "dur": 6.723
+   "dur": 6.2
   },
   "who-recap": {
    "text": "Which angel brought God's message to the Virgin Mary? Michael, Gabriel, or Raphael?",
-   "key": "qwen:storyteller|0.9|Which angel brought God's message to the Virgin Mary? Michael, Gabriel, or Raphael?",
+   "key": "qwen:own-f|1.0|Which angel brought God's message to the Virgin Mary? Michael, Gabriel, or Raphael?|{\"Raphael\": \"Rahfaell\"}",
    "words": [
     [
-     0.551,
-     0.806,
+     0.409,
+     0.699,
      "Which"
     ],
     [
-     0.822,
-     1.244,
+     0.718,
+     1.197,
      "angel"
     ],
     [
-     1.27,
-     1.526,
+     1.228,
+     1.518,
      "brought"
     ],
     [
-     1.542,
-     1.797,
+     1.536,
+     1.827,
      "God's"
     ],
     [
-     1.813,
-     2.179,
+     1.845,
+     2.261,
      "message"
     ],
     [
-     2.203,
-     2.347,
+     2.288,
+     2.452,
      "to"
     ],
     [
-     2.356,
-     2.5,
+     2.462,
+     2.626,
      "the"
     ],
     [
-     2.509,
-     2.875,
+     2.637,
+     3.053,
      "Virgin"
     ],
     [
-     2.899,
-     3.154,
+     3.08,
+     3.37,
      "Mary?"
     ],
     [
-     4.24,
-     4.804,
+     3.844,
+     4.873,
      "Michael,"
     ],
     [
-     4.84,
-     5.489,
+     5.053,
+     5.417,
      "Gabriel,"
     ],
     [
-     5.531,
-     5.753,
+     5.54,
+     5.599,
      "or"
     ],
     [
-     5.767,
-     6.416,
+     5.603,
+     5.775,
      "Raphael?"
     ]
    ],
-   "dur": 6.723
+   "dur": 6.2
+  },
+  "lead-3": {
+   "text": "Gabriel! But the angels' favorite thing to do is to praise God. The Catechism says",
+   "key": "qwen:own-f|1.0|Gabriel! But the angels' favorite thing to do is to praise God. The Catechism says",
+   "words": [
+    [
+     0.313,
+     0.887,
+     "Gabriel!"
+    ],
+    [
+     1.566,
+     1.778,
+     "But"
+    ],
+    [
+     1.791,
+     1.945,
+     "the"
+    ],
+    [
+     1.954,
+     2.461,
+     "angels'"
+    ],
+    [
+     2.494,
+     3.0,
+     "favorite"
+    ],
+    [
+     3.033,
+     3.245,
+     "thing"
+    ],
+    [
+     3.259,
+     3.412,
+     "to"
+    ],
+    [
+     3.422,
+     3.575,
+     "do"
+    ],
+    [
+     3.585,
+     3.738,
+     "is"
+    ],
+    [
+     3.748,
+     3.901,
+     "to"
+    ],
+    [
+     3.911,
+     4.241,
+     "praise"
+    ],
+    [
+     4.262,
+     4.474,
+     "God."
+    ],
+    [
+     5.215,
+     5.353,
+     "The"
+    ],
+    [
+     5.362,
+     5.924,
+     "Catechism"
+    ],
+    [
+     5.96,
+     6.151,
+     "says"
+    ]
+   ],
+   "dur": 6.41
+  },
+  "quote-3": {
+   "text": "In her liturgy, the Church joins with the angels to adore the thrice-holy God.",
+   "key": "qwen:own-f|0.9|In her liturgy, the Church joins with the angels to adore the thrice-holy God.",
+   "words": [
+    [
+     0.397,
+     0.582,
+     "In"
+    ],
+    [
+     0.594,
+     0.779,
+     "her"
+    ],
+    [
+     0.791,
+     1.331,
+     "liturgy,"
+    ],
+    [
+     1.694,
+     1.881,
+     "the"
+    ],
+    [
+     1.893,
+     2.296,
+     "Church"
+    ],
+    [
+     2.322,
+     2.796,
+     "joins"
+    ],
+    [
+     2.827,
+     3.086,
+     "with"
+    ],
+    [
+     3.102,
+     3.289,
+     "the"
+    ],
+    [
+     3.301,
+     3.92,
+     "angels"
+    ],
+    [
+     3.959,
+     4.146,
+     "to"
+    ],
+    [
+     4.158,
+     4.489,
+     "adore"
+    ],
+    [
+     4.51,
+     4.697,
+     "the"
+    ],
+    [
+     4.709,
+     5.4,
+     "thrice-holy"
+    ],
+    [
+     5.444,
+     5.703,
+     "God."
+    ]
+   ],
+   "dur": 5.988
+  },
+  "explain-3": {
+   "text": "In heaven the angels stand around God and sing, Holy, holy, holy! The angels closest to him are called seraphim and cherubim. When we go to church, we sing Holy, holy, holy too. We are singing together with the angels!",
+   "key": "qwen:own-f|1.0|In heaven the angels stand around God and sing, Holy, holy, holy! The angels closest to him are called seraphim and cherubim. When we go to church, we sing Holy, holy, holy too. We are singing together with the angels!",
+   "words": [
+    [
+     0.273,
+     0.436,
+     "In"
+    ],
+    [
+     0.447,
+     0.798,
+     "heaven"
+    ],
+    [
+     0.82,
+     0.983,
+     "the"
+    ],
+    [
+     0.994,
+     1.533,
+     "angels"
+    ],
+    [
+     1.567,
+     1.918,
+     "stand"
+    ],
+    [
+     1.941,
+     2.354,
+     "around"
+    ],
+    [
+     2.381,
+     2.607,
+     "God"
+    ],
+    [
+     2.621,
+     2.847,
+     "and"
+    ],
+    [
+     2.861,
+     3.087,
+     "sing,"
+    ],
+    [
+     3.467,
+     3.797,
+     "Holy,"
+    ],
+    [
+     3.92,
+     4.269,
+     "holy,"
+    ],
+    [
+     4.458,
+     4.632,
+     "holy!"
+    ],
+    [
+     5.337,
+     5.489,
+     "The"
+    ],
+    [
+     5.498,
+     6.002,
+     "angels"
+    ],
+    [
+     6.034,
+     6.537,
+     "closest"
+    ],
+    [
+     6.569,
+     6.721,
+     "to"
+    ],
+    [
+     6.731,
+     6.941,
+     "him"
+    ],
+    [
+     6.955,
+     7.107,
+     "are"
+    ],
+    [
+     7.117,
+     7.386,
+     "called"
+    ],
+    [
+     7.403,
+     7.848,
+     "seraphim"
+    ],
+    [
+     7.876,
+     8.087,
+     "and"
+    ],
+    [
+     8.1,
+     8.603,
+     "cherubim."
+    ],
+    [
+     9.361,
+     9.599,
+     "When"
+    ],
+    [
+     9.614,
+     9.786,
+     "we"
+    ],
+    [
+     9.797,
+     10.034,
+     "go"
+    ],
+    [
+     10.049,
+     10.221,
+     "to"
+    ],
+    [
+     10.232,
+     10.601,
+     "church,"
+    ],
+    [
+     10.625,
+     10.797,
+     "we"
+    ],
+    [
+     10.808,
+     11.045,
+     "sing"
+    ],
+    [
+     11.06,
+     11.43,
+     "Holy,"
+    ],
+    [
+     11.453,
+     11.823,
+     "holy,"
+    ],
+    [
+     11.847,
+     12.216,
+     "holy"
+    ],
+    [
+     12.24,
+     12.411,
+     "too."
+    ],
+    [
+     12.801,
+     12.917,
+     "We"
+    ],
+    [
+     12.924,
+     13.04,
+     "are"
+    ],
+    [
+     13.047,
+     13.297,
+     "singing"
+    ],
+    [
+     13.313,
+     13.607,
+     "together"
+    ],
+    [
+     13.625,
+     13.786,
+     "with"
+    ],
+    [
+     13.796,
+     13.912,
+     "the"
+    ],
+    [
+     13.919,
+     14.302,
+     "angels!"
+    ]
+   ],
+   "dur": 14.78
   },
   "sing": {
-   "text": "What do the angels sing to God? Happy birthday. Row, row, row your boat. Or holy, holy, holy?",
-   "key": "qwen:storyteller|0.9|What do the angels sing to God? Happy birthday. Row, row, row your boat. Or holy, holy, holy?",
+   "text": "What do the angels sing to God? Is it happy birthday? Is it row, row, row your boat? Or is it holy, holy, holy?",
+   "key": "qwen:own-f|1.0|What do the angels sing to God? Is it happy birthday? Is it row, row, row your boat? Or is it holy, holy, holy?",
    "words": [
     [
-     0.748,
-     0.95,
+     0.379,
+     0.587,
      "What"
     ],
     [
-     0.963,
-     1.109,
+     0.6,
+     0.751,
      "do"
     ],
     [
-     1.119,
-     1.265,
+     0.76,
+     0.91,
      "the"
     ],
     [
-     1.274,
-     1.758,
+     0.92,
+     1.416,
      "angels"
     ],
     [
-     1.789,
-     1.991,
+     1.448,
+     1.656,
      "sing"
     ],
     [
-     2.004,
-     2.15,
+     1.669,
+     1.819,
      "to"
     ],
     [
-     2.16,
-     2.362,
+     1.829,
+     2.037,
      "God?"
     ],
     [
-     3.135,
-     3.459,
-     "Happy"
+     2.679,
+     2.841,
+     "Is"
     ],
     [
-     3.479,
-     3.944,
-     "birthday."
+     2.852,
+     3.014,
+     "it"
     ],
     [
-     5.099,
-     5.495,
-     "Row,"
+     3.024,
+     3.311,
+     "happy"
     ],
     [
-     5.52,
-     5.916,
+     3.329,
+     3.741,
+     "birthday?"
+    ],
+    [
+     4.205,
+     4.351,
+     "Is"
+    ],
+    [
+     4.361,
+     4.507,
+     "it"
+    ],
+    [
+     4.517,
+     4.719,
      "row,"
     ],
     [
-     5.941,
-     6.337,
+     4.732,
+     4.935,
+     "row,"
+    ],
+    [
+     4.948,
+     5.151,
      "row"
     ],
     [
-     6.362,
-     6.758,
+     5.164,
+     5.366,
      "your"
     ],
     [
-     6.783,
-     7.289,
-     "boat."
+     5.379,
+     5.638,
+     "boat?"
     ],
     [
-     8.666,
-     8.848,
+     6.026,
+     6.087,
      "Or"
     ],
     [
-     8.86,
-     9.253,
+     6.091,
+     6.152,
+     "is"
+    ],
+    [
+     6.156,
+     6.217,
+     "it"
+    ],
+    [
+     6.221,
+     6.353,
      "holy,"
     ],
     [
-     9.278,
-     9.671,
+     6.52,
+     6.823,
      "holy,"
     ],
     [
-     9.696,
-     10.089,
+     6.958,
+     7.513,
      "holy?"
     ]
    ],
-   "dur": 10.417
+   "dur": 7.82
   },
   "sing-recap": {
-   "text": "What do the angels sing to God? Happy birthday. Row, row, row your boat. Or holy, holy, holy?",
-   "key": "qwen:storyteller|0.9|What do the angels sing to God? Happy birthday. Row, row, row your boat. Or holy, holy, holy?",
+   "text": "What do the angels sing to God? Is it happy birthday? Is it row, row, row your boat? Or is it holy, holy, holy?",
+   "key": "qwen:own-f|1.0|What do the angels sing to God? Is it happy birthday? Is it row, row, row your boat? Or is it holy, holy, holy?",
    "words": [
     [
-     0.748,
-     0.95,
+     0.379,
+     0.587,
      "What"
     ],
     [
-     0.963,
-     1.109,
+     0.6,
+     0.751,
      "do"
     ],
     [
-     1.119,
-     1.265,
+     0.76,
+     0.91,
      "the"
     ],
     [
-     1.274,
-     1.758,
+     0.92,
+     1.416,
      "angels"
     ],
     [
-     1.789,
-     1.991,
+     1.448,
+     1.656,
      "sing"
     ],
     [
-     2.004,
-     2.15,
+     1.669,
+     1.819,
      "to"
     ],
     [
-     2.16,
-     2.362,
+     1.829,
+     2.037,
      "God?"
     ],
     [
-     3.135,
-     3.459,
-     "Happy"
+     2.679,
+     2.841,
+     "Is"
     ],
     [
-     3.479,
-     3.944,
-     "birthday."
+     2.852,
+     3.014,
+     "it"
     ],
     [
-     5.099,
-     5.495,
-     "Row,"
+     3.024,
+     3.311,
+     "happy"
     ],
     [
-     5.52,
-     5.916,
+     3.329,
+     3.741,
+     "birthday?"
+    ],
+    [
+     4.205,
+     4.351,
+     "Is"
+    ],
+    [
+     4.361,
+     4.507,
+     "it"
+    ],
+    [
+     4.517,
+     4.719,
      "row,"
     ],
     [
-     5.941,
-     6.337,
+     4.732,
+     4.935,
+     "row,"
+    ],
+    [
+     4.948,
+     5.151,
      "row"
     ],
     [
-     6.362,
-     6.758,
+     5.164,
+     5.366,
      "your"
     ],
     [
-     6.783,
-     7.289,
-     "boat."
+     5.379,
+     5.638,
+     "boat?"
     ],
     [
-     8.666,
-     8.848,
+     6.026,
+     6.087,
      "Or"
     ],
     [
-     8.86,
-     9.253,
+     6.091,
+     6.152,
+     "is"
+    ],
+    [
+     6.156,
+     6.217,
+     "it"
+    ],
+    [
+     6.221,
+     6.353,
      "holy,"
     ],
     [
-     9.278,
-     9.671,
+     6.52,
+     6.823,
      "holy,"
     ],
     [
-     9.696,
-     10.089,
+     6.958,
+     7.513,
      "holy?"
     ]
    ],
-   "dur": 10.417
+   "dur": 7.82
+  },
+  "lead-4": {
+   "text": "Holy, holy, holy! Now, God made every angel good. But long ago, some angels chose to turn away from God. The Catechism says",
+   "key": "qwen:own-f|1.0|Holy, holy, holy! Now, God made every angel good. But long ago, some angels chose to turn away from God. The Catechism says",
+   "words": [
+    [
+     0.612,
+     0.996,
+     "Holy,"
+    ],
+    [
+     1.02,
+     1.403,
+     "holy,"
+    ],
+    [
+     1.428,
+     1.811,
+     "holy!"
+    ],
+    [
+     2.463,
+     2.851,
+     "Now,"
+    ],
+    [
+     3.234,
+     3.464,
+     "God"
+    ],
+    [
+     3.478,
+     3.773,
+     "made"
+    ],
+    [
+     3.791,
+     4.085,
+     "every"
+    ],
+    [
+     4.104,
+     4.59,
+     "angel"
+    ],
+    [
+     4.621,
+     4.851,
+     "good."
+    ],
+    [
+     5.453,
+     5.719,
+     "But"
+    ],
+    [
+     5.736,
+     6.003,
+     "long"
+    ],
+    [
+     6.02,
+     6.361,
+     "ago,"
+    ],
+    [
+     6.665,
+     6.87,
+     "some"
+    ],
+    [
+     6.883,
+     7.373,
+     "angels"
+    ],
+    [
+     7.404,
+     7.724,
+     "chose"
+    ],
+    [
+     7.744,
+     7.892,
+     "to"
+    ],
+    [
+     7.902,
+     8.107,
+     "turn"
+    ],
+    [
+     8.12,
+     8.382,
+     "away"
+    ],
+    [
+     8.399,
+     8.661,
+     "from"
+    ],
+    [
+     8.678,
+     8.883,
+     "God."
+    ],
+    [
+     9.441,
+     9.593,
+     "The"
+    ],
+    [
+     9.602,
+     10.222,
+     "Catechism"
+    ],
+    [
+     10.262,
+     10.473,
+     "says"
+    ]
+   ],
+   "dur": 10.81
+  },
+  "quote-4": {
+   "text": "The devil and the other demons were indeed created naturally good by God, but they became evil by their own doing.",
+   "key": "qwen:own-f|0.9|The devil and the other demons were indeed created naturally good by God, but they became evil by their own doing.",
+   "words": [
+    [
+     0.33,
+     0.522,
+     "The"
+    ],
+    [
+     0.534,
+     0.947,
+     "devil"
+    ],
+    [
+     0.974,
+     1.239,
+     "and"
+    ],
+    [
+     1.256,
+     1.448,
+     "the"
+    ],
+    [
+     1.46,
+     1.726,
+     "other"
+    ],
+    [
+     1.743,
+     2.229,
+     "demons"
+    ],
+    [
+     2.261,
+     2.452,
+     "were"
+    ],
+    [
+     2.465,
+     2.878,
+     "indeed"
+    ],
+    [
+     2.904,
+     3.538,
+     "created"
+    ],
+    [
+     3.579,
+     4.287,
+     "naturally"
+    ],
+    [
+     4.332,
+     4.598,
+     "good"
+    ],
+    [
+     4.615,
+     4.88,
+     "by"
+    ],
+    [
+     4.897,
+     5.163,
+     "God,"
+    ],
+    [
+     5.697,
+     5.941,
+     "but"
+    ],
+    [
+     5.956,
+     6.201,
+     "they"
+    ],
+    [
+     6.216,
+     6.664,
+     "became"
+    ],
+    [
+     6.692,
+     7.004,
+     "evil"
+    ],
+    [
+     7.024,
+     7.268,
+     "by"
+    ],
+    [
+     7.284,
+     7.528,
+     "their"
+    ],
+    [
+     7.544,
+     7.788,
+     "own"
+    ],
+    [
+     7.804,
+     8.116,
+     "doing."
+    ]
+   ],
+   "dur": 8.888
+  },
+  "explain-4": {
+   "text": "Those angels were proud. They wanted to be as great as God. But the good angels stayed with God, and their leader was the archangel Michael. We do not need to be afraid, because God is stronger than every bad angel, and the good angels are on our side.",
+   "key": "qwen:own-f|1.0|Those angels were proud. They wanted to be as great as God. But the good angels stayed with God, and their leader was the archangel Michael. We do not need to be afraid, because God is stronger than every bad angel, and the good angels are on our side.",
+   "words": [
+    [
+     0.486,
+     0.743,
+     "Those"
+    ],
+    [
+     0.759,
+     1.238,
+     "angels"
+    ],
+    [
+     1.268,
+     1.413,
+     "were"
+    ],
+    [
+     1.422,
+     1.734,
+     "proud."
+    ],
+    [
+     2.158,
+     2.37,
+     "They"
+    ],
+    [
+     2.384,
+     2.773,
+     "wanted"
+    ],
+    [
+     2.798,
+     2.952,
+     "to"
+    ],
+    [
+     2.961,
+     3.115,
+     "be"
+    ],
+    [
+     3.125,
+     3.278,
+     "as"
+    ],
+    [
+     3.288,
+     3.618,
+     "great"
+    ],
+    [
+     3.64,
+     3.793,
+     "as"
+    ],
+    [
+     3.803,
+     4.015,
+     "God."
+    ],
+    [
+     4.563,
+     4.77,
+     "But"
+    ],
+    [
+     4.783,
+     4.932,
+     "the"
+    ],
+    [
+     4.942,
+     5.149,
+     "good"
+    ],
+    [
+     5.162,
+     5.656,
+     "angels"
+    ],
+    [
+     5.687,
+     6.009,
+     "stayed"
+    ],
+    [
+     6.03,
+     6.236,
+     "with"
+    ],
+    [
+     6.249,
+     6.456,
+     "God,"
+    ],
+    [
+     6.808,
+     7.024,
+     "and"
+    ],
+    [
+     7.037,
+     7.253,
+     "their"
+    ],
+    [
+     7.267,
+     7.542,
+     "leader"
+    ],
+    [
+     7.56,
+     7.776,
+     "was"
+    ],
+    [
+     7.789,
+     7.945,
+     "the"
+    ],
+    [
+     7.955,
+     8.65,
+     "archangel"
+    ],
+    [
+     8.694,
+     9.089,
+     "Michael."
+    ],
+    [
+     9.864,
+     9.972,
+     "We"
+    ],
+    [
+     9.979,
+     10.088,
+     "do"
+    ],
+    [
+     10.095,
+     10.246,
+     "not"
+    ],
+    [
+     10.255,
+     10.406,
+     "need"
+    ],
+    [
+     10.416,
+     10.524,
+     "to"
+    ],
+    [
+     10.531,
+     10.64,
+     "be"
+    ],
+    [
+     10.647,
+     10.923,
+     "afraid,"
+    ],
+    [
+     11.064,
+     11.459,
+     "because"
+    ],
+    [
+     11.484,
+     11.739,
+     "God"
+    ],
+    [
+     11.755,
+     11.938,
+     "is"
+    ],
+    [
+     11.95,
+     12.487,
+     "stronger"
+    ],
+    [
+     12.521,
+     12.775,
+     "than"
+    ],
+    [
+     12.791,
+     13.116,
+     "every"
+    ],
+    [
+     13.137,
+     13.391,
+     "bad"
+    ],
+    [
+     13.407,
+     13.944,
+     "angel,"
+    ],
+    [
+     14.355,
+     14.552,
+     "and"
+    ],
+    [
+     14.565,
+     14.708,
+     "the"
+    ],
+    [
+     14.717,
+     14.914,
+     "good"
+    ],
+    [
+     14.927,
+     15.399,
+     "angels"
+    ],
+    [
+     15.429,
+     15.572,
+     "are"
+    ],
+    [
+     15.581,
+     15.724,
+     "on"
+    ],
+    [
+     15.733,
+     15.93,
+     "our"
+    ],
+    [
+     15.943,
+     16.196,
+     "side."
+    ]
+   ],
+   "dur": 16.54
+  },
+  "lead-5": {
+   "text": "And here is the best part. God gave one of his angels to you! The Catechism says",
+   "key": "qwen:own-f|1.0|And here is the best part. God gave one of his angels to you! The Catechism says",
+   "words": [
+    [
+     0.381,
+     0.545,
+     "And"
+    ],
+    [
+     0.555,
+     0.719,
+     "here"
+    ],
+    [
+     0.729,
+     0.847,
+     "is"
+    ],
+    [
+     0.855,
+     0.973,
+     "the"
+    ],
+    [
+     0.98,
+     1.189,
+     "best"
+    ],
+    [
+     1.203,
+     1.412,
+     "part."
+    ],
+    [
+     2.166,
+     2.378,
+     "God"
+    ],
+    [
+     2.392,
+     2.663,
+     "gave"
+    ],
+    [
+     2.68,
+     2.892,
+     "one"
+    ],
+    [
+     2.906,
+     3.059,
+     "of"
+    ],
+    [
+     3.069,
+     3.281,
+     "his"
+    ],
+    [
+     3.294,
+     3.801,
+     "angels"
+    ],
+    [
+     3.833,
+     3.986,
+     "to"
+    ],
+    [
+     3.996,
+     4.149,
+     "you!"
+    ],
+    [
+     4.651,
+     4.803,
+     "The"
+    ],
+    [
+     4.812,
+     5.432,
+     "Catechism"
+    ],
+    [
+     5.472,
+     5.683,
+     "says"
+    ]
+   ],
+   "dur": 6.02
+  },
+  "quote-5": {
+   "text": "Beside each believer stands an angel as protector and shepherd leading him to life.",
+   "key": "qwen:own-f|0.9|Beside each believer stands an angel as protector and shepherd leading him to life.",
+   "words": [
+    [
+     0.44,
+     0.875,
+     "Beside"
+    ],
+    [
+     0.903,
+     1.14,
+     "each"
+    ],
+    [
+     1.155,
+     1.59,
+     "believer"
+    ],
+    [
+     1.618,
+     2.053,
+     "stands"
+    ],
+    [
+     2.081,
+     2.252,
+     "an"
+    ],
+    [
+     2.263,
+     2.764,
+     "angel"
+    ],
+    [
+     2.796,
+     2.967,
+     "as"
+    ],
+    [
+     2.978,
+     3.545,
+     "protector"
+    ],
+    [
+     3.582,
+     3.819,
+     "and"
+    ],
+    [
+     3.834,
+     4.203,
+     "shepherd"
+    ],
+    [
+     4.227,
+     4.596,
+     "leading"
+    ],
+    [
+     4.619,
+     4.857,
+     "him"
+    ],
+    [
+     4.872,
+     5.043,
+     "to"
+    ],
+    [
+     5.054,
+     5.357,
+     "life."
+    ]
+   ],
+   "dur": 6.043
+  },
+  "explain-5": {
+   "text": "This is your guardian angel. Your angel stays beside you all day and all night, watches over you, and prays for you. You can talk to your guardian angel any time. Angel of God, my guardian dear. Be at my side today!",
+   "key": "qwen:own-f|1.0|This is your guardian angel. Your angel stays beside you all day and all night, watches over you, and prays for you. You can talk to your guardian angel any time. Angel of God, my guardian dear. Be at my side today!",
+   "words": [
+    [
+     0.408,
+     0.64,
+     "This"
+    ],
+    [
+     0.655,
+     0.823,
+     "is"
+    ],
+    [
+     0.833,
+     1.065,
+     "your"
+    ],
+    [
+     1.08,
+     1.57,
+     "guardian"
+    ],
+    [
+     1.602,
+     2.092,
+     "angel."
+    ],
+    [
+     2.764,
+     3.003,
+     "Your"
+    ],
+    [
+     3.019,
+     3.524,
+     "angel"
+    ],
+    [
+     3.556,
+     3.929,
+     "stays"
+    ],
+    [
+     3.953,
+     4.392,
+     "beside"
+    ],
+    [
+     4.42,
+     4.593,
+     "you"
+    ],
+    [
+     4.604,
+     4.777,
+     "all"
+    ],
+    [
+     4.788,
+     5.027,
+     "day"
+    ],
+    [
+     5.043,
+     5.282,
+     "and"
+    ],
+    [
+     5.297,
+     5.47,
+     "all"
+    ],
+    [
+     5.481,
+     5.787,
+     "night,"
+    ],
+    [
+     6.353,
+     7.03,
+     "watches"
+    ],
+    [
+     7.073,
+     7.545,
+     "over"
+    ],
+    [
+     7.575,
+     7.842,
+     "you,"
+    ],
+    [
+     7.964,
+     8.032,
+     "and"
+    ],
+    [
+     8.036,
+     8.142,
+     "prays"
+    ],
+    [
+     8.149,
+     8.217,
+     "for"
+    ],
+    [
+     8.222,
+     8.271,
+     "you."
+    ],
+    [
+     8.758,
+     8.901,
+     "You"
+    ],
+    [
+     8.91,
+     9.107,
+     "can"
+    ],
+    [
+     9.119,
+     9.317,
+     "talk"
+    ],
+    [
+     9.329,
+     9.472,
+     "to"
+    ],
+    [
+     9.481,
+     9.678,
+     "your"
+    ],
+    [
+     9.691,
+     10.107,
+     "guardian"
+    ],
+    [
+     10.133,
+     10.55,
+     "angel"
+    ],
+    [
+     10.576,
+     10.774,
+     "any"
+    ],
+    [
+     10.786,
+     11.038,
+     "time."
+    ],
+    [
+     11.767,
+     12.204,
+     "Angel"
+    ],
+    [
+     12.232,
+     12.382,
+     "of"
+    ],
+    [
+     12.392,
+     12.599,
+     "God,"
+    ],
+    [
+     12.752,
+     12.977,
+     "my"
+    ],
+    [
+     12.991,
+     13.466,
+     "guardian"
+    ],
+    [
+     13.497,
+     13.722,
+     "dear."
+    ],
+    [
+     14.362,
+     14.556,
+     "Be"
+    ],
+    [
+     14.569,
+     14.763,
+     "at"
+    ],
+    [
+     14.776,
+     15.045,
+     "my"
+    ],
+    [
+     15.062,
+     15.407,
+     "side"
+    ],
+    [
+     15.429,
+     15.848,
+     "today!"
+    ]
+   ],
+   "dur": 16.08
+  },
+  "teach": {
+   "text": "Now you're the teacher! Your class wants to know about angels. Which sentence goes on the board? Angels are spirits who serve God. Angels are people who died. Or angels are little gods?",
+   "key": "qwen:own-f|1.0|Now you're the teacher! Your class wants to know about angels. Which sentence goes on the board? Angels are spirits who serve God. Angels are people who died. Or angels are little gods?",
+   "words": [
+    [
+     0.386,
+     0.624,
+     "Now"
+    ],
+    [
+     0.639,
+     0.877,
+     "you're"
+    ],
+    [
+     0.892,
+     1.063,
+     "the"
+    ],
+    [
+     1.074,
+     1.444,
+     "teacher!"
+    ],
+    [
+     2.108,
+     2.301,
+     "Your"
+    ],
+    [
+     2.313,
+     2.559,
+     "class"
+    ],
+    [
+     2.574,
+     2.873,
+     "wants"
+    ],
+    [
+     2.892,
+     3.031,
+     "to"
+    ],
+    [
+     3.04,
+     3.232,
+     "know"
+    ],
+    [
+     3.245,
+     3.544,
+     "about"
+    ],
+    [
+     3.563,
+     4.022,
+     "angels."
+    ],
+    [
+     4.961,
+     5.214,
+     "Which"
+    ],
+    [
+     5.23,
+     5.649,
+     "sentence"
+    ],
+    [
+     5.675,
+     5.929,
+     "goes"
+    ],
+    [
+     5.945,
+     6.088,
+     "on"
+    ],
+    [
+     6.097,
+     6.24,
+     "the"
+    ],
+    [
+     6.249,
+     6.503,
+     "board?"
+    ],
+    [
+     7.223,
+     7.763,
+     "Angels"
+    ],
+    [
+     7.798,
+     7.961,
+     "are"
+    ],
+    [
+     7.972,
+     8.449,
+     "spirits"
+    ],
+    [
+     8.48,
+     8.643,
+     "who"
+    ],
+    [
+     8.654,
+     8.88,
+     "serve"
+    ],
+    [
+     8.894,
+     9.12,
+     "God."
+    ],
+    [
+     10.062,
+     10.436,
+     "Angels"
+    ],
+    [
+     10.46,
+     10.573,
+     "are"
+    ],
+    [
+     10.58,
+     10.823,
+     "people"
+    ],
+    [
+     10.839,
+     10.952,
+     "who"
+    ],
+    [
+     10.959,
+     11.159,
+     "died."
+    ],
+    [
+     11.388,
+     11.602,
+     "Or"
+    ],
+    [
+     11.615,
+     12.323,
+     "angels"
+    ],
+    [
+     12.368,
+     12.582,
+     "are"
+    ],
+    [
+     12.596,
+     13.056,
+     "little"
+    ],
+    [
+     13.086,
+     13.464,
+     "gods?"
+    ]
+   ],
+   "dur": 14.15
+  },
+  "teach-recap": {
+   "text": "True or false? People turn into angels when they die.",
+   "key": "qwen:own-f|1.0|True or false? People turn into angels when they die.",
+   "words": [
+    [
+     0.213,
+     0.449,
+     "True"
+    ],
+    [
+     0.464,
+     0.635,
+     "or"
+    ],
+    [
+     0.646,
+     0.947,
+     "false?"
+    ],
+    [
+     1.512,
+     1.814,
+     "People"
+    ],
+    [
+     1.833,
+     2.028,
+     "turn"
+    ],
+    [
+     2.04,
+     2.289,
+     "into"
+    ],
+    [
+     2.305,
+     2.77,
+     "angels"
+    ],
+    [
+     2.799,
+     2.994,
+     "when"
+    ],
+    [
+     3.006,
+     3.201,
+     "they"
+    ],
+    [
+     3.213,
+     3.408,
+     "die."
+    ]
+   ],
+   "dur": 3.93
+  },
+  "taught": {
+   "text": "Your class learned it! Angels are spirits who serve God. You're a great teacher.",
+   "key": "qwen:own-f|1.0|Your class learned it! Angels are spirits who serve God. You're a great teacher.",
+   "words": [
+    [
+     0.225,
+     0.481,
+     "Your"
+    ],
+    [
+     0.498,
+     0.826,
+     "class"
+    ],
+    [
+     0.847,
+     1.175,
+     "learned"
+    ],
+    [
+     1.195,
+     1.381,
+     "it!"
+    ],
+    [
+     1.873,
+     2.408,
+     "Angels"
+    ],
+    [
+     2.442,
+     2.604,
+     "are"
+    ],
+    [
+     2.614,
+     3.087,
+     "spirits"
+    ],
+    [
+     3.117,
+     3.279,
+     "who"
+    ],
+    [
+     3.289,
+     3.513,
+     "serve"
+    ],
+    [
+     3.528,
+     3.752,
+     "God."
+    ],
+    [
+     4.246,
+     4.438,
+     "You're"
+    ],
+    [
+     4.45,
+     4.589,
+     "a"
+    ],
+    [
+     4.598,
+     4.897,
+     "great"
+    ],
+    [
+     4.917,
+     5.216,
+     "teacher."
+    ]
+   ],
+   "dur": 5.7
+  },
+  "remember": {
+   "text": "Let's remember! Four quick questions.",
+   "key": "qwen:own-f|1.0|Let's remember! Four quick questions.",
+   "words": [
+    [
+     0.365,
+     0.635,
+     "Let's"
+    ],
+    [
+     0.652,
+     1.097,
+     "remember!"
+    ],
+    [
+     1.381,
+     1.588,
+     "Four"
+    ],
+    [
+     1.602,
+     1.867,
+     "quick"
+    ],
+    [
+     1.884,
+     2.439,
+     "questions."
+    ]
+   ],
+   "dur": 2.92
+  },
+  "goodbye": {
+   "text": "Great remembering! Angels serve God, and they watch over you. Say hello to your guardian angel today!",
+   "key": "qwen:own-f|1.0|Great remembering! Angels serve God, and they watch over you. Say hello to your guardian angel today!",
+   "words": [
+    [
+     0.256,
+     0.573,
+     "Great"
+    ],
+    [
+     0.593,
+     1.194,
+     "remembering!"
+    ],
+    [
+     1.582,
+     2.192,
+     "Angels"
+    ],
+    [
+     2.231,
+     2.486,
+     "serve"
+    ],
+    [
+     2.503,
+     2.758,
+     "God,"
+    ],
+    [
+     2.962,
+     3.17,
+     "and"
+    ],
+    [
+     3.183,
+     3.39,
+     "they"
+    ],
+    [
+     3.403,
+     3.668,
+     "watch"
+    ],
+    [
+     3.685,
+     3.95,
+     "over"
+    ],
+    [
+     3.966,
+     4.116,
+     "you."
+    ],
+    [
+     4.76,
+     4.955,
+     "Say"
+    ],
+    [
+     4.967,
+     5.27,
+     "hello"
+    ],
+    [
+     5.289,
+     5.43,
+     "to"
+    ],
+    [
+     5.439,
+     5.633,
+     "your"
+    ],
+    [
+     5.646,
+     6.057,
+     "guardian"
+    ],
+    [
+     6.083,
+     6.494,
+     "angel"
+    ],
+    [
+     6.52,
+     6.823,
+     "today!"
+    ]
+   ],
+   "dur": 7.24
   }
  }
 }

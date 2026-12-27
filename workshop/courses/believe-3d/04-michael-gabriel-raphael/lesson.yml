@@ -14,7 +14,8 @@ replaces: [who-is-saint-michael-the-archangel, who-is-saint-gabriel-the-archange
 kits: [believe, after-christmas, places-bible, places-world]
 kicker: What We Believe · Lesson 4
 voice:
-  speaker: "qwen:own-b"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
+  speaker: "qwen:own-f"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
+  respell: { Raphael: Rahfaell }   # "rah-fah-EL" (his word, Dec 27, 2026); plain came out "RAF-ee-el", with dashes there was a gap before the end
   cast: { michael: { speaker: "qwen:saint-thomas", speed: 0.9, fx: soft } }
 music:
   song: holy-god
@@ -57,7 +58,7 @@ stage:
         gabriel: { body: woman, figure: gabriel-orans, mark: angel, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
         mary:    { body: woman, figure: mary-idle, mark: mary, poses: { kneel: mary-pray }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
     shore:
-      set: galilee
+      set: galilee   # the road by the water (his note, Dec 27: the background needs details)
       cast:
         # Raphael travels disguised as a man (Tobit 5): the traveler is shown until he says who he is, then the angel
         traveler: { body: man-beard, figure: man-beard-idle, mark: walk-1, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a", shirt: "#3f7a5a", belt: "#c9a640", shoes: "#5a3b26" } }

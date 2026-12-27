@@ -95,7 +95,7 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - A night scene keeps the sky open and the ground light enough to see faces; a tall mountain hides the stars (Dec 20).
 - Two people who share a scene but not a moment (David and Isaiah) stand well apart, never on marks made for an embrace or anointing (Dec 20).
 - Ground patches each get their own height (`0.004 + i * 0.002`); patches on shared heights flickered in the Abraham scene (Dec 21).
-- A draft page carries the notes panel (`tools/lesson-notes-panel.html`, put before `</body>`; the artifact declares `db`): he types notes there and they are read from the `notes` collection; he does not use artifact comments (Dec 21).
+- A draft page carries the notes panel (`tools/lesson-notes-panel.html`, put before `</body>`; the artifact declares `db`): he types notes there and they are read from the `notes` collection; he does not use artifact comments (Dec 21). Each note has a "Jump to" button and, while hopping, a small bar with the note, back, again and next (his ask, Dec 27); every new draft page gets it.
 - Questions are spaced evenly: one after every point, so no long stretch of video without one, most of all in long lessons (he called the Story of Salvation's pacing the best; old lessons stay as they are) (Dec 21).
 - The class and the presenters are a mix: Black, Asian, Hispanic and white children and grown-ups, not all white (Dec 21).
 - A person shorter than what they look at looks up at it: the kid at the board gets `head: up` (Dec 21).
