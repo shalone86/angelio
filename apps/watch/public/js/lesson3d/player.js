@@ -460,7 +460,7 @@
       c.beginPath(); c.arc(m.x, m.y, 12 + k * 26, 0, Math.PI * 2); c.stroke(); c.globalAlpha = 1;
     }
     // who is talking (no mouths): a small speech bubble over his head while his words are spoken (his note, Dec 23)
-    for (const [a, b, who, as] of recapOn ? [] : (TL.sections.find((s) => t >= s.t0 && t < s.t1) || {}).speaks || []) {
+    for (const [a, b, who, as] of recapOn || LESSON.stage.bubbles === false ? [] : (TL.sections.find((s) => t >= s.t0 && t < s.t1) || {}).speaks || []) {
       if (t < a - 0.1 || t > b + 0.25) continue;
       const name = o.stageRef.speaker(who, st, as), v = name && o.stageRef.anchor(name); if (!v) continue;
       v.y += 0.12; const p = project(cam, v, W, H), front = v.clone().project(cam).z < 1, up = p.y < -20; if (!front || p.x < 0 || p.x > W || p.y > H) continue;   // up: his head is above the picture (on the cross), so the tail points up to him

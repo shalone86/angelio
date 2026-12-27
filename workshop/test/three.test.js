@@ -340,3 +340,15 @@ test("the voice comes a section at a time, and nothing waits for the whole lesso
   const src = fs.readFileSync(path.join(THREE, "player.js"), "utf8");
   assert.match(src, /makeVoice\(i, i\)/); assert.doesNotMatch(src, /await voiceReady/);
 });
+
+test("whoever sings (`sing:`) and whoever speaks (`voices:`) is in the lesson", { skip: !hasYaml && "needs the workshop's packages" }, async () => {
+  const YAML = await import("yaml"), root = path.join(ROOT, "courses");
+  for (const c of fs.readdirSync(root).filter((x) => x.endsWith("-3d"))) for (const d of fs.readdirSync(path.join(root, c))) {
+    const f = path.join(root, c, d, "lesson.yml"); if (!fs.existsSync(f)) continue;
+    const L = YAML.parse(fs.readFileSync(f, "utf8")), people = new Set([L.stage, ...Object.values(L.stage?.away || {})].flatMap((s) => Object.keys(s?.cast || {})));
+    for (const s of L.sections || []) {
+      for (const q of s.cues || []) for (const n of [].concat(q.sing ?? [])) if (n !== true && n !== "none") assert.ok(people.has(n), `${c}/${d} ${s.id}: "sing" names ${n}`);
+      for (const n of Object.values(s.voices || {})) assert.ok(L.voice.cast?.[n], `${c}/${d} ${s.id}: no voice for ${n}`);
+    }
+  }
+});

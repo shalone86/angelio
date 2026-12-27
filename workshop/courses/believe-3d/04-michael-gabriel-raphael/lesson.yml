@@ -113,14 +113,14 @@ sections:
       - { at: 0, camera: saints }
 
   - id: name
-    say: What does the name Michael mean? God is far away? God is asleep? Or, who is like God?
+    say: What does the name Michael mean? Does it mean God is far away, God is asleep, or who is like God?
     ask:
       choose:
         - { text: God is far away, say: God is far away }
         - { text: God is asleep, say: God is asleep }
-        - { text: "Who is like God?", say: "Who is like God?" }
+        - { text: "Who is like God?", say: "who is like God" }
       answer: 3
-      recap: { say: "What does the name Michael mean? God is far away? God is asleep? Or, who is like God?", q: "What does the name Michael mean?" }
+      recap: { say: "What does the name Michael mean? Does it mean God is far away, God is asleep, or who is like God?", q: "What does the name Michael mean?" }
     cues: []
 
   # 3. Gabriel brings God's messages

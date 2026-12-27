@@ -150,7 +150,7 @@ sections:
       - { at: King Herod, go: palace, camera: throne, herod: arms-crossed }
       - { at: Be quiet, herod: { pose: point } }
       - { at: But James, go: square, camera: wide, james-j: hold-wide }
-      - { at: So the, camera: friends, james-j: { pose: pray-standing, head: up }, john-j: { pose: pray-standing, head: down } }
+      - { at: "So, around", camera: friends, james-j: { pose: pray-standing, head: up }, john-j: { pose: pray-standing, head: down } }
 
   - id: martyr-q
     say: "What is a martyr? Someone who catches fish, someone who climbs mountains, or someone who gives his life for Jesus?"

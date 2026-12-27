@@ -16,7 +16,7 @@ voice:
   speed: 0.95
   respell: { Glastonbury: Glastunberry, "940": nine forty, "959": nine fifty nine }
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
-    rider: { speaker: "qwen:saint-james", speed: 1.0 }
+    rider: { speaker: "qwen:saint-thomas", speed: 1.0 }
     dunstan: { speaker: "qwen:saint-lawrence", speed: 0.95 }
 music:
   song: holy-god
