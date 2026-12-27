@@ -161,3 +161,7 @@ test("large families (his ask, Dec 27: \"my kids have 6 siblings\"): babies, twi
   assert.ok(twins > 20 && wonders > 5, `${twins} twins, ${wonders} surprises`);
   const saved = { ...newLife(3), sex: "boy", rite: "east", married: true, at: "bigger" }; delete saved.kids; assert.equal(kidsOf(saved).length, 2, "a life saved before this has its two children"); sceneOf(saved);
 });
+
+test("the voice can't tell \"live\" (a life) from \"live\" (a wire) at the end of a sentence or alone on a button: said another way (his note, Dec 27)", () => {
+  for (const { scene: s } of scenes) for (const t of [s.say, ...s.choices.flatMap((c) => [c.text, c.reply ?? "", c.page ?? ""]), s.page ?? ""]) assert.doesNotMatch(t, /\blive[.!?,]|^live\b|[.!?] live\b/i, `${s.id}: ${t}`);
+});

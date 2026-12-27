@@ -552,7 +552,7 @@ export const SCENES = {
       { icon: "🏠", text: "Stay, and love people here", reply: "Yes! Right here, right now, with these people. That's a holy road, and it's yours.", cues: [{ at: 0, you: "hold-wide" }], page: "You stayed, and you loved the people God gave you.", to: "surprise1" },
       { icon: "💍", text: "Somebody smiled at church", reply: "Oh! And you smiled back. Let's see what happens.", cues: [{ at: 0, you: "wave" }], set: (l) => { l.single = false; }, to: "met" },
       { icon: "⛪", text: "Give my whole life to God", reply: "He was waiting to hear that! Let's see how.", cues: [{ at: 0, you: "wave" }], set: (l) => { l.single = false; l.roadsSeen = true; }, to: "give" },
-      ...(east(L) ? [] : [{ icon: "🌲", text: "Live alone with God", reply: "All alone? That's called a hermit. It's a rare road, and a very quiet one. You talk with the bishop for a long time.", cues: [{ at: 0, you: "stand" }], set: (l) => { l.single = false; l.calling = "hermit"; }, to: "hermit" }]),
+      ...(east(L) ? [] : [{ icon: "🌲", text: "Be alone with God", reply: "All alone? That's called a hermit. It's a rare road, and a very quiet one. You talk with the bishop for a long time.", cues: [{ at: 0, you: "stand" }], set: (l) => { l.single = false; l.calling = "hermit"; }, to: "hermit" }]),
     ],
   }),
   sunday: (L) => ({
@@ -670,14 +670,14 @@ export const SCENES = {
     choices: [
       { icon: "🔑", text: "Lead the monastery", reply: girl(L) ? "They vote, and they pick you! You're the abbess now, and they call you Mother. You still wash the dishes on Tuesdays." : "They vote, and they pick you! You're the abbot now. Abbot means father. You still wash the dishes on Tuesdays.", cues: [{ at: 0, a: "wave", b: "wave", c: "wave" }], page: `You became the ${Lead(L)}, and you still washed the dishes.`, to: "surprise2" },
       { icon: "🕯️", text: "Stay and pray", reply: "The world needs people who pray. Somewhere, somebody feels brave today, and doesn't know why. It's because of you!", cues: [{ at: 0, you: { pose: "pray-standing", head: "down" } }], page: "You prayed for the whole world, every day.", to: "surprise2" },
-      { icon: "🌲", text: "Live alone with God", reply: "All alone? That's called a hermit. It's a rare road, and a very quiet one.", cues: [{ at: 0, you: "stand", a: "wave" }], to: "hermit" },
+      { icon: "🌲", text: "Be alone with God", reply: "All alone? That's called a hermit. It's a rare road, and a very quiet one.", cues: [{ at: 0, you: "stand", a: "wave" }], to: "hermit" },
     ],
   }),
 
   // ═════════ hermit ═════════
   hermit: (L) => ({
     ...(L.vow ? monastery(L) : { ...GREEN, shot: "near" }), age: L.vow ? "52 years old" : "33 years old", cast: { ab: L.vow ? leader(L, { mark: "chief" }) : who("bishopday", L.priestFam, null, { mark: "chief" }), you: grown(L, { mark: "me" }) }, cues: [{ at: "says yes", ab: "wave" }, { at: "Where", you: "think" }],
-    say: `A hermit lives alone with God, and prays for the whole world. ${!L.vow ? "You make your promises to the bishop, and he says yes." : east(L) ? `You've been a ${aMonk(L)} for many years, so your ${Lead(L)} says yes.` : `You make your promises to the bishop, and he says yes. So does your ${Lead(L)}.`} Where will you live?`,
+    say: `A hermit lives alone with God, and prays for the whole world. ${!L.vow ? "You make your promises to the bishop, and he says yes." : east(L) ? `You've been a ${aMonk(L)} for many years, so your ${Lead(L)} says yes.` : `You make your promises to the bishop, and he says yes. So does your ${Lead(L)}.`} Where will your home be?`,
     choices: [
       { icon: "🌲", text: "In the forest", reply: "Tall trees, red mushrooms, and very big footprints. Hmm!", cues: [{ at: 0, ab: "wave" }], set: (l) => { l.hermit = "forest"; l.vow ??= "hermit"; }, to: "build" },
       { icon: "⛰️", text: "In a cave", reply: "Cool in the summer, warm in the winter, and nobody has to paint it.", cues: [{ at: 0, ab: "wave" }], set: (l) => { l.hermit = "cave"; l.vow ??= "hermit"; }, to: "build" },
@@ -893,9 +893,9 @@ export const SCENES = {
   /** His note (Dec 26): it's only a game, for fun and learning; real choices are made with God, your family and your priest. */
   yours: (L) => ({
     place: "life-road", age: "You, today", opts: { church: L.rite }, cast: { you: me(L, { mark: "start", size: 2.1 }) }, cues: [{ at: 0, you: { walk: "middle", speed: 2.4 } }, { at: "Your real", you: "wave" }, { at: "ask God", you: "pray-standing" }], end: true,
-    say: "That was a game, just for fun and for learning. Your real life is yours to live! When you have a big choice to make, always ask God first. Then ask your family and your priest to help you.",
+    say: "That was a game, just for fun and for learning. Your real life is still ahead of you! When you have a big choice to make, always ask God first. Then ask your family and your priest to help you.",
     choices: [
-      { icon: "🔁", text: "Live another life", again: true },
+      { icon: "🔁", text: "Start another life", again: true },
       L.vow ? { icon: "🎬", ...({ hermit: { text: "Watch: Saint Anthony", link: "./#/lesson/history-desert-fathers-3d" }, monk: { text: "Watch: Saint Benedict", link: "./#/lesson/history-benedict-3d" }, nun: { text: "Watch: Saint Clare", link: "./#/lesson/saint-clare-of-assisi" }, virgin: { text: "Watch: Saint Cecilia", link: "./#/lesson/saint-cecilia-of-rome" }, sister: { text: "Watch: Saint Elizabeth", link: "./#/lesson/saint-elizabeth-of-hungary" } })[L.hermit ? "hermit" : L.vow === "missionary" ? "sister" : L.vow] } : L.given ? { icon: "🎬", text: "Watch: bishops and priests", link: "./#/lesson/what-is-holy-orders-3d" } : L.single ? { icon: "🎬", text: "Watch: the works of mercy", link: "./#/lesson/what-are-the-works-of-mercy" } : { icon: "🎬", text: "Watch the marriage lesson", link: "./#/lesson/what-is-marriage-3d" },
       { icon: "🎮", text: "More games", link: "/games/" },
     ],
