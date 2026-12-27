@@ -4099,6 +4099,47 @@ for _p in ("idle", "walk", "kneel-forward", "kneel-out", "kneel-up-front"):
 MAKERS.update({"lady-of-lourdes-idle": lambda: lady_in_white("lourdes"), "lady-of-fatima-idle": lambda: lady_in_white("fatima")})
 
 
+def host_dad(pose="idle"):
+    """The dad host in black (his picks, Dec 26, 2026): the plain man with a beard, a few gray spots in the beard, a black hoodie with the hood
+    down and gray strings, black trousers. Hair and skin are the usual markers; the clothes are a cooler, lighter black than the hair."""
+    h, k, p, fs = read(f"man-beard-{pose}")
+    out = []
+    for f in fs:
+        v = {(x, y, z): c for x, y, z, c in f if c != INSIDE}; e = max(z for (_, _, z), c in v.items() if c == "#0066ff")
+        for q, c in v.items():
+            if c not in (HAIR, SKIN, "#0066ff"): v[q] = "#15161a" if q[2] == 0 else "#23252b" if q[2] == 1 else "#2b2d34"
+        for x, y, z, c in ((2, 2, e - 2, "#75716f"), (5, 2, e - 1, "#4e4b4a"), (5, 3, e - 1, "#75716f"), (1, 3, e, "#4e4b4a")):
+            if v.get((x, y, z)) == HAIR: v[(x, y, z)] = c
+        for x in (2, 3, 4): v.setdefault((x, 6, e - 2), "#23252b")   # the hood on his back
+        if (3, 5, e - 3) not in v and e > 4: v[(3, 5, e - 3)] = "#23252b"
+        if e > 4:                                                    # (his crouched frame hides the chest)
+            for x in (2, 4): v[(x, min(y for a, y, z in v if a == x and z == e - 3), e - 3)] = "#565a65"
+        out.append([(*q, c) for q, c in v.items()])
+    return h, k, p, out
+
+
+def host_mom(pose="idle"):
+    """The mom host (her husband's pick, Dec 26, 2026): the plain woman in a green dress, with a gray streak at the front of her black hair."""
+    h, k, p, fs = read(f"woman-{pose}")
+    out = []
+    for f in fs:
+        v = {(x, y, z): c for x, y, z, c in f if c != INSIDE}; e = max(z for (_, _, z), c in v.items() if c == "#0066ff")
+        for q, c in v.items():
+            if c not in (HAIR, SKIN, "#0066ff"): v[q] = "#1f5a3c" if q[2] == 0 else "#2f8a58"
+        for z in range(e + 2, e - 3, -1):
+            for y in (2, 3):
+                if v.get((5, y, z)) == HAIR: v[(5, y, z)] = "#8f8b8c" if (z - e) % 2 else "#5f5b5d"
+        for q, c in (((4, 2, e + 2), "#8f8b8c"), ((4, 3, e + 2), "#5f5b5d"), ((6, 3, e), "#5f5b5d")):
+            if v.get(q) == HAIR: v[q] = c
+        out.append([(*q, c) for q, c in v.items()])
+    return h, k, p, out
+
+
+for _p in ("idle", "walk"):
+    MAKERS[f"host-dad-{_p}"] = lambda _p=_p: host_dad(_p)
+    MAKERS[f"host-mom-{_p}"] = lambda _p=_p: host_mom(_p)
+
+
 if __name__ == "__main__":
     for name in (sys.argv[1:] or MAKERS):  # no names: make them all
         path = os.path.join(ROOT, "hub", "public", "studio", "variations", name + ".vox")
