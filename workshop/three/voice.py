@@ -224,11 +224,12 @@ def main():
         py = os.path.join(QWEN, ".venv", "bin", "python")
         if not os.path.exists(py):
             sys.exit(f"The Qwen voice isn't set up on this Mac: {py} is missing.")
+        apart = tuple(v.get("apart") or ())                        # `apart: ["He said, Jesus"]`: this sentence starts a new breath (in every take it ran into the one before, his note Dec 27)
         by, flow = {}, {}                                         # who says what: one run for each voice
         for n, t, _ in todo:
             run = []                                              # a host's own voice: a few of his sentences in one breath (qwen_flow.py)
             for x, who, *_ in [*parts_of(lesson, n, t), ("", None)]:
-                if run and (who != run[0] or sum(map(len, run[1])) + len(x) > 230):
+                if run and (who != run[0] or sum(map(len, run[1])) + len(x) > 230 or (apart and x.startswith(apart))):
                     flow.setdefault(run[0], []).append(run[1]); run = []
                 if who and own(who):
                     run = run or [who, []]; run[1].append(respelled(x))
@@ -302,6 +303,9 @@ def main():
         spots = []
         for sent, who, sp, *fx in parts_of(lesson, name, text):
             x, sr = speak(sent, sp * rate, who)
+            wait = next((float(s) for w, s in (v.get("wait") or {}).items() if sent.startswith(w)), 0)   # `wait: { "Mary!": 0.5 }`: this much more silence before that sentence
+            if wait and len(parts) > 1:
+                parts.append(np.zeros(int(sr * wait), np.float32)); t += int(sr * wait) / sr
             if fx:
                 spots.append((round(t * RATE), x, fx[0]))
             gap = 0.05 if own(who) else GAP                        # (his own sentences keep the pause they were said with)

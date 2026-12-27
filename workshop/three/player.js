@@ -605,6 +605,20 @@
         g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(v * w, t0 + 0.012); g.gain.exponentialRampToValueAtTime(0.0004, t0 + d);
         o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + d + 0.03);
       }
+      // knocks on a big wooden door (`knock: true` at any words, or `knock: 4` for how many; his note on Jesus Is Risen, Dec 27): a dull thud that
+      // falls in pitch, the boards ringing a moment, and the tap of the knuckles or the cross
+      if (cue.knock) for (let n = 0; n < (cue.knock === true ? 3 : cue.knock); n++) {
+        const t0 = Math.max(0, cue.t - z + n * 0.34), hard = [0.6, 0.52, 0.65][n % 3];   // soft enough to sit under the words
+        for (const [f, v, d] of [[132, 0.62, 0.2], [218, 0.3, 0.13], [365, 0.17, 0.08], [610, 0.07, 0.045]]) {
+          const o = off.createOscillator(), g = off.createGain();
+          o.type = "sine"; o.frequency.setValueAtTime(f * 1.25, t0); o.frequency.exponentialRampToValueAtTime(f * 0.86, t0 + d);
+          g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(v * hard, t0 + 0.003); g.gain.exponentialRampToValueAtTime(0.0004, t0 + d);
+          o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + d + 0.03);
+        }
+        const tap = off.createBuffer(1, Math.round(SR * 0.03), SR), td = tap.getChannelData(0); for (let i = 0; i < td.length; i++) td[i] = (hashStr("k" + n + i) * 2 - 1) * Math.exp(-i / (SR * 0.005));
+        const b = off.createBufferSource(), bp = off.createBiquadFilter(), g = off.createGain(); b.buffer = tap; bp.type = "bandpass"; bp.frequency.value = 1500; bp.Q.value = 0.9; g.gain.value = 0.34 * hard;
+        b.connect(bp); bp.connect(g); g.connect(out); b.start(t0);
+      }
       if (cue.write) {                                                  // chalk on the board, a scratch per few letters
         const dur = cue.text.length / 22, noise = off.createBuffer(1, SR * 0.08, SR), d = noise.getChannelData(0);
         for (let i = 0; i < d.length; i++) d[i] = (hashStr("n" + i) * 2 - 1);
