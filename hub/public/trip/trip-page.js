@@ -192,6 +192,10 @@ async function downloadNow() {
         await data.put(u, res);
       } catch { /* that one stays online-only */ } finally { dog.stop(); }
     }
+    try { // the songs from the Song Maker: where the Songbook and Watch & Sing look for them offline
+      const own = await withTimeout((async () => (await fetch("/api/songs", { cache: "no-store" })).json())(), IDLE_MS);
+      if (own?.songs) { localStorage.setItem("belltower:songs", JSON.stringify(own.songs)); localStorage.setItem("watch:song-cards", JSON.stringify(own.cards)); }
+    } catch { /* those stay online-only */ }
     try { await data.put("/watch/data/sizes.json", new Response(JSON.stringify(sizes), { headers: { "content-type": "application/json" } })); } catch { /* fine */ }
     const saved = async (c) => { try { return (await c.keys()).map((r) => new URL(r.url).pathname + new URL(r.url).search); } catch { return []; } };
     const inVoice = await saved(voice), haveVoice = new Set(inVoice);
