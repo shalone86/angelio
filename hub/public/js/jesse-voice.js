@@ -31,7 +31,7 @@ const SILENCE = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfA
 const local = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
 
 /** A recording of this sentence: its /api/clip URL in the chosen voice (or Mom's, then Dad's), else null. */
-export function clipUrl(index, sentence, want = local("angelio:voice") || "m", code = local("angelio:code")) {
+export function clipUrl(index, sentence, want = local("angelio:voice") || "f", code = local("angelio:code")) {
   if (!index || want === "robot") return null;
   for (const s of [sentence, sentence.replace(/\.$/, "")]) {
     const id = lineId(s);

@@ -240,7 +240,7 @@ async function downloadNow() {
       const plan = packPlan(list, h.HOST_VERSION, a, missing);
       packs.push(...plan.packs.map((x) => [c, x])); hosts.push(...plan.left.map((u) => [c, u]));
     }
-    const voices = voiceUrls(clips?.clips, get("angelio:voice") || "m", code).filter((u) => !haveVoice.has(u));
+    const voices = voiceUrls(clips?.clips, get("angelio:voice") || "f", code).filter((u) => !haveVoice.has(u));
     const models = artUrls(art);
     const small = [...models.map((u) => [data, u]), ...voices.map((u) => [voice, u]), ...hosts];
     const count = small.length + packs.reduce((s, [, x]) => s + x.clips.length, 0);
@@ -291,7 +291,7 @@ async function downloadNow() {
   });
 
   // done
-  saved = { at: Date.now(), apps: current, installed, ticked: [...ticked], voice: get("angelio:voice") || "m" };
+  saved = { at: Date.now(), apps: current, installed, ticked: [...ticked], voice: get("angelio:voice") || "f" };
   write(saved);
   busy = false;
   setProgress(1);
