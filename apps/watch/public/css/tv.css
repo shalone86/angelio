@@ -4,9 +4,9 @@
 html, body { height: 100%; overflow: hidden; background: var(--night); color: #fff; font: 800 1.7vw/1.25 Nunito, system-ui, sans-serif; }
 [hidden] { display: none !important; }
 #home { position: fixed; inset: 0; display: flex; flex-direction: column; background: radial-gradient(120% 90% at 20% 0, #2e2768, var(--night) 70%); }
-#bar { display: flex; align-items: center; gap: 1vw; padding: 2.4vw 4vw 1.4vw; }
-#bar .logo { font: 800 2.7vw/1 "Baloo 2", Nunito, sans-serif; color: var(--gold); margin-right: 1.4vw; }
-#bar .tab { padding: .7vw 1.5vw; border-radius: 9vw; background: #ffffff14; color: #fff; white-space: nowrap; }
+#bar { display: flex; align-items: center; gap: .8vw; padding: 2.4vw 4vw 1.4vw; }
+#bar .logo { font: 800 2.7vw/1 "Baloo 2", Nunito, sans-serif; color: var(--gold); margin-right: .8vw; }
+#bar .tab { font-size: 1.55vw; padding: .75vw 1.2vw; border-radius: 9vw; background: #ffffff14; color: #fff; white-space: nowrap; }
 #bar .tab.here { background: #ffffff33; }
 #window { flex: 1; overflow: hidden; position: relative; }
 #rows { position: absolute; inset: 0 0 auto; transition: transform .2s ease-out; will-change: transform; }
@@ -61,3 +61,25 @@ html, body { height: 100%; overflow: hidden; background: var(--night); color: #f
 #stage .end img { width: 26vw; border-radius: 1.2vw; margin-bottom: 1.6vw; }
 #note { position: fixed; inset: 0; display: grid; place-items: center; font-size: 2.4vw; background: var(--night); text-align: center; }
 @media (prefers-reduced-motion: reduce) { #rows, .strip, #hits, .tile .pic { transition: none; } .sheet { animation: none; } }
+
+/* a filmed lesson: the clip, its last picture over it, and the answers (their places are for a picture 1920 wide, scaled to the TV) */
+.clips { position: absolute; inset: 0; margin: auto; width: min(100vw, calc(100vh * 16 / 9)); aspect-ratio: 16/9; overflow: hidden; background: #120c1e; }
+.clips video, .clips .still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.clips .cover.off { visibility: hidden; }
+.clips .over { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+.card { position: absolute; display: flex; align-items: center; gap: 18px; padding: 0 22px; border-radius: 34px; background: #fff6e4; color: #2a1a3a; line-height: 1.25; white-space: pre-line; box-shadow: 0 9px 0 #0004; opacity: 0; transition: opacity .2s; }
+.card.in { opacity: 1; }
+.card i { flex: none; width: 46px; height: 46px; border-radius: 50%; background: #cdb8e2; display: grid; place-items: center; font: 900 32px/1 Nunito, sans-serif; }
+.card small { margin-left: auto; font-size: .8em; background: #6a2fa3; color: #fff; border-radius: 99px; padding: 2px 18px; }
+.card.read { box-shadow: 0 0 0 9px #f2b84b, 0 9px 0 9px #0003; }
+.card.aim { box-shadow: 0 0 0 11px #9a6be0, 0 9px 0 11px #0003; transform: scale(1.03); } .card.aim i { background: #6a2fa3; }
+.card.dim { opacity: .38; }
+.card.right { opacity: 1; background: #f2b84b; color: #2a1a10; } .card.right i { background: #2a1a10; color: #f2b84b; } .card.right i::after { content: "✓"; }
+.card.no { animation: no .5s forwards; }
+@keyframes no { 15%, 55% { transform: translateX(-16px); } 35%, 75% { transform: translateX(16px); } to { transform: none; opacity: .38; } }
+.asks { position: absolute; width: 690px; display: flex; align-items: center; padding: 0 28px; border-radius: 24px; background: #1c1030d9; font: 800 42px/52px "Baloo 2", Nunito, sans-serif; white-space: pre-line; }
+.ring { position: absolute; width: 170px; height: 170px; margin: -85px; border: 9px dashed #fff4e0; border-radius: 50%; animation: ring 1s ease-in-out infinite alternate; }
+.ring b { position: absolute; left: 50%; bottom: 100%; transform: translate(-50%, -14px); background: #6a2fa3; border-radius: 99px; padding: 4px 26px; font-size: 34px; white-space: nowrap; }
+@keyframes ring { to { transform: scale(1.14); } }
+.paused { position: absolute; inset: 0; background: #0b0920a8; display: flex; align-items: center; justify-content: center; gap: 1.6vw; }
+.wait-note { position: absolute; left: 50%; bottom: 8%; transform: translateX(-50%); background: #1c1030e6; border-radius: 99px; padding: .8vw 2vw; white-space: nowrap; }

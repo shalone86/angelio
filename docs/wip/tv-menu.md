@@ -1,7 +1,14 @@
 # The menu on the TV (Fire TV first, then Roku)
 
-**Status (Dec 27, 2026):** built for Fire TV and played with only remote keys on the Mac. **Not live, not tried on a TV yet.** Branch: `claude/roku-app`.
-**Next step:** his yes to put it on the site. The Fire TV app then shows it by itself: no new upload to Amazon.
+**Status (Dec 27, 2026):** he tried the Fire TV app with the old site in it: the remote and the site slow, the lessons "extremely choppy",
+"waiting or skip, but you can't skip". So: this menu instead of the site, and lessons as filmed clips, like on his Roku ("very smooth").
+Both built and played with only remote keys on the Mac. **Not live, not tried on a TV yet.** Branch: `claude/roku-app`.
+**Next step:** his yes to put the menu and the first clips on the site. The Fire TV app then shows them by itself: no new upload to Amazon.
+
+| Measured on a processor slowed 6 times | The site in the app | This menu |
+|---|---|---|
+| Ready | 1.9 s | 0.5 s, and 0.2 s the next time |
+| A press of the remote shows, at worst | 656 ms | 28 ms |
 
 ![Pop-up, home, a series, the search, a party, a lesson](../img/tv-menu.jpg)
 
@@ -16,14 +23,29 @@ series that is easy to get around, a search, seasonal pop-ups; every party open 
 | In a season: a pop-up once a day, and a row of its own | Pop up in Ordinary Time |
 | ✓ on watched lessons, kept on that TV only | Send it anywhere, or give stars and stickers |
 | Reads the picked name aloud (can be turned off) | |
-| A lesson fills the screen, then "Next" | Show the line of buttons under a lesson (OK pauses, left and right skip) |
+| A lesson fills the screen, then "Next" | Show "Waiting" or "Skip" |
+| Just watch (top line, or press OK in a lesson): questions answer themselves, it ends before the quiz | |
 | Back: up to the top, then out of the app | |
+
+## Filmed lessons (Fire TV and Roku play the same clips)
+
+![A question, paused, a building question, the end of Just watch](../img/tv-clips.jpg)
+
+| | |
+|---|---|
+| Film a published lesson, just as it is on Watch & Sing | `node tv/roku/film.mjs what-is-the-trinity` (85 s for two side by side, about 72 MB each) |
+| All of them | 128 lessons, 9.7 hours: about 2 hours of the Mac's time, 10 to 14 GB |
+| Where they go | `media/tv/<lesson file's name>/`, and `media/tv/index.json` lists them: `{"lessons": ["click-along-7e36f1", …]}` |
+| A lesson not filmed, or sent again since | plays in 3D, as before (choppy on his TV) until it is filmed |
+| The player | `apps/watch/public/js/tv/clips.js`, tests `apps/watch/test/tv-clips.test.js` |
+
+**Still 3D on the TV:** the parties and Which Way, Lord?. Not known yet if they run well enough in the app.
 
 | Where | |
 |---|---|
 | What is on it (also the plan for Roku's) | `apps/watch/public/js/tv/menu.js`, tests `apps/watch/test/tv-menu.test.js` |
 | The page | `apps/watch/public/tv/`, `js/tv/main.js`, `css/tv.css` |
-| Play it with only remote keys (40 seconds) | `PLAYWRIGHT=<node_modules>/playwright-core node tv/menu/try.mjs --shots=dir` |
+| Play it with only remote keys (1 minute; it plays clips filmed on this Mac) | `PLAYWRIGHT=<node_modules>/playwright-core node tv/menu/try.mjs --shots=dir` |
 | Look at it on the Mac | the same with `--serve`; add `?date=2027-03-30` to see another season |
 
 New lessons and courses from the Studio show up by themselves. Only the Fire TV app is sent to this page (by its name, `AngelioTV`);

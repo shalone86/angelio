@@ -2,7 +2,7 @@
 
 **Status (Dec 27, 2026):** he played the first lesson on his living room Roku: "It works great. Very smooth. Clicks are easy and
 remote works perfect. No slow downs." Branch: `claude/roku-app`.
-**Next step:** the TV menu (`tv-menu.md`) drawn in the Roku app, then the other 127 lessons filmed (the first, the shortest, is 92 MB, so well over 12 GB in all,
+**Next step:** the TV menu (`tv-menu.md`) drawn in the Roku app, then the other 127 lessons filmed (`tv-menu.md`: 10 to 14 GB in all,
 to be kept where the videos are; his yes first), then the parties and Which Way, Lord?.
 
 ![The world to pick, the answer cards, the review, the end](../img/roku-app.jpg)

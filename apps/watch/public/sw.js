@@ -28,7 +28,7 @@ const ASSETS = [
   "which-way/", "which-way/icon.svg", "css/which-way.css", "js/which-way/main.js", "js/which-way/story.js", "js/which-way/people.js", "js/which-way/stage.js",
   "data/which-way/people.json", "data/which-way/places.json", "js/lesson3d/kits/life-road.js", "js/kit/no-zoom.js",
   // the menu on a TV (tv/, opened by the Fire TV app)
-  "tv/", "tv/which-way.jpg", "css/tv.css", "js/tv/main.js", "js/tv/menu.js",
+  "tv/", "tv/which-way.jpg", "css/tv.css", "js/tv/main.js", "js/tv/menu.js", "js/tv/clips.js",
   "js/kit/sw-offline.js",
 ];
 

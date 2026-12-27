@@ -9,12 +9,14 @@
   <meta name="theme-color" content="#171433">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/tv.css">
+  <link rel="modulepreload" href="js/tv/main.js"><link rel="modulepreload" href="js/tv/menu.js"><link rel="modulepreload" href="js/tv/clips.js"><link rel="modulepreload" href="js/kit/tts.js">
+  <link rel="preload" href="data/library.json" as="fetch" crossorigin>
 </head>
 <body>
   <main id="home">
-    <nav id="bar" aria-label="Series"></nav>
+    <nav id="bar" aria-label="Series"><span class="logo">Angelio</span></nav>
     <div id="window"><div id="rows"></div></div>
   </main>
   <section id="search" hidden aria-label="Search">
