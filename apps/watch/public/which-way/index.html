@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" class="ww">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Which Way, Lord?</title>
+  <meta name="description" content="Live a whole life, one choice at a time, and find the road God made for you. A free Catholic game for kids, read aloud.">
+  <meta name="theme-color" content="#8fc963">
+  <link rel="icon" href="which-way/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/which-way.css">
+</head>
+<body class="in-game">
+  <div id="scene"><canvas id="view" aria-hidden="true"></canvas><div id="signs" aria-hidden="true"></div><div id="fade"><h1>Which Way,<br>Lord?</h1></div></div>
+  <div class="top">
+    <a class="round" id="home" href="/games/" aria-label="Back to the games" data-own-sound>←</a>
+    <span id="age" hidden></span><span class="gap"></span>
+    <button class="round" id="again" type="button" aria-label="Start a new life" hidden>↺</button>
+    <button class="round" id="voice" type="button" data-voice aria-label="Read aloud">🔊</button>
+  </div>
+  <section id="panel" aria-live="polite">
+    <p id="say"></p>
+    <div id="choices" data-gp-section></div>
+    <button id="next" type="button" aria-label="Go on" hidden>➜</button>
+  </section>
+  <div id="book" hidden></div>
+  <script type="module" src="js/which-way/main.js"></script>
+</body>
+</html>

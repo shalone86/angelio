@@ -16,7 +16,7 @@ voice:
   speed: 0.95
   respell: { Read: Reed, "1320": thirteen twenty, "1392": thirteen ninety two }
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
-    sergius: { speaker: "qwen:saint-andrew", speed: 0.92 }
+    serg: { speaker: "qwen:saint-andrew", speed: 0.92 }
     elder: { speaker: "qwen:saint-john-old", speed: 0.92 }
 music:
   song: holy-god
@@ -32,6 +32,7 @@ thumb:
     - { figure: child-girl-idle, size: 1.25, pos: [-1.38, 0, 0.1], face: 0.35, look: { hair: "#8a5a34", eyes: "#2a1a10", skin: "#f0c69a", dress: "#e0a83a", shoes: "#5a3b26" } }
     - { kit: brown-bear, pos: [1.5, 0, 0], face: -0.55, scale: 1.25 }
 stage:
+  mouths: true                # small block mouths (his yes, Dec 26)
   set: radonezh-field
   cast:
     bart: { body: child, figure: child-idle, mark: boy-in, recolor: { "#3399cc": "#ecc4a0" }, look: { hair: "#a8743a", eyes: "#2a1a10", skin: "#ecc4a0", shirt: "#b8503a", shoes: "#5a3b26" } }
@@ -199,7 +200,7 @@ sections:
   - id: quote-1
     say: >-
       I did not give this water; God gave it.
-    voices: { "I did not": sergius }
+    voices: { "I did not": serg }
     quote: { cite: "The Life of Saint Sergius", highlight: "God gave it" }
     cues:
       - { at: 0, card: quote }

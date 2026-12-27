@@ -285,6 +285,9 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - **Crowns are metal:** every crown shines like the armor. The gold of a crown is `#e9ba42` / `#c8992d` (METALS in `core.js`); a new crowned figure goes in `CROWNED` in `tools/char-variation.py`, which does it (his note, Dec 24).
 - **Riding a horse:** his own sitting pose on the animal's back, no legs down the sides, the same size as when he stands (`king-riding-idle`, `rides: true` on the cast so he keeps sitting while he moves) (his note, Dec 24).
 - **A bell rings when you tap it:** `sound: bell` on the tap (a church bell instead of the chime), and `then: { light: bell.ring }` swings it (his note, Dec 24).
+- **A heartbeat you can hear:** `sound: heartbeat` on the tap (lub-dub, four times, starting 1 s after it; hold about 4.4 s), or `heartbeat: true` at any words. Don't have the narrator say "boom, boom" (his note, Dec 26).
+- **New props use big blocks:** no finer than the people standing next to them (cars, babies). A baby is his `baby-idle` (leaning back in a crib with `tilt: -0.5`) or `baby-lying-idle`, and you can see its eyes (his notes, Dec 26).
+- **Skiing or walking down a slope:** give the set `ground: (x, z) => height` so the feet and skis ride on top of the snow (his note, Dec 26).
 - **White clothes in a bright place** (a font, a sunny shore) blow out and lose their edges: use a light gray (`#a4aab4`), which the light turns white (his note, Dec 24).
 - **A veil under a crown turns with her head** like hair does. Still, someone with a long veil who talks to a person beside her turns her whole body (a mark of its own, `olga-talk`), not only her head (his note, Dec 24).
 - **What someone says is in his voice; "he said" is the narrator's.** `voices:` gives the whole sentence to him, so put "he said," before the words: "and said, No!" (his note, Dec 24).
@@ -353,3 +356,47 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - **Somebody sick on his feet hangs his head** (Trent, Dec 26): `sick: true` does it by itself for anybody standing.
 - **A person on a slope gets a level place** (Trent, Dec 26): the ground's height at his middle isn't enough, the steps beside him still cut his feet. Give the ground a level place there (`level:` in `india-shore`, `flat` in `shoreGround`).
 - **An opened cloak or cloth stays clear of the hand beside it** (Guadalupe, Dec 26): look at the moment it is all the way open.
+- **Somebody lying in a bed lies along it** (Martin and Rose, Dec 26): a lying figure's head points away from the camera at `face: 0`; for a bed with its headboard on the left use 1.5708. Look for the head on the pillow.
+- **A long thing in the hands never crosses the face** (Martin's broom, Dec 26): slant it, or hold it lower.
+- **Nothing on a table in front hides a face** (Kateri, Dec 26): a frame or a stand tall enough to cover the chin goes to the side, or stays out of the scene until the words speak of it.
+- **Baptism is three separate pours** (Kateri, Dec 26): `baptism-gourd` takes `pour: 1.15`, so one pour ends before the next begins at a normal reading speed. Look at a picture every half second.
+- **A paddle or an oar is as tall as the person and stays outside the boat** (Kateri, Dec 26): a wide blade in the water, the grip at his hands, the shaft clear of the side.
+- **Feet stand on a path, not in it** (Which Way, Dec 26): his words, "clipping has been a persistent issue in videos and games". `footing: true` in a stage lifts them. **To do:** the lessons: nearly all have feet 1 to 7 cm in the floor (`workshop/scripts/feet-check.mjs`); look at the big ones first (`last-supper`, `palm-sunday` on the donkey, `second-coming`, `vigil-sea`).
+- **People don't stand in furniture, or in each other** (Which Way, Dec 26): a sofa needs two spots a person apart (`seat-l`, `seat-r`); the bishop's step in `ordination-*` is only for an ordination (`step: none` otherwise); the Easter candle is at the font's left.
+- **What the words say they hold is in their hand** (Which Way, Dec 26): the shared sandwich, the ring at the proposal, the Gospel book. Look at the picture at that very word.
+- **Whoever reads the Gospel is behind the ambo, the open book before him** (Which Way, Dec 26): `gospel-ambo` (West), `gospel-east` (East).
+- **Water at a baptism runs over the head and into the font** (Which Way, Dec 26), never onto the floor.
+- **A supper has real dishes** (Which Way, Dec 26; first said Dec 22): `food:` on the family table.
+- **Mice are alive too** (Martin and Rose, Dec 26): "the mouse needs an idle, lay down, nibble". `C.lima.mouseIn` + `mouseLife` (`missions-lima.js`): sniff, sit up and nibble, wash, stretch, lie down, eat, run. Never a mouse that only breathes. "The mouse's stomach is transparent": `skin`/`fineLayer` leaves off undersides at y 0, so give anything that sits up, tips or is held `{ under: true }`.
+- **A bowl is held out in front, and set down clear of whoever stands there** (Martin and Rose, Dec 26): a woman with a veil or long hair uses `hold-low`; look again when the bowl goes back to its place.
+- **Somebody kneeling by a bed kneels beside it, not in it** (Martin and Rose, Dec 26): leave a person's width from the frame.
+- **Thérèse is "tuh-REZ"** (Thérèse, Dec 26): `respell: { Thérèse: Terezz }`. "Tayrez" put the weight on the first part.
+- **Nobody stands in a flower bed**, even at the back of a crowd (Thérèse, Dec 26): the walk or the grass, a step clear of the flowers.
+- **Somebody at a tub, a table or a bed stands clear of it with their head bowed and their hands out** (Thérèse, Dec 26): a bowed head reaches about 0.35 farther than a straight one. Look again in the pose with the bow.
+- **Nobody stands on a couch** (Which Way, Dec 26): "that's not proper". A sitting person raises a hand sitting down (`sit-wave`), or stands on the floor.
+- **The priest's hands move** when he baptizes, sprinkles or anoints (Which Way, Dec 26): `priest-mass-pour`, `priest-mass-sprinkle`, `east-priest-sprinkle`.
+- **The church fits who it's about** (Which Way, Dec 26): a Roman monk isn't at a Byzantine church, and a church outdoors has a village round it, not two trees.
+- **Byzantine confession: the stole is over the penitent** when God's forgiveness is spoken (Which Way, Dec 26): `stole.on`.
+- **Jesus is never smaller than the people around him** (Which Way, Dec 26): he stood farther back; put him level with them.
+- **What people do answers the danger** (Which Way, Dec 26): sandbags, high ground and help stop a river; soup and a prayer alone don't.
+- **Old videos get his new rules too (Dec 26).** A live lesson keeps the people, words and voices of the day it was sent; only the engine updates by itself. After a new rule about people, words or voices, run `docs/wip/old-video-check.md`'s checks and send the old ones again.
+- **People who sing have music notes** (`sing: true` on the cue), **the ruler who "was angry" looks angry, and whoever "got sick" looks sick**, in every video (Dec 26).
+- **Someone we see says his own line**: a Bible quote spoken by a person on the screen gets a `voices:` entry, so his bubble shows (Dec 26).
+- **The right answer isn't always the first** (Dec 26): move it in the spoken question, the cards and the recap together.
+- **It has to run on a TV** (his Fire TV, Dec 26): "pressing play takes so long to start and the fps is real slow". People build only the poses they take, the voice is made a section at a time, a TV gets a lighter picture (`LessonCore.pace`), as sharp as it can keep smooth ("really low poly" was 540 lines). Left and right step from answer to answer.
+- **A crowd is his own characters, never simple stand-ins** (Lourdes and Fátima, Dec 26): "they're simple stand-ins". `SET_CROWDS` and `C.council.crowdOf`; the Council, the square at night, the balcony and World Youth Day were changed with it.
+- **Our Lady's clothes shimmer like her halo when she appears** (Lourdes and Fátima, Dec 26): cloth of light, `LIGHT_CLOTH` in `core.js`; the veil too.
+- **Folds of cloth never share a plane** (Martyrs Under Communism, Dec 26): the window flickered; each strip of the curtain has its own depth, and it hangs in front of the sill and the flower pot.
+- **What stands up or tips has an underside** (Dec 26): "half of the basement door is transparent". `skin(THREE, v, size, { under: true })`.
+- **Nothing on a table covers a face** (Dec 26): the prison table is lower and the glasses lie folded on it.
+- **A crowd has eye shine too** (Lourdes and Fátima, Dec 26): his figures stand on half blocks, so the shine has to move with the body or the face hides it. `crowdAt` does it; look at a crowd up close before a draft.
+- **Say what a big word means the first time** (Martyrs Under Communism, Dec 26): "did we explain what communism is?" A kind of government whose rulers wanted to control everything and taught that there is no God.
+- **A council hall is choir dress, not mitres** (The Second Vatican Council, Dec 26): "it looks too cluttered and the pope is the only one not wearing a mitre". Bishops in purple, cardinals in red, Eastern bishops in black, so the pope in white stands out.
+- **"Methodius" needs no respell** (Dec 26): the plain word is said right, as in his own lesson.
+- **With mouths on, the crowd has mouths too** (Dec 26): `crowdAt` draws a small quiet one when the lesson has `stage: { mouths: true }`.
+- **A crowd is alive** (Saint John Paul II, Dec 26): "the big crowds aren't blinking or doing any other idles". `crowdAt` blinks, turns, leans, dips and cheers, one matrix a person (60 fps, 56 with the CPU at a quarter).
+- **People sit ON the seat** (Dec 26): "clipping thru the chairs", "not sitting on the chairs". The mark needs the seat's height: `at(x, z, angle, y)`. If a scene doesn't need chairs, leave them out.
+- **Houses far away are real houses** (Dec 26): "too low voxel". Small blocks, windows with shutters, a door, a tiled roof, a chimney (`cottage` in `modern-mercy.js`).
+- **Check the quotations before sending** (Dec 26): a PDF can't be read by the check; name a web page that has the words.
+- **The host's mouth moves too** (Today, Dec 26): "the narrator mouth isn't moving while he talks". Whoever stands on the mark `host` talks with every word that isn't somebody else's, in questions as well (`storyteller` in `core.js`; `stage: { host: name }` for another).
+- **"You do!" is a command** (Dec 26): respell it `YOU DO`, so it is loud and falls. Coptic: `Koptik` (two words, `Cop tick`, sounded strange).

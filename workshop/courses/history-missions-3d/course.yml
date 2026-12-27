@@ -11,3 +11,5 @@ watchOrder: number
 # Its name and emoji there (shown on the course's shelf card)
 watchTitle: Missions and Reform
 emoji: "⛵"
+# Its party (party/lesson.yml) belongs to this course in Watch & Sing
+partyFor: missions-and-reform

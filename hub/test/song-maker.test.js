@@ -1,6 +1,7 @@
 // The Song Maker (angelio.org/studio/songs/): the rules, saving, and a saved song showing up in the Songbook and on Watch & Sing.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import worker from "../worker/index.js";
 import * as M from "../public/js/song-maker.js";
 import { readMidi } from "../public/js/leadsheet.js";
@@ -135,4 +136,14 @@ test("saving: the key, drafts kept private, finished songs public with their Wat
   assert.equal((await post({ songs: [] }, "app")).status, 409, "another device saved in between");
   const bad = await post({ songs: [song({ title: "" })] }, r.version);
   assert.equal(bad.status, 400); assert.match((await bad.json()).errors[0], /needs a title/);
+});
+
+test("angelio.org/songs opens the Song Maker, and it can be put on a phone or computer", async () => {
+  for (const p of ["/songs", "/songs/", "/song"]) {
+    const r = await worker.fetch(new Request(`https://angelio.org${p}`), {});
+    assert.equal(r.status, 302); assert.equal(r.headers.get("location"), "https://angelio.org/studio/songs/");
+  }
+  const dir = new URL("../public/studio/songs/", import.meta.url), m = JSON.parse(fs.readFileSync(new URL("manifest.webmanifest", dir), "utf8"));
+  assert.equal(m.start_url, "/studio/songs/");
+  for (const i of [...m.icons.map((x) => x.src), "apple-touch-icon.png"]) assert.ok(fs.existsSync(new URL(i, dir)), i);
 });

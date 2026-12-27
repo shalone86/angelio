@@ -1,0 +1,323 @@
+# Modern, lesson 4 (Dec 2026). Home base is Grandpa's study. It cuts away to Saint Peter's full of bishops in 1962, the square by moonlight, a Latin and a Byzantine church, a family garden and heaven. Computer voices.
+title: "The Second Vatican Council"
+slug: the-second-vatican-council
+status: reviewed
+course: history-modern-3d
+number: 4
+excerpt: >-
+  Kind Pope John called all the bishops of the world together. And one night, the moon came to look. For kids.
+watch_id: history-vatican-ii-3d
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, easter-vigil-night, soldiers, saints, brave-martyrs, teachers-monks, history-saints, clean-monday, teachers-monks-2, knights-friars, middle-benedict, middle-sophia, middle-gregory, middle-slavs, middle-friars, church-walk, knights-friars-2, history-saints, whole-world, whole-world-2, whole-world-3, missions-voyages, missions-lima, modern-carmel, modern-grotto, modern-hidden, whole-world-4, our-father, modern-council, modern-mercy, modern-today]
+kicker: The Modern Church · Lesson 4
+voice:
+  speaker: "qwen:history"
+  speed: 0.9
+  respell: { "1958": nineteen fifty eight, "1962": nineteen sixty two, "1963": nineteen sixty three, "1965": nineteen sixty five, Byzantine: Bizenteen }
+  cast:
+    pope: { speaker: "qwen:saint-john-old", speed: 0.92 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#4a2f6e", "#8a68b8", "#ffe2a0"]
+  title: "The Council"
+  cam: [0.0, 0.06, 1.0]
+  zoom: 1.4
+  lower: 20
+  hero:
+    - { kit: council-window, scale: 1.0, pos: [0, -0.3, -1.2] }
+    - { figure: saint-john-xxiii-idle, size: 1.72, pos: [0, -0.12, 0.35], face: 0.05, look: { hair: "#d8d4cc", eyes: "#2a1a10", skin: "#f0c69a" } }
+    - { kit: thumb-halo, v: 0.22, pos: [0, -0.12, 0.35], face: 0.02 }
+    - { figure: east-bishop-liturgy-idle, size: 2.0, pos: [-1.0, -0.12, -0.2], face: 0.3, recolor: { "#ffff33": "#e0b44a", "#ffcc66": "#e0b44a" }, look: { hair: "#5a4030", eyes: "#2a1a10", skin: "#c89060" } }
+    - { figure: bishop-mass-idle, size: 2.05, pos: [1.0, -0.12, -0.2], face: -0.35, recolor: { "#ffff33": "#e0b44a", "#ffff00": "#e0b44a" }, look: { hair: "#1a1210", eyes: "#2a1a10", chasuble: "#f4efe2", skin: "#6f4329" } }
+
+stage:
+  mouths: true                # small block mouths (his ask, Dec 26)
+  set: grandpas-study
+  cast:
+    grandpa: { body: old-man, figure: old-man-idle, mark: host, hidden: true, poses: { sheet: old-man-poses }, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#8a5638", shirt: "#8c3b46", belt: "#3a2820", shoes: "#3a2a20" } }
+    kid: { body: child-girl, figure: child-girl-idle, mark: kid, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#c89060", dress: "#3f8a9a", shoes: "#3a2a20" } }
+    s1: { body: child, figure: child-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a", shirt: "#c85a3a", shoes: "#3a2a20" } }
+    s2: { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36", dress: "#e0b03a", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, hidden: true, title: "The Council" }
+  away:
+    hall:
+      set: vatican-council
+      cast:
+        pope-c: { body: man, figure: saint-john-xxiii-idle, mark: pope, look: { hair: "#d8d4cc", eyes: "#2a1a10", skin: "#f0c69a" } }
+        b-c1: { body: man, figure: bishop-choir-idle, mark: b1, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329" } }
+        b-c2: { body: man, figure: bishop-choir-idle, mark: b2, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#e0b080" } }
+        e-c1: { body: man-beard, figure: east-bishop-idle, mark: e1, look: { hair: "#5a4030", eyes: "#2a1a10", skin: "#e0b48c" } }
+        e-c2: { body: man-beard, figure: east-bishop-idle, mark: e2, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060" } }
+        c-c1: { body: man, figure: cardinal-choir-idle, mark: c1, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#f0c69a" } }
+        c-c2: { body: man, figure: cardinal-choir-idle, mark: c2, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a36" } }
+    night:
+      set: moon-square
+      cast:
+        pope-n: { body: man, figure: saint-john-xxiii-idle, mark: pope, hidden: true, instant: true, look: { hair: "#d8d4cc", eyes: "#2a1a10", skin: "#f0c69a" } }
+        k-n1: { body: child, figure: child-idle, mark: k1, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#f0c69a", shirt: "#4a6a9a", shoes: "#3a2a20" } }
+        k-n2: { body: child-girl, figure: child-girl-idle, mark: k2, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#e0b48c", dress: "#b84a4a", shoes: "#3a2a20" } }
+        mom-n: { body: woman, figure: woman-idle, mark: mom, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c", dress: "#4a6a5a", belt: "#3a2820", shoes: "#2e2420" } }
+        dad-n: { body: man, figure: man-idle, mark: dad, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#f0c69a", shirt: "#6a4a3a", belt: "#5a3020", shoes: "#5a4030" } }
+        gran-n: { body: woman, figure: woman-veil-idle, mark: gran, recolor: { "#f4efe6": "#5a5468" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#f0c69a", dress: "#4a4458", belt: "#3a2a20", shoes: "#5a4030" } }
+      props:
+        window: { kit: pope-window, mark: window }
+    today:
+      set: clare-today
+      cast:
+        k-t1: { body: child, figure: child-idle, mark: k1, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36", shirt: "#e0903a", shoes: "#3a2a20" } }
+        k-t2: { body: child-girl, figure: child-girl-idle, mark: k2, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#e8c090", dress: "#c8506a", shoes: "#3a2a20" } }
+        mom-t: { body: woman, figure: woman-idle, mark: mom, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#d8a878", dress: "#3f7a8a", belt: "#3a2820", shoes: "#2e2420" } }
+        dad-t: { body: man, figure: man-idle, mark: dad, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#f0c69a", shirt: "#5a7a4a", belt: "#5a3020", shoes: "#5a4030" } }
+        gran-t: { body: old-man, figure: old-man-idle, mark: gran, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#e0b48c", shirt: "#8a5a7a", belt: "#4a3a2a", shoes: "#5a4030" } }
+    parish:
+      set: sophia-parish
+      cast:
+        sp-priest-p: { body: man-beard, figure: east-priest-cense, mark: priest-cense, recolor: { "#3399cc": "#4f9a48", "#ffff33": "#d4a436", "#ccffff": "#ff8a2a" }, look: { hair: "#4a3020", skin: "#e0b48c", chasuble: "#4f9a48", eyes: "#2a1a10" } }
+        sp-srv-1: { body: child, figure: server-candle-left-idle, mark: server-l, bob: true, recolor: { "#dddddd": "#a4aab4" }, look: { hair: "#1a1210", skin: "#8a5a3a", eyes: "#2a1a10" } }
+        sp-srv-2: { body: child, figure: server-candle-right-idle, mark: server-r, bob: true, recolor: { "#dddddd": "#a4aab4" }, look: { hair: "#8a4a24", skin: "#f0c69a", eyes: "#2a1a10" } }
+        sp-par-1: { body: man, figure: man-idle, mark: side-l, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a36", shirt: "#3a6a8a", belt: "#3a2820", shoes: "#2e2420" } }
+        sp-par-3: { body: woman, figure: woman-idle, mark: side-r, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#7a3a6a", belt: "#3a2820", shoes: "#2e2420" } }
+    garden:
+      set: molla-garden
+      cast:
+        mom-g: { body: woman, figure: woman-idle, mark: gianna, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#f0c69a", dress: "#c8505a", belt: "#3a2820", shoes: "#2e2420" } }
+        dad-g: { body: man, figure: man-idle, mark: dad, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#c89060", shirt: "#4a6a9a", belt: "#5a3020", shoes: "#5a4030" } }
+        k-g1: { body: child, figure: child-idle, mark: k1, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#f0c69a", shirt: "#e0a83a", shoes: "#3a2a20" } }
+        k-g2: { body: child-girl, figure: child-girl-idle, mark: k2, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#c89060", dress: "#4a9a8a", shoes: "#3a2a20" } }
+        k-g3: { body: child, figure: child-idle, mark: k3, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c", shirt: "#7a5ab0", shoes: "#3a2a20" } }
+    heaven:
+      set: friends-heaven
+      cast:
+        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        pope-h: { body: man, figure: saint-john-xxiii-idle, mark: martyr, pose: pray-standing, halo: add, look: { hair: "#d8d4cc", eyes: "#2a1a10", skin: "#f0c69a" } }
+        paul-h: { body: man, figure: pope-idle, mark: friend, pose: pray-standing, halo: add, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#e0b48c" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: title, card: title }
+
+  - id: lead-1
+    say: >-
+      Welcome, dear friends! In 1958, the Church got a new pope. His name was John the Twenty Third. He was old, and very kind, and he loved to make people laugh. And Pope John had a big idea. He said, Let's bring all the bishops of the whole world together! A big meeting like that is called a council. And on October eleventh, 1962, they came.
+    cues:
+      - { at: 0, camera: wide, card: none, show: [grandpa, kid, board], grandpa: wave, kid: hands-back }
+      - { at: In 1958, camera: talk, grandpa: stand, kid: stand }
+      - { at: He said, grandpa: hands-up }
+      - { at: A big meeting, grandpa: stand }
+      - { at: And on October, go: hall, camera: wide, pope-c: bless }
+
+  - id: explain-1
+    say: >-
+      More than two thousand bishops filled Saint Peter's church! They came from Africa, and Asia, and America. They came from the East and from the West. And they asked the Holy Spirit to help them.
+    cues:
+      - { at: 0, camera: wide }
+      - { at: They came from Africa, camera: near, ease: 4 }
+      - { at: And they asked, camera: wide, ease: 3, pope-c: pray-standing, b-c1: pray-standing, b-c2: pray-standing, e-c1: pray-standing, e-c2: pray-standing, c-c1: pray-standing, c-c2: pray-standing }
+
+  - id: who-q
+    say: "Who came to the council? Bishops from all over the world, only people from Rome, or a king and his army?"
+    ask:
+      choose:
+        - { text: "Bishops from all over the world", say: "Bishops from all over the world" }
+        - { text: "Only people from Rome", say: "only people from Rome" }
+        - { text: "A king and his army", say: "a king and his army" }
+      answer: 1
+      recap: { say: "Who came to the council? Bishops from all over the world, only people from Rome, or a king and his army?", q: "Who came to the council?", cues: [{ at: 0, grandpa: hands-back, kid: stand }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }
+
+  - id: lead-2
+    say: >-
+      Bishops, from all over the world! That same night, thousands of people came to the square with torches. And the big moon was shining, too! They called and called for Pope John. And do you know what he did?
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: That same night, go: night, camera: wide }
+      - { at: They called, k-n1: hands-up, k-n2: wave, dad-n: wave }
+      - { at: And do you, camera: window, ease: 4 }
+
+  - id: window-tap
+    say: >-
+      Look up at the pope's house! Tap the window to find out!
+    ask:
+      tap: window.shutters
+      then: { light: window.open, show: [pope-n], pope-n: wave }
+      q: Look up at the pope's house! Tap the window to find out!
+      hint: 4
+      auto: 1.6
+      hold: 5
+      recap:
+        say: "What did Pope John do when the people called him? He went to sleep, he rang a big bell, or he came to the window?"
+        q: "What did Pope John do when the people called him?"
+        choose:
+          - { text: "He went to sleep", say: "He went to sleep" }
+          - { text: "He rang a big bell", say: "he rang a big bell" }
+          - { text: "He came to the window", say: "or he came to the window" }
+        answer: 3
+        cues: [{ at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }]
+    cues:
+      - { at: 0, camera: window }
+
+  - id: show-2
+    say: >-
+      There he is! He said that even the moon had hurried out to look! And then he told all the moms and dads, When you go home, give your children a caress. Tell them, This caress is from the pope!
+    voices: { "When you": pope, "Tell them": pope }
+    cues:
+      - { at: 0, camera: window, pope-n: wave }
+      - { at: And then, camera: window-card, ease: 3, pope-n: bless }
+
+  - id: explain-2
+    say: >-
+      A caress is a gentle touch on the cheek. Pope John loved every one of those children, and he wanted them to know it!
+    cues:
+      - { at: 0, camera: wide, ease: 4, k-n1: stand, k-n2: stand, dad-n: stand }
+      - { at: Pope John loved, k-n1: hands-up, k-n2: hands-up }
+
+  - id: lead-3
+    say: >-
+      The bishops came back every autumn, for four years. In the West, Mass was said in Latin, a very old and beautiful language. But many people didn't understand it. So the bishops said that Mass can be in people's own languages, too! The Byzantine Churches had done that for a long, long time. Do you remember Saint Cyril and Saint Methodius? They made new letters, so that people could pray in their own words!
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: In the West, go: today, camera: wide, k-t1: think, k-t2: think, mom-t: pray-standing, dad-t: pray-standing }
+      - { at: So the bishops, k-t1: hands-up, k-t2: hands-up, dad-t: hands-up }
+      - { at: The Byzantine, go: parish, camera: wide }
+      - { at: Do you remember, camera: icons, ease: 5 }
+
+  - id: lang-q
+    say: "What did the bishops say about Mass? Nobody may sing, it can be in people's own languages, or children must stay outside?"
+    ask:
+      choose:
+        - { text: "Nobody may sing", say: "Nobody may sing" }
+        - { text: "It can be in people's own languages", say: "it can be in people's own languages" }
+        - { text: "Children must stay outside", say: "children must stay outside" }
+      answer: 2
+      recap: { say: "What did the bishops say about Mass? Nobody may sing, it can be in people's own languages, or children must stay outside?", q: "What did the bishops say about Mass?", cues: [{ at: 0, grandpa: hands-back, kid: stand }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }
+
+  - id: lead-4
+    say: >-
+      In people's own languages! And we still keep the Latin, too. Then the bishops talked about the Churches of the East and the West. They said,
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: Then the bishops, go: hall, camera: near }
+
+  - id: quote-2
+    say: "They are consequently of equal dignity, so that none of them is superior to the others"
+    quote: { cite: "The Second Vatican Council", highlight: "equal dignity" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: card, ease: 4 }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      That means they are like sisters. Not one of them is better than the others, and God loves them all!
+    cues:
+      - { at: 0, camera: near, ease: 4 }
+      - { at: Not one, e-c1: hold-out, b-c1: hold-out, e-c2: hold-out, b-c2: hold-out }
+
+  - id: lead-5
+    say: >-
+      In 1963, Pope John got sick, and he died. Then Pope Paul the Sixth finished the council. And the bishops had something wonderful to tell everybody. You don't have to be a priest, or a nun, to be holy! Moms, and dads, and children can be saints, too. They said,
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: Moms, go: garden, camera: wide, mom-g: hold-wide, dad-g: hands-back }
+
+  - id: quote-3
+    say: "all are called to sanctity"
+    quote: { cite: "The Second Vatican Council", highlight: "all are called" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: card, ease: 4 }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      Sanctity means being holy, and close to God. And all means you, too! The council ended in 1965. And now Pope John and Pope Paul are both saints in heaven, and they pray for us!
+    cues:
+      - { at: 0, camera: wide, ease: 4 }
+      - { at: And all, k-g1: hands-up, k-g2: hands-up, k-g3: hands-up }
+      - { at: The council ended, go: heaven, camera: friends }
+
+  - id: true-q
+    say: "True or false? Only priests and nuns can be holy."
+    ask:
+      choose: ["True", "False"]
+      answer: 2
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: think, kid: hands-back }
+
+  - id: teach
+    say: >-
+      Now you're the teacher. What did we learn from the council? Which sentence goes on the board? God calls everybody to be holy. Only grown ups can be holy. Or, bishops never talk to each other?
+    ask:
+      choose:
+        - { text: "God calls everybody to be holy.", say: "God calls everybody to be holy" }
+        - { text: "Only grown ups can be holy.", say: "Only grown ups can be holy" }
+        - { text: "Bishops never talk to each other.", say: "bishops never talk to each other" }
+      answer: 1
+      write: board
+      hold: 4
+      then: { kid: reach, s1: wave }
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], grandpa: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: hands-back, s2: stand }
+      - { at: What did, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board, kid: { head: up }, grandpa: hands-back }
+      - { at: Only grown, s2: think }
+
+  - id: taught
+    say: Your class learned it! You're a wonderful teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, grandpa: stand, s1: arms-crossed, s2: wave }
+      - { at: "You're a", grandpa: point, s2: stand }
+
+  - id: remember
+    say: Let's remember! Three quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, grandpa: stand }
+
+  - id: goodbye
+    say: "Great remembering! This week, give somebody you love a big hug, and tell them that God loves them. God bless you! See you next time!"
+    cues:
+      - { at: 0, camera: end, grandpa: { walk: end-host, pose: stand }, kid: stand, s1: { walk: end-a, speed: 1.7, pose: stand }, s2: { walk: class-c, speed: 1.2 } }
+      - { at: 1.4, s2: { walk: end-b, speed: 1.5, pose: hands-back } }
+      - { at: This week, grandpa: point, kid: hands-back }
+      - { at: See you, grandpa: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: vn, label: "Vatican News: the Second Vatican Council, sixty years later", url: "https://www.vaticannews.va/en/vatican-city/news/2022-10/vatican-ii-council-60th-anniversary-video-history-background.html" }
+  - { id: jp23, label: "Vatican: biography of Pope Saint John XXIII", url: "https://www.vatican.va/special/canonizzazione-27042014/documents/biografia_gxxiii_canonizzazione_en.html" }
+  - { id: moon, label: "Pope Saint John XXIII: the Moonlight Speech, October 11, 1962 (in Italian)", url: "https://www.vatican.va/content/john-xxiii/it/speeches/1962/documents/hf_j-xxiii_spe_19621011_luna.html" }
+  - { id: sc, label: "Second Vatican Council: Sacrosanctum Concilium (on the Liturgy)", url: "https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19631204_sacrosanctum-concilium_en.html" }
+  - { id: oe, label: "Second Vatican Council: Orientalium Ecclesiarum (on the Eastern Catholic Churches)", url: "https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_decree_19641121_orientalium-ecclesiarum_en.html" }
+  - { id: lg, label: "Second Vatican Council: Lumen Gentium (on the Church)", url: "https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19641121_lumen-gentium_en.html" }
+  - { id: p6, label: "Pope Francis: homily for the canonization of Paul VI and others, October 14, 2018", url: "https://www.vatican.va/content/francesco/en/homilies/2018/documents/papa-francesco_20181014_omelia-canonizzazione.html" }
+  - { id: jp14, label: "Pope Francis: homily for the canonization of John XXIII and John Paul II, April 27, 2014", url: "https://www.vatican.va/content/francesco/en/homilies/2014/documents/papa-francesco_20140427_omelia-canonizzazioni.html" }
+
+claims:
+  - says: "Angelo Roncalli was elected pope in October 1958 and took the name John XXIII. He announced a council in January 1959, and it opened on October 11, 1962, with more than two thousand bishops from every part of the world, Eastern and Western."
+    in: [lead-1, explain-1, who-q]
+    note: "'Let's bring all the bishops together' puts his announcement into simple words; it is not a quotation. There is a Vatican biography and the Vatican News history among the sources."
+  - says: "On the evening of October 11, 1962, a torchlight procession filled Saint Peter's Square, and the pope came to his window and spoke about the moon and the children."
+    in: [lead-2, window-tap, show-2, explain-2]
+    quotes:
+      - { from: moon, cite: "Moonlight Speech, October 11, 1962", text: "date una carezza ai vostri bambini e dite" }
+    note: "He spoke Italian; the lesson puts his words into simple English: date una carezza ai vostri bambini e dite: Questa è la carezza del Papa."
+  - says: "The council met in four autumns, 1962 to 1965. It allowed the mother tongue in the Mass and kept Latin in the Latin rites. Eastern Churches had long prayed in the languages of their peoples."
+    in: [lead-3, lang-q, lead-4]
+    quotes:
+      - { from: sc, cite: "Sacrosanctum Concilium 36", text: "the use of the mother tongue" }
+      - { from: sc, cite: "Sacrosanctum Concilium 36", text: "is to be preserved" }
+  - says: "The council taught that the Churches of East and West have equal dignity."
+    in: [quote-2, explain-3]
+    quotes:
+      - { from: oe, cite: "Orientalium Ecclesiarum 3", text: "They are consequently of equal dignity, so that none of them is superior to the others" }
+  - says: "Everybody in the Church is called to be holy. John XXIII died on June 3, 1963, Paul VI continued the council, and it closed on December 8, 1965. John XXIII was made a saint in 2014 and Paul VI in 2018."
+    in: [lead-5, quote-3, explain-4, true-q, teach, goodbye]
+    quotes:
+      - { from: lg, cite: "Lumen Gentium 32", text: "all are called to sanctity" }

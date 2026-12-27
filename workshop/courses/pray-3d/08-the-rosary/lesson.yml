@@ -28,6 +28,7 @@ thumb:
     - { figure: child-kneel, size: 2.15, pos: [2.15, -0.5, 0.1], face: -0.3, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#8a5636", shirt: "#e8b83a", shoes: "#3a2a20" } }
 
 stage:
+  mouths: true                # small block mouths (his yes, Dec 26)
   set: sisters-garden
   cast:
     sister: { body: woman, figure: east-nun-idle, mark: host, hidden: true, poses: { sheet: east-nun-poses }, look: { hair: "#111111", eyes: "#2a1a10", skin: "#8a5636" } }
@@ -252,6 +253,7 @@ sections:
       - { at: 0, go: evening, camera: wide }
       - { at: together or, camera: close }
       - { at: The East, go: icon, camera: sing }
+      - { at: and sing, sing: true }
 
   - id: all-q
     say: "Who can pray the Rosary? only kings, only grandmothers, or anyone at all?"

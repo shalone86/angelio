@@ -54,6 +54,7 @@
     rock.add(cradleVox().mesh(THREE, k)); baby.add(babyVox().mesh(THREE, k * 0.72)); baby.rotation.set(-0.95, 0, 0, "YXZ"); baby.position.set(-7.5 * k, 21.5 * k, 0.5 * k); rock.add(baby); group.add(rock);
     return { group, tick(t, idle) { rock.rotation.x = Math.sin(idle * 1.1) * 0.035; baby.rotation.z = Math.sin(idle * 0.9 + 1) * 0.04; } };
   };
+  PROPS["baby-cradle"].empty = cradleVox;                                    // the cradle alone (life-road.js, the carpenter's shop)
   PROPS["baby-cradle"].vox = () => { const v = cradleVox(); for (const [x, y, z, c] of babyVox().m.values()) { const a = 0.95, Y = y * 0.72, Z = z * 0.72; v.set(Math.round(x * 0.72 - 7.5), Math.round(21.5 + Y * Math.cos(a) + Z * Math.sin(a)), Math.round(0.5 - Y * Math.sin(a) + Z * Math.cos(a)), c); } return v; };
 
   // ───────── a room: floorboards, white panels, flowered wallpaper, a deep window with a garden behind it ─────────

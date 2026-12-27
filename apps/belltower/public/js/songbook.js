@@ -2,7 +2,7 @@
 // The words are what kids sing: the note pills are plain colors, with do-re-mi only when "do re mi" is switched on.
 // It sings every verse (hymns.js versesOf), in English or another language the hymn comes in.
 import { HYMNS, notesOf, wordsOf, syllables, versesOf, languagesOf, LANG_NAMES } from "./hymns.js";
-import { colorOf, nameOf, staffPos } from "./notes.js";
+import { colorOf, nameOf, staffPos, parseLine } from "./notes.js";
 import { churchYear } from "./church.js";
 import { ownSongs, withOwn, loadSongs, songsAnswered, fromStudio, PREVIEW_ID } from "./songs.js";
 import * as A from "./audio.js";
@@ -121,6 +121,16 @@ export function noteWords(line) {
   });
 }
 
+/**
+ * A line that lights up whole (words the book sets to its Slavonic, not to its English): its words, spread out along its
+ * notes in order, so they never pile up under the first one. One entry per note; "" where no new word starts.
+ */
+export function spreadWords(text, notes) {
+  const out = Array(notes).fill(""), words = String(text ?? "").trim().split(/\s+/).filter(Boolean);
+  words.forEach((w, k) => { const at = Math.floor((k * notes) / words.length); out[at] = out[at] ? `${out[at]} ${w}` : w; });
+  return out;
+}
+
 /** Whose turn a line is (hymns.js `turn`): the words on its badge. "answer": the kids sing something else back. */
 export const TURNS = { call: "🎤 Leader", echo: "🙌 Echo", answer: "🙌 Kids" };
 
@@ -133,7 +143,7 @@ export function buildTrack(hymn, speed = 0.78, lang = "en") {
   const lines = verses.flat();
   const notes = notesOf({ ...hymn, lines });
   const words = lines.map((l) => wordsOf(l));
-  const under = lines.map((l) => noteWords(l));
+  const under = lines.map((l) => noteWords(l) ?? spreadWords(l.t, parseLine(l.n).length));
   const events = [];
   let t = 0;
   let lastWordKey = "";
@@ -158,8 +168,8 @@ export function buildTrack(hymn, speed = 0.78, lang = "en") {
       wordIdx,
       text: wordIdx >= 0 ? lineWords[wordIdx].text : "",
       isWordStart,
-      // Under the note on the ribbon: its own syllable, or the whole line's text once where the line lights up whole.
-      syl: n.d == null ? "" : under[n.line] ? under[n.line][n.at] ?? "" : isWordStart && wordIdx >= 0 ? lineWords[wordIdx].text : "",
+      // Under the note on the ribbon: its own syllable, or the next word of a line that lights up whole.
+      syl: n.d == null ? "" : under[n.line][n.at] ?? "",
       pitchPos: n.d == null ? null : staffPos(n.d),
       color: n.d == null ? null : colorOf(n.d),
       name: n.d == null ? "" : nameOf(n.d),
@@ -186,36 +196,50 @@ const WATCH = "/watch/", MAKER = "/studio/songs/";
 const backTo = () => (fromStudio() ? [MAKER, "Back to the Song Maker"] : fromWatch() ? [WATCH, "Back to Watch and Sing"] : ["#/songs", "All songs"]);
 
 const SEASON_TAG = {
-  christmas: "⭐ Christmas", easter: "🌅 Easter", lent: "🌿 Lent", ordinary: "⛪ Hymn",
+  christmas: "🎄 Christmas", easter: "🌅 Easter", lent: "🌿 Lent", ordinary: "⛪ Hymn",
 };
+
+/** The px a second a ribbon needs so no word touches the next: words are [{ t (seconds), width (px) }] in order. */
+export const laneRoom = (words) => Math.max(0, ...words.slice(1).map((w, i) => (w.t > words[i].t ? (words[i].width - 2) / (w.t - words[i].t) : 0)));
+
+/** Which lines have been sung to their end by now: `sung` (a Set of line numbers) gains the line ending about here. */
+export function markSung(sung, ends, now) {
+  ends.forEach((end, line) => { if (now >= end - 0.1 && now < end + 0.6) sung.add(line); });
+  return sung;
+}
+/** Where each line of the track ends, by line number. */
+export const lineEnds = (track) => track.words.map((_, li) => lineSpan(track, li)?.t1 ?? 0);
 
 /**
  * Render either the Songbook shelf (#/songs) or the interactive Sing-Along view (#/songs/:id). Returns cleanup().
  * His own songs (songs.js) come from the network: the shelf is drawn again once they answer, and a song that is only
  * there waits for them. A coded hymn being sung is left alone.
  */
-export function mountSongbook(app, hymnId = "", seasonId = churchYear().id) {
+// A gold star for singing a whole song (his idea, Dec 26, 2026): one star, never a score, because nobody is graded for singing.
+// starsOf() → { hymn id: times sung }; onSung(id) saves it and cheers.
+export function mountSongbook(app, hymnId = "", seasonId = churchYear().id, stars = {}) {
   const known = !hymnId || HYMNS.some((h) => h.id === hymnId);
   let gone = false, stop = () => {};
-  if (known || songsAnswered()) stop = mountSongs(app, hymnId, seasonId);
+  if (known || songsAnswered()) stop = mountSongs(app, hymnId, seasonId, stars);
   else app.innerHTML = `<section class="songbook"><p class="muted center">🎵 Finding your song…</p></section>`;
   if (!songsAnswered()) loadSongs().then(() => {
     const mine = ownSongs();
     if (gone || (known && (hymnId ? !mine.some((s) => s.id === hymnId) : !mine.length))) return;
     if (app.querySelector(".sing-stage[data-playing]")) return; // already singing: never swap the song under a child
-    stop(); stop = mountSongs(app, hymnId, seasonId);
+    stop(); stop = mountSongs(app, hymnId, seasonId, stars);
   });
   return () => { gone = true; stop(); };
 }
-function mountSongs(app, hymnId, seasonId) {
+function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () => {} } = {}) {
   const list = singableHymns();
   if (!hymnId) {
     const shelves = shelvesFor(seasonId, list);
+    const stars = starsOf(), starred = list.filter((h) => stars[h.id] > 0).length;
     const songCard = (h) => {
             const firstLine = wordsOf(h.lines.find((l) => l.w) ?? {}).map((w) => w.text).join(" ");
-            const tag = h.catechism ? "🗣️ Sing and echo" : h.own ? "🎵 Song" : h.carol ? "⭐ Christmas Carol" : h.eastern ? "🎶 Eastern Chant" : h.spiritual ? "🙌 Spiritual" : (SEASON_TAG[h.seasons?.[0]] ?? "⛪ Hymn");
+            const tag = h.catechism ? "🗣️ Sing and echo" : h.own ? "🎵 Song" : h.carol ? "🎄 Christmas Carol" : h.eastern ? "🎶 Eastern Chant" : h.spiritual ? "🙌 Spiritual" : (SEASON_TAG[h.seasons?.[0]] ?? "⛪ Hymn");
             return `<a class="song-card card" href="#/songs/${h.id}">
-              <span class="song-tag">${tag}</span>
+              <span class="song-tag">${tag}${stars[h.id] > 0 ? `<span class="song-star" role="img" aria-label="You sang it all">⭐</span>` : ""}</span>
               <b>${esc(h.title)}</b>
               <span class="muted small song-preview">${esc(firstLine)}…</span>
               <span class="daily-cta">Sing along →</span>
@@ -224,18 +248,19 @@ function mountSongs(app, hymnId, seasonId) {
     app.innerHTML = `
       <section class="songbook">
         <h1>🎵 The Bell Songbook</h1>
-        <p class="muted">Pick any hymn to sing along — notes and words glide across with no timer and no score.</p>
+        <p class="muted">Pick any hymn to sing along — notes and words glide across with no timer and no score. Sing a whole song to get its gold star!</p>
+        ${starred ? `<p class="song-stars"><b>⭐ ${starred} ${starred === 1 ? "song" : "songs"} sung</b></p>` : ""}
         <div class="songbook-jump">${shelves.map((s) => `<button type="button" class="sing-pill" data-jump="${s.id}">${s.title}</button>`).join("")}</div>
         ${shelves.map((s) => `<h2 class="songbook-shelf" id="shelf-${s.id}">${s.title}</h2>
         <div class="songbook-grid">${s.hymns.map(songCard).join("")}</div>`).join("")}
-        <p class="center">${fromWatch() ? `<a class="btn" href="${WATCH}">◀ Back to Watch &amp; Sing</a>` : `<a class="btn" href="#/menu">🏠 Back to the tower</a>`}</p>
+        <p class="center">${fromStudio() ? `<a class="btn" href="${MAKER}">◀ Back to the Song Maker</a>` : fromWatch() ? `<a class="btn" href="${WATCH}">◀ Back to Watch &amp; Sing</a>` : `<a class="btn" href="#/menu">🏠 Back to the tower</a>`}</p>
       </section>`;
     app.querySelectorAll("[data-jump]").forEach((b) => b.addEventListener("click", () => app.querySelector(`#shelf-${b.dataset.jump}`)?.scrollIntoView({ behavior: "smooth", block: "start" })));
     return () => {};
   }
 
   const idx = list.findIndex((h) => h.id === hymnId);
-  if (idx < 0) return mountSongs(app, "", seasonId); // taken off the site, or a wrong address: the whole shelf
+  if (idx < 0) return mountSongs(app, "", seasonId, { starsOf, onSung }); // taken off the site, or a wrong address: the whole shelf
   const hymn = list[idx];
   const prev = list[(idx - 1 + list.length) % list.length];
   const next = list[(idx + 1) % list.length];
@@ -256,6 +281,8 @@ function mountSongs(app, hymnId, seasonId) {
   let raf = 0;
   let alive = true;
   let loopLine = -1; // the line being repeated ("tap a line to practice it"), or -1
+  const sung = new Set(); // the lines sung to their end since the song began
+  let ends = lineEnds(track);
   const loopSpan = () => (loopLine < 0 ? null : lineSpan(track, loopLine));
 
   const noteY = (pos) => {
@@ -264,7 +291,8 @@ function mountSongs(app, hymnId, seasonId) {
   };
   // How fast the ribbon glides. A call-and-echo song is quick, so its notes sit far enough apart for its longest words.
   const perBeat = Math.min(190, Math.max(...track.events.map((e) => (e.syl.length * 12.5 + 14) / e.beats)));
-  const pxPerSec = () => (track.turns.some(Boolean) ? Math.max(115, perBeat / track.beatSec) : 115);
+  let room = 0; // px a second that every word needs to stay clear of the next one (buildLane measures it)
+  const pxPerSec = () => Math.max(115, room, track.turns.some(Boolean) ? perBeat / track.beatSec : 0);
 
   app.innerHTML = `
     <section class="sing-stage">
@@ -283,6 +311,8 @@ function mountSongs(app, hymnId, seasonId) {
         <div class="sing-playhead" aria-hidden="true"></div>
         <div class="sing-lane" data-lane></div>
       </div>
+
+      <div class="sing-done card" data-done hidden></div>
 
       <div class="sing-controls">
         <button type="button" class="btn primary big" data-toggle>▶ Sing Along</button>
@@ -349,6 +379,13 @@ function mountSongs(app, hymnId, seasonId) {
   let ribbonWordEls = [];
 
   const buildLane = () => {
+    room = 0;
+    drawLane();
+    // Words that would run into the next one: the ribbon gets longer (and glides faster) until each has its own room.
+    const need = Math.min(230, laneRoom(ribbonWordEls.map((w) => ({ t: w.t0, width: w.el.offsetWidth }))));
+    if (need > pxPerSec()) { room = need; drawLane(); }
+  };
+  const drawLane = () => {
     laneEl.innerHTML = "";
     noteEls = [];
     ribbonWordEls = [];
@@ -391,15 +428,14 @@ function mountSongs(app, hymnId, seasonId) {
         noteEls.push({ idx: ev.idx, el: dot, t0: ev.t0, t1: ev.t1 });
       }
       if (ev.syl) {
-        // One syllable under each note. It lights with its own note; a line that lights up whole keeps its one label.
+        // One syllable (or word) under each note. It lights with its own note.
         const wEl = document.createElement("span");
         wEl.className = ev.syl === HOLD ? "sing-rword hold" : "sing-rword";
         wEl.style.left = `${ev.t0 * pxPerSec()}px`;
         wEl.dataset.key = `${ev.line}-${ev.wordIdx}`;
         wEl.textContent = ev.syl;
         laneEl.append(wEl);
-        const whole = !track.words[ev.line]?.[ev.wordIdx] || track.words[ev.line][ev.wordIdx].to === Infinity;
-        ribbonWordEls.push({ key: whole ? `${ev.line}-${ev.wordIdx}` : `n${ev.idx}`, el: wEl });
+        ribbonWordEls.push({ key: `n${ev.idx}`, t0: ev.t0, el: wEl });
       }
     }
   };
@@ -475,10 +511,19 @@ function mountSongs(app, hymnId, seasonId) {
     }
   };
 
+  // Every line sung: the gold star.
+  const doneEl = app.querySelector("[data-done]");
+  const wholeSong = () => {
+    doneEl.innerHTML = `<span class="sing-gold" aria-hidden="true">⭐</span><b>You sang the whole song!</b>`;
+    doneEl.hidden = false;
+    if (hymn.id !== PREVIEW_ID) onSung(hymn.id); // trying a song in the Song Maker earns nothing
+  };
+
   const step = () => {
     if (!alive || !playing) return;
     curTime = Math.max(0, A.now() - audioZero);
     const span = loopSpan();
+    markSung(sung, ends, curTime);
     if (span && curTime >= span.t1 + LOOP_GAP * track.beatSec) seek(span.t0);
     if (curTime >= track.totalSec + 0.5) {
       playing = false;
@@ -487,6 +532,8 @@ function mountSongs(app, hymnId, seasonId) {
       stopClip();
       toggleBtn.textContent = "▶ Sing Along";
       paintFrame();
+      if (sung.size >= ends.length) wholeSong();
+      sung.clear();
       return;
     }
     scheduleNotes();
@@ -508,6 +555,7 @@ function mountSongs(app, hymnId, seasonId) {
     playing = on;
     app.querySelector(".sing-stage")?.toggleAttribute("data-playing", on);
     if (playing) {
+      doneEl.hidden = true;
       A.ctx()?.resume?.();
       if (curTime >= track.totalSec) curTime = 0;
       audioZero = A.now() - curTime + 0.05;
@@ -527,6 +575,7 @@ function mountSongs(app, hymnId, seasonId) {
   restartBtn.addEventListener("click", () => {
     const was = playing;
     setPlaying(false);
+    sung.clear();
     curTime = loopSpan()?.t0 ?? 0;
     schedIdx = 0;
     paintFrame();
@@ -541,6 +590,7 @@ function mountSongs(app, hymnId, seasonId) {
     speedId = id;
     app.querySelectorAll("[data-speed]").forEach((x) => x.classList.toggle("on", x.dataset.speed === id));
     track = buildTrack(hymn, speedK(), lang);
+    ends = lineEnds(track);
     curTime = loopSpan()?.t0 ?? ratio * track.totalSec;
     buildLane();
     paintFrame();
@@ -601,6 +651,8 @@ function mountSongs(app, hymnId, seasonId) {
     loopLine = -1;
     app.querySelectorAll("[data-lang]").forEach((x) => x.classList.toggle("on", x === b));
     track = buildTrack(hymn, speedK(), lang);
+    ends = lineEnds(track);
+    sung.clear();
     curTime = 0;
     schedIdx = 0;
     buildLyrics();
@@ -611,6 +663,7 @@ function mountSongs(app, hymnId, seasonId) {
   buildLyrics();
   buildLane();
   paintFrame();
+  document.fonts?.ready.then(() => { if (alive) { buildLane(); paintFrame(); } }); // measured again in the real letters
   // His recordings come from the Studio's list: once it answers, a hymn he has sung opens on his voice.
   loadSung().then(() => {
     if (!alive || playing || voice === "sung" || !sungFor(hymn.id, lang)) return;

@@ -103,5 +103,11 @@ export const APP_LIST = [
     blurb: "Prep & cook saint-inspired feast meals",
     say: "Convent Kitchen. Help the sisters cook the parish dinner: chop, measure, cook, and serve warm meals inspired by the saints.",
   },
+  {
+    // lives inside Watch & Sing (it uses the 3D lessons' places), so it has a page (`href`) and no `path`
+    name: "Which Way, Lord?", href: "/watch/which-way/", icon: "/watch/which-way/icon.svg", subject: "games", grades: "All ages", emoji: "🛤️",
+    blurb: "Live a whole life & find your calling",
+    say: "Which Way, Lord? Grow up, choose a job, and follow the road God made for you, all the way home to Heaven.",
+  },
   { name: "Catholic History", subject: "history", grades: "All ages", emoji: "⛪", blurb: "Saints, the early Church and the great moments, on drag-and-drop timelines." },
 ];

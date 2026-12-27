@@ -4,7 +4,7 @@
 // Pure data and question making (no DOM); tested in test/skills.test.js. Identical copy in apps/read (reading.js
 // and lessons.js import it there too).
 //
-import { LETTERS, soundSay, snd } from "./letter-sounds.js";
+import { LETTERS, soundSay, snd, oneByOne } from "./letter-sounds.js";
 
 /** The new levels. `after` = the level each one follows (the Studio may remove a phonics lesson: then it goes to the end of its level). */
 export const SKILL_STAGES = [
@@ -93,11 +93,11 @@ export function makeSkillQuestion(stage, k, rand) {
   switch (stage.type) {
     case "end": {
       const [w, e] = pick(rand, endWords()), ans = w[w.length - 1];
-      return { type: "end", word: w, emoji: e, prompt: `${w} ends with…`, say: `${w}. What is the very last sound in ${w}?`, answer: ans, choices: endChoices(w, rand) };
+      return { type: "end", word: w, emoji: e, prompt: `${w} ends with…`, say: `${w}. What is the very last sound?`, answer: ans, choices: endChoices(w, rand) };
     }
     case "middle": {
       const [w, e] = pick(rand, SOUND_WORDS.filter(([x]) => x.length === 3 && VOWELS.includes(x[1]))), ans = w[1];
-      return { type: "middle", word: w, emoji: e, prompt: `The middle sound of ${w}…`, say: `${w}. What is the middle sound in ${w}?`, answer: ans, choices: shuffle([ans, ...FAR[ans]], rand) };
+      return { type: "middle", word: w, emoji: e, prompt: `The middle sound of ${w}…`, say: `${w}. What is the middle sound?`, answer: ans, choices: shuffle([ans, ...FAR[ans]], rand) };
     }
     case "vowel": {
       // Even questions: find the vowel among 3. Odd: find the consonant among 3.
@@ -126,14 +126,14 @@ export function makeSkillQuestion(stage, k, rand) {
       if (k % 2 === 0) {
         // hear a word, tap its first letter (only the two look-alikes to pick from)
         const [w, e] = pick(rand, set.words[l]);
-        return { type: "look", word: w, emoji: e, prompt: `${w} starts with…`, say: `${w}. Which letter does ${w} start with?`, answer: l, choices: shuffle(set.letters, rand) };
+        return { type: "look", word: w, emoji: e, prompt: `${w} starts with…`, say: `${w}. Which letter does it start with?`, answer: l, choices: shuffle(set.letters, rand) };
       }
       // see a big letter, tap the picture that starts with it
       const [rw, re] = pick(rand, set.words[l]), twin = set.letters.find((x) => x !== l);
       const wrong = shuffle(set.words[twin], rand).slice(0, 2).map(([w, e]) => ({ word: w, emoji: e }));
       const choices = shuffle([{ word: rw, emoji: re }, ...wrong], rand);
       return { type: "letters-picture", letter: l, ends: false, prompt: `Which one starts with ${l}?`,
-        say: `Which one starts with ${l}? ${soundSay(l)}. ${choices[0].word}, ${choices[1].word}, or ${choices[2].word}?`, answer: rw, choices, look: true };
+        say: `Which one starts with ${l}? ${soundSay(l)}. ${oneByOne(choices)}.`, answer: rw, choices, look: true };
     }
   }
   throw new Error(`unknown stage type ${stage.type}`);

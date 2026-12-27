@@ -1,0 +1,354 @@
+# Modern, lesson 6 (Dec 2026). Home base is Grandpa's study. It cuts away to the hill where Jesus sends the apostles, a library with a great globe, Uganda, India, a church in the Philippines before sunrise, a Byzantine church, a hill with homes of the whole world, and the balcony of Saint Peter's in 2025. Computer voices.
+title: "Today: One Church in Every Country"
+slug: today-one-church-in-every-country
+status: reviewed
+course: history-modern-3d
+number: 6
+excerpt: >-
+  It started with a few friends on a hill. Now it is in every country, and the next part of the story is you! For kids.
+watch_id: history-today-3d
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, easter-vigil-night, soldiers, saints, brave-martyrs, teachers-monks, history-saints, clean-monday, teachers-monks-2, knights-friars, middle-benedict, middle-sophia, middle-gregory, middle-slavs, middle-friars, church-walk, knights-friars-2, history-saints, whole-world, whole-world-2, whole-world-3, missions-voyages, missions-lima, modern-carmel, modern-grotto, modern-hidden, whole-world-4, our-father, modern-council, modern-mercy, modern-today]
+kicker: The Modern Church · Lesson 6
+voice:
+  speaker: "qwen:history"
+  speed: 0.9
+  respell: { Lwanga: Lwahnga, Byzantine: Bizenteen, Coptic: Koptik, Maronite: Marronite, "2025": twenty twenty five, Uganda: Yougahnda, "You do": YOU DO }
+  cast:
+    jesus: { speaker: "qwen:jesus", speed: 0.9 }
+    pope: { speaker: "qwen:saint-andrew", speed: 0.92 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#4a2f6e", "#8a68b8", "#ffe2a0"]
+  title: "Today"
+  cam: [0.0, 0.06, 1.0]
+  zoom: 1.4
+  lower: 20
+  hero:
+    - { kit: today-window, scale: 1.0, pos: [0, -0.3, -1.2] }
+    - { figure: pope-idle, size: 1.72, pos: [-0.62, -0.12, 0.1], face: 0.25, look: { hair: "#8a8078", eyes: "#2a1a10", skin: "#d9a877" } }
+    - { figure: child-girl-idle, size: 1.3, pos: [0.66, -0.12, 0.2], face: -0.25, recolor: { "#3399cc": "#6f4329" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#f0a03a", belt: "#c8503a", shoes: "#3a2a20" } }
+
+stage:
+  mouths: true                # small block mouths (his ask, Dec 26)
+  set: grandpas-study
+  cast:
+    grandpa: { body: old-man, figure: old-man-idle, mark: host, hidden: true, poses: { sheet: old-man-poses }, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#8a5638", shirt: "#8c3b46", belt: "#3a2820", shoes: "#3a2a20" } }
+    kid: { body: child-girl, figure: child-girl-idle, mark: kid, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#a8703e", dress: "#c84a7a", shoes: "#3a2a20" } }
+    s1: { body: child, figure: child-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c", shirt: "#4a8a5a", shoes: "#3a2a20" } }
+    s2: { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a", dress: "#7a6ac0", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, hidden: true, title: "Today" }
+  away:
+    hill:
+      set: mission-hill
+      cast:
+        ap-peter-k: { body: man, figure: peter-fisherman-idle, mark: peter, look: { hair: "#5a3a1e", skin: "#c89060", eyes: "#2a1a10" } }
+        ap-andrew-k: { body: man, figure: andrew-fisherman-idle, mark: p2, pose: hands-back, look: { hair: "#5a3a1e", skin: "#c68c5a", eyes: "#2a1a10" } }
+        ap-james-k: { body: man-beard, figure: james-fisherman-idle, mark: p5, look: { hair: "#1a1210", skin: "#b07a4a", eyes: "#2a1a10" } }
+        ap-john-k: { body: man, figure: john-fisherman-idle, mark: p3, look: { hair: "#5a3018", skin: "#d8a878", eyes: "#2a1a10" } }
+        ap-philip-k: { body: man-beard, figure: joseph-idle, mark: p1, recolor: { "#b8863b": "#7a4a6a", "#3f6b4a": "#c8a878" }, look: { hair: "#1a1210", skin: "#b08a5a", eyes: "#2a1a10" } }
+        ap-bart-k: { body: man-beard, figure: joseph-idle, mark: p6, pose: hands-back, recolor: { "#b8863b": "#4a7a7a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#6a3a1e", skin: "#d8b080", eyes: "#2a1a10" } }
+        ap-matthew-k: { body: man-beard, figure: joseph-idle, mark: p4, recolor: { "#b8863b": "#8a6a2a", "#3f6b4a": "#6a3a2a" }, look: { hair: "#33200f", skin: "#c89060", eyes: "#2a1a10" } }
+        ap-thomas-k: { body: man, figure: man-idle, mark: p7, pose: arms-crossed, look: { hair: "#141014", eyes: "#2a1a10", skin: "#a8703e", shirt: "#6b3fa0", belt: "#4a3020", shoes: "#5a4030" } }
+        ap-james2-k: { body: man-beard, figure: joseph-idle, mark: p8, recolor: { "#b8863b": "#a85a3a", "#3f6b4a": "#e0d0b0" }, look: { hair: "#4a3020", skin: "#c68c5a", eyes: "#2a1a10" } }
+        ap-jude-k: { body: man-beard, figure: joseph-idle, mark: p9, recolor: { "#b8863b": "#4a6a3a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#1a1210", skin: "#c89060", eyes: "#2a1a10" } }
+        ap-simon-k: { body: man-beard, figure: joseph-idle, mark: p10, recolor: { "#b8863b": "#3f5a8a", "#3f6b4a": "#c8b48a" }, look: { hair: "#5a3a1e", skin: "#a8703e", eyes: "#2a1a10" } }
+        jesus-m: { body: man-beard, figure: jesus-risen-idle, halo: add, mark: jesus, recolor: { "#f2efe4": "#d4dae4", "#e6dfcc": "#bcc4d0" }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+    globe:
+      set: globe-hall
+      cast:
+        k-l1: { body: child, figure: child-idle, mark: k1, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a", shirt: "#4a8ac0", shoes: "#3a2a20" } }
+        k-l2: { body: child-girl, figure: child-girl-idle, mark: k2, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#6f4329", dress: "#e8a03a", shoes: "#3a2a20" } }
+        k-l3: { body: child-girl, figure: child-girl-idle, mark: k3, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#c89060", dress: "#5aa06a", shoes: "#3a2a20" } }
+        k-l4: { body: child, figure: child-idle, mark: k4, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#e8c090", shirt: "#c8505a", shoes: "#3a2a20" } }
+      props:
+        ball: { kit: church-globe, mark: globe }
+    uganda:
+      set: namugongo-today
+      cast:
+        ug-kid-1: { body: child, figure: child-idle, mark: k1, recolor: { "#3399cc": "#7a4a2c" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#7a4a2c", shirt: "#3f8ac0", shoes: "#5a3b26" } }
+        ug-kid-2: { body: child-girl, figure: child-girl-idle, mark: k2, recolor: { "#3399cc": "#5e3822" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#5e3822", dress: "#e0a83a", shoes: "#5a3b26" } }
+        ug-mom-t: { body: woman, figure: woman-idle, mark: mom, recolor: { "#3399cc": "#7a4a2c" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#7a4a2c", dress: "#c84a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        ug-dad-t: { body: man, figure: man-idle, mark: dad, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#6f4329", shirt: "#3f8a5a", belt: "#4a3020", shoes: "#5a4030" } }
+        ug-w-t: { body: woman, figure: woman-idle, mark: p1, recolor: { "#3399cc": "#5e3822" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#5e3822", dress: "#7a5aa0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        ug-s-t: { body: woman, figure: nun-brown-idle, mark: p2, look: { eyes: "#2a1a10", skin: "#7a4a2c" } }
+        ug-m-t: { body: man, figure: man-idle, mark: p3, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#7a4a2c", shirt: "#e8dcc4", belt: "#4a3020", shoes: "#5a4030" } }
+        ug-v-t: { body: woman, figure: woman-idle, mark: p4, recolor: { "#3399cc": "#e8c0a0" }, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#e8c0a0", dress: "#3f7a9a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    india:
+      set: kerala-church
+      cast:
+        in-anna-c: { body: child-girl, figure: child-girl-idle, mark: k1, recolor: { "#3399cc": "#a86a40" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#a86a40", dress: "#fbf8f0", shoes: "#5a3b26" } }
+        in-fr-1: { body: child-girl, figure: child-girl-idle, mark: k2, recolor: { "#3399cc": "#96592f" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#96592f", dress: "#e0708a", shoes: "#5a3b26" } }
+        in-fr-2: { body: child, figure: child-idle, mark: k3, recolor: { "#3399cc": "#b87a4c" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#b87a4c", shirt: "#4a8ab0", shoes: "#5a3b26" } }
+        in-fr-3: { body: child-girl, figure: child-girl-idle, mark: k4, recolor: { "#3399cc": "#a86a40" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#a86a40", dress: "#7a5aa0", shoes: "#5a3b26" } }
+        in-gran-c: { body: woman, figure: woman-veil-idle, mark: gran, recolor: { "#f4efe6": "#fbf6ea" }, look: { hair: "#d8d4cc", eyes: "#2a1a10", skin: "#a86a40", dress: "#f4ecdc", belt: "#3a2a20", shoes: "#3a2a20" } }
+        in-priest-c: { body: old-man, figure: old-man-idle, mark: priest, look: { eyes: "#2a1a10", skin: "#96592f", shirt: "#fbf8f0", belt: "#4a3020", shoes: "#5a4030" } }
+    dawn:
+      set: parol-dawn
+      cast:
+        priest-d: { body: man, figure: priest-cassock-idle, mark: priest, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#d8a878" } }
+        k-d1: { body: child, figure: child-idle, mark: k1, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#d8a878", shirt: "#4a8ac0", shoes: "#3a2a20" } }
+        k-d2: { body: child-girl, figure: child-girl-idle, mark: k2, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#a8703e", dress: "#e8705a", shoes: "#3a2a20" } }
+        mom-d: { body: woman, figure: woman-idle, mark: mom, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#d8a878", dress: "#5a9a7a", belt: "#3a2820", shoes: "#2e2420" } }
+        dad-d: { body: man, figure: man-idle, mark: dad, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#a8703e", shirt: "#d8a03a", belt: "#5a3020", shoes: "#5a4030" } }
+        gran-d: { body: old-man, figure: old-man-idle, mark: gran, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#d8a878", shirt: "#7a5a9a", belt: "#4a3a2a", shoes: "#5a4030" } }
+    parish:
+      set: sophia-parish
+      cast:
+        sp-priest-p: { body: man-beard, figure: east-priest-cense, mark: priest-cense, recolor: { "#3399cc": "#4f9a48", "#ffff33": "#d4a436", "#ccffff": "#ff8a2a" }, look: { hair: "#4a3020", skin: "#e0b48c", chasuble: "#4f9a48", eyes: "#2a1a10" } }
+        sp-srv-1: { body: child, figure: server-candle-left-idle, mark: server-l, bob: true, recolor: { "#dddddd": "#a4aab4" }, look: { hair: "#1a1210", skin: "#8a5a3a", eyes: "#2a1a10" } }
+        sp-srv-2: { body: child, figure: server-candle-right-idle, mark: server-r, bob: true, recolor: { "#dddddd": "#a4aab4" }, look: { hair: "#8a4a24", skin: "#f0c69a", eyes: "#2a1a10" } }
+        sp-par-1: { body: man, figure: man-idle, mark: side-l, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a36", shirt: "#3a6a8a", belt: "#3a2820", shoes: "#2e2420" } }
+        sp-par-3: { body: woman, figure: woman-idle, mark: side-r, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#7a3a6a", belt: "#3a2820", shoes: "#2e2420" } }
+    world:
+      set: world-hill
+      cast:
+        ww-b1: { body: woman, figure: woman-veil-idle, mark: b1, pose: pray-standing, recolor: { "#f4efe6": "#e8a03a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e", dress: "#a8325a", belt: "#e8c25a", shoes: "#3a2a20" } }
+        ww-b2: { body: man-beard, figure: man-beard-idle, mark: b2, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", shirt: "#e0902e", belt: "#3a2820", shoes: "#2e2420" } }
+        ww-b3: { body: man-beard, figure: east-priest-phelonion-idle, mark: b3, recolor: { "#3399cc": "#f4f1e8", "#ffff33": "#d4a436" }, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", chasuble: "#b8323a" } }
+        ww-b4: { body: woman, figure: east-nun-idle, mark: b4, pose: pray-standing, poses: { sheet: east-nun-poses }, look: { hair: "#111111", eyes: "#2a1a10", skin: "#8a5636" } }
+        ww-b5: { body: man, figure: priest-mass-orans, mark: b5, recolor: { "#ffff33": "#e0b44a", "#ffff00": "#e0b44a" }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", chasuble: "#3f8a50" } }
+        ww-b6: { body: woman, figure: woman-idle, mark: b6, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#3f7ab8", belt: "#f0b0c0", shoes: "#2e2420" } }
+        ww-b7: { body: old-man, figure: old-man-idle, mark: b7, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#5a7a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        ww-f1: { body: child, figure: child-idle, mark: f1, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#e8574a", shoes: "#3a2a20" } }
+        ww-f2: { body: child-girl, figure: child-girl-idle, mark: f2, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#d8a850", eyes: "#2a1a10", skin: "#f6d2b0", dress: "#5a9ad0", shoes: "#3a2a20" } }
+        ww-f3: { body: child-girl, figure: child-girl-idle, mark: f3, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#f07a5a", shoes: "#3a2a20" } }
+        ww-f4: { body: child, figure: child-idle, mark: f4, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#f0c83a", shoes: "#3a2a20" } }
+        ww-f5: { body: child-girl, figure: child-girl-idle, mark: f5, recolor: { "#3399cc": skin }, look: { hair: "#8a3f20", eyes: "#2a1a10", skin: "#f0c69a", dress: "#4aa08a", shoes: "#3a2a20" } }
+        ww-f6: { body: child, figure: child-idle, mark: f6, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#7a5ac0", shoes: "#3a2a20" } }
+      props:
+        ww-east-w: { kit: open-church, model: church-byzantine, mark: east }
+        ww-latin-w: { kit: latin-parish, mark: latin }
+    balcony:
+      set: peters-loggia
+      cast:
+        pope-b: { body: man, figure: pope-idle, mark: pope, look: { hair: "#8a8078", eyes: "#2a1a10", skin: "#d9a877" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: title, card: title }
+
+  - id: lead-1
+    say: >-
+      Welcome, dear friends! We've come a very long way together. Do you remember how the story began? Jesus stood on a hill with his friends. There were only a few of them, and they weren't rich, or famous. But Jesus told them,
+    cues:
+      - { at: 0, camera: wide, card: none, show: [grandpa, kid, board], grandpa: wave, kid: hands-back }
+      - { at: "We've come", camera: talk, grandpa: stand, kid: stand }
+      - { at: Jesus stood, go: hill, camera: wide }
+      - { at: But Jesus, jesus-m: hold-out }
+
+  - id: quote-1
+    say: "Go, therefore, and make disciples of all nations"
+    voices: { "Go, therefore": jesus }
+    quote: { cite: "Matthew 28:19", highlight: "all nations" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: wide, ease: 4 }
+      - { at: end, card: none }
+
+  - id: globe-tap
+    say: >-
+      Did they do it? Tap the globe to find out!
+    ask:
+      tap: ball.globe
+      then: { light: ball.shine, camera: near, ease: 4 }
+      q: Tap the globe to find out!
+      hint: 4
+      auto: 1.6
+      hold: 9
+      recap:
+        say: "Where did the first friends of Jesus start? In Jerusalem, on a big ship, or at the North Pole?"
+        q: "Where did the first friends of Jesus start?"
+        choose:
+          - { text: "In Jerusalem", say: "In Jerusalem" }
+          - { text: "On a big ship", say: "on a big ship" }
+          - { text: "At the North Pole", say: "or at the North Pole" }
+        answer: 1
+        cues: [{ at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }]
+    cues:
+      - { at: 0, go: globe, camera: wide }
+
+  - id: show-1
+    say: >-
+      It started there, in Jerusalem. And look how the light went out to every part of the earth! Today there are more than one billion Catholics. That's a thousand millions!
+    cues:
+      - { at: 0, camera: near }
+      - { at: Today there, camera: wide, ease: 3, k-l1: hands-up, k-l2: hands-up, k-l3: wave, k-l4: hands-up }
+
+  - id: lead-2
+    say: >-
+      Come on, let's visit some of them! This is Uganda, in Africa. Do you remember Saint Charles Lwanga and his friends? Every June, people walk for many days to come and pray here. And this is India. Saint Thomas the Apostle brought the good news here, almost two thousand years ago!
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: hands-up, kid: stand }
+      - { at: This is Uganda, go: uganda, camera: wide, ug-kid-1: wave, ug-kid-2: wave }
+      - { at: Every June, ug-mom-t: pray-standing, ug-dad-t: pray-standing }
+      - { at: And this is India, go: india, camera: wide, in-anna-c: pray-standing, in-fr-2: wave }
+
+  - id: lead-3
+    say: >-
+      And in the Philippines, families get up before the sun! For nine days before Christmas, they come to Mass while it's still dark. And they hang up lanterns that look like stars, because a star led the wise men to Jesus.
+    cues:
+      - { at: 0, go: dawn, camera: wide }
+      - { at: For nine days, k-d1: pray-standing, k-d2: pray-standing, mom-d: pray-standing }
+      - { at: And they hang, k-d1: point, k-d2: hands-up }
+
+  - id: dawn-q
+    say: "When do families in the Philippines come to pray before Christmas? At lunch time, only when it snows, or before the sun comes up?"
+    ask:
+      choose:
+        - { text: "At lunch time", say: "At lunch time" }
+        - { text: "Only when it snows", say: "only when it snows" }
+        - { text: "Before the sun comes up", say: "before the sun comes up" }
+      answer: 3
+      recap: { say: "When do families in the Philippines come to pray before Christmas? At lunch time, only when it snows, or before the sun comes up?", q: "When do families in the Philippines come to pray before Christmas?", cues: [{ at: 0, grandpa: hands-back, kid: stand }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }
+
+  - id: lead-4
+    say: >-
+      Before the sun comes up! Now, the Catholic Church is one big family. And in that family there are twenty four Churches! One is the Latin Church, in the West. And twenty three are Eastern Churches, like the Byzantine Church, and the Coptic Church, and the Maronite Church. We sing different songs, and we pray in different ways. But we have one faith, and one Lord, and one pope.
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: And in that family, go: world, camera: wide }
+      - { at: And twenty three, go: parish, camera: wide }
+      - { at: But we have, camera: icons, ease: 5 }
+
+  - id: east-q
+    say: "How many Eastern Catholic Churches are there? Two, twenty three, or one hundred?"
+    ask:
+      choose:
+        - { text: "Two", say: "Two" }
+        - { text: "Twenty three", say: "twenty three" }
+        - { text: "One hundred", say: "one hundred" }
+      answer: 2
+      recap: { say: "How many Eastern Catholic Churches are there? Two, twenty three, or one hundred?", q: "How many Eastern Catholic Churches are there?", cues: [{ at: 0, grandpa: hands-back, kid: stand }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }
+
+  - id: lead-5
+    say: >-
+      Twenty three! And in 2025, our big family got a new pope. His name is Leo the Fourteenth. He was born in America, and he was a bishop in Peru. He came out on the balcony, and everybody cheered! And the very first thing he said was,
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: He came out, go: balcony, camera: wide, pope-b: wave }
+
+  - id: quote-2
+    say: "Peace be with you all!"
+    voices: { "Peace be": pope }
+    quote: { cite: "Pope Leo the Fourteenth, May 8, 2025", highlight: "Peace" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: card, ease: 4 }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      Those are the words that Jesus said to his friends, when he rose from the dead! And then Pope Leo said,
+    cues:
+      - { at: 0, camera: near, ease: 4, pope-b: bless }
+
+  - id: quote-3
+    say: "God loves us, God loves you all, and evil will not prevail!"
+    voices: { "God loves": pope }
+    quote: { cite: "Pope Leo the Fourteenth", highlight: "God loves you all" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: card, ease: 4 }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      That means that bad things won't win. Jesus wins! Who comes next in our story? You do! When you pray, and when you're kind, and when you tell a friend about Jesus, you are part of the story, too. And you're never alone. Jesus promised,
+    cues:
+      - { at: 0, camera: wide, ease: 4, pope-b: hands-up }
+      - { at: Who comes, go: home, camera: talk, grandpa: think, kid: stand }
+      - { at: You do, grandpa: point, kid: hands-up }
+      - { at: "And you're never", go: hill, camera: wide, jesus-m: bless }
+
+  - id: quote-4
+    say: "behold, I am with you always, until the end of the age"
+    voices: { "behold, I": jesus }
+    quote: { cite: "Matthew 28:20", highlight: "I am with you always" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: wide }
+      - { at: end, card: none }
+
+  - id: true-q
+    say: "True or false? The story of the Church is all finished."
+    ask:
+      choose: ["True", "False"]
+      answer: 2
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: think, kid: hands-back }
+
+  - id: teach
+    say: >-
+      Now you're the teacher. What did we learn today? Which sentence goes on the board? The Church is only for one country. You are part of the story, too. Or, stars are only for Christmas?
+    ask:
+      choose:
+        - { text: "The Church is only for one country.", say: "The Church is only for one country" }
+        - { text: "You are part of the story, too.", say: "You are part of the story, too" }
+        - { text: "Stars are only for Christmas.", say: "stars are only for Christmas" }
+      answer: 2
+      write: board
+      hold: 4
+      then: { kid: reach, s1: wave }
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], grandpa: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: hands-back, s2: stand }
+      - { at: What did, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board, kid: { head: up }, grandpa: hands-back }
+      - { at: You are, s2: think }
+
+  - id: taught
+    say: Your class learned it! You're a wonderful teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, grandpa: stand, s1: arms-crossed, s2: wave }
+      - { at: "You're a", grandpa: point, s2: stand }
+
+  - id: remember
+    say: Let's remember! Three quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, grandpa: stand }
+
+  - id: goodbye
+    say: "Great remembering! This week, tell somebody one story about Jesus or his saints. Thank you for listening to all of my stories! God bless you! See you next time!"
+    cues:
+      - { at: 0, camera: end, grandpa: { walk: end-host, pose: stand }, kid: stand, s1: { walk: end-a, speed: 1.7, pose: stand }, s2: { walk: class-c, speed: 1.2 } }
+      - { at: 1.4, s2: { walk: end-b, speed: 1.5, pose: hands-back } }
+      - { at: This week, grandpa: point, kid: hands-back }
+      - { at: See you, grandpa: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: mt28, label: "Matthew 28 (New American Bible)", url: "https://bible.usccb.org/bible/matthew/28" }
+  - { id: fid, label: "Vatican News and Fides: Annual Church Statistics, October 2026", url: "https://www.vaticannews.va/en/church/news/2026-10/fides-agency-2026-annual-church-statistics.html" }
+  - { id: uga, label: "Pope Francis: Mass for the Martyrs of Uganda, Namugongo, November 28, 2015", url: "https://www.vatican.va/content/francesco/en/homilies/2015/documents/papa-francesco_20151128_uganda-omelia-martiri.html" }
+  - { id: thomas, label: "Pope Benedict XVI: General Audience on Saint Thomas, September 27, 2006", url: "https://www.vatican.va/content/benedict-xvi/en/audiences/2006/documents/hf_ben-xvi_aud_20060927.html" }
+  - { id: simb, label: "Pope Francis: Simbang Gabi Mass for the Filipino community, December 15, 2019", url: "https://www.vatican.va/content/francesco/en/homilies/2019/documents/papa-francesco_20191215_omelia-comunitacattolica-filippina.html" }
+  - { id: leo, label: "Pope Leo XIV: first blessing Urbi et Orbi, May 8, 2025", url: "https://www.vatican.va/content/leo-xiv/en/messages/urbi/documents/20250508-prima-benedizione-urbietorbi.html" }
+  - { id: east, label: "National Catholic Register: the twenty three Eastern Catholic Churches", url: "https://www.ncregister.com/cna/ewtn-news-cardiel-twenty-three-eastern-catholic-churches", reference: true }
+
+claims:
+  - says: "Jesus sent the eleven apostles to all nations and promised to be with them always."
+    in: [lead-1, quote-1, quote-4, globe-tap]
+    quotes:
+      - { from: mt28, cite: "Matthew 28:19", text: "Go, therefore, and make disciples of all nations" }
+      - { from: mt28, cite: "Matthew 28:20", text: "behold, I am with you always, until the end of the age" }
+  - says: "There are about 1.4 billion Catholics, with the number growing on every continent."
+    in: [show-1]
+  - says: "Pilgrims walk to Namugongo in Uganda for the feast of Saint Charles Lwanga and his companions on June 3. An old tradition says that Saint Thomas reached India."
+    in: [lead-2]
+  - says: "In the Philippines, Simbang Gabi is nine days of Masses before dawn, before Christmas. The star lantern is called a parol."
+    in: [lead-3, dawn-q]
+  - says: "The Catholic Church is a communion of twenty four Churches: the Latin Church and twenty three Eastern Catholic Churches."
+    in: [lead-4, east-q]
+  - says: "Leo XIV, born in Chicago and once Bishop of Chiclayo in Peru, was elected on May 8, 2025."
+    in: [lead-5, quote-2, explain-2, quote-3, explain-3, true-q, teach, goodbye]
+    quotes:
+      - { from: leo, cite: "First blessing, May 8, 2025", text: "Peace be with you all!" }
+      - { from: leo, cite: "First blessing, May 8, 2025", text: "God loves us, God loves you all, and evil will not prevail!" }

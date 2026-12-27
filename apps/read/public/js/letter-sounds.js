@@ -40,3 +40,6 @@ export const soundSay = (l) => `${snd(LETTERS[l].sound)}, like ${keyword(l)[0]}`
 /** Mark a sound in spoken text, so a grown-up's recording of it plays (see clips.js). */
 export const snd = (s) => (s ? `{{${s}}}` : s);
 
+
+/** Choices said one at a time, "Hat. Dog. Moon", so each word is a sentence and one recording. */
+export const oneByOne = (choices) => choices.map((c) => c.word ?? c).map((w) => w[0].toUpperCase() + w.slice(1)).join(". ");

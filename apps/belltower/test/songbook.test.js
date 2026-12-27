@@ -2,8 +2,8 @@ import { parseLine } from "../public/js/notes.js";
 // Songbook tests: lyrical hymns filtered cleanly and monotonic beat-aligned note timelines.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { singableHymns, buildTrack, noteWords, HOLD, VERSE_GAP, lineSpan, noteShape, staffY, STAFF, LOOKS, looksFor, bookShift, KEYS, ledgersAt, shelvesFor, shelfOf } from "../public/js/songbook.js";
-import { languagesOf } from "../public/js/hymns.js";
+import { singableHymns, buildTrack, noteWords, HOLD, VERSE_GAP, lineSpan, noteShape, staffY, STAFF, LOOKS, looksFor, bookShift, KEYS, ledgersAt, shelvesFor, shelfOf, markSung, lineEnds } from "../public/js/songbook.js";
+import { HYMNS, languagesOf, syllables, versesOf } from "../public/js/hymns.js";
 
 test("singableHymns includes lyrical hymns and excludes wordless chimes", () => {
   const list = singableHymns();
@@ -193,4 +193,21 @@ test("the Songbook's sections: every song in exactly one, Christmas carols first
   assert.equal(shelvesFor("ordinary")[0].id, "echo");
   const carols = singableHymns().filter((h) => shelfOf(h) === "christmas").map((h) => h.id);
   for (const id of ["hark-herald", "adeste", "gloria-in-excelsis", "silent-night", "angels-heard", "joy-world"]) assert.ok(carols.includes(id), id);
+});
+
+test("Silent Night and O Come, All Ye Faithful: every line has one syllable a note, to the very end", () => {
+  for (const id of ["silent-night", "adeste"]) for (const l of versesOf(HYMNS.find((h) => h.id === id)).flat()) {
+    assert.ok(l.w, `${id}: ${l.t}`);
+    assert.equal(syllables(l).length, parseLine(l.n).filter((n) => n.d != null).length, l.w);
+  }
+});
+
+test("the gold star: every line sung to its end, in any order; a line passed over keeps it back", () => {
+  const track = buildTrack(HYMNS.find((h) => h.id === "silent-night")), ends = lineEnds(track), sung = new Set();
+  assert.equal(ends.length, 8);
+  for (let t = 0; t <= track.totalSec + 0.5; t += 1 / 60) markSung(sung, ends, t);
+  assert.equal(sung.size, 8);
+  const skipped = new Set();
+  for (let t = ends[6] + 1; t <= track.totalSec + 0.5; t += 1 / 60) markSung(skipped, ends, t);
+  assert.deepEqual([...skipped], [7]);
 });

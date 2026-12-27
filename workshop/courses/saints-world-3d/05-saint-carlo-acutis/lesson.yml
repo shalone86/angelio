@@ -15,7 +15,7 @@ voice:
   speed: 0.95
   respell: { Acutis: Ah-kootis, Milan: Milahn }
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
-    carlo: { speaker: "qwen:teen-boy", speed: 0.95 }
+    car: { speaker: "qwen:teen-boy", speed: 0.95 }
 music:
   song: holy-god
   volume: 0.08
@@ -30,6 +30,7 @@ thumb:
     - { figure: child-girl-idle, size: 1.25, pos: [-1.38, 0, 0.1], face: 0.35, look: { hair: "#c8904a", eyes: "#2a1a10", skin: "#f2cfae", dress: "#7a5aa0", shoes: "#5a3b26" } }
     - { figure: child-idle, size: 1.25, pos: [1.38, 0, 0.1], face: -0.35, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#e0a83a", shoes: "#5a3b26" } }
 stage:
+  mouths: true                # small block mouths (his yes, Dec 26)
   set: carlo-room
   cast:
     car-v: { body: child, figure: child-idle, mark: carlo, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#3f7ab8", shoes: "#5a3b26" } }
@@ -62,7 +63,7 @@ stage:
     bed:
       set: sick-visit
       cast:
-        car-b: { body: man, figure: saint-carlo-lying, mark: bed, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
+        car-b: { body: man, figure: saint-carlo-lying, mark: bed, sick: true, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
         mom-b: { body: woman, figure: woman-idle, mark: by-bed, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#f0c69a", dress: "#3f8a7a", belt: "#4a2c1a", shoes: "#3a2a20" } }
         dad-b: { body: man, figure: man-idle, mark: bedside-2, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#3a4a6a", belt: "#4a3020", shoes: "#5a4030" } }
     square:
@@ -123,7 +124,7 @@ sections:
   - id: quote-1
     say: >-
       The Eucharist is the highway to heaven.
-    voices: { "The Eucharist": carlo }
+    voices: { "The Eucharist": car }
     quote: { cite: "Boston College, C21 Resources", highlight: "the highway to heaven" }
     cues:
       - { at: 0, card: quote }
@@ -205,7 +206,7 @@ sections:
   - id: quote-2
     say: >-
       Not I, but God.
-    voices: { "Not I": carlo }
+    voices: { "Not I": car }
     quote: { cite: "Pope Leo XIV, September 7, 2025", highlight: "but God" }
     cues:
       - { at: 0, card: quote, car-s: pray-standing }

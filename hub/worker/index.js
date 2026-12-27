@@ -76,6 +76,9 @@ export default {
       return res;
     }
 
+    // An address he can remember: angelio.org/songs opens the Song Maker (it asks for the Studio key before it saves).
+    if (/^\/songs?\/?$/i.test(url.pathname)) return Response.redirect(`${url.origin}/studio/songs/`, 302);
+
     // Speech-check files too big for the site's own files (over 25 MB): the Whisper models and the speech engine
     // (ONNX Runtime), kept in R2 under models/ and downloaded once by each device. Their paths carry their version,
     // so they never change: cached for a year. Usable from the apps' other addresses.

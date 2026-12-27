@@ -6,7 +6,7 @@ const ids = (l) => l.map((x) => x.id), of = (...l) => l.map((id) => ({ id }));
 
 test("the rows that play on one tap come before the ones you click into", () => {
   const at = (k) => HOME_ROWS.indexOf(k);
-  for (const play of ["lessons", "saints", "songs", "hymns"]) for (const open of ["courses", "albums", "classic"]) assert.ok(at(play) >= 0 && at(play) < at(open), `${play} before ${open}`);
+  for (const play of ["lessons", "saints", "history", "songs", "hymns"]) for (const open of ["courses", "albums", "classic"]) assert.ok(at(play) >= 0 && at(play) < at(open), `${play} before ${open}`);
 });
 
 test("the Lessons row has every lesson once, the courses taking turns", () => {

@@ -314,3 +314,9 @@ button.chunk.blending { background: var(--yellow); transform: translateY(-6px); 
 .lesson-emoji .thing, .nl-emoji .thing { width: 1.5em; height: 1.5em; }
 .btn .thing { width: 1.4em; height: 1.4em; vertical-align: -0.35em; }
 .pic .thing { width: 1.3em; height: 1.3em; }
+
+/* A speaker beside every word choice: one choice a row */
+.choices:has(.hear-row) { display: flex; flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 8px; width: 100%; max-width: 440px; margin: 0 auto; }
+.hear-row { display: flex; gap: 8px; align-items: center; min-width: 0; }
+.hear-row > .choice-card { flex: 1; min-width: 0; width: auto; min-height: 52px; padding-block: 6px; }
+.hear-row > .icon-btn { flex: none; width: 46px; height: 46px; }

@@ -10,6 +10,8 @@ export const PARTIES = {
   "advent-christmas": { title: "The Christmas Party", where: "the family's yard, in the snow", sticker: "vox:party-christmas" },   // How We Celebrate became three courses (his word, Dec 23, 2026)
   "early-church": { title: "The Early Church Party", where: "the harbor of Alexandria", sticker: "vox:party-early-church" },
   "middle-ages": { title: "The Middle Ages Party", where: "the green in front of the cathedral", sticker: "vox:party-middle-ages", lessons: 8 },   // `lessons`: no party before the course has that many (its last lesson may come a little after the party)
+  "missions-and-reform": { title: "The Missions and Reform Party", where: "the square of a mission church", sticker: "vox:party-missions-and-reform", lessons: 5 },
+  modern: { title: "The Modern Church Party", where: "a wide field at dusk, under star lanterns", sticker: "vox:party-modern", lessons: 6 },
   celebrate: { title: "The Sacraments and the Mass Party", where: "the family's yard", sticker: "vox:party-celebrate" },
   "lent-easter": { title: "The Easter Party", where: "the family's yard, on Easter morning", sticker: "vox:party-easter" },
   "saints-friends-and-martyrs": { title: "The Friends and Martyrs Party", where: "the garden of heaven", sticker: "vox:party-saints" },   // a section of the Saints page, two story groups (saints.js SECTIONS)
@@ -32,6 +34,15 @@ export function partyStars(course, { watched, stars = () => 0, best = 0 }) {
 /** The setting that remembers it (`best-…` settings keep the higher number when two devices are synced). */
 export const partyBest = (id) => `best-party-${id}`;
 export const GROW = { 1: "Get 2 stars on every lesson, and more friends and animals will come!", 2: "Get 3 stars on every lesson for a big surprise at the end!", 3: "Everybody is here! Watch for the big surprise at the end." };
+
+/** How much of a song or video was really played, 0 to 1 (its `played` ranges): dragging the bar to the end isn't hearing it. */
+export function heardPart(media) {
+  const r = media?.played, len = media?.duration;
+  if (!r || !(len > 0)) return 0;
+  let sum = 0;
+  for (let i = 0; i < r.length; i++) sum += r.end(i) - r.start(i);
+  return Math.min(1, sum / len);
+}
 
 /** null for a course with no party, else { open, left: the lessons still to watch, total, stars: how big the party is }. */
 export function partyFor(course, { watched, been = false, stars, best }) {

@@ -70,6 +70,45 @@
   // than anyone, so a walk that was already clear is never changed; a way round keeps WALK_R + WALK_PAD clear.
   const WALK_R = 0.18, WALK_PAD = 0.3;
   /** The points to walk to in turn ([[x, z], …], ending at `to`) from `from` ([x, y, z]) to `to`, round `solids` ([x, z, w, d, h]). */
+  /** Feet stand on the ground, never in it (his notes, last Dec 26: "clipping has been a persistent issue"). The low raised ground of a
+   *  place (cobbles, a flagstone path, a rug, a doorstep: up to 14 cm) is read from its own blocks into a grid of 5 cm, once, around the
+   *  people; `lift(x, y, z)` is how far somebody whose feet are at y must go up there. Nothing to write in a set. */
+  function footing(THREE, root, people, area) {
+    const C = 0.05, UP = 0.14, [x0, x1, z0, z1, y0, y1] = area, W = Math.ceil((x1 - x0) / C) + 1, D = Math.ceil((z1 - z0) / C) + 1, tops = new Map();
+    const put = (i, k, y) => { const n = i + k * W, l = tops.get(n); if (!l) tops.set(n, [y]); else if (!l.includes(y)) l.push(y); };
+    const flat = (ax, az, bx, bz, cx, cz, y) => {                          // a level triangle: every grid point under it
+      const i0 = Math.max(0, Math.ceil((Math.min(ax, bx, cx) - x0) / C)), i1 = Math.min(W - 1, Math.floor((Math.max(ax, bx, cx) - x0) / C)), k0 = Math.max(0, Math.ceil((Math.min(az, bz, cz) - z0) / C)), k1 = Math.min(D - 1, Math.floor((Math.max(az, bz, cz) - z0) / C));
+      for (let i = i0; i <= i1; i++) for (let k = k0; k <= k1; k++) { const x = x0 + i * C, z = z0 + k * C, p = (bx - ax) * (z - az) - (bz - az) * (x - ax), q = (cx - bx) * (z - bz) - (cz - bz) * (x - bx), r = (ax - cx) * (z - cz) - (az - cz) * (x - cx);
+        if ((p >= -1e-7 && q >= -1e-7 && r >= -1e-7) || (p <= 1e-7 && q <= 1e-7 && r <= 1e-7)) put(i, k, y); }
+    };
+    const M = new THREE.Matrix4(), A = new THREE.Vector3(), B = new THREE.Vector3(), E = new THREE.Vector3();
+    root.updateMatrixWorld(true);
+    root.traverse((o) => {
+      const at = o.isMesh && o.geometry?.attributes?.position; if (!at || !o.material || o.material.transparent || o.material.visible === false || o.material.isShaderMaterial || o.userData.billboard || o.userData.ignoreBounds) return;
+      for (let q = o; q; q = q.parent) if (!q.visible || people.has(q)) return;
+      const ix = o.geometry.index, n = ix ? ix.count : at.count; if (o.isInstancedMesh && n * o.count > 6e6) return;
+      for (let c = 0; c < (o.isInstancedMesh ? o.count : 1); c++) {
+        if (o.isInstancedMesh) { o.getMatrixAt(c, M); M.premultiply(o.matrixWorld); const e = M.elements; if (e[12] < x0 - 1 || e[12] > x1 + 1 || e[14] < z0 - 1 || e[14] > z1 + 1 || e[13] < y0 - 1 || e[13] > y1 + 1) continue; } else M.copy(o.matrixWorld);
+        for (let i = 0; i + 2 < n; i += 3) {
+          A.fromBufferAttribute(at, ix ? ix.getX(i) : i).applyMatrix4(M); if (A.y <= y0 + 0.004 || A.y > y1 + UP) continue;
+          B.fromBufferAttribute(at, ix ? ix.getX(i + 1) : i + 1).applyMatrix4(M); if (Math.abs(B.y - A.y) > 0.002) continue;
+          E.fromBufferAttribute(at, ix ? ix.getX(i + 2) : i + 2).applyMatrix4(M); if (Math.abs(E.y - A.y) > 0.002) continue;
+          if ((B.z - A.z) * (E.x - A.x) - (B.x - A.x) * (E.z - A.z) > 0) flat(A.x, A.z, B.x, B.z, E.x, E.z, Math.round(A.y * 500) / 500);
+        }
+      }
+    });
+    return (x, y, z, r = 0.16) => {
+      const found = []; let all = 0;
+      for (let i = Math.ceil((x - r - x0) / C); i <= (x + r - x0) / C; i++) for (let k = Math.ceil((z - r - z0) / C); k <= (z + r - z0) / C; k++) {
+        all++; if (i < 0 || k < 0 || i >= W || k >= D) continue; const l = tops.get(i + k * W); if (!l) continue;
+        const h = Math.max(...l.map((t) => t - y)); if (h > UP) { const m = l.map((t) => t - y).filter((t) => t <= UP); if (!m.length || h < 0.5) continue; found.push(Math.max(...m)); } else if (h > 0.004) found.push(h);   // a step or a wall beside him is not ground; a tabletop overhead doesn't matter
+      }
+      if (!found.length) return 0; found.sort((a, b) => a - b);
+      const h = found[Math.floor((found.length - 1) * 0.9)], part = found.length / all;   // a blade of grass lifts nobody; a third of the foot on stones does
+      return h * smooth((part - 0.08) / (h > 0.07 ? 0.42 : 0.24));
+    };
+  }
+
   function walkWay(from, to, solids) {
     const walls = (solids || []).map(([x, z, w, d]) => ({ x, z, w, d }));
     return routeAround({ x: from[0], z: from[2] }, { x: to[0], z: to[2] }, walls, WALK_R, WALK_PAD).map((p) => [p.x, p.z]);
@@ -91,7 +130,7 @@
   // the outcome happens. A build question has one step per piece, each with its own wait. Played straight through
   // (or exported), the clock just runs past every wait, so the video shows the outcomes with no one there.
   /** His pose frames: one <body>-poses.vox per body (Angelio's docs/diorama-poses.md). point (10) is new, for hosts. */
-  const POSES = { stand: 1, walk: [2, 3], kneel: 4, sit: 5, wave: 6, reach: 7, peek: 8, hold: 9, point: 10, pray: 4, bless: 7, pour: 7, "hold-wide": 9, "hold-close": 9, "hold-one": 9, "hold-left": 9, cross: 1, "cross-east": 1, "sit-long": 5, "sit-cross": 5 };
+  const POSES = { stand: 1, walk: [2, 3], kneel: 4, sit: 5, wave: 6, reach: 7, peek: 8, hold: 9, point: 10, pray: 4, bless: 7, pour: 7, "hold-wide": 9, "hold-close": 9, "hold-one": 9, "hold-left": 9, cross: 1, "cross-east": 1, "sit-long": 5, "sit-cross": 5, "sit-wave": 5, "sit-reach": 5 };
   /** His <body>-poses.vox (Dec 15, 2026): 12 frames, counted from 0 here. stand plays 0 and 1 (his idle); hold is two hands close. */
   const SHEET = { stand: [0, 1], walk: [2, 3], kneel: [4], pray: [4], sit: [5], wave: [6], reach: [7], bless: [7], pour: [7], peek: [8], "hold-wide": [9], "hold-close": [10], hold: [10], "hold-one": [11], point: [0, 1] };
   const HAND = "#00ff00";                                         // his hand voxel in a hold pose: held things sit on it
@@ -189,6 +228,16 @@
         ids.cross = [f, c, l, r]; ids["cross-east"] = [f, c, r, l];
       }
     }
+    // Raising a hand, or reaching one out, from the couch (his note, Dec 26: "one character stands on the couch, that's not proper"): his sit frame
+    // with only the arm of his wave or reach frame, one row lower as his sit frame is.
+    if (has(5) && eyeC.length) {
+      const eye = (f) => Math.max(...f.filter((c) => String(c[3]).toLowerCase() === e).map((c) => c[1])), dy = eye(L[5]) - eye(L[0]), seat = Math.min(...L[5].map((c) => c[1]));
+      for (const [id, k] of [["sit-wave", 6], ["sit-reach", 7]]) if (has(k) && Number.isFinite(dy)) {
+        const d = diff(L[0], L[k]), up = d.add.filter((c) => c[1] > floor + 1).reduce((a, c) => (!a || c[1] > a[1] ? c : a), null); if (!up) continue;
+        const side = Math.sign(up[0] - mid), arm = (c) => c[1] > floor && Math.sign(c[0] - mid) === side && Math.abs(c[0] - mid) > 1, low = (c) => [c[0], c[1] + dy, ...c.slice(2)], keep = (c) => c[1] >= seat;
+        ids[id] = [L.push(apply(L[5], { add: d.add.filter(arm).map(low).filter(keep), del: d.del.filter(arm).map(low) })) - 1];
+      }
+    }
     // Sitting on the ground (his picks, Dec 20): his sit frame on a floor mark is `sit`; `sit-long` has the legs one voxel
     // longer in front (a dress: the skirt reaches one further); `sit-cross` has the knees out to the sides and the feet
     // tucked in (a dress: the skirt spreads wide). Only the legs change.
@@ -277,7 +326,7 @@
         const a = { ...A, kind, section: s.id, steps, waitAt: steps[0].waitAt, autoAt: steps[n - 1].autoAt, choices, tray,
           recapOf: s.recapOf, t0: sec.t0, t1: sec.t1, q: A.q || s.q || askLine(s.say) };
         sec.ask = a; asks.push(a);
-        if (A.sound !== "none") steps.forEach((st) => cues.push({ [A.sound === "bell" ? "toll" : "chime"]: kind === "build" ? 0.75 : 1, t: st.autoAt, from: s.id }));
+        if (A.sound !== "none") steps.forEach((st) => cues.push({ [A.sound === "bell" ? "toll" : A.sound === "heartbeat" ? "heartbeat" : "chime"]: kind === "build" ? 0.75 : 1, t: st.autoAt, from: s.id }));
         if (kind === "build") A.build.forEach((b, i) => cues.push({ place: b.slot, t: steps[i].autoAt, from: s.id }));
         if (kind === "tap" && A.each) A.each.forEach((e, i) => e && steps[i] && cues.push({ ...e, t: steps[i].autoAt, from: s.id }));   // what each tap does
         if (kind === "teach") cues.push({ write: A.write, text: choices.find((c) => c.right).text, t: a.autoAt, from: s.id });
@@ -322,8 +371,11 @@
   // Silk (his ask, Dec 26, 2026: Francis's rich clothes, "maybe like holographic"): cloth in one of these colors shimmers, and
   // colors slide over it like the holographic cards. 2 and up in the same block attribute. Nothing else may use these colors.
   const SILKS = { "#c02c4a": 3, "#6a35b0": 3, "#1f7fa8": 3, "#e6b03a": 2.7 };
+  // Cloth of light (his note, Dec 26, 2026: "the lady's clothes should be shimmering just like her halo"): the halo's gold band slides over white
+  // or blue cloth in one of these colors, which shines by itself. For Our Lady when she appears, and only then. 4 in the same block attribute.
+  const LIGHT_CLOTH = { "#fefaef": 4, "#f8f3e5": 4, "#f3ecda": 4, "#4a8bdb": 4 };
   const CLOCK = { value: 0 };                                                               // the idle time, for silk and clouds
-  const shineOf = (c) => { const k = String(c).toLowerCase().slice(0, 7); return METALS[k] || SILKS[k] || 0; };
+  const shineOf = (c) => { const k = String(c).toLowerCase().slice(0, 7); return METALS[k] || SILKS[k] || LIGHT_CLOTH[k] || 0; };
   function metalMat(THREE, params) {
     const mat = new THREE.MeshLambertMaterial(params);
     mat.onBeforeCompile = (sh) => {
@@ -336,7 +388,15 @@
         #endif
         vMetalP = (modelMatrix * metalP).xyz;`);
       sh.fragmentShader = "uniform float silkT;\nvarying vec4 vMetal;\nvarying vec3 vMetalN;\nvarying vec3 vMetalP;\n" + sh.fragmentShader.replace("#include <tonemapping_fragment>", `
-        if (vMetal.x > 1.5) {
+        if (vMetal.x > 3.5) {
+          vec3 mN = normalize(vMetalN), mV = normalize(cameraPosition - vMetalP), mC = diffuseColor.rgb, mLit = gl_FragColor.rgb;
+          float mShade = clamp(dot(mLit, vec3(0.34)) / dot(max(mC, vec3(0.02)), vec3(0.34)), 0.0, 1.1);
+          float mE = (vMetalP.x + vMetalP.y * 0.7) * 5.2 + (mN.x * 1.45 + mN.y * 1.15 + (mV.x + mV.y) * 0.35) * 0.5 + silkT * 1.1;
+          float mS = pow(max(0.0, cos(mE)), 10.0), mB = pow(max(0.0, cos(mE + 0.95)), 5.0), mW = smoothstep(0.35, 0.75, mC.r);   // white cloth takes the halo's gold beside the bright band; blue stays blue
+          float mSpark = pow(max(0.0, sin(silkT * 1.5 + vMetal.w * 21.0)), 24.0) * step(0.0, vMetal.z);
+          vec3 mOut = mix(mC * mix(0.72, 0.94, mShade), mix(mC * 1.25, vec3(1.0, 0.79, 0.2), mW), mB * 0.85);
+          gl_FragColor.rgb = mix(mOut, vec3(1.0, 0.985, 0.9), clamp(mS * mix(0.55, 1.0, mW) + mSpark * 0.5, 0.0, 1.0));
+        } else if (vMetal.x > 1.5) {
           vec3 mN = normalize(normalize(vMetalN) + vMetal.yzw * 0.1), mV = normalize(cameraPosition - vMetalP);
           float mA = 1.0 - max(dot(mN, mV), 0.0), mE = dot(vMetalP, vec3(1.9, 2.6, 1.2)) + mA * 1.6 + silkT * 0.22 + vMetal.y * 0.09;
           vec3 mC = max(diffuseColor.rgb, vec3(0.02)), mLit = gl_FragColor.rgb;
@@ -375,6 +435,14 @@
     mesh.geometry = mesh.geometry.clone(); mesh.geometry.setAttribute("metal", new THREE.InstancedBufferAttribute(a, 4));
     mesh.material = metalMat(THREE, { color: 0xffffff, ...params });
     return mesh;
+  }
+
+  /** Her veil is drawn as one skin, like hair: where it is cloth of light, it shimmers too. */
+  function lightVeil(THREE, geo) {
+    const c = geo.attributes.color, L = Object.keys(LIGHT_CLOTH).map((h) => new THREE.Color(h)), a = new Float32Array(c.count * 4); let any = false;
+    for (let i = 0; i < c.count; i++) if (L.some((q) => Math.abs(q.r - c.getX(i)) + Math.abs(q.g - c.getY(i)) + Math.abs(q.b - c.getZ(i)) < 0.002)) { any = true; a[i * 4] = 4; for (let k = 1; k < 4; k++) a[i * 4 + k] = hash(i >> 2, k, 7) * 2 - 1; }
+    if (!any) return null;
+    geo.setAttribute("metal", new THREE.BufferAttribute(a, 4)); return metalMat(THREE, { color: 0xffffff, vertexColors: true });
   }
 
   // ───────── clouds float across, in every lesson (his note, Dec 26, 2026) ─────────
@@ -483,6 +551,10 @@
 		p.z += shadowBias;
 		if ( p.x < 0.0 || p.x > 1.0 || p.y < 0.0 || p.y > 1.0 || p.z > 1.0 ) return 1.0;
 		vec2 at = p.xy * shadowMapSize - 0.5, base = floor( at ), f = at - base;
+		#ifdef SHADOWMAP_TYPE_BASIC                                      // a TV (pace): 4 looks at the map, not 36
+			#define TV_TAP( X, Y ) texture2DCompare( shadowMap, ( base + vec2( X, Y ) + 0.5 ) / shadowMapSize, p.z + 3.0 * shadowBias )
+			return mix( mix( TV_TAP( 0.0, 0.0 ), TV_TAP( 1.0, 0.0 ), f.x ), mix( TV_TAP( 0.0, 1.0 ), TV_TAP( 1.0, 1.0 ), f.x ), f.y );
+		#else
 		vec4 wx = softWeight( vec4( -1.0, 0.0, 1.0, 2.0 ) - f.x, shadowRadius ), wy = softWeight( vec4( -1.0, 0.0, 1.0, 2.0 ) - f.y, shadowRadius );
 		vec4 ox = softWeight( vec4( -2.0, 3.0, 9.0, 9.0 ) - f.x, shadowRadius ), oy = softWeight( vec4( -2.0, 3.0, 9.0, 9.0 ) - f.y, shadowRadius );
 		float sum = 0.0;
@@ -494,6 +566,7 @@
 		float lit = sum / ( ( dot( wx, vec4( 1.0 ) ) + ox.x + ox.y ) * ( dot( wy, vec4( 1.0 ) ) + oy.x + oy.y ) );
 		vec2 edge = min( p.xy, 1.0 - p.xy );                              // the light's own border fades, never a cut line
 		return mix( 1.0, lit, smoothstep( 0.0, 0.03, min( edge.x, edge.y ) ) );
+		#endif
 	}
 	float hardShadow( sampler2D`);
     // lamps that throw shadows all round: 20 taps in a spiral, each compared with where its own ray meets the lit face
@@ -505,8 +578,13 @@
 		#endif
 		float pn = dot( p, n ), sum = 0.0, all_ = 0.0;
 		vec3 u = normalize( cross( d, abs( d.y ) < 0.9 ? vec3( 0.0, 1.0, 0.0 ) : vec3( 1.0, 0.0, 0.0 ) ) ), v = cross( d, u );
-		for ( int i = 0; i < 20; i ++ ) {
-			float k = ( float( i ) + 0.5 ) / 20.0, a = float( i ) * 2.399963, w = ( 1.0 - k ) * ( 1.0 - k );
+		#ifdef SHADOWMAP_TYPE_BASIC
+			#define LAMP_TAPS 4
+		#else
+			#define LAMP_TAPS 20
+		#endif
+		for ( int i = 0; i < LAMP_TAPS; i ++ ) {
+			float k = ( float( i ) + 0.5 ) / float( LAMP_TAPS ), a = float( i ) * 2.399963, w = ( 1.0 - k ) * ( 1.0 - k );
 			vec3 e = normalize( d + ( u * cos( a ) + v * sin( a ) ) * sqrt( k ) * shadowRadius / len );
 			float dn = dot( e, n ), hit = abs( dn ) > 0.02 ? clamp( pn / dn, len - 0.1, len + 0.1 ) : len;
 			sum += w * texture2DCompare( shadowMap, cubeToUV( e, ty ), ( hit - shadowCameraNear ) / range + shadowBias ); all_ += w;
@@ -553,14 +631,110 @@
     if (!c.isOrthographicCamera) { s.mapSize.set(1024, 1024); s.radius = TAP; return; }
     for (const k of ["left", "right", "top", "bottom"]) c[k] *= 1.25;   // a wider reach: people near the border of a set lost their shadow
     c.updateProjectionMatrix();
-    const w = c.right - c.left, h = c.top - c.bottom, px = (m) => Math.min(2048, Math.ceil(m * TAP / SOFT));
+    const w = c.right - c.left, h = c.top - c.bottom, px = (m) => Math.min(quick ? 1024 : 2048, Math.ceil(m * TAP / SOFT));
     s.mapSize.set(px(w), px(h)); s.radius = TAP;
   }
 
+  // ───────── a TV's pace ─────────
+  /** Is this a TV? The same rule as kit/gamepad.js (isTv): AFT… names a Fire TV, or a Silk with no touch screen; ?tv=1 or ?tv=0 says so by hand. */
+  function onTv() {
+    if (typeof navigator === "undefined" || typeof location === "undefined") return false;
+    let by = /[?&]tv=([01])/.exec(location.search)?.[1]; try { by ??= sessionStorage.getItem("angelio-tv")?.slice(-1); } catch { /* private mode */ }
+    if (by) return by === "1";
+    const ua = navigator.userAgent || "";
+    return /\bAFT[A-Z0-9]+\b|SMART-TV|SmartTV|Tizen.*TV|Web0S|BRAVIA|CrKey|Google ?TV|Android TV|AngelioTV/.test(ua) || (/\bSilk\//.test(ua) && !(navigator.maxTouchPoints ?? 1));
+  }
+  /** A TV's chip is far weaker than a phone's (his Fire TV, Dec 26, 2026: "the fps is real slow"), so there the picture has fewer pixels, quick
+   *  shadows that are redrawn every few frames, and a steady 30 a second. While it keeps up, the picture gets sharper step by step, up to full
+   *  HD ("really low poly", his next note); slow, one step lighter, and that sharp isn't tried again. Anywhere else nothing changes.
+   *  Lighter that isn't quicker goes back (then it's not the picture that is slow). ?fps=1 shows the numbers in a corner, ?fps=0 hides them.
+   *  ready(now, scene): draw this frame? ratio(h, most): pixels per page pixel. took(think, draw): how long they took, for the corner. */
+  const PACE = [{ h: 1080, every: 2 }, { h: 900, every: 2 }, { h: 720, every: 2 }, { h: 540, every: 3 }, { h: 432, every: 0 }], PACE0 = 2;
+  function pace(THREE, renderer, { tv = onTv(), changed = () => {} } = {}) {
+    const keep = (k, v) => { try { const at = k === "angelio-pace5" ? localStorage : sessionStorage; if (v !== undefined) at.setItem(k, v); return at.getItem(k); } catch { return null; } };   // how sharp it got is remembered for next time
+    const ask = typeof location === "undefined" ? null : /[?&]fps=([01])/.exec(location.search)?.[1]; if (ask) keep("angelio-fps", ask);
+    let level = tv ? Math.min(PACE.length - 1, Math.max(0, Number(keep("angelio-pace5") ?? PACE0) || 0)) : -1, top = 0, last = 0, n = 0, sum = 0, before = 0, settled = false, scene = null, since = 0, count = 0, tag = null, seen = 0, seenAt = 0, think = 0, draw = 0, frames = 0, framesAt = 0, tall = 0;
+    const lighter = () => PACE[level], shadows = () => { renderer.shadowMap.enabled = !!lighter().every; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true; };
+    if (tv) { quick = true; renderer.shadowMap.type = THREE.BasicShadowMap; renderer.debug.checkShaderErrors = false; shadows(); } else renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    function go(to, sc) {
+      const had = renderer.shadowMap.enabled; level = to; keep("angelio-pace5", level); shadows();
+      if (had !== renderer.shadowMap.enabled) sc?.traverse((o) => { for (const m of [].concat(o.material ?? [])) m.needsUpdate = true; });
+      n = sum = 0; since = last; changed();
+    }
+    return {
+      tv, get level() { return level; },
+      ratio: (h, most = 2) => { const full = Math.min((typeof devicePixelRatio === "undefined" ? 1 : devicePixelRatio) || 1, most); tall = (h || 0) * full; return tv && h ? Math.min(full, lighter().h / h) : full; },
+      ready(now, sc) {
+        if (keep("angelio-fps") === "1") { seen++; if (now - seenAt > 1000) { show(now); seenAt = now; seen = 0; } }
+        if (!tv) return true;
+        if (sc !== scene) { scene = sc; since = now; n = sum = 0; count = 0; }
+        const gap = now - last; if (gap < 1000 / 31) return false;       // 30 even steps look calmer than 40 uneven ones
+        last = now; if (lighter().every && count++ % lighter().every === 0) renderer.shadowMap.needsUpdate = true;
+        if (now - since > 2000 && gap < 1000 && !settled) {              // the first two seconds are still getting ready
+          n++; sum += gap;
+          if (n >= 75) { const is = sum / n; n = sum = 0; 
+            if (before && is > before * 0.92) { settled = true; go(level - 1, sc); }
+            else if (is > 40 && level < PACE.length - 1) { before = is; top = level + 1; go(level + 1, sc); }
+            else { before = 0; if (is < 35.5 && level > top && lighter().h < tall) go(level - 1, sc); } }
+        }
+        frames++; return true;
+      },
+      took(a, b) { think = think * 0.9 + a * 0.1; draw = draw * 0.9 + b * 0.1; },
+    };
+    function show(now) {
+      if (!tag) { tag = document.createElement("div"); tag.style.cssText = "position:fixed;left:8px;top:8px;z-index:99;background:#000c;color:#fff;font:700 18px/1.35 monospace;padding:6px 12px;border-radius:10px;white-space:pre;pointer-events:none"; document.body.append(tag); }
+      const s = renderer.getDrawingBufferSize(new THREE.Vector2()), g = renderer.getContext(), x = g.getExtension("WEBGL_debug_renderer_info"), sec = (now - framesAt) / 1000;
+      tag.textContent = `${Math.round((tv ? frames : seen) / sec)} pictures a second${tv ? ` (level ${level})` : ""}\n${s.x} x ${s.y} on a ${screen.width * devicePixelRatio} x ${screen.height * devicePixelRatio} screen\nthink ${think.toFixed(0)} ms, draw ${draw.toFixed(0)} ms, last build ${(built / 1000).toFixed(1)} s, first picture ${(first / 1000).toFixed(1)} s\n${x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : ""}\n${(/\(([^)]*)\)/.exec(navigator.userAgent) || ["", navigator.userAgent])[1]}`;
+      frames = 0; framesAt = now;
+    }
+  }
+  let built = 0, first = 0, quick = false;                                             // how long the last stage took to build, and when the first one was there
+
   // ───────── 3. the stage ─────────
+  /** His mouths (Dec 26, 2026), in small blocks: rows from the top for quiet, a little open and wide open. `open`: dark inside also
+   *  when he is quiet; `size`: finer blocks, one number for each; `worry`: brows lifted in the middle. */
+  const MOUTH_V = 0.085, MOUTH_IN = "#4a1614", ROUND = [".####.", "######", "######", "######", "######", ".####."];
+  const MOUTHS = {
+    straight: { rows: [["#####"], ["###", "###"], ["#####", "#####"]] },
+    smile: { rows: [["#...#", ".###."], ["#####", ".###."], ["#####", "#####", ".###."]] },
+    excited: { open: true, rows: [["#####", "#####", ".###."], ["#####", ".###."], ["#####", "#####", "#####", ".###."]] },
+    surprised: { open: true, size: [0.56, 0.42, 0.7], rows: [ROUND, ROUND, ROUND] },
+    sad: { rows: [[".###.", "#...#"], [".###.", "#####"], [".###.", "#####", "#####"]] },
+    worried: { worry: true, rows: [["###"], ["###", "###"], ["###", "###", "###"]] },
+    crooked: { worry: true, rows: [["##..", "..##"], ["###.", ".###"], ["###.", "####", ".###"]] },
+    angry: { rows: [["#####", "#...#"], ["#####", "#####"], ["#####", "#####", "#####"]] },
+    sing: { open: true, rows: [["###", "###", "###"], ["###", "###"], ["###", "###", "###", "###"]] },
+  };
+  const mouthGeos = new Map();
+  /** One flat piece for a mouth's blocks (shared by everybody), so a crowd costs one small piece a face. */
+  function mouthGeo(THREE, rows) {
+    const key = rows.join("|"); if (mouthGeos.has(key)) return mouthGeos.get(key);
+    const p = [], n = [], W = rows[0].length, H = rows.length;
+    rows.forEach((r, j) => { for (let i = 0; i < W; i++) if (r[i] === "#") { const x = i - W / 2, y = H / 2 - j; p.push(x, y - 1, 0, x + 1, y - 1, 0, x + 1, y, 0, x, y - 1, 0, x + 1, y, 0, x, y, 0); for (let q = 0; q < 6; q++) n.push(0, 0, 1); } });
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(p, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(n, 3)); mouthGeos.set(key, g); return g;
+  }
+  /** How far a talking mouth is open at t: it opens once for each syllable of the word being said, and shuts between words. */
+  function mouthOpen(words, t) {
+    const w = words.find(([a, b]) => t >= a && t < b); if (!w) return 0;
+    const n = Math.max(1, (String(w[2]).toLowerCase().replace(/e\b/, "").match(/[aeiouy]+/g) || []).length), f = ((t - w[0]) / Math.max(0.05, w[1] - w[0]) * n) % 1;
+    return f < 0.22 ? 1 : f < 0.62 ? 2 : f < 0.88 ? 1 : 0;
+  }
+  /** Which mouth he has: the cue's or his cast entry's `mouth:`, else what his eyes, his health and his pose say. Most people: a straight face or a smile. */
+  function mouthOf(a, s, sings) {
+    if (s.mouth) return s.mouth;
+    if (s.sick && s.sick[1] > 0.3) return "worried";
+    if (s.eyes === "angry" || s.eyes === "sad") return s.eyes;
+    if (s.eyes === "wide") return s.pose === "hands-up" ? "excited" : "surprised";
+    if (sings) return "sing";
+    return s.pose === "wave" || s.pose === "hands-up" || s.pose === "hold-wide" || /heaven/.test(a.place || "") ? "smile" : "straight";
+  }
   /** opts.makeCanvas(w, h): a 2D canvas for the class board and pictures (the browser's by default; node passes one).
    *  opts.images: { name: image or canvas } for the lesson's real pictures (missing ones show a "your picture" card). */
   function buildStage(THREE, lesson, opts = {}) {
+    const clock = typeof performance === "undefined" ? Date : performance, from = clock.now(), stage = makeStage(THREE, lesson, opts);
+    built = clock.now() - from; first ||= clock.now(); return stage;
+  }
+  function makeStage(THREE, lesson, opts) {
     softShadows(THREE);
     const tl = compile(lesson);
     const makeCanvas = opts.makeCanvas || ((w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; });
@@ -627,10 +801,12 @@
       a.scene.add(built.group);
       props[name] = { ...built, spec: p };
     }
+    // The poses a person really takes in this lesson: only those get built (each one is a whole figure). null: all of them (a party makes up its own dances).
+    const usesOf = (name, c) => tl.loop ? null : new Set([c.pose || "stand", ...tl.cues.map((q) => (typeof q[name] === "string" ? q[name] : q[name]?.pose)).filter(Boolean)]);
     // the cast: his characters. Stand-ins are built here only until his <body>-poses.vox files are loaded instead.
     const cast = {};
     for (const [name, c] of Object.entries(lesson.stage.cast || {})) {
-      const fig = (opts.figures && opts.figures[name]) || (c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), false, c.poseCells, { bob: c.bob, ash: c.ash, walks: c.walks || tl.cues.some((q) => q[name]?.walk), lamp: c.halo !== "add", halo: (c.halo === "add" ? true : c.halo) ?? (isAngel(c) || undefined), angel: isAngel(c), glow, eyes: c.look?.eyes ?? "#0066ff", hair: c.look?.hair ?? "#255359", skin: c.look?.skin, crown: c.crown, up: c.pose === "hands-up" || tl.cues.some((q) => q[name] === "hands-up" || q[name]?.pose === "hands-up") }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name));
+      const fig = (opts.figures && opts.figures[name]) || (c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), false, c.poseCells, { bob: c.bob, ash: c.ash, tattoo: c.tattoo, walks: c.walks || tl.cues.some((q) => q[name]?.walk), lamp: c.halo !== "add", halo: (c.halo === "add" ? true : c.halo) ?? (isAngel(c) || undefined), angel: isAngel(c), glow, eyes: c.look?.eyes ?? "#0066ff", hair: c.look?.hair ?? "#255359", skin: c.look?.skin, crown: c.crown, up: c.pose === "hands-up" || tl.cues.some((q) => q[name] === "hands-up" || q[name]?.pose === "hands-up"), uses: usesOf(name, c) }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name));
       const mark = set.marks[c.mark];
       fig.group.position.set(...mark.pos);
       fig.group.rotation.y = mark.face ?? 0;
@@ -639,10 +815,26 @@
     }
     // people in an away scene (`stage.away.<name>.cast`): his characters there, on that scene's marks (`lie: true` lies down)
     for (const a of Object.values(away)) for (const [name, c] of Object.entries(a.spec.cast || {})) {
-      const fig = c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), c.lie, c.poseCells, { bob: c.bob, ash: c.ash, walks: c.walks || tl.cues.some((q) => q[name]?.walk), lamp: c.halo !== "add", halo: (c.halo === "add" ? true : c.halo) ?? (isAngel(c) || undefined), angel: isAngel(c), glow, eyes: c.look?.eyes ?? "#0066ff", hair: c.look?.hair ?? "#255359", skin: c.look?.skin, crown: c.crown, up: c.pose === "hands-up" || tl.cues.some((q) => q[name] === "hands-up" || q[name]?.pose === "hands-up") }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name);
+      const fig = c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), c.lie, c.poseCells, { bob: c.bob, ash: c.ash, tattoo: c.tattoo, walks: c.walks || tl.cues.some((q) => q[name]?.walk), lamp: c.halo !== "add", halo: (c.halo === "add" ? true : c.halo) ?? (isAngel(c) || undefined), angel: isAngel(c), glow, eyes: c.look?.eyes ?? "#0066ff", hair: c.look?.hair ?? "#255359", skin: c.look?.skin, crown: c.crown, up: c.pose === "hands-up" || tl.cues.some((q) => q[name] === "hands-up" || q[name]?.pose === "hands-up"), uses: usesOf(name, c) }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name);
       a.scene.add(fig.group); glowFigure(THREE, fig, c.glow, c.glowAmount);
       cast[name] = { ...fig, spec: c, home: c.mark, marks: a.set.marks, solids: a.set.solids, ground: a.set.ground, place: Object.keys(away).find((k) => away[k] === a) };
     }
+
+    // How far each person goes up to stand on the ground, not in it (footing). On with `footing: true` in a stage: Which Way, Lord? has it; the lessons get it once each kind of place has been looked at (scripts/feet-check.mjs lists what it changes).
+    const lands = new Map(), liftOf = (name, a, s) => {
+      const away_ = a.place ? away[a.place] : null, spec = away_ ? away_.spec : lesson.stage, sc = away_ ? away_.scene : scene;
+      if (tl.loop || (spec.footing ?? lesson.stage.footing) !== true || a.spec.lie || a.spec.rides || a.spec.footing === false || a.group.parent !== sc || /lying|asleep/.test(a.spec.figure || "") || /^(sit|lie)/.test(s.pose || "")) return 0;
+      let land = lands.get(sc); const x = s.pos[0], z = s.pos[2];
+      if (!land || x < land.area[0] + 0.4 || x > land.area[1] - 0.4 || z < land.area[2] + 0.4 || z > land.area[3] - 0.4) {
+        const M = a.marks, used = [], cues = [...tl.cues]; for (const b of Object.values(cast)) if (b.place === a.place) { if (M[b.spec.mark]) used.push(M[b.spec.mark].pos); }
+        for (const n of Object.keys(M)) if (cues.some((c) => Object.values(c).some((v) => v && v.walk === n))) used.push(M[n].pos);
+        used.push(s.pos); if (land) used.push([land.area[0], s.pos[1] ?? 0, land.area[2]], [land.area[1], s.pos[1] ?? 0, land.area[3]]);
+        const X = used.map((p) => p[0]), Y = used.map((p) => p[1] ?? 0), Z = used.map((p) => p[2]), people = new Set([...Object.values(cast), ...Object.values(props)].map((b) => b.group)); for (const h of Object.values((away_ ? away_.set : set).held || {})) if (h) people.add(h.group || h);
+        const area = [Math.min(...X) - 1.5, Math.max(...X) + 1.5, Math.min(...Z) - 1.5, Math.max(...Z) + 1.5, Math.min(...Y), Math.max(...Y)];
+        land = footing(THREE, sc, people, area); land.area = area; lands.set(sc, land);
+      }
+      return land(x, s.pos[1] ?? 0, z, a.spec.size > 1.3 ? 0.22 : 0.16);
+    };
 
     // Every candle gives light (his note, Dec 23: "the candles should always glow"): a soft warm glow on each small flame,
     // whoever made it: a set's flame box, a candle built of voxels, or the candle in a server's hand (`flames`, voxFigure).
@@ -757,7 +949,7 @@
       const a = cast[name];
       const M = a.marks;
       let pos = M[a.home].pos.slice(), face = M[a.home].face ?? 0, pose = a.spec.pose || "stand", prev = pose, poseAt = -9, walk = null;
-      let tilt = 0, tiltFrom = 0, tiltAt = -9, eyeLook = a.spec.eyes || (/-asleep$/.test(a.spec.figure || "") ? "closed" : "normal"), healAt = null, burnAt = null, madAt = null, sickLook = a.spec.sick || null, sickAt = -9, wellAt = null;
+      let tilt = 0, tiltFrom = 0, tiltAt = -9, eyeLook = a.spec.eyes || (/-asleep$/.test(a.spec.figure || "") ? "closed" : "normal"), healAt = null, burnAt = null, madAt = null, mouthLook = a.spec.mouth || null, sickLook = a.spec.sick || null, sickAt = -9, wellAt = null;
       let crownNow = a.spec.crown, crownFrom = a.spec.crown, crownAt = -99;
       let head = [0, 0], headFrom = [0, 0], headAt = -9;                 // `head:` on a cue: only the head moves (HEADS, or [tip, turn])
       for (const c of tl.cues) {
@@ -768,6 +960,7 @@
         if (v.pose) { prev = pose; pose = v.pose; poseAt = c.t; }
         if (v.tilt != null) { tiltFrom = tilt; tilt = v.tilt; tiltAt = c.t; }
         if (v.eyes != null) { if ((v.eyes === "angry") !== (eyeLook === "angry")) madAt = c.t; eyeLook = v.eyes; }                            // `eyes: sad` (a tear runs down), `eyes: closed` (asleep: the lids stay down), `eyes: angry` (tilted down to the middle, dark brows, a red face; his note, Dec 24), `eyes: normal`
+        if (v.mouth != null) mouthLook = v.mouth === "auto" ? null : v.mouth;   // `mouth: smile` (a name of MOUTHS), until `mouth: auto`: his feelings choose it again
         if (v.burned) burnAt = c.t;                                      // `burned: true`: his face turns red, until he is healed
         if (v.sick != null) { if (v.sick) { if (!sickLook || wellAt != null) sickAt = c.t; sickLook = v.sick; wellAt = null; } else if (wellAt == null) wellAt = c.t; }   // `sick: true` (or a look of SICK): he is sick, until `heal: true` or `sick: false`
         if (v.crown != null) { crownFrom = crownNow; crownNow = v.crown; crownAt = c.t; }   // `crown: off` (into his own hands), `on`, somebody's name (into their hands), a mark (laid there), `none` (away)
@@ -795,7 +988,7 @@
         }
       }
       const hk = smooth((t - headAt) / 0.5);
-      return { crown: a.crown ? [crownNow, crownFrom, t - crownAt] : null, pos, face, pose, prev, poseAt, walk, eyes: eyeLook, healAt, sick: sickLook ? [sickLook, smooth(clamp((t - sickAt) / 0.8)) * (wellAt == null ? 1 : 1 - smooth(clamp((t - wellAt) / 1.6)))] : null, red: burnAt == null ? (eyeLook === "angry" ? 0.62 * (madAt == null ? 1 : smooth(clamp((t - madAt) / 0.7))) : madAt == null ? 0 : 0.62 * (1 - smooth(clamp((t - madAt) / 0.7)))) : smooth(clamp((t - burnAt) / 0.8)) * (healAt >= burnAt && healAt != null ? 1 - smooth(clamp((t - healAt - 0.6) / 1.6)) : 1), tilt: lerp(tiltFrom, tilt, smooth((t - tiltAt) / 0.45)), head: [lerp(headFrom[0], head[0], hk), lerp(headFrom[1], head[1], hk)] };
+      return { crown: a.crown ? [crownNow, crownFrom, t - crownAt] : null, pos, face, pose, prev, poseAt, walk, mouth: mouthLook, eyes: eyeLook, healAt, sick: sickLook ? [sickLook, smooth(clamp((t - sickAt) / 0.8)) * (wellAt == null ? 1 : 1 - smooth(clamp((t - wellAt) / 1.6)))] : null, red: burnAt == null ? (eyeLook === "angry" ? 0.62 * (madAt == null ? 1 : smooth(clamp((t - madAt) / 0.7))) : madAt == null ? 0 : 0.62 * (1 - smooth(clamp((t - madAt) / 0.7)))) : smooth(clamp((t - burnAt) / 0.8)) * (healAt >= burnAt && healAt != null ? 1 - smooth(clamp((t - healAt - 0.6) / 1.6)) : 1), tilt: lerp(tiltFrom, tilt, smooth((t - tiltAt) / 0.45)), head: [lerp(headFrom[0], head[0], hk), lerp(headFrom[1], head[1], hk)] };
     }
 
     /** Everything that depends on t (and only on t). */
@@ -805,7 +998,8 @@
       for (const c of tl.cues) {
         if (c.t > t) break;
         if (c.camera) { camPrev = camCur; camCur = c; }
-        if (c.go) { st.place = c.go === "home" ? null : c.go; st.placeAt = c.t; }
+        if (c.go) { st.place = c.go === "home" ? null : c.go; st.placeAt = c.t; if (!c.sing) st.sing = null; }
+        if (c.sing) st.sing = c.sing === "none" ? null : { who: c.sing === true ? null : [].concat(c.sing), t: c.t };
         if (c.show) for (const n of [].concat(c.show)) { st.shown[n] = c.t; st.swap[n] = !!c.hide; }
         // People who leave shrink away, never just vanish (his note, Dec 23). At once only where nobody sees it: a cut, another
         // place, or a swap (`hide` and `show` in one cue: the same man in another body).
@@ -873,6 +1067,15 @@
       }
       // parts switched on (candles, dawn light…), each with its own fade
       for (const [key, part] of Object.entries(parts)) part.set(st.on[key] != null ? clamp((t - st.on[key]) / (part.fade ?? 0.5)) : 0, idle);
+      // who is talking, and how far his mouth is open now (only for `stage: { mouths: true }`)
+      let talker = null, talk = 0, singing = false;
+      if (lesson.stage.mouths) {
+        const sec = tl.sections.find((x) => t >= x.t0 && t < x.t1), sp = sec && !sec.recapOf && sec.speaks.find(([a, b]) => t >= a && t <= b);
+        if (sp) { talker = speaker(sp[2], st, sp[3]); talk = mouthOpen(sec.words, t); }
+        else if (sec && storyteller && cast[storyteller].group.visible && !st.place) { talker = storyteller; talk = mouthOpen(sec.words, t); }
+        singing = Object.values(props).some((p) => /song-notes/.test(p.spec.kit || "") && p.group.visible);
+      }
+      const choir = singers(st, t);
       // people: hidden ones pop in when shown (`instant: true`: a swap of bodies in one place, with no growing: a man whose cloak was just cut)
       for (const [name, a] of Object.entries(cast)) {
         const at = st.shown[name];
@@ -882,7 +1085,7 @@
         a.group.visible = vis > 0;
         const s = actorAt(name, t);
         if (tl.loop && set.direct) set.direct(name, s, tl, t, a);          // a party: the set says where everybody is and how they dance (kits/party-pray.js)
-        a.group.position.set(s.pos[0], s.pos[1] ?? 0, s.pos[2]);
+        a.group.position.set(s.pos[0], (s.pos[1] ?? 0) + (vis > 0 ? liftOf(name, a, s) : 0), s.pos[2]);
         a.group.rotation.order = "YXZ";
         a.group.rotation.y = s.face;
         a.group.rotation.x = s.tilt || 0;
@@ -913,10 +1116,23 @@
         if (a.eyes) a.eyes(s.eyes, idle);
         if (a.redden) a.redden(s.red);
         const ill = s.sick && a.sick ? a.sick(s.sick[1], s.sick[0], idle) : null;   // his face shows that he is sick; a shiver moves all of him a little
+        if (lesson.stage.mouths && a.mouth && a.group.visible) { const sings = choir ? choir.includes(name) : singing && !s.walk && s.pose !== "hands-back"; a.mouth(mouthOf(a, s, sings), name === talker ? talk : sings ? 1 + (Math.sin(idle * 5 + id) > 0) : 0); }
         if (ill?.shiver) a.group.position.x += ill.shiver;
         if (a.blink) { const every = 3.2 + (a.group.id % 7) * 0.3, p = (idle + a.group.id * 1.37) % every; a.blink(still || s.eyes === "closed" ? 0 : Math.max(ill?.lids ?? 0, p < 0.09 ? p / 0.09 : p < 0.2 ? 1 : p < 0.3 ? 1 - (p - 0.2) / 0.1 : 0)); }
         if (s.healAt != null || a.healing) (a.healing ??= healing(THREE, a, glow)).tick(s.healAt == null ? -1 : t - s.healAt);
         if (a.censer) (a.smoke ??= smoke(THREE, a)).tick(t);          // incense from his censer
+      }
+      if (choir || notes) {                                               // music notes over the people who sing
+        const seen = (choir || []).filter((n) => { if (!cast[n].group.visible) return false; const q = anchor(n).project(camera); return q.z < 1 && Math.abs(q.x) < 1 && Math.abs(q.y) < 1; }), spots = seen.map((n) => anchor(n));   // only over people in the picture
+        if (spots.length) {
+          const [lo, hi] = [0, 1, 2].reduce((m, i) => { const q = spots.map((v) => v.getComponent(i)); m[0].push(Math.min(...q)); m[1].push(Math.max(...q)); return m; }, [[], []]);
+          notes ??= songNotes(THREE, scene);
+          const home = cast[seen[0]].group.parent; if (notes.group.parent !== home) home.add(notes.group);   // each place is its own group
+          home.worldToLocal(notes.group.position.set((lo[0] + hi[0]) / 2, hi[1] + 0.2, (lo[2] + hi[2]) / 2));
+          // the row of notes runs along the picture, whichever way the camera looks
+          camera.getWorldPosition(tmpA); notes.group.rotation.y = Math.atan2(tmpA.x - (lo[0] + hi[0]) / 2, tmpA.z - (lo[2] + hi[2]) / 2);
+          notes.tick(idle, clamp(Math.hypot(hi[0] - lo[0], hi[2] - lo[2]) / 2 + 0.25, 0.45, 2.4), smooth((t - st.sing.t) / 0.4));
+        } else if (notes) notes.group.visible = false;
       }
       CLOCK.value = idle % 3600;
       // glows always face the camera
@@ -982,12 +1198,23 @@
       const [prop, part] = key.split(".");
       return props[prop] && props[prop].hits && props[prop].hits[part];
     }
+    /** The one who tells the lesson: whoever stands on the mark `host` (or `lectern-side`) at home (or `stage: { host: name }`, `host: false` for nobody). His
+     *  mouth moves for every word that isn't somebody else's, questions too (the owner's note, Dec 26, 2026). */
+    const storyteller = lesson.stage.host === false ? null : lesson.stage.host ?? Object.keys(cast).find((n) => !cast[n].place && /^(host|lectern-side)$/.test(cast[n].spec.mark)) ?? null;
     /** Who on stage now is the one talking: `who` is a name in voice.cast; the same person is `martha` at home and
      *  `martha-r` on the road. `as`: the name he goes by on stage, if it's another (voice.cast `on_stage`). */
     function speaker(who, st, as = who) {
       const here = (n) => (cast[n].place || null) === (st.place || null) && cast[n].group.visible;
       return Object.keys(cast).find((n) => n === as && here(n)) ?? Object.keys(cast).find((n) => (n.startsWith(`${as}-`) || n.endsWith(`-${as}`)) && here(n)) ?? null;
     }
+    /** Who sings now: `sing: [mom, dad]` on a cue (`sing: true`: everybody we see there), until the section ends, a `go:`, or `sing: none`. */
+    function singers(st, t) {
+      if (!st.sing) return null;
+      const sec = tl.sections.find((x) => st.sing.t >= x.t0 - 0.01 && st.sing.t < x.t1); if (sec && t >= sec.t1) return null;
+      return st.sing.who || Object.keys(cast).filter((n) => (cast[n].place || null) === (st.place || null) && cast[n].group.visible);
+    }
+    for (const c of tl.cues) for (const n of Array.isArray(c.sing) || (typeof c.sing === "string" && c.sing !== "none") ? [].concat(c.sing) : []) if (!cast[n]) throw new Error(`"sing" names "${n}", who is not in this lesson.`);
+    let notes = null;
     /** A point in the scene for the overlay: where to draw a label or a hint ring. */
     function anchor(key) {
       if (cast[key]) return cast[key].head.getWorldPosition(new THREE.Vector3());
@@ -1148,8 +1375,10 @@
    *  head as one piece (his pick on the hair and veil page, Dec 25: the ends stayed on the body while the head turned). A block belongs
    *  only when it has the color of the head right above it, so a sleeve held in front or a cape stays on the body. A gold hem right
    *  under a lock goes with it (the Virgin Mary's veil: his note, Dec 26). */
+  /** One number for a place (whole or half steps): much quicker to look up than "x,y,z" (building people was half of a slow start on his TV). */
+  const placeKey = (x, y, z) => ((x + 2048) * 8192 + (y + 2048) * 2) * 8192 + (z + 2048) * 2;
   function hanging(head, body, neck, big, eyeCells, skinCols) {
-    const low = (c) => String(c[3]).toLowerCase(), key = (x, y, z) => x + "," + y + "," + z, ex = eyeCells.map((c) => c[0]), cx = (Math.min(...ex) + Math.max(...ex)) / 2, front = Math.max(...eyeCells.map((c) => c[2]));
+    const low = (c) => String(c[3]).toLowerCase(), key = placeKey, ex = eyeCells.map((c) => c[0]), cx = (Math.min(...ex) + Math.max(...ex)) / 2, front = Math.max(...eyeCells.map((c) => c[2]));
     const no = new Set([...skinCols, low(eyeCells[0]), HALO]), hair = (c) => !no.has(low(c)) && !shineOf(c);
     const hem = (c) => low(c) === HALO, may = new Map(body.filter((c) => (hair(c) || hem(c)) && c[1] <= neck && c[1] > neck - 2 * big && ((c[2] > front - 0.1 && c[2] < front + 0.9 * big && Math.abs(c[0] - cx) > 1.6 * big && Math.abs(c[0] - cx) < 3.6 * big) || c[2] <= front - 2.9 * big)).map((c) => [key(c[0], c[1], c[2]), c]));
     const got = new Set(), todo = head.filter(hair);
@@ -1161,7 +1390,7 @@
     const topAll = Math.max(...cells.map((c) => c[1]));
     const eyeCells = cells.filter((c) => String(c[3]).toLowerCase() === e && c[1] > topAll - 7 * big);
     if (!eyeCells.length || eyeCells.length > 4 * big * big) return null;
-    const top = Math.max(...eyeCells.map((c) => c[1])) + 2 * big, neck = top - 3.5 * big, key = (c) => `${c[0]},${c[1]},${c[2]}`;
+    const top = Math.max(...eyeCells.map((c) => c[1])) + 2 * big, neck = top - 3.5 * big, key = (c) => placeKey(c[0], c[1], c[2]);
     // a beard hangs a row below the chin: it goes with the head (his note on Jesse), so it never stays behind on the shirt
     const h = String(hair || "").toLowerCase(), isBeard = (c) => oldBeard?.has(c) || (h && c[1] > neck - big && c[1] <= neck && String(c[3]).toLowerCase().slice(0, 7) === h);
     // An old man's white or gray beard is painted its own color, so the hair color misses it (Peter's stayed on his shirt
@@ -1176,11 +1405,10 @@
     // a corded head cloth is one piece: what falls on the shoulders and back goes with the head, never on its own
     // (the shepherd's hem wiggled loose from the rest; his note, Dec 21)
     const cloth = cordCloth(cells, big), isHem = (c) => cloth && c[1] <= neck && c[1] > neck - 3 * big && String(c[3]).toLowerCase().slice(0, 7) === cloth;
-    const above = new Map(cells.filter((c) => c[1] > neck || isBeard(c) || isHem(c)).map((c) => [key(c), c])), inHead = new Set(), todo = eyeCells.map(key).filter((k) => above.has(k));
+    const above = new Map(cells.filter((c) => c[1] > neck || isBeard(c) || isHem(c)).map((c) => [key(c), c])), inHead = new Set(), todo = eyeCells.filter((c) => above.has(key(c)));
     while (todo.length) {
-      const k = todo.pop(); if (inHead.has(k)) continue; inHead.add(k);
-      const [x, y, z] = k.split(",").map(Number);
-      for (const [dx, dy, dz] of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]) { const n = `${x + dx},${y + dy},${z + dz}`; if (above.has(n) && !inHead.has(n)) todo.push(n); }
+      const c = todo.pop(), k = key(c), [x, y, z] = c; if (inHead.has(k)) continue; inHead.add(k);
+      for (const [dx, dy, dz] of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]) { const n = placeKey(x + dx, y + dy, z + dz); if (above.has(n) && !inHead.has(n)) todo.push(above.get(n)); }
     }
     // A raised hand, or a staff, lily, candle or wing, that touches the hair is joined to the head too, but it stays with
     // the body: Jesus' blessing hand turned with his head on one idle frame and not on the other (his note, Dec 21). His
@@ -1190,10 +1418,10 @@
     const low = (c) => String(c[3]).toLowerCase(), at = new Map(cells.map((c) => [key(c), c])), cell = (k) => at.get(k);
     const ex = eyeCells.map((c) => c[0]), cx = (Math.min(...ex) + Math.max(...ex)) / 2, eyeLow = Math.min(...eyeCells.map((c) => c[1])), front = Math.max(...eyeCells.map((c) => c[2]));
     const beside = (c) => Math.abs(c[0] - cx) > 2.5 * big, outside = (c) => beside(c) || c[2] > front + 0.1;
-    const under = (c) => `${c[0]},${c[1] - 1},${c[2]}`;
+    const under = (c) => placeKey(c[0], c[1] - 1, c[2]);
     const skin = new Set(eyeCells.map((c) => cell(under(c))).filter((c) => c && c[2] > front - 0.1 && low(c) !== e && low(c) !== h).map(low));
     const own = new Set([h, "#ffd75e", ...[...inHead].map(cell).filter((c) => !outside(c) && c[2] > front - 3.5 * big && !skin.has(low(c))).map(low)]);
-    const around = (c) => { const r = []; for (let dx = -1; dx < 2; dx++) for (let dy = -1; dy < 2; dy++) for (let dz = -1; dz < 2; dz++) { const n = cell(`${c[0] + dx},${c[1] + dy},${c[2] + dz}`); if (n && n !== c && outside(n)) r.push(n); } return r; };
+    const around = (c) => { const r = []; for (let dx = -1; dx < 2; dx++) for (let dy = -1; dy < 2; dy++) for (let dz = -1; dz < 2; dz++) { const n = cell(placeKey(c[0] + dx, c[1] + dy, c[2] + dz)); if (n && n !== c && outside(n)) r.push(n); } return r; };
     const onBody = (c) => { let u = cell(under(c)); for (let i = 0; i < 2 * big && u && own.has(low(u)); i++) u = cell(under(u)); return (u && !inHead.has(key(u)) && !own.has(low(u))) || around(c).some((n) => skin.has(low(n)) && !inHead.has(key(n))); };
     const held = [...inHead].map(cell).filter((c) => outside(c) && (skin.has(low(c)) ? beside(c) || c[1] < eyeLow : !own.has(low(c)) && ((!beside(c) && c[1] < eyeLow && Math.abs(c[0] - cx) > 0.6 * big) || onBody(c))));
     while (held.length) { const c = held.pop(); if (inHead.delete(key(c))) held.push(...around(c).filter((n) => inHead.has(key(n)) && !own.has(low(n)))); }
@@ -1292,7 +1520,7 @@
    *  (0 on the scalp; 1 to 3 down a lock or the tail), n = the way out from the head, up = a scalp voxel with nothing
    *  on top (it may grow a little). A beard (hair right under skin) never moves. */
   function hairPlan(split, hairCol, big, eyeCol) {
-    let hc = String(hairCol || "").toLowerCase(); const low = (c) => String(c[3]).toLowerCase().slice(0, 7), key = (x, y, z) => `${x},${y},${z}`;
+    let hc = String(hairCol || "").toLowerCase(); const low = (c) => String(c[3]).toLowerCase().slice(0, 7), key = placeKey;
     // A veil, a head cloth or painted grey hair is not the look's hair color, so nothing on that head moved (Mary,
     // grandma, grandpa: his note, Dec 21, 2026). Then the cover is what the top of the head is made of, unless that
     // is skin (a bald head) or gold (a crown).
@@ -1335,7 +1563,7 @@
    *  its blocks, and hair that moves bends instead of coming apart (his notes, Dec 21, 2026). cells: [x, y, z, color].
    *  corners[i] = { x, y, z, of: the cells touching it }; at[v] = the corner of vertex v. */
   function skinOf(THREE, cells, V) {
-    const key = (x, y, z) => `${x},${y},${z}`, has = new Set(cells.map((c) => key(c[0], c[1], c[2]))), corners = [], byKey = new Map(), at = [], nor = [], color = [], index = [], col = new THREE.Color();
+    const key = placeKey, has = new Set(cells.map((c) => key(c[0], c[1], c[2]))), corners = [], byKey = new Map(), at = [], nor = [], color = [], index = [], col = new THREE.Color();
     const corner = (x, y, z) => { const k = key(x, y, z); if (!byKey.has(k)) { byKey.set(k, corners.length); corners.push({ x, y, z, of: [] }); } return byKey.get(k); };
     const FACES = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
     cells.forEach(([x, y, z, c], j) => {
@@ -1377,6 +1605,13 @@
    *  shine. The highest pair of eyes is his own; a baby in someone's arms, lying on his side, has one block over the other. */
   /** The cross of ashes: small squares across (x) and up (y) from the middle of the forehead; 1 dark, 0 smudged. */
   const ASH_V = 0.17, ASH = [[0, 2, 1], [0, 1, 1], [0, 0, 1], [0, -1, 1], [0, -2, 0], [-1, 1, 1], [1, 1, 1], [-2, 1, 0], [2, 1, 1], [1, 0, 0], [-1, -1, 0]];
+  /** The little cross of the Copts, in blue-black ink on the inside of the right wrist (his note, Dec 26, 2026): small squares from its middle. */
+  const INK_V = 0.15, INK = [[0, 0], [0, 1], [0, 2], [0, -1], [0, -2], [1, 0], [2, 0], [-1, 0], [-2, 0]];
+  /** The voxel it sits on: his rightmost skin (hands, never the feet row) with nothing in front; `body` is him without his head. */
+  function inkSpot(body, cells, skin, big = 1) {
+    const sk = String(skin).toLowerCase(), has = new Set(cells.map((c) => `${c[0]},${c[1]},${c[2]}`)), floor = Math.min(...body.map((c) => c[1])) + big - 1;
+    return body.filter((c) => String(c[3]).toLowerCase() === sk && c[1] > floor && !has.has(`${c[0]},${c[1]},${c[2] + 1}`)).sort((a, b) => a[0] - b[0] || b[2] - a[2] || a[1] - b[1])[0];
+  }
   function eyeShines(cells, eyes) {
     const e = String(eyes || "#2a1a10").toLowerCase(), has = new Set(cells.map((c) => `${c[0]},${c[1]},${c[2]}`)), out = [], blobs = [];
     const open = new Map(cells.filter((c) => String(c[3]).toLowerCase() === e && !has.has(`${c[0]},${c[1]},${c[2] + 1}`)).map((c) => [`${c[0]},${c[1]},${c[2]}`, c]));
@@ -1443,7 +1678,7 @@
     let haloGlowAdded = false;
     // His eyes get a white shine and a lid that blinks (his picks on the eye page, Dec 20): flat pieces smaller than a
     // voxel, just in front of the eye, riding on the head. Flat planes with a depth nudge, so no edge shows and nothing flickers.
-    const lids = [], eyeList = [], faceSpots = [], plane = new THREE.PlaneGeometry(1, 1), eyeCol = String(opts.eyes || "").toLowerCase();
+    const lids = [], eyeList = [], faceSpots = [], mouthSpots = [], plane = new THREE.PlaneGeometry(1, 1), eyeCol = String(opts.eyes || "").toLowerCase();
     const flatMat = (c, n, basic) => new THREE[basic ? "MeshBasicMaterial" : "MeshLambertMaterial"]({ color: c, polygonOffset: true, polygonOffsetFactor: -2 * n, polygonOffsetUnits: -2 * n });
     /** He lies on his back: two eyes with nothing above them and his forehead (or chin) in front of them. */
     function facesUp(cells) {
@@ -1469,7 +1704,7 @@
         const zf = baby[0][2], bx = baby[0][0], hairCol = String(opts.hair || "").toLowerCase().slice(0, 7), hairOn = (s) => cells.filter((c) => c[2] === zf && low(c).slice(0, 7) === hairCol && Math.sign(c[0] - bx) === s).length;
         const up = hairOn(1) >= hairOn(-1) ? 1 : -1, turned = (c) => [-up * c[1], up * c[0], ...c.slice(2)], g = new THREE.Group(); g.rotation.z = -up * Math.PI / 2; mesh.add(g);   // his own up is toward his hair
         const all = split ? split.body : cells;
-        eyeFace(cells.map(turned), baby.map(turned), { host: g, oy: 0, oz: 0, inst: mesh, list: all.map(turned), big: 1 });
+        eyeFace(cells.map(turned), baby.map(turned), { host: g, oy: 0, oz: 0, inst: mesh, list: all.map(turned), big: 1, baby: true });
         ec = ec.filter((c) => c[1] >= topEye - 1.5 * big && !has.has(`${c[0]},${c[1]},${c[2] + 1}`));     // hers: only the ones that show
       }
       if (!ec.length || ec.length > 4 * big * big) return;
@@ -1482,7 +1717,7 @@
       if (e.length !== 2 || e[0][0] !== e[1][0] || Math.abs(e[0][1] - e[1][1]) !== 2) return [];
       return cells.some((c) => c[2] === zf && c[0] === e[0][0] && c[1] === (e[0][1] + e[1][1]) / 2) ? e : [];
     }
-    function eyeFace(cells, ec, { host, oy, oz, inst, list, big, flat }) {
+    function eyeFace(cells, ec, { host, oy, oz, inst, list, big, flat, baby }) {
       const low = (c) => String(c[3]).toLowerCase();
       const zf = Math.max(...ec.map((c) => c[2])), front = ec.filter((c) => c[2] === zf).sort((a, b) => a[0] - b[0]), groups = [];
       for (const c of front) { const g = groups[groups.length - 1]; if (g && c[0] - g[g.length - 1][0] <= 1) g.push(c); else groups.push([c]); }
@@ -1514,6 +1749,9 @@
         const skin = near ? low(near) : null, idx = skin ? list.flatMap((c, j) => (low(c) === skin && Math.abs(c[0] - xmid) <= 3.6 * big && c[1] - ymid <= 4 * big && c[1] - ymid >= (flat ? -2.2 : -4) * big && c[2] >= zf - 5 * big ? [j] : [])) : [];
         const over = cells.filter((c) => Math.abs(c[0] - xmid) <= 2 * big && c[1] > ymid), side = (g) => g.reduce((a, c) => a + c[0], 0) / g.length;
         faceSpots.push({ host, inst, idx, skin, x: xmid, y: ymid - oy, z: zf + 0.5 - oz, big, eyes: groups.map(side), top: (over.length ? Math.max(...over.map((c) => c[1])) : ymid + 2 * big) + 0.5 - oy, flat: !!flat });
+        // where his mouth goes (`stage.mouths`): the block under and between his eyes, or his beard in front of it
+        const chin = cells.filter((c) => Math.abs(c[0] - xmid) <= 0.5 * big && Math.abs(c[1] - ymid + big) <= 0.5 * big && c[2] >= zf - big && c[2] <= zf + 1.5 * big).sort((a, b) => b[2] - a[2])[0];
+        if (chin) mouthSpots.push({ host, x: xmid, y: ymid - big - oy, z: chin[2] + 0.5 - oz, big, on: chin[3], skin: near ? near[3] : chin[3], baby: !!baby });
       }
       // Ash Wednesday (`ash: true` on a cast entry): a small smudged cross of ashes on the forehead, over the eyes, riding on the head
       if (opts.ash) for (const [x, y, k] of ASH) { const m = new THREE.Mesh(plane, flatMat(k ? "#3c3734" : "#5a504a", 2)); m.scale.set(ASH_V * big * V, ASH_V * big * V, 1); m.position.set((xmid + x * ASH_V * big) * V, (ymid + (1 + y * ASH_V) * big - oy) * V, (zf + 0.5 - oz) * V + 0.02 * V); m.userData.ignoreBounds = true; host.add(m); }
@@ -1524,9 +1762,10 @@
         // asleep: the block itself is the lid (the lid's color all the way round), so no dark edge shows from the side
         const mad = mode === "angry", sadNow = mode === "sad" || mad, shut = mode === "closed";   // the angry eye is the sad one tilted the other way, under a brow, with no tear
         if (sadNow) e.sad.rotation.z = mad ? e.tilt : -e.tilt; e.brow.visible = mad;
-        if (!!e.shut !== shut) { e.shut = shut; e.shine.visible = !shut; if (e.mode === sadNow) { shut ? col.set(e.skin).multiplyScalar(0.86) : col.set(e.dark); for (const j of e.idx) e.mesh.setColorAt(j, col); if (e.mesh.instanceColor) e.mesh.instanceColor.needsUpdate = true; } }
+        if (!!e.shut !== shut) { e.shut = shut; illNow = -1; e.shine.visible = !shut; if (e.mode === sadNow) { shut ? col.set(e.skin).multiplyScalar(0.86) : col.set(e.dark); for (const j of e.idx) e.mesh.setColorAt(j, col); if (e.mesh.instanceColor) e.mesh.instanceColor.needsUpdate = true; } }
         if (e.mode !== sadNow) {
-          e.mode = sadNow; col.set(sadNow || shut ? e.skin : e.dark); if (shut) col.multiplyScalar(0.86);
+          e.mode = sadNow; illNow = -1;   // the blocks behind the eyes were just painted his own skin: a sick face paints them again (Dec 26)
+          col.set(sadNow || shut ? e.skin : e.dark); if (shut) col.multiplyScalar(0.86);
           for (const j of e.idx) e.mesh.setColorAt(j, col);
           if (e.mesh.instanceColor) e.mesh.instanceColor.needsUpdate = true;
           e.sad.visible = sadNow;
@@ -1544,7 +1783,7 @@
       if (k <= 0 && !redNow) return;
       redNow = k > 0 ? k : 0; now.copy(own).lerp(RED, 0.72 * redNow);
       for (const f of faces) { for (const j of f.idx) f.mesh.setColorAt(j, now); f.mesh.instanceColor.needsUpdate = true; }
-      for (const e of eyeList) if (e.mode) { for (const j of e.idx) e.mesh.setColorAt(j, now); e.mesh.instanceColor.needsUpdate = true; }
+      for (const e of eyeList) if (e.mode || e.shut) { col.copy(now); if (e.shut) col.multiplyScalar(0.86); for (const j of e.idx) e.mesh.setColorAt(j, col); e.mesh.instanceColor.needsUpdate = true; }
       for (const l of lids) l.material.color.copy(now).multiplyScalar(0.86);
     }
     // Somebody is sick (his note on Guadalupe, Dec 26, 2026: "so its obvious when people are sick"): SICK's look on every frame's face,
@@ -1572,6 +1811,28 @@
       }
       const burst = (t % 2.8) < 1.3 ? Math.sin(((t % 2.8) / 1.3) * Math.PI) : 0;
       return { lids: L.sleepy ? 0.42 * k : 0, shiver: L.shiver ? Math.sin(t * 46) * 0.011 * burst * k : 0 };
+    }
+    /** His mouth (his picks, Dec 26, 2026: small blocks, there when he is quiet, too). look: a name of MOUTHS; k: 0 quiet, 1 a
+     *  little open, 2 wide open. Only lessons with `stage: { mouths: true }` call it; nothing is made before the first call. */
+    function mouth(look, k) {
+      const L = MOUTHS[look] || MOUTHS.straight;
+      for (const q of mouthSpots) {
+        const M = q.baby ? MOUTHS.smile : L, n = q.baby ? 0 : k, u = MOUTH_V * (M.size ? M.size[n] : 1) * q.big * V;
+        if (!q.mesh) {
+          q.mesh = new THREE.Mesh(mouthGeo(THREE, M.rows[n]), flatMat(MOUTH_IN, 2)); q.mesh.userData.ignoreBounds = true; q.mesh.position.set(q.x * V, q.y * V, (q.z + 0.02) * V); q.host.add(q.mesh);
+          const beard = new THREE.Color(q.on), skin = new THREE.Color(q.skin), dark = beard.r + beard.g + beard.b < 0.55 * (skin.r + skin.g + skin.b);   // over a dark beard his lips are the lighter thing
+          const deep = skin.r * 0.3 + skin.g * 0.59 + skin.b * 0.11 < 0.42;
+          // one color, quiet or talking (his note, Dec 26: "always be black", like the eyes): on brown skin nearly black; over a dark beard, where black can't be seen, his skin's
+          q.lips = dark ? skin.lerp(new THREE.Color(MOUTH_IN), 0.35) : deep ? new THREE.Color("#120303") : skin.lerp(new THREE.Color(MOUTH_IN), 0.78); q.in = dark || deep ? q.lips : new THREE.Color(MOUTH_IN);
+        }
+        q.mesh.geometry = mouthGeo(THREE, M.rows[n]); q.mesh.scale.set(u, u, 1);
+        if (n || M.open) q.mesh.material.color.copy(q.in); else q.mesh.material.color.copy(q.lips);
+      }
+      for (const e of eyeList) if (!!e.worry !== !!L.worry) {   // worried: the brows lifted in the middle
+        e.worry = !!L.worry; const w = e.worry; e.brow.rotation.z = w ? -e.tilt : Math.sign(e.tilt) * 0.4;
+        e.brow.scale.set((w ? 1.05 : 1.25) * e.w * V, (w ? 0.2 : 0.26) * e.h * V, 1); e.brow.position.y = (e.y0 + (w ? 1.28 : 1.02) * e.h) * V;
+      }
+      if (L.worry) for (const e of eyeList) e.brow.visible = true;
     }
     /** Blink: k 0 (open) to 1 (shut); the lid comes down from the top of the eye and covers the shine. */
     function blink(k) { for (const e of eyeList) if (e.big) { e.wide.visible = k < 0.3; e.shine.visible = k < 0.3; } for (const e of eyeList) if (e.mode) e.sad.visible = k < 0.5; for (const l of lids) { const u = l.userData; l.visible = k > 0.02; if (l.visible) { l.scale.set(u.w, u.h * k, 1); l.position.y = u.top - u.h * k / 2; } } }
@@ -1611,15 +1872,15 @@
         if (hair.length) {
           // the hair is one skin over head and body: a corner that touches his face or hat stays on it, one below the head
           // follows its turn less and less, so nothing tears between the two
-          const k = skinOf(THREE, hair.map((h) => [h.x, h.y, h.z, (h.head ? split.head : torso)[h.j][3]]), V), sk = new THREE.Mesh(k.geo, opts.angel ? angelMat(THREE) : new THREE.MeshLambertMaterial({ color: 0xffffff }));
+          const k = skinOf(THREE, hair.map((h) => [h.x, h.y, h.z, (h.head ? split.head : torso)[h.j][3]]), V), sk = new THREE.Mesh(k.geo, opts.angel ? angelMat(THREE) : lightVeil(THREE, k.geo) || new THREE.MeshLambertMaterial({ color: 0xffffff }));
           sk.material.vertexColors = true; sk.castShadow = true; sk.receiveShadow = true; sk.frustumCulled = false; mesh.add(sk);
           if (opts.angel) { const d = new THREE.Mesh(k.geo, new THREE.MeshBasicMaterial({ colorWrite: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 4 })); d.frustumCulled = false; d.renderOrder = 1; d.userData.ignoreBounds = true; sk.add(d); }
-          const mineHead = new Set(hair.filter((h) => h.head).map((h) => h.j)), pins = new Set(), near = (c, f) => { for (const a of [-0.5, 0.5]) for (const b of [-0.5, 0.5]) for (const d of [-0.5, 0.5]) f(`${c[0] + a},${c[1] + b},${c[2] + d}`); };
+          const mineHead = new Set(hair.filter((h) => h.head).map((h) => h.j)), pins = new Set(), near = (c, f) => { for (const a of [-0.5, 0.5]) for (const b of [-0.5, 0.5]) for (const d of [-0.5, 0.5]) f(placeKey(c[0] + a, c[1] + b, c[2] + d)); };
           split.head.forEach((c, j) => { if (!mineHead.has(j)) near(c, (q) => pins.add(q)); });
           const low = Math.min(...split.head.map((c) => c[1])) - 0.5;
           for (const c of k.corners) {
             const under = c.of.filter((j) => hair[j].y < c.y), drop = (low - c.y) / big;
-            c.pin = pins.has(`${c.x},${c.y},${c.z}`); c.top = under.filter((j) => hair[j].up).length / Math.max(1, c.of.length);
+            c.pin = pins.has(placeKey(c.x, c.y, c.z)); c.top = under.filter((j) => hair[j].up).length / Math.max(1, c.of.length);
             c.w = c.of.some((j) => hair[j].head) || drop <= 0 ? 1 : drop <= 1 ? 0.45 : drop <= 2 ? 0.12 : 0; c.d = [0, 0, 0]; c.q = [0, 0, 0];
           }
           for (const h of hair) { const M = h.head ? split.mesh : mesh, y = h.head ? h.y - split.neck : h.y, z = h.head ? h.z - split.mid : h.z; h.hide = () => M.setMatrixAt(h.j, m4.makeScale(0, 0, 0).setPosition(h.x * V, y * V, z * V)); h.d = [0, 0, 0]; }
@@ -1629,6 +1890,11 @@
         mesh.userData.chest = torso.map((c, j) => [j, c]).filter(([j, c]) => c[1] > split.neck - 2 * big && !mine.has(j));
       }
       if (!lie) eyeParts(drawCells, split, mesh);
+      // `tattoo: true` on a cast entry: the cross on his right hand, on the side we see, in every pose (joined hands: on their right half)
+      if (!lie && opts.tattoo && opts.skin) {
+        const big = tall > 12 ? 2 : 1, h = inkSpot(torso, drawCells, opts.skin, big);
+        if (h) for (const [x, y] of INK) { const m = new THREE.Mesh(plane, flatMat("#1f3a4a", 2)), o = (big - 1) / 2; m.scale.set(INK_V * big * V, INK_V * big * V, 1); m.position.set((h[0] + o + x * INK_V * big) * V, (h[1] + o + y * INK_V * big) * V, (h[2] + 0.5) * V + 0.02 * V); m.userData.ignoreBounds = true; mesh.add(m); }
+      }
       if (!lie) mesh.userData.bob = bobInfo(drawCells, opts.eyes);
       const on = new Map(drawCells.map((c) => [`${c[0]},${c[1]},${c[2]}`, String(c[3]).toLowerCase()])), wick = drawCells.filter((c) => /^#ff(6666|8c00)$/i.test(c[3]) && on.get(`${c[0]},${c[1] - 1},${c[2]}`) === "#ffff33" && !on.has(`${c[0]},${c[1] + 1},${c[2]}`));
       if (wick.length) mesh.userData.flames = wick.map((c) => [c[0] * V, c[1] * V, c[2] * V]);   // the candle in his hand (server-candle): it glows
@@ -1661,11 +1927,12 @@
       return mesh;
     };
     const meshes = frames.map(build);
-    const extra = {};
+    const extra = {}, does = (...ids) => !opts.uses || ids.some((id) => opts.uses.has(id));   // opts.uses: the poses to build (null: every one)
     let sheetIds = SHEET;
     for (const [k, list] of Object.entries(poses || {})) {
       const fr = (Array.isArray(list?.[0]?.[0]) ? list : [list]).filter((f) => f?.length);
-      if (k === "sheet") { const { L, ids } = sheetFrames(list, opts.eyes); extra.sheet = L.map((f) => (f?.length ? build(f, 1) : null)); sheetIds = ids; continue; }   // frame numbers matter here
+      if (k === "sheet") { const { L, ids } = sheetFrames(list, opts.eyes); const on = new Set([0, ...Object.keys(ids).filter((id) => id === "stand" || id === "walk" || does(id)).flatMap((id) => ids[id])]); extra.sheet = L.map((f, i) => (f?.length && on.has(i) ? build(f, 1) : null)); sheetIds = ids; continue; }   // frame numbers matter here
+      if ((k === "kneel" && !does("kneel", "pray")) || (k === "bless" && !does("bless", "pour"))) continue;
       if (fr.length === 1 && k !== "walk" && !lie) { const f = bobOf(fr[0], opts.eyes, grownUp(frames[0], opts.eyes)); if (f) fr.push(f); }
       if (fr.length) extra[k] = fr.map((f) => build(f, 1));
     }
@@ -1678,7 +1945,7 @@
     // posed person still bobs (he kept his bob, Dec 21), a child too
     const made = {}, carry = {}, bySheet = poses?.sheet?.[0]?.length, standCells = bySheet ? poses.sheet[0] : frames[0], idleCells = bySheet ? poses.sheet[1] : frames[1];
     if (!lie) for (const id of Object.keys(MADE)) {
-      if (id === "hands-up" && !opts.crown && !opts.up) continue;
+      if (id === "hands-up" ? !opts.crown && !opts.up : !does(id)) continue;
       let f = madeFrame(standCells, id, opts.eyes); let beard = (!f && BEARDED[id]) || null;
       if (beard) f = madeFrame(standCells, id, opts.eyes, null, beard);
       if (!f && beard && id === "hands-up") f = madeFrame(standCells, id, opts.eyes, null, (beard = UP_FRONT));   // long hair at both shoulders: up in front of it
@@ -1746,14 +2013,16 @@
       const f = walk && set === extra.walk ? Math.floor(walk.phase / Math.PI) % set.length
         : set === extra.bless ? Math.floor(idle / 0.28) % set.length
         : walk ? 0 : Math.floor(idle / 0.6) % set.length;
-      show(set[f]);
+      show(set[f]); if (cur.userData.hand) handSpot.position.set(...cur.userData.hand);      // a figure with no pose sheet holds things too (the kneeling man's ring)
       if (!lie) body.position.y = walk && set !== extra.walk ? Math.abs(Math.sin(walk.phase)) * V * 0.8 : 0;
     }
     // incense: the middle of where his censer swings, in the body's own space (one steady column, not one per swing)
     const cens = meshes.map((m) => m.userData.censer).filter(Boolean);
     const censer = cens.length ? new THREE.Vector3(...[0, 1, 2].map((k) => cens.reduce((a, c) => a + c[k], 0) / cens.length)) : null;
     /** Turn only the head: rx tips it (minus looks up, plus bows), ry turns it (plus is to his own left). */
-    function setHead(rx, ry) { for (const m of all) { const p = m.userData.headPivot; if (p) { p.rotation.set(rx, ry, headLean); p.position.y = p.userData.y + rise - dip * DIP * V + (rx > 0 ? Math.sin(rx) * p.userData.lift : 0); p.position.z = p.userData.z + beardRoom(p.userData, ry); } } const h = cur.userData.halo; if (h && cur.userData.headPivot) h.position.y = (h.userData.y0 ??= h.position.y) - dip * DIP * V; drape(cur); }
+    function setHead(rx, ry) { for (const m of all) { const p = m.userData.headPivot; if (p) { p.rotation.set(rx, ry, headLean); p.position.y = p.userData.y + rise - dip * DIP * V + (rx > 0 ? Math.sin(rx) * p.userData.lift : 0); p.position.z = p.userData.z + beardRoom(p.userData, ry) + bowRoom(p.userData, rx); } } const h = cur.userData.halo; if (h && cur.userData.headPivot) h.position.y = (h.userData.y0 ??= h.position.y) - dip * DIP * V; drape(cur); }
+    /** A bowed chin swings back into the robe, which then showed through the face (his note on Rafqa, Dec 26): the head comes forward by just that much. */
+    function bowRoom({ lift, V: v }, rx) { return rx > 0 ? lift * (1 - Math.cos(rx)) + Math.min(1, rx / 0.15) * 0.14 * v : 0; }
     /** A turned beard swings its far corner back into the shirt, which then showed through it (his note, Dec 21): the head comes forward just enough. */
     function beardRoom({ lift, wide, V: v }, ry) {
       if (!wide) return 0;
@@ -1831,7 +2100,7 @@
         group.updateMatrixWorld(true); p.localToWorld(pos.copy(tuft.position)); p.getWorldQuaternion(quat); return true;
       } };
     }
-    return { crown, group, pose, head, setHead, life, redden: opts.skin ? redden : null, sick: faceSpots.length ? sick : null, made: Object.keys(made), blink: lids.length ? blink : null, eyes: eyeList.length ? eyes : null, hand: handSpot, wear, standIn: false, label: name, censer, V };
+    return { crown, group, pose, head, setHead, life, redden: opts.skin ? redden : null, sick: faceSpots.length ? sick : null, made: Object.keys(made), blink: lids.length ? blink : null, eyes: eyeList.length ? eyes : null, mouth: mouthSpots.length ? mouth : null, hand: handSpot, wear, standIn: false, label: name, censer, V };
   }
 
   // Incense smoke (like the Candle Rack game's): soft gray-white puffs rise from a censer, spread and fade. Worked out from
@@ -1882,6 +2151,25 @@
         gl_FragColor = vec4(c, 0.96);
       }` });
 
+  /** Music notes that float up over people who sing (his note, Dec 26, 2026: "show music notes when they sing"), for `sing:` on a cue. */
+  const NOTE = [["....#..", "....##.", "....#.#", "....#.#", "....#..", "....#..", ".####..", "#####..", ".###..."], ["..######.", "..######.", "..#....#.", "..#....#.", "..#....#.", ".##...##.", "###..###.", "##...##.."]];
+  function songNotes(THREE, scene) {
+    const group = new THREE.Group(), N = ["#e8485a", "#f0b830", "#4a9ad8", "#5ab85a", "#b06ad0", "#f08a3a", "#ffffff"].map((c, i) => {
+      const g = new THREE.Group(), v = new Vox(); NOTE[i & 1].forEach((r, j) => [...r].forEach((b, x) => { if (b === "#") { v.set(x, 9 - j, 0, c); v.set(x, 9 - j, 1, c); } }));
+      const m = v.mesh(THREE, 0.034, { shadow: false, mat: { emissive: new THREE.Color(c).multiplyScalar(0.4) } }); m.position.set(-0.12, -0.16, 0); m.userData.ignoreBounds = g.userData.ignoreBounds = true; m.castShadow = m.receiveShadow = false; g.add(m); group.add(g); return g;
+    });
+    scene.add(group);
+    const mod = (a, n) => ((a % n) + n) % n;
+    return { group, tick(idle, w, k) {
+      group.visible = k > 0;
+      const few = w < 0.8 ? 4 : N.length;                                 // one or two people: four notes are plenty
+      N.forEach((g, i) => {
+        const u = mod(idle * 0.2 + i / few, 1); g.visible = i < few;
+        g.position.set(-w + (mod(i * 3, few) / (few - 1)) * 2 * w + Math.sin(idle * 1.3 + i * 2) * 0.1, u * 1.05, Math.sin(i * 2.3) * 0.12);
+        g.rotation.z = Math.sin(idle * 1.8 + i) * 0.22; g.scale.setScalar(Math.max(0.01, k * Math.min(1, u * 6, (1 - u) * 6)));
+      });
+    } };
+  }
   /** Somebody is healed (his ask, Dec 23, 2026: "we need a healing fx"): `mother: { heal: true }` on a cue. Small gold and white
    *  blocks of light rise around the person in a slow spiral, a warm glow comes up behind, and the person shines softly for a
    *  moment; after HEAL_FOR seconds nothing is left. It fits anybody (grown-up, child, lying down): it is measured from the figure.
@@ -2706,5 +2994,5 @@
     c.restore();
   }
 
-  root.LessonCore = { compile, buildStage, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, furnish, critters, animal, walkWay, walkAlong, onlyBobs, bobInfo, splitHead, voxFigure, eyeShines, ASH, ASH_V, haloLight, hasHalo, HALO, METALS, shineMetal, SICK, healing };
+  root.LessonCore = { compile, buildStage, pace, onTv, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, furnish, critters, animal, walkWay, walkAlong, onlyBobs, bobInfo, splitHead, voxFigure, eyeShines, ASH, ASH_V, INK, INK_V, inkSpot, madeFrame, UP_FRONT, haloLight, hasHalo, HALO, METALS, shineMetal, SICK, healing };
 })(typeof window !== "undefined" ? window : globalThis);

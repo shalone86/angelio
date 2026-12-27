@@ -1433,130 +1433,6 @@
    ],
    "dur": 13.59
   },
-  "moses": {
-   "text": "Who led God's people out of Egypt? Moses, Adam, or David?",
-   "key": "qwen:storyteller|0.9|Who led God's people out of Egypt? Moses, Adam, or David?",
-   "words": [
-    [
-     0.929,
-     1.078,
-     "Who"
-    ],
-    [
-     1.087,
-     1.293,
-     "led"
-    ],
-    [
-     1.307,
-     1.57,
-     "God's"
-    ],
-    [
-     1.587,
-     1.908,
-     "people"
-    ],
-    [
-     1.928,
-     2.134,
-     "out"
-    ],
-    [
-     2.147,
-     2.296,
-     "of"
-    ],
-    [
-     2.306,
-     2.684,
-     "Egypt?"
-    ],
-    [
-     3.448,
-     4.042,
-     "Moses,"
-    ],
-    [
-     4.08,
-     4.495,
-     "Adam,"
-    ],
-    [
-     4.521,
-     4.755,
-     "or"
-    ],
-    [
-     4.77,
-     5.365,
-     "David?"
-    ]
-   ],
-   "dur": 5.608
-  },
-  "moses-recap": {
-   "text": "Who led God's people out of Egypt? Moses, Adam, or David?",
-   "key": "qwen:storyteller|0.9|Who led God's people out of Egypt? Moses, Adam, or David?",
-   "words": [
-    [
-     0.929,
-     1.078,
-     "Who"
-    ],
-    [
-     1.087,
-     1.293,
-     "led"
-    ],
-    [
-     1.307,
-     1.57,
-     "God's"
-    ],
-    [
-     1.587,
-     1.908,
-     "people"
-    ],
-    [
-     1.928,
-     2.134,
-     "out"
-    ],
-    [
-     2.147,
-     2.296,
-     "of"
-    ],
-    [
-     2.306,
-     2.684,
-     "Egypt?"
-    ],
-    [
-     3.448,
-     4.042,
-     "Moses,"
-    ],
-    [
-     4.08,
-     4.495,
-     "Adam,"
-    ],
-    [
-     4.521,
-     4.755,
-     "or"
-    ],
-    [
-     4.77,
-     5.365,
-     "David?"
-    ]
-   ],
-   "dur": 5.608
-  },
   "lead-4": {
    "text": "Moses! Later, God chose a shepherd boy named David to be the king. And God sent prophets to speak for him. The Catechism says",
    "key": "qwen:storyteller|0.9|Moses! Later, God chose a shepherd boy named David to be the king. And God sent prophets to speak for him. The Catechism says",
@@ -2008,159 +1884,112 @@
    ],
    "dur": 20.594
   },
-  "town": {
-   "text": "Where did the prophets say the Savior would be born? Bethlehem, Egypt, or Rome?",
-   "key": "qwen:storyteller|0.9|Where did the prophets say the Savior would be born? Bethlehem, Egypt, or Rome?",
+  "lead-5": {
+   "text": "Bethlehem! And at last, the Virgin Mary had a baby, and the angel gave him a name. The Catechism says",
+   "key": "qwen:storyteller|0.9|Bethlehem! And at last, the Virgin Mary had a baby, and the angel gave him a name. The Catechism says",
    "words": [
     [
-     0.885,
-     1.087,
-     "Where"
-    ],
-    [
-     1.1,
-     1.303,
-     "did"
-    ],
-    [
-     1.316,
-     1.462,
-     "the"
-    ],
-    [
-     1.471,
-     1.899,
-     "prophets"
-    ],
-    [
-     1.926,
-     2.128,
-     "say"
-    ],
-    [
-     2.141,
-     2.288,
-     "the"
-    ],
-    [
-     2.297,
-     2.668,
-     "Savior"
+     0.821,
+     1.413,
+     "Bethlehem!"
     ],
     [
      2.692,
-     2.894,
-     "would"
+     2.927,
+     "And"
     ],
     [
-     2.907,
-     3.053,
-     "be"
+     2.942,
+     3.112,
+     "at"
     ],
     [
-     3.063,
-     3.321,
-     "born?"
+     3.123,
+     3.423,
+     "last,"
     ],
     [
-     4.243,
-     4.875,
-     "Bethlehem,"
-    ],
-    [
-     5.221,
-     5.693,
-     "Egypt,"
-    ],
-    [
-     5.884,
-     6.066,
-     "or"
-    ],
-    [
-     6.078,
-     6.401,
-     "Rome?"
-    ]
-   ],
-   "dur": 6.475
-  },
-  "town-recap": {
-   "text": "Where did the prophets say the Savior would be born? Bethlehem, Egypt, or Rome?",
-   "key": "qwen:storyteller|0.9|Where did the prophets say the Savior would be born? Bethlehem, Egypt, or Rome?",
-   "words": [
-    [
-     0.885,
-     1.087,
-     "Where"
-    ],
-    [
-     1.1,
-     1.303,
-     "did"
-    ],
-    [
-     1.316,
-     1.462,
+     3.727,
+     3.867,
      "the"
     ],
     [
-     1.471,
-     1.899,
-     "prophets"
+     3.876,
+     4.233,
+     "Virgin"
     ],
     [
-     1.926,
-     2.128,
-     "say"
+     4.255,
+     4.504,
+     "Mary"
     ],
     [
-     2.141,
-     2.288,
+     4.52,
+     4.714,
+     "had"
+    ],
+    [
+     4.727,
+     4.867,
+     "a"
+    ],
+    [
+     4.876,
+     5.178,
+     "baby,"
+    ],
+    [
+     5.582,
+     5.748,
+     "and"
+    ],
+    [
+     5.759,
+     5.88,
      "the"
     ],
     [
-     2.297,
-     2.668,
-     "Savior"
+     5.887,
+     6.239,
+     "angel"
     ],
     [
-     2.692,
-     2.894,
-     "would"
+     6.262,
+     6.475,
+     "gave"
     ],
     [
-     2.907,
-     3.053,
-     "be"
+     6.489,
+     6.655,
+     "him"
     ],
     [
-     3.063,
-     3.321,
-     "born?"
+     6.666,
+     6.787,
+     "a"
     ],
     [
-     4.243,
-     4.875,
-     "Bethlehem,"
+     6.794,
+     7.007,
+     "name."
     ],
     [
-     5.221,
-     5.693,
-     "Egypt,"
+     8.222,
+     8.385,
+     "The"
     ],
     [
-     5.884,
-     6.066,
-     "or"
+     8.395,
+     9.059,
+     "Catechism"
     ],
     [
-     6.078,
-     6.401,
-     "Rome?"
+     9.101,
+     9.326,
+     "says"
     ]
    ],
-   "dur": 6.475
+   "dur": 9.77
   },
   "quote-5": {
    "text": "Jesus means in Hebrew: God saves.",
@@ -2936,112 +2765,283 @@
    ],
    "dur": 8.306
   },
-  "lead-5": {
-   "text": "Bethlehem! And at last, the Virgin Mary had a baby, and the angel gave him a name. The Catechism says",
-   "key": "qwen:storyteller|0.9|Bethlehem! And at last, the Virgin Mary had a baby, and the angel gave him a name. The Catechism says",
+  "moses": {
+   "text": "Who led God's people out of Egypt? Adam, Moses, or David?",
+   "key": "qwen:storyteller|0.9|Who led God's people out of Egypt? Adam, Moses, or David?",
    "words": [
     [
-     0.821,
-     1.413,
-     "Bethlehem!"
+     0.928,
+     1.078,
+     "Who"
+    ],
+    [
+     1.087,
+     1.293,
+     "led"
+    ],
+    [
+     1.307,
+     1.57,
+     "God's"
+    ],
+    [
+     1.587,
+     1.908,
+     "people"
+    ],
+    [
+     1.929,
+     2.135,
+     "out"
+    ],
+    [
+     2.148,
+     2.297,
+     "of"
+    ],
+    [
+     2.307,
+     2.685,
+     "Egypt?"
+    ],
+    [
+     4.035,
+     4.509,
+     "Adam,"
+    ],
+    [
+     4.748,
+     5.37,
+     "Moses,"
+    ],
+    [
+     5.65,
+     5.812,
+     "or"
+    ],
+    [
+     5.823,
+     6.233,
+     "David?"
+    ]
+   ],
+   "dur": 6.546
+  },
+  "moses-recap": {
+   "text": "Who led God's people out of Egypt? Adam, Moses, or David?",
+   "key": "qwen:storyteller|0.9|Who led God's people out of Egypt? Adam, Moses, or David?",
+   "words": [
+    [
+     0.928,
+     1.078,
+     "Who"
+    ],
+    [
+     1.087,
+     1.293,
+     "led"
+    ],
+    [
+     1.307,
+     1.57,
+     "God's"
+    ],
+    [
+     1.587,
+     1.908,
+     "people"
+    ],
+    [
+     1.929,
+     2.135,
+     "out"
+    ],
+    [
+     2.148,
+     2.297,
+     "of"
+    ],
+    [
+     2.307,
+     2.685,
+     "Egypt?"
+    ],
+    [
+     4.035,
+     4.509,
+     "Adam,"
+    ],
+    [
+     4.748,
+     5.37,
+     "Moses,"
+    ],
+    [
+     5.65,
+     5.812,
+     "or"
+    ],
+    [
+     5.823,
+     6.233,
+     "David?"
+    ]
+   ],
+   "dur": 6.546
+  },
+  "town": {
+   "text": "Where did the prophets say the Savior would be born? Egypt, Rome, or Bethlehem?",
+   "key": "qwen:storyteller|0.9|Where did the prophets say the Savior would be born? Egypt, Rome, or Bethlehem?",
+   "words": [
+    [
+     0.885,
+     1.087,
+     "Where"
+    ],
+    [
+     1.1,
+     1.303,
+     "did"
+    ],
+    [
+     1.316,
+     1.462,
+     "the"
+    ],
+    [
+     1.471,
+     1.899,
+     "prophets"
+    ],
+    [
+     1.926,
+     2.128,
+     "say"
+    ],
+    [
+     2.141,
+     2.288,
+     "the"
+    ],
+    [
+     2.297,
+     2.668,
+     "Savior"
     ],
     [
      2.692,
-     2.927,
-     "And"
+     2.894,
+     "would"
     ],
     [
-     2.942,
-     3.112,
-     "at"
+     2.907,
+     3.053,
+     "be"
     ],
     [
-     3.123,
-     3.423,
-     "last,"
+     3.063,
+     3.322,
+     "born?"
     ],
     [
-     3.727,
-     3.867,
-     "the"
+     4.456,
+     4.961,
+     "Egypt,"
     ],
     [
-     3.876,
-     4.233,
-     "Virgin"
+     5.517,
+     6.041,
+     "Rome,"
     ],
     [
-     4.255,
-     4.504,
-     "Mary"
+     6.441,
+     6.606,
+     "or"
     ],
     [
-     4.52,
-     4.714,
-     "had"
-    ],
-    [
-     4.727,
-     4.867,
-     "a"
-    ],
-    [
-     4.876,
-     5.178,
-     "baby,"
-    ],
-    [
-     5.582,
-     5.748,
-     "and"
-    ],
-    [
-     5.759,
-     5.88,
-     "the"
-    ],
-    [
-     5.887,
-     6.239,
-     "angel"
-    ],
-    [
-     6.262,
-     6.475,
-     "gave"
-    ],
-    [
-     6.489,
-     6.655,
-     "him"
-    ],
-    [
-     6.666,
-     6.787,
-     "a"
-    ],
-    [
-     6.794,
-     7.007,
-     "name."
-    ],
-    [
-     8.222,
-     8.385,
-     "The"
-    ],
-    [
-     8.395,
-     9.059,
-     "Catechism"
-    ],
-    [
-     9.101,
-     9.326,
-     "says"
+     6.617,
+     7.162,
+     "Bethlehem?"
     ]
    ],
-   "dur": 9.77
+   "dur": 7.346
+  },
+  "town-recap": {
+   "text": "Where did the prophets say the Savior would be born? Egypt, Rome, or Bethlehem?",
+   "key": "qwen:storyteller|0.9|Where did the prophets say the Savior would be born? Egypt, Rome, or Bethlehem?",
+   "words": [
+    [
+     0.885,
+     1.087,
+     "Where"
+    ],
+    [
+     1.1,
+     1.303,
+     "did"
+    ],
+    [
+     1.316,
+     1.462,
+     "the"
+    ],
+    [
+     1.471,
+     1.899,
+     "prophets"
+    ],
+    [
+     1.926,
+     2.128,
+     "say"
+    ],
+    [
+     2.141,
+     2.288,
+     "the"
+    ],
+    [
+     2.297,
+     2.668,
+     "Savior"
+    ],
+    [
+     2.692,
+     2.894,
+     "would"
+    ],
+    [
+     2.907,
+     3.053,
+     "be"
+    ],
+    [
+     3.063,
+     3.322,
+     "born?"
+    ],
+    [
+     4.456,
+     4.961,
+     "Egypt,"
+    ],
+    [
+     5.517,
+     6.041,
+     "Rome,"
+    ],
+    [
+     6.441,
+     6.606,
+     "or"
+    ],
+    [
+     6.617,
+     7.162,
+     "Bethlehem?"
+    ]
+   ],
+   "dur": 7.346
   }
  }
 }

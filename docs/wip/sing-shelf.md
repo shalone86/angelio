@@ -17,8 +17,7 @@
 
 ## Song Maker: he writes the songs himself (his ask, Dec 26, 2026)
 
-**Status:** built on branch `claude/clever-hamilton-gajjiz`, not live. **Next step:** merge to main (deploys the hub, Bell Tower and
-Watch & Sing), then he writes one on his phone and says what's slow or confusing.
+**Status:** live at angelio.org/songs (Dec 27, 2026); it can go on the home screen. **Next step:** he writes one on his phone and says what's slow or confusing.
 
 ![Writing a song, pasting a tune, and trying it as a sing-along](../img/song-maker.png)
 

@@ -1,0 +1,333 @@
+# Saints of the Whole World 12: Ignatius Maloyan, the Armenian archbishop of Mardin and martyr. The stone city of Mardin, the convent of Bzommar, his church, the city in 1915, a cell, the road, heaven, an Armenian church today.
+# An animated life story like the others: a narrator tells it and the people speak their own lines; no teacher, no classroom.
+# For grown-ups: he was killed in the Armenian Genocide of 1915. The story names the Ottoman army and the First World War, says gently that he was shot, and leaves out the cruelty in prison.
+title: Saint Ignatius Maloyan and the Bright Cloud
+slug: saint-ignatius-maloyan
+status: reviewed
+course: saints-world-3d
+number: 12
+excerpt: >-
+  An Armenian bishop who stayed with his people and never gave up Jesus. For kids.
+watch_id: saint-ignatius-maloyan
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, soldiers, saints, brave-martyrs, teachers-monks, teachers-monks-2, party-believe, knights-friars, knights-friars-2, history-saints, whole-world, clean-monday, whole-world-2, whole-world-3, whole-world-4]
+kicker: Saints of the Whole World · Saint 12
+voice:
+  speaker: "qwen:men-saints"
+  speed: 0.95
+  respell: { Maloyan: Maloyahn, Mardin: Mardeen, Bzommar: Bezommar, Armenian: Armeenian }
+  cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
+    maloyan: { speaker: "qwen:saint-andrew", speed: 0.93 }
+    soldier: { speaker: "qwen:saint-james", speed: 0.93 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#5a3a8a", "#c87ab0", "#ffd9b0"]
+  lead: "Saint"
+  title: "Ignatius Maloyan"
+  cam: [0.0, 0.14, 1.0]
+  zoom: 1.3
+  hero:
+    - { figure: saint-maloyan-idle, size: 1.75, pos: [0, 0, 0.1], look: { hair: "#2a1c14", eyes: "#2a1a10", skin: "#d8a878" } }
+    - { figure: child-idle, size: 1.25, pos: [-1.38, 0, 0.1], face: 0.35, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#d8a878", shirt: "#c84a5a", shoes: "#5a3b26" } }
+    - { figure: child-girl-idle, size: 1.25, pos: [1.38, 0, 0.1], face: -0.35, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#c89060", dress: "#e0a83a", shoes: "#5a3b26" } }
+stage:
+  set: mardin-terrace
+  cast:
+    maloyan-v: { body: child, figure: child-idle, mark: boy, recolor: { "#3399cc": "#d8a878" }, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#d8a878", shirt: "#3f7ab8", shoes: "#5a3b26" } }
+    mom-v: { body: woman, figure: woman-veil-idle, mark: mom, recolor: { "#f4efe6": "#c8603a" }, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#d8a878", dress: "#3f7a6a", belt: "#3a2a20", shoes: "#3a2a20" } }
+    dad-v: { body: man-beard, figure: man-beard-idle, mark: dad, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#d0a078", shirt: "#8a3a3a", belt: "#4a3020", shoes: "#5a4030" } }
+    pri-v: { body: man-beard, figure: monk-orthodox-klobuk-idle, mark: priest, look: { hair: "#6a5a4e", eyes: "#2a1a10", skin: "#d8a878" } }
+  away:
+    convent:
+      set: bzommar-yard
+      cast:
+        maloyan-b: { body: child, figure: child-idle, mark: boy-in, recolor: { "#3399cc": "#d8a878" }, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#d8a878", shirt: "#3f7ab8", shoes: "#5a3b26" } }
+        maloyan-p: { body: man-beard, figure: saint-maloyan-idle, mark: ign, hidden: true, instant: true, look: { hair: "#2a1c14", eyes: "#2a1a10", skin: "#d8a878" } }
+        mo-1: { body: man-beard, figure: monk-orthodox-klobuk-idle, mark: abbot, look: { hair: "#d8d4cc", eyes: "#2a1a10", skin: "#d8a878" } }
+        mo-2: { body: man-beard, figure: monk-orthodox-klobuk-idle, mark: m1, look: { hair: "#3a2a1e", eyes: "#2a1a10", skin: "#d8a878" } }
+        mo-3: { body: man-beard, figure: monk-orthodox-klobuk-idle, mark: m2, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89a70" } }
+        mo-4: { body: man-beard, figure: monk-orthodox-klobuk-idle, mark: m3, look: { hair: "#5a4a3a", eyes: "#2a1a10", skin: "#d8a878" } }
+    church:
+      set: armenian-chapel
+      cast:
+        maloyan-c: { body: man-beard, figure: saint-maloyan-idle, mark: bishop, look: { hair: "#2a1c14", eyes: "#2a1a10", skin: "#d8a878" } }
+        k-1: { body: child, figure: child-idle, mark: k1, recolor: { "#3399cc": "#d8a878" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#d8a878", shirt: "#e0a83a", shoes: "#5a3b26" } }
+        k-2: { body: child-girl, figure: child-girl-idle, mark: k2, recolor: { "#3399cc": "#c89060" }, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#c89060", dress: "#c84a5a", shoes: "#5a3b26" } }
+        k-3: { body: child-girl, figure: child-girl-idle, mark: k3, recolor: { "#3399cc": "#dcae84" }, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#dcae84", dress: "#5a9a6a", shoes: "#5a3b26" } }
+        w-1: { body: woman, figure: woman-veil-idle, mark: p1, recolor: { "#f4efe6": "#f4efe6" }, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#d8a878", dress: "#7a4a8a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        m-1: { body: man-beard, figure: man-beard-idle, mark: p2, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#d0a078", shirt: "#5a6a8a", belt: "#4a3020", shoes: "#5a4030" } }
+    city:
+      set: mardin-terrace
+      cast:
+        maloyan-s: { body: man-beard, figure: saint-maloyan-idle, mark: bishop, look: { hair: "#2a1c14", eyes: "#2a1a10", skin: "#d8a878" } }
+        c-1: { body: woman, figure: woman-veil-idle, mark: p1, recolor: { "#f4efe6": "#f4efe6" }, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#d8a878", dress: "#7a4a8a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        c-2: { body: man-beard, figure: man-beard-idle, mark: p2, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#d0a078", shirt: "#5a6a8a", belt: "#4a3020", shoes: "#5a4030" } }
+        c-3: { body: child, figure: child-idle, mark: p3, recolor: { "#3399cc": "#d8a878" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#d8a878", shirt: "#e0a83a", shoes: "#5a3b26" } }
+        so-1: { body: man, figure: ottoman-soldier-idle, mark: s1-in, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89a6c" } }
+        so-2: { body: man, figure: ottoman-soldier-idle, mark: s2-in, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#d0a078" } }
+        so-3: { body: man, figure: ottoman-soldier-idle, mark: s3-in, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b88858" } }
+        so-4: { body: man, figure: ottoman-soldier-idle, mark: s4-in, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89a6c" } }
+    cell:
+      set: kolbe-cell
+      cast:
+        maloyan-j: { body: man-beard, figure: saint-maloyan-idle, mark: max, look: { hair: "#2a1c14", eyes: "#2a1a10", skin: "#d8a878" } }
+        mom-j: { body: woman, figure: grandmother-veil-idle, mark: m2, look: { hair: "#c8c4bc", eyes: "#2a1a10", skin: "#d8a878" } }
+        pr-j: { body: man-beard, figure: monk-orthodox-klobuk-idle, mark: m1, look: { hair: "#3a2a1e", eyes: "#2a1a10", skin: "#d8a878" } }
+    road:
+      set: mardin-road
+      cast:
+        maloyan-r: { body: man-beard, figure: saint-maloyan-idle, mark: bishop, look: { hair: "#2a1c14", eyes: "#2a1a10", skin: "#d8a878" } }
+        r-1: { body: man-beard, figure: monk-orthodox-klobuk-idle, mark: r1, look: { hair: "#3a2a1e", eyes: "#2a1a10", skin: "#d8a878" } }
+        r-2: { body: man-beard, figure: monk-orthodox-klobuk-idle, mark: r2, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89a70" } }
+        q-1: { body: man-beard, figure: man-beard-idle, mark: p1, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#d0a078", shirt: "#5a6a8a", belt: "#4a3020", shoes: "#5a4030" } }
+        q-2: { body: man-beard, figure: man-beard-idle, mark: p2, look: { hair: "#5a4a3a", eyes: "#2a1a10", skin: "#d8a878", shirt: "#8a5a3a", belt: "#4a3020", shoes: "#5a4030" } }
+        q-3: { body: man-beard, figure: man-beard-idle, mark: p3, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89a70", shirt: "#4a7a5a", belt: "#4a3020", shoes: "#5a4030" } }
+        q-4: { body: man-beard, figure: man-beard-idle, mark: p4, look: { hair: "#8a8078", eyes: "#2a1a10", skin: "#d8a878", shirt: "#7a4a4a", belt: "#4a3020", shoes: "#5a4030" } }
+        q-5: { body: man-beard, figure: man-beard-idle, mark: p5, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#d8a878", shirt: "#c8a060", belt: "#4a3020", shoes: "#5a4030" } }
+        q-6: { body: man-beard, figure: man-beard-idle, mark: p6, look: { hair: "#3a2a1e", eyes: "#2a1a10", skin: "#d0a078", shirt: "#4a5a7a", belt: "#4a3020", shoes: "#5a4030" } }
+        soldier-1: { body: man, figure: ottoman-soldier-idle, mark: s1, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89a6c" } }
+        soldier-2: { body: man, figure: ottoman-soldier-idle, mark: s2, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#d0a078" } }
+      props:
+        bright: { kit: soft-cloud, mark: cloud }
+    heaven:
+      set: martyrs-heaven
+      cast:
+        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        maloyan-h: { body: man-beard, figure: saint-maloyan-idle, mark: martyr, halo: add, look: { hair: "#2a1c14", eyes: "#2a1a10", skin: "#d8a878" } }
+        angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
+        mary-h: { body: woman, figure: mary-idle, mark: h3, pose: pray-standing, halo: add, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#d8a878" } }
+    today:
+      set: armenian-today
+      cast:
+        kid-1: { body: child, figure: child-idle, mark: k1, recolor: { "#3399cc": "#d8a878" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#d8a878", shirt: "#3f7ab8", shoes: "#5a3b26" } }
+        kid-2: { body: child-girl, figure: child-girl-idle, mark: k2, recolor: { "#3399cc": "#c89060" }, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#c89060", dress: "#e0a83a", shoes: "#5a3b26" } }
+        mom-t: { body: woman, figure: woman-veil-idle, mark: mom, recolor: { "#f4efe6": "#8ab4c8" }, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#dcae84", dress: "#7a4a8a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        dad-t: { body: man, figure: man-idle, mark: dad, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#d0a078", shirt: "#4a8a6a", belt: "#4a3020", shoes: "#5a4030" } }
+        pri-t: { body: man-beard, figure: monk-orthodox-klobuk-idle, mark: priest, look: { hair: "#6a5a4e", eyes: "#2a1a10", skin: "#d8a878" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. The city of stone
+  - id: lead-1
+    say: >-
+      Long ago, in the year 1869, a boy was born in Mardin, a city of golden stone on a hill. His family was Armenian, and they loved Jesus. The Armenians are a very old Christian people. And their priest saw something special in the boy.
+    cues:
+      - { at: 0, camera: wide, card: none, maloyan-v: stand, mom-v: hands-back, dad-v: hands-back, pri-v: stand }
+      - { at: and they loved, maloyan-v: pray-standing, mom-v: pray-standing, dad-v: pray-standing }
+      - { at: And their priest, camera: near, pri-v: hold-wide, maloyan-v: stand, mom-v: hands-back, dad-v: hands-back }
+
+  - id: explain-1
+    say: >-
+      So when he was fourteen, he went far away, to a convent in the mountains of Lebanon. He studied hard. And in the year 1896, he became a priest! He chose a new name: Ignatius, after a brave saint from long ago.
+    cues:
+      - { at: 0, camera: wide, maloyan-v: wave, mom-v: wave, dad-v: wave }
+      - { at: to a convent, go: convent, camera: wide, maloyan-b: { walk: boy, speed: 1.3 }, mo-1: hold-wide, mo-2: wave, mo-3: stand, mo-4: wave }
+      - { at: And in the, hide: maloyan-b, show: maloyan-p, maloyan-p: pray-standing, mo-1: hands-up, mo-2: hands-up, mo-3: hold-wide, mo-4: hands-up }
+      - { at: He chose a, camera: near, maloyan-p: hold-wide }
+
+  - id: name-q
+    say: "What new name did he choose? Ignatius, spider-Man, or goliath?"
+    ask:
+      choose:
+        - { text: "Ignatius", say: "Ignatius" }
+        - { text: "Spider-Man", say: "spider-Man" }
+        - { text: "Goliath", say: "goliath" }
+      answer: 1
+      recap: { say: "What new name did he choose? Ignatius, spider-Man, or goliath?", q: "What new name did he choose?" }
+    cues: []
+
+  # 2. The bishop
+  - id: lead-2
+    say: >-
+      Ignatius! He took care of people in Egypt for many years. Then, in the year 1911, he became the archbishop of Mardin, his old home! He opened schools again, and he fixed churches. And he told everyone about the Sacred Heart of Jesus. That means, Jesus loves us with his whole heart!
+    cues:
+      - { at: 0, camera: wide, maloyan-p: wave }
+      - { at: Then in the, go: church, camera: wide, maloyan-c: hold-wide, k-1: stand, k-2: stand, k-3: stand, w-1: hands-back, m-1: hands-back }
+      - { at: He opened schools, k-1: hands-up, k-2: hands-up }
+      - { at: And he told, camera: near, maloyan-c: hold-out, k-1: stand, k-2: stand }
+      - { at: That means Jesus, maloyan-c: hold-wide, k-1: pray-standing, k-2: pray-standing, k-3: pray-standing, w-1: pray-standing, m-1: pray-standing }
+
+  - id: heart-q
+    say: "What did Ignatius tell everyone about? A treasure map, the Sacred Heart of Jesus, or a talking camel?"
+    ask:
+      choose:
+        - { text: "A treasure map", say: "A treasure map" }
+        - { text: "The Sacred Heart of Jesus", say: "the Sacred Heart of Jesus" }
+        - { text: "A talking camel", say: "a talking camel" }
+      answer: 2
+      recap: { say: "What did Ignatius tell everyone about? A treasure map, the Sacred Heart of Jesus, or a talking camel?", q: "What did Ignatius tell everyone about?" }
+    cues: []
+
+  # 3. The soldiers
+  - id: lead-3
+    say: >-
+      The Sacred Heart of Jesus! Then a very big war began. It was World War One. And in the year 1915, soldiers of the Ottoman army came to Mardin. They took Ignatius away, and many of his people. Their leader told him, stop being a Christian!
+    cues:
+      - { at: 0, camera: wide, maloyan-c: hold-wide }
+      - { at: Then a very, go: city, camera: wide, maloyan-s: { pose: hands-back, eyes: sad }, c-1: { pose: stand, eyes: sad }, c-2: { pose: stand, eyes: sad }, c-3: { pose: stand, eyes: sad } }
+      - { at: And in the, so-1: { walk: s1, speed: 1.4, eyes: angry }, so-2: { walk: s2, speed: 1.4, eyes: angry }, so-3: { walk: s3, speed: 1.4, eyes: angry }, so-4: { walk: s4, speed: 1.4, eyes: angry } }
+      - { at: Their leader told, camera: near, maloyan-s: { pose: hands-back, eyes: normal } }
+
+  - id: explain-2
+    say: >-
+      But Ignatius said no. He would never leave Jesus, or his Church. So they put him in jail. His mother came to visit him there, and she cried. And Ignatius helped her to be brave.
+    cues:
+      - { at: 0, camera: near, maloyan-s: pray-standing }
+      - { at: So they put, go: cell, camera: wide, maloyan-j: { pose: hands-back, eyes: normal }, mom-j: { pose: hands-back, eyes: sad }, pr-j: { pose: pray-standing, eyes: sad } }
+      - { at: and she cried, mom-j: { pose: hands-back, eyes: closed } }
+      - { at: And Ignatius helped, maloyan-j: hold-wide, mom-j: { pose: pray-standing, eyes: normal }, pr-j: { pose: pray-standing, eyes: normal } }
+
+  # 4. The road
+  - id: explain-3
+    say: >-
+      Then the soldiers made more than four hundred people walk down a long, hot road. Ignatius stopped, and he prayed with them. He took a piece of bread, and he blessed it. It was Holy Communion! The priests gave it to all the people. And then, a cloud came.
+    cues:
+      - { at: 0, go: road, camera: wide, maloyan-r: { pose: hands-back, eyes: sad }, r-1: { pose: stand, eyes: sad }, r-2: { pose: stand, eyes: sad }, q-1: { pose: stand, eyes: sad }, q-2: { pose: stand, eyes: sad }, soldier-1: { pose: stand, eyes: angry }, soldier-2: { pose: stand, eyes: angry } }
+      - { at: Ignatius stopped and, maloyan-r: { pose: pray-standing, eyes: normal }, r-1: pray-standing, r-2: pray-standing, q-1: pray-standing, q-2: pray-standing, q-3: pray-standing, q-4: pray-standing, q-5: pray-standing, q-6: pray-standing }
+      - { at: He took a, camera: near, holds: { bread: maloyan-r }, maloyan-r: hold-out }
+      - { at: The priests gave, camera: wide, holds: { bread: none }, maloyan-r: hold-wide, r-1: hold-out, r-2: hold-out }
+
+  - id: cloud-tap
+    say: >-
+      Tap the cloud, and see what the soldier saw!
+    ask:
+      tap: bright.cloud
+      q: Tap the cloud, and see what the soldier saw!
+      hint: 4
+      then: { light: bright.cover }
+      auto: 1.6
+      hold: 2.4
+      recap:
+        say: "True or false? A bright cloud covered the people after Holy Communion."
+        choose: ["True", "False"]
+        answer: 1
+    cues:
+      - { at: 0, camera: cloud }
+
+  - id: explain-4
+    say: >-
+      The cloud came down over all the people! One of the soldiers saw it. And he said,
+    cues:
+      - { at: 0, camera: cloud, maloyan-r: hands-up, q-1: { pose: pray-standing, eyes: normal }, q-2: { pose: pray-standing, eyes: normal }, r-1: { pose: pray-standing, eyes: normal }, r-2: { pose: pray-standing, eyes: normal } }
+      - { at: One of the, soldier-1: { pose: stand, eyes: wide }, soldier-2: { pose: stand, eyes: wide } }
+
+  - id: quote-1
+    say: >-
+      There was a look of joy and serenity on their faces.
+    voices: { "There was": soldier }
+    quote: { cite: "The Vatican", highlight: "joy and serenity" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: gave-q
+    say: "What did Ignatius give the people on the road? Birthday cake, new shoes, or holy Communion?"
+    ask:
+      choose:
+        - { text: "Birthday cake", say: "Birthday cake" }
+        - { text: "New shoes", say: "new shoes" }
+        - { text: "Holy Communion", say: "holy Communion" }
+      answer: 3
+      recap: { say: "What did Ignatius give the people on the road? Birthday cake, new shoes, or holy Communion?", q: "What did Ignatius give the people on the road?" }
+    cues: []
+
+  - id: explain-5
+    say: >-
+      Holy Communion! After that, the soldiers killed the people. Then they told Ignatius, one last time, to stop being a Christian. He would not. So they shot him. And he prayed,
+    cues:
+      - { at: 0, camera: near, maloyan-r: { pose: pray-standing, eyes: closed } }
+
+  - id: quote-2
+    say: >-
+      My God, have mercy on me; into your hands I commend my spirit.
+    voices: { "My God": maloyan }
+    quote: { cite: "The Vatican", highlight: "into your hands" }
+    cues:
+      - { at: 0, card: quote, maloyan-r: { pose: pray-standing, eyes: closed } }
+      - { at: end, card: none }
+
+  # 5. Heaven, and today
+  - id: heaven
+    say: >-
+      Now Ignatius is with Jesus in heaven, with all the people he took care of. He is a martyr. That means, he died because he would not stop loving Jesus. And in the year 2025, Pope Leo the Fourteenth named him a saint!
+    cues:
+      - { at: 0, go: heaven, camera: wide, maloyan-h: pray-standing }
+
+  - id: hill-q
+    say: "Where was Ignatius born? In a city on a hill, on a pirate ship, or in a submarine?"
+    ask:
+      choose:
+        - { text: "In a city on a hill", say: "In a city on a hill" }
+        - { text: "On a pirate ship", say: "on a pirate ship" }
+        - { text: "In a submarine", say: "in a submarine" }
+      answer: 1
+      recap: { say: "Where was Ignatius born? In a city on a hill, on a pirate ship, or in a submarine?", q: "Where was Ignatius born?" }
+    cues: []
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, go: today, camera: ask }
+
+  - id: goodbye
+    say: >-
+      Great remembering! Saint Ignatius Maloyan's feast is June 11. Today, pray for the Armenian people. And ask Jesus to help you be brave, and to stay close to him! Saint Ignatius Maloyan, pray for us!
+    cues:
+      - { at: 0, camera: wide, kid-1: stand, kid-2: stand, mom-t: hands-back, dad-t: hands-back, pri-t: hands-back }
+      - { at: Today pray for, kid-1: pray-standing, kid-2: pray-standing, mom-t: pray-standing, dad-t: pray-standing, pri-t: pray-standing }
+      - { at: And ask Jesus, kid-1: hold-wide, kid-2: hands-up }
+      - { at: Saint Ignatius Maloyan pray, kid-1: wave, kid-2: wave, mom-t: wave, dad-t: wave, pri-t: wave }
+
+sources:
+  - { id: im, label: "The Vatican: Ignatius Maloyan, biography", url: "https://www.vatican.va/content/dam/wss/news_services/liturgy/saints/ns_lit_doc_20011007_beat-maloyan_en.html" }
+  - { id: in, label: "Vatican News: Ignatius Maloyan", url: "https://www.vaticannews.va/en/church/news/2025-09/ignatius-maloyan-armenia-martyr-canonization.html" }
+  - { id: ia, label: "Aleteia: Ignatius Maloyan", url: "https://aleteia.org/2025/10/17/who-is-archbishop-ignatius-maloyan-armenian-martyr/" }
+  - { id: iw, label: "Wikipedia: Ignatius Maloyan", url: "https://en.wikipedia.org/wiki/Ignatius_Maloyan" }
+
+claims:
+  - says: "Born in Mardin in 1869; his parish priest noticed him."
+    in: [lead-1, hill-q]
+    quotes:
+      - { from: im, cite: "Life", text: "was born in 1869, in Mardin, Turkey." }
+      - { from: im, cite: "Life", text: "noticed in him signs of a priestly vocation" }
+  - says: "Bzommar at fourteen; priest in 1896; the name Ignatius."
+    in: [explain-1, name-q]
+    quotes:
+      - { from: im, cite: "Life", text: "he was fourteen years old" }
+      - { from: im, cite: "Life", text: "adopted the name of Ignatius in remembrance of the famous martyr of Antioch" }
+  - says: "Egypt; archbishop of Mardin in 1911; schools, churches, the Sacred Heart."
+    in: [lead-2, heart-q]
+    quotes:
+      - { from: im, cite: "Life", text: "On October 22, 1911" }
+      - { from: im, cite: "Life", text: "encouraging especially the devotion to the Sacred Heart" }
+      - { from: ia, cite: "Life", text: "reopened schools, and restored churches" }
+  - says: "The First World War; arrested in June 1915; he would not leave his faith."
+    in: [lead-3, explain-2]
+    quotes:
+      - { from: im, cite: "Life", text: "at the outbreak of the First World War" }
+      - { from: im, cite: "Life", text: "he would never betray Christ and His Church" }
+      - { from: im, cite: "Life", text: "On June 9, his mother visited him and cried for his state." }
+  - says: "The road; Holy Communion; the cloud."
+    in: [explain-3, cloud-tap, explain-4, quote-1, gave-q]
+    quotes:
+      - { from: im, cite: "Life", text: "the soldiers gathered four hundred and forty seven Armenians" }
+      - { from: im, cite: "Life", text: "The Bishop took out a piece of bread, blessed it" }
+      - { from: im, cite: "Life", text: "I saw a cloud covering the prisoners" }
+      - { from: im, cite: "Life", text: "There was a look of joy and serenity on their faces" }
+  - says: "Shot on June 11, 1915; his last words."
+    in: [explain-5, quote-2]
+    quotes:
+      - { from: im, cite: "Life", text: "My God, have mercy on me; into your hands I commend my spirit" }
+      - { from: in, cite: "Exile", text: "On 11 June 1915" }
+  - says: "Canonized by Pope Leo XIV on October 19, 2025; his feast is June 11."
+    in: [heaven, goodbye]
+    quotes:
+      - { from: iw, cite: "Canonization", text: "He was canonized by Pope Leo XIV on October 19, 2025." }
+      - { from: iw, cite: "Box", text: "Feast day 11 June" }

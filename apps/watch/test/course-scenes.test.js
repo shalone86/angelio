@@ -22,9 +22,8 @@ test("every course in the library gets a scene, or the blurred first lesson as a
     if (id) assert.ok(SCENES[id], `${c.id}: scene ${id} exists`);
     else assert.ok(lib.lessons.find((l) => l.id === c.items[0])?.poster, `${c.id}: no scene, so its first lesson needs a picture`);
   }
-  // today's courses all have their own scene, but for these, still to be drawn (they show their first lesson's picture, blurred)
-  const TO_DRAW = ["live", "early-church", "middle-ages", "missions-and-reform"];
-  assert.deepEqual(lib.courses.filter((c) => !sceneIdForCourse(c) && !TO_DRAW.includes(c.id)).map((c) => c.id), []);
+  // today's courses all have their own scene
+  assert.deepEqual(lib.courses.filter((c) => !sceneIdForCourse(c)).map((c) => c.id), []);
 });
 
 test("every scene prepares for drawing: faces to paint, a sane size", () => {

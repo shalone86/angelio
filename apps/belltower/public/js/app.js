@@ -52,8 +52,8 @@ const route = createRouter([
   [/^$/, () => viewHome()],
   [/^menu$/, () => viewHome(true)],
   [/^play(?:\/([a-z-]+))?$/, viewPlay],
-  [/^songs$/, () => mountSongbook(app, "", season().id)],
-  [/^songs\/([a-z0-9-]+)$/, (id) => mountSongbook(app, id, season().id)],
+  [/^songs$/, () => mountSongbook(app, "", season().id, SONG_STARS)],
+  [/^songs\/([a-z0-9-]+)$/, (id) => mountSongbook(app, id, season().id, SONG_STARS)],
   [/^book$/, viewBook],
   [/^grownups$/, viewGrown],
 ], { before() { voice.clear(); stopHand(); stop(); FX.clearFx(); document.body.classList.remove("in-game", "bell-game"); } });
@@ -91,6 +91,16 @@ const season = () => churchYear(new Date(), S.settings().season || "");
 const gamesLink = `<p class="center games-link"><a class="btn small ghosty" href="${GAMES}">🎮 All the Angelio games</a></p>`;
 // The names every arcade game uses (hub/test/games-play.test.js): a floor is a stage.
 const STAGES = FLOORS, stageById = floorById;
+// The Songbook's gold stars, kept in settings.watched (sync keeps the larger count of each), so songs never count as tower floors.
+const SONG_STARS = {
+  starsOf: () => S.settings().watched ?? {},
+  onSung: (id) => {
+    const w = S.settings().watched ?? {};
+    S.setSetting("watched", { ...w, [id]: (w[id] ?? 0) + 1 });
+    FX.confetti(50);
+    speak("You sang the whole song! Here's your gold star.");
+  },
+};
 const playStage = () => pickPlay({ stages: STAGES, isOpen, starsOf, last: S.settings().lastStage });
 const SEASON_ICON = { advent: "🕯️", christmas: "⭐", lent: "🌿", "holy-week": "✝️", easter: "🌅", pentecost: "🔥", ordinary: "🌱" };
 

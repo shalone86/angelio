@@ -31,6 +31,7 @@ thumb:
     - { figure: child-girl-idle, size: 1.25, pos: [-1.38, 0, 0.1], face: 0.35, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#e0a83a", shoes: "#5a3b26" } }
     - { figure: child-idle, size: 1.25, pos: [1.38, 0, 0.1], face: -0.35, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e0b48c", shirt: "#c8503a", shoes: "#5a3b26" } }
 stage:
+  mouths: true                # small block mouths (his yes, Dec 26)
   set: john-house
   cast:
     john: { body: child, figure: child-idle, mark: john, recolor: { "#3399cc": "#d8a878" }, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#d8a878", shirt: "#4a7ab8", shoes: "#5a3b26" } }
@@ -51,8 +52,8 @@ stage:
       set: john-hospital
       cast:
         john-s: { body: man-beard, figure: saint-chrysostom-idle, mark: john, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#d8a878" } }
-        sick-1: { body: man, figure: old-man-lying, mark: bed-1, eyes: sad, look: { hair: "#d8d0c4", eyes: "#2a1a10", skin: "#d8a878", shirt: "#8a6a4a", belt: "#4a2c1a", shoes: "#8a6a4a" } }
-        sick-2: { body: child, figure: child-asleep, mark: bed-2, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#5a7a6a", shoes: "#5a7a6a" } }
+        sick-1: { body: man, figure: old-man-lying, mark: bed-1, sick: true, eyes: sad, look: { hair: "#d8d0c4", eyes: "#2a1a10", skin: "#d8a878", shirt: "#8a6a4a", belt: "#4a2c1a", shoes: "#8a6a4a" } }
+        sick-2: { body: child, figure: child-asleep, mark: bed-2, sick: true, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#5a7a6a", shoes: "#5a7a6a" } }
         nurse: { body: woman, figure: woman-veil-idle, mark: nurse, recolor: { "#f4efe6": "#f4efe6" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#4a7a9a", belt: "#3a2a20", shoes: "#3a2a20" } }
         grand: { body: child, figure: child-idle, mark: n1, recolor: { "#3399cc": "#d8a878" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", shirt: "#c8803a", shoes: "#5a3b26" } }
         wife: { body: woman, figure: woman-veil-idle, mark: n3, recolor: { "#f4efe6": "#c87a5a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#8a5a8a", belt: "#3a2a20", shoes: "#3a2a20" } }
@@ -180,7 +181,7 @@ sections:
     cues:
       - { at: 0, go: road, camera: wide, sol-1: { walk: s1 }, sol-2: { walk: s2 }, john-x: { walk: john } }
       - { at: But John did, camera: near, john-x: hold-low }
-      - { at: John grew, john-x: { pose: stand, eyes: closed } }
+      - { at: John grew, john-x: { pose: stand, sick: true } }
       - { at: But do you know, john-x: { eyes: normal, pose: pray-standing } }
 
   - id: quote-1

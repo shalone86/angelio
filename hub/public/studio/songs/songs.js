@@ -99,7 +99,7 @@ function drawFinish() {
   const no = M.problems(song), rec = sung[song.id];
   $("finish").innerHTML = `<div class="row"><button type="button" class="pillb" id="tryIt">🎤 Try it as a sing-along</button></div>
     ${song.live ? `<b>🌐 On the site</b><p class="note">In the Songbook, and on Watch &amp; Sing. Press Save after a change and it shows there too.</p>
-      <div class="row"><a class="pillb" href="/belltower/#/songs/${song.id}" style="text-decoration:none">Open it ↗</a><a class="pillb" href="/studio/hymns/?song=${song.id}" style="text-decoration:none">🎙️ Record my voice</a><button type="button" class="pillb danger" id="offSite">Take it off</button></div>`
+      <div class="row"><a class="pillb" href="/belltower/?from=studio#/songs/${song.id}" style="text-decoration:none">Open it ↗</a><a class="pillb" href="/studio/hymns/?song=${song.id}" style="text-decoration:none">🎙️ Record my voice</a><button type="button" class="pillb danger" id="offSite">Take it off</button></div>`
     : no.length ? "" : `<button type="button" class="btn primary big" id="onSite">🌐 Put it on the site</button>`}
     ${rec ? `<p class="note">You recorded your voice for this one. If the tune, words or speed change, record it again.</p>` : ""}
     ${no.length ? `<span class="note">${song.live ? "Fix these before you save:" : "Before it can go on the site:"}</span><ul class="problems">${no.slice(0, 6).map((x) => `<li>${esc(x)}</li>`).join("")}${no.length > 6 ? `<li>and ${no.length - 6} more</li>` : ""}</ul>` : ""}`;

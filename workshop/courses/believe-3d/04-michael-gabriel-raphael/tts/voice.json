@@ -783,200 +783,6 @@
    ],
    "dur": 20.729
   },
-  "name": {
-   "text": "What does the name Michael mean? Who is like God? God is far away? Or, God is asleep?",
-   "key": "qwen:storyteller|0.9|What does the name Michael mean? Who is like God? God is far away? Or, God is asleep?",
-   "words": [
-    [
-     0.888,
-     1.083,
-     "What"
-    ],
-    [
-     1.096,
-     1.291,
-     "does"
-    ],
-    [
-     1.304,
-     1.445,
-     "the"
-    ],
-    [
-     1.454,
-     1.704,
-     "name"
-    ],
-    [
-     1.72,
-     2.078,
-     "Michael"
-    ],
-    [
-     2.101,
-     2.297,
-     "mean?"
-    ],
-    [
-     3.302,
-     3.467,
-     "Who"
-    ],
-    [
-     3.477,
-     3.643,
-     "is"
-    ],
-    [
-     3.653,
-     3.946,
-     "like"
-    ],
-    [
-     3.964,
-     4.193,
-     "God?"
-    ],
-    [
-     5.369,
-     5.642,
-     "God"
-    ],
-    [
-     5.659,
-     5.856,
-     "is"
-    ],
-    [
-     5.868,
-     6.141,
-     "far"
-    ],
-    [
-     6.158,
-     6.506,
-     "away?"
-    ],
-    [
-     7.338,
-     7.553,
-     "Or,"
-    ],
-    [
-     7.566,
-     7.863,
-     "God"
-    ],
-    [
-     7.882,
-     8.097,
-     "is"
-    ],
-    [
-     8.111,
-     8.573,
-     "asleep?"
-    ]
-   ],
-   "dur": 8.873
-  },
-  "name-recap": {
-   "text": "What does the name Michael mean? Who is like God? God is far away? Or, God is asleep?",
-   "key": "qwen:storyteller|0.9|What does the name Michael mean? Who is like God? God is far away? Or, God is asleep?",
-   "words": [
-    [
-     0.888,
-     1.083,
-     "What"
-    ],
-    [
-     1.096,
-     1.291,
-     "does"
-    ],
-    [
-     1.304,
-     1.445,
-     "the"
-    ],
-    [
-     1.454,
-     1.704,
-     "name"
-    ],
-    [
-     1.72,
-     2.078,
-     "Michael"
-    ],
-    [
-     2.101,
-     2.297,
-     "mean?"
-    ],
-    [
-     3.302,
-     3.467,
-     "Who"
-    ],
-    [
-     3.477,
-     3.643,
-     "is"
-    ],
-    [
-     3.653,
-     3.946,
-     "like"
-    ],
-    [
-     3.964,
-     4.193,
-     "God?"
-    ],
-    [
-     5.369,
-     5.642,
-     "God"
-    ],
-    [
-     5.659,
-     5.856,
-     "is"
-    ],
-    [
-     5.868,
-     6.141,
-     "far"
-    ],
-    [
-     6.158,
-     6.506,
-     "away?"
-    ],
-    [
-     7.338,
-     7.553,
-     "Or,"
-    ],
-    [
-     7.566,
-     7.863,
-     "God"
-    ],
-    [
-     7.882,
-     8.097,
-     "is"
-    ],
-    [
-     8.111,
-     8.573,
-     "asleep?"
-    ]
-   ],
-   "dur": 8.873
-  },
   "lead-3": {
    "text": "Who is like God! Next, meet Gabriel. Gabriel is God's messenger. The Catechism says",
    "key": "qwen:storyteller|0.9|Who is like God! Next, meet Gabriel. Gabriel is God's messenger. The Catechism says",
@@ -1130,6 +936,243 @@
     ]
    ],
    "dur": 6.731
+  },
+  "explain-3": {
+   "text": "Precursor is a big word for John the Baptist, who came to get people ready for Jesus. Then God sent Gabriel to the Virgin Mary, to tell her that she would be the Mother of Jesus. And she said yes! It was the best news ever.",
+   "key": "qwen:storyteller|0.9|Precursor is a big word for John the Baptist, who came to get people ready for Jesus. Then God sent Gabriel to the Virgin Mary, to tell her that she would be the Mother of Jesus. And she said yes! It was the best news ever.",
+   "words": [
+    [
+     1.012,
+     1.496,
+     "Precursor"
+    ],
+    [
+     1.527,
+     1.692,
+     "is"
+    ],
+    [
+     1.703,
+     1.869,
+     "a"
+    ],
+    [
+     1.879,
+     2.108,
+     "big"
+    ],
+    [
+     2.123,
+     2.352,
+     "word"
+    ],
+    [
+     2.367,
+     2.596,
+     "for"
+    ],
+    [
+     2.611,
+     2.904,
+     "John"
+    ],
+    [
+     2.923,
+     3.088,
+     "the"
+    ],
+    [
+     3.099,
+     3.583,
+     "Baptist,"
+    ],
+    [
+     3.982,
+     4.122,
+     "who"
+    ],
+    [
+     4.131,
+     4.378,
+     "came"
+    ],
+    [
+     4.394,
+     4.534,
+     "to"
+    ],
+    [
+     4.543,
+     4.737,
+     "get"
+    ],
+    [
+     4.749,
+     5.051,
+     "people"
+    ],
+    [
+     5.07,
+     5.317,
+     "ready"
+    ],
+    [
+     5.333,
+     5.527,
+     "for"
+    ],
+    [
+     5.539,
+     5.895,
+     "Jesus."
+    ],
+    [
+     7.312,
+     7.545,
+     "Then"
+    ],
+    [
+     7.56,
+     7.793,
+     "God"
+    ],
+    [
+     7.808,
+     8.106,
+     "sent"
+    ],
+    [
+     8.125,
+     8.617,
+     "Gabriel"
+    ],
+    [
+     8.649,
+     8.817,
+     "to"
+    ],
+    [
+     8.828,
+     8.996,
+     "the"
+    ],
+    [
+     9.007,
+     9.434,
+     "Virgin"
+    ],
+    [
+     9.462,
+     9.759,
+     "Mary,"
+    ],
+    [
+     10.396,
+     10.559,
+     "to"
+    ],
+    [
+     10.57,
+     10.796,
+     "tell"
+    ],
+    [
+     10.81,
+     10.973,
+     "her"
+    ],
+    [
+     10.983,
+     11.209,
+     "that"
+    ],
+    [
+     11.224,
+     11.387,
+     "she"
+    ],
+    [
+     11.397,
+     11.623,
+     "would"
+    ],
+    [
+     11.638,
+     11.801,
+     "be"
+    ],
+    [
+     11.811,
+     11.974,
+     "the"
+    ],
+    [
+     11.985,
+     12.273,
+     "Mother"
+    ],
+    [
+     12.292,
+     12.455,
+     "of"
+    ],
+    [
+     12.465,
+     12.879,
+     "Jesus."
+    ],
+    [
+     13.755,
+     14.069,
+     "And"
+    ],
+    [
+     14.089,
+     14.316,
+     "she"
+    ],
+    [
+     14.33,
+     14.644,
+     "said"
+    ],
+    [
+     14.664,
+     14.978,
+     "yes!"
+    ],
+    [
+     16.008,
+     16.173,
+     "It"
+    ],
+    [
+     16.183,
+     16.41,
+     "was"
+    ],
+    [
+     16.425,
+     16.589,
+     "the"
+    ],
+    [
+     16.599,
+     16.889,
+     "best"
+    ],
+    [
+     16.908,
+     17.135,
+     "news"
+    ],
+    [
+     17.15,
+     17.377,
+     "ever."
+    ]
+   ],
+   "dur": 17.617
   },
   "job": {
    "text": "What is Gabriel's special job? Bringing God's messages, guarding a castle, or counting the stars?",
@@ -1832,8 +1875,8 @@
    "dur": 29.215
   },
   "who": {
-   "text": "Who walked with Tobias and kept him safe? Raphael, Michael, or Gabriel?",
-   "key": "qwen:storyteller|0.9|Who walked with Tobias and kept him safe? Raphael, Michael, or Gabriel?",
+   "text": "Who walked with Tobias and kept him safe? Michael, Raphael, or Gabriel?",
+   "key": "qwen:storyteller|0.9|Who walked with Tobias and kept him safe? Michael, Raphael, or Gabriel?",
    "words": [
     [
      0.68,
@@ -1876,31 +1919,31 @@
      "safe?"
     ],
     [
-     4.126,
-     4.857,
-     "Raphael,"
-    ],
-    [
-     5.278,
-     5.766,
+     4.536,
+     4.987,
      "Michael,"
     ],
     [
-     6.348,
-     6.502,
+     5.377,
+     6.066,
+     "Raphael,"
+    ],
+    [
+     6.54,
+     6.696,
      "or"
     ],
     [
-     6.512,
-     6.964,
+     6.706,
+     7.161,
      "Gabriel?"
     ]
    ],
-   "dur": 7.226
+   "dur": 7.434
   },
   "who-recap": {
-   "text": "Who walked with Tobias and kept him safe? Raphael, Michael, or Gabriel?",
-   "key": "qwen:storyteller|0.9|Who walked with Tobias and kept him safe? Raphael, Michael, or Gabriel?",
+   "text": "Who walked with Tobias and kept him safe? Michael, Raphael, or Gabriel?",
+   "key": "qwen:storyteller|0.9|Who walked with Tobias and kept him safe? Michael, Raphael, or Gabriel?",
    "words": [
     [
      0.68,
@@ -1943,27 +1986,27 @@
      "safe?"
     ],
     [
-     4.126,
-     4.857,
-     "Raphael,"
-    ],
-    [
-     5.278,
-     5.766,
+     4.536,
+     4.987,
      "Michael,"
     ],
     [
-     6.348,
-     6.502,
+     5.377,
+     6.066,
+     "Raphael,"
+    ],
+    [
+     6.54,
+     6.696,
      "or"
     ],
     [
-     6.512,
-     6.964,
+     6.706,
+     7.161,
      "Gabriel?"
     ]
    ],
-   "dur": 7.226
+   "dur": 7.434
   },
   "lead-5": {
    "text": "Raphael! The Church gives the archangels a feast day. In Roman Catholic churches, it is September twenty- ninth. In Eastern Catholic churches, it is November eighth.",
@@ -2294,6 +2337,93 @@
    ],
    "dur": 19.672
   },
+  "teach-recap": {
+   "text": "True or false? Gabriel told the Virgin Mary that she would be the Mother of Jesus.",
+   "key": "qwen:storyteller|0.9|True or false? Gabriel told the Virgin Mary that she would be the Mother of Jesus.",
+   "words": [
+    [
+     0.302,
+     0.561,
+     "True"
+    ],
+    [
+     0.578,
+     0.765,
+     "or"
+    ],
+    [
+     0.777,
+     1.108,
+     "false?"
+    ],
+    [
+     2.683,
+     3.112,
+     "Gabriel"
+    ],
+    [
+     3.14,
+     3.456,
+     "told"
+    ],
+    [
+     3.476,
+     3.623,
+     "the"
+    ],
+    [
+     3.632,
+     4.005,
+     "Virgin"
+    ],
+    [
+     4.029,
+     4.289,
+     "Mary"
+    ],
+    [
+     4.305,
+     4.509,
+     "that"
+    ],
+    [
+     4.522,
+     4.669,
+     "she"
+    ],
+    [
+     4.678,
+     4.881,
+     "would"
+    ],
+    [
+     4.894,
+     5.041,
+     "be"
+    ],
+    [
+     5.05,
+     5.197,
+     "the"
+    ],
+    [
+     5.207,
+     5.467,
+     "Mother"
+    ],
+    [
+     5.483,
+     5.63,
+     "of"
+    ],
+    [
+     5.639,
+     6.012,
+     "Jesus."
+    ]
+   ],
+   "dur": 6.19
+  },
   "taught": {
    "text": "Your class learned it! Michael defends, Gabriel brings news, and Raphael heals. You're a great teacher.",
    "key": "qwen:storyteller|0.9|Your class learned it! Michael defends, Gabriel brings news, and Raphael heals. You're a great teacher.",
@@ -2480,329 +2610,229 @@
    ],
    "dur": 7.642
   },
-  "explain-3": {
-   "text": "Precursor is a big word for John the Baptist, who came to get people ready for Jesus. Then God sent Gabriel to the Virgin Mary, to tell her that she would be the Mother of Jesus. And she said yes! It was the best news ever.",
-   "key": "qwen:storyteller|0.9|Precursor is a big word for John the Baptist, who came to get people ready for Jesus. Then God sent Gabriel to the Virgin Mary, to tell her that she would be the Mother of Jesus. And she said yes! It was the best news ever.",
+  "name": {
+   "text": "What does the name Michael mean? Does it mean God is far away, God is asleep, or who is like God?",
+   "key": "qwen:storyteller|0.9|What does the name Michael mean? Does it mean God is far away, God is asleep, or who is like God?",
    "words": [
     [
-     1.012,
-     1.496,
-     "Precursor"
+     0.888,
+     1.084,
+     "What"
     ],
     [
-     1.527,
-     1.692,
-     "is"
+     1.096,
+     1.292,
+     "does"
     ],
     [
-     1.703,
-     1.869,
-     "a"
-    ],
-    [
-     1.879,
-     2.108,
-     "big"
-    ],
-    [
-     2.123,
-     2.352,
-     "word"
-    ],
-    [
-     2.367,
-     2.596,
-     "for"
-    ],
-    [
-     2.611,
-     2.904,
-     "John"
-    ],
-    [
-     2.923,
-     3.088,
+     1.305,
+     1.446,
      "the"
     ],
     [
-     3.099,
-     3.583,
-     "Baptist,"
+     1.455,
+     1.706,
+     "name"
     ],
     [
-     3.982,
-     4.122,
-     "who"
+     1.722,
+     2.081,
+     "Michael"
     ],
     [
-     4.131,
-     4.378,
-     "came"
+     2.104,
+     2.3,
+     "mean?"
     ],
     [
-     4.394,
-     4.534,
-     "to"
+     3.391,
+     3.623,
+     "Does"
     ],
     [
-     4.543,
-     4.737,
-     "get"
+     3.638,
+     3.806,
+     "it"
     ],
     [
-     4.749,
-     5.051,
-     "people"
+     3.817,
+     4.049,
+     "mean"
     ],
     [
-     5.07,
-     5.317,
-     "ready"
-    ],
-    [
-     5.333,
-     5.527,
-     "for"
-    ],
-    [
-     5.539,
-     5.895,
-     "Jesus."
-    ],
-    [
-     7.312,
-     7.545,
-     "Then"
-    ],
-    [
-     7.56,
-     7.793,
+     4.064,
+     4.296,
      "God"
     ],
     [
-     7.808,
-     8.106,
-     "sent"
+     4.311,
+     4.479,
+     "is"
     ],
     [
-     8.125,
-     8.617,
-     "Gabriel"
+     4.49,
+     4.722,
+     "far"
     ],
     [
-     8.649,
-     8.817,
-     "to"
+     4.737,
+     5.034,
+     "away,"
     ],
     [
-     8.828,
-     8.996,
-     "the"
+     5.699,
+     5.943,
+     "God"
     ],
     [
-     9.007,
-     9.434,
-     "Virgin"
+     5.959,
+     6.136,
+     "is"
     ],
     [
-     9.462,
-     9.759,
-     "Mary,"
+     6.147,
+     6.528,
+     "asleep,"
     ],
     [
-     10.396,
-     10.559,
-     "to"
-    ],
-    [
-     10.57,
-     10.796,
-     "tell"
-    ],
-    [
-     10.81,
-     10.973,
-     "her"
-    ],
-    [
-     10.983,
-     11.209,
-     "that"
-    ],
-    [
-     11.224,
-     11.387,
-     "she"
-    ],
-    [
-     11.397,
-     11.623,
-     "would"
-    ],
-    [
-     11.638,
-     11.801,
-     "be"
-    ],
-    [
-     11.811,
-     11.974,
-     "the"
-    ],
-    [
-     11.985,
-     12.273,
-     "Mother"
-    ],
-    [
-     12.292,
-     12.455,
-     "of"
-    ],
-    [
-     12.465,
-     12.879,
-     "Jesus."
-    ],
-    [
-     13.755,
-     14.069,
-     "And"
-    ],
-    [
-     14.089,
-     14.316,
-     "she"
-    ],
-    [
-     14.33,
-     14.644,
-     "said"
-    ],
-    [
-     14.664,
-     14.978,
-     "yes!"
-    ],
-    [
-     16.008,
-     16.173,
-     "It"
-    ],
-    [
-     16.183,
-     16.41,
-     "was"
-    ],
-    [
-     16.425,
-     16.589,
-     "the"
-    ],
-    [
-     16.599,
-     16.889,
-     "best"
-    ],
-    [
-     16.908,
-     17.135,
-     "news"
-    ],
-    [
-     17.15,
-     17.377,
-     "ever."
-    ]
-   ],
-   "dur": 17.617
-  },
-  "teach-recap": {
-   "text": "True or false? Gabriel told the Virgin Mary that she would be the Mother of Jesus.",
-   "key": "qwen:storyteller|0.9|True or false? Gabriel told the Virgin Mary that she would be the Mother of Jesus.",
-   "words": [
-    [
-     0.302,
-     0.561,
-     "True"
-    ],
-    [
-     0.578,
-     0.765,
+     7.049,
+     7.211,
      "or"
     ],
     [
-     0.777,
-     1.108,
-     "false?"
+     7.222,
+     7.385,
+     "who"
     ],
     [
-     2.683,
-     3.112,
-     "Gabriel"
+     7.395,
+     7.558,
+     "is"
     ],
     [
-     3.14,
-     3.456,
-     "told"
+     7.568,
+     7.856,
+     "like"
     ],
     [
-     3.476,
-     3.623,
-     "the"
-    ],
-    [
-     3.632,
-     4.005,
-     "Virgin"
-    ],
-    [
-     4.029,
-     4.289,
-     "Mary"
-    ],
-    [
-     4.305,
-     4.509,
-     "that"
-    ],
-    [
-     4.522,
-     4.669,
-     "she"
-    ],
-    [
-     4.678,
-     4.881,
-     "would"
-    ],
-    [
-     4.894,
-     5.041,
-     "be"
-    ],
-    [
-     5.05,
-     5.197,
-     "the"
-    ],
-    [
-     5.207,
-     5.467,
-     "Mother"
-    ],
-    [
-     5.483,
-     5.63,
-     "of"
-    ],
-    [
-     5.639,
-     6.012,
-     "Jesus."
+     7.875,
+     8.1,
+     "God?"
     ]
    ],
-   "dur": 6.19
+   "dur": 8.323
+  },
+  "name-recap": {
+   "text": "What does the name Michael mean? Does it mean God is far away, God is asleep, or who is like God?",
+   "key": "qwen:storyteller|0.9|What does the name Michael mean? Does it mean God is far away, God is asleep, or who is like God?",
+   "words": [
+    [
+     0.888,
+     1.084,
+     "What"
+    ],
+    [
+     1.096,
+     1.292,
+     "does"
+    ],
+    [
+     1.305,
+     1.446,
+     "the"
+    ],
+    [
+     1.455,
+     1.706,
+     "name"
+    ],
+    [
+     1.722,
+     2.081,
+     "Michael"
+    ],
+    [
+     2.104,
+     2.3,
+     "mean?"
+    ],
+    [
+     3.391,
+     3.623,
+     "Does"
+    ],
+    [
+     3.638,
+     3.806,
+     "it"
+    ],
+    [
+     3.817,
+     4.049,
+     "mean"
+    ],
+    [
+     4.064,
+     4.296,
+     "God"
+    ],
+    [
+     4.311,
+     4.479,
+     "is"
+    ],
+    [
+     4.49,
+     4.722,
+     "far"
+    ],
+    [
+     4.737,
+     5.034,
+     "away,"
+    ],
+    [
+     5.699,
+     5.943,
+     "God"
+    ],
+    [
+     5.959,
+     6.136,
+     "is"
+    ],
+    [
+     6.147,
+     6.528,
+     "asleep,"
+    ],
+    [
+     7.049,
+     7.211,
+     "or"
+    ],
+    [
+     7.222,
+     7.385,
+     "who"
+    ],
+    [
+     7.395,
+     7.558,
+     "is"
+    ],
+    [
+     7.568,
+     7.856,
+     "like"
+    ],
+    [
+     7.875,
+     8.1,
+     "God?"
+    ]
+   ],
+   "dur": 8.323
   }
  }
 }

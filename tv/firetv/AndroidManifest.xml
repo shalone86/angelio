@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Angelio for Fire TV: one screen that shows angelio.org. Notes: docs/wip/tv-app.md. Build: tv/firetv/build.sh -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.angelio.tv" android:versionCode="1" android:versionName="1.0">
+  <uses-sdk android:minSdkVersion="25" android:targetSdkVersion="34" />
+  <uses-permission android:name="android.permission.INTERNET" />
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+  <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+  <uses-feature android:name="android.software.leanback" android:required="false" />
+  <application android:label="@string/app_name" android:icon="@mipmap/icon" android:banner="@drawable/banner" android:hardwareAccelerated="true"
+      android:allowBackup="true" android:usesCleartextTraffic="false" android:theme="@style/App">
+    <meta-data android:name="android.webkit.WebView.MetricsOptOut" android:value="true" />
+    <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask" android:screenOrientation="landscape"
+        android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|smallestScreenSize|uiMode|density">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+        <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+      </intent-filter>
+    </activity>
+  </application>
+</manifest>

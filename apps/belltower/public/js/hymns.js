@@ -115,8 +115,8 @@ export const HYMNS = [
       { n: "do':4 do':2 sol:6", w: "all is bright," },
       { n: "la:4 la:2 do':3 ti la:2 sol:3 la sol:2 mi:6", w: "Round yon Vir- gin Mo- ther _ and Child," },
       { n: "la:4 la:2 do':3 ti la:2 sol:3 la sol:2 mi:6", w: "Ho- ly In- fant so ten- der and mild," },
-      { n: "re':4 re':2 fa':3 re' ti:2 do':6 mi':6", t: "Sleep in heav'nly peace," },
-      { n: "do':3 sol mi:2 sol:3 fa re:2 do:12", t: "sleep in heav'nly peace." },
+      { n: "re':4 re':2 fa':3 re' ti:2 do':6 mi':6", w: "Sleep in heav- en- ly peace, _" },
+      { n: "do':3 sol mi:2 sol:3 fa re:2 do:12", w: "sleep _ in heav- en- ly peace." },
     ],
   },
   {
@@ -299,7 +299,7 @@ export const HYMNS = [
   {
     // ADESTE FIDELES read note for note from the public-domain score on hymnary.org (G major, so do is G), verse 1 set
     // syllable for syllable as the score sets it. Words: Hymns Ancient and Modern (1874 edition, hymn 42, archive.org).
-    // Verses 2 to 4 don't have verse 1's syllables, so their lines light up whole; every refrain is sung note for note.
+    // The last verse has other syllables than verse 1, so it holds its notes in other places; every refrain is the same.
     id: "adeste", key: "G", title: "O Come, All Ye Faithful", tune: "ADESTE FIDELES",
     credit: "Words: Latin, 18th century, tr. Frederick Oakeley, 1841. Tune: John F. Wade, about 1751.",
     bpm: 96, seasons: ["christmas"], songbook: true,
@@ -315,8 +315,8 @@ export const HYMNS = [
     ],
     verses: [
       [
-        { t: "Yea, Lord, we greet Thee," }, { t: "Born this happy morning;" }, { t: "Jesu, to Thee be glory given;" },
-        { t: "Word of the Father," }, { t: "Now in flesh appearing;" },
+        "Yea, Lord, we greet _ Thee,", "Born this hap- py morn- ing;", "Je- su, to Thee be _ glo- ry giv- _ _ en;",
+        "Word of the Fa- ther,", "Now in flesh ap- pear- _ ing;",
         "O come, let us a- dore Him,", "O come, let us a- dore Him,", "O come, let us a- dore Him, _ Christ _ the Lord.",
       ],
     ],

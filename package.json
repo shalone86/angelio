@@ -15,5 +15,8 @@
     "kit-check": "node tools/kit-check.mjs",
     "kit-sync": "node tools/kit-sync.mjs"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "yaml": "2.6.1"
+  }
 }

@@ -423,6 +423,150 @@ export const SCENES = {
       v.set(25, 20, 23, "#3a2a1e"); v.set(25, 20, 24, "#ffe27a"); v.set(25, 20, 25, "#ffb43a"); v.set(25, 20, 26, "#ff8a1f");
     },
   },
+  believe: {
+    label: "What We Believe", note: "A big open Bible on a golden stand, a white dove above it in rays of light, and two candles.",
+    sky: ["#1b3f9a", "#8fc4f4"], props: ["open Bible", "dove", "rays of light", "candles", "cloud"],
+    build(v) {
+      plate(v, "#e9dfc6", { edge: "#a88f5c" });
+      const gold = tex("#f2c230", 0.05);
+      v.box(9, 11, 2, 23, 19, 2, tex("#c8a24a", 0.05)); v.cone(16, 15, 3, 5, 3, 1.6, gold);
+      // the Bible, lying open and tipped toward us: a red cover, thick pages, lines of writing and a painted first letter
+      for (let y = 9; y <= 21; y++) { const z0 = 6 + Math.round((y - 9) * 0.55); for (let x = 5; x <= 27; x++) { const d = Math.abs(x - 16); v.set(x, y, z0, "#a8283a"); if (y === 9 || y === 21 || d > 10) { v.set(x, y, z0 + 1, d === 11 || y === 9 ? "#8a1f30" : "#a8283a"); continue; } const up = d === 0 ? 1 : d < 3 ? 2 : d < 9 ? 3 : 2; for (let k = 1; k <= up; k++) v.set(x, y, z0 + k, k === up ? "#fffaf0" : k % 2 ? "#e6dabb" : "#f4ead0"); const line = y % 2 === 0 && d >= 2 && d <= 9 && y > 10 && y < 20; if (line && !(y === 12 && d > 6)) v.set(x, y, z0 + up, "#93836a"); } }
+      for (let x = 7; x <= 9; x++) for (let y = 17; y <= 19; y++) { const z = 6 + Math.round((y - 9) * 0.55) + 3; v.set(x, y, z, x === 8 && y === 18 ? "#f2c230" : "#2f62c8"); }
+      v.box(16, 7, 5, 16, 8, 8, "#2f62c8"); v.set(16, 7, 4, "#f2c230");                                                     // the ribbon
+      // rays of light, a small cloud, and the dove with its wings out
+      for (let i = 0; i < 9; i++) { const a = Math.PI * (i / 8), n = i % 2 ? 6 : 8; for (let k = 5; k <= n; k++) v.set(16 + Math.cos(a) * k * 1.35, 21, 22 + Math.sin(a) * k, k > 6 ? "#fff0a8" : "#ffd84a"); }
+      const W = (x, y, z) => shade("#ffffff", 0.95 + hash(x, y, z) * 0.05);
+      v.box(15, 17, 20, 17, 20, 24, W); v.box(15, 16, 24, 17, 18, 26, W); v.set(16, 15, 25, "#f0a030"); v.set(15, 16, 26, "#2a1a10"); v.set(17, 16, 26, "#2a1a10"); v.box(14, 19, 17, 18, 20, 19, W); v.set(13, 20, 17, W); v.set(19, 20, 17, W);
+      for (const s of [-1, 1]) for (let k = 2; k <= 9; k++) { const top = 23 + Math.round(Math.sin((k / 9) * 2.2) * 3), low = top - (k < 7 ? 3 : 9 - k); for (let z = low; z <= top; z++) v.set(16 + s * k, 19, z, z === low && k % 2 ? "#cfdcf0" : W(k, s, z)); }
+      for (const x of [7, 25]) { v.box(x - 2, 4, 2, x + 2, 8, 2, gold); candle(v, x, 6, 2, 6, "#fffdf2"); }
+    },
+  },
+  live: {
+    label: "How We Live", note: "The two stone tablets of the Ten Commandments on a hill, a big red heart in front, a loaf in a basket to share, a path and flowers.",
+    sky: ["#1f6f8f", "#9fe0c8"], props: ["stone tablets", "heart", "bread basket", "path", "flowers", "apple tree"],
+    build(v) {
+      plate(v, "#7dc25e", { edge: "#3d7f35" });
+      // a low green hill at the back, in steps
+      for (const [z, rx, ry, c] of [[2, 11, 6.5, "#79bd5a"], [3, 9.4, 5.2, "#84c864"], [4, 8, 4, "#90d270"]]) for (let x = 3; x < 30; x++) for (let y = 12; y < 29; y++) if (((x - 16) / rx) ** 2 + ((y - 20) / ry) ** 2 <= 1) v.set(x, y, z, tex(c, 0.08));
+      // the two tablets, round at the top, five carved lines on each
+      const S = tex("#eadbb8", 0.03), E = tex("#c9b388", 0.05);
+      for (const cx of [11, 21]) {
+        for (let x = -4; x <= 4; x++) for (let z = 5; z <= 24; z++) { const up = z - 20; if (up > 0 && Math.hypot(x, up) > 4.3) continue; const rim = Math.abs(x) === 4 || z === 5 || (up > 0 && Math.hypot(x, up) > 3.3); for (let y = 19; y <= 20; y++) v.set(cx + x, y, z, rim || y > 19 ? E : S); }
+        [5, 4, 5, 3, 5].forEach((n, i) => { for (let x = 0; x < n; x++) v.set(cx - 2 + x, 19, 21 - i * 3, "#8a6a3e"); });
+      }
+      // the path up to them
+      for (let y = 2; y <= 14; y++) { const mid = 16 + Math.round(Math.sin(y * 0.55) * 1.4); for (let x = mid - 2; x <= mid + 2; x++) if (v.get(x, y, 1)) v.set(x, y, 1, hash(x >> 1, y >> 1, 1) > 0.5 ? "#e8d3a0" : "#d9bf86"); }
+      // the heart: love God, and love your neighbor
+      v.bitmap(11, 10, 13, [".XXX...XXX.", "XPPXX.XXXXX", "XPXXXXXXXXD", "XXXXXXXXXXD", "XXXXXXXXXDD", ".XXXXXXXDD.", "..XXXXXDD..", "...XXXDD...", "....XDD....", ".....D....."], { X: "#e0384a", P: "#ff9aa6", D: "#b8263a" }, 3);
+      v.box(15, 11, 2, 17, 11, 4, "#e8e0cc");
+      // a basket with loaves, to share
+      v.cone(26, 10, 2, 4, 2, 2.8, (x, y, z) => (x + y + z) % 2 ? "#a8743a" : "#c08a4a"); v.ellipsoid(25, 10, 6, 2, 1.4, 1.4, tex("#d99a4e", 0.08)); v.ellipsoid(27, 10, 6, 1.6, 1.4, 1.3, tex("#c98540", 0.08)); v.set(25, 9, 7, "#f4d090"); v.set(27, 9, 7, "#f4d090");
+      // an apple tree, and flowers
+      v.box(5, 15, 2, 6, 16, 6, "#6b4423"); v.ball(5, 15, 10, 3.6, tex("#4a9a48", 0.13)); for (const [x, y, z] of [[3, 12, 10], [6, 12, 12], [7, 13, 9], [2, 14, 12], [5, 12, 8]]) v.set(x, y, z, "#e23b3b");
+      [[7, 8, "#ffd23a"], [9, 5, "#ff8fb8"], [23, 6, "#ffffff"], [22, 12, "#ffd23a"], [5, 11, "#c79af0"], [28, 14, "#ff8fb8"], [12, 6, "#ffffff"]].forEach(([x, y, c]) => { v.set(x, y, 2, "#3f8f3f"); v.set(x, y, 3, c); });
+    },
+  },
+  "early-church": {
+    label: "The Early Church", note: "The doorway of a catacomb in a rocky hill, lit from inside, a gold Chi-Rho above it, cypress trees, oil lamps and the fish the first Christians drew.",
+    sky: ["#2a2352", "#e0905a"], props: ["catacomb door", "Chi-Rho", "cypress trees", "oil lamps", "fish"],
+    build(v) {
+      plate(v, "#d9b97c", { edge: "#8a6a3c" });
+      // the rocky hill, in ledges, grass on its top
+      for (let x = 2; x < 30; x++) for (let y = 13; y < 30; y++) {
+        const d = Math.hypot((x - 16) / 12.5, (y - 21) / 8.2); if (d > 1 || Math.hypot(x - 16, y - 16) > 14) continue;
+        const h = Math.max(1, Math.round((17 - d * d * 11 + (hash(x >> 2, y >> 2, 5) - 0.5) * 2) / 2) * 2);
+        for (let z = 2; z < 2 + h; z++) v.set(x, y, z, z >= 1 + h ? tex(hash(x, y, 9) > 0.3 ? "#7aa850" : "#8fb85e", 0.08) : tex(((z >> 1) % 3) ? "#c9a06a" : "#b58a58", 0.09));
+      }
+      // the front: a flat face of stone blocks with an arched door, warm light inside and steps going down
+      for (let x = 9; x <= 23; x++) for (let z = 2; z <= 21; z++) { const top = 21 - Math.max(0, Math.abs(x - 16) - 3); if (z > top) continue; for (let y = 12; y <= 14; y++) v.set(x, y, z, z === top ? "#efe0bc" : tex((z % 4 === 1 || (x + (z >> 2) * 3) % 6 === 0) ? "#c0a274" : "#dcc498", 0.05)); }
+      for (let x = 12; x <= 20; x++) for (let z = 2; z <= 11; z++) { const up = z - 7, r = up > 0 ? Math.hypot(x - 16, up) : Math.abs(x - 16); if (r > 4.3) continue; if (r > 3.3) { v.set(x, 11, z, "#b08a56"); v.set(x, 12, z, "#b08a56"); continue; } for (let y = 12; y <= 16; y++) v.del(x, y, z); v.set(x, 17, z, r < 1.7 && z < 8 ? "#ffd884" : r < 2.7 ? "#f0a848" : "#c87a34"); if (z < 4) v.box(x, 14 + (3 - z), z, x, 17, z, "#a88050"); }
+      // the gold Chi-Rho
+      const gold = tex("#f4c534", 0.06);
+      for (let x = 11; x <= 21; x++) for (let z = 12; z <= 21; z++) if (Math.hypot((x - 16) / 1.05, z - 16.5) <= 4.9 && v.get(x, 12, z)) v.set(x, 12, z, "#7c2f38");
+      v.bitmap(12, 11, 20, ["....XXX..", "....X..X.", "....XXX..", ".X..X..X.", "..X.X.X..", "...XXX...", "..X.X.X..", ".X..X..X."], { X: gold }, 1);
+      // oil lamps on two short pillars
+      for (const x of [8, 24]) { v.box(x - 1, 9, 2, x + 1, 11, 2, "#cdb48a"); v.box(x, 10, 3, x, 10, 5, tex("#e6d4ae", 0.04)); v.box(x - 1, 9, 6, x + 1, 11, 6, "#cdb48a"); v.box(x - 1, 10, 7, x + 1, 10, 7, "#b5683a"); v.set(x, 9, 7, "#b5683a"); v.set(x, 9, 8, "#ffb43a"); v.set(x, 9, 9, "#ffe27a"); }
+      // the fish, in small blue and white stones on the ground
+      for (let i = -7; i <= 7; i++) { const w = Math.cos((i / 5.6) * 1.35) * 2.6; for (const s of [-1, 1]) { const y = 5 + s * (i > 4 ? (i - 4.6) * 1 : Math.max(0, w)); v.set(16 + i, y, 2, "#2f7fc0"); } } v.set(12, 6, 2, "#1f4f8a");
+      for (const [x, y, h] of [[4, 13, 13], [28, 13, 15]]) { v.box(x, y, 2, x, y, 3, "#6b4423"); for (let z = 4; z <= 3 + h; z++) { const k = (z - 4) / h; v.disc(x, y, z, k < 0.25 ? 1.1 + k * 2 : 1.7 * (1 - (k - 0.25) / 0.8), tex("#2f6b3a", 0.13)); } }
+    },
+  },
+  "middle-ages": {
+    label: "The Middle Ages", note: "A tall stone cathedral with two towers and a round window of colored glass, flying buttresses, banners, and a big painted book in front.",
+    sky: ["#123f5e", "#5fb8b0"], props: ["cathedral", "rose window", "banners", "illuminated book"],
+    build(v) {
+      plate(v, "#86b862", { edge: "#44702f" });
+      const W = tex("#d6cbb4", 0.07), T = "#b9ab90", R = tex("#4c5f82", 0.08), glass = ["#e0445a", "#3f7fe0", "#ffd24a", "#3fb87a", "#a860d8"];
+      for (let y = 5; y < 13; y++) for (let x = 13; x <= 19; x++) v.set(x, y, 1, hash(x >> 1, y >> 1, 3) > 0.5 ? "#d8cfbc" : "#c4b9a2");
+      // the nave behind, a steep roof, colored windows and flying buttresses
+      v.box(11, 15, 2, 21, 27, 13, W);
+      for (let k = 0; k <= 6; k++) for (let y = 14; y <= 28; y++) { v.set(10 + k, y, 14 + k, R); v.set(22 - k, y, 14 + k, R); if (y === 27) v.box(10 + k, y, 14 + k, 22 - k, y, 14 + k, W); }
+      v.box(16, 14, 20, 16, 28, 20, "#38486a");
+      for (const [n, y] of [17, 20, 23, 26].entries()) for (const [x, out] of [[11, -1], [21, 1]]) { v.box(x, y, 5, x, y, 10, glass[n]); v.set(x, y, 11, glass[(n + 2) % 5]); v.set(x, y, 7, glass[(n + 1) % 5]); if (y < 26) { v.box(x + out * 3, y + 1, 2, x + out * 3, y + 1, 8, T); v.set(x + out * 3, y + 1, 9, "#efe6d2"); v.set(x + out * 2, y + 1, 9, T); v.set(x + out, y + 1, 10, T); } }
+      // two towers
+      for (const x of [8, 20]) {
+        v.box(x, 11, 2, x + 4, 15, 21, W); for (const z of [8, 15, 21]) v.box(x, 11, z, x + 4, 15, z, T);
+        for (const z of [10, 17]) { v.box(x + 2, 11, z, x + 2, 11, z + 2, z > 15 ? "#2f2a3a" : glass[x === 8 ? 1 : 3]); if (z > 15) { v.box(x + 1, 11, z, x + 3, 11, z + 1, "#2f2a3a"); v.set(x + 2, 11, z, "#f2c230"); } }
+        for (let z = 22; z <= 27; z++) { const h = 2.4 - (z - 22) * 0.45; v.box(Math.round(x + 2 - h), Math.round(13 - h), z, Math.round(x + 2 + h), Math.round(13 + h), z, R); }
+        v.box(x + 2, 13, 27, x + 2, 13, 30, "#f2c230"); v.box(x + 1, 13, 29, x + 3, 13, 29, "#f2c230");
+      }
+      // the front between them: the door, and the rose window
+      v.box(13, 12, 2, 19, 14, 20, W); v.box(13, 12, 9, 19, 12, 9, T);
+      for (let x = 14; x <= 18; x++) for (let z = 2; z <= 7; z++) if (z <= 5 || Math.abs(x - 16) <= 7 - z) v.set(x, 12, z, x === 14 || x === 18 || z === 7 ? "#efe6d2" : "#6b3f22"); v.box(16, 12, 2, 16, 12, 6, "#4a2a16");
+      for (let x = -3; x <= 3; x++) for (let z = -3; z <= 3; z++) { const d = Math.hypot(x, z); if (d > 3.4) continue; v.set(16 + x, 11, 14 + z, d > 2.7 ? "#efe6d2" : d < 0.6 ? "#ffe89a" : glass[(Math.round((Math.atan2(z, x) / Math.PI) * 4 + 4) + (d > 1.6 ? 2 : 0)) % 5]); }
+      // banners by the path
+      for (const [x, c] of [[7, "#c8324a"], [25, "#3565c0"]]) { v.box(x, 7, 2, x, 7, 13, "#6b4423"); v.set(x, 7, 14, "#f2c230"); v.box(x - 1, 6, 6, x + 1, 6, 12, c); v.set(x, 6, 5, c); v.box(x, 5, 8, x, 5, 11, "#ffe28a"); v.box(x - 1, 5, 10, x + 1, 5, 10, "#ffe28a"); }
+      // a big painted book on a stand
+      v.box(14, 5, 2, 18, 6, 3, "#6b4423"); for (let x = -5; x <= 5; x++) for (let y = 0; y <= 3; y++) { v.set(16 + x, 3 + y, 4 + (y >> 1), "#8a2a2a"); if (Math.abs(x) < 5) v.set(16 + x, 3 + y, 5 + (y >> 1), x === 0 ? "#d8c9a0" : x <= -3 && y >= 2 ? (x === -3 ? "#f2c230" : "#3f6fd0") : y % 2 && Math.abs(x) > 1 && x !== 4 ? "#8a7a5a" : "#fbf3dc"); }
+    },
+  },
+  missions: {
+    label: "Missions and Reform", note: "A wooden sailing ship with a red cross on its sail, on blue waves, coming to a small green island with a mission bell and a palm tree.",
+    sky: ["#17467a", "#ffd9a0"], props: ["sailing ship", "waves", "island", "mission bell", "palm tree"],
+    build(v) {
+      v.disc(16, 16, 0, 14, "#1d4f86");
+      v.disc(16, 16, 1, 14, (x, y) => { const k = Math.sin(x * 0.8 + y * 1.3) + (hash(x, y, 1) - 0.5) * 0.7; return k > 0.95 ? "#d8f2fa" : k > 0.3 ? "#5fb8e0" : "#3d94cc"; });
+      // the ship: its bow to the left, a hull of planks that opens upward, a high stern
+      const cy = 12, wood = (x, y, z) => shade((z + (x >> 2)) % 3 ? "#9a6234" : "#84502a", 1 + (hash(x, y, z) - 0.5) * 0.12);
+      const half = (x, z) => { const t = (x - 3) / 20; return t < 0 ? -1 : Math.min(4, Math.sqrt(t) * 5.2) - (6 - z) * 0.5; };
+      for (let z = 2; z <= 7; z++) for (let x = 3 + (7 - z); x <= 23; x++) { const h = half(x, z); for (let y = Math.ceil(cy - h); y <= cy + h; y++) if (z < 6 || Math.abs(y - cy) > h - 1 || x === 23) v.set(x, y, z, z === 6 ? "#e0b050" : z === 5 && Math.abs(y - cy) <= h - 1 ? tex("#c89a60", 0.08) : wood); }
+      for (let z = 7; z <= 10; z++) for (let x = 18; x <= 23; x++) for (let y = cy - 4; y <= cy + 4; y++) if (z < 9 || x === 23 || Math.abs(y - cy) === 4) v.set(x, y, z, z === 10 ? "#e0b050" : z === 8 && x < 23 && Math.abs(y - cy) < 4 ? "#c89a60" : wood);
+      for (const x of [19, 21]) v.set(x, cy - 4, 8, "#ffd66b");
+      v.line([5, cy, 7], [1, cy, 11], "#6b4423");
+      // masts, sails full of wind, a flag
+      const sail = (mx, z0, z1, w, cross) => { for (let z = z0; z <= z1; z++) for (let i = -w; i <= w; i++) { const belly = Math.round(1.8 * Math.cos((i / (w + 1)) * 1.5) * Math.sin(((z - z0 + 0.6) / (z1 - z0 + 1.2)) * Math.PI)); const on = cross && (i === 0 || i === 1 && false || Math.abs(z - (z0 + z1) / 2 - 0.5) < 0.9 && Math.abs(i) <= 2) && z > z0 && z < z1; v.set(mx + i, cy - 1 - belly, z, on ? "#cf2f3c" : shade("#fbf4e2", i % 3 === 0 ? 0.94 : 1)); } v.box(mx - w, cy - 1, z1 + 1, mx + w, cy - 1, z1 + 1, "#6b4423"); };
+      v.box(13, cy, 6, 13, cy, 27, "#6b4423"); v.box(20, cy, 9, 20, cy, 21, "#6b4423"); v.box(7, cy, 6, 7, cy, 19, "#6b4423");
+      sail(13, 10, 17, 4, true); sail(13, 20, 24, 3, false); sail(20, 13, 18, 2, false); sail(7, 10, 15, 2, false);
+      v.box(14, cy, 26, 16, cy, 27, "#f2c230"); v.set(17, cy, 26, "#f2c230");
+      for (let x = 2; x <= 22; x += 1) if (hash(x, 3, 3) > 0.35) v.set(x, Math.round(cy - Math.max(0, half(x, 2)) - 1), 2, "#eafaff");
+      // the island: sand, grass, a white wall with a bell, a palm
+      for (let x = 14; x < 30; x++) for (let y = 19; y < 30; y++) { const d = Math.hypot((x - 22) / 7, (y - 24) / 5); if (d > 1 || Math.hypot(x - 16, y - 16) > 14) continue; v.set(x, y, 2, tex("#ecd49a", 0.05)); if (d < 0.8) v.set(x, y, 3, tex("#78bb58", 0.1)); }
+      const A = tex("#fbf1dc", 0.04); v.box(19, 24, 4, 27, 25, 14, A); for (let z = 15; z <= 19; z++) { const h = 4 - (z - 15); v.box(23 - h, 24, z, 23 + h, 25, z, A); }
+      v.box(19, 24, 14, 27, 25, 14, "#d8784a"); for (let x = 21; x <= 25; x++) for (let z = 10; z <= 13; z++) if (z < 13 || Math.abs(x - 23) < 2) for (const y of [24, 25]) v.del(x, y, z); v.set(23, 24, 13, "#6b4423"); v.box(22, 24, 11, 24, 24, 12, "#e0a830"); v.box(22, 24, 10, 24, 24, 10, "#c08a20");
+      v.box(22, 24, 4, 24, 24, 7, "#7a4a26"); v.set(23, 24, 8, "#7a4a26"); v.box(23, 24, 20, 23, 24, 23, "#6b4423"); v.box(22, 24, 22, 24, 24, 22, "#6b4423");
+      v.line([12, 23, 1], [11, 23, 12], "#9a6a3c", 1); v.disc(12, 23, 2, 2.4, tex("#ecd49a", 0.05)); for (const [dx, dy] of [[4, 0], [-4, 0], [0, 4], [0, -4], [3, 3], [-3, -3], [3, -3], [-3, 3]]) { v.line([11, 23, 13], [11 + dx * 0.6, 23 + dy * 0.6, 14], "#3f9a4a"); v.line([11 + dx * 0.6, 23 + dy * 0.6, 14], [11 + dx, 23 + dy, 12], "#4fae4f"); } v.set(11, 22, 12, "#8a5a30"); v.set(12, 23, 12, "#8a5a30");
+    },
+  },
+  modern: {
+    label: "The Modern Church", note: "The world with a gold cross on top and a small white church on its table, a candle that never went out, and roses.",
+    sky: ["#4a2f6e", "#ffc9a8"], props: ["world globe", "gold cross", "small churches", "candle", "roses"],
+    build(v) {
+      plate(v, "#e6dcc8", { edge: "#a8906a" });
+      const gold = tex("#f2c230", 0.06), cx = 16, cy = 18, cz = 14, R = 7.6;
+      v.cone(cx, cy, 2, 3, 5, 4.4, tex("#7a4a26", 0.08)); v.cone(cx, cy, 4, 6, 2, 1.4, gold);
+      // the world: land drawn as a small map all the way round
+      const LAND = [".....GGG......GGGGGGGGG.....", "..GGGGGGG....GGGGGGGGGGGG...", "...GGGGG....GGGGGGGGGGGG....", "....GGG.....GG.GGGGGGGG.....", ".....GG....GGGGG.GG.GG......", "......GGG..GGGGGG..G..G.....", "......GGGG..GGGG......GG....", ".......GGG...GGG.....GGGG...", ".......GG....GG......GGG....", ".......G...................."];
+      for (let x = -9; x <= 9; x++) for (let y = -9; y <= 9; y++) for (let z = -9; z <= 9; z++) { const d = Math.hypot(x, y, z); if (d > R || d < R - 1.7) continue; const lat = Math.asin(z / d), lon = Math.atan2(x, -y); const row = Math.floor((0.5 - lat / Math.PI) * 11.4) - 0.5 | 0, col = (Math.floor((lon / (2 * Math.PI) + 0.52) * 28) + 28) % 28; const land = LAND[row]?.[col] === "G"; v.set(cx + x, cy + y, cz + z, Math.abs(z) >= 7 ? "#f4fbff" : land ? tex(hash(x >> 1, y >> 1, z >> 1) > 0.7 ? "#a8c860" : "#5fae54", 0.07) : tex("#2f86cf", 0.05)); }
+      v.box(16, 18, 22, 16, 18, 30, gold); v.box(13, 18, 27, 19, 18, 27, gold); v.disc(16, 18, 22, 1.4, gold);
+      // small churches from different places round the table
+      const small = (x, y, wall, roof, dome) => { v.box(x, y, 2, x + 4, y + 4, 5, tex(wall, 0.05)); if (dome) { [2.2, 2.4, 1.8, 1].forEach((r, i) => v.disc(x + 2, y + 2, 6 + i, r, tex(roof, 0.08))); v.box(x + 2, y + 2, 10, x + 2, y + 2, 12, gold); v.box(x + 1, y + 2, 11, x + 3, y + 2, 11, gold); } else { for (let k = 0; k <= 2; k++) v.box(x + k, y, 6 + k, x + 4 - k, y + 4, 6 + k, tex(roof, 0.08)); v.box(x + 2, y, 9, x + 2, y, 11, gold); v.box(x + 1, y, 10, x + 3, y, 10, gold); } v.box(x + 2, y, 2, x + 2, y, 4, "#6b4423"); v.set(x + 1, y, 4, "#ffd66b"); v.set(x + 3, y, 4, "#ffd66b"); };
+      small(4, 10, "#fbf6ea", "#c8583a", false); small(23, 10, "#f6e6b8", "#3f78c8", true); small(5, 22, "#d8b48a", "#8a5a30", false); small(22, 22, "#e8d8f0", "#3f9a6a", true);
+      // the candle that never went out, and roses
+      candle(v, 16, 6, 2, 5, "#fffdf2"); v.box(14, 5, 2, 18, 7, 2, gold);
+      for (const [x, y, c] of [[11, 6, "#e8486a"], [21, 6, "#ff9ab8"]]) rose(v, x, y, 2, 3, c);
+    },
+  },
 };
 
 /** The checklist slug of a scene. */
@@ -438,7 +582,8 @@ export const COURSE_SCENE_ITEMS = Object.entries(SCENES).map(([id, s]) => ({
 
 // Which course gets which scene: by its id, else by words in its id and title.
 const BY_ID = { advent: "advent", "advent-christmas": "christmas", "lent-easter": "easter", celebrate: "sacraments", lent: "lent", easter: "easter", prayer: "prayer", angels: "angels", "intro-to-byzantine-rite": "byzantine", "all-about-popes": "popes",
-  "catholic-saints-for-boys": "saints-boys", "catholic-saints-for-girls": "saints-girls", "catholic-comics": "comics", believe: "sacraments" };
+  "catholic-saints-for-boys": "saints-boys", "catholic-saints-for-girls": "saints-girls", "catholic-comics": "comics", believe: "believe",
+  live: "live", "early-church": "early-church", "middle-ages": "middle-ages", "missions-and-reform": "missions", modern: "modern" };
 const WORDS = [[/celebrate|feast|liturgical year/, "celebrate"], [/advent/, "advent"], [/christmas|nativity/, "christmas"], [/lent\b|ash wednesday/, "lent"], [/easter|holy week|resurrection|tomb/, "easter"],
   [/pray|rosary|mary|marian/, "prayer"], [/angel/, "angels"], [/byzantine|eastern|iconostasis|liturgy/, "byzantine"], [/pope|papacy|peter/, "popes"],
   [/saint.*(girl|women|sister)|(girl|women|sister).*saint/, "saints-girls"], [/saint.*(boy|men|brother)|(boy|men|brother).*saint/, "saints-boys"], [/saint/, "saints"],

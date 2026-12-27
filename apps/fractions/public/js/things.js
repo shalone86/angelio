@@ -13,7 +13,7 @@ export const thing = (file) => `<img class="thing" src="things/${file}.webp" alt
 export const HOSTS = { 1: "chick", 2: "fox", 3: "owl", 4: "eagle", 5: "lion" };
 /** A "How it works" card: the grade's host tells it, and its picture sits in the example's corner. */
 export const withHost = (card, grade) => card && { ...card, emoji: hostPic(grade), exampleHtml: `<span class="card-pic" aria-hidden="true">${card.emoji}</span>${card.exampleHtml ?? ""}` };
-export const hostPic = (grade) => thing(`host-${HOSTS[grade] ?? HOSTS[1]}`);
+export const hostPic = (grade) => thing(`host-${HOSTS[grade] ?? HOSTS[1]}`).replace("<img", "<img data-host");
 /** Every picture file in things/. */
 export const FILES = [...new Set([...Object.values(THING_PICS), ...["brownies"], ...Object.values(HOSTS).map((h) => `host-${h}`)])];
 /** Fetch them all early, so none pops in late in the middle of a question. */
