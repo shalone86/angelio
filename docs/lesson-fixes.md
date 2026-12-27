@@ -400,3 +400,4 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - **Check the quotations before sending** (Dec 26): a PDF can't be read by the check; name a web page that has the words.
 - **The host's mouth moves too** (Today, Dec 26): "the narrator mouth isn't moving while he talks". Whoever stands on the mark `host` talks with every word that isn't somebody else's, in questions as well (`storyteller` in `core.js`; `stage: { host: name }` for another).
 - **"You do!" is a command** (Dec 26): respell it `YOU DO`, so it is loud and falls. Coptic: `Koptik` (two words, `Cop tick`, sounded strange).
+- **Each course has its own thumbnail color** (Dec 26): "the early church and the middle ages have the same bg color". Early Church is gold (`#6a4410`, `#c8922e`, `#ffe9b0`, his pick), Middle Ages teal, Missions blue, Modern purple. Check the other courses before choosing one.

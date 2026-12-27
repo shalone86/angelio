@@ -7,3 +7,7 @@ __pycache__/
 
 # side copies made by AI builders
 .claude/worktrees/
+
+# the hosts' recordings packed for trips, made when an app is put up (tools/host-packs.mjs)
+apps/*/public/said/*.pack
+apps/*/public/said/packs.json
