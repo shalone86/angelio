@@ -294,8 +294,9 @@ export function melodyAbc(melody, sectionLines, { key = "C", meter = [4, 4], tem
   const wordsLines = sectionLines.filter((l) => l.type === "words");
   const sylls = [], chordAt = new Map();
   for (const l of wordsLines) {
-    const s = syllables(l.text), base = sylls.length;
-    for (const c of l.chords) if (s.length) chordAt.set(base + syllableAt(s, c.at), c.chord);
+    const s = l.sylls ?? syllables(l.text), base = sylls.length; // (a Song Maker song says which note each syllable and chord is on)
+    for (const [i, chord] of l.noteChords ?? []) chordAt.set(base + i, chord);
+    if (!l.noteChords) for (const c of l.chords) if (s.length) chordAt.set(base + syllableAt(s, c.at), c.chord);
     sylls.push(...s);
   }
   // A chord on a held syllable (_) or past the words still goes on that note.
@@ -368,6 +369,7 @@ function wordsHtml(line, semis, key) {
     prev = m.at;
   }
   html += esc(strip(raw.slice(prev)));
+  if (line.note) html += ` <small class="ls-muted ls-who">(${esc(line.note)})</small>`;
   return `<div class="ls-line${marks.length ? " has-chords" : ""}">${html.replace(/\s{2,}/g, " ")}</div>`;
 }
 const tag = (c) => `<span class="ls-tag" style="--c:${chordColor(c)}">${esc(c)}</span>`;
@@ -377,7 +379,7 @@ const tag = (c) => `<span class="ls-tag" style="--c:${chordColor(c)}">${esc(c)}<
  * Returns { problems: ["Verse 1: 11 notes, 12 syllables"] } so the editor can say what doesn't line up.
  */
 export function renderSheet(el, data, { transpose = 0, chordsOverWords = true } = {}) {
-  const sheet = parseSheet(data.text);
+  const sheet = data.sheet ?? parseSheet(data.text); // data.sheet: already in parts, from the Song Maker
   const key = data.key || "C", shownKey = keyName(key, transpose), meter = meterOf(data.meter);
   const T = (c) => transposeChord(c, transpose, key);
   const problems = [];
@@ -389,7 +391,7 @@ export function renderSheet(el, data, { transpose = 0, chordsOverWords = true } 
     const k = JSON.stringify(guitarShape(c)) + (guitarShape(c) ? "" : c);
     if (!shapes.has(k)) { shapes.add(k); used.push(c); }
   }
-  const byline = [data.words && `Words by ${esc(data.words)}`, data.tune && `Tune: “${esc(data.tune)}”`, `Key of ${esc(shownKey)}`, data.license === "CC0" ? "Free to share (CC0)" : esc(data.license ?? "")].filter(Boolean).join(" · ");
+  const byline = [data.credit && esc(data.credit), data.words && `Words by ${esc(data.words)}`, data.tune && `Tune: “${esc(data.tune)}”`, `Key of ${esc(shownKey)}`, data.license === "CC0" ? "Free to share (CC0)" : esc(data.license ?? "")].filter(Boolean).join(" · ");
   const beats = meter[0] === 6 && meter[1] === 8 ? 2 : meter[0];
   const tiles = vs.map((v) => `
     <div class="ls-vamp"><div class="ls-lab">${esc(v.names.map(label).join(" & "))}: play this loop</div>
@@ -398,9 +400,9 @@ export function renderSheet(el, data, { transpose = 0, chordsOverWords = true } 
   const sections = sheet.sections.map((s) => {
     const isChorus = /chorus|refrain/.test(s.kind);
     if (s.repeat) return `<div class="ls-sec ls-again"><span class="ls-pill">${esc(s.name)}</span>${isChorus ? "<span class=\"ls-muted\">sing the chorus again</span>" : ""}</div>`;
-    const body = s.lines.map((l) => (chordsOverWords || l.type === "chords" ? wordsHtml(l, transpose, key) : `<div class="ls-line">${esc(plainWords(l.text))}</div>`)).join("");
+    const body = s.lines.map((l) => (chordsOverWords || l.type === "chords" ? wordsHtml(l, transpose, key) : `<div class="ls-line">${esc(plainWords(l.text))}${l.note ? ` <small class="ls-muted ls-who">(${esc(l.note)})</small>` : ""}</div>`)).join("");
     const box = isChorus && firstChorus; if (isChorus) firstChorus = false;
-    return `<div class="ls-sec${box ? " ls-chorus" : ""}"><span class="ls-pill">${esc(s.name)}${box ? " <small>after every verse</small>" : ""}</span>${body}</div>`;
+    return `<div class="ls-sec${box ? " ls-chorus" : ""}"><span class="ls-pill">${esc(s.name)}${box && !data.sheet ? " <small>after every verse</small>" : ""}</span>${body}</div>`;
   }).join("");
   const tunes = Object.entries(data.melodies ?? {}).filter(([, m]) => m?.length).map(([name], i) => `<div class="ls-tune"><div class="ls-lab">How the tune goes: ${esc(name)}</div><div class="ls-staff" data-i="${i}"></div></div>`).join("");
   el.innerHTML = `
