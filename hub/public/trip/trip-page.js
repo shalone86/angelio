@@ -3,7 +3,7 @@
 // service worker saves its own files when it's installed here, and kit/sw-offline.js plays the saved videos back.
 import {
   CACHES, SAVE_KEY, workers, versionOf, staleWorkers, watchRows, defaultTicks, filesFor, sizeOf, fmtBytes, rowLine,
-  storageLine, DATA_URLS, artUrls, voiceUrls, hostUrls, HOST_APPS, whenLine, mediaKey, IDLE_MS, WORKER_MS, idleTimer, withTimeout,
+  storageLine, DATA_URLS, artUrls, voiceUrls, hostUrls, HOST_APPS, HOST_CACHE, HOST_MB, whenLine, mediaKey, IDLE_MS, WORKER_MS, idleTimer, withTimeout,
 } from "/js/trip.js";
 
 const $ = (s) => document.querySelector(s);
@@ -61,7 +61,7 @@ function drawTotals() {
   const files = filesFor(rows, [...ticked]);
   const { bytes, unknown } = sizeOf(files, sizes);
   const vids = files.length ? `the videos you ticked (${unknown ? "about " : ""}${fmtBytes(bytes)})` : "no videos (tick some above)";
-  $("#sizes").textContent = `Every app and game (about 45 MB), the recorded voices and ${vids}.`;
+  $("#sizes").textContent = `Every app and game (about 45 MB), the recorded voices (about ${HOST_MB} MB) and ${vids}.`;
 }
 
 function drawState() {
@@ -193,11 +193,22 @@ async function downloadNow() {
       } catch { /* that one stays online-only */ } finally { dog.stop(); }
     }
     try { await data.put("/watch/data/sizes.json", new Response(JSON.stringify(sizes), { headers: { "content-type": "application/json" } })); } catch { /* fine */ }
-    const haveVoice = new Set((await voice.keys()).map((r) => new URL(r.url).pathname + new URL(r.url).search));
-    const hosts = (await Promise.all(HOST_APPS.map((a) => import(`/${a}/js/host-lines.js`).then((h) => hostUrls(h.HOST_LINES, h.HOST_VERSION, a)).catch(() => [])))).flat();
-    const voices = [...voiceUrls(clips?.clips, get("angelio:voice") || "f", code), ...hosts].filter((u) => !haveVoice.has(u));
+    const saved = async (c) => { try { return (await c.keys()).map((r) => new URL(r.url).pathname + new URL(r.url).search); } catch { return []; } };
+    const inVoice = await saved(voice), haveVoice = new Set(inVoice);
+    const hosts = [];
+    for (const a of HOST_APPS) { // the learning apps' animals: what's new is saved, what no lesson plays any more goes
+      const h = await import(`/${a}/js/host-lines.js`).catch(() => null);
+      if (!h) continue; // couldn't be read: it keeps what it has
+      const c = await caches.open(HOST_CACHE + a), want = hostUrls(h.HOST_LINES, h.HOST_VERSION, a), wanted = new Set(want), got = new Set(await saved(c));
+      for (const u of inVoice.filter((u) => u.startsWith(`/${a}/said/`))) { // from an older trip, when they were all kept together
+        try { if (wanted.has(u) && !got.has(u)) { await c.put(u, await voice.match(u)); got.add(u); } await voice.delete(u); } catch { /* it's downloaded again */ }
+      }
+      for (const u of got) if (!wanted.has(u)) await c.delete(u);
+      for (const u of want) if (!got.has(u)) hosts.push([c, u]);
+    }
+    const voices = voiceUrls(clips?.clips, get("angelio:voice") || "f", code).filter((u) => !haveVoice.has(u));
     const models = artUrls(art);
-    const small = [...models.map((u) => [data, u]), ...voices.map((u) => [voice, u])];
+    const small = [...models.map((u) => [data, u]), ...voices.map((u) => [voice, u]), ...hosts];
     let m = 0;
     await pool(small, 6, async ([c, u]) => {
       try { await saveFile(c, u); } catch { /* one missing line or model is read or drawn another way */ }
@@ -259,7 +270,7 @@ async function downloadNow() {
 async function removeAll() {
   if (!confirm("Remove the saved videos, voices and the home pages from this device? The apps still work online.")) return;
   for (const c of Object.values(CACHES)) await caches.delete(c).catch(() => {});
-  for (const k of await caches.keys()) if (k.startsWith("hub-shell-")) await caches.delete(k);
+  for (const k of await caches.keys()) if (k.startsWith("hub-shell-") || k.startsWith(HOST_CACHE)) await caches.delete(k);
   const hub = await navigator.serviceWorker.getRegistration("/").catch(() => null);
   if (hub && new URL(hub.scope).pathname === "/") await hub.unregister().catch(() => {});
   try { localStorage.removeItem(SAVE_KEY); } catch { /* fine */ }
