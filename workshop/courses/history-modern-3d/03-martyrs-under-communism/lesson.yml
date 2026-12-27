@@ -110,7 +110,7 @@ sections:
 
   - id: lead-1
     say: >-
-      Welcome, dear friends! Today's story is about people who were very brave. Not so long ago, rulers called communists took over many countries. They said, There is no God! They closed churches, and they put many people in prison for praying. Orthodox Christians, Catholics, and many others were all hurt. In 1946, they told the Greek Catholics of Ukraine, Your Church is not allowed anymore! And they locked the church doors. But Jesus had said,
+      Welcome, dear friends! Today's story is about people who were very brave. Not so long ago, many countries had a kind of government called communism. The rulers wanted to control everything, and they taught that there is no God! They closed churches, and they put many people in prison for praying. Orthodox Christians, Catholics, and many others were hurt. In 1946, they told the Greek Catholics of Ukraine, Your Church is not allowed anymore! And they locked the church doors. But Jesus had said,
     cues:
       - { at: 0, camera: wide, card: none, show: [grandpa, kid, board], grandpa: wave, kid: hands-back }
       - { at: "Today's story", camera: talk, grandpa: stand, kid: stand }
@@ -180,7 +180,7 @@ sections:
 
   - id: show-2
     say: >-
-      An icon of Jesus! And late at night, people came in quietly, one by one. A priest came, too. They closed the curtains. And right there in the kitchen, they prayed the Divine Liturgy, and they sang very, very softly.
+      An icon of Jesus! And late at night, people came in quietly. A priest came, too. They closed the curtains. And right there in the kitchen, they prayed the Divine Liturgy, and they sang very, very softly.
     cues:
       - { at: 0, camera: board, pavlo-a: hands-up }
       - { at: And late, camera: wide, ease: 2, pavlo-a: { walk: monk-pray, speed: 0.8 } }
@@ -308,7 +308,7 @@ sources:
   - { id: step, label: "Pope Saint John Paul II: homily for the beatification of Aloysius Stepinac, October 3, 1998", url: "https://www.vatican.va/content/john-paul-ii/en/homilies/1998/documents/hf_jp-ii_hom_19981003_croazia-beatification.html" }
 
 claims:
-  - says: "Communist governments closed churches and put many believers in prison. Orthodox Christians, Catholics and others all suffered. In March 1946 the Greek Catholic Church in Ukraine was declared abolished, and its bishops and hundreds of priests were arrested."
+  - says: "Communism was a form of government in which the rulers controlled almost all of life, and it taught that there is no God. Communist governments closed churches and put many believers in prison. Orthodox Christians, Catholics and others all suffered. In March 1946 the Greek Catholic Church in Ukraine was declared abolished, and its bishops and hundreds of priests were arrested."
     in: [lead-1, quote-1, explain-1, lock-q, true-q]
     quotes:
       - { from: mt5, cite: "Matthew 5:10", text: "Blessed are they who are persecuted for the sake of righteousness, for theirs is the kingdom of heaven" }
