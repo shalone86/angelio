@@ -151,7 +151,7 @@ function openParty(p) {
   close.wait((w, d) => { if (!w.LessonPlayer) return false; startIt(d); return true; });
   close.heard = (e) => { if (e.source === frame.contentWindow && e.origin === location.origin && e.data?.three === "back") close?.(); }; addEventListener("message", close.heard);
 }
-/** The lesson as filmed clips, for TVs that can't draw the 3D fast enough (tv/roku/film.mjs). They are kept by the lesson file's own name, so a
+/** The lesson as one filmed video, for TVs that can't draw the 3D fast enough (tv/roku/film.mjs). They are kept by the lesson file's own name, so a
  *  lesson sent again from the workshop plays in 3D until it is filmed again. */
 const clipsOf = (l) => String(l.lesson3d).split("/").pop().replace(/\.json$/, "");
 function openClips(l) {
@@ -217,11 +217,11 @@ function open(t) {
 }
 async function start() {
   let kept = null; try { kept = JSON.parse(saved("tv:list")); } catch { /* none yet */ }
-  if (kept?.lessons?.length && !tv) { filmed = new Set(kept.filmed); open(kept); }
+  if (kept?.lessons?.length && !tv) { filmed = new Set(kept.films); open(kept); }
   try {                                                                // (?at=: files in media/ are kept for a year, and this list changes)
     const [lib, clips] = await Promise.all([get("data/library.json"), get(`media/tv/index.json?at=${Math.floor(Date.now() / 6e5)}`).catch(() => null)]);
     const fresh = slim(tvLibrary(lib)); if (!fresh.lessons.length) throw new Error("none");
-    if (clips) filmed = new Set(clips.lessons); const text = JSON.stringify({ ...fresh, filmed: [...filmed] });
+    if (clips) filmed = new Set(clips.films); const text = JSON.stringify({ ...fresh, films: [...filmed] });
     if (text !== saved("tv:list")) { save("tv:list", text); if (!tv) open(fresh); else { tv = fresh; season = seasonNow(tv, day, Math.floor(Date.now() / 864e5)); if (view === "home") drawHome(); } }   // (what is open is never pulled away)
     else if (!tv) open(fresh);
   } catch { if (tv) return; $("note").textContent = "The lessons couldn't load. Trying again…"; $("note").hidden = false; setTimeout(start, 4000); }
