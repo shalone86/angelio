@@ -8,7 +8,7 @@ from spoken import spoken, num
 def year(n):
     a, b = divmod(n, 100); return num(n) if n < 100 or 2000 <= n < 2010 else (f"{num(a)} hundred" if not b else f"{num(a)} {'oh ' if b < 10 else ''}{num(b)}")
 # The owner's picks, Dec 27, 2026. A dash in a respelling makes the voice stop between the syllables, so none here except by ear.
-SAY = {"Byzantine": "Bizunteen", "Assisi": "Assisi", "Raphael": "Rah-fah-el", "Byzantion": "Bizanteeon", "Byzantium": "Bizanteeum", "Byzas": "Bizus", "Pascha": "Paska", "Paschal": "Paskal", "Paschaltide": "Paskaltide", "Kyiv": "Keev", "Peru": "Perroo", "Stepinac": "Steppinahts",
+SAY = {"Byzantine": "Bizunteen", "Assisi": "Assisi", "Raphael": "Rahfaell", "Byzantion": "Bizanteeon", "Byzantium": "Bizanteeum", "Byzas": "Bizus", "Pascha": "Paska", "Paschal": "Paskal", "Paschaltide": "Paskaltide", "Kyiv": "Keev", "Peru": "Perroo", "Stepinac": "Steppinahts",
        "Laetare": "Laytahray", "Gaudete": "Gowdaytay", "Advenire": "Advehneeray", "catechumens": "catechumens", "Coindre": "Kwahndruh", "iconostasis": "iconostasis", "orans": "orahns", "Bergoglio": "Bergohlio",
        "Prevost": "Preevost", "LoFi": "Low Fye", "bow": "bough", "Bow": "Bough", "CCC": "Catechism", "XII": "the Twelfth", "XIII": "the Thirteenth", "XIV": "the Fourteenth"}
 def watch(t):
