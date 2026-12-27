@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="LessonScene" extends="Scene">
+  <interface>
+    <field id="base" type="string" onChange="load" />
+    <field id="from" type="integer" value="0" />
+    <field id="done" type="boolean" value="false" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/LessonScene.brs" />
+  <children>
+    <Video id="video" width="1920" height="1080" enableUI="false" enableTrickPlay="false" notificationInterval="0.1" />
+    <Poster id="still" width="1920" height="1080" opacity="0" />
+    <Rectangle id="shade" width="1920" height="1080" color="0x140C20B0" visible="false" />
+    <Group id="spot" visible="false">
+      <Poster id="circle" uri="pkg:/images/circle.png" width="240" height="240" translation="[-120,-120]" scaleRotateCenter="[120,120]" />
+      <Poster uri="pkg:/images/ok.png" width="150" height="150" translation="[-75,-75]" />
+    </Group>
+    <Group id="question" visible="false">
+      <Poster id="askBack" uri="pkg:/images/card.9.png" blendColor="0x140C20FF" opacity="0.8" />
+      <Label id="ask" translation="[30,0]" width="660" wrap="true" lineSpacing="0" vertAlign="center" color="0xFFFFFFFF"><Font role="font" uri="pkg:/fonts/Nunito-ExtraBold.ttf" size="38" /></Label>
+    </Group>
+    <Group id="cards" />
+    <Poster id="pause" uri="pkg:/images/pause.png" width="200" height="200" translation="[860,440]" visible="false" />
+    <Group id="cover">
+      <Poster uri="pkg:/images/splash-fhd.jpg" width="1920" height="1080" />
+      <Label id="note" width="1920" translation="[0,830]" horizAlign="center" color="0x1E4F78FF"><Font role="font" uri="pkg:/fonts/Nunito-ExtraBold.ttf" size="48" /></Label>
+    </Group>
+    <Group id="ending" visible="false">
+      <Poster uri="pkg:/images/star.png" width="180" height="180" translation="[870,220]" blendColor="0xF2B84BFF" />
+      <Label id="bravo" text="You did it!" width="1920" translation="[0,430]" horizAlign="center" color="0xFFFFFFFF"><Font role="font" uri="pkg:/fonts/Baloo2-ExtraBold.ttf" size="110" /></Label>
+      <Label id="title" width="1920" translation="[0,580]" horizAlign="center" color="0xF2B84BFF"><Font role="font" uri="pkg:/fonts/Nunito-ExtraBold.ttf" size="52" /></Label>
+    </Group>
+    <Animation id="pulse" duration="1.2" repeat="true"><Vector2DFieldInterpolator key="[0,0.5,1]" keyValue="[[0.92,0.92],[1.12,1.12],[0.92,0.92]]" fieldToInterp="circle.scale" /></Animation>
+    <Timer id="slow" duration="2" />
+  </children>
+</component>
