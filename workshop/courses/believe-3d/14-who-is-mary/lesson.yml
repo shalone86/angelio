@@ -13,8 +13,8 @@ watch_id: who-is-mary
 kits: [believe, christmas, after-christmas, places-bible, places-world, east, latin, places, the-cross, ascension, pentecost, how-we-live, mary]
 kicker: What We Believe · Lesson 14
 voice:
-  speaker: "qwen:storyteller"
-  speed: 0.9
+  speaker: "qwen:own-b"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
+  cast: { gabriel: { speaker: "qwen:saint-lawrence", speed: 0.95, fx: soft } }
   respell: { Theotokos: "Thay-oh-toh-kohs" }
 music:
   song: holy-god
@@ -31,9 +31,10 @@ thumb:
     - { kit: lavender, scale: 0.8, pos: [-1.6, 0, -0.1] }
     - { kit: lavender, scale: 0.8, pos: [0.75, 0, -0.1] }
 stage:
+  mouths: true                # small block mouths
   set: classroom-quote
   cast:
-    dad: { body: man-beard, figure: man-beard-idle, mark: host, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
+    dad: { body: man-beard, figure: host-dad-idle, mark: host, look: { hair: "#0e0c0d", eyes: "#120d0b", skin: "#94694e" } }
     kid: { body: child-girl, figure: child-girl-idle, mark: kid, look: { hair: "#b8502a", eyes: "#2a1a10", skin: "#f4d0b0", dress: "#3f8a7a", shoes: "#3a2a20" } }
     s1:  { body: child, figure: child-idle, mark: class-a, hidden: true, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", shirt: "#e8a030", shoes: "#3a2a20" } }
     s2:  { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, look: { hair: "#5a3418", eyes: "#2a1a10", skin: "#e8c090", dress: "#9a5ab0", shoes: "#3a2a20" } }
@@ -129,6 +130,7 @@ sections:
     say: >-
       Gabriel told her, You will have a baby boy, and you will name him Jesus. He is the Son of God! The Virgin Mary loved God,
       and she trusted him. She said yes to God! And by the power of the Holy Spirit, baby Jesus began to grow inside her.
+    voices: { "You will have": gabriel }
     cues:
       - { at: 0, camera: yes, mary-n: { head: right } }
       - { at: She said yes, mary-n: { pose: pray, head: ahead } }

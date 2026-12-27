@@ -1,7 +1,7 @@
 # Modern, lesson 5 (Dec 2026). Home base is Grandpa's study. It cuts away to a stone quarry in Poland in the war, a secret classroom, Saint Peter's Square in 1978, a hill full of young people, a prison room, a train in the mountains of India, a street in Calcutta and heaven. Computer voices.
 title: "Saint John Paul the Second and Saint Teresa of Calcutta"
 slug: saint-john-paul-ii-and-saint-teresa-of-calcutta
-status: draft
+status: reviewed
 course: history-modern-3d
 number: 5
 excerpt: >-
@@ -34,6 +34,7 @@ thumb:
     - { kit: thumb-halo, v: 0.2, pos: [0.66, -0.12, 0.15], face: -0.15 }
 
 stage:
+  mouths: true                # small block mouths (his ask, Dec 26)
   set: grandpas-study
   cast:
     grandpa: { body: old-man, figure: old-man-idle, mark: host, hidden: true, poses: { sheet: old-man-poses }, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#8a5638", shirt: "#8c3b46", belt: "#3a2820", shoes: "#3a2a20" } }
@@ -85,8 +86,8 @@ stage:
     cell:
       set: white-cell
       cast:
-        pope-p: { body: man, figure: saint-john-paul-ii-idle, mark: pope, pose: sit, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#f0c69a" } }
-        man-p: { body: man, figure: man-idle, mark: man, pose: sit, eyes: sad, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#c89060", shirt: "#5a7a9a", belt: "#5a3020", shoes: "#5a4030" } }
+        pope-p: { body: man, figure: saint-john-paul-ii-idle, mark: pope, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#f0c69a" } }
+        man-p: { body: man, figure: man-idle, mark: man, eyes: sad, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#c89060", shirt: "#5a7a9a", belt: "#5a3020", shoes: "#5a4030" } }
     train:
       set: darjeeling-train
       cast:

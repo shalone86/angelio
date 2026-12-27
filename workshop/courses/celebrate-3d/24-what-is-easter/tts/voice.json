@@ -2826,7 +2826,7 @@
   },
   "quote-1": {
    "text": "He is not here, for he has been raised just as he said.",
-   "key": "qwen:presenter-woman|0.9|He is not here, for he has been raised just as he said.|[[\"He is not here, for he has been raised just as he said.\", \"qwen:saint-lawrence\", 0.95]]",
+   "key": "qwen:presenter-woman|0.9|He is not here, for he has been raised just as he said.|[[\"He is not here, for he has been raised just as he said.\", \"qwen:saint-lawrence\", 0.95, \"soft\"]]",
    "words": [
     [
      0.512,
@@ -2894,7 +2894,7 @@
      "said."
     ]
    ],
-   "dur": 4.888
+   "dur": 5.588
   }
  }
 }

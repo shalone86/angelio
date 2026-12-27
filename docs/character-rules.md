@@ -150,6 +150,7 @@ frames are matched by the head drop, not by position.
 | `gabriel-idle` | the angel with the halo behind, holding a white lily |
 | `angel-halo-pray` | the angel with the halo, hands joined in the center of the chest ("together"; his note, Dec 20) |
 | `mary-pray` | Mary standing with the joined hands of his own prayer frame (frame 5 of `woman-poses`, which kneels), put on his standing frame (`stand_pray()`; his pick, Dec 20) |
+| `host-dad`, `host-mom` (`-idle`, `-walk`) | the family hosts (his picks, Dec 26, 2026). Dad: his man with a beard, a few gray spots, a black hoodie in a lighter, cooler black than the hair; look hair `#0e0c0d`, eyes `#120d0b`, skin `#94694e`. Mom: his woman in a green dress with a gray streak; hair `#1b1719`, eyes `#120d0b`, skin `#bd9068` |
 | `st-michael-idle` | the angel with the halo, red tunic, gold armor on the chest, a sword held up in his hand with his own one-hand hold (`angel_with()`; his OK, Dec 20) |
 | `st-raphael-idle` | the angel with the halo, a traveler's green robe, a tall walking staff with a crook at the top, in his hand with his own one-hand hold (his OK, Dec 20) |
 | `gabriel-orans` | Gabriel with the halo, in his own "arms straight out" prayer pose, no lily (his ask, Dec 20) |

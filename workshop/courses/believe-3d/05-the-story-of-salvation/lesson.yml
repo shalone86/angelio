@@ -13,8 +13,8 @@ watch_id: the-story-of-salvation
 kits: [believe, jesse-tree, christmas, places, places-bible, places-world]
 kicker: What We Believe · Lesson 5
 voice:
-  speaker: "qwen:storyteller"
-  speed: 0.9
+  speaker: "qwen:own-b"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
+  cast: { god: { speaker: "qwen:saint-john-old", speed: 0.9, fx: sky } }
 music:
   song: holy-god
   volume: 0.08
@@ -35,7 +35,7 @@ stage:
   mouths: true                # small block mouths (his yes, Dec 26)
   set: classroom
   cast:
-    dad: { body: man-beard, figure: man-beard-idle, mark: host, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
+    dad: { body: man-beard, figure: host-dad-idle, mark: host, look: { hair: "#0e0c0d", eyes: "#120d0b", skin: "#94694e" } }
     # the class is a mix of children (his note, Dec 21): Black, Asian, Hispanic
     kid: { body: child, figure: child-idle, mark: kid, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#e8574a", shoes: "#3a2a20" } }
     s1:  { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#f0b632", shoes: "#5a3a1e" } }
@@ -147,8 +147,9 @@ sections:
   - id: explain-2
     say: >-
       Abraham and his wife Sarah were old, and they had no children. One night, God told Abraham to look up and
-      count the stars. Your family will be that big, God said. Abraham believed God. And from his family, a
+      count the stars. God said, Your family will be that big. Abraham believed God. And from his family, a
       blessing would come for the whole world.
+    voices: { "Your family will": god }
     cues:
       - { at: One night, camera: sky, abraham: { head: up-left } }
       - { at: Abraham believed, camera: close, abraham: { head: ahead } }

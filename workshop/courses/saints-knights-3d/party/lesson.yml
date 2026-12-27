@@ -1,0 +1,81 @@
+# The party of "Teachers and Knights": the shelves "Teachers, Monks and Missionaries" and "Knights, Friars and Queens" together (his plan, Dec 24, 2026: a dance party after
+# every section of the Saints). Not a lesson: no questions, no quiz, no cards. Before the gates of heaven Saint Martin says one welcome, then the song goes round and round and
+# all twelve saints sing, play and dance, for as long as the child stays (kits/party-knights.js). Everybody here is in heaven, so everybody has a halo.
+title: "The Teachers and Knights Party"
+slug: teachers-and-knights-party
+status: draft
+kind: party
+course: saints-knights-3d
+excerpt: >-
+  A celebration for children who watched these twelve saints: teachers, monks, queens and knights sing, play and dance before the gates of heaven.
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party-pray, soldiers, saints, brave-martyrs, teachers-monks, teachers-monks-2, party-believe, knights-friars, knights-friars-2, party, party-live, party-knights]
+kicker: Saints
+voice:
+  speaker: "qwen:saint-lawrence"
+  speed: 0.95
+# "Crown Him with Many Crowns" as a court dance, three times: everybody dances in a ring; the kalimba sings while the crowns come down; then quietly without the drums
+music:
+  song: crown-him-dance
+  volume: 0.1
+  lift: 4
+  takes: [{}, { solo: accent, take: 1 }, { take: 2 }]
+
+stage:
+  set: knights-party
+  mouths: true
+  # `party:` is [beat, what, …] in beats of the song, 64 to the round, 192 in all (the words: kits/party-pray.js and kits/party.js)
+  # `stars: 2` or `stars: 3`: who comes only when the child has that many stars on every lesson
+  cast:
+    martin: { body: man-beard, figure: early-bishop-idle, mark: host, saint: true, walks: true, halo: add, look: { hair: "#8a8078", eyes: "#2a1a10", skin: "#d8a878", chasuble: "#b8322e" },
+      party: [[0, sway], [16, clap], [32, sway], [60, clap], [80, twirl], [92, look], [116, clap], [140, look], [160, clap], [180, sway]] }
+    # six of the saints dance round him in a ring
+    joan: { body: woman, figure: joan-armor-idle, mark: ring-1, saint: true, walks: true, halo: add, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#f0c69a" },
+      party: [[0, hop], [16, clap], [32, ring, 1], [60, hop, b], [76, twirl], [92, look], [112, clap], [128, ring, -1], [160, hop], [180, sway]] }
+    chrysostom: { body: man-beard, figure: saint-chrysostom-idle, mark: ring-2, saint: true, walks: true, halo: add, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#d8a878" },
+      party: [[0, sway], [16, clap], [32, ring, 1], [60, step], [76, clap], [92, look], [112, sway], [128, ring, -1], [160, clap], [180, sway]] }
+    brigid: { body: woman, figure: saint-brigid-idle, mark: ring-3, saint: true, walks: true, halo: add, look: { hair: "#a8502a", eyes: "#2a1a10", skin: "#f2cfae" },
+      party: [[0, hop, b], [16, clap], [32, ring, 1], [60, hop], [76, clap], [92, look], [112, hop, b], [128, ring, -1], [160, clap], [180, sway]] }
+    sergius: { body: man-beard, figure: saint-sergius-idle, mark: ring-4, saint: true, walks: true, halo: add, look: { hair: "#8a5a34", eyes: "#2a1a10", skin: "#ecc4a0" },
+      party: [[0, sway], [16, clap], [32, ring, 1], [60, clap], [76, twirl], [92, look], [112, clap], [128, ring, -1], [160, sway], [180, sway]] }
+    clare: { body: woman, figure: nun-brown-idle, head: false, mark: ring-5, saint: true, walks: true, halo: add, look: { eyes: "#2a1a10", skin: "#f0c69a" },
+      party: [[0, hop, b], [16, clap], [32, ring, 1], [60, hop, b], [76, clap], [92, look], [112, step], [128, ring, -1], [160, hop, b], [180, sway]] }
+    olga: { body: woman, figure: saint-olga-idle, head: false, mark: ring-6, saint: true, walks: true, halo: add, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a" },
+      party: [[0, clap], [16, sway], [32, ring, 1], [60, step, b], [76, clap], [92, look], [112, sway], [128, ring, -1], [160, clap], [180, sway]] }
+    # the musicians: Dunstan at the harp he made, Nerses, who wrote hymns, on the drum, Macrina with a tambourine
+    dunstan: { body: man, figure: saint-dunstan-idle, mark: harp, plays: saxon-harp, hold: hold-out, saint: true, halo: add, recolor: { "#ffd75e": none }, look: { hair: "#b8b0a4", eyes: "#2a1a10", skin: "#f0c69a" }, party: [[0, play]] }
+    nerses: { body: man-beard, figure: saint-nerses-idle, mark: drum, plays: drum, saint: true, halo: add, look: { hair: "#4a3424", eyes: "#2a1a10", skin: "#cf9a68" }, party: [[0, play]] }
+    macrina: { body: woman, figure: macrina-plain-idle, mark: tambourine, plays: tambourine, hold: hold-out, holdAt: [-0.38, 0.34, 0.41], saint: true, halo: add, look: { eyes: "#2a1a10", skin: "#b98050" }, party: [[0, play]] }
+    # at the feast table: Theodosius, who baked for the poor, carries the bread round; Elizabeth, who fed them
+    theodosius: { body: man-beard, figure: saint-theodosius-idle, mark: table-3, plays: basket, saint: true, walks: true, halo: add, look: { hair: "#7a5a3a", eyes: "#2a1a10", skin: "#e8c0a0" },
+      party: [[0, sway], [14, go, lane-f, 0.7, [lane-t]], [40, sway], [70, go, table-3, 0.7, [lane-t]], [92, look], [116, sway]] }
+    elizabeth: { body: woman, figure: kitchen-chef-elizabeth-idle, head: false, mark: table-1, saint: true, halo: add, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a" },
+      party: [[0, sway], [24, clap], [48, sway], [92, look], [116, clap], [150, sway]] }
+    # before the gates: Jesus and his mother
+    jesus: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" }, party: [[0, sway], [40, clap], [64, sway], [150, clap], [174, sway]] }
+    mary: { body: woman, figure: mary-idle, halo: add, mark: mary, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" }, party: [[0, sway], [52, clap], [76, sway], [92, look], [120, sway], [158, clap], [180, sway]] }
+    # with 2 stars: Saint Francis, Olga's grandson Vladimir, Saint Patrick, two angels
+    francis: { stars: 2, body: man, figure: saint-francis-idle, mark: table-2, halo: add, tonsure: crown, recolor: { "#3b82f6": none, "#60a5fa": none }, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#d8a878" }, party: [[0, clap], [20, hop], [48, sway], [70, clap], [92, look], [112, hop], [140, clap], [170, sway]] }
+    vladimir: { stars: 2, body: man-beard, figure: saint-vladimir-idle, mark: wall-r3, halo: add, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" }, party: [[0, sway], [24, clap], [48, sway], [92, look], [112, sway], [150, clap], [176, sway]] }
+    patrick: { stars: 2, body: man-beard, figure: saint-patrick-idle, mark: wall-l3, halo: add, look: { hair: "#b0b0b0", eyes: "#2a1a10", skin: "#f0c69a" }, party: [[0, sway], [92, look], [112, sway]] }
+    angel-1: { stars: 2, body: man, figure: angel-halo-idle, mark: wall-l1, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" }, party: [[0, sway], [92, look], [112, sway]] }
+    angel-2: { stars: 2, body: man, figure: angel-halo-idle, mark: wall-r1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#8a5a3a" }, party: [[0, sway], [92, look], [112, sway]] }
+    # with 3 stars: more of the family of the saints
+    helena: { stars: 3, body: woman, figure: saint-helena-free-idle, mark: wall-l2, halo: add, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" }, party: [[0, sway], [92, look], [112, sway]] }
+    catherine: { stars: 3, body: woman, figure: saint-catherine-idle, mark: wall-r2, halo: add, look: { hair: "#2a180c", eyes: "#2a1a10", skin: "#b07a4a" }, party: [[0, sway], [92, look], [112, sway]] }
+  props: {}
+
+sections:
+  - id: welcome
+    say: >-
+      You did it! You met twelve of us, the teachers and the knights, the monks and the queens! Whatever we were, we gave it all to Jesus, our King. Come and celebrate with us!
+    cues:
+      - { at: 0, camera: host }
+  - id: party
+    loop: { song: crown-him-dance, bpm: 112, beats: 192 }
+    cues:
+      - { at: 0, camera: wide, ease: 9 }
+      - { at: 12, camera: music, ease: 8 }
+      - { at: 23, camera: things, ease: 7 }
+      - { at: 33, camera: table, ease: 7 }
+      - { at: 43, camera: end, ease: 7 }   # with 3 stars the big surprise, else the host
+      - { at: 94.5, camera: host, ease: 8 }   # back where the song starts, so the camera does not jump when it starts over

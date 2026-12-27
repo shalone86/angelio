@@ -44,6 +44,11 @@ def lines_of(lesson):
     return out
 
 
+def own(who):
+    """`qwen:own-…`: a family host's own voice. The readings stay on the Mac, never in the repo."""
+    return who and who.startswith("qwen:own-") and os.path.join(QWEN, "refs-own", who[5:] + ".wav") or None
+
+
 def parts_of(lesson, name, text):
     """[(words, speaker, speed)] for a line, in order: its sentences, cut where somebody starts to talk ("Jesus said, |
     Come, and you will see."). The narrator says what `voices:` gives to nobody; whoever talks, talks to the sentence's end."""
@@ -64,7 +69,7 @@ def parts_of(lesson, name, text):
         if x[:at].strip():
             out.append((x[:at].strip(), *host))
         c = cast[said[k]]
-        out.append((x[at:], c["speaker"], float(c.get("speed", 1.0))))
+        out.append((x[at:], c["speaker"], float(c.get("speed", 1.0)), *([c["fx"]] if c.get("fx") else [])))   # fx: his echo for angels and God (voice_fx.py)
     if left:
         sys.exit(f"{name}: these words aren't in the line: {sorted(left)}")
     return out
@@ -201,10 +206,24 @@ def main():
         py = os.path.join(QWEN, ".venv", "bin", "python")
         if not os.path.exists(py):
             sys.exit(f"The Qwen voice isn't set up on this Mac: {py} is missing.")
-        by = {}                                                   # who says what: one run for each voice
+        by, flow = {}, {}                                         # who says what: one run for each voice
         for n, t, _ in todo:
-            for x, who, _ in parts_of(lesson, n, t):
-                by.setdefault(who, set()).add(respelled(x))
+            run = []                                              # a host's own voice: a few of his sentences in one breath (qwen_flow.py)
+            for x, who, *_ in [*parts_of(lesson, n, t), ("", None)]:
+                if run and (who != run[0] or sum(map(len, run[1])) + len(x) > 230):
+                    flow.setdefault(run[0], []).append(run[1]); run = []
+                if who and own(who):
+                    run = run or [who, []]; run[1].append(respelled(x))
+                elif who:
+                    by.setdefault(who, set()).add(respelled(x))
+        for who, want in sorted(flow.items()):
+            print(f"Qwen: {len(want)} passages in the host's own voice", flush=True)
+            with tempfile.TemporaryDirectory() as d:
+                subprocess.run([py, "-I", os.path.join(HERE, "qwen_flow.py"), QWEN, own(who), d], input=json.dumps(want), text=True, check=True)
+                for n, s in enumerate(want):
+                    for i, x in enumerate(s):
+                        with wave.open(os.path.join(d, f"{n}-{i}.wav")) as w:
+                            made[(who, x)] = (w.getframerate(), w.readframes(w.getnframes()), w.getsampwidth())
         for who, want in sorted(by.items()):
             want = sorted(want)
             print(f"Qwen: {len(want)} sentences in {who[5:]}'s voice", flush=True)
@@ -260,13 +279,20 @@ def main():
     for i, (name, text, rate) in enumerate(todo, 1):
         print(f"STEP {i}/{len(todo)} Computer voice: {name}", flush=True)
         parts, words, t = [np.zeros(int(RATE * LEAD), np.float32)], [], LEAD
-        for sent, who, sp in parts_of(lesson, name, text):
+        spots = []
+        for sent, who, sp, *fx in parts_of(lesson, name, text):
             x, sr = speak(sent, sp * rate, who)
+            if fx:
+                spots.append((round(t * RATE), x, fx[0]))
+            gap = 0.05 if own(who) else GAP                        # (his own sentences keep the pause they were said with)
             for a, b, w in time_words(sent.split(), x, sr, weight):
                 words.append([round(t + a, 3), round(t + b, 3), w])
-            parts += [x.astype(np.float32), np.zeros(int(sr * GAP), np.float32)]
-            t += len(x) / sr + GAP
+            parts += [x.astype(np.float32), np.zeros(int(sr * gap), np.float32)]
+            t += len(x) / sr + gap
         audio = np.concatenate(parts[:-1])
+        if spots:
+            from voice_fx import mix
+            audio = mix(audio, RATE, spots)
         fd, wav = tempfile.mkstemp(suffix=".wav")
         os.close(fd)
         with wave.open(wav, "wb") as w:

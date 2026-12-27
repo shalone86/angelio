@@ -11,8 +11,7 @@ excerpt: >-
 kits: [believe, places-bible, places-world, christmas, after-christmas, east, latin, places, the-cross, ascension, pentecost, how-we-live, party, party-believe]
 kicker: What We Believe
 voice:
-  speaker: "qwen:storyteller"
-  speed: 0.9
+  speaker: "qwen:own-b"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
 # "Praise to the Lord, the Almighty", four times: everybody, then the music box leads the children's line, then the whole band, then quietly without the drums.
 # The welcome is spoken over the end of the quiet part, so the party starts on the first beat of the song.
 music:
@@ -22,12 +21,13 @@ music:
   takes: [{}, { solo: accent, take: 1 }, { take: 2 }, { beat: false }]
 
 stage:
+  mouths: true                # small block mouths
   set: believe-party
   # `party:` is [beat, what, …] in beats of the song: 48 to the round, 192 in all, three to the bar (the words are in kits/party-pray.js and kits/party.js).
   # `ribbon`: which of the seven ribbons this child carries in the line
   # `stars: 2` or `stars: 3`: who comes only when the child has that many stars on every lesson
   cast:
-    dad: { body: man-beard, figure: man-beard-idle, mark: host, walks: true, poses: { sheet: man-beard-poses }, recolor: { "#3399cc": skin }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" },
+    dad: { body: man-beard, figure: host-dad-idle, mark: host, walks: true, poses: { sheet: host-dad-poses }, recolor: { "#3399cc": skin }, look: { hair: "#0e0c0d", eyes: "#120d0b", skin: "#94694e" },
       party: [[0, clap], [18, sway], [30, step], [42, wave], [50, line, eight, 0], [98, go, dad-front, 0.6], [105, clap], [124, go, host, 0.6], [132, sway], [144, pray, cross], [150, cross, cross, west], [157, look], [174, sway]] }
     # the class: seven children, seven ribbons
     k1: { body: child, figure: child-idle, mark: home-4, walks: true, ribbon: 5, poses: { sheet: child-poses }, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#e8574a", shoes: "#3a2a20" },

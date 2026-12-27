@@ -277,7 +277,7 @@
     const g = garden(THREE, scene, { mid: "hill", steps, south: opts.lawn ? 92 : 62, keep: (x, z) => (Math.abs(x) < 5 && z > -3.9 && z < 1.5) || (!!opts.lawn && Math.abs(x) < 6.9 && z > 0.4) });
     // a tall hedge of roses close behind them, so every halo is seen against its dark leaves
     const H = layer(0.07), GRN = ["#2c5a30", "#264f2b", "#336638", "#2f5f34"];
-    for (let i = -70; i < 70; i++) for (let y = 0; y < 42; y++) { const x = (i + 0.5) * 0.07, h = 38 + Math.sin(x * 2.1) * 1.8 - Math.max(0, Math.abs(x) - 3.6) * 7; if (y > h) continue; const d = Math.floor(hash(i, y, 1) * 2.4); for (let k = -3; k < d; k++) H.set(i, y, k, pick(GRN, i, y, k)); if (hash(i >> 1, y >> 1, 4) > 0.93 && y > 4) H.set(i, y, d, pick(["#f28ab0", "#e8574a", "#fbf6ee", "#f4c93a"], i >> 1, y >> 1, 5)); }
+    if (opts.hedge !== false) for (let i = -70; i < 70; i++) for (let y = 0; y < 42; y++) { const x = (i + 0.5) * 0.07, h = 38 + Math.sin(x * 2.1) * 1.8 - Math.max(0, Math.abs(x) - 3.6) * 7; if (y > h) continue; const d = Math.floor(hash(i, y, 1) * 2.4); for (let k = -3; k < d; k++) H.set(i, y, k, pick(GRN, i, y, k)); if (hash(i >> 1, y >> 1, 4) > 0.93 && y > 4) H.set(i, y, d, pick(["#f28ab0", "#e8574a", "#fbf6ee", "#f4c93a"], i >> 1, y >> 1, 5)); }
     const hm = H.mesh(THREE); hm.position.set(0, 0, -3.75); scene.add(hm);
     const F = layer(0.04); for (const [x0, x1, , z1, y] of steps) for (let x = x0 + 0.06; x < x1 - 0.06; x += 0.12) { const i = Math.round(x * 25), b = y === Y1 ? 0 : Y1; F.box(x, b, z1 + 0.02, x + 0.08, b + 0.1 + hash(i, 1) * 0.06, z1 + 0.09, LEAF[((i % 4) + 4) % 4]); F.box(x, b + 0.12 + hash(i, 1) * 0.06, z1 + 0.02, x + 0.09, b + 0.18 + hash(i, 1) * 0.06, z1 + 0.1, BLOOM[Math.floor(hash(i, 2, b ? 1 : 2) * 7)]); }
     const fm = F.mesh(THREE); fm.position.set(0.004, 0.003, 0.005); scene.add(fm);
@@ -292,9 +292,9 @@
   };
 
   // ───────── before the gates ─────────
-  SETS["heaven-gates"] = function (THREE, scene) {
-    const Z = -2.75, g = garden(THREE, scene, { mid: "path", dz: 0, keep: (x, z) => z > -3.3 && (Math.abs(x) < 5.4 && z < 1.4) });
-    const wall = gateLayer(8.6).mesh(THREE); wall.position.set(0, 0.002, Z); scene.add(wall);
+  SETS["heaven-gates"] = function (THREE, scene, opts = {}) {   // `lawn`: open grass and a long wall, for a dance (kits/party-knights.js)
+    const Z = -2.75, g = garden(THREE, scene, { mid: "path", dz: 0, south: opts.lawn ? 92 : 62, keep: (x, z) => z > -3.3 && ((Math.abs(x) < 5.4 && z < 1.4) || (!!opts.lawn && Math.abs(x) < 7.2)) });
+    const wall = gateLayer(opts.lawn ? 19 : 8.6).mesh(THREE); wall.position.set(0, 0.002, Z); scene.add(wall);
     const doors = [-1, 1].map((s) => { const p = new THREE.Group(); p.position.set(s * (GW - 0.02), 0.03, Z + 0.1); p.add(doorLayer(-s).mesh(THREE, { mat: { emissive: new THREE.Color("#2a1c04") } })); scene.add(p); return [p, s]; });
     // the light that comes out when they open
     const beam = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { a: { value: 0 } }, vertexShader: "varying vec2 u; void main(){ u = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",

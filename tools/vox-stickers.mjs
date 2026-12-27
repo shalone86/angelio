@@ -382,6 +382,8 @@ export const PARTY_STICKERS = [
   { slug: "party-missions-and-reform", file: "uploads/man-idle", name: "Guitar Player at the Party", map: { "#3399cc": "#a8703e" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e", shirt: "#fbf4e2", belt: "#d8304a", shoes: "#5a4030" } },
   { slug: "party-modern", file: "variations/swiss-guard-idle", name: "Swiss Guard at the Party", look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a" } },
   { slug: "party-saints", file: "variations/saint-martha-idle", name: "Saint Martha at the Party", look: { hair: "#4a2c1a", eyes: "#2a1a10", skin: "#c89060" } },
+  { slug: "party-knights", file: "variations/joan-armor-idle", name: "Saint Joan at the Party", look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#f0c69a" } },
+  { slug: "party-world", file: "variations/saint-bakhita-idle", name: "Saint Josephine at the Party", look: { eyes: "#2a1a10", skin: "#6f4329" } },
 ];
 const CONFETTI = [[7, 14, "#f2b632"], [13, 27, "#e5484d"], [5, 40, "#1d7fe0"], [12, 49, "#1ea55b"], [18, 8, "#7c5cff"], [56, 12, "#e5484d"], [51, 24, "#1ea55b"], [59, 36, "#f2b632"], [52, 47, "#7c5cff"], [46, 6, "#1d7fe0"]]
   .map(([x, y, c], i) => `<rect x="${x - 1.6}" y="${y - 1.6}" width="3.2" height="3.2" rx=".5" fill="${c}" transform="rotate(${(i * 37) % 90} ${x} ${y})"/>`).join("");

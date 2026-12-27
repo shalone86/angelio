@@ -669,53 +669,6 @@
    ],
    "dur": 25.485
   },
-  "quote-1": {
-   "text": "This is my beloved Son. Listen to him.",
-   "key": "qwen:men-saints|0.855|This is my beloved Son. Listen to him.",
-   "words": [
-    [
-     0.552,
-     0.824,
-     "This"
-    ],
-    [
-     0.841,
-     1.037,
-     "is"
-    ],
-    [
-     1.05,
-     1.322,
-     "my"
-    ],
-    [
-     1.339,
-     1.837,
-     "beloved"
-    ],
-    [
-     1.869,
-     2.141,
-     "Son."
-    ],
-    [
-     2.913,
-     3.255,
-     "Listen"
-    ],
-    [
-     3.277,
-     3.436,
-     "to"
-    ],
-    [
-     3.447,
-     3.667,
-     "him."
-    ]
-   ],
-   "dur": 3.884
-  },
   "shine-q": {
    "text": "Where did James see Jesus shine? In a boat, on a mountain, or in a cave?",
    "key": "qwen:men-saints|0.95|Where did James see Jesus shine? In a boat, on a mountain, or in a cave?",
@@ -2471,6 +2424,53 @@
     ]
    ],
    "dur": 13.431
+  },
+  "quote-1": {
+   "text": "This is my beloved Son. Listen to him.",
+   "key": "qwen:men-saints|0.855|This is my beloved Son. Listen to him.|[[\"This is my beloved Son.\", \"qwen:saint-john-old\", 0.9, \"sky\"], [\"Listen to him.\", \"qwen:saint-john-old\", 0.9, \"sky\"]]",
+   "words": [
+    [
+     0.333,
+     0.688,
+     "This"
+    ],
+    [
+     0.71,
+     0.967,
+     "is"
+    ],
+    [
+     0.983,
+     1.338,
+     "my"
+    ],
+    [
+     1.36,
+     2.011,
+     "beloved"
+    ],
+    [
+     2.053,
+     2.408,
+     "Son."
+    ],
+    [
+     3.599,
+     4.081,
+     "Listen"
+    ],
+    [
+     4.112,
+     4.336,
+     "to"
+    ],
+    [
+     4.35,
+     4.66,
+     "him."
+    ]
+   ],
+   "dur": 6.537
   }
  }
 }

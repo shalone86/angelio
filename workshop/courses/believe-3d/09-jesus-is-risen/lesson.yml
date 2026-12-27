@@ -14,8 +14,7 @@ replaces: [what-is-the-resurrection-of-christ]
 kits: [believe, places-bible, places-world, town, risen]
 kicker: What We Believe · Lesson 9
 voice:
-  speaker: "qwen:storyteller"
-  speed: 0.9
+  speaker: "qwen:own-b"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
   respell: { Pascha: Paska }   # the plain spelling came out as "Passa", "Pah-skuh" as "Pasku" (his note); this one ends in a clear "ah"
 music:
   song: praise-bright
@@ -30,9 +29,10 @@ thumb:
     - { figure: mary-magdalene-idle, size: 0.95, pos: [-1.36, 0, -0.1], face: 0.35, look: { hair: "#6a2e1a", eyes: "#2a1a10", skin: "#d8a878" } }
     - { figure: angel-halo-pray, size: 1.05, pos: [1.36, 0, -0.1], face: -0.35, look: { hair: "#7a4a24", eyes: "#2a1a10", skin: "#d8a070" } }
 stage:
+  mouths: true                # small block mouths
   set: classroom
   cast:
-    dad: { body: man-beard, figure: man-beard-idle, mark: host, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
+    dad: { body: man-beard, figure: host-dad-idle, mark: host, look: { hair: "#0e0c0d", eyes: "#120d0b", skin: "#94694e" } }
     # the class is a mix of children (his note, Dec 21)
     kid: { body: child, figure: child-idle, mark: kid, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#4f9a48", shoes: "#5a3a1e" } }
     s1:  { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#f0b632", shoes: "#3a2a20" } }
