@@ -73,7 +73,7 @@ function talk(player, url) {
       for (const p of pictures()) {
         p.parentElement?.classList.add("host-talks"); // its slow drifting waits (css)
         p.style.transition = "none"; p.style.transformOrigin = "50% 100%";
-        p.style.transform = `translateY(${(-15 * h).toFixed(1)}%) rotate(${(side * 5 * h).toFixed(1)}deg) scale(${(1.1 - 0.04 * h).toFixed(3)}, ${(1.06 + 0.1 * h).toFixed(3)})`;
+        p.style.transform = `translateY(${(-28 * h).toFixed(1)}%) rotate(${(side * 7 * h).toFixed(1)}deg) scale(${(1.12 - 0.07 * h).toFixed(3)}, ${(1.04 + 0.14 * h).toFixed(3)})`;
       }
     }
     requestAnimationFrame(frame);
