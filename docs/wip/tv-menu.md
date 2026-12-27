@@ -6,7 +6,10 @@ Both built and played with only remote keys on the Mac. **Live since Dec 27 (his
 What Is Christmas?. The Fire TV app shows it by itself: no new upload to Amazon. The regular site is as it was.
 He tried it: the clips "play smoothly", but "only a quick black flash when selecting an answer and going back to normal video". Hiding the change
 from file to file better (live, v231) didn't cure it: the TV blinks when the video changes at all. So now **a lesson is one video** that pauses at
-each question and carries on (v234, live with his yes; three lessons). Only his TV can show it is gone.
+each question and carries on (v234, live with his yes; three lessons). His TV: **"No black flicker"**.
+**Open:** "some snippets of audio are silent, not even when questions appear, just randomly" (his TV, Dec 27). Ruled out: every recorded word is in all
+three films at the right loudness, no holes in the sound track, sound and picture well packed, and played to the end from the live site
+(also with a processor slowed 6 times) nothing is lost. To find out on his TV: does the same spot go silent again after ◀ (10 seconds back), and does the music go too?
 **Next step:** he tries it; then film and send the others (his yes first). Some What We Believe lessons are being made again in his voice
 (`claude/how-we-celebrate`): film those once they are sent, or they'd have to be filmed twice.
 
