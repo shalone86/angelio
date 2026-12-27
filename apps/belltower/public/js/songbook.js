@@ -330,6 +330,7 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
       <p class="sing-hint muted small" data-loop-hint>🔁 Tap a line to practice it</p>
       <div class="sing-lyrics card" data-lyrics></div>
 
+      ${hymn.own && hymn.id !== PREVIEW_ID ? `<p class="center"><a class="btn small ghosty" href="/leadsheet/?id=${encodeURIComponent(hymn.id)}">📄 Lead sheet</a></p>` : ""}
       <div class="sing-nav"${hymn.id === PREVIEW_ID ? " hidden" : ""}>
         <a class="btn small" href="#/songs/${prev.id}">◀ ${esc(prev.title)}</a>
         <a class="btn small ghosty" href="#/songs">🎵 All Songs</a>

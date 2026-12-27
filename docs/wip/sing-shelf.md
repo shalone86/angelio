@@ -21,6 +21,9 @@
 
 ![Writing a song, pasting a tune, and trying it as a sing-along](../img/song-maker.png)
 
+**Chords and lead sheets** (his ask, Dec 27, 2026): 🎸 Chords, tap a note, tap a chord, or let it guess. 📄 Lead sheet prints it.
+![Chords, and the printed lead sheet](../img/song-maker-chords.png)
+
 - **Does:** type the words (split into syllables), tap colored notes; 3, 5, 6 or 8 notes, or pick his own (8 at most). Each line: Echo, Leader,
   Kids or Everyone. Repeat a line or a whole part: the same, new words, or a new tune; "Chorus again" follows the chorus when it changes;
   copy a few notes and paste both, the tune or the words. Play it live; MIDI keyboard (not on iPhone or iPad), MIDI file in and out.
