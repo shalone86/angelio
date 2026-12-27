@@ -94,7 +94,10 @@ public class MainActivity extends Activity {
   private static KeyEvent as(KeyEvent e, int code) { return new KeyEvent(e.getDownTime(), e.getEventTime(), e.getAction(), code, e.getRepeatCount(), 0); }
 
   private void goBack() {
+    final boolean[] heard = { false };
+    web.postDelayed(() -> { if (!heard[0]) { heard[0] = true; if (web.canGoBack()) web.goBack(); else finish(); } }, 1500);   // a page that is stuck can't hold anyone in the app
     web.evaluateJavascript("location.href", (v) -> {                     // the page's own address: a step inside a page (#/…) isn't always in getUrl() yet
+      if (heard[0]) return; heard[0] = true;
       String url = v == null || v.length() < 3 ? web.getUrl() : v.substring(1, v.length() - 1);
       if (isHome(url)) { finish(); return; }
       long t = SystemClock.uptimeMillis();

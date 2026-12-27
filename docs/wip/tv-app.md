@@ -6,7 +6,7 @@
 |---|---|---|
 | 1 ✅ live (Dec 26) | Remote arrows and OK work in Which Way, Lord? and in the 3D lessons (on the site, so keyboards get it too) | a whole life and a whole lesson can be played with only arrows, OK and Back |
 | 2 ⏳ round two (speed-up live Dec 26, Watch v220) | Try both on his Fire TV. Round one (Dec 26): slow to start, very low frame rate; picking answers was easy, he wants left and right only | he says the 3D runs smoothly |
-| 3 ⏳ built, being tried | Fire TV app around the site, in Amazon's app store (he asked: families must not need Silk instructions).  Below | it opens from his TV's home screen |
+| 3 ⏳ built, waiting for his upload | Fire TV app around the site, in Amazon's app store (he asked: families must not need Silk instructions).  Below | it opens from his TV's home screen |
 | 4 | Roku: **one** lesson made into video clips that stop at each question | he plays it on his Roku |
 | 5 | Roku: the rest of the lessons, then the game | |
 
@@ -47,6 +47,10 @@ Try it on any computer: add `?tv=1` to the address (`?tv=0` turns it off), then 
 | The Home button stops the voice and music | Need an update when the site changes |
 
 **Onto his TV, no hidden menus** (Amazon's docs, read Dec 26): a free developer account; I give him the app file and the words to paste; he adds himself as a tester (Live App Testing); on the TV he installs Amazon's free **Appstore Beta Hub** and picks Angelio. It may take up to a day to show up (a 2023 staff post).
+
+**Tried on an Android 11 pretend TV (Dec 27):** arrows, OK, play/pause, Back, Home, closing from the first page, the no-internet page. Not tried: the real site and 3D speed inside the app (no internet there); his TV will show it.
+
+**Status:** he has the developer account. **Next step:** he uploads `out/angelio-firetv.apk` to Live App Testing (words: `tv/firetv/store/listing.md`), then tries it on his TV.
 
 | For the store | Known |
 |---|---|
