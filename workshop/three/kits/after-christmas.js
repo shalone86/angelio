@@ -143,8 +143,8 @@
     box(1.35, 0.03, 0.66, "#8a6a4a", -1.3, 0.016, 0.5, { cast: false }); box(1.25, 0.032, 0.08, "#5a7a6a", -1.3, 0.017, 0.5, { cast: false });   // Joseph's own mat, by the fire
     // a small fire, burned low
     for (let i = 0; i < 7; i++) { const a = i / 7 * Math.PI * 2; box(0.1, 0.07, 0.1, "#6a6470", 0.1 + Math.cos(a) * 0.22, 0.035, 1.5 + Math.sin(a) * 0.22); }
-    const ember = box(0.16, 0.06, 0.16, "#e8541a", 0.1, 0.05, 1.5, { cast: false, emissive: new THREE.Color("#ff6a1a") });
-    const flame = box(0.07, 0.12, 0.07, "#ffb347", 0.1, 0.13, 1.5, { cast: false, emissive: new THREE.Color("#ff9a2a") });
+    for (const [ry, y] of [[0.5, 0.05], [2.2, 0.08]]) { const m = box(0.34, 0.07, 0.07, "#4a2e1c", 0.1, y, 1.5); m.rotation.y = ry; }
+    const burn = root.LessonCore.livingFire(THREE, scene, 0.1, 0.1, 1.5, 0.4);
     const fire = new THREE.PointLight("#ff9a4a", 1.1, 6, 1.5); fire.position.set(0.1, 0.5, 1.5); scene.add(fire);
     const fill = new THREE.PointLight("#c8d4ff", 0.6, 9, 1.3); fill.position.set(-1.0, 2.2, 2.2); scene.add(fill);     // on their faces
     scene.add(new THREE.HemisphereLight("#a8b4e8", "#4a4458", 0.72));
@@ -167,7 +167,7 @@
       },
       tick(t, idle) {
         const f = 1 + Math.sin(idle * 11) * 0.14 + Math.sin(idle * 17.3) * 0.08;
-        flame.scale.y = f; fire.intensity = 1.1 * f; ember.material.emissiveIntensity = 0.8 + Math.sin(idle * 5) * 0.2;
+        burn(idle); fire.intensity = 1.1 * f;
         glints.forEach((g, i) => { g.scale.x = 0.7 + Math.sin(idle * 1.6 + i * 1.7) * 0.3; });
         stars.forEach((s, i) => { if (i % 5 === 0) s.visible = Math.sin(idle * 1.3 + i) > -0.85; });
       },

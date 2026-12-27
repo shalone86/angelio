@@ -52,13 +52,16 @@
     const ROCK = "#9a8e7a", IN = "#b8a07c";
     for (const s of [-1, 1]) box(1.7, 2.4, 2.0, ROCK, tx + s * 1.35, 1.2, tz - 0.6);
     box(1.0, 1.107, 2.0, ROCK, tx, 1.8465, tz - 0.6); box(1.0, 1.3, 0.3, IN, tx, 0.65, tz - 1.35, { recv: false }); box(1.0, 0.02, 1.7, "#a08a68", tx, 0.012, tz - 0.4, { cast: false });
-    for (const s of [-1, 1]) box(0.02, 1.3, 1.6, "#a8906c", tx + s * 0.49, 0.65, tz - 0.4, { cast: false });
-    box(0.94, 0.32, 0.5, "#cdbb9a", tx, 0.16, tz - 0.94); box(0.94, 0.05, 0.56, "#dccbaa", tx, 0.345, tz - 0.93);
-    for (const [x, w, h, c] of [[-0.2, 0.34, 0.08, "#fbf8ee"], [-0.18, 0.28, 0.14, "#f1ecdc"], [0.26, 0.2, 0.1, "#ffffff"]]) box(w, h, 0.24, c, tx + x, 0.37 + h / 2, tz - 0.9 - h * 0.1, { cast: false });
+    // the room is cut out of the rock: chisel marks on its walls, a bench, and the linen cloths folded on it, the face cloth by itself
+    const { fineLayer, pick } = root.LessonCore.voxels, T = fineLayer(0.03), CUT = ["#a8906c", "#9e8662", "#b29a76", "#947c5a"], chisel = (a, y) => (pick(CUT, Math.floor((a + (Math.floor(y / 5) % 2) * 4) / 8), Math.floor(y / 5), 2));
+    for (let y = 0; y < 43; y++) { for (let i = -16; i < 16; i++) { T.set(T.r(tx) + i, y, T.r(tz - 1.2), chisel(i + 40, y)); } for (let k = T.r(tz - 1.2); k < T.r(tz + 0.38); k++) for (const s of [-1, 1]) T.set(T.r(tx) + (s < 0 ? -17 : 16), y, k, chisel(k + 200, y)); }
+    T.box(tx - 0.47, 0, tz - 1.19, tx + 0.47, 0.33, tz - 0.69, (x, y, z) => (y === 10 ? pick(["#cdbb9a", "#c4b290"], x >> 2, z >> 2) : pick(["#b8a684", "#ae9c7a"], x >> 3, y >> 2)));
+    T.box(tx - 0.41, 0.33, tz - 1.08, tx + 0.09, 0.42, tz - 0.8, (x, y, z) => (y === 12 ? "#d8d0bc" : (x + z) % 9 === 0 ? "#e4dcc8" : "#f4eedf")); T.box(tx - 0.35, 0.42, tz - 1.05, tx - 0.02, 0.48, tz - 0.83, (x, y, z) => (z % 5 === 0 ? "#e0d8c4" : "#f8f3e6")); T.box(tx + 0.21, 0.33, tz - 1.02, tx + 0.39, 0.39, tz - 0.84, (x) => (x % 4 === 0 ? "#dcd4c0" : "#fbf7ec")); T.box(tx + 0.24, 0.39, tz - 0.99, tx + 0.36, 0.42, tz - 0.87, "#efe8d8");
+    scene.add(T.mesh(THREE, { cast: false }));
     // no garden flower where someone stands
     const feet = [[2.0, -0.95], [1.15, -0.1], [0.25, 0.7], [4.45, -0.75], [2.1, 0.35], [0.3, 0.1]];
     for (const o of scene.children) { const g = o.geometry?.parameters; if (o.isMesh && g?.width <= 0.2 && g.height <= 0.2 && o.position.y < 0.35 && feet.some(([a, b]) => Math.hypot(o.position.x - a, o.position.z - b) < 0.42)) o.visible = false; }
-    const inside = new THREE.PointLight("#ffe6a8", 0.5, 1.5, 1.2); inside.position.set(tx, 0.95, tz - 0.6); scene.add(inside);
+    const inside = new THREE.PointLight("#ffe6b8", 0.32, 1.5, 1.2); inside.position.set(tx, 1.0, tz - 0.4); scene.add(inside);
     return {
       ...base, held,
       marks: {

@@ -2135,6 +2135,32 @@
     };
   }
 
+  /** A living wood fire: small blocks rise in tongues and shrink, white-hot at the heart, then gold, orange and red at the tips; coals that
+      breathe and sparks that fly up. All worked out from the clock. Returns what moves it: `(idle, on)`,
+      `on` from 0 (out) to 1. `k`: its size. `into`: the scene, or a prop's group. */
+  const livingFire = (THREE, into, x, y, z, k = 1) => {
+    const hash = (i, j) => (((Math.imul(i + 11, 73856093) ^ Math.imul(j + 7, 19349663) ^ 250478373) >>> 0) % 1000) / 1000;
+    const N = 340, S = 16, C = 46, geo = new THREE.BoxGeometry(1, 1, 1), m = new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial({ color: 0xffffff }), N + S + C), M = new THREE.Matrix4(), q = new THREE.Quaternion(), at0 = new THREE.Vector3(), sz = new THREE.Vector3(), col = new THREE.Color(), mixed = new THREE.Color();
+    const RAMP = ["#fff6d0", "#ffe27a", "#ffbe3c", "#ff8a1e", "#f05a14", "#b8300e"].map((c) => new THREE.Color(c)), TONGUE = [[0, 0, 0.8, 0.12], [-0.11, 0.05, 0.52, 0.08], [0.12, 0.03, 0.58, 0.08], [0.02, 0.12, 0.44, 0.08], [-0.03, -0.11, 0.6, 0.08]];
+    const ramp = (u) => { const f = Math.max(0, Math.min(0.999, u)) * (RAMP.length - 1), i = Math.floor(f); return mixed.copy(RAMP[i]).lerp(RAMP[i + 1], f - i); };
+    m.castShadow = false; m.frustumCulled = false; m.position.set(x, y, z); m.scale.setScalar(k); m.userData.ignoreBounds = true; into.add(m);
+    const glow = new THREE.Mesh(new THREE.PlaneGeometry(3 * k, 3 * k), new THREE.ShaderMaterial({ uniforms: { c: { value: new THREE.Color("#ff9a3c") }, amt: { value: 0.5 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      vertexShader: "varying vec2 u; void main(){ u = uv * 2.0 - 1.0; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+      fragmentShader: "uniform vec3 c; uniform float amt; varying vec2 u; void main(){ float a = amt * pow(max(0.0, 1.0 - length(u)), 2.0); gl_FragColor = vec4(c * a, a); }" }));
+    glow.position.set(x, y + 0.3 * k, z - 0.12); glow.userData.ignoreBounds = true; glow.renderOrder = 6; into.add(glow);
+    return (idle, on = 1) => {
+      on = Math.max(0, Math.min(1, on)); m.visible = glow.visible = on > 0.02; if (!m.visible) return; m.scale.set(k * (0.55 + 0.45 * on), k * on, k * (0.55 + 0.45 * on));
+      for (let i = 0; i < N; i++) {
+        const [tx, tz, H, R] = TONGUE[i % 5 === 4 ? 4 : i % 5], u = (idle * (0.75 + hash(i, 1) * 0.5) + hash(i, 2)) % 1, a = hash(i, 3) * 6.283, r = Math.sqrt(hash(i, 4)), leap = 0.82 + 0.18 * Math.sin(idle * 3.1 + (i % 5) * 2.2) + 0.08 * Math.sin(idle * 7.3 + (i % 5));
+        const wide = R * Math.pow(1 - u, 0.75) * (0.75 + Math.sin(u * 3.14) * 0.6), sway = Math.sin(idle * 3.4 - u * 5 + (i % 5) * 1.9) * 0.055 * u, s = (0.026 + 0.05 * Math.pow(1 - u, 0.8)) * Math.min(1, u * 8) * Math.min(1, (1 - u) * 6);
+        at0.set(tx * (1 - u * 0.55) + Math.cos(a) * r * wide + sway, 0.05 + u * H * leap * (1.05 - r * 0.42), tz * (1 - u * 0.55) + Math.sin(a) * r * wide + sway * 0.5); sz.set(s, s * 1.25, s); M.compose(at0, q, sz); m.setMatrixAt(i, M); m.setColorAt(i, col.copy(ramp(u * 0.72 + r * 0.34 - 0.04)));
+      }
+      for (let i = 0; i < S; i++) { const j = N + i, u = (idle * (0.22 + hash(i, 5) * 0.2) + hash(i, 6)) % 1, s = 0.016 * (1 - u) + 0.004; at0.set((hash(i, 7) - 0.5) * 0.2 + Math.sin(idle * 1.7 + i * 2.4) * 0.12 * u, 0.4 + u * 1.15, (hash(i, 8) - 0.5) * 0.2 + Math.cos(idle * 1.3 + i) * 0.08 * u); sz.set(s, s, s); M.compose(at0, q, sz); m.setMatrixAt(j, M); m.setColorAt(j, col.copy(ramp(0.3 + u * 0.6))); }
+      for (let i = 0; i < C; i++) { const j = N + S + i, a = hash(i, 9) * 6.283, r = Math.sqrt(hash(i, 10)) * 0.24, s = 0.045 + hash(i, 11) * 0.03; at0.set(Math.cos(a) * r, -0.075, Math.sin(a) * r); sz.set(s, s * 0.8, s); M.compose(at0, q, sz); m.setMatrixAt(j, M); m.setColorAt(j, col.copy(ramp(0.72 + 0.2 * Math.sin(idle * 1.6 + i * 1.3) + r * 0.5))); }
+      m.instanceMatrix.needsUpdate = true; m.instanceColor.needsUpdate = true; glow.material.uniforms.amt.value = on * (0.5 + Math.sin(idle * 8) * 0.04 + Math.sin(idle * 12.7) * 0.03);
+    };
+  };
+
   /** One living candle flame, on a plane that faces the camera (lightCandles). Drawn on a grid, so it is made of small blocks like everything else. */
   const flameMat = (THREE, ph, wick = 1) => new THREE.ShaderMaterial({
     uniforms: { t: { value: 0 }, ph: { value: ph }, wick: { value: wick } }, transparent: true, depthWrite: false,
@@ -2997,5 +3023,142 @@
     c.restore();
   }
 
-  root.LessonCore = { compile, buildStage, pace, onTv, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, furnish, critters, animal, walkWay, walkAlong, onlyBobs, bobInfo, splitHead, voxFigure, eyeShines, ASH, ASH_V, INK, INK_V, inkSpot, madeFrame, UP_FRONT, haloLight, hasHalo, HALO, METALS, shineMetal, SICK, healing };
+  root.LessonCore = { compile, buildStage, pace, onTv, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, furnish, critters, animal, walkWay, walkAlong, onlyBobs, bobInfo, splitHead, voxFigure, eyeShines, ASH, ASH_V, INK, INK_V, inkSpot, madeFrame, UP_FRONT, haloLight, hasHalo, HALO, METALS, shineMetal, SICK, healing, livingFire };
+  // ───────── building blocks for the kits: small voxels drawn as one skin, cut stone, trees, jars, things for a hand ─────────
+  root.LessonCore.voxels = (() => {
+  const hash = (i, j, k = 0) => (((Math.imul(i + 11, 73856093) ^ Math.imul(j + 7, 19349663) ^ Math.imul(k + 3, 83492791)) >>> 0) % 1000) / 1000;
+  const toward = (x, z, tx, tz) => Math.atan2(tx - x, tz - z);
+  const boxer = (THREE, into) => (w, h, d, color, x, y, z, o = {}) => {
+    const { cast, recv, ry, rx, rz, ...mo } = o;
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshLambertMaterial({ color, ...mo }));
+    m.position.set(x, y, z); m.rotation.set(rx || 0, ry || 0, rz || 0); m.castShadow = cast ?? true; m.receiveShadow = recv ?? true; into.add(m); return m;
+  };
+  const sun = (THREE, scene, color, power, at, to, r = 7) => {
+    const key = new THREE.DirectionalLight(color, power); key.position.set(...at); key.target.position.set(...to); scene.add(key, key.target);
+    key.castShadow = true; Object.assign(key.shadow.camera, { left: -r, right: r, top: r, bottom: -r, near: 0.5, far: 26 }); return key;
+  };
+  // Voxels drawn as one skin: only the outside faces, so a whole courtyard of small blocks stays light on a phone.
+  const fineLayer = (V) => {
+    const m = new Map(), K = (x, y, z) => (x + 2048) * 16777216 + (y + 2048) * 4096 + (z + 2048), r = (a) => Math.round(a / V);
+    const L = {
+      V, m, r,
+      set(x, y, z, c) { m.set(K(x, y, z), [x, y, z, typeof c === "function" ? c(x, y, z) : c]); },
+      del(x, y, z) { m.delete(K(x, y, z)); },
+      has: (x, y, z) => m.has(K(x, y, z)),
+      /** From corner to corner, in meters. */
+      box(x0, y0, z0, x1, y1, z1, c) { for (let x = r(x0); x < Math.max(r(x1), r(x0) + 1); x++) for (let y = r(y0); y < Math.max(r(y1), r(y0) + 1); y++) for (let z = r(z0); z < Math.max(r(z1), r(z0) + 1); z++) L.set(x, y, z, c); },
+      cut(x0, y0, z0, x1, y1, z1, when = () => true) { for (let x = r(x0); x < r(x1); x++) for (let y = r(y0); y < r(y1); y++) for (let z = r(z0); z < r(z1); z++) if (when((x + 0.5) * V, (y + 0.5) * V, (z + 0.5) * V)) L.del(x, y, z); },
+      ball(cx, cy, cz, rx, ry, rz, c, rough = 0) { for (let x = r(cx - rx); x <= r(cx + rx); x++) for (let y = r(cy - ry); y <= r(cy + ry); y++) for (let z = r(cz - rz); z <= r(cz + rz); z++) { const d = ((x + 0.5) * V - cx) ** 2 / rx ** 2 + ((y + 0.5) * V - cy) ** 2 / ry ** 2 + ((z + 0.5) * V - cz) ** 2 / rz ** 2; if (d <= 1 - rough * hash(x, y, z)) L.set(x, y, z, c); } },
+      mesh(THREE, o = {}) {
+        // only outside faces, and same-colored neighbors joined into one large face
+        const pos = [], nor = [], col = [], idx = [], C = new THREE.Color(), planes = new Map();
+        const F = [[1, 0, 0, 0, 1, 0, 0, 0, 1], [-1, 0, 0, 0, 0, 1, 0, 1, 0], [0, 1, 0, 0, 0, 1, 1, 0, 0], [0, -1, 0, 1, 0, 0, 0, 0, 1], [0, 0, 1, 1, 0, 0, 0, 1, 0], [0, 0, -1, 0, 1, 0, 1, 0, 0]];
+        for (const [x, y, z, c] of m.values()) F.forEach(([a, b, d, ux, uy, uz, wx, wy, wz], k) => {
+          if (m.has(K(x + a, y + b, z + d)) || (b < 0 && y <= 0 && !o.under)) return;   // nobody sees under what stands on a floor; `under: true` for what sits up, tips or is held
+          const at = Math.abs(a) * x + Math.abs(b) * y + Math.abs(d) * z, key = k + "|" + at + "|" + c;
+          let P = planes.get(key); if (!P) planes.set(key, (P = { k, at, c, s: new Set() }));
+          P.s.add((ux * x + uy * y + uz * z + 2048) * 4096 + (wx * x + wy * y + wz * z + 2048));
+        });
+        for (const { k, at, c, s } of planes.values()) {
+          const [a, b, d, ux, uy, uz, wx, wy, wz] = F[k]; C.set(c);
+          for (const q of [...s].sort((p, r2) => p - r2)) {
+            if (!s.has(q)) continue;
+            let w = 1, h = 1; while (s.has(q + w)) w++;
+            grow: for (;;) { for (let n = 0; n < w; n++) if (!s.has(q + h * 4096 + n)) break grow; h++; }
+            for (let e = 0; e < h; e++) for (let n = 0; n < w; n++) s.delete(q + e * 4096 + n);
+            const u0 = Math.floor(q / 4096) - 2048, w0 = (q % 4096) - 2048, side = at + (a + b + d > 0 ? 1 : 0), n0 = pos.length / 3;
+            for (const [U, W] of [[u0, w0], [u0 + h, w0], [u0 + h, w0 + w], [u0, w0 + w]]) { pos.push((Math.abs(a) * side + ux * U + wx * W) * V, (Math.abs(b) * side + uy * U + wy * W) * V, (Math.abs(d) * side + uz * U + wz * W) * V); nor.push(a, b, d); col.push(C.r, C.g, C.b); }
+            idx.push(n0, n0 + 1, n0 + 2, n0, n0 + 2, n0 + 3);
+          }
+        }
+        const g = new THREE.BufferGeometry(), f = (v) => new THREE.BufferAttribute(new Float32Array(v), 3);
+        g.setAttribute("position", f(pos)); g.setAttribute("normal", f(nor)); g.setAttribute("color", f(col)); g.setIndex(idx);
+        const mesh = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ color: 0xffffff, vertexColors: true, ...o.mat }));
+        mesh.castShadow = o.cast !== false; mesh.receiveShadow = o.recv !== false; return mesh;
+      },
+    };
+    return L;
+  };
+  // a few millimeters out of line, so blocks of two sizes never share a plane and flicker
+  const aside = (m, k = 1) => { m.position.set(0.003 * k, -0.004 * k, 0.003 * k); return m; };
+  const mix = (hex, amt) => (x, y, z) => { const n = parseInt(hex.slice(1), 16), k = 1 + (Math.round(hash(x, y, z) * 4) / 4 - 0.5) * 2 * amt; return "#" + [16, 8, 0].map((s) => Math.max(0, Math.min(255, Math.round(((n >> s) & 255) * k))).toString(16).padStart(2, "0")).join(""); };
+  const pick = (list, x, y, z = 0) => list[Math.floor(hash(x, y, z) * list.length)];
+  /** Cut stones in rows, each its own shade, with the joints a little darker. `along`: which way the wall runs. */
+  const ashlar = (tones, along = "x", h = 4, w = 8) => (x, y, z) => {
+    const row = Math.floor(y / h), u = (along === "x" ? x : z) + (row % 2 ? w / 2 : 0), n = Math.floor(u / w);
+    const joint = ((y % h) + h) % h === 0 || ((u % w) + w) % w === 0;
+    return pick(tones, n, row, 5).replace(/^#.*/, (c) => (joint ? "#" + [1, 3, 5].map((i) => Math.round(parseInt(c.slice(i, i + 2), 16) * 0.9).toString(16).padStart(2, "0")).join("") : c));
+  };
+  const CREAM = ["#e6dac0", "#dfd2b6", "#ebe0c8", "#d9ccb0"], WARM = ["#d2c4a4", "#c8b896", "#dacdb0", "#beae8c"], ROOF = ["#b8623a", "#a85632", "#c4714a", "#9c4e2e", "#b45c36"];
+  const LEAF = ["#4f8a44", "#437a3c", "#5f9a50", "#3a6e38"], BLOOM = ["#e8574a", "#f0d060", "#fbf6ee", "#b07ad0", "#f0a0b8", "#f08a3c"];
+  // the well: a round stone ring, a tiled roof on two posts, a rope and a bucket. Voxels stand on y 0, the middle at 0.
+  const wellVox = () => {
+    const v = new Vox(), R = 9;
+    for (let x = -R; x <= R; x++) for (let z = -R; z <= R; z++) {
+      const d = Math.hypot(x, z), a = Math.floor((Math.atan2(z, x) + Math.PI) / (Math.PI / 7));
+      if (d <= R + 0.3 && d > 6.4) { for (let y = 0; y < 9; y++) v.set(x, y, z, mix(pick(WARM, a + (Math.floor(y / 3) % 2), Math.floor(y / 3), 3), y % 3 === 0 ? 0.02 : 0.05)(x, y, z)); v.set(x, 9, z, mix("#e2d6ba", 0.04)); }
+      else if (d <= 6.4) v.set(x, 6, z, d < 5 && hash(x, 1, z) > 0.8 ? "#6fa8cc" : "#3f7aa0");
+    }
+    for (const s of [-1, 1]) { v.box(s * 8 - (s < 0 ? 1 : 0), 10, -1, s * 8 + (s > 0 ? 1 : 0), 27, 0, mix("#7a5232", 0.08)); }
+    v.box(-8, 22, -1, 8, 22, 0, mix("#6a4528", 0.08));                                               // the winding beam, its rope and bucket
+    for (let x = -2; x <= 2; x++) for (const [y, z] of [[23, -1], [23, 0], [21, -1], [21, 0], [22, 1], [22, -2]]) v.set(x, y, z, x % 2 ? "#cbb27c" : "#b89c66");
+    v.box(0, 16, 0, 0, 20, 0, "#cbb27c");
+    for (let y = 11; y <= 15; y++) for (let x = -2; x <= 2; x++) for (let z = -2; z <= 2; z++) if (Math.abs(x) + Math.abs(z) < 4) v.set(x, y, z, y === 12 || y === 15 ? "#5a5650" : mix("#9a6a3e", 0.1)(x, 0, z));
+    for (let k = 0; k <= 8; k++) for (let x = -12; x <= 12; x++) for (const s of [-1, 1]) { const z = s < 0 ? -9 + k : 8 - k; v.set(x, 26 + k, z, pick(ROOF, x >> 1, k, s)); if (k % 2 === 0 && x % 2 === 0) v.set(x, 27 + k, z, pick(ROOF, x, k, 4)); }
+    v.box(-12, 35, -1, 12, 35, 0, "#8a4428");
+    for (const [x, y, z] of [[-10, 10, 3], [-10, 9, 4], [-10, 8, 4], [-10, 7, 5], [-10, 11, 1], [-9, 12, 1], [-10, 13, 0], [-10, 14, 0], [-10, 16, 0], [-10, 17, -1], [-10, 5, 5], [-10, 4, 4], [-10, 3, 4], [-10, 19, 0]]) v.set(x, y, z, y % 4 === 1 ? "#f0a0b8" : pick(LEAF, x, y, z));
+    return v;
+  };
+  // a fruit tree: a forked trunk and a round crown of leaves in light and shade, apples in it
+  const treeVox = (seed = 1, fruit = "#d8402e") => {
+    const v = new Vox(), bark = mix("#6e4c30", 0.12);
+    for (let y = 0; y < 15; y++) { const w = y < 2 ? 2 : 1; for (let x = -w; x < w; x++) for (let z = -w; z < w; z++) if (y || (x + z) % 2) v.set(x, y, z, bark); }
+    for (let k = 0; k < 7; k++) { v.set(-2 - (k >> 1), 11 + k, 0, bark); v.set(1 + (k >> 1), 12 + k, -1, bark); v.set(0, 14 + k, 1 + (k >> 2), bark); }
+    const balls = [[0, 23, 0, 9], [-7, 19, 2, 6.2], [7, 20, -1, 6.4], [1, 19, 6, 5.6], [-2, 20, -6, 5.6], [3, 28, 1, 5.4], [-4, 27, -1, 5]];
+    for (const [cx, cy, cz, r] of balls) for (let x = Math.floor(cx - r); x <= cx + r; x++) for (let y = Math.floor(cy - r); y <= cy + r; y++) for (let z = Math.floor(cz - r); z <= cz + r; z++) {
+      const d = Math.hypot(x - cx, (y - cy) * 1.12, z - cz); if (d > r - hash(x + seed, y, z) * 1.5 || d < r - 3.4) continue;
+      const lit = (y - cy) / r + hash(x, y + seed, z) * 0.7;
+      v.set(x, y, z, hash(x + seed, z, y) > 0.975 && d > r - 2.2 ? fruit : lit > 0.75 ? "#7ab854" : lit > 0.25 ? "#5f9f48" : lit > -0.3 ? "#4a8a3e" : "#3a7236");
+    }
+    return v;
+  };
+  // a cypress: a tall flame of dark green, ragged at the edge
+  const cypressVox = (seed = 1, H = 58) => {
+    const v = new Vox(); v.box(-1, 0, -1, 0, 6, 0, mix("#5a4430", 0.1));
+    for (let y = 4; y < H; y++) { const t = (y - 4) / (H - 4), r = 7.2 * Math.pow(Math.sin(Math.PI * Math.min(1, 0.14 + t * 0.86)), 0.8) * (1 - t * 0.35) + 0.4;
+      for (let x = -8; x <= 8; x++) for (let z = -8; z <= 8; z++) { const d = Math.hypot(x + 0.5, z + 0.5); if (d < r - hash(x + seed, y >> 1, z) * 1.5 && d > r - 3.6) v.set(x, y, z, pick(["#3f6a44", "#48784a", "#365e3c", "#548452"], x + seed, y >> 1, z)); } }
+    return v;
+  };
+  const asProp = (vox, size) => { const P = (THREE, { spec } = {}) => { const group = new THREE.Group(); group.add(vox().mesh(THREE, spec?.size ?? size)); return { group }; }; P.vox = vox; return P; };
+  // a big round water jar of clay: two handles, a painted band, a wooden lid
+  const jarVox = () => {
+    const v = new Vox(), R = [4, 5, 6, 7, 8, 8, 9, 9, 9, 9, 8, 8, 7, 6, 5, 4, 4, 5];
+    R.forEach((r, y) => { for (let x = -r; x <= r; x++) for (let z = -r; z <= r; z++) { const d = Math.hypot(x, z); if (d <= r + 0.2 && (d > r - 1.6 || y < 1)) v.set(x, y, z, y === 10 || y === 7 ? "#7a3a22" : y > 7 && y < 10 ? ((Math.floor((Math.atan2(z, x) / Math.PI) * 9) + y) % 2 ? "#f0dcb4" : "#a8562e") : pick(["#b8693c", "#b06236", "#c07244"], x, y, z)); } });
+    for (const s of [-1, 1]) for (const [x, y] of [[6, 16], [7, 16], [8, 15], [9, 14], [9, 13], [9, 12]]) v.box(s * x, y, -1, s * x, y, 0, "#a05a30");
+    for (let x = -4; x <= 4; x++) for (let z = -4; z <= 4; z++) if (Math.hypot(x, z) <= 4.4) v.set(x, 18, z, x % 3 ? "#8a5f36" : "#764e2a"); v.box(-1, 19, -1, 0, 20, 0, "#6a4526");
+    return v;
+  };
+  const oliveVox = (seed = 3) => {                                                                   // his fruit tree's shape in silver-green, with dark olives
+    const v = new Vox(), C = { "#7ab854": "#a8b884", "#5f9f48": "#8fa372", "#4a8a3e": "#788e60", "#3a7236": "#647a52" };
+    for (const [x, y, z, c] of treeVox(seed, "#3a3444").m.values()) v.set(x, y, z, C[c] || c); return v;
+  };
+  // a bowl of chicken soup with noodles, carrots and a spoon
+  const soupVox = () => {
+    const v = new Vox();
+    for (let y = 0; y <= 8; y++) { const R = [5, 5, 7, 8, 9, 10, 10, 11, 11][y]; for (let x = -R; x <= R; x++) for (let z = -R; z <= R; z++) { const d = Math.hypot(x, z); if (d > R + 0.3) continue; if (y < 2 || d > R - 1.5) v.set(x, y, z, y === 7 ? "#3a78c2" : y === 8 ? "#ffffff" : "#eef2f6"); else if (y === 6) { const h = hash(x, 3, z); v.set(x, y, z, h > 0.9 ? "#e8782e" : h > 0.82 ? "#5a9a48" : h > 0.62 ? "#fff0c0" : "#f0c860"); } } }
+    for (let i = 0; i < 9; i++) v.set(6 + i, 7 + Math.floor(i * 0.7), -3, "#c8ccd4");
+    return v;
+  };
+  /** Something a set offers to a hand (`holds:`), placed by its middle; it waits at `rest`, or out of sight under the ground. */
+  const heldVox = (THREE, scene, v, size, rest) => {
+    const g = new THREE.Group(), m = v.mesh(THREE, size), lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; g.add(m); scene.add(g); m.updateMatrixWorld(true);
+    const B = new THREE.Box3(), M = new THREE.Matrix4(), one = new THREE.Box3();
+    m.traverse((o) => { if (!o.isInstancedMesh) return; o.geometry.computeBoundingBox(); for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, M); B.union(one.copy(o.geometry.boundingBox).applyMatrix4(M).applyMatrix4(o.matrixWorld)); } });
+    if (B.isEmpty()) B.setFromObject(m);
+    m.position.sub(B.getCenter(new THREE.Vector3())); g.userData.box = B.getSize(new THREE.Vector3());
+    if (rest) { rest = [rest[0], rest[1] + g.userData.box.y / 2, rest[2]]; g.userData.rest = rest; } g.userData.home = rest || [0, -9, 0]; g.position.set(...g.userData.home); return g;
+  };
+  const putBack = (held) => Object.values(held).forEach((g) => { g.position.set(...g.userData.home); g.rotation.set(0, g.userData.turn || 0, 0); });
+  return { hash, toward, boxer, sun, fineLayer, aside, mix, pick, ashlar, heldVox, putBack, asProp, treeVox, cypressVox, oliveVox, jarVox, soupVox, wellVox, CREAM, WARM, ROOF, LEAF, BLOOM };
+  })();
 })(typeof window !== "undefined" ? window : globalThis);
