@@ -21,7 +21,14 @@ for (const who of fs.readdirSync(from).filter((d) => fs.existsSync(path.join(fro
   fs.mkdirSync(out, { recursive: true });
   const jobs = [...ids];
   await Promise.all(Array.from({ length: 6 }, async () => {
-    for (let j; (j = jobs.shift());) await run("ffmpeg", ["-v", "error", "-y", "-i", j[1], "-af", `${CUT},loudnorm=I=-17:TP=-1.5:LRA=11`, "-ar", "24000", "-ac", "1", "-c:a", "aac", "-b:a", "40k", "-movflags", "+faststart", path.join(out, `${j[0]}.m4a`)]);
+    for (let j; (j = jobs.shift());) {
+      const file = path.join(out, `${j[0]}.m4a`);
+      for (const top of [0.71, 0.6, 0.5, 0.42, 0.35]) { // making the file small can push a loud moment over full scale: hold it lower until the finished file is under it (tools/main-voice.mjs does the same)
+        await run("ffmpeg", ["-v", "error", "-y", "-i", j[1], "-af", `${CUT},loudnorm=I=-17:TP=-3:LRA=11,alimiter=limit=${top}:attack=2:release=40:level=false`, "-ar", "24000", "-ac", "1", "-c:a", "aac", "-b:a", "40k", "-movflags", "+faststart", file]);
+        const { stderr } = await run("ffmpeg", ["-hide_banner", "-i", file, "-af", "astats=measure_perchannel=none", "-f", "null", "-"]);
+        if (Number(/Peak level dB: (\S+)/.exec(stderr)?.[1]) < -0.2) break;
+      }
+    }
   }));
   for (const [id, wav] of [...ids].sort()) { hash.update(id).update(fs.readFileSync(wav)); bytes += fs.statSync(path.join(out, `${id}.m4a`)).size; }
   lists[who] = fs.readdirSync(out).filter((f) => f.endsWith(".m4a")).map((f) => f.slice(5, -4)).sort().join(" ");
