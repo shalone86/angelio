@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { newLife, sceneOf, goOn, SCENES, kidsOf, MOST } from "../../apps/watch/public/js/which-way/story.js";
 import { whenSaid, lessonOf, addCues } from "../../apps/watch/public/js/which-way/stage.js";
-import { dress } from "../../apps/watch/public/js/which-way/people.js";
+import { dress, who } from "../../apps/watch/public/js/which-way/people.js";
 import { build, everyScene } from "../../tools/which-way-build.mjs";
 import { playerLesson } from "../../workshop/scripts/three.mjs";
 
@@ -164,4 +164,16 @@ test("large families (his ask, Dec 27: \"my kids have 6 siblings\"): babies, twi
 
 test("the voice can't tell \"live\" (a life) from \"live\" (a wire) at the end of a sentence or alone on a button: said another way (his note, Dec 27)", () => {
   for (const { scene: s } of scenes) for (const t of [s.say, ...s.choices.flatMap((c) => [c.text, c.reply ?? "", c.page ?? ""]), s.page ?? ""]) assert.doesNotMatch(t, /\blive[.!?,]|^live\b|[.!?] live\b/i, `${s.id}: ${t}`);
+});
+
+test("an Eastern monk's hat stands on top of his hair in every pose, with no lock of hair up beside it (his note from his TV, Dec 27)", () => {
+  for (const kind of ["emonk", "eabbot"]) {
+    const c = dress(who(kind, { skin: "#f0c69a", hair: "#b5532a" }, null), people), all = [["idle", c.cells], ...Object.entries(c.poseCells)];
+    assert.ok(c.poseCells.sheet.length >= 12);
+    for (const [name, frames] of all) for (const [i, f] of frames.entries()) {
+      const eyes = f.filter((v) => v[3].toLowerCase() === c.look.eyes), top = Math.max(...eyes.map((v) => v[1])) + 2;
+      if (!eyes.length) continue; const hat = f.filter((v) => v[1] === top);
+      assert.ok(hat.length >= 9, `${kind} ${name} ${i}: a hat`); assert.ok(hat.every((v) => v[3].toLowerCase() !== "#b5532a"), `${kind} ${name} ${i}: hair beside the hat`);
+    }
+  }
 });
