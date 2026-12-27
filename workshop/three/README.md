@@ -59,6 +59,12 @@ A small warm flame box, or a small flame made of voxels, becomes a living flame 
 nothing to write in a kit. For a fire bowl or campfire, put `mesh.userData.flame = 0.42` on two or three flame boxes (how tall each burns,
 in meters) over a bed of coals. `mesh.userData.stayFlame = true` keeps a flame as it is drawn.
 
+## People sing (Dec 26, 2026)
+
+`{ at: and we sing, sing: true }`: small music notes float up over everybody in the picture there. `sing: dunstan` or
+`sing: [mom, dad]`: only over them. It ends by itself with the section or a `go:`; `sing: none` ends it sooner. **Use it every time
+the words say that people we see are singing**, never for "they kept their songs". No kit needed (`songNotes` in `core.js`).
+
 ## Somebody is healed (Dec 23, 2026)
 
 `{ at: "And Lucy's mother", mother: { heal: true, pose: stand, eyes: normal } }`: gold and white blocks of light rise around that person

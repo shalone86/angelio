@@ -32,6 +32,7 @@ thumb:
     - { figure: child-girl-idle, size: 1.25, pos: [-1.38, 0, 0.1], face: 0.35, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#e0b48c", dress: "#3f8a7a", shoes: "#5a3b26" } }
     - { figure: child-idle, size: 1.25, pos: [1.38, 0, 0.1], face: -0.35, look: { hair: "#c8904a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#c8503a", shoes: "#5a3b26" } }
 stage:
+  mouths: true                # small block mouths (his yes, Dec 26)
   set: kolbe-chapel
   cast:
     ray: { body: child, figure: child-idle, mark: boy, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#5a3a22", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4a7aa8", shoes: "#5a3b26" } }
@@ -220,8 +221,9 @@ sections:
       - { at: 0, camera: wide, dad-c: pray-standing }
       - { at: So Father Maximilian, go: cell, camera: wide, max-j: stand, j-1: { eyes: sad }, j-2: { eyes: sad }, j-3: { eyes: sad } }
       - { at: He prayed with, camera: near, max-j: pray-standing, j-1: { pose: pray-standing, eyes: normal }, j-2: { pose: pray-standing, eyes: normal }, j-3: { pose: pray-standing, eyes: normal } }
-      - { at: and he sang, max-j: hold-wide }
+      - { at: and he sang, max-j: hold-wide, sing: true }
       - { at: After two weeks, camera: wide, max-j: { pose: pray-standing, eyes: closed } }
+      - { at: After two, sing: none }
       - { at: And he went, go: heaven, camera: wide, max-h: pray }
 
   - id: place-q

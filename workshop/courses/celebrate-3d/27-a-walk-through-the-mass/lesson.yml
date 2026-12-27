@@ -10,7 +10,7 @@ excerpt: >-
 watch_id: a-walk-through-the-mass-3d
 kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, risen, the-church, how-we-live, heaven-home, doing-good, mercy, sacraments, healing-and-marriage, church-life, icon-screen, church-walk]
 kicker: How We Celebrate · Church
-voice: { speaker: "qwen:presenter-woman" }   # the Warm woman: one host for the whole series
+voice: { speaker: "qwen:presenter-woman", cast: { pr: { speaker: "qwen:saint-thomas", speed: 0.95 } } }   # the Warm woman: one host for the whole series
 music: { song: holy-god, volume: 0.08 }
 thumb:
   bg: ["#6b1420", "#b8323a", "#ffe2a0"]
@@ -28,6 +28,7 @@ images:
   picture: { file: images/nativity.jpg, credit: "The Nativity, icon (15th century), Annunciation Cathedral, Moscow. Wikimedia Commons" }
 
 stage:
+  mouths: true                # small block mouths (his yes, Dec 26)
   set: prayer-corner-day
   touch: [[i-mom, "a pew"], [i-girl, "a pew"], [i-a, "a pew"], [i-b, "a pew"], [i-c, "a pew"], [i-d, "a pew"], [i-e, "a pew"], [i-f, "a pew"], [i-g, "a pew"], [i-h, "a pew"], [i-i, "a pew"], [i-j, "a pew"], [i-mom, i-girl], [i-a, i-b], [i-c, i-d], [i-e, i-f], [i-i, i-g], [i-h, i-j], [g-mom, "a pew"], [g-girl, "a pew"], [g-a, "a pew"], [g-b, "a pew"], [g-c, "a pew"], [g-d, "a pew"], [g-e, "a pew"], [g-f, "a pew"], [g-g, "a pew"], [g-h, "a pew"], [g-i, "a pew"], [g-j, "a pew"], [g-mom, g-girl], [g-a, g-b], [g-c, g-d], [g-e, g-f], [g-i, g-g], [g-h, g-j], [w-mom, "a pew"], [w-girl, "a pew"], [w-a, "a pew"], [w-b, "a pew"], [w-c, "a pew"], [w-d, "a pew"], [w-e, "a pew"], [w-f, "a pew"], [w-g, "a pew"], [w-h, "a pew"], [w-i, "a pew"], [w-j, "a pew"], [w-mom, w-girl], [w-a, w-b], [w-c, w-d], [w-e, w-f], [w-i, w-g], [w-h, w-j], [b-mom, "a pew"], [b-girl, "a pew"], [b-a, "a pew"], [b-b, "a pew"], [b-c, "a pew"], [b-d, "a pew"], [b-e, "a pew"], [b-f, "a pew"], [b-g, "a pew"], [b-i, "a pew"], [b-mom, b-girl], [b-a, b-b], [b-c, b-d], [b-e, b-f], [b-i, b-g], [a-mom, "a pew"], [a-girl, "a pew"], [a-a, "a pew"], [a-b, "a pew"], [a-c, "a pew"], [a-d, "a pew"], [a-e, "a pew"], [a-f, "a pew"], [a-g, "a pew"], [a-h, "a pew"], [a-i, "a pew"], [a-j, "a pew"], [a-mom, a-girl], [a-a, a-b], [a-c, a-d], [a-e, a-f], [a-i, a-g], [a-h, a-j], [p-mom, "a pew"], [p-girl, "a pew"], [p-a, "a pew"], [p-b, "a pew"], [p-c, "a pew"], [p-d, "a pew"], [p-e, "a pew"], [p-f, "a pew"], [p-g, "a pew"], [p-h, "a pew"], [p-i, "a pew"], [p-j, "a pew"], [p-mom, p-girl], [p-a, p-b], [p-c, p-d], [p-e, p-f], [p-i, p-g], [p-h, p-j], [b-h, "a pew"], [b-j, "a pew"], [re-w, "the ambo"], [de-w, "the ambo"], [re-w, "the credence table"], [de-w, "the credence table"], [pr-w, "the priest's chair"], [pr-a, "the altar"], [pr-a, "the tabernacle"], [pr-a, "the sanctuary lamp"], [pr-u, "the altar"], [pr-u, "the tabernacle"], [pr-u, "the sanctuary lamp"], [pr-p, "the altar"], [pr-p, "the tabernacle"], [pr-p, "the sanctuary lamp"], [ca-a, "the altar"], [cb-a, "the altar"], [ca-u, "the altar"], [cb-u, "the altar"]]
   cast:
@@ -172,6 +173,7 @@ sections:
       - { at: 0, camera: dad, card: none, dad: wave, kid: { head: up-left } }
       - { at: Here we are, go: enter, camera: procession }
       - { at: Everybody stands, cr-i: { walk: go-cross, speed: 0.36 }, ca-i: { walk: go-l, speed: 0.36 }, cb-i: { walk: go-r, speed: 0.36 }, pr-i: { walk: go-priest, speed: 0.36 } }
+      - { at: and we sing, sing: true }
 
   - id: quote-1
     say: >-
@@ -210,6 +212,8 @@ sections:
     cues:
       - { at: 0, go: home, camera: wide, dad: stand, kid: stand }
       - { at: Now we sit, go: read, camera: listen }
+      - { at: Then we sing, sing: true }
+      - { at: On Sundays, sing: none }
       - { at: The Catechism, camera: gospel }
 
   - id: quote-2
@@ -256,6 +260,7 @@ sections:
     say: >-
       This is my body, which will be given for you; do this in memory of me.
     quote: { cite: "Luke 22:19", highlight: "This is my body" }
+    voices: { "This is my body": pr }
     cues:
       - { at: 0, camera: up, card: quote, pr-u: hold-high }
       - { at: do this, pr-u: hold-out }
@@ -300,6 +305,7 @@ sections:
     say: >-
       Behold, the Lamb of God, who takes away the sin of the world.
     quote: { cite: "John 1:29", highlight: "the Lamb of God" }
+    voices: { "Behold": pr }
     cues:
       - { at: 0, camera: up, card: quote }
       - { at: end, card: none }

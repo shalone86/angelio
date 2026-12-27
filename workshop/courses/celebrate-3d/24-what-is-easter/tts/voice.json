@@ -173,78 +173,6 @@
    ],
    "dur": 11.67
   },
-  "quote-1": {
-   "text": "He is not here, for he has been raised just as he said.",
-   "key": "qwen:presenter-woman|0.9|He is not here, for he has been raised just as he said.",
-   "words": [
-    [
-     0.462,
-     0.63,
-     "He"
-    ],
-    [
-     0.641,
-     0.809,
-     "is"
-    ],
-    [
-     0.82,
-     1.054,
-     "not"
-    ],
-    [
-     1.068,
-     1.302,
-     "here,"
-    ],
-    [
-     1.955,
-     2.161,
-     "for"
-    ],
-    [
-     2.175,
-     2.324,
-     "he"
-    ],
-    [
-     2.334,
-     2.54,
-     "has"
-    ],
-    [
-     2.554,
-     2.76,
-     "been"
-    ],
-    [
-     2.774,
-     3.095,
-     "raised"
-    ],
-    [
-     3.116,
-     3.437,
-     "just"
-    ],
-    [
-     3.458,
-     3.607,
-     "as"
-    ],
-    [
-     3.617,
-     3.766,
-     "he"
-    ],
-    [
-     3.776,
-     3.983,
-     "said."
-    ]
-   ],
-   "dur": 4.299
-  },
   "explain-1": {
    "text": "Jesus is alive! He was dead, and he rose again, just like he promised. Death could not hold him! That is why the Catechism calls Easter the Feast of feasts. It is even bigger than Christmas!",
    "key": "qwen:presenter-woman|1.0|Jesus is alive! He was dead, and he rose again, just like he promised. Death could not hold him! That is why the Catechism calls Easter the Feast of feasts. It is even bigger than Christmas!",
@@ -2895,6 +2823,78 @@
     ]
    ],
    "dur": 7.99
+  },
+  "quote-1": {
+   "text": "He is not here, for he has been raised just as he said.",
+   "key": "qwen:presenter-woman|0.9|He is not here, for he has been raised just as he said.|[[\"He is not here, for he has been raised just as he said.\", \"qwen:saint-lawrence\", 0.95]]",
+   "words": [
+    [
+     0.512,
+     0.72,
+     "He"
+    ],
+    [
+     0.733,
+     0.941,
+     "is"
+    ],
+    [
+     0.954,
+     1.242,
+     "not"
+    ],
+    [
+     1.261,
+     1.549,
+     "here,"
+    ],
+    [
+     2.112,
+     2.363,
+     "for"
+    ],
+    [
+     2.379,
+     2.56,
+     "he"
+    ],
+    [
+     2.572,
+     2.823,
+     "has"
+    ],
+    [
+     2.839,
+     3.09,
+     "been"
+    ],
+    [
+     3.106,
+     3.497,
+     "raised"
+    ],
+    [
+     3.522,
+     3.912,
+     "just"
+    ],
+    [
+     3.937,
+     4.119,
+     "as"
+    ],
+    [
+     4.13,
+     4.311,
+     "he"
+    ],
+    [
+     4.323,
+     4.574,
+     "said."
+    ]
+   ],
+   "dur": 4.888
   }
  }
 }

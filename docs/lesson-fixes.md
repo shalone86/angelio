@@ -379,7 +379,11 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - **Byzantine confession: the stole is over the penitent** when God's forgiveness is spoken (Which Way, Dec 26): `stole.on`.
 - **Jesus is never smaller than the people around him** (Which Way, Dec 26): he stood farther back; put him level with them.
 - **What people do answers the danger** (Which Way, Dec 26): sandbags, high ground and help stop a river; soup and a prayer alone don't.
-- **It has to run on a TV** (his Fire TV, Dec 26): "pressing play takes so long to start and the fps is real slow". People build only the poses they take, the voice is made a section at a time, a TV gets a lighter picture (`LessonCore.pace`). Left and right step from answer to answer.
+- **Old videos get his new rules too (Dec 26).** A live lesson keeps the people, words and voices of the day it was sent; only the engine updates by itself. After a new rule about people, words or voices, run `docs/wip/old-video-check.md`'s checks and send the old ones again.
+- **People who sing have music notes** (`sing: true` on the cue), **the ruler who "was angry" looks angry, and whoever "got sick" looks sick**, in every video (Dec 26).
+- **Someone we see says his own line**: a Bible quote spoken by a person on the screen gets a `voices:` entry, so his bubble shows (Dec 26).
+- **The right answer isn't always the first** (Dec 26): move it in the spoken question, the cards and the recap together.
+- **It has to run on a TV** (his Fire TV, Dec 26): "pressing play takes so long to start and the fps is real slow". People build only the poses they take, the voice is made a section at a time, a TV gets a lighter picture (`LessonCore.pace`), as sharp as it can keep smooth ("really low poly" was 540 lines). Left and right step from answer to answer.
 - **A crowd is his own characters, never simple stand-ins** (Lourdes and Fátima, Dec 26): "they're simple stand-ins". `SET_CROWDS` and `C.council.crowdOf`; the Council, the square at night, the balcony and World Youth Day were changed with it.
 - **Our Lady's clothes shimmer like her halo when she appears** (Lourdes and Fátima, Dec 26): cloth of light, `LIGHT_CLOTH` in `core.js`; the veil too.
 - **Folds of cloth never share a plane** (Martyrs Under Communism, Dec 26): the window flickered; each strip of the curtain has its own depth, and it hangs in front of the sill and the flower pot.

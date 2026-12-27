@@ -1,7 +1,7 @@
 // A learning app's animals read their own lessons, each its own grade: recordings made ahead on the Mac (tools/host-voice.mjs)
 // in said/<animal>/<id>.m4a. A line with no recording is read by the usual voice, so a new line never goes silent.
 // Copied to js/host-voice.js in the apps that have hosts (tools/kit-sync.mjs HOST_APPS; PreK Math has its own, by topic).
-import { lineId, setHostLines } from "./kit/tts.js";
+import { lineId, nameClips, setHostLines } from "./kit/tts.js";
 import { HOST_LINES, HOST_VERSION } from "./host-lines.js";
 import { HOSTS } from "./things.js";
 import "./host-bob.js";
@@ -16,10 +16,33 @@ export const hostKey = (text) => {
 export const hostId = (text) => lineId(hostKey(text));
 
 const HAVE = Object.fromEntries(Object.entries(HOST_LINES).map(([k, v]) => [k, new Set(v.split(" "))]));
+const piece = (who, text) => { const id = hostId(text); return HAVE[who]?.has(id.slice(5)) ? { clip: new URL(`../said/${who}/${id}.m4a?v=${HOST_VERSION}`, import.meta.url).href, text, host: true } : null; };
+// A letter's name is Mom's or Dad's ("Big B, little b.", "C, h says"), and the host says the words around it, once they have recorded every
+// letter in the line and the host has those words; until then the host says the whole line. A long rule ("change the y to i") stays in one breath.
+const LETTER = /(^|[^\p{L}\p{N}'’.-])([A-Za-z](?:,? [A-Za-z](?![\p{L}\p{N}'’-]))*)(?![\p{L}\p{N}'’-])/gu;
+const LETTER_LINE = /^(?:big [a-z], little [a-z]|find (?:big|little) [a-z]|(?:and |the letter )?q always comes with its friend u|(?:the letter )?[a-z](?:, [a-z])*(?: together)? says?|[a-z] is a (?:vowel|consonant)|in the middle: [a-z]|they are called vowels: [a-z, ]+)$/;
+/** A line that is about a letter's name, in parts: "Find big B." → [{ text: "Find big" }, { letters: ["b"] }]; null for any other line. */
+export function letterParts(sentence) {
+  const s = String(sentence ?? "").trim();
+  if (!LETTER_LINE.test(hostKey(s))) return null;
+  const out = [], words = (t) => { t = t.replace(/^[\s,.!?]+|[\s,.!?]+$/g, ""); if (t) out.push({ text: t }); };
+  let last = 0;
+  for (const m of s.matchAll(LETTER)) {
+    if (/\bis\s*$/.test(s.slice(0, m.index + m[1].length))) continue; // "b is a consonant": this one is only the word "a"
+    words(s.slice(last, m.index + m[1].length)); out.push({ letters: m[2].toLowerCase().match(/[a-z]/g) }); last = m.index + m[0].length;
+  }
+  words(s.slice(last));
+  return out;
+}
+const LETTER_GAP = 120;
+function withNames(who, sentence) {
+  const parts = letterParts(sentence)?.map((p) => (p.letters ? nameClips(p.letters)?.map((clip, i) => ({ clip, text: p.letters[i] })) : piece(who, p.text)));
+  return parts?.every(Boolean) ? parts.flat().flatMap((p, i) => (i ? [{ pause: LETTER_GAP }, p] : [p])) : null;
+}
 /** What an animal plays for a sentence: its recording, or null if it has none. */
 export function hostPieces(who, sentence) {
-  const id = hostId(sentence);
-  return HAVE[who]?.has(id.slice(5)) ? [{ clip: new URL(`../said/${who}/${id}.m4a?v=${HOST_VERSION}`, import.meta.url).href, text: sentence, host: true }] : null;
+  const whole = withNames(who, sentence) ?? piece(who, sentence);
+  return whole && [whole].flat();
 }
 /** A child who knows the usual voice wonders who is talking, so each host says who it is, once: the first time it reads to that child. */
 export const helloLine = (who) => `Hi! I'm ${who.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ")}, and I'll be helping you today!`;

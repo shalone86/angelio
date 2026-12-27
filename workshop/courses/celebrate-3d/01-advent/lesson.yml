@@ -22,6 +22,7 @@ images:                       # real pictures (icons, paintings, photos), saved 
   nativity: { file: images/nativity.jpg, credit: "The Nativity, icon (15th century), Annunciation Cathedral, Moscow. Wikimedia Commons" }
 
 stage:
+  mouths: true                # small block mouths (his yes, Dec 26)
   set: prayer-corner          # a room from the shared kit: its marks (where things stand) and shots (camera spots)
   cast:                       # his characters (`figure:`), dressed with `look`
     dad: { body: woman, figure: woman-idle, mark: lectern-side, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#3a2a20", shoes: "#3a2a20" } }   # Mom teaches the whole series (his pick, Dec 22; the cue name stays dad)
@@ -69,7 +70,7 @@ sections:
     say: Christmas is coming! The weeks before it are called Advent. The Catechism tells us what the Church is doing in Advent.
     cues:
       - { at: 0, camera: dad, card: none }
-      - { at: Catechism, dad: point }
+      - { at: Catechism, dad: point, kid: think }
 
   - id: quote
     say: by sharing in the long preparation for the Saviour's first coming, the faithful renew their ardent desire for his second coming.
@@ -176,19 +177,19 @@ sections:
   - id: taught
     say: Your class learned it! You're a great teacher.
     cues:
-      - { at: 0, camera: class }
+      - { at: 0, camera: class, dad: hold-wide, kid: hands-up }
 
   # 5. remember: every question above with a `recap:` comes back, one after another; the answers stay on screen.
   - id: remember
     say: Let's remember! Four quick questions.
     recap: all
     cues:
-      - { at: 0, camera: wide, s1: sit, s2: sit, kid: stand }
+      - { at: 0, camera: wide, s1: sit, s2: sit, kid: hands-back, dad: hands-back }
 
   - id: goodbye
     say: Great remembering! Next week, we light the second purple candle. See you then!
     cues:
-      - { at: 0, camera: end, dad: wave }
+      - { at: 0, camera: end, dad: wave, kid: wave }
 
 
 # Where each thing the lesson teaches comes from: parents open these on the lesson's Sources page. Every `text` is the

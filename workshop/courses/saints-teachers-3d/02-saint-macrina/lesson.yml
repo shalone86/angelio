@@ -31,6 +31,7 @@ thumb:
     - { figure: child-idle, size: 1.25, pos: [-1.2, 0, 0.1], face: 0.35, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#b98050", shirt: "#c8803a", shoes: "#5a3b26" } }
     - { figure: child-girl-idle, size: 1.25, pos: [1.2, 0, 0.1], face: -0.35, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c", dress: "#5a8ab8", shoes: "#5a3b26" } }
 stage:
+  mouths: true                # small block mouths (his yes, Dec 26)
   set: macrina-house
   cast:
     macrina: { body: woman, figure: woman-veil-idle, mark: macrina, recolor: { "#f4efe6": "#d8c8a8" }, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#b98050", dress: "#3f6a8a", belt: "#3a2a20", shoes: "#3a2a20" } }
@@ -58,7 +59,7 @@ stage:
     evening:
       set: macrina-evening
       cast:
-        macrina-v: { body: woman, figure: macrina-lying, mark: bed, look: { eyes: "#2a1a10", skin: "#b98050" } }
+        macrina-v: { body: woman, figure: macrina-lying, mark: bed, sick: true, look: { eyes: "#2a1a10", skin: "#b98050" } }
         gregory: { body: man-beard, figure: early-bishop-idle, mark: gregory, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c08a58", chasuble: "#8a6a3a" } }
         sis-v: { body: woman, figure: woman-veil-idle, mark: sister, recolor: { "#f4efe6": "#2a2a30" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#a8703e", dress: "#3a3438", belt: "#3a2a20", shoes: "#3a2a20" } }
         sis-w: { body: woman, figure: woman-veil-idle, mark: sister-2, recolor: { "#f4efe6": "#2a2a30" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878", dress: "#4a4038", belt: "#3a2a20", shoes: "#3a2a20" } }

@@ -32,6 +32,7 @@ thumb:
     - { figure: king-david-staff-idle, size: 1.0, pos: [2.05, 0, -0.1], face: -0.3, look: { hair: "#a0542a", eyes: "#2a1a10", skin: "#d8a878" } }
 
 stage:
+  mouths: true                # small block mouths (his yes, Dec 26)
   set: classroom
   cast:
     dad: { body: man-beard, figure: man-beard-idle, mark: host, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
@@ -100,7 +101,7 @@ sections:
       catechism says
     cues:
       - { at: 0, camera: host, card: none, dad: wave }
-      - { at: An Eastern, dad: point }
+      - { at: An Eastern, dad: point, kid: think }
 
   - id: quote-1
     say: Immediately after their fall, God announces to Adam and Eve his promise of salvation.
@@ -134,7 +135,7 @@ sections:
     say: >-
       Someone would come to save us! Many years later, God chose a man named Abraham. The Catechism says
     cues:
-      - { at: 0, go: home, camera: wide, dad: point }
+      - { at: 0, go: home, camera: wide, dad: point, kid: hands-back }
 
   - id: quote-2
     say: In you all the nations of the earth shall be blessed.
@@ -158,7 +159,7 @@ sections:
       Abraham's family grew into a people called Israel. But they became slaves in the land of Egypt. The
       Catechism says
     cues:
-      - { at: 0, go: home, camera: wide, dad: point }
+      - { at: 0, go: home, camera: wide, dad: point, kid: think }
 
   - id: quote-3
     say: God formed Israel as his people by freeing them from slavery in Egypt.
@@ -176,14 +177,14 @@ sections:
       - { at: "There, God gave", light: mount.fire }
 
   - id: moses
-    say: Who led God's people out of Egypt? Moses, Adam, or David?
+    say: Who led God's people out of Egypt? Adam, Moses, or David?
     ask:
       choose:
-        - { text: Moses, say: Moses }
         - { text: Adam, say: Adam }
+        - { text: Moses, say: Moses }
         - { text: David, say: David }
-      answer: 1
-      recap: { say: "Who led God's people out of Egypt? Moses, Adam, or David?", q: "Who led God's people out of Egypt?" }
+      answer: 2
+      recap: { say: "Who led God's people out of Egypt? Adam, Moses, or David?", q: "Who led God's people out of Egypt?" }
     cues: []
 
   # 4. David and the prophets
@@ -192,7 +193,7 @@ sections:
       Moses! Later, God chose a shepherd boy named David to be the king. And God sent prophets to speak for him.
       The Catechism says
     cues:
-      - { at: 0, go: home, camera: wide, dad: point }
+      - { at: 0, go: home, camera: wide, dad: point, kid: hands-back }
 
   - id: quote-4
     say: Through the prophets, God forms his people in the hope of salvation.
@@ -211,14 +212,14 @@ sections:
       - { at: Then the prophets, show: isaiah }
 
   - id: town
-    say: Where did the prophets say the Savior would be born? Bethlehem, Egypt, or Rome?
+    say: Where did the prophets say the Savior would be born? Egypt, Rome, or Bethlehem?
     ask:
       choose:
-        - { text: Bethlehem, say: Bethlehem }
         - { text: Egypt, say: Egypt }
         - { text: Rome, say: Rome }
-      answer: 1
-      recap: { say: "Where did the prophets say the Savior would be born? Bethlehem, Egypt, or Rome?", q: "Where did the prophets say the Savior would be born?" }
+        - { text: Bethlehem, say: Bethlehem }
+      answer: 3
+      recap: { say: "Where did the prophets say the Savior would be born? Egypt, Rome, or Bethlehem?", q: "Where did the prophets say the Savior would be born?" }
     cues: []
 
   # 5. Jesus, the promised Savior
@@ -270,19 +271,19 @@ sections:
   - id: taught
     say: Your class learned it! God promised a Savior, and Jesus is the Savior. You're a great teacher.
     cues:
-      - { at: 0, camera: class, kid: { head: ahead } }
+      - { at: 0, camera: class, kid: { head: ahead }, dad: hold-wide }
 
   - id: remember
     say: >-
       Let's remember! Four quick questions.
     recap: all
     cues:
-      - { at: 0, camera: wide, kid: stand }
+      - { at: 0, camera: wide, kid: hands-back, dad: hands-back }
 
   - id: goodbye
     say: Great remembering! From Adam to Jesus, God always keeps his promises. See you next time!
     cues:
-      - { at: 0, camera: end, dad: wave }
+      - { at: 0, camera: end, dad: wave, kid: wave }
 
 sources:
   - { id: ccc-fall, label: "Catechism of the Catholic Church (the fall)", url: "https://www.vatican.va/archive/ENG0015/__P1C.HTM" }
