@@ -338,6 +338,11 @@ if (typeof fetch !== "undefined" && typeof location !== "undefined" && location.
   voicesReady = fetch("/api/clips", code ? { headers: { "x-angelio-code": code } } : undefined).then((r) => (r.ok ? r.json() : null))
     .then((j) => { if (j?.clips) lineIndex = j.clips; voiceList = j?.voices ?? []; return voiceList; }).catch(() => []).then((v) => made.then(() => v));
 }
+/** The lists of recordings are here (or too slow to wait for): a line said the moment a game opens waits for them, so it isn't made by the live voice. */
+const LISTS_WAIT = 2500;
+const listsReady = () => Promise.race([voicesReady, sleep(LISTS_WAIT)]);
+/** For tests: what a line waits for before it's said. */
+export function setVoicesReady(p) { voicesReady = p; }
 /** The people who can read (Mom and Dad, then family and friends who recorded at least one line): [{ id, name, emoji, lines }]. */
 export const familyVoices = () => voicesReady.then(() => voiceList.map((v) => (copies[v.id] ? { ...v, lines: Math.max(v.lines, copies[v.id].ids.size) } : v)).filter((v) => v.lines > 0 || v.id === "f" || v.id === "m"));
 /** Has someone recorded this exact line (in the chosen voice, else Mom's or Dad's)? */
@@ -468,7 +473,7 @@ const loadPieces = (texts) => Promise.all(texts.flatMap(pieces).map((p) => (p.cl
 /** Load these lines now (numbers a board will count, for example), so saying them later is instant. */
 export function warmUp(texts) {
   if (!player) return;
-  useServer().then((ok) => {
+  listsReady().then(useServer).then((ok) => {
     if (!ok) return;
     return loadPieces([...new Set(texts.map(cleanText).filter(Boolean))]).catch(() => {});
   }).catch(() => {});
@@ -479,6 +484,7 @@ export function preload(texts) {
   const queue = [...new Set(texts.map(cleanText).filter(Boolean))];
   let failures = 0;
   const worker = async () => {
+    await listsReady();
     while (queue.length && failures < 3) {
       const text = queue.shift();
       if (!isVoiceActive() || !(await useServer())) return;
@@ -518,6 +524,8 @@ async function speakNow(raw, { force = false, rate: speed = 1 } = {}) {
     cutoffs.onStart();
   }
   const id = playId;
+  await listsReady();
+  if (id !== playId) return; // something else was said, or it was stopped, while the lists came
   const rate = (settings().slow ? 0.8 : 1) * speed;
   try {
     if (player && (await useServer())) {
