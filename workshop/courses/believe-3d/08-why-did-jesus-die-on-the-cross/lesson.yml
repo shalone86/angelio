@@ -10,10 +10,11 @@ number: 8
 excerpt: >-
   Nobody forced Jesus. He gave his life on the cross to save us from our sins, because he loves every one of us. And he won! For kids.
 watch_id: why-did-jesus-die-on-the-cross
-kits: [believe, places-bible, places-world, east, latin, the-cross]
+kits: [believe, christmas, places-bible, places-world, east, latin, town, places, the-cross, risen, ascension, after-christmas, life-of-jesus, how-we-live, fine-places]
 kicker: What We Believe · Lesson 8
 voice:
-  speaker: "qwen:own-b"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
+  speaker: "qwen:own-f"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
+  respell: { bow: bough }   # to bend low, not a ribbon
 music:
   song: amazing-grace-lofi
   volume: 0.08
@@ -42,7 +43,7 @@ stage:
     globe: { kit: globe, mark: table }
   away:
     supper:
-      set: last-supper
+      set: last-supper-fine
       cast:
         jesus: { body: man-beard, figure: jesus-idle, mark: jesus, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
         peter: { body: man, figure: peter-fisherman-idle, mark: a3, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
@@ -58,7 +59,7 @@ stage:
         simon: { body: man-beard, figure: man-beard-idle, mark: a11, pose: sit, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#b07a4a", shirt: "#3f5a8a", belt: "#4a3020", shoes: "#5a4030" } }
         judas: { body: man-beard, figure: man-beard-idle, mark: a12, pose: sit-cross, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8b080", shirt: "#6a5a4a", belt: "#4a3020", shoes: "#5a4030" } }
     friday:
-      set: good-friday
+      set: good-friday-fine
       cast: 
         jesus-x: { body: man-beard, figure: jesus-crucified, mark: cross-jesus, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
         thief-l: { body: man, figure: thief-crucified, mark: cross-left, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
@@ -68,15 +69,18 @@ stage:
         w1: { body: woman, figure: woman-veil-idle, mark: woman-1, recolor: { "#f4efe6": "#a8584a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#8a4a3a", belt: "#3a2a20", shoes: "#3a2a20" } }
         w2: { body: woman, figure: woman-veil-idle, mark: woman-2, recolor: { "#f4efe6": "#6a7a8a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a", dress: "#5a6a7a", belt: "#2a2020", shoes: "#2a2020" } }
     easter:
-      set: calvary
+      set: easter-morning
       time: dawn
       cast:
+        # his friends grieve at the tomb on "his friends were very sad"
+        mary-t: { body: woman, figure: mary-idle, mark: grieve-r, hidden: true, pose: pray, poses: { kneel: mary-pray }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+        john-t: { body: man, figure: john-fisherman-idle, mark: grieve-l, hidden: true, pose: pray-standing, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
         jesus-r: { body: man-beard, figure: jesus-risen-orans, mark: risen, hidden: true, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
     east:
       set: cross-church
       cast:
         priest-e: { body: man-beard, figure: east-priest-idle, mark: priest-cross, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" } }
-        bow-e: { body: man-beard, figure: man-beard-idle, mark: row1-c, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#3a6a5a", belt: "#2a2020", shoes: "#2a2020" } }
+        bow-e: { body: man-beard, figure: man-beard-idle, mark: before-cross, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#3a6a5a", belt: "#2a2020", shoes: "#2a2020" } }
         gma-e: { body: grandmother, figure: grandmother-idle, mark: row1-a, look: { eyes: "#2a1a10", skin: "#e8c0a0", dress: "#5a4a7a", belt: "#3a2a4a", shoes: "#3a2a20" } }
         gpa-e: { body: grandfather, figure: grandfather-idle, mark: row1-b, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
         mom-e: { body: woman, figure: woman-idle, mark: row1-d, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#2f5fae", belt: "#4a2c1a", shoes: "#3a2a20" } }
@@ -228,9 +232,9 @@ sections:
       third day, he rose from the dead! That is why we put crosses in our churches and our homes. In Eastern
       churches, people bow all the way down in front of the cross, and kiss it.
     cues:
-      - { at: But on the third, light: tomb.stone, show: jesus-r }
+      - { at: When Jesus died, show: [mary-t, john-t], mary-t: { eyes: sad, head: down }, john-t: { eyes: sad, head: down } }
+      - { at: But on the third, light: tomb.stone, show: jesus-r, hide: [mary-t, john-t] }
       - { at: That is why, go: east, camera: venerate, light: church.candles }
-      - { at: our churches, bow-e: { walk: before-cross } }
       - { at: all the way, bow-e: { pose: kneel, head: down } }
 
   - id: signof
@@ -258,7 +262,7 @@ sections:
   - id: teach
     say: >-
       Now you're the teacher! Your class asks, why did Jesus die on the cross? Which sentence goes on the board?
-      Jesus died because he was not strong. Jesus died only for good people. Or, Jesus died to save us because he loves us?
+      Jesus died because he was not strong. Jesus died only for good people. Or Jesus died to save us because he loves us?
     ask:
       choose:
         - { text: Jesus died because he was not strong., say: Jesus died because he was not strong }
@@ -269,8 +273,8 @@ sections:
       hold: 4.4
       then: { kid: reach, s1: wave }
       recap:
-        say: True or false? Jesus died and rose again for you, too.
-        q: "True or false? Jesus died and rose again for you, too."
+        say: True or false? Jesus died and rose again for you and me.
+        q: "True or false? Jesus died and rose again for you and me."
         choose: ["True", "False"]
         answer: 1
         cues: [{ at: 0, dad: think }, { at: for you, s2: hands-back }]
