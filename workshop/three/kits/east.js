@@ -313,15 +313,18 @@
       const tl = new THREE.PointLight("#ffc27a", 0.45, 2.2, 1.6); tl.position.set(0, 1.1, 0.25); tg.add(tl);
     }
     // a candle stand (a brass tray on a stand) with thin candles, before the icon of Christ
-    box(0.08, 0.8, 0.08, "#b8902a", 1.65, 0.4, -1.9); box(0.7, 0.06, 0.45, "#c9a640", 1.65, 0.82, -1.9);
+    // a round brass stand with a tray of sand, low enough that the icon behind it shows (it was one bare yellow slab across Christ's icon)
+    { const L = root.LessonCore.voxels.fineLayer(0.025), BR = ["#8a6a26", "#9a7830", "#7c5e20"]; for (let x = -15; x <= 15; x++) for (let z = -10; z <= 10; z++) { const d = Math.hypot(x / 15, z / 10); if (d > 1) continue; L.set(x, 20, z, BR[(x + z + 60) % 3]); if (d > 0.88) { L.set(x, 21, z, "#a8843a"); L.set(x, 22, z, (x + z) & 1 ? "#c09a48" : "#a8843a"); } else L.set(x, 21, z, ["#c8b088", "#b89e74", "#d2bc96"][(x * 7 + z * 3 + 210) % 3]); }
+      for (let y = 0; y < 20; y++) { const r = y < 2 ? 6 - y : y === 9 || y === 10 ? 2.6 : y > 17 ? y - 15 : 1.5; for (let x = -6; x <= 6; x++) for (let z = -6; z <= 6; z++) if (Math.hypot(x, z) <= r) L.set(x, y, z, BR[(y + (x > 0 ? 1 : 0)) % 3]); }
+      const m = L.mesh(THREE); m.position.set(1.65, 0, -1.9); scene.add(m); }
     const tapers = [];
     for (let i = 0; i < 12; i++) {
       const x = 1.4 + (i % 6) * 0.1, z = -2.02 + Math.floor(i / 6) * 0.22;
-      const c = box(0.025, 0.22, 0.025, "#f2e2b0", x, 0.96, z, { cast: false });
-      const f = box(0.022, 0.05, 0.022, "#ffb347", x, 1.1, z, { cast: false, emissive: new THREE.Color("#ff9a2a") });
+      const c = box(0.025, 0.22, 0.025, "#f2e2b0", x, 0.65, z, { cast: false });
+      const f = box(0.022, 0.05, 0.022, "#ffb347", x, 0.79, z, { cast: false, emissive: new THREE.Color("#ff9a2a") });
       tapers.push([c, f]);
     }
-    const standL = new THREE.PointLight("#ffb060", 0, 3); standL.position.set(1.65, 1.2, -1.8); scene.add(standL);
+    const standL = new THREE.PointLight("#ffb060", 0, 3); standL.position.set(1.65, 0.95, -1.8); scene.add(standL);
     // the horos: a ring chandelier suspended from the Byzantine dome
     const horos = new THREE.Mesh(new THREE.TorusGeometry(0.75, 0.035, 6, 24), new THREE.MeshLambertMaterial({ color: "#c9a640" }));
     horos.rotation.x = Math.PI / 2; horos.position.set(0, 2.7, -0.6); scene.add(horos);

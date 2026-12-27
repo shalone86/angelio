@@ -115,7 +115,6 @@
   };
   SETS["brothers-cell"] = function (THREE, scene, opts) { const base = SETS["macrina-evening"](THREE, scene, opts);
     // his painted icon of the Mother of God in a carved gold frame, over the plain one of monk-cell (his note, Dec 25)
-    if (C.paintedIcon && PROPS["theotokos-icon"]) { const g = C.paintedIcon(THREE, "theotokos-icon", 0.56), b = new THREE.Box3().setFromObject(g), h = b.max.y - b.min.y, F = fineLayer(0.02); F.box(-0.33, -h / 2 - 0.05, -0.05, 0.33, h / 2 + 0.05, -0.01, (i, j) => pick(["#c8a04a", "#d8b25a", "#b88f3c"], i, j)); const f = F.mesh(THREE); g.position.set(0, -(b.max.y + b.min.y) / 2, 0.01); const o = new THREE.Group(); o.add(f, g); o.position.set(-0.9, 1.78, -1.9 + 0.27); scene.add(o); }
     return { ...base, marks: { ...base.marks, sit: at(-0.35, -0.6, -0.6) }, shots: { ...base.shots, wide: { pos: [0.1, 1.75, 3.3], look: [-0.5, 0.85, -0.8] }, card: { pos: [0.0, 1.7, 3.4], look: [-0.35, 1.15, -0.8] } } }; };
 
   // ───────── Kyiv ─────────

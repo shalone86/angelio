@@ -21,7 +21,7 @@
 //                           gate). Shots: wide, gate, saints, up. Part `heaven.glory` brightens the light.
 (function (root) {
   "use strict";
-  const { SETS, furnish } = root.LessonCore;
+  const { SETS, PROPS, furnish } = root.LessonCore, fineLayer = (V) => root.LessonCore.voxels.fineLayer(V);
   const hash = (i, j) => (((Math.imul(i + 11, 73856093) ^ Math.imul(j + 7, 19349663)) >>> 0) % 1000) / 1000;
   const boxer = (THREE, into) => (w, h, d, color, x, y, z, o = {}) => {
     const { cast, recv, ry, rx, rz, ...mo } = o;
@@ -129,7 +129,14 @@
     const wx = 0.2, WW = 0.6, S0 = 1.4, S1 = 2.1;
     box(wx - WW / 2 + HX + 0.15, H, 0.3, WALL, (wx - WW / 2 - HX - 0.15) / 2, H / 2, WZ, { recv: false }); box(HX + 0.15 - wx - WW / 2, H, 0.3, WALL, (HX + 0.15 + wx + WW / 2) / 2, H / 2, WZ, { recv: false });
     box(WW, S0, 0.3, WALL, wx, S0 / 2, WZ, { recv: false }); box(WW, H - S1, 0.3, WALL, wx, (H + S1) / 2, WZ, { recv: false }); box(WW + 0.14, 0.06, 0.36, "#b8ac94", wx, S0 + 0.03, WZ + 0.01, { recv: false });
-    box(0.05, S1 - S0, 0.05, "#3a3028", wx, (S0 + S1) / 2, WZ, { cast: false }); if (night) box(0.14, 0.14, 0.04, "#eef0ff", wx + 0.14, 1.9, WZ - 5, { cast: false, recv: false, emissive: new THREE.Color("#eef0ff") });
+    box(0.05, S1 - S0, 0.05, "#3a3028", wx, (S0 + S1) / 2, WZ, { cast: false }); box(WW, 0.05, 0.05, "#3a3028", wx, (S0 + S1) / 2, WZ, { cast: false });
+    {   // outside the window: hills behind hills, dark trees, and by night a round moon and stars
+      const V = 0.05, L = fineLayer(V), HI = night ? ["#1c2650", "#151d42", "#0f1634"] : ["#a9c8a4", "#8ab878", "#6fa65c"];
+      for (let k = 0; k < 3; k++) for (let x = -50; x <= 50; x++) { const top = Math.round(29 - k * 3.4 + Math.sin(x * (0.11 + k * 0.05) + k * 2.1) * (2.6 - k * 0.5) + (k === 2 && ((x % 7) + 7) % 7 < 3 ? 3 - Math.abs((((x % 7) + 7) % 7) - 1) : 0)); for (let y = 12; y <= top; y++) L.set(x, y, k, y === top && !night ? "#d4e4a8" : HI[k]); }
+      if (night) { for (let x = -4; x <= 4; x++) for (let y = -4; y <= 4; y++) if (Math.hypot(x, y) < 4.2) L.set(x + 7, y + 39, -2, hash(x >> 1, y >> 1) > 0.8 ? "#d8dcf0" : "#f4f4ff"); for (let i = 0; i < 46; i++) L.set(Math.round((hash(i, 71) - 0.5) * 90), 31 + Math.round(hash(i, 72) * 24), -2, i % 4 ? "#aab4e0" : "#fff6d8"); }
+      else for (const [x, y, w] of [[-14, 40, 7], [8, 37, 9]]) for (let a = -w; a <= w; a++) for (let c = -2; c <= 2; c++) if ((a / w) ** 2 + (c / 2.4) ** 2 < 1) L.set(x + a, y + c, -2, "#ffffff");
+      const m = L.mesh(THREE, { cast: false, recv: false }); m.material = new THREE.MeshBasicMaterial({ vertexColors: true }); m.position.set(wx, 0, WZ - 1.6); m.userData.ignoreBounds = true; scene.add(m);
+    }
     box(0.3, H, 4.6, "#c4b8a0", -HX - 0.15, H / 2, 0.2, { recv: false }); box(0.3, H, 4.6, "#c4b8a0", HX + 0.15, H / 2, 0.2, { recv: false });
     for (let i = 0; i < 40; i++) { const x = -HX + 0.2 + hash(i, 53) * (2 * HX - 0.4), y = 0.1 + hash(i, 54) * (H - 0.3); if (Math.abs(x - wx) < 0.6 && y > S0 - 0.2 && y < S1 + 0.2 || Math.abs(x + 0.9) < 0.45 && y > 1.2 && y < 2.3) continue; box(0.24 + hash(i, 51) * 0.3, 0.14 + hash(i, 52) * 0.12, 0.05, STONE[i % 4], x, y, i * 0.0005 - 0.01 + WZ + 0.16, { cast: false, recv: false }); }
     for (let i = 0; i < 4; i++) box(2 * HX, 0.14, 0.16, "#5e3a1e", 0, H - 0.07, -1.5 + i * 0.95, { cast: false, recv: false }); box(2 * HX + 0.3, 0.1, 4.6, "#8a7a5a", 0, H + 0.05, 0.2, { cast: false, recv: false });
@@ -138,7 +145,11 @@
     box(0.86, 0.1, 2.0, "#7a4e2c", bx, 0.34, -0.6); for (const dz of [-0.9, 0.9]) for (const dx of [-0.36, 0.36]) box(0.1, 0.3, 0.1, "#5e3a1e", bx + dx, 0.15, -0.6 + dz);
     box(0.8, 0.1, 1.9, "#d8c890", bx, 0.44, -0.6); box(0.82, 0.05, 1.2, "#8a8a92", bx, 0.51, -0.3); box(0.5, 0.09, 0.3, "#e8e0d0", bx, 0.535, -1.35);
     // the cross (or the icon with its lamp) on the back wall, and a prayer mat under it
-    if (east) { box(0.5, 0.64, 0.04, "#c8a04a", -0.9, 1.75, WZ + 0.17, { cast: false, emissive: new THREE.Color("#3a2a08") }); box(0.4, 0.54, 0.02, "#7a2a2a", -0.9, 1.75, WZ + 0.19, { cast: false }); box(0.18, 0.18, 0.02, "#e2b085", -0.9, 1.86, WZ + 0.2, { cast: false }); box(0.26, 0.2, 0.02, "#2f4a8a", -0.9, 1.63, WZ + 0.2, { cast: false }); furnish.lampada(THREE, scene, -0.9, 1.3, WZ + 0.4); }
+    if (east && PROPS["theotokos-icon"]) {   // a real icon in a gold frame (the old one had a blank square for a face)
+      const g = PROPS["theotokos-icon"](THREE, { spec: { v: 0.0125 } }).group, b = new THREE.Box3().setFromObject(g), w = (b.max.x - b.min.x) / 2 + 0.03, h = (b.max.y - b.min.y) / 2 + 0.03, F = fineLayer(0.02);
+      F.box(-w, -h, -0.04, w, h, 0, (x, y) => ["#c8a04a", "#d8b25a", "#b88f3c"][Math.floor(hash(x, y) * 3)]); const o = new THREE.Group(); g.position.set(-(b.max.x + b.min.x) / 2, -(b.max.y + b.min.y) / 2, -b.min.z); o.add(F.mesh(THREE), g); o.position.set(-0.9, 1.8, WZ + 0.2); scene.add(o); furnish.lampada(THREE, scene, -0.9, 1.22, WZ + 0.4);
+    }
+    else if (east) { box(0.5, 0.64, 0.04, "#c8a04a", -0.9, 1.75, WZ + 0.17, { cast: false, emissive: new THREE.Color("#3a2a08") }); box(0.4, 0.54, 0.02, "#7a2a2a", -0.9, 1.75, WZ + 0.19, { cast: false }); box(0.18, 0.18, 0.02, "#e2b085", -0.9, 1.86, WZ + 0.2, { cast: false }); box(0.26, 0.2, 0.02, "#2f4a8a", -0.9, 1.63, WZ + 0.2, { cast: false }); furnish.lampada(THREE, scene, -0.9, 1.3, WZ + 0.4); }
     else { box(0.1, 0.9, 0.06, "#4a3420", -0.9, 1.75, WZ + 0.18, { cast: false }); box(0.56, 0.1, 0.06, "#4a3420", -0.9, 1.95, WZ + 0.181, { cast: false }); }
     box(0.8, 0.02, 0.6, "#8a6a4a", -0.9, 0.01, -1.2, { cast: false });
     // the writing desk against the right wall: an open book, a candle, an inkpot and a quill; a stool; a shelf of books

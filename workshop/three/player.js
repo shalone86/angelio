@@ -299,6 +299,17 @@
       c.globalAlpha = 1;
     }
     const a = st.ask;
+    // ── tap and build: what to do, in words at the top (or lower down when the thing to tap is up there), for a child who missed the sound
+    if (a && !a.recapOf && (a.kind === "tap" || a.kind === "build") && a.q) {
+      const k = smooth((t - (a.qAt ?? a.waitAt - 0.6)) / 0.4) * (1 - smooth((t - a.autoAt) / 0.4));
+      if (k > 0) {
+        const fs = W < 900 ? 22 : 26, lh = Math.round(fs * 1.18), pad = 16; c.font = `800 ${fs}px ${FONT_D}`;
+        const lines = wrapText(c, a.q, W < 900 ? W - 300 : Math.min(W * 0.6, 720)), w = Math.max(...lines.map((l) => c.measureText(l).width)) + pad * 2, h = lines.length * lh + pad * 1.25;
+        const p = a.kind === "tap" ? project(cam, o.stageRef.anchor(tapOf(a, a.steps[0])), W, H) : null, y = p && p.ok && p.y < h + 70 && Math.abs(p.x - W / 2) < w / 2 + 50 ? H - 150 - h : 16;
+        c.globalAlpha = k; c.fillStyle = "rgba(38,24,46,0.86)"; rr(c, (W - w) / 2, y, w, h, 16); c.fill(); c.fillStyle = "#fff4e0"; c.textAlign = "center";
+        lines.forEach((l, i) => c.fillText(l, W / 2, y + pad * 0.62 + fs * 0.88 + i * lh)); c.textAlign = "left"; c.globalAlpha = 1;
+      }
+    }
     // ── tap: a ring where to tap, the tap itself, sparkles after
     if (a && a.kind === "tap") {
       // (several taps, `tap: [a, b, b]`: the one that is waiting now, else the last one done)
@@ -317,24 +328,41 @@
       const ord = (o.order && o.order(a, a.choices.length)) || a.choices.map((_, i) => i);   // shuffled when a child plays
       const placed = layoutCards(c, ord.map((i) => a.choices[i]), W, H, a.recapOf ? "right" : a.write ? "low" : "auto");
       const rects = a.choices.map((_, i) => placed[ord.indexOf(i)]), spot = (i) => ord.indexOf(i) + 1;
-      const tf = a.choices.length === 2 && a.choices.every((ch) => /^(true|false)$/i.test(String(ch.text ?? ch).trim()));
       const qfs = W < 900 ? 23 : 28, qlh = Math.round(qfs * 1.15);       // the question's words: smaller on a phone
       if (a.recapOf) {                                                  // a long recap question: its cards move down so it is never cut off at the top
         c.font = `800 ${qfs}px ${FONT_D}`;
         const need = 18 + (wrapText(c, a.q, placed[0].w).length - 1) * qlh + qfs + 34, top = Math.min(...placed.map((r) => r.y));
         if (top < need) placed.forEach((r) => { r.y += need - top; });
       }
+      // the first time a question is asked, its words stand over its cards too, on a dark card of their own: for a child who
+      // missed the sound but can read (his note, Dec 27). Before, only the review questions and true or false showed them.
+      const row = !a.recapOf && placed.length > 1 && placed[0].y === placed[1].y; let ask = null;
+      if (!a.recapOf) {
+        c.font = `800 ${qfs}px ${FONT_D}`;
+        const pad = 16, one = c.measureText(a.q).width + pad * 2, wide = row ? Math.min(W - 300, 760) : one <= placed[0].w ? placed[0].w : Math.max(placed[0].w, W * 0.62);
+        const lines = wrapText(c, a.q, wide - pad * 2), h = lines.length * qlh + pad * 1.25, w = Math.max(...lines.map((l) => c.measureText(l).width)) + pad * 2;
+        if (!row) { const top = placed[0].y, low = placed[placed.length - 1], room = H - 92 - (low.y + low.h), down = Math.min(Math.max(0, h + 22 - top), Math.max(0, room)); placed.forEach((r) => { r.y += down; }); }
+        // answers in a row: the question stays at the top, clear of the faces in the middle
+        ask = { lines, w: row ? w : Math.max(w, placed[0].w), h, x: row ? (W - w) / 2 : placed[0].x, y: row ? 14 : Math.max(8, placed[0].y - h - 12), pad };
+      }
       const base = a.recapOf ? a.t0 + 0.35 : s.waitAt - 0.6;
       const end = a.kind === "teach" ? s.autoAt + 0.5 : a.t1 - 0.45;
       const out = 1 - smooth((t - end) / 0.45);
       const wrongs = (o.wrongs && o.wrongs.get(s.id)) || new Map();
-      if (a.recapOf || tf) {                                            // the question, over its cards (true/false: always)
-        const r0 = placed[0], x0 = Math.min(...placed.map((r) => r.x)), x1 = Math.max(...placed.map((r) => r.x + r.w));
-        const top = Math.min(...placed.map((r) => r.y)), qw = a.recapOf ? r0.w : x1 - x0, qx = a.recapOf ? r0.x : x0, qy = a.recapOf ? r0.y : top;
+      if (a.recapOf) {                                                  // the question, over its cards
+        const r0 = placed[0];
         c.globalAlpha = smooth((t - a.t0) / 0.4) * out; c.fillStyle = "#fff4e0"; c.font = `800 ${qfs}px ${FONT_D}`;
         c.save(); c.shadowColor = "rgba(0,0,0,0.75)"; c.shadowBlur = 8;
-        wrapText(c, a.q, qw).forEach((l, i, arr) => c.fillText(l, qx, qy - 18 - (arr.length - 1 - i) * qlh));
+        wrapText(c, a.q, r0.w).forEach((l, i, arr) => c.fillText(l, r0.x, r0.y - 18 - (arr.length - 1 - i) * qlh));
         c.restore();
+        c.globalAlpha = 1;
+      } else {
+        c.globalAlpha = smooth((t - (a.qAt ?? s.waitAt - 0.6)) / 0.4) * out;
+        if (c.globalAlpha > 0) {
+          c.fillStyle = "rgba(38,24,46,0.86)"; rr(c, ask.x, ask.y, ask.w, ask.h, 16); c.fill();
+          c.fillStyle = "#fff4e0"; c.font = `800 ${qfs}px ${FONT_D}`; c.textAlign = row ? "center" : "left";
+          ask.lines.forEach((l, i) => c.fillText(l, row ? W / 2 : ask.x + ask.pad, ask.y + ask.pad * 0.62 + qfs * 0.88 + i * qlh)); c.textAlign = "left";
+        }
         c.globalAlpha = 1;
       }
       a.choices.forEach((ch, i) => {

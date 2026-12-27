@@ -272,7 +272,13 @@
     const i = ss.findIndex((x) => x.includes("?")), line = (i >= 0 ? ss[i] : ss[ss.length - 1]).trim();
     // "True or false?" alone says nothing: show it with the sentence it's about
     if (/^true or false\??$/i.test(line)) { const about = ss[i + 1] || ss[i - 1]; if (about) return `True or false? ${about.trim()}`; }
-    return line;
+    return boardLine(line, say);
+  };
+  // "Which sentence goes on the board?" alone doesn't say what the class wants to know: the sentence before it comes too (his note, Dec 27)
+  const boardLine = (line, say) => {
+    if (!/^(which\b.*\bboard|what (should|can|could|would) (you|we) do)\?$/i.test(line)) return line;
+    const ss = String(say || "").match(/[^.!?]+[.!?]+/g) || [], i = ss.findIndex((x) => x.trim() === line);
+    return i > 0 ? `${ss[i - 1].trim()} ${line}` : line;
   };
 
   /** A section with `recap: all` is followed by every earlier question again (each ask's `recap:` block). */
@@ -324,7 +330,8 @@
         if ((kind === "choose" || kind === "teach") && !choices.some((c) => c.right)) throw new Error(`Question "${s.id}": answer must be a number from 1 to ${choices.length}.`);
         const tray = kind === "build" ? Object.entries(A.tray).map(([id, p]) => ({ id, ...p })) : [];
         const a = { ...A, kind, section: s.id, steps, waitAt: steps[0].waitAt, autoAt: steps[n - 1].autoAt, choices, tray,
-          recapOf: s.recapOf, t0: sec.t0, t1: sec.t1, q: A.q || s.q || askLine(s.say) };
+          recapOf: s.recapOf, t0: sec.t0, t1: sec.t1, q: A.q || s.q ? boardLine(A.q || s.q, s.say) : askLine(s.say) };
+        if (!s.recapOf) a.qAt = findAt(a.q, sec) ?? findAt(askLine(s.say), sec) ?? null;   // when the written question comes up: as it is asked
         sec.ask = a; asks.push(a);
         if (A.sound !== "none") steps.forEach((st) => cues.push({ [A.sound === "bell" ? "toll" : A.sound === "heartbeat" ? "heartbeat" : "chime"]: kind === "build" ? 0.75 : 1, t: st.autoAt, from: s.id }));
         if (kind === "build") A.build.forEach((b, i) => cues.push({ place: b.slot, t: steps[i].autoAt, from: s.id }));
@@ -3066,7 +3073,7 @@
   const DRESS = root.LessonCore.DRESS = {
     "jerusalem-gate": {}, "myra-house": { wall: "plaster" }, "nazareth-home": { wall: "plaster" }, "mary-home": { wall: "plaster" }, "nazareth-boy": { wall: "plaster" }, "macrina-house": { wall: "plaster" },
     giving: {}, "kings-street": { ground: "paving" }, "kings-street-day": { ground: "paving" }, "hallow-street": { ground: "paving" }, "souling-lane": { ground: "paving" }, "mercy-street": { ground: "paving" },
-    heaven: {}, "apostles-room": {}, "last-supper": {}, "john-supper": {}, "eucharist-supper": {}, "forty-days": {}, "pentecost-room": {}, "upper-room-prayer": {}, "capernaum-house": {}, "matthews-house": {}, "temple-court": { ground: "paving" }, "temple-steps": { ground: "paving" }, "house-supper": {}, "bethany-home": {}, "thomas-room": {},
+    heaven: {}, "monk-cell": {}, "macrina-evening": {}, "brothers-cell": {}, "dominic-cell": {}, "dunstan-cell": {}, "martin-dream": {}, "jericho-road": { wall: "rock" }, "thomas-road": { wall: "rock" }, wilderness: { wall: "rock" }, "lent-desert": { wall: "rock" }, sinai: { wall: "rock" }, "church-green": {}, santiago: {}, "mercy-green": {}, "cross-green": {}, "apostles-room": {}, "last-supper": {}, "john-supper": {}, "eucharist-supper": {}, "forty-days": {}, "pentecost-room": {}, "upper-room-prayer": {}, "capernaum-house": {}, "matthews-house": {}, "temple-court": { ground: "paving" }, "temple-steps": { ground: "paving" }, "house-supper": {}, "bethany-home": {}, "thomas-room": {},
   };
   root.LessonCore.waterClock = { value: 0 };       // moves all the water (waterMat, below)
   root.LessonCore.voxels = (() => {
@@ -3347,12 +3354,12 @@
         const L = fineLayer(1), W = g.width * 1.2 / 19, Y = g.height * 1.25 / 21; for (const [x, y, z, c] of jarVox().m.values()) L.set(x, y, z, c); const q = L.mesh(THREE, { under: true }).geometry; q.translate(-0.5, 0, -0.5); q.scale(W, Y, W); q.translate(0, -g.height / 2, 0); q.parameters = g; o.geometry = q; o.material = new THREE.MeshLambertMaterial({ color: 0xffffff, vertexColors: true });
         for (const n of scene.children) if (n !== o && n.geometry?.type === "BoxGeometry" && Math.abs(n.position.x - o.position.x) < 0.01 && Math.abs(n.position.z - o.position.z) < 0.01 && n.position.y > o.position.y && n.position.y < o.position.y + g.height) n.visible = false; continue;
       }
-      if (g.height < 0.03 && g.width > 1 && g.depth > 0.6 && o.position.y < 0.1 && (m.color.getHSL(hsl), hsl.s > 0.25) && !(hsl.h > 0.17 && hsl.h < 0.6)) {   // a plain rug: a woven one, with a border and a row of diamonds
+      if (wall !== "rock" && g.height < 0.03 && g.width > 1 && g.depth > 0.6 && o.position.y < 0.1 && (m.color.getHSL(hsl), hsl.s > 0.25 && hsl.l < 0.58) && !(hsl.h > 0.17 && hsl.h < 0.6)) {   // a plain rug: a woven one, with a border and a row of diamonds
         const c0 = m.color.getHex(), V = 0.05, L = fineLayer(V), X = Math.round(g.width / V), Z = Math.round(g.depth / V); for (let x = 0; x < X; x++) for (let z = 0; z < Z; z++) { const e = Math.min(x, z, X - 1 - x, Z - 1 - z), u = md(x - (X >> 1), 14) - 6.5, v = md(z - (Z >> 1) + 7, 14) - 6.5, q = Math.abs(u) + Math.abs(v); L.set(x, 0, z, e < 1 ? "#e8d6ac" : e < 3 ? shade(c0, 0.72) : e < 4 ? "#e0bc62" : q < 2 ? "#e8d6ac" : q < 4 ? "#3f5a72" : q < 5.2 ? "#e0bc62" : shade(c0, hash(x >> 1, z) > 0.5 ? 0.93 : 1)); }
         const q = L.mesh(THREE).geometry; q.translate(-X * V / 2, -V / 2, -Z * V / 2); q.scale(g.width / (X * V), g.height / V, g.depth / (Z * V)); q.parameters = g; o.geometry = q; o.material = new THREE.MeshLambertMaterial({ color: 0xffffff, vertexColors: true }); continue;
       }
       const w = g.width, h = g.height, d = g.depth, big = Math.max(w, h, d), mid = w + h + d - big - Math.min(w, h, d), hex = m.color.getHex(); if (big < least || mid < 0.16 || Math.min(w, h, d) < 0.028) continue;
-      m.color.getHSL(hsl); const green = hsl.h > 0.17 && hsl.h < 0.46 && hsl.s > 0.1, brown = hsl.h > 0.02 && hsl.h < 0.13 && hsl.l < 0.42 && hsl.s > 0.18, flat = h < 0.4 && w * d > 3, far = o.position.z < -8 || big > 14, V = far ? 0.1 : 0.05, seed = Math.round(o.position.x * 37 + o.position.z * 91);
+      m.color.getHSL(hsl); const green = hsl.h > 0.17 && hsl.h < 0.46 && hsl.s > 0.1, brown = hsl.h > 0.02 && hsl.h < 0.13 && hsl.l < 0.42 && hsl.s > 0.18, flat = h < 0.4 && w * d > 3, far = o.position.z < -8 || big > 14, V = far || wall === "rock" ? 0.1 : 0.05, seed = Math.round(o.position.x * 37 + o.position.z * 91);
       const T = [0.95, 1, 1.05, 0.9, 1.08].map((k) => shade(hex, k)), L = fineLayer(V), nx = Math.max(1, Math.round(w / V)), ny = Math.max(1, Math.round(h / V)), nz = Math.max(1, Math.round(d / V)); let f, x0 = 0, y0 = 0, z0 = 0;
       if (green && !flat && Math.min(w, h, d) > 0.3) {                      // a block of leaves becomes a round, rough one, a little larger, so the parts of a tree grow together
         const R = [w, h, d].map((q) => q * 0.62), cut = V < 0.1 && big > 1.6 ? 0.1 : V, B = fineLayer(cut); B.ball(0, 0, 0, ...R, (a, b, c) => (hash(a, b, c + seed) > 0.955 ? shade(hex, 1.25) : T[Math.floor(hash(a, b, c) * 5)]), 0.28); const q = B.mesh(THREE, { under: true }); o.geometry.dispose?.(); o.geometry = q.geometry;
@@ -3360,6 +3367,7 @@
         if (nx * ny + ny * nz + nx * nz > 90000) continue;
         if (flat) { const pave = ground === "paving", s2 = 7; f = pave ? (x, y, z) => { const r = Math.floor(z / s2), u = x + (r & 1) * 4; return md(u, 9) === 0 || md(z, s2) === 0 ? shade(hex, 0.82) : T[Math.floor(hash(Math.floor(u / 9), r, seed) * 5)]; } : (x, y, z) => { const q = hash(x >> 2, z >> 2, seed) * 0.6 + hash(x >> 1, z >> 1, seed + 1) * 0.4; return T[q < 0.3 ? 0 : q < 0.72 ? 1 : 2]; }; }
         else if (brown || Math.min(w, d) < 0.13 && h < 0.13) { const along = w >= h && w >= d ? 0 : h >= d ? 1 : 2; f = (x, y, z) => { const q = [x, y, z], u = q[along], v = along === 0 ? y + z : along === 1 ? x + z : x + y, plank = v >> 2; return big > 0.9 && md(v, 4) === 0 ? shade(hex, 0.86) : T[Math.floor(hash(plank, (u + Math.floor(hash(plank, 3, seed) * 9)) >> 3, seed) * 3)]; }; }
+        else if (wall === "rock") { const dip = seed % 5 - 2; f = (x, y, z) => { const lay = Math.floor((y + ((x + z) * dip) / 9) / 3), q = hash(lay, seed, 3); return hash((x + z) >> 2, y >> 1, seed) > 0.94 ? shade(hex, 0.78) : q > 0.8 ? shade(hex, 0.87) : q < 0.18 ? shade(hex, 1.1) : T[Math.floor(hash(lay, (x + z) >> 3, seed) * 5)]; }; }   // bare rock: layers, tipped a little, with cracks
         else if (wall === "stone") { f = (x, y, z) => { const r = Math.floor(y / 6), u = x + z + (r & 1) * 6 + Math.floor(hash(r, 1, seed) * 3), n = 11; return md(u, n) === 0 || md(y, 6) === 0 ? shade(hex, 0.86) : T[Math.floor(hash(Math.floor(u / n), r, seed) * 5)]; }; }
         else { f = (x, y, z) => { const u = x + z, Y = y * V, old = hash(Math.floor(u / 14), Math.floor(y / 9), seed) > 0.86 && hash(u >> 1, y >> 1, seed) > 0.25; if (Y < 0.12 && h > 1.4) return shade(hex, 0.8); if (old && h > 1.4) return md(y, 3) === 0 || md(u + (Math.floor(y / 3) & 1) * 3, 6) === 0 ? shade(hex, 0.84) : hash(Math.floor(u / 6), Math.floor(y / 3), seed) > 0.5 ? shade(hex, 0.93) : shade(hex, 0.97); const q = hash(u >> 3, y >> 3, seed) * 0.65 + hash(u >> 1, y >> 1, seed + 2) * 0.35; return q < 0.22 ? shade(hex, 0.965) : q > 0.8 ? shade(hex, 1.03) : T[1]; }; }
         for (let x = 0; x < nx; x++) for (let y = 0; y < ny; y++) for (let z = 0; z < nz; z++) if (x === 0 || y === 0 || z === 0 || x === nx - 1 || y === ny - 1 || z === nz - 1) L.set(x, y, z, f(x, y, z));
