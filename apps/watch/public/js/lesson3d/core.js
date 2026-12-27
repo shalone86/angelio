@@ -1505,6 +1505,9 @@
     "pray-standing": { 3: { R: [[-2, 0, 0, "s"], [-1, 0, 1, "s"], [0, 0, 2, "h"]], L: [[2, 0, 0, "s"], [1, 0, 1, "s"]] }, 2: { R: [[-2, 0, 0, "s"], [-1, 0, 1, "s"], [0, 0, 2, "h"]], L: [[2, 0, 0, "s"], [1, 0, 1, "s"]] } },
     // both hands out in front, holding something up between them (`holds: { bread: jesus }`)
     "hold-out": { 3: { both: [[-2, 0, 0, "s"], [-2, 0, 1, "s"], [-2, 0, 2, "h"]] }, 2: { both: [[-2, 0, 0, "s"], [-2, 0, 1, "s"], [-2, 0, 2, "h"]] } },
+    // one arm up at his side, holding a pole or a torch clear of his face; the other arm stays down (his note, Dec 27). -left: his other arm
+    "hold-side": { 3: { R: [[-2, 0, 0, "s"], [-3, 0, 1, "s"], [-3, 0, 2, "h"]] }, 2: { R: [[-2, 0, 0, "s"], [-3, 0, 1, "h"]] } },
+    "hold-side-left": { 3: { L: [[2, 0, 0, "s"], [3, 0, 1, "s"], [3, 0, 2, "h"]] }, 2: { L: [[2, 0, 0, "s"], [3, 0, 1, "h"]] } },
     // the same one row lower, for a woman whose hair or veil hangs in front of her shoulders (`hold-out` is refused there)
     "hold-low": { 3: { both: [[-2, 0, 0, "s"], [-2, -1, 0, "s"], [-2, -1, 1, "s"], [-2, -1, 2, "h"]] }, 2: { both: [[-2, 0, 0, "s"], [-2, -1, 0, "s"], [-2, -1, 1, "h"]] } },
     // the same, lifted high for everyone to see (the priest with the Host, then the chalice). From `hold-out` to `hold-high` and back the hands go up and down smoothly
@@ -1512,7 +1515,7 @@
     // both arms up at his sides: somebody who takes a crown off (`crown:`), or who is amazed (`pose: hands-up, eyes: wide`; his note, Dec 25). His rule (Dec 25): a limb never gets longer than its own blocks
     "hands-up": { 3: { both: [[-2, 0, 0, "s"], [-3, 0, 0, "s"], [-3, 1, 0, "h"]] } },
   };
-  const HANDS_AT = { "hold-out": 3, "hold-low": 4, "hold-high": 0 };      // rows under his eyes: where the held thing's hands are
+  const HANDS_AT = { "hold-out": 3, "hold-low": 4, "hold-high": 0, "hold-side": 3, "hold-side-left": 3 };      // rows under his eyes: where the held thing's hands are
 
   // A beard covers the place under the chin (the pose was refused, so a bearded man just stood): his hand is on the beard.
   const BEARD_THINK = { R: [[-2, 0, 0, "s"], [-1, -1, 1, "s"], [-1, 0, 2, "h"]], L: [[2, 0, 0, "s"], [1, -1, 1, "s"], [0, -1, 1, "h"]] };
@@ -2003,7 +2006,7 @@
         const m = build(f, 1); made[id] = [m, f1 ? build(f1, 1) : m];
         if ((id === "hold-out" || id === "hold-low") && opts.walks && !opts.angel) { const a = strideOf(f, opts.eyes, -1), b = strideOf(f1 || f, opts.eyes, 1); if (a && b) carry[id] = [build(a, 1), build(b, 1)]; }   // walking with something in his hands
         // the thing he holds is between his two hands, and dips with them
-        if (id in HANDS_AT) [f, f1].forEach((g, i) => { const E = (g || []).filter((c) => String(c[3]).toLowerCase() === String(opts.eyes).toLowerCase()); if (E.length) made[id][i].userData.hand = [E.reduce((a, c) => a + c[0], 0) / E.length * V, (Math.max(...E.map((c) => c[1])) - HANDS_AT[id]) * V, (Math.max(...E.map((c) => c[2])) + 0.5) * V]; });
+        if (id in HANDS_AT) [f, f1].forEach((g, i) => { const E = (g || []).filter((c) => String(c[3]).toLowerCase() === String(opts.eyes).toLowerCase()); if (E.length) { const side = id === "hold-side" ? -3 : id === "hold-side-left" ? 3 : 0; made[id][i].userData.hand = [(E.reduce((a, c) => a + c[0], 0) / E.length + side) * V, (Math.max(...E.map((c) => c[1])) - HANDS_AT[id]) * V, (Math.max(...E.map((c) => c[2])) + (side ? 1 : 0.5)) * V]; } });
       }
     }
     const all = [...new Set([...meshes, ...Object.values(extra).flat().filter(Boolean), ...Object.values(made).flat(), ...Object.values(carry).flat()])];
@@ -3300,7 +3303,16 @@
     (o.bushes || []).forEach(([x, z, q, col], n) => { const y = ground(x, z); for (const [dx, dy, dz, r] of [[0, 0.55, 0, 1], [0.7, 0.35, 0.25, 0.65], [-0.7, 0.4, 0.1, 0.7], [0.1, 0.3, 0.6, 0.6]]) F.ball(x + dx * q, y + dy * q, z + dz * q, q * r, q * r * 0.8, q * r * 0.85, (p, e, r2) => (col && hash(p, e, r2 + n) > 0.9 ? col : pick(["#4f8a3e", "#5c9848", "#447a36", "#68a452"], p, e, r2)), 0.25); });
     (o.trees || []).forEach(([x, z, s, seed, kind = "tree", fruit = "#6aae4c"], i) => { const m = plantVox(THREE, scene, `${kind}${seed}/${s}/${fruit}`, () => (kind === "olive" ? oliveVox(seed) : kind === "cypress" ? cypressVox(seed) : treeVox(seed, fruit)), s, x, z, i * 1.7); m.position.y = ground(x, z) - 0.03; m.castShadow = m.receiveShadow = true; if (o.tint) { m.material = m.material.clone(); m.material.color.set(o.tint); } });
     const tint = o.tint ? { mat: { color: new THREE.Color(o.tint) } } : {};      // `tint`: the same country at dusk or by night
-    if (o.far !== null) { const W = fineLayer(0.4); for (const [z, b, a, cs] of o.far || [[-58, 15, 6, ["#bcd2dc", "#b4ccd6"]], [-46, 9, 4.4, ["#a2c890", "#9abf88", "#aad098"]], [-38, 4.6, 2.6, ["#86b468", "#7eac60", "#8ebc70"]]]) for (let x = -72; x <= 72; x++) { const h = Math.round(b + Math.sin(x * 0.13 + z) * a * 0.6 + Math.sin(x * 0.31 + z * 2) * a * 0.35); for (let y = -2; y <= h; y++) W.set(x, y, z, pick(cs, x >> 1, y >> 1)); if (z > -50 && hash(x, z, 77) > 0.72) W.ball(x * 0.4, (h + 1) * 0.4, (z + 1) * 0.4, 0.7, 0.6, 0.4, "#6e9e58"); } const w = W.mesh(THREE, { cast: false, recv: false, ...tint }); w.position.y = -0.3; scene.add(w); }
+    if (o.far !== null) { const W = fineLayer(0.4); for (const [z, b, a, cs] of o.far || [[-58, 15, 6, ["#bcd2dc", "#b4ccd6"]], [-46, 9, 4.4, ["#a2c890", "#9abf88", "#aad098"]], [-38, 4.6, 2.6, ["#86b468", "#7eac60", "#8ebc70"]]]) {
+      // each row is a real range: slopes that climb back to the crest, ridges and gullies, a lit side and a shaded side, woods on the near ones (his note, Dec 27: "the mountains in the back are 2d")
+      const D = z < -50 ? 16 : z < -40 ? 11 : 8, H = new Map(), key = (x, k) => x * 64 + k;
+      for (let x = -73; x <= 73; x++) { const top = b + Math.sin(x * 0.13 + z) * a * 0.6 + Math.sin(x * 0.31 + z * 2) * a * 0.35; for (let k = 0; k < D; k++) { const u = (k + 1) / D, g = Math.abs(Math.sin(x * 0.27 + k * 0.22 + z + Math.sin(x * 0.11) * 1.4)); H.set(key(x, k), Math.round(-2 + (top + 2) * Math.pow(u, 0.72) * (1 - 0.42 * g * (1 - u * 0.75)) + (hash(x, k, z) - 0.5) * 0.9)); } }
+      for (let x = -72; x <= 72; x++) for (let k = 0; k < D; k++) {
+        const h = H.get(key(x, k)), side = H.get(key(x + 1, k)) - H.get(key(x - 1, k)), low = Math.min(h, k ? H.get(key(x, k - 1)) : -2, H.get(key(x - 1, k)), H.get(key(x + 1, k))), lit = side > 0 ? 0.9 : side < 0 ? 1.05 : 0.98;
+        for (let y = low; y <= h; y++) W.set(x, y, z - k, shade(new THREE.Color(pick(cs, x >> 1, y >> 1)).getHex(), lit * (y === h ? 1.03 : 0.95)));
+        if (z > -50 && hash(x, k, 77 + z) > 0.93) W.ball(x * 0.4, (h + 1) * 0.4, (z - k) * 0.4, 0.55, 0.6, 0.5, hash(x, k, 78) > 0.5 ? "#6e9e58" : "#639250", 0.15);
+      }
+    } const w = W.mesh(THREE, { cast: false, recv: false, ...tint }); w.position.y = -0.3; scene.add(w); }
     scene.add(aside(G.mesh(THREE, { cast: false, ...tint }), 0.4), aside(F.mesh(THREE, tint), 0.8)); return ground;
   };
   // ───────── living water, for every river, brook, lake, fountain and font (his note, Dec 27: "all water should be new water") ─────────

@@ -19,7 +19,8 @@
   const { SETS, PROPS, Vox, animal } = root.LessonCore;
   const { fineLayer, aside, mix, pick, ashlar, heldVox, putBack, sun, asProp, hash, treeVox } = root.LessonCore.voxels || {};   // (a test opens each kit by itself)
   // a plain round flat loaf for Holy Communion on the road, scored with a cross (the braided one looked like a birthday cake)
-  const flatBread = () => { const v = new Vox(); for (let x = -9; x <= 9; x++) for (let y = -9; y <= 9; y++) { const d = Math.hypot(x, y); if (d > 9.2) continue; for (let z = 0; z < 2; z++) v.set(x, y, z, d > 8 ? "#c89a5c" : z && (x === 0 || y === 0) && d < 7 ? "#b07c42" : ["#ecd2a0", "#e6c892", "#f0daac"][(x * 3 + y * 5 + 90) % 3]); } return v; };
+  // a plain, round, flat loaf, toasted at the edge (his note, Dec 27: plain bread is better for the East)
+  const flatBread = () => { const v = new Vox(); for (let x = -13; x <= 13; x++) for (let z = -9; z <= 9; z++) { const d = Math.hypot(x / 13, z / 9); if (d > 1) continue; const h = d > 0.9 ? 2 : d > 0.7 ? 4 : d > 0.4 ? 5 : 6; for (let y = 0; y < h; y++) v.set(x, y, z, y === 0 ? "#b07c44" : d > 0.9 ? "#c08c4e" : y === h - 1 ? pick(["#e2bd80", "#dcb476", "#e8c68c"], x >> 1, z >> 1) : "#d2a464"); } return v; };
   const mod = (a, n) => ((a % n) + n) % n, at = (x, z, face = 0, y = 0) => ({ pos: [x, y, z], face });
   const skin = (THREE, v, size, o) => { const L = fineLayer(size); for (const [a, b, c, q] of v.m.values()) L.set(a, b, c, q); return L.mesh(THREE, o); };
   const put = (THREE, into, v, size, x, y, z, ry = 0, o) => { const m = skin(THREE, v, size, o); m.position.set(x, y, z); m.rotation.y = ry; into.add(m); return m; };

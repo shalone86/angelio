@@ -505,8 +505,10 @@
     }
     // captions, word by word (not during the quote card: it is the text)
     if (o.cc && kq < 0.3 && !(a && a.recapOf)) {                        // (nor during a recap question: it is on screen with its cards)
-      const ch = chunks.find((x) => t >= x.a - 0.15 && t < x.until);
-      if (ch) {
+      const ch = chunks.find((x) => t >= x.a - 0.15 && t < x.until), bare = (x) => String(x).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+      // while a question is written on its card, the same words are not also down here (his note, Dec 27: "it should only be once")
+      const twice = ch && a && a.q && !a.recapOf && t >= (a.qAt ?? a.waitAt - 0.6) - 0.15 && ` ${bare(a.q)} `.includes(` ${bare(ch.words.map((w) => w[2]).join(" "))} `);
+      if (ch && !twice) {
         c.font = `800 24px ${FONT_T}`;                                    // a fifth smaller than at first (his note, Dec 19): they covered the scene
         const { lines, sp } = wrap(c, ch.words.map((w) => w[2]), W - 160), lh = 32;
         const widths = lines.map((l) => l.reduce((s, x) => s + x.ww, 0) + sp * (l.length - 1));

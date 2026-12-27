@@ -122,7 +122,7 @@ sections:
     say: >-
       Francis! In the year 1212, when Clare was eighteen years old, she made a big choice. On the night of Palm Sunday, she left her fine house, and she went to a little church in the woods. Francis and his brothers were waiting for her, with bright torches in their hands. Francis cut off her long hair. And Clare gave up her beautiful dress, and put on a plain, rough one. Now her whole life was for Jesus!
     cues:
-      - { at: 0, go: woods, camera: wide, holds: { torch: friar-1, torch-2: friar-2 }, friar-1: hold-out, friar-2: hold-out, francis-w: hands-back }
+      - { at: 0, go: woods, camera: wide, holds: { torch: friar-1, torch-2: friar-2 }, friar-1: hold-side, friar-2: hold-side-left, francis-w: hands-back }
       - { at: On the night, clare-r: { walk: clare, speed: 0.75 } }
       - { at: Francis cut off, camera: near, clare-r: pray-standing, francis-w: hold-out }
       - { at: And Clare gave, light: vow, francis-w: stand }

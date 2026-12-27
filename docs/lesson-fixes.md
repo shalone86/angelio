@@ -408,3 +408,7 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - **All water is living water** (Dec 27): "all water should be new water as well". `liveWater`, or `drain` when the water shares a layer with the land; never flat blue boxes.
 - **All fire is living fire** (Dec 27): torches too (`livingFire`, held a little to the side so the pole is not across a face).
 - **A thing in somebody's hands is in the hands** (Rafqa's knitting, Dec 27): not beside them.
+- **Written once.** While a question or "Tap the…" is written on its card, the captions do not say the same words (Dec 27; player.js does it by itself).
+- **One hand is enough for a torch or a pole** (Dec 27): `hold-side` (his right arm) or `hold-side-left`, with `holds:`. The thing is beside his face and the other arm stays down.
+- **Hills far off have slopes, ridges and a lit side** (Dec 27: "the mountains in the back are 2d"). `meadow` in core.js makes them so; never a flat row of blocks.
+- **Holy Communion in an Eastern lesson is a plain loaf**, with no tray and no marks that read as candles (Dec 27).
