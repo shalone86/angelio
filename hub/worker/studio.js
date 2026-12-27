@@ -12,6 +12,7 @@ import { imagesApi } from "./images.js";
 import { validateReading } from "../public/js/reading-content.js";
 import { validateFluency } from "../public/js/fluency-content.js";
 import * as phonics from "../../apps/letters/public/js/phonics.js";
+import { cleanSongs, validateSongs } from "../public/js/song-maker.js";
 import { checkDrawing, artSlug, emptyArt } from "../public/js/art-content.js";
 import { cleanScene } from "../public/games/diorama/catalog.js";
 import { readVox, MAX_VOX_BYTES } from "../public/js/vox.js";
@@ -35,7 +36,12 @@ const DOCS = {
   fluency: { live: "content/reading/fluency.json", history: "content/reading/fluency-history/", backup: "backup/fluency.json",
     check: (d) => validateFluency(d, phonics), prepare: (d) => ({ passages: d.passages, words: d.words ?? {}, hearts: d.hearts ?? {}, saved: new Date().toISOString().slice(0, 10) }),
     builtIn: async (env) => { const r = env.ASSETS ? await env.ASSETS.fetch("https://angelio.org/data/fluency.json") : null; if (!r?.ok) throw new Error("Couldn't read the readings."); return r.json(); } },
+  // The songs he writes in the Song Maker (/studio/songs/), drafts too. The ones on the site are public at /api/songs.
+  songs: { live: "content/songs/songs.json", history: "content/songs/history/", backup: "backup/songs.json",
+    check: validateSongs, prepare: (d) => ({ ...cleanSongs(d), saved: new Date().toISOString().slice(0, 10) }),
+    builtIn: async () => ({ songs: [], splits: {} }) },
 };
+export const SONGS_LIVE = DOCS.songs.live;
 export const LIVE = DOCS.watch.live;
 export const READING_LIVE = DOCS.reading.live;
 export const FLUENCY_LIVE = DOCS.fluency.live;
@@ -138,7 +144,7 @@ async function studioRoutes(request, url, env) {
   if (!env.WATCH_MEDIA) return json({ error: "The Studio's storage isn't connected (WATCH_MEDIA)." }, 503);
   const path = url.pathname.replace(/^\/api\/admin\/studio/, "");
   const q = (k) => url.searchParams.get(k);
-  const m = /^\/(watch|reading|fluency)(\/history|\/version)?$/.exec(path);
+  const m = /^\/(watch|reading|fluency|songs)(\/history|\/version)?$/.exec(path);
   if (m) {
     const doc = DOCS[m[1]], route = `${request.method} ${m[2] ?? ""}`;
     if (route === "GET ") return json(await current(env, doc));
@@ -352,6 +358,7 @@ const ART_BATCH = 15; // drawings per run
 /**
  * Copy into the repo (each file only if it changed), with the GITHUB_TOKEN secret:
  *   apps/watch/public/data/library.json  ← Watch & Sing's library (R2)
+ *   backup/songs.json                    ← the songs he writes in the Song Maker (R2)
  *   backup/leadsheets.json               ← every lead sheet (KV leadsheet:*)
  *   art/drawings/<slug>.json             ← his drawings (R2 content/art/drawings.json), ART_BATCH changed ones a run;
  *                                          art/ticks.json his favorites and checklist ticks; KV backup:art remembers what's in GitHub
@@ -386,7 +393,7 @@ export async function backupToGitHub(env) {
   {
     // 1. Watch & Sing's library and the reading lessons
     for (const [name, doc] of Object.entries(DOCS)) {
-      const label = name === "watch" ? "Watch & Sing library" : name === "fluency" ? "Read Together readings" : "reading lessons";
+      const label = name === "watch" ? "Watch & Sing library" : name === "fluency" ? "Read Together readings" : name === "songs" ? "songs" : "reading lessons";
       await step(label, async () => {
         const obj = await env.WATCH_MEDIA?.get(doc.live);
         if (!obj) return;

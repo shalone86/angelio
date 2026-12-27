@@ -298,7 +298,7 @@ sections:
 
 sources:
   - { id: lour, label: "Pope Benedict XVI: homily at Lourdes, September 14, 2008", url: "https://www.vatican.va/content/benedict-xvi/en/homilies/2008/documents/hf_ben-xvi_hom_20080914_lourdes-apparizioni.html" }
-  - { id: tour, label: "Sanctuary of Our Lady of Lourdes: the apparitions, in Bernadette's words", url: "https://www.lourdes-infotourisme.com/app/uploads/lourdes/2022/05/pas-de-bernadette-en1.pdf" }
+  - { id: tour, label: "Sanctuary of Our Lady of Lourdes: the apparitions, in Bernadette's words", url: "https://www.lourdes-france.com/en/the-apparitions/" }
   - { id: nev, label: "Shrine of Saint Bernadette, Nevers: her sayings", url: "https://www.sainte-bernadette-soubirous-nevers.com/en/pages/bernadette-3/her-sayings/" }
   - { id: fat, label: "Shrine of Fátima: narrative of the apparitions", url: "https://www.fatima.pt/en/pages/narrative-of-the-apparitions-" }
   - { id: jn, label: "John 2 (NRSV-CE)", url: "https://www.biblegateway.com/passage/?search=John+2%3A5&version=NRSVCE" }
