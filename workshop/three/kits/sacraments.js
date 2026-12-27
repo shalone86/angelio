@@ -101,22 +101,33 @@
     candle.userData.box = new THREE.Vector3(0.1, 0.5, 0.1); candle.userData.grip = [0.0, 0.06, 0.03];
     // part `font.pour`: the water runs from the priest's hand over the child's head, three times
     const wet = new THREE.MeshLambertMaterial({ color: "#a8e4ff", emissive: new THREE.Color("#4ba4dc"), transparent: true, opacity: 0.85, depthWrite: false }); let pour = 0;
+    const ring = new THREE.Mesh(new THREE.RingGeometry(0.8, 1, 28), new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0, depthWrite: false })); ring.visible = false;
     const drops = Array.from({ length: 46 }, (_, i) => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.034, 0.05, 0.034), wet); m.visible = false; m.renderOrder = 3; scene.add(m); return m; });
     const tiny = !!opts?.infant, FX = -0.25, FZ = -1.05;
     // `infant: true`: a baby held over the font (marks infant-mom, infant-priest): the font stands lower, his mom on a step, and the water runs over his head into the font
-    if (tiny) { const low = new THREE.Group(); low.position.y = -0.45; for (const o of [...scene.children]) if (Math.abs(o.position.x - FX) < 1e-6 && Math.abs(o.position.z - FZ) < 1e-6) low.add(o); scene.add(low);
+    if (tiny) { const low = new THREE.Group(); low.position.y = -0.5; for (const o of [...scene.children]) if (Math.abs(o.position.x - FX) < 1e-6 && Math.abs(o.position.z - FZ) < 1e-6) low.add(o); scene.add(low);
       for (const o of scene.children) if (Math.abs(o.position.x + 1.15) < 1e-6 && Math.abs(o.position.z + 1.25) < 1e-6) { o.position.x = -2.0; o.position.z = -1.7; }                       // the Easter candle, behind the font: his mom stands where it was
-      const step = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.3, 0.74), new THREE.MeshLambertMaterial({ color: "#7a4a2a" })); step.position.set(-1.0, 0.15, FZ - 0.16); step.castShadow = step.receiveShadow = true; scene.add(step); const his = step.clone(); his.position.set(0.66, 0.15, FZ + 0.1); scene.add(his); }   // a step for each: his hand is over the baby's head
-    const [HX, HY, HZ] = tiny ? [0.0, 1.0, -1.14] : [0.46, 1.2, -0.36], [CX, CY, CZ] = tiny ? [-0.6, 0.92, -0.8] : [0.16, 1.03, -0.16];                                  // from his hand to the crown of the head
-    const water = (idle) => drops.forEach((m, i) => {
+      const step = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.3, 0.74), new THREE.MeshLambertMaterial({ color: "#7a4a2a" })); step.position.set(-1.0, 0.15, FZ - 0.16); step.castShadow = step.receiveShadow = true; scene.add(step); const his = step.clone(); his.scale.set(1.1, 0.43 / 0.3, 0.8); his.position.set(-0.24, 0.215, -1.82); scene.add(his);    // a step for each: he stands behind the font, his cup right over the baby's head
+      ring.rotation.x = -Math.PI / 2; ring.position.set(FX - 0.1, 0.45, FZ); ring.renderOrder = 3; scene.add(ring); }
+    const [HX, HY, HZ] = [0.46, 1.2, -0.36], [CX, CY, CZ] = [0.16, 1.03, -0.16];                                  // from his hand to the crown of the head
+    // a baby: the water falls straight down from the cup in one stream, spreads over his head, and runs off it into the font (never sideways: "like a fountain", his wife, Dec 27)
+    const CUP = [-0.49, 1.15, -1.17], HEAD = [-0.51, 0.92, -1.1], WATER = 0.45;
+    const pourOver = (m, i, idle, third) => {
+      const stream = i < 14, k = (idle * (stream ? 2.6 : 1.25) + (stream ? i / 14 : hash(i, 1))) % 1, late = Math.min(1, third * 9);                      // it starts at the cup, and only then runs over the head
+      if (stream) { const y = CUP[1] - k * k * (CUP[1] - HEAD[1]) - k * 0.02; m.visible = 1 - k > 1 - late; m.scale.set(0.8, 1.5, 0.8); m.position.set(CUP[0] + (HEAD[0] - CUP[0]) * k + (hash(i, 3) - 0.5) * 0.016, y, CUP[2] + (HEAD[2] - CUP[2]) * k + (hash(i, 5) - 0.5) * 0.016); return; }
+      const a = (hash(i, 7) - 0.5) * 3.6, R = [0.175, 0.2], out = Math.min(1, k / 0.35), down = Math.max(0, (k - 0.3) / 0.7); m.visible = third > 0.1; m.scale.set(0.85, 0.7 + down, 0.85);
+      m.position.set(HEAD[0] + Math.cos(a) * R[0] * out, HEAD[1] + 0.012 - down * down * (HEAD[1] - WATER), HEAD[2] + Math.sin(a) * R[1] * out);
+    };
+    const water = (idle) => { if (tiny) { const on = pour > 0 && pour < 1, k = (idle * 0.9) % 1; ring.visible = on; ring.scale.setScalar(0.06 + k * 0.24); ring.material.opacity = 0.7 * (1 - k); }
+    drops.forEach((m, i) => {
       const third = (pour * 3) % 1, on = pour > 0 && pour < 1 && third < 0.72, k = (idle * 1.1 + i / drops.length) % 1; m.visible = on; if (!on) return;
+      if (tiny) return pourOver(m, i, idle, third);
       const j = (hash(i, 3) - 0.5) * 0.05, l = (hash(i, 7) - 0.5) * 0.34;
       if (k < 0.45) { const q = k / 0.45; m.position.set(HX + (CX - HX) * q + j, HY + (CY - HY) * q * q + Math.sin(q * Math.PI) * 0.05, HZ + (CZ - HZ) * q + j); }
-      else if (tiny) { const q = (k - 0.45) / 0.55; m.position.set(CX + j * 2 + l * 0.35 * q, CY + 0.02 - q * q * (CY - 0.57), CZ + 0.02 + (hash(i, 9) - 0.5) * 0.16 - q * 0.1); }
       else { const q = (k - 0.45) / 0.55, f = 0.35; m.position.set(CX + l * Math.min(1, q * 2.5) + Math.sin(f) * 0.24 * Math.min(1, q * 3), CY + 0.03 - Math.max(0, q - 0.33) * 0.75, CZ + Math.cos(f) * 0.25 * Math.min(1, q * 3)); }
-    });
+    }); };
     return { ...base, ...clearPews(scene, base), held: { ...base.held, candle },
-      marks: { ...base.marks, "infant-mom": { pos: [-0.98, 0.3, -1.2], face: 1.5 }, "infant-priest": { pos: [0.55, 0.3, -0.95], face: -1.45 }, dad: { pos: [1.75, 0, -0.45], face: -0.6 }, mom: { pos: [-1.3, 0, -0.4], face: 0.6 }, godfather: { pos: [1.0, 0, 0.0], face: -0.35 }, "priest-by": { pos: [1.95, 0, -0.55], face: -0.5 } },
+      marks: { ...base.marks, "infant-mom": { pos: [-0.98, 0.3, -1.2], face: 1.5 }, "infant-priest": { pos: [-0.21, 0.43, -1.81], face: -0.1 }, dad: { pos: [1.75, 0, -0.45], face: -0.6 }, mom: { pos: [-1.3, 0, -0.4], face: 0.6 }, godfather: { pos: [1.0, 0, 0.0], face: -0.35 }, "priest-by": { pos: [1.95, 0, -0.55], face: -0.5 } },
       shots: { ...base.shots, wide: { pos: [0.2, 2.0, 3.5], look: [0.2, 0.75, -0.9] }, pour: { pos: [0.75, 1.75, 1.75], look: [0.2, 0.72, -0.6] }, infant: { pos: [0.1, 1.75, 1.35], look: [-0.2, 0.72, -0.95] }, light: { pos: [0.3, 1.7, 3.1], look: [0.35, 0.72, -0.4] } },
       parts: { ...base.parts, "font.pour": { fade: 5.4, set(v) { pour = v; } } },
       tick(t, idle, since) { base.tick?.(t, idle, since); water(idle); candle.position.set(0, -9, 0); candle.quaternion.identity(); } };
