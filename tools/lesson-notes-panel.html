@@ -14,9 +14,17 @@
 #nt-list li{border-top:1px solid #e8dcc0;padding:8px 0;display:flex;gap:8px;align-items:flex-start}
 #nt-list .t{flex:1;white-space:pre-wrap;overflow-wrap:anywhere}
 #nt-list .w{font-size:12px;color:#6a5a4a;display:block}
+#nt-list .go{display:block;margin:6px 0 0;padding:0 14px;min-height:44px;border:2px solid #3f6fb0!important;border-radius:10px;background:#fff!important;color:#2f5a96!important}
+#nt-hop{position:fixed;left:10px;right:10px;top:10px;z-index:99990;display:flex;gap:8px;align-items:center;max-width:620px;box-sizing:border-box;background:#fffaf0;color:#2a1a10;border-radius:14px;padding:6px;box-shadow:0 2px 8px rgba(0,0,0,.35);font:14px/1.3 system-ui,sans-serif}
+#nt-hop[hidden]{display:none}
+#nt-hop button{flex:none;min-width:44px;min-height:44px;border:2px solid #d8c8a8;border-radius:10px;background:#fff;color:#2a1a10;font:700 15px system-ui,sans-serif}
+#nt-hop #nt-out{background:#ffd23f;border-color:#ffd23f;padding:0 10px}
+#nt-hop button:disabled{opacity:.35}
+#nt-hop span{flex:1;min-width:0;max-height:3.9em;overflow:auto;overflow-wrap:anywhere}
 #nt-list button{border:0;background:none;color:#a32a2a;font:700 14px system-ui;min-width:44px;min-height:44px}
 </style>
 <button id="nt-btn" type="button">Notes</button>
+<div id="nt-hop" hidden><button id="nt-prev" type="button" aria-label="Note before">‹</button><span id="nt-now"></span><button id="nt-again" type="button" aria-label="Play this spot again">↺</button><button id="nt-next" type="button" aria-label="Next note">›</button><button id="nt-out" type="button">Notes</button></div>
 <div id="nt-panel" hidden>
   <h3>My notes for Claude</h3>
   <div id="nt-at"></div>
@@ -28,11 +36,19 @@
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)}, btn=$("nt-btn"), panel=$("nt-panel"), text=$("nt-text"), msg=$("nt-msg"), list=$("nt-list"), at=$("nt-at");
-  var db=null, where={time:"",words:""}, rows=[];
-  function grab(){ var t=$("time"), P=window.LessonPlayer, sec=""; try{ var now=P.t; (P.sections||[]).forEach(function(x){ if(now>=x.t0&&now<x.t1) sec=x.id; }); }catch(e){} where={time:t?String(t.textContent||"").trim():"",words:sec}; at.textContent=(where.time?"At "+where.time:"")+(where.words?" · part: "+where.words:""); }
-  function draw(){ list.textContent=""; rows.slice().sort(function(a,b){return (b.d.at||0)-(a.d.at||0)}).forEach(function(r){ var li=document.createElement("li"), s=document.createElement("span"), w=document.createElement("span"), x=document.createElement("button"); s.className="t"; w.className="w"; w.textContent=(r.d.kind==="good"?"Good":"Note")+(r.d.time?" · at "+r.d.time:""); s.appendChild(w); s.appendChild(document.createTextNode(r.d.text||"")); x.type="button"; x.textContent="Delete"; x.onclick=function(){ if(db) db.doc("notes/"+r.id).delete().then(function(){msg.textContent="Deleted."},function(){msg.textContent="Could not delete."}); }; li.appendChild(s); li.appendChild(x); list.appendChild(li); }); btn.textContent=rows.length?"Notes ("+rows.length+")":"Notes"; }
-  function save(kind){ var v=text.value.trim(); if(kind==="note"&&!v){msg.textContent="Type a note first.";return;} if(!db){msg.textContent="Notes can't be saved in this view. Open the page signed in.";return;} msg.textContent="Saving…"; var id="n"+Date.now(); db.doc("notes/"+id).set({kind:kind,text:kind==="good"?(v||"It's good."):v,time:where.time,words:where.words,at:Date.now()}).then(function(){ text.value=""; msg.textContent="Saved. Claude can read it now."; },function(){ msg.textContent="Could not save. Try again."; }); }
+  var db=null, where={time:"",words:"",t:null,into:0}, rows=[], cur=null;
+  // Jump to a note (his ask, Dec 27, 2026): a few seconds before it, playing. The part of the lesson and how far into it are kept too, so a note still finds its spot after lines are said again.
+  function parts(){ try{ return window.LessonPlayer.sections||[]; }catch(e){ return []; } }
+  function spot(d){ var m=String(d.time||"").match(/^(\d+):(\d+)/), at=typeof d.t==="number"?d.t:m?+m[1]*60+ +m[2]:null, s=parts().filter(function(x){return x.id===d.words;})[0]; if(at===null) return null; if(s){ if(typeof d.into==="number") at=s.t0+Math.min(d.into,Math.max(0,s.t1-s.t0-0.5)); else if(at<s.t0) at=s.t0; else if(at>s.t1) at=Math.max(s.t0,s.t1-1); } return at; }
+  function ordered(){ return rows.filter(function(r){return r.d.kind!=="good"&&spot(r.d)!==null;}).sort(function(a,b){return spot(a.d)-spot(b.d)||(a.d.at||0)-(b.d.at||0);}); }
+  function jump(id){ var o=ordered(), i=o.findIndex(function(r){return r.id===id;}); if(i<0) return; cur=id; panel.hidden=true; var sc=$("scrub"), pl=$("play"), to=Math.max(0,spot(o[i].d)-3); if(sc){ var st=sc.step; sc.step="any"; sc.value=to; sc.dispatchEvent(new Event("input",{bubbles:true})); sc.step=st; } if(pl&&!/pause/i.test(pl.textContent)) pl.click(); bar(); var v=$("stage"); if(v) v.scrollIntoView({block:"center"}); }
+  function bar(){ var o=ordered(), i=o.findIndex(function(r){return r.id===cur;}); if(i<0) cur=null; $("nt-hop").hidden=i<0; btn.hidden=i>=0; if(i<0) return; $("nt-now").textContent=(i+1)+" of "+o.length+" · "+String(o[i].d.time||"").split("/")[0].trim()+" · "+(o[i].d.text||""); $("nt-prev").disabled=i===0; $("nt-next").disabled=i===o.length-1; }
+  function hop(n){ var o=ordered(), i=o.findIndex(function(r){return r.id===cur;})+n; if(o[i]) jump(o[i].id); }
+  function grab(){ var t=$("time"), P=window.LessonPlayer, sec="", now=null, into=0; try{ now=P.t; parts().forEach(function(x){ if(now>=x.t0&&now<x.t1){ sec=x.id; into=now-x.t0; } }); }catch(e){} where={time:t?String(t.textContent||"").trim():"",words:sec,t:now,into:sec?into:null}; at.textContent=(where.time?"At "+where.time:"")+(where.words?" · part: "+where.words:""); }
+  function draw(){ list.textContent=""; rows.slice().sort(function(a,b){var p=spot(a.d),q=spot(b.d);return (a.d.kind==="good")-(b.d.kind==="good")||(p===null?1e9:p)-(q===null?1e9:q);}).forEach(function(r){ var li=document.createElement("li"), s=document.createElement("span"), w=document.createElement("span"), x=document.createElement("button"); s.className="t"; w.className="w"; w.textContent=(r.d.kind==="good"?"Good":"Note")+(r.d.time?" · at "+r.d.time:""); s.appendChild(w); s.appendChild(document.createTextNode(r.d.text||"")); if(r.d.kind!=="good"&&spot(r.d)!==null){ var g=document.createElement("button"); g.type="button"; g.className="go"; g.textContent="Jump to "+(String(r.d.time||"").split("/")[0].trim()||"it"); g.onclick=function(){ jump(r.id); }; s.appendChild(g); } x.type="button"; x.textContent="Delete"; x.onclick=function(){ if(db) db.doc("notes/"+r.id).delete().then(function(){msg.textContent="Deleted."},function(){msg.textContent="Could not delete."}); }; li.appendChild(s); li.appendChild(x); list.appendChild(li); }); btn.textContent=rows.length?"Notes ("+rows.length+")":"Notes"; bar(); }
+  function save(kind){ var v=text.value.trim(); if(kind==="note"&&!v){msg.textContent="Type a note first.";return;} if(!db){msg.textContent="Notes can't be saved in this view. Open the page signed in.";return;} msg.textContent="Saving…"; var id="n"+Date.now(); db.doc("notes/"+id).set({kind:kind,text:kind==="good"?(v||"It's good."):v,time:where.time,words:where.words,t:where.t,into:where.into,at:Date.now()}).then(function(){ text.value=""; msg.textContent="Saved. Claude can read it now."; },function(){ msg.textContent="Could not save. Try again."; }); }
   btn.onclick=function(){ grab(); panel.hidden=false; };
+  $("nt-prev").onclick=function(){ hop(-1); }; $("nt-next").onclick=function(){ hop(1); }; $("nt-again").onclick=function(){ jump(cur); }; $("nt-out").onclick=function(){ cur=null; bar(); btn.onclick(); };
   $("nt-close").onclick=function(){ panel.hidden=true; };
   $("nt-save").onclick=function(){ save("note"); };
   $("nt-good").onclick=function(){ save("good"); };
