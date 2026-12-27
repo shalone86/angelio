@@ -31,6 +31,7 @@ thumb:
     - { figure: child-girl-idle, size: 1.25, pos: [-1.38, 0, 0.1], face: 0.35, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c", dress: "#c8503a", shoes: "#5a3b26" } }
     - { figure: child-idle, size: 1.25, pos: [1.38, 0, 0.1], face: -0.35, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", shirt: "#4a9a6a", shoes: "#5a3b26" } }
 stage:
+  mouths: true                # small block mouths (his yes, Dec 26)
   set: kafra-meadow
   cast:
     you-v: { body: child, figure: child-idle, mark: boy, recolor: { "#3399cc": "#dcae84" }, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#dcae84", shirt: "#c8a05a", shoes: "#5a3b26" } }
@@ -221,6 +222,7 @@ sections:
       In a little stone house! Father Charbel was strong like a cedar tree, because he stayed so close to God. When he was seventy years old, he got very sick at Mass. And then he died, on Christmas Eve, in the year 1898. The snow was falling hard, and the clouds were very dark. But when the monks carried him, look!
     cues:
       - { at: 0, camera: near }
+      - { at: got very sick, cha-l: { pose: pray-standing, sick: true } }
       - { at: And then he, go: snow, camera: wide, sm-1: { pose: pray-standing, eyes: sad }, sm-2: { pose: pray-standing, eyes: sad }, sm-3: { pose: pray-standing, eyes: sad }, sm-4: { pose: pray-standing, eyes: sad }, sv-1: { pose: pray-standing, eyes: sad }, sv-2: { pose: hands-back, eyes: sad } }
       - { at: But when the, sm-1: { pose: hold-out, eyes: normal }, sm-2: { pose: hold-out, eyes: normal }, sm-3: { pose: hold-out, eyes: normal }, sm-4: { pose: hold-out, eyes: normal } }
 

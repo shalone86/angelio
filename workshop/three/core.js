@@ -672,6 +672,43 @@
   let built = 0, first = 0, quick = false;                                             // how long the last stage took to build, and when the first one was there
 
   // ───────── 3. the stage ─────────
+  /** His mouths (Dec 26, 2026), in small blocks: rows from the top for quiet, a little open and wide open. `open`: dark inside also
+   *  when he is quiet; `size`: finer blocks, one number for each; `worry`: brows lifted in the middle. */
+  const MOUTH_V = 0.085, MOUTH_IN = "#4a1614", ROUND = [".####.", "######", "######", "######", "######", ".####."];
+  const MOUTHS = {
+    straight: { rows: [["#####"], ["###", "###"], ["#####", "#####"]] },
+    smile: { rows: [["#...#", ".###."], ["#####", ".###."], ["#####", "#####", ".###."]] },
+    excited: { open: true, rows: [["#####", "#####", ".###."], ["#####", ".###."], ["#####", "#####", "#####", ".###."]] },
+    surprised: { open: true, size: [0.56, 0.42, 0.7], rows: [ROUND, ROUND, ROUND] },
+    sad: { rows: [[".###.", "#...#"], [".###.", "#####"], [".###.", "#####", "#####"]] },
+    worried: { worry: true, rows: [["###"], ["###", "###"], ["###", "###", "###"]] },
+    crooked: { worry: true, rows: [["##..", "..##"], ["###.", ".###"], ["###.", "####", ".###"]] },
+    angry: { rows: [["#####", "#...#"], ["#####", "#####"], ["#####", "#####", "#####"]] },
+    sing: { open: true, rows: [["###", "###", "###"], ["###", "###"], ["###", "###", "###", "###"]] },
+  };
+  const mouthGeos = new Map();
+  /** One flat piece for a mouth's blocks (shared by everybody), so a crowd costs one small piece a face. */
+  function mouthGeo(THREE, rows) {
+    const key = rows.join("|"); if (mouthGeos.has(key)) return mouthGeos.get(key);
+    const p = [], n = [], W = rows[0].length, H = rows.length;
+    rows.forEach((r, j) => { for (let i = 0; i < W; i++) if (r[i] === "#") { const x = i - W / 2, y = H / 2 - j; p.push(x, y - 1, 0, x + 1, y - 1, 0, x + 1, y, 0, x, y - 1, 0, x + 1, y, 0, x, y, 0); for (let q = 0; q < 6; q++) n.push(0, 0, 1); } });
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(p, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(n, 3)); mouthGeos.set(key, g); return g;
+  }
+  /** How far a talking mouth is open at t: it opens once for each syllable of the word being said, and shuts between words. */
+  function mouthOpen(words, t) {
+    const w = words.find(([a, b]) => t >= a && t < b); if (!w) return 0;
+    const n = Math.max(1, (String(w[2]).toLowerCase().replace(/e\b/, "").match(/[aeiouy]+/g) || []).length), f = ((t - w[0]) / Math.max(0.05, w[1] - w[0]) * n) % 1;
+    return f < 0.22 ? 1 : f < 0.62 ? 2 : f < 0.88 ? 1 : 0;
+  }
+  /** Which mouth he has: the cue's or his cast entry's `mouth:`, else what his eyes, his health and his pose say. Most people: a straight face or a smile. */
+  function mouthOf(a, s, sings) {
+    if (s.mouth) return s.mouth;
+    if (s.sick && s.sick[1] > 0.3) return "worried";
+    if (s.eyes === "angry" || s.eyes === "sad") return s.eyes;
+    if (s.eyes === "wide") return s.pose === "hands-up" ? "excited" : "surprised";
+    if (sings) return "sing";
+    return s.pose === "wave" || s.pose === "hands-up" || s.pose === "hold-wide" || /heaven/.test(a.place || "") ? "smile" : "straight";
+  }
   /** opts.makeCanvas(w, h): a 2D canvas for the class board and pictures (the browser's by default; node passes one).
    *  opts.images: { name: image or canvas } for the lesson's real pictures (missing ones show a "your picture" card). */
   function buildStage(THREE, lesson, opts = {}) {
@@ -893,7 +930,7 @@
       const a = cast[name];
       const M = a.marks;
       let pos = M[a.home].pos.slice(), face = M[a.home].face ?? 0, pose = a.spec.pose || "stand", prev = pose, poseAt = -9, walk = null;
-      let tilt = 0, tiltFrom = 0, tiltAt = -9, eyeLook = a.spec.eyes || (/-asleep$/.test(a.spec.figure || "") ? "closed" : "normal"), healAt = null, burnAt = null, madAt = null, sickLook = a.spec.sick || null, sickAt = -9, wellAt = null;
+      let tilt = 0, tiltFrom = 0, tiltAt = -9, eyeLook = a.spec.eyes || (/-asleep$/.test(a.spec.figure || "") ? "closed" : "normal"), healAt = null, burnAt = null, madAt = null, mouthLook = a.spec.mouth || null, sickLook = a.spec.sick || null, sickAt = -9, wellAt = null;
       let crownNow = a.spec.crown, crownFrom = a.spec.crown, crownAt = -99;
       let head = [0, 0], headFrom = [0, 0], headAt = -9;                 // `head:` on a cue: only the head moves (HEADS, or [tip, turn])
       for (const c of tl.cues) {
@@ -904,6 +941,7 @@
         if (v.pose) { prev = pose; pose = v.pose; poseAt = c.t; }
         if (v.tilt != null) { tiltFrom = tilt; tilt = v.tilt; tiltAt = c.t; }
         if (v.eyes != null) { if ((v.eyes === "angry") !== (eyeLook === "angry")) madAt = c.t; eyeLook = v.eyes; }                            // `eyes: sad` (a tear runs down), `eyes: closed` (asleep: the lids stay down), `eyes: angry` (tilted down to the middle, dark brows, a red face; his note, Dec 24), `eyes: normal`
+        if (v.mouth != null) mouthLook = v.mouth === "auto" ? null : v.mouth;   // `mouth: smile` (a name of MOUTHS), until `mouth: auto`: his feelings choose it again
         if (v.burned) burnAt = c.t;                                      // `burned: true`: his face turns red, until he is healed
         if (v.sick != null) { if (v.sick) { if (!sickLook || wellAt != null) sickAt = c.t; sickLook = v.sick; wellAt = null; } else if (wellAt == null) wellAt = c.t; }   // `sick: true` (or a look of SICK): he is sick, until `heal: true` or `sick: false`
         if (v.crown != null) { crownFrom = crownNow; crownNow = v.crown; crownAt = c.t; }   // `crown: off` (into his own hands), `on`, somebody's name (into their hands), a mark (laid there), `none` (away)
@@ -931,7 +969,7 @@
         }
       }
       const hk = smooth((t - headAt) / 0.5);
-      return { crown: a.crown ? [crownNow, crownFrom, t - crownAt] : null, pos, face, pose, prev, poseAt, walk, eyes: eyeLook, healAt, sick: sickLook ? [sickLook, smooth(clamp((t - sickAt) / 0.8)) * (wellAt == null ? 1 : 1 - smooth(clamp((t - wellAt) / 1.6)))] : null, red: burnAt == null ? (eyeLook === "angry" ? 0.62 * (madAt == null ? 1 : smooth(clamp((t - madAt) / 0.7))) : madAt == null ? 0 : 0.62 * (1 - smooth(clamp((t - madAt) / 0.7)))) : smooth(clamp((t - burnAt) / 0.8)) * (healAt >= burnAt && healAt != null ? 1 - smooth(clamp((t - healAt - 0.6) / 1.6)) : 1), tilt: lerp(tiltFrom, tilt, smooth((t - tiltAt) / 0.45)), head: [lerp(headFrom[0], head[0], hk), lerp(headFrom[1], head[1], hk)] };
+      return { crown: a.crown ? [crownNow, crownFrom, t - crownAt] : null, pos, face, pose, prev, poseAt, walk, mouth: mouthLook, eyes: eyeLook, healAt, sick: sickLook ? [sickLook, smooth(clamp((t - sickAt) / 0.8)) * (wellAt == null ? 1 : 1 - smooth(clamp((t - wellAt) / 1.6)))] : null, red: burnAt == null ? (eyeLook === "angry" ? 0.62 * (madAt == null ? 1 : smooth(clamp((t - madAt) / 0.7))) : madAt == null ? 0 : 0.62 * (1 - smooth(clamp((t - madAt) / 0.7)))) : smooth(clamp((t - burnAt) / 0.8)) * (healAt >= burnAt && healAt != null ? 1 - smooth(clamp((t - healAt - 0.6) / 1.6)) : 1), tilt: lerp(tiltFrom, tilt, smooth((t - tiltAt) / 0.45)), head: [lerp(headFrom[0], head[0], hk), lerp(headFrom[1], head[1], hk)] };
     }
 
     /** Everything that depends on t (and only on t). */
@@ -941,7 +979,8 @@
       for (const c of tl.cues) {
         if (c.t > t) break;
         if (c.camera) { camPrev = camCur; camCur = c; }
-        if (c.go) { st.place = c.go === "home" ? null : c.go; st.placeAt = c.t; }
+        if (c.go) { st.place = c.go === "home" ? null : c.go; st.placeAt = c.t; if (!c.sing) st.sing = null; }
+        if (c.sing) st.sing = c.sing === "none" ? null : { who: c.sing === true ? null : [].concat(c.sing), t: c.t };
         if (c.show) for (const n of [].concat(c.show)) { st.shown[n] = c.t; st.swap[n] = !!c.hide; }
         // People who leave shrink away, never just vanish (his note, Dec 23). At once only where nobody sees it: a cut, another
         // place, or a swap (`hide` and `show` in one cue: the same man in another body).
@@ -1009,6 +1048,14 @@
       }
       // parts switched on (candles, dawn light…), each with its own fade
       for (const [key, part] of Object.entries(parts)) part.set(st.on[key] != null ? clamp((t - st.on[key]) / (part.fade ?? 0.5)) : 0, idle);
+      // who is talking, and how far his mouth is open now (only for `stage: { mouths: true }`)
+      let talker = null, talk = 0, singing = false;
+      if (lesson.stage.mouths) {
+        const sec = tl.sections.find((x) => t >= x.t0 && t < x.t1), sp = sec && !sec.recapOf && sec.speaks.find(([a, b]) => t >= a && t <= b);
+        if (sp) { talker = speaker(sp[2], st, sp[3]); talk = mouthOpen(sec.words, t); }
+        singing = Object.values(props).some((p) => /song-notes/.test(p.spec.kit || "") && p.group.visible);
+      }
+      const choir = singers(st, t);
       // people: hidden ones pop in when shown (`instant: true`: a swap of bodies in one place, with no growing: a man whose cloak was just cut)
       for (const [name, a] of Object.entries(cast)) {
         const at = st.shown[name];
@@ -1049,10 +1096,23 @@
         if (a.eyes) a.eyes(s.eyes, idle);
         if (a.redden) a.redden(s.red);
         const ill = s.sick && a.sick ? a.sick(s.sick[1], s.sick[0], idle) : null;   // his face shows that he is sick; a shiver moves all of him a little
+        if (lesson.stage.mouths && a.mouth && a.group.visible) { const sings = choir ? choir.includes(name) : singing && !s.walk && s.pose !== "hands-back"; a.mouth(mouthOf(a, s, sings), name === talker ? talk : sings ? 1 + (Math.sin(idle * 5 + id) > 0) : 0); }
         if (ill?.shiver) a.group.position.x += ill.shiver;
         if (a.blink) { const every = 3.2 + (a.group.id % 7) * 0.3, p = (idle + a.group.id * 1.37) % every; a.blink(still || s.eyes === "closed" ? 0 : Math.max(ill?.lids ?? 0, p < 0.09 ? p / 0.09 : p < 0.2 ? 1 : p < 0.3 ? 1 - (p - 0.2) / 0.1 : 0)); }
         if (s.healAt != null || a.healing) (a.healing ??= healing(THREE, a, glow)).tick(s.healAt == null ? -1 : t - s.healAt);
         if (a.censer) (a.smoke ??= smoke(THREE, a)).tick(t);          // incense from his censer
+      }
+      if (choir || notes) {                                               // music notes over the people who sing
+        const seen = (choir || []).filter((n) => { if (!cast[n].group.visible) return false; const q = anchor(n).project(camera); return q.z < 1 && Math.abs(q.x) < 1 && Math.abs(q.y) < 1; }), spots = seen.map((n) => anchor(n));   // only over people in the picture
+        if (spots.length) {
+          const [lo, hi] = [0, 1, 2].reduce((m, i) => { const q = spots.map((v) => v.getComponent(i)); m[0].push(Math.min(...q)); m[1].push(Math.max(...q)); return m; }, [[], []]);
+          notes ??= songNotes(THREE, scene);
+          const home = cast[seen[0]].group.parent; if (notes.group.parent !== home) home.add(notes.group);   // each place is its own group
+          home.worldToLocal(notes.group.position.set((lo[0] + hi[0]) / 2, hi[1] + 0.2, (lo[2] + hi[2]) / 2));
+          // the row of notes runs along the picture, whichever way the camera looks
+          camera.getWorldPosition(tmpA); notes.group.rotation.y = Math.atan2(tmpA.x - (lo[0] + hi[0]) / 2, tmpA.z - (lo[2] + hi[2]) / 2);
+          notes.tick(idle, clamp(Math.hypot(hi[0] - lo[0], hi[2] - lo[2]) / 2 + 0.25, 0.45, 2.4), smooth((t - st.sing.t) / 0.4));
+        } else if (notes) notes.group.visible = false;
       }
       CLOCK.value = idle % 3600;
       // glows always face the camera
@@ -1124,6 +1184,14 @@
       const here = (n) => (cast[n].place || null) === (st.place || null) && cast[n].group.visible;
       return Object.keys(cast).find((n) => n === as && here(n)) ?? Object.keys(cast).find((n) => (n.startsWith(`${as}-`) || n.endsWith(`-${as}`)) && here(n)) ?? null;
     }
+    /** Who sings now: `sing: [mom, dad]` on a cue (`sing: true`: everybody we see there), until the section ends, a `go:`, or `sing: none`. */
+    function singers(st, t) {
+      if (!st.sing) return null;
+      const sec = tl.sections.find((x) => st.sing.t >= x.t0 - 0.01 && st.sing.t < x.t1); if (sec && t >= sec.t1) return null;
+      return st.sing.who || Object.keys(cast).filter((n) => (cast[n].place || null) === (st.place || null) && cast[n].group.visible);
+    }
+    for (const c of tl.cues) for (const n of Array.isArray(c.sing) || (typeof c.sing === "string" && c.sing !== "none") ? [].concat(c.sing) : []) if (!cast[n]) throw new Error(`"sing" names "${n}", who is not in this lesson.`);
+    let notes = null;
     /** A point in the scene for the overlay: where to draw a label or a hint ring. */
     function anchor(key) {
       if (cast[key]) return cast[key].head.getWorldPosition(new THREE.Vector3());
@@ -1587,7 +1655,7 @@
     let haloGlowAdded = false;
     // His eyes get a white shine and a lid that blinks (his picks on the eye page, Dec 20): flat pieces smaller than a
     // voxel, just in front of the eye, riding on the head. Flat planes with a depth nudge, so no edge shows and nothing flickers.
-    const lids = [], eyeList = [], faceSpots = [], plane = new THREE.PlaneGeometry(1, 1), eyeCol = String(opts.eyes || "").toLowerCase();
+    const lids = [], eyeList = [], faceSpots = [], mouthSpots = [], plane = new THREE.PlaneGeometry(1, 1), eyeCol = String(opts.eyes || "").toLowerCase();
     const flatMat = (c, n, basic) => new THREE[basic ? "MeshBasicMaterial" : "MeshLambertMaterial"]({ color: c, polygonOffset: true, polygonOffsetFactor: -2 * n, polygonOffsetUnits: -2 * n });
     /** He lies on his back: two eyes with nothing above them and his forehead (or chin) in front of them. */
     function facesUp(cells) {
@@ -1613,7 +1681,7 @@
         const zf = baby[0][2], bx = baby[0][0], hairCol = String(opts.hair || "").toLowerCase().slice(0, 7), hairOn = (s) => cells.filter((c) => c[2] === zf && low(c).slice(0, 7) === hairCol && Math.sign(c[0] - bx) === s).length;
         const up = hairOn(1) >= hairOn(-1) ? 1 : -1, turned = (c) => [-up * c[1], up * c[0], ...c.slice(2)], g = new THREE.Group(); g.rotation.z = -up * Math.PI / 2; mesh.add(g);   // his own up is toward his hair
         const all = split ? split.body : cells;
-        eyeFace(cells.map(turned), baby.map(turned), { host: g, oy: 0, oz: 0, inst: mesh, list: all.map(turned), big: 1 });
+        eyeFace(cells.map(turned), baby.map(turned), { host: g, oy: 0, oz: 0, inst: mesh, list: all.map(turned), big: 1, baby: true });
         ec = ec.filter((c) => c[1] >= topEye - 1.5 * big && !has.has(`${c[0]},${c[1]},${c[2] + 1}`));     // hers: only the ones that show
       }
       if (!ec.length || ec.length > 4 * big * big) return;
@@ -1626,7 +1694,7 @@
       if (e.length !== 2 || e[0][0] !== e[1][0] || Math.abs(e[0][1] - e[1][1]) !== 2) return [];
       return cells.some((c) => c[2] === zf && c[0] === e[0][0] && c[1] === (e[0][1] + e[1][1]) / 2) ? e : [];
     }
-    function eyeFace(cells, ec, { host, oy, oz, inst, list, big, flat }) {
+    function eyeFace(cells, ec, { host, oy, oz, inst, list, big, flat, baby }) {
       const low = (c) => String(c[3]).toLowerCase();
       const zf = Math.max(...ec.map((c) => c[2])), front = ec.filter((c) => c[2] === zf).sort((a, b) => a[0] - b[0]), groups = [];
       for (const c of front) { const g = groups[groups.length - 1]; if (g && c[0] - g[g.length - 1][0] <= 1) g.push(c); else groups.push([c]); }
@@ -1658,6 +1726,9 @@
         const skin = near ? low(near) : null, idx = skin ? list.flatMap((c, j) => (low(c) === skin && Math.abs(c[0] - xmid) <= 3.6 * big && c[1] - ymid <= 4 * big && c[1] - ymid >= (flat ? -2.2 : -4) * big && c[2] >= zf - 5 * big ? [j] : [])) : [];
         const over = cells.filter((c) => Math.abs(c[0] - xmid) <= 2 * big && c[1] > ymid), side = (g) => g.reduce((a, c) => a + c[0], 0) / g.length;
         faceSpots.push({ host, inst, idx, skin, x: xmid, y: ymid - oy, z: zf + 0.5 - oz, big, eyes: groups.map(side), top: (over.length ? Math.max(...over.map((c) => c[1])) : ymid + 2 * big) + 0.5 - oy, flat: !!flat });
+        // where his mouth goes (`stage.mouths`): the block under and between his eyes, or his beard in front of it
+        const chin = cells.filter((c) => Math.abs(c[0] - xmid) <= 0.5 * big && Math.abs(c[1] - ymid + big) <= 0.5 * big && c[2] >= zf - big && c[2] <= zf + 1.5 * big).sort((a, b) => b[2] - a[2])[0];
+        if (chin) mouthSpots.push({ host, x: xmid, y: ymid - big - oy, z: chin[2] + 0.5 - oz, big, on: chin[3], skin: near ? near[3] : chin[3], baby: !!baby });
       }
       // Ash Wednesday (`ash: true` on a cast entry): a small smudged cross of ashes on the forehead, over the eyes, riding on the head
       if (opts.ash) for (const [x, y, k] of ASH) { const m = new THREE.Mesh(plane, flatMat(k ? "#3c3734" : "#5a504a", 2)); m.scale.set(ASH_V * big * V, ASH_V * big * V, 1); m.position.set((xmid + x * ASH_V * big) * V, (ymid + (1 + y * ASH_V) * big - oy) * V, (zf + 0.5 - oz) * V + 0.02 * V); m.userData.ignoreBounds = true; host.add(m); }
@@ -1668,9 +1739,10 @@
         // asleep: the block itself is the lid (the lid's color all the way round), so no dark edge shows from the side
         const mad = mode === "angry", sadNow = mode === "sad" || mad, shut = mode === "closed";   // the angry eye is the sad one tilted the other way, under a brow, with no tear
         if (sadNow) e.sad.rotation.z = mad ? e.tilt : -e.tilt; e.brow.visible = mad;
-        if (!!e.shut !== shut) { e.shut = shut; e.shine.visible = !shut; if (e.mode === sadNow) { shut ? col.set(e.skin).multiplyScalar(0.86) : col.set(e.dark); for (const j of e.idx) e.mesh.setColorAt(j, col); if (e.mesh.instanceColor) e.mesh.instanceColor.needsUpdate = true; } }
+        if (!!e.shut !== shut) { e.shut = shut; illNow = -1; e.shine.visible = !shut; if (e.mode === sadNow) { shut ? col.set(e.skin).multiplyScalar(0.86) : col.set(e.dark); for (const j of e.idx) e.mesh.setColorAt(j, col); if (e.mesh.instanceColor) e.mesh.instanceColor.needsUpdate = true; } }
         if (e.mode !== sadNow) {
-          e.mode = sadNow; col.set(sadNow || shut ? e.skin : e.dark); if (shut) col.multiplyScalar(0.86);
+          e.mode = sadNow; illNow = -1;   // the blocks behind the eyes were just painted his own skin: a sick face paints them again (Dec 26)
+          col.set(sadNow || shut ? e.skin : e.dark); if (shut) col.multiplyScalar(0.86);
           for (const j of e.idx) e.mesh.setColorAt(j, col);
           if (e.mesh.instanceColor) e.mesh.instanceColor.needsUpdate = true;
           e.sad.visible = sadNow;
@@ -1688,7 +1760,7 @@
       if (k <= 0 && !redNow) return;
       redNow = k > 0 ? k : 0; now.copy(own).lerp(RED, 0.72 * redNow);
       for (const f of faces) { for (const j of f.idx) f.mesh.setColorAt(j, now); f.mesh.instanceColor.needsUpdate = true; }
-      for (const e of eyeList) if (e.mode) { for (const j of e.idx) e.mesh.setColorAt(j, now); e.mesh.instanceColor.needsUpdate = true; }
+      for (const e of eyeList) if (e.mode || e.shut) { col.copy(now); if (e.shut) col.multiplyScalar(0.86); for (const j of e.idx) e.mesh.setColorAt(j, col); e.mesh.instanceColor.needsUpdate = true; }
       for (const l of lids) l.material.color.copy(now).multiplyScalar(0.86);
     }
     // Somebody is sick (his note on Guadalupe, Dec 26, 2026: "so its obvious when people are sick"): SICK's look on every frame's face,
@@ -1716,6 +1788,28 @@
       }
       const burst = (t % 2.8) < 1.3 ? Math.sin(((t % 2.8) / 1.3) * Math.PI) : 0;
       return { lids: L.sleepy ? 0.42 * k : 0, shiver: L.shiver ? Math.sin(t * 46) * 0.011 * burst * k : 0 };
+    }
+    /** His mouth (his picks, Dec 26, 2026: small blocks, there when he is quiet, too). look: a name of MOUTHS; k: 0 quiet, 1 a
+     *  little open, 2 wide open. Only lessons with `stage: { mouths: true }` call it; nothing is made before the first call. */
+    function mouth(look, k) {
+      const L = MOUTHS[look] || MOUTHS.straight;
+      for (const q of mouthSpots) {
+        const M = q.baby ? MOUTHS.smile : L, n = q.baby ? 0 : k, u = MOUTH_V * (M.size ? M.size[n] : 1) * q.big * V;
+        if (!q.mesh) {
+          q.mesh = new THREE.Mesh(mouthGeo(THREE, M.rows[n]), flatMat(MOUTH_IN, 2)); q.mesh.userData.ignoreBounds = true; q.mesh.position.set(q.x * V, q.y * V, (q.z + 0.02) * V); q.host.add(q.mesh);
+          const beard = new THREE.Color(q.on), skin = new THREE.Color(q.skin), dark = beard.r + beard.g + beard.b < 0.55 * (skin.r + skin.g + skin.b);   // over a dark beard his lips are the lighter thing
+          const deep = skin.r * 0.3 + skin.g * 0.59 + skin.b * 0.11 < 0.42;
+          // one color, quiet or talking (his note, Dec 26: "always be black", like the eyes): on brown skin nearly black; over a dark beard, where black can't be seen, his skin's
+          q.lips = dark ? skin.lerp(new THREE.Color(MOUTH_IN), 0.35) : deep ? new THREE.Color("#120303") : skin.lerp(new THREE.Color(MOUTH_IN), 0.78); q.in = dark || deep ? q.lips : new THREE.Color(MOUTH_IN);
+        }
+        q.mesh.geometry = mouthGeo(THREE, M.rows[n]); q.mesh.scale.set(u, u, 1);
+        if (n || M.open) q.mesh.material.color.copy(q.in); else q.mesh.material.color.copy(q.lips);
+      }
+      for (const e of eyeList) if (!!e.worry !== !!L.worry) {   // worried: the brows lifted in the middle
+        e.worry = !!L.worry; const w = e.worry; e.brow.rotation.z = w ? -e.tilt : Math.sign(e.tilt) * 0.4;
+        e.brow.scale.set((w ? 1.05 : 1.25) * e.w * V, (w ? 0.2 : 0.26) * e.h * V, 1); e.brow.position.y = (e.y0 + (w ? 1.28 : 1.02) * e.h) * V;
+      }
+      if (L.worry) for (const e of eyeList) e.brow.visible = true;
     }
     /** Blink: k 0 (open) to 1 (shut); the lid comes down from the top of the eye and covers the shine. */
     function blink(k) { for (const e of eyeList) if (e.big) { e.wide.visible = k < 0.3; e.shine.visible = k < 0.3; } for (const e of eyeList) if (e.mode) e.sad.visible = k < 0.5; for (const l of lids) { const u = l.userData; l.visible = k > 0.02; if (l.visible) { l.scale.set(u.w, u.h * k, 1); l.position.y = u.top - u.h * k / 2; } } }
@@ -1983,7 +2077,7 @@
         group.updateMatrixWorld(true); p.localToWorld(pos.copy(tuft.position)); p.getWorldQuaternion(quat); return true;
       } };
     }
-    return { crown, group, pose, head, setHead, life, redden: opts.skin ? redden : null, sick: faceSpots.length ? sick : null, made: Object.keys(made), blink: lids.length ? blink : null, eyes: eyeList.length ? eyes : null, hand: handSpot, wear, standIn: false, label: name, censer, V };
+    return { crown, group, pose, head, setHead, life, redden: opts.skin ? redden : null, sick: faceSpots.length ? sick : null, made: Object.keys(made), blink: lids.length ? blink : null, eyes: eyeList.length ? eyes : null, mouth: mouthSpots.length ? mouth : null, hand: handSpot, wear, standIn: false, label: name, censer, V };
   }
 
   // Incense smoke (like the Candle Rack game's): soft gray-white puffs rise from a censer, spread and fade. Worked out from
@@ -2034,6 +2128,25 @@
         gl_FragColor = vec4(c, 0.96);
       }` });
 
+  /** Music notes that float up over people who sing (his note, Dec 26, 2026: "show music notes when they sing"), for `sing:` on a cue. */
+  const NOTE = [["....#..", "....##.", "....#.#", "....#.#", "....#..", "....#..", ".####..", "#####..", ".###..."], ["..######.", "..######.", "..#....#.", "..#....#.", "..#....#.", ".##...##.", "###..###.", "##...##.."]];
+  function songNotes(THREE, scene) {
+    const group = new THREE.Group(), N = ["#e8485a", "#f0b830", "#4a9ad8", "#5ab85a", "#b06ad0", "#f08a3a", "#ffffff"].map((c, i) => {
+      const g = new THREE.Group(), v = new Vox(); NOTE[i & 1].forEach((r, j) => [...r].forEach((b, x) => { if (b === "#") { v.set(x, 9 - j, 0, c); v.set(x, 9 - j, 1, c); } }));
+      const m = v.mesh(THREE, 0.034, { shadow: false, mat: { emissive: new THREE.Color(c).multiplyScalar(0.4) } }); m.position.set(-0.12, -0.16, 0); m.userData.ignoreBounds = g.userData.ignoreBounds = true; m.castShadow = m.receiveShadow = false; g.add(m); group.add(g); return g;
+    });
+    scene.add(group);
+    const mod = (a, n) => ((a % n) + n) % n;
+    return { group, tick(idle, w, k) {
+      group.visible = k > 0;
+      const few = w < 0.8 ? 4 : N.length;                                 // one or two people: four notes are plenty
+      N.forEach((g, i) => {
+        const u = mod(idle * 0.2 + i / few, 1); g.visible = i < few;
+        g.position.set(-w + (mod(i * 3, few) / (few - 1)) * 2 * w + Math.sin(idle * 1.3 + i * 2) * 0.1, u * 1.05, Math.sin(i * 2.3) * 0.12);
+        g.rotation.z = Math.sin(idle * 1.8 + i) * 0.22; g.scale.setScalar(Math.max(0.01, k * Math.min(1, u * 6, (1 - u) * 6)));
+      });
+    } };
+  }
   /** Somebody is healed (his ask, Dec 23, 2026: "we need a healing fx"): `mother: { heal: true }` on a cue. Small gold and white
    *  blocks of light rise around the person in a slow spiral, a warm glow comes up behind, and the person shines softly for a
    *  moment; after HEAL_FOR seconds nothing is left. It fits anybody (grown-up, child, lying down): it is measured from the figure.

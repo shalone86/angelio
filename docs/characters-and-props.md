@@ -98,7 +98,7 @@ lesson wants it and uses a stand-in until it's made.
 - `charles-walk`: Charles walk (pixel art; not used yet)
 - `chef-idle`: Parish Chef, standing (not made yet; Convent Kitchen)
 - `chef-walk`: Parish Chef, walking (not made yet; Convent Kitchen)
-- `child-asleep`: Boy asleep (lying down) (voxel variation; Lesson: Morning and Night Prayers (pray-3d), Lesson: Saint Elizabeth and the Roses (saints-knights-3d), Lesson: Saint John of the Golden Mouth (saints-teachers-3d), Lesson: What Are Angels? (believe-3d), Lesson: Why We Go to Mass on Sunday (live-3d))
+- `child-asleep`: Boy asleep (lying down) (voxel variation; Lesson: Morning and Night Prayers (pray-3d), Lesson: Saint Elizabeth and the Roses (saints-knights-3d), Lesson: Saint John of the Golden Mouth (saints-teachers-3d), Lesson: What Are Angels? (believe-3d), Lesson: Who Is God? (believe-3d), Lesson: Why We Go to Mass on Sunday (live-3d))
 - `child-cross-poses`: Boy: the sign of the cross, step by step (voxel variation; not used yet)
 - `child-girl-asleep`: Girl asleep (lying down) (voxel variation; Lesson: Saint Mariam and the Two Little Birds (saints-world-3d), Lesson: Saint Thérèse and the Little Way (history-modern-3d))
 - `child-girl-cross-poses`: Girl: the sign of the cross, step by step (voxel variation; not used yet)

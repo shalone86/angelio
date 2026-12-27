@@ -16,7 +16,7 @@ voice:
   speed: 0.95
   respell: { Josaphat: Jossafat, omophorion: omoforion, Ivan: Eevahn, "1585": fifteen eighty five, "1623": sixteen twenty three }
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
-    josaphat: { speaker: "qwen:saint-andrew", speed: 0.92 }
+    jos: { speaker: "qwen:saint-andrew", speed: 0.92 }
     jesus: { speaker: "qwen:jesus", speed: 0.9 }
 music:
   song: holy-god
@@ -32,6 +32,7 @@ thumb:
     - { figure: child-idle, size: 1.25, pos: [-1.38, 0, 0.1], face: 0.35, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#3f7a9a", shoes: "#5a3b26" } }
     - { figure: child-girl-idle, size: 1.25, pos: [1.38, 0, 0.1], face: -0.35, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", dress: "#e0a83a", shoes: "#5a3b26" } }
 stage:
+  mouths: true                # small block mouths (his yes, Dec 26)
   set: ivan-church
   cast:
     ivan: { body: child, figure: child-idle, mark: ivan, recolor: { "#3399cc": "#ecc4a0" }, look: { hair: "#6a4426", eyes: "#2a1a10", skin: "#ecc4a0", shirt: "#3f7a9a", shoes: "#5a3b26" } }
@@ -174,7 +175,7 @@ sections:
   - id: quote-1
     say: >-
       Jesus Christ, Son of God, have mercy on me, a poor sinner.
-    voices: { "Jesus Christ": josaphat }
+    voices: { "Jesus Christ": jos }
     quote: { cite: "The Catholic Encyclopedia", highlight: "have mercy on me" }
     cues:
       - { at: 0, card: quote, jos-m: pray-standing, mk-1: pray-standing, mk-2: pray-standing }
@@ -232,7 +233,7 @@ sections:
   - id: quote-3
     say: >-
       My children, what are you doing? If you have something against me, see, here I am.
-    voices: { "My children": josaphat, "If you": josaphat }
+    voices: { "My children": jos, "If you": jos }
     quote: { cite: "Catholic Culture", highlight: "here I am" }
     cues:
       - { at: 0, card: quote, jos-n: hold-wide }

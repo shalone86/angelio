@@ -735,6 +735,188 @@
    ],
    "dur": 7.215
   },
+  "explain-2": {
+   "text": "One day God sent the angel Gabriel to a town called Nazareth, to the Virgin Mary. Gabriel told her that she would be the Mother of Jesus, the Son of God. And she said yes!",
+   "key": "qwen:storyteller|0.9|One day God sent the angel Gabriel to a town called Nazareth, to the Virgin Mary. Gabriel told her that she would be the Mother of Jesus, the Son of God. And she said yes!",
+   "words": [
+    [
+     0.937,
+     1.16,
+     "One"
+    ],
+    [
+     1.175,
+     1.398,
+     "day"
+    ],
+    [
+     1.413,
+     1.636,
+     "God"
+    ],
+    [
+     1.651,
+     1.937,
+     "sent"
+    ],
+    [
+     1.955,
+     2.117,
+     "the"
+    ],
+    [
+     2.127,
+     2.599,
+     "angel"
+    ],
+    [
+     2.629,
+     3.102,
+     "Gabriel"
+    ],
+    [
+     3.132,
+     3.294,
+     "to"
+    ],
+    [
+     3.304,
+     3.466,
+     "a"
+    ],
+    [
+     3.476,
+     3.762,
+     "town"
+    ],
+    [
+     3.78,
+     4.066,
+     "called"
+    ],
+    [
+     4.084,
+     4.557,
+     "Nazareth,"
+    ],
+    [
+     4.941,
+     5.076,
+     "to"
+    ],
+    [
+     5.085,
+     5.22,
+     "the"
+    ],
+    [
+     5.229,
+     5.572,
+     "Virgin"
+    ],
+    [
+     5.594,
+     5.833,
+     "Mary."
+    ],
+    [
+     7.511,
+     7.972,
+     "Gabriel"
+    ],
+    [
+     8.002,
+     8.341,
+     "told"
+    ],
+    [
+     8.363,
+     8.521,
+     "her"
+    ],
+    [
+     8.531,
+     8.75,
+     "that"
+    ],
+    [
+     8.764,
+     8.921,
+     "she"
+    ],
+    [
+     8.932,
+     9.15,
+     "would"
+    ],
+    [
+     9.164,
+     9.322,
+     "be"
+    ],
+    [
+     9.332,
+     9.49,
+     "the"
+    ],
+    [
+     9.5,
+     9.779,
+     "Mother"
+    ],
+    [
+     9.797,
+     9.955,
+     "of"
+    ],
+    [
+     9.965,
+     10.366,
+     "Jesus,"
+    ],
+    [
+     10.847,
+     10.999,
+     "the"
+    ],
+    [
+     11.009,
+     11.22,
+     "Son"
+    ],
+    [
+     11.233,
+     11.385,
+     "of"
+    ],
+    [
+     11.395,
+     11.605,
+     "God."
+    ],
+    [
+     12.689,
+     13.003,
+     "And"
+    ],
+    [
+     13.023,
+     13.249,
+     "she"
+    ],
+    [
+     13.264,
+     13.578,
+     "said"
+    ],
+    [
+     13.598,
+     13.912,
+     "yes!"
+    ]
+   ],
+   "dur": 14.037
+  },
   "lead-3": {
    "text": "Gabriel! But the angels' favorite thing to do is to praise God. The Catechism says",
    "key": "qwen:storyteller|0.9|Gabriel! But the angels' favorite thing to do is to praise God. The Catechism says",
@@ -1100,200 +1282,6 @@
     ]
    ],
    "dur": 18.177
-  },
-  "sing": {
-   "text": "What do the angels sing to God? Holy, holy, holy. Happy birthday. Or row, row, row your boat?",
-   "key": "qwen:storyteller|0.9|What do the angels sing to God? Holy, holy, holy. Happy birthday. Or row, row, row your boat?",
-   "words": [
-    [
-     0.748,
-     0.95,
-     "What"
-    ],
-    [
-     0.963,
-     1.109,
-     "do"
-    ],
-    [
-     1.119,
-     1.265,
-     "the"
-    ],
-    [
-     1.274,
-     1.758,
-     "angels"
-    ],
-    [
-     1.789,
-     1.991,
-     "sing"
-    ],
-    [
-     2.004,
-     2.15,
-     "to"
-    ],
-    [
-     2.16,
-     2.362,
-     "God?"
-    ],
-    [
-     3.468,
-     3.869,
-     "Holy,"
-    ],
-    [
-     3.894,
-     4.296,
-     "holy,"
-    ],
-    [
-     4.321,
-     4.722,
-     "holy."
-    ],
-    [
-     5.291,
-     5.622,
-     "Happy"
-    ],
-    [
-     5.643,
-     6.118,
-     "birthday."
-    ],
-    [
-     6.719,
-     6.874,
-     "Or"
-    ],
-    [
-     6.884,
-     7.099,
-     "row,"
-    ],
-    [
-     7.112,
-     7.327,
-     "row,"
-    ],
-    [
-     7.34,
-     7.555,
-     "row"
-    ],
-    [
-     7.569,
-     7.783,
-     "your"
-    ],
-    [
-     7.797,
-     8.071,
-     "boat?"
-    ]
-   ],
-   "dur": 8.252
-  },
-  "sing-recap": {
-   "text": "What do the angels sing to God? Holy, holy, holy. Happy birthday. Or row, row, row your boat?",
-   "key": "qwen:storyteller|0.9|What do the angels sing to God? Holy, holy, holy. Happy birthday. Or row, row, row your boat?",
-   "words": [
-    [
-     0.748,
-     0.95,
-     "What"
-    ],
-    [
-     0.963,
-     1.109,
-     "do"
-    ],
-    [
-     1.119,
-     1.265,
-     "the"
-    ],
-    [
-     1.274,
-     1.758,
-     "angels"
-    ],
-    [
-     1.789,
-     1.991,
-     "sing"
-    ],
-    [
-     2.004,
-     2.15,
-     "to"
-    ],
-    [
-     2.16,
-     2.362,
-     "God?"
-    ],
-    [
-     3.468,
-     3.869,
-     "Holy,"
-    ],
-    [
-     3.894,
-     4.296,
-     "holy,"
-    ],
-    [
-     4.321,
-     4.722,
-     "holy."
-    ],
-    [
-     5.291,
-     5.622,
-     "Happy"
-    ],
-    [
-     5.643,
-     6.118,
-     "birthday."
-    ],
-    [
-     6.719,
-     6.874,
-     "Or"
-    ],
-    [
-     6.884,
-     7.099,
-     "row,"
-    ],
-    [
-     7.112,
-     7.327,
-     "row,"
-    ],
-    [
-     7.34,
-     7.555,
-     "row"
-    ],
-    [
-     7.569,
-     7.783,
-     "your"
-    ],
-    [
-     7.797,
-     8.071,
-     "boat?"
-    ]
-   ],
-   "dur": 8.252
   },
   "lead-4": {
    "text": "Holy, holy, holy! Now, God made every angel good. But long ago, some angels chose to turn away from God. The Catechism says",
@@ -2597,191 +2585,9 @@
    ],
    "dur": 8.168
   },
-  "explain-2": {
-   "text": "One day God sent the angel Gabriel to a town called Nazareth, to the Virgin Mary. Gabriel told her that she would be the Mother of Jesus, the Son of God. And she said yes!",
-   "key": "qwen:storyteller|0.9|One day God sent the angel Gabriel to a town called Nazareth, to the Virgin Mary. Gabriel told her that she would be the Mother of Jesus, the Son of God. And she said yes!",
-   "words": [
-    [
-     0.937,
-     1.16,
-     "One"
-    ],
-    [
-     1.175,
-     1.398,
-     "day"
-    ],
-    [
-     1.413,
-     1.636,
-     "God"
-    ],
-    [
-     1.651,
-     1.937,
-     "sent"
-    ],
-    [
-     1.955,
-     2.117,
-     "the"
-    ],
-    [
-     2.127,
-     2.599,
-     "angel"
-    ],
-    [
-     2.629,
-     3.102,
-     "Gabriel"
-    ],
-    [
-     3.132,
-     3.294,
-     "to"
-    ],
-    [
-     3.304,
-     3.466,
-     "a"
-    ],
-    [
-     3.476,
-     3.762,
-     "town"
-    ],
-    [
-     3.78,
-     4.066,
-     "called"
-    ],
-    [
-     4.084,
-     4.557,
-     "Nazareth,"
-    ],
-    [
-     4.941,
-     5.076,
-     "to"
-    ],
-    [
-     5.085,
-     5.22,
-     "the"
-    ],
-    [
-     5.229,
-     5.572,
-     "Virgin"
-    ],
-    [
-     5.594,
-     5.833,
-     "Mary."
-    ],
-    [
-     7.511,
-     7.972,
-     "Gabriel"
-    ],
-    [
-     8.002,
-     8.341,
-     "told"
-    ],
-    [
-     8.363,
-     8.521,
-     "her"
-    ],
-    [
-     8.531,
-     8.75,
-     "that"
-    ],
-    [
-     8.764,
-     8.921,
-     "she"
-    ],
-    [
-     8.932,
-     9.15,
-     "would"
-    ],
-    [
-     9.164,
-     9.322,
-     "be"
-    ],
-    [
-     9.332,
-     9.49,
-     "the"
-    ],
-    [
-     9.5,
-     9.779,
-     "Mother"
-    ],
-    [
-     9.797,
-     9.955,
-     "of"
-    ],
-    [
-     9.965,
-     10.366,
-     "Jesus,"
-    ],
-    [
-     10.847,
-     10.999,
-     "the"
-    ],
-    [
-     11.009,
-     11.22,
-     "Son"
-    ],
-    [
-     11.233,
-     11.385,
-     "of"
-    ],
-    [
-     11.395,
-     11.605,
-     "God."
-    ],
-    [
-     12.689,
-     13.003,
-     "And"
-    ],
-    [
-     13.023,
-     13.249,
-     "she"
-    ],
-    [
-     13.264,
-     13.578,
-     "said"
-    ],
-    [
-     13.598,
-     13.912,
-     "yes!"
-    ]
-   ],
-   "dur": 14.037
-  },
   "who": {
-   "text": "Which angel brought God's message to the Virgin Mary? Gabriel, Michael, or Raphael?",
-   "key": "qwen:storyteller|0.9|Which angel brought God's message to the Virgin Mary? Gabriel, Michael, or Raphael?",
+   "text": "Which angel brought God's message to the Virgin Mary? Michael, Gabriel, or Raphael?",
+   "key": "qwen:storyteller|0.9|Which angel brought God's message to the Virgin Mary? Michael, Gabriel, or Raphael?",
    "words": [
     [
      0.551,
@@ -2829,31 +2635,31 @@
      "Mary?"
     ],
     [
-     4.425,
-     4.952,
-     "Gabriel,"
-    ],
-    [
-     5.341,
-     5.808,
+     4.24,
+     4.804,
      "Michael,"
     ],
     [
-     6.005,
-     6.184,
+     4.84,
+     5.489,
+     "Gabriel,"
+    ],
+    [
+     5.531,
+     5.753,
      "or"
     ],
     [
-     6.196,
-     6.721,
+     5.767,
+     6.416,
      "Raphael?"
     ]
    ],
-   "dur": 6.99
+   "dur": 6.723
   },
   "who-recap": {
-   "text": "Which angel brought God's message to the Virgin Mary? Gabriel, Michael, or Raphael?",
-   "key": "qwen:storyteller|0.9|Which angel brought God's message to the Virgin Mary? Gabriel, Michael, or Raphael?",
+   "text": "Which angel brought God's message to the Virgin Mary? Michael, Gabriel, or Raphael?",
+   "key": "qwen:storyteller|0.9|Which angel brought God's message to the Virgin Mary? Michael, Gabriel, or Raphael?",
    "words": [
     [
      0.551,
@@ -2901,27 +2707,221 @@
      "Mary?"
     ],
     [
-     4.425,
-     4.952,
-     "Gabriel,"
-    ],
-    [
-     5.341,
-     5.808,
+     4.24,
+     4.804,
      "Michael,"
     ],
     [
-     6.005,
-     6.184,
+     4.84,
+     5.489,
+     "Gabriel,"
+    ],
+    [
+     5.531,
+     5.753,
      "or"
     ],
     [
-     6.196,
-     6.721,
+     5.767,
+     6.416,
      "Raphael?"
     ]
    ],
-   "dur": 6.99
+   "dur": 6.723
+  },
+  "sing": {
+   "text": "What do the angels sing to God? Happy birthday. Row, row, row your boat. Or holy, holy, holy?",
+   "key": "qwen:storyteller|0.9|What do the angels sing to God? Happy birthday. Row, row, row your boat. Or holy, holy, holy?",
+   "words": [
+    [
+     0.748,
+     0.95,
+     "What"
+    ],
+    [
+     0.963,
+     1.109,
+     "do"
+    ],
+    [
+     1.119,
+     1.265,
+     "the"
+    ],
+    [
+     1.274,
+     1.758,
+     "angels"
+    ],
+    [
+     1.789,
+     1.991,
+     "sing"
+    ],
+    [
+     2.004,
+     2.15,
+     "to"
+    ],
+    [
+     2.16,
+     2.362,
+     "God?"
+    ],
+    [
+     3.135,
+     3.459,
+     "Happy"
+    ],
+    [
+     3.479,
+     3.944,
+     "birthday."
+    ],
+    [
+     5.099,
+     5.495,
+     "Row,"
+    ],
+    [
+     5.52,
+     5.916,
+     "row,"
+    ],
+    [
+     5.941,
+     6.337,
+     "row"
+    ],
+    [
+     6.362,
+     6.758,
+     "your"
+    ],
+    [
+     6.783,
+     7.289,
+     "boat."
+    ],
+    [
+     8.666,
+     8.848,
+     "Or"
+    ],
+    [
+     8.86,
+     9.253,
+     "holy,"
+    ],
+    [
+     9.278,
+     9.671,
+     "holy,"
+    ],
+    [
+     9.696,
+     10.089,
+     "holy?"
+    ]
+   ],
+   "dur": 10.417
+  },
+  "sing-recap": {
+   "text": "What do the angels sing to God? Happy birthday. Row, row, row your boat. Or holy, holy, holy?",
+   "key": "qwen:storyteller|0.9|What do the angels sing to God? Happy birthday. Row, row, row your boat. Or holy, holy, holy?",
+   "words": [
+    [
+     0.748,
+     0.95,
+     "What"
+    ],
+    [
+     0.963,
+     1.109,
+     "do"
+    ],
+    [
+     1.119,
+     1.265,
+     "the"
+    ],
+    [
+     1.274,
+     1.758,
+     "angels"
+    ],
+    [
+     1.789,
+     1.991,
+     "sing"
+    ],
+    [
+     2.004,
+     2.15,
+     "to"
+    ],
+    [
+     2.16,
+     2.362,
+     "God?"
+    ],
+    [
+     3.135,
+     3.459,
+     "Happy"
+    ],
+    [
+     3.479,
+     3.944,
+     "birthday."
+    ],
+    [
+     5.099,
+     5.495,
+     "Row,"
+    ],
+    [
+     5.52,
+     5.916,
+     "row,"
+    ],
+    [
+     5.941,
+     6.337,
+     "row"
+    ],
+    [
+     6.362,
+     6.758,
+     "your"
+    ],
+    [
+     6.783,
+     7.289,
+     "boat."
+    ],
+    [
+     8.666,
+     8.848,
+     "Or"
+    ],
+    [
+     8.86,
+     9.253,
+     "holy,"
+    ],
+    [
+     9.278,
+     9.671,
+     "holy,"
+    ],
+    [
+     9.696,
+     10.089,
+     "holy?"
+    ]
+   ],
+   "dur": 10.417
   }
  }
 }

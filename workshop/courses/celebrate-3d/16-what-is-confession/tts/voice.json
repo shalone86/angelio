@@ -746,6 +746,188 @@
    ],
    "dur": 6.15
   },
+  "lead-2": {
+   "text": "Only God! And Jesus shared this gift with his apostles. Today, Jesus forgives our sins through his priests. This sacrament is called Confession. In a Byzantine church, the priest tells us that when we confess,",
+   "key": "qwen:presenter-woman|1.0|Only God! And Jesus shared this gift with his apostles. Today, Jesus forgives our sins through his priests. This sacrament is called Confession. In a Byzantine church, the priest tells us that when we confess,",
+   "words": [
+    [
+     0.578,
+     0.928,
+     "Only"
+    ],
+    [
+     0.951,
+     1.176,
+     "God!"
+    ],
+    [
+     1.953,
+     2.156,
+     "And"
+    ],
+    [
+     2.169,
+     2.541,
+     "Jesus"
+    ],
+    [
+     2.565,
+     2.824,
+     "shared"
+    ],
+    [
+     2.841,
+     3.044,
+     "this"
+    ],
+    [
+     3.057,
+     3.316,
+     "gift"
+    ],
+    [
+     3.333,
+     3.536,
+     "with"
+    ],
+    [
+     3.549,
+     3.752,
+     "his"
+    ],
+    [
+     3.765,
+     4.194,
+     "apostles."
+    ],
+    [
+     4.662,
+     4.982,
+     "Today,"
+    ],
+    [
+     5.003,
+     5.38,
+     "Jesus"
+    ],
+    [
+     5.405,
+     5.782,
+     "forgives"
+    ],
+    [
+     5.806,
+     6.012,
+     "our"
+    ],
+    [
+     6.025,
+     6.288,
+     "sins"
+    ],
+    [
+     6.305,
+     6.511,
+     "through"
+    ],
+    [
+     6.524,
+     6.73,
+     "his"
+    ],
+    [
+     6.743,
+     7.121,
+     "priests."
+    ],
+    [
+     7.568,
+     7.865,
+     "This"
+    ],
+    [
+     7.884,
+     8.678,
+     "sacrament"
+    ],
+    [
+     8.729,
+     8.944,
+     "is"
+    ],
+    [
+     8.957,
+     9.338,
+     "called"
+    ],
+    [
+     9.362,
+     10.073,
+     "Confession."
+    ],
+    [
+     10.766,
+     10.908,
+     "In"
+    ],
+    [
+     10.917,
+     11.059,
+     "a"
+    ],
+    [
+     11.068,
+     11.537,
+     "Byzantine"
+    ],
+    [
+     11.567,
+     11.873,
+     "church,"
+    ],
+    [
+     12.291,
+     12.435,
+     "the"
+    ],
+    [
+     12.444,
+     12.754,
+     "priest"
+    ],
+    [
+     12.773,
+     13.028,
+     "tells"
+    ],
+    [
+     13.044,
+     13.188,
+     "us"
+    ],
+    [
+     13.197,
+     13.396,
+     "that"
+    ],
+    [
+     13.409,
+     13.608,
+     "when"
+    ],
+    [
+     13.621,
+     13.765,
+     "we"
+    ],
+    [
+     13.774,
+     14.139,
+     "confess,"
+    ]
+   ],
+   "dur": 14.23
+  },
   "quote-2": {
    "text": "Christ himself, our Saviour, who knows all the hidden secrets of people\u2019s hearts, is invisibly present",
    "key": "qwen:presenter-woman|0.9|Christ himself, our Saviour, who knows all the hidden secrets of people\u2019s hearts, is invisibly present",
@@ -2166,118 +2348,6 @@
    ],
    "dur": 9.67
   },
-  "quote-4": {
-   "text": "I absolve you from your sins in the name of the Father, and of the Son and of the Holy Spirit.",
-   "key": "qwen:presenter-woman|0.9|I absolve you from your sins in the name of the Father, and of the Son and of the Holy Spirit.",
-   "words": [
-    [
-     0.527,
-     0.682,
-     "I"
-    ],
-    [
-     0.691,
-     1.084,
-     "absolve"
-    ],
-    [
-     1.109,
-     1.264,
-     "you"
-    ],
-    [
-     1.274,
-     1.548,
-     "from"
-    ],
-    [
-     1.565,
-     1.779,
-     "your"
-    ],
-    [
-     1.793,
-     2.067,
-     "sins"
-    ],
-    [
-     2.084,
-     2.239,
-     "in"
-    ],
-    [
-     2.249,
-     2.404,
-     "the"
-    ],
-    [
-     2.413,
-     2.687,
-     "name"
-    ],
-    [
-     2.705,
-     2.859,
-     "of"
-    ],
-    [
-     2.869,
-     3.024,
-     "the"
-    ],
-    [
-     3.034,
-     3.308,
-     "Father,"
-    ],
-    [
-     3.778,
-     4.014,
-     "and"
-    ],
-    [
-     4.03,
-     4.2,
-     "of"
-    ],
-    [
-     4.211,
-     4.381,
-     "the"
-    ],
-    [
-     4.392,
-     4.628,
-     "Son"
-    ],
-    [
-     4.644,
-     4.88,
-     "and"
-    ],
-    [
-     4.895,
-     5.065,
-     "of"
-    ],
-    [
-     5.076,
-     5.247,
-     "the"
-    ],
-    [
-     5.258,
-     5.625,
-     "Holy"
-    ],
-    [
-     5.648,
-     6.081,
-     "Spirit."
-    ]
-   ],
-   "dur": 6.343
-  },
   "explain-4": {
    "text": "Absolve means to set free. Our sins are gone! In a Byzantine church, the priest asks God to forgive us, as he forgave King David, and Saint Peter. Now we are close to God again, and we can start fresh. So don't be afraid to go. Jesus is so happy when we come back!",
    "key": "qwen:presenter-woman|1.0|Absolve means to set free. Our sins are gone! In a Byzantine church, the priest asks God to forgive us, as he forgave King David, and Saint Peter. Now we are close to God again, and we can start fresh. So don't be afraid to go. Jesus is so happy when we come back!",
@@ -3199,187 +3269,117 @@
    ],
    "dur": 8.87
   },
-  "lead-2": {
-   "text": "Only God! And Jesus shared this gift with his apostles. Today, Jesus forgives our sins through his priests. This sacrament is called Confession. In a Byzantine church, the priest tells us that when we confess,",
-   "key": "qwen:presenter-woman|1.0|Only God! And Jesus shared this gift with his apostles. Today, Jesus forgives our sins through his priests. This sacrament is called Confession. In a Byzantine church, the priest tells us that when we confess,",
+  "quote-4": {
+   "text": "I absolve you from your sins in the name of the Father, and of the Son and of the Holy Spirit.",
+   "key": "qwen:presenter-woman|0.9|I absolve you from your sins in the name of the Father, and of the Son and of the Holy Spirit.|[[\"I absolve you from your sins in the name of the Father, and of the Son and of the Holy Spirit.\", \"qwen:saint-thomas\", 0.95]]",
    "words": [
     [
-     0.578,
-     0.928,
-     "Only"
+     0.602,
+     0.778,
+     "I"
     ],
     [
-     0.951,
-     1.176,
-     "God!"
+     0.789,
+     1.237,
+     "absolve"
     ],
     [
-     1.953,
-     2.156,
-     "And"
+     1.266,
+     1.442,
+     "you"
     ],
     [
-     2.169,
-     2.541,
-     "Jesus"
+     1.454,
+     1.766,
+     "from"
     ],
     [
-     2.565,
-     2.824,
-     "shared"
+     1.786,
+     2.03,
+     "your"
     ],
     [
-     2.841,
-     3.044,
-     "this"
-    ],
-    [
-     3.057,
-     3.316,
-     "gift"
-    ],
-    [
-     3.333,
-     3.536,
-     "with"
-    ],
-    [
-     3.549,
-     3.752,
-     "his"
-    ],
-    [
-     3.765,
-     4.194,
-     "apostles."
-    ],
-    [
-     4.662,
-     4.982,
-     "Today,"
-    ],
-    [
-     5.003,
-     5.38,
-     "Jesus"
-    ],
-    [
-     5.405,
-     5.782,
-     "forgives"
-    ],
-    [
-     5.806,
-     6.012,
-     "our"
-    ],
-    [
-     6.025,
-     6.288,
+     2.046,
+     2.358,
      "sins"
     ],
     [
-     6.305,
-     6.511,
-     "through"
+     2.378,
+     2.554,
+     "in"
     ],
     [
-     6.524,
-     6.73,
-     "his"
-    ],
-    [
-     6.743,
-     7.121,
-     "priests."
-    ],
-    [
-     7.568,
-     7.865,
-     "This"
-    ],
-    [
-     7.884,
-     8.678,
-     "sacrament"
-    ],
-    [
-     8.729,
-     8.944,
-     "is"
-    ],
-    [
-     8.957,
-     9.338,
-     "called"
-    ],
-    [
-     9.362,
-     10.073,
-     "Confession."
-    ],
-    [
-     10.766,
-     10.908,
-     "In"
-    ],
-    [
-     10.917,
-     11.059,
-     "a"
-    ],
-    [
-     11.068,
-     11.537,
-     "Byzantine"
-    ],
-    [
-     11.567,
-     11.873,
-     "church,"
-    ],
-    [
-     12.291,
-     12.435,
+     2.565,
+     2.742,
      "the"
     ],
     [
-     12.444,
-     12.754,
-     "priest"
+     2.753,
+     3.065,
+     "name"
     ],
     [
-     12.773,
-     13.028,
-     "tells"
+     3.085,
+     3.262,
+     "of"
     ],
     [
-     13.044,
-     13.188,
-     "us"
+     3.273,
+     3.449,
+     "the"
     ],
     [
-     13.197,
-     13.396,
-     "that"
+     3.461,
+     3.773,
+     "Father,"
     ],
     [
-     13.409,
-     13.608,
-     "when"
+     4.32,
+     4.555,
+     "and"
     ],
     [
-     13.621,
-     13.765,
-     "we"
+     4.57,
+     4.74,
+     "of"
     ],
     [
-     13.774,
-     14.139,
-     "confess,"
+     4.751,
+     4.92,
+     "the"
+    ],
+    [
+     4.931,
+     5.166,
+     "Son"
+    ],
+    [
+     5.181,
+     5.417,
+     "and"
+    ],
+    [
+     5.432,
+     5.601,
+     "of"
+    ],
+    [
+     5.612,
+     5.782,
+     "the"
+    ],
+    [
+     5.793,
+     6.159,
+     "Holy"
+    ],
+    [
+     6.182,
+     6.613,
+     "Spirit."
     ]
    ],
-   "dur": 14.23
+   "dur": 7.134
   }
  }
 }

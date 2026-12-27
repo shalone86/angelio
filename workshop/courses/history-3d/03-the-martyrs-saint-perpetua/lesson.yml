@@ -15,6 +15,7 @@ kicker: The Early Church · Lesson 3
 voice:
   speaker: "qwen:history"
   speed: 0.9
+  cast: { perpetua: { speaker: "qwen:mary-magdalene", speed: 0.95 } }   # who speaks (Dec 26)
 music:
   song: holy-god
   volume: 0.08
@@ -31,6 +32,7 @@ thumb:
     - { kit: little-pitcher, scale: 2.9, pos: [0.98, 0, 0.35], face: 0.3 }
 
 stage:
+  mouths: true                # small block mouths (his yes, Dec 26)
   set: grandpas-study
   cast:
     grandpa: { body: old-man, figure: old-man-idle, mark: host, hidden: true, poses: { sheet: old-man-poses }, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#8a5638", shirt: "#8c3b46", belt: "#3a2820", shoes: "#3a2a20" } }
@@ -172,6 +174,7 @@ sections:
   - id: quote-2
     say: Neither can I call myself anything else than what I am, a Christian.
     quote: { cite: "Saint Perpetua's diary", highlight: a Christian }
+    voices: { "Neither can": perpetua }
     cues:
       - { at: 0, card: quote }
       - { at: end, card: none }
@@ -213,6 +216,7 @@ sections:
   - id: quote-3
     say: Stand fast in the faith, and love one another
     quote: { cite: "Saint Perpetua", highlight: love one another }
+    voices: { "Stand fast": perpetua }
     cues:
       - { at: 0, card: quote }
       - { at: end, card: none }

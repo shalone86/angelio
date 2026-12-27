@@ -434,7 +434,7 @@
     return {
       marks: {
         bedside: { pos: [-0.6, 0, -0.3], face: 0.35 },
-        bed: { pos: [-1.6, 0.44, -0.9], face: 0 },
+        bed: { pos: [-1.6, 0.45, -1.42], face: 0 },   // his head on the pillow
         "school-a": { pos: [S - 0.6, 0, -1.6], face: 0.2 },
         "school-b": { pos: [S + 0.5, 0, -1.3], face: -0.3 },
         "school-c": { pos: [S + 1.5, 0, -1.9], face: -0.5 },

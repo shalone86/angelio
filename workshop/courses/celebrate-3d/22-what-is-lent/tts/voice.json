@@ -773,43 +773,6 @@
    ],
    "dur": 10.07
   },
-  "quote-2": {
-   "text": "Repent, and believe in the gospel.",
-   "key": "qwen:presenter-woman|0.9|Repent, and believe in the gospel.",
-   "words": [
-    [
-     0.196,
-     0.736,
-     "Repent,"
-    ],
-    [
-     1.102,
-     1.324,
-     "and"
-    ],
-    [
-     1.338,
-     1.683,
-     "believe"
-    ],
-    [
-     1.705,
-     1.866,
-     "in"
-    ],
-    [
-     1.876,
-     2.036,
-     "the"
-    ],
-    [
-     2.046,
-     2.453,
-     "gospel."
-    ]
-   ],
-   "dur": 2.61
-  },
   "explain-2": {
    "text": "Repent means, turn back to God. The ashes say, I'm sorry, Lord. Help me start again! Byzantine Catholics begin on a Monday. And the evening before, on Forgiveness Sunday, they bow to each other and say, forgive me! And they answer, God forgives, and I forgive.",
    "key": "qwen:presenter-woman|1.0|Repent means, turn back to God. The ashes say, I'm sorry, Lord. Help me start again! Byzantine Catholics begin on a Monday. And the evening before, on Forgiveness Sunday, they bow to each other and say, forgive me! And they answer, God forgives, and I forgive.",
@@ -2411,6 +2374,203 @@
    ],
    "dur": 5.19
   },
+  "teach": {
+   "text": "Easter! Now you're the teacher. Your class wants to know how to keep Lent. Which sentence goes on the board? Stay in bed for forty days, buy lots of toys, or pray, fast, and share what you have?",
+   "key": "qwen:presenter-woman|1.0|Easter! Now you're the teacher. Your class wants to know how to keep Lent. Which sentence goes on the board? Stay in bed for forty days, buy lots of toys, or pray, fast, and share what you have?",
+   "words": [
+    [
+     0.236,
+     0.747,
+     "Easter!"
+    ],
+    [
+     1.23,
+     1.444,
+     "Now"
+    ],
+    [
+     1.458,
+     1.671,
+     "you're"
+    ],
+    [
+     1.685,
+     1.839,
+     "the"
+    ],
+    [
+     1.849,
+     2.181,
+     "teacher."
+    ],
+    [
+     2.983,
+     3.169,
+     "Your"
+    ],
+    [
+     3.181,
+     3.418,
+     "class"
+    ],
+    [
+     3.433,
+     3.721,
+     "wants"
+    ],
+    [
+     3.74,
+     3.874,
+     "to"
+    ],
+    [
+     3.882,
+     4.068,
+     "know"
+    ],
+    [
+     4.08,
+     4.265,
+     "how"
+    ],
+    [
+     4.277,
+     4.411,
+     "to"
+    ],
+    [
+     4.419,
+     4.605,
+     "keep"
+    ],
+    [
+     4.617,
+     4.854,
+     "Lent."
+    ],
+    [
+     5.461,
+     5.689,
+     "Which"
+    ],
+    [
+     5.704,
+     6.081,
+     "sentence"
+    ],
+    [
+     6.105,
+     6.334,
+     "goes"
+    ],
+    [
+     6.348,
+     6.478,
+     "on"
+    ],
+    [
+     6.486,
+     6.615,
+     "the"
+    ],
+    [
+     6.623,
+     6.852,
+     "board?"
+    ],
+    [
+     7.31,
+     7.648,
+     "Stay"
+    ],
+    [
+     7.669,
+     7.86,
+     "in"
+    ],
+    [
+     7.872,
+     8.137,
+     "bed"
+    ],
+    [
+     8.154,
+     8.418,
+     "for"
+    ],
+    [
+     8.435,
+     8.846,
+     "forty"
+    ],
+    [
+     8.873,
+     9.21,
+     "days,"
+    ],
+    [
+     9.232,
+     9.496,
+     "buy"
+    ],
+    [
+     9.513,
+     9.851,
+     "lots"
+    ],
+    [
+     9.873,
+     10.064,
+     "of"
+    ],
+    [
+     10.076,
+     10.414,
+     "toys,"
+    ],
+    [
+     10.435,
+     10.626,
+     "or"
+    ],
+    [
+     10.638,
+     10.976,
+     "pray,"
+    ],
+    [
+     10.998,
+     11.335,
+     "fast,"
+    ],
+    [
+     11.357,
+     11.621,
+     "and"
+    ],
+    [
+     11.638,
+     11.903,
+     "share"
+    ],
+    [
+     11.92,
+     12.184,
+     "what"
+    ],
+    [
+     12.201,
+     12.392,
+     "you"
+    ],
+    [
+     12.404,
+     12.668,
+     "have?"
+    ]
+   ],
+   "dur": 12.79
+  },
   "teach-recap": {
    "text": "True or false? In Lent, we turn back to God.",
    "key": "qwen:presenter-woman|1.0|True or false? In Lent, we turn back to God.",
@@ -2644,202 +2804,42 @@
    ],
    "dur": 8.23
   },
-  "teach": {
-   "text": "Easter! Now you're the teacher. Your class wants to know how to keep Lent. Which sentence goes on the board? Stay in bed for forty days, buy lots of toys, or pray, fast, and share what you have?",
-   "key": "qwen:presenter-woman|1.0|Easter! Now you're the teacher. Your class wants to know how to keep Lent. Which sentence goes on the board? Stay in bed for forty days, buy lots of toys, or pray, fast, and share what you have?",
+  "quote-2": {
+   "text": "Repent, and believe in the gospel.",
+   "key": "qwen:presenter-woman|0.9|Repent, and believe in the gospel.|[[\"Repent, and believe in the gospel.\", \"qwen:saint-thomas\", 0.95]]",
    "words": [
     [
-     0.236,
-     0.747,
-     "Easter!"
+     0.453,
+     1.034,
+     "Repent,"
     ],
     [
-     1.23,
-     1.444,
-     "Now"
-    ],
-    [
-     1.458,
-     1.671,
-     "you're"
-    ],
-    [
-     1.685,
-     1.839,
-     "the"
-    ],
-    [
-     1.849,
-     2.181,
-     "teacher."
-    ],
-    [
-     2.983,
-     3.169,
-     "Your"
-    ],
-    [
-     3.181,
-     3.418,
-     "class"
-    ],
-    [
-     3.433,
-     3.721,
-     "wants"
-    ],
-    [
-     3.74,
-     3.874,
-     "to"
-    ],
-    [
-     3.882,
-     4.068,
-     "know"
-    ],
-    [
-     4.08,
-     4.265,
-     "how"
-    ],
-    [
-     4.277,
-     4.411,
-     "to"
-    ],
-    [
-     4.419,
-     4.605,
-     "keep"
-    ],
-    [
-     4.617,
-     4.854,
-     "Lent."
-    ],
-    [
-     5.461,
-     5.689,
-     "Which"
-    ],
-    [
-     5.704,
-     6.081,
-     "sentence"
-    ],
-    [
-     6.105,
-     6.334,
-     "goes"
-    ],
-    [
-     6.348,
-     6.478,
-     "on"
-    ],
-    [
-     6.486,
-     6.615,
-     "the"
-    ],
-    [
-     6.623,
-     6.852,
-     "board?"
-    ],
-    [
-     7.31,
-     7.648,
-     "Stay"
-    ],
-    [
-     7.669,
-     7.86,
-     "in"
-    ],
-    [
-     7.872,
-     8.137,
-     "bed"
-    ],
-    [
-     8.154,
-     8.418,
-     "for"
-    ],
-    [
-     8.435,
-     8.846,
-     "forty"
-    ],
-    [
-     8.873,
-     9.21,
-     "days,"
-    ],
-    [
-     9.232,
-     9.496,
-     "buy"
-    ],
-    [
-     9.513,
-     9.851,
-     "lots"
-    ],
-    [
-     9.873,
-     10.064,
-     "of"
-    ],
-    [
-     10.076,
-     10.414,
-     "toys,"
-    ],
-    [
-     10.435,
-     10.626,
-     "or"
-    ],
-    [
-     10.638,
-     10.976,
-     "pray,"
-    ],
-    [
-     10.998,
-     11.335,
-     "fast,"
-    ],
-    [
-     11.357,
-     11.621,
+     1.717,
+     1.94,
      "and"
     ],
     [
-     11.638,
-     11.903,
-     "share"
+     1.954,
+     2.301,
+     "believe"
     ],
     [
-     11.92,
-     12.184,
-     "what"
+     2.323,
+     2.485,
+     "in"
     ],
     [
-     12.201,
-     12.392,
-     "you"
+     2.495,
+     2.656,
+     "the"
     ],
     [
-     12.404,
-     12.668,
-     "have?"
+     2.666,
+     3.075,
+     "gospel."
     ]
    ],
-   "dur": 12.79
+   "dur": 3.485
   }
  }
 }
