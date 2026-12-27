@@ -57,7 +57,7 @@ stage:
     olives:
       set: mount-of-olives
       cast:
-        jesus-h: { body: man-beard, mark: jesus, figure: jesus-bless, recolor: { "#2f5fae": "#f2efe4", "#9a2a2a": "#e6dfcc", "#c9a640": "#e6dfcc" }, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        jesus-h: { body: man-beard, mark: jesus, figure: jesus-risen-orans, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
         mary-h: { body: woman, figure: mary-idle, mark: r3, poses: { kneel: mary-pray }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
         peter-h: { body: man, figure: peter-fisherman-idle, mark: l1, pose: pray-standing, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
         john-h: { body: man, figure: john-fisherman-idle, mark: r1, pose: pray-standing, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
