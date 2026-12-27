@@ -12,7 +12,7 @@ excerpt: >-
 kits: [believe, latin]
 kicker: What We Believe · Lesson 2
 voice:                        # Cloudflare's Aura-2 voice, as on the website (his pick, Dec 16: Arcas for men, Helena for women)
-  speaker: "qwen:own-b"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
+  speaker: "qwen:own-f"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
 music:
   song: holy-god
   volume: 0.08

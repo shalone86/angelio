@@ -14,7 +14,8 @@ replaces: [who-is-saint-michael-the-archangel, who-is-saint-gabriel-the-archange
 kits: [believe, after-christmas, places-bible, places-world]
 kicker: What We Believe · Lesson 4
 voice:
-  speaker: "qwen:own-b"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
+  speaker: "qwen:own-f"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
+  respell: { Raphael: Rah-fah-el }   # "rah-fah-EL" (his word, Dec 27, 2026); the plain spelling came out "RAF-ee-el"
   cast: { michael: { speaker: "qwen:saint-thomas", speed: 0.9, fx: soft } }
 music:
   song: holy-god
