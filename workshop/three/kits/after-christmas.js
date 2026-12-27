@@ -208,9 +208,16 @@
     for (let i = 0; i < 14; i++) box(0.05, 0.14 + hash(i, 76) * 0.12, 0.05, "#a8985a", -2.0 + hash(i, 75) * 4.0, H + 0.04, 1.72, { cast: false, recv: false });   // reed ends hanging at the front
     // a cloth pulled aside at the doorway; outside: a fig tree, a stone well, far hills
     box(0.22, DT - 0.1, 0.05, "#8a5a4a", l + 0.11, (DT - 0.1) / 2 + 0.05, WZ + 0.19, { cast: false, recv: false });
-    box(0.22, 1.0, 0.22, "#6a5438", 1.9, 0.5, -4.6); for (const [dx, dy, sz] of [[0, 1.4, 1.1], [-0.4, 1.2, 0.7], [0.4, 1.25, 0.8]]) box(sz, sz * 0.6, sz, "#5a8a4a", 1.9 + dx, dy, -4.6);
-    box(0.7, 0.45, 0.7, "#b8a888", 0.8, 0.225, -4.0); box(0.5, 0.02, 0.5, "#3a5a7a", 0.8, 0.46, -4.0, { cast: false });
-    for (let i = 0; i < 5; i++) box(5, 1.2 + hash(i, 31) * 1.4, 1, i % 2 ? "#a8b888" : "#98a878", -8 + i * 4, 0.5, -10 - hash(i, 32), { cast: false, recv: false });
+    {   // through the door (it was one flat green slab): a well, a fig tree to the side, a path, and Nazareth's little white houses climbing the hill behind
+      const v = root.LessonCore.voxels, F = v.fineLayer(0.05), h = v.hash, P = (q, a, b) => q[Math.floor(h(a, b, 9) * q.length)], X0 = 1.9;
+      for (let x = -60; x <= 60; x++) for (let k = 0; k < 5; k++) { const top = Math.round(14 + k * 7 + Math.sin(x * 0.07 + k * 1.7) * 3 + (k === 4 ? Math.sin(x * 0.05) * 5 : 0)); for (let y = 0; y <= top; y++) F.set(x, y, -k * 14, y >= top - 1 ? P(["#a9b878", "#9cae6c", "#b6c284"], x >> 1, k) : P(k > 2 ? ["#b9bd8c", "#aeb584"] : ["#c4ae7c", "#b8a270", "#ccb888"], x >> 2, y >> 1)); }
+      for (const [hx, k, w, t] of [[-20, 1, 14, 10], [2, 1, 12, 12], [22, 1, 14, 9], [-8, 2, 12, 11], [13, 2, 11, 10], [-30, 2, 13, 10], [32, 2, 12, 12], [0, 3, 10, 9], [-19, 3, 10, 10], [22, 3, 11, 9]]) { const y0 = 13 + k * 7, z0 = -k * 14 + 1; for (let x = 0; x < w; x++) for (let y = 0; y < t; y++) for (let z = 0; z < 8; z++) F.set(hx + x, y0 + y, z0 + z, y === t - 1 ? "#cdb68e" : z === 7 && x > w / 2 && x < w / 2 + 4 && y < 6 ? "#6a4a2e" : z === 7 && x > 1 && x < 4 && y > 4 && y < 8 ? "#4a3a30" : P(["#efe4cc", "#e6d8bc", "#f4ecd8"], (x + hx) >> 2, y >> 1)); for (let x = 0; x < w; x += 1) F.set(hx + x, y0 + t, z0 + 7, "#d8c49c"); }
+      for (const [x, k, r] of [[-3, 1, 5], [17, 1, 5], [8, 2, 4], [-14, 2, 4], [14, 3, 4], [-33, 1, 6]]) F.ball(x * 0.05, (15 + k * 7) * 0.05 + r * 0.03, -k * 0.7 + 0.35, r * 0.05, r * 0.05, r * 0.045, (a, b, c) => P(["#6f9458", "#5f8449", "#7da266"], a, b + c), 0.25);
+      const far = F.mesh(THREE, { cast: false, recv: false }); far.position.set(X0, -0.1, -7.2); scene.add(far);
+      const T = v.fineLayer(0.05), tx = 2.75, tz = -4.6; T.box(tx - 0.1, 0, tz - 0.1, tx + 0.1, 1.05, tz + 0.1, (x, y, z) => P(["#6a5438", "#7a6244", "#5e4a30"], x + z, y >> 2)); for (const [dx, dy, dz, r] of [[0, 1.45, 0, 0.6], [-0.45, 1.25, 0.1, 0.42], [0.45, 1.3, 0, 0.45]]) T.ball(tx + dx, dy, tz + dz, r, r * 0.8, r * 0.85, (a, b, c) => (h(a, b, c) > 0.97 ? "#7a4a78" : P(["#5a8a4a", "#6a9a56", "#4c7a40"], a + c, b)), 0.25);
+      const wx = 1.15, wz = -4.0; for (let x = -8; x <= 8; x++) for (let z = -8; z <= 8; z++) { const d = Math.hypot(x, z); if (d > 8.2) continue; for (let y = 0; y < 9; y++) if (d > 5.6) T.set(T.r(wx) + x, y, T.r(wz) + z, P(["#b8a888", "#c6b898", "#a89876"], Math.round(Math.atan2(z, x) * 4 + (y >> 1)), y >> 1)); else if (y === 6) T.set(T.r(wx) + x, y, T.r(wz) + z, h(x >> 1, z >> 1) > 0.8 ? "#8fc4dc" : "#3f7f9f"); }
+      scene.add(T.mesh(THREE));
+    }
     // a niche in the wall with a clay lamp
     box(0.5, 0.4, 0.06, "#8a7654", -0.2, 1.55, WZ + 0.17, { cast: false, recv: false }); box(0.14, 0.05, 0.1, "#a8623a", -0.2, 1.4, WZ + 0.22, { cast: false });
     const nl = box(0.03, 0.06, 0.03, "#ffb347", -0.14, 1.455, WZ + 0.22, { cast: false, emissive: new THREE.Color("#ff9a2a") });
