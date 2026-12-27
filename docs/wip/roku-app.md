@@ -1,7 +1,10 @@
 # Angelio on Roku
 
-**Status (Dec 26, 2026):** started, step 4 of the TV plan (`tv-app.md`, on branch `claude/festive-bell-lc398m`). Branch: `claude/roku-app`.
-**Next step:** film the first lesson into clips, build the app, then he tries it on his Roku.
+**Status (Dec 26, 2026):** the app and its first lesson are made (step 4 of the TV plan, `tv-app.md` on branch
+`claude/festive-bell-lc398m`). Played start to end in a Roku simulator; **not yet on a real Roku**. Branch: `claude/roku-app`.
+**Next step:** he picks how to put it on his Roku (below) and plays it. Only then: more lessons, then the game (step 5).
+
+![The world to pick, the answer cards, the right answer, the end](../img/roku-app.jpg)
 
 **First lesson:** Who Is God? (Believe, lesson 1). The shortest 3D lesson, 4 questions and the same 4 again at the end.
 
@@ -11,10 +14,30 @@
 | The video stops at each question; arrows and OK pick | Run the 3D itself: Roku plays filmed clips |
 | Wrong: the card shakes and dims, try again | Keep stars or progress |
 | Answers in a new order every time | |
+| OK pauses, Left and Right skip 10 seconds, the replay button says the question again | Skip past a question |
 
 **How:** `tv/roku/film.mjs` plays the lesson through the real 3D engine and films it at 1080p, cut at every question, with no
 answer cards in the picture. It also writes `lesson.json` (each question, its answers, when each is read aloud). The app
 (`tv/roku/app/`) plays the clips and draws the cards itself, so they can move and be shuffled.
+
+**Make and try it**
+
+| | |
+|---|---|
+| Film a lesson (1 minute, 92 MB, not in git) | `node tv/roku/film.mjs believe-3d/01-who-is-god` |
+| Pack the app (175 KB) and hand out the clips from the Mac | `node tv/roku/build.mjs --serve` → `tv/roku/out/angelio-roku.zip` |
+| Play it in the simulator, with pictures (1 minute) | `ENGINE=<node_modules> node tv/roku/try.mjs` (needs `brs-engine`, `brs-scenegraph`, `playwright-core`) |
+
+**Two ways onto his Roku**
+
+| | Developer mode | Private test ("beta") |
+|---|---|---|
+| He does | A button code on the remote, a password, then sends the zip from a web page | Makes a Roku developer account, adds the app with a code |
+| Clips come from | The Mac (same Wi-Fi) | A website, so they must go online first |
+| Lasts | Until another test app replaces it | 120 days |
+
+**To look for on the real Roku:** how fast it starts, a black blink between clips, how quickly OK answers.
+**Before the public store:** direct links to a lesson, voice "play", Roku's caption setting, store pictures and text.
 
 **Roku's rules** (developer.roku.com, read Dec 26, 2026)
 
@@ -26,4 +49,4 @@ answer cards in the picture. It also writes `lesson.json` (each question, its an
 | Developer mode | Home 3 times, Up 2 times, Right, Left, Right, Left, Right; then the app goes in from a web page. One app at a time |
 | Public store | "Made for kids" must be Yes; content and ads fit for children, no ads aimed by behaviour. First screen in 15 s, video starts in 8 s, Back always goes back. Voice "play" and direct links to a lesson must work |
 | Watch out | Nothing may be sold except through Roku Pay, so no mention of family codes in the app |
-| Not found | A fee. Roku's guide speaks of a free enrolment on its forum; check when he signs up |
+| Cost | Free to join, says a post on Roku's forum (not in the official guide): check when he signs up |
