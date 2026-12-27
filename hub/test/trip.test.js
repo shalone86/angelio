@@ -193,3 +193,15 @@ test("a trip saves PreK Math's animals' voices at the addresses the app asks for
   const clip = new URL(hostPieces("bear", "Great job!")[0].clip), all = hostUrls(HOST_LINES, HOST_VERSION);
   assert.ok(all.includes(`/snap${clip.pathname.slice(clip.pathname.indexOf("/said/"))}${clip.search}`));
 });
+
+test("a trip saves the animals' recordings of every app that has them, and says how big they are", async () => {
+  const { HOST_APPS, HOST_MB } = await import("../public/js/trip.js"), fs = await import("node:fs"), apps = new URL("../../apps/", import.meta.url);
+  const have = fs.readdirSync(apps).filter((a) => fs.existsSync(new URL(`${a}/public/js/host-lines.js`, apps)));
+  assert.deepEqual([...HOST_APPS].sort(), have.sort());
+  let bytes = 0;
+  for (const a of have) for (const who of fs.readdirSync(new URL(`${a}/public/said/`, apps))) {
+    const d = new URL(`${a}/public/said/${who}/`, apps);
+    if (fs.statSync(d).isDirectory()) for (const f of fs.readdirSync(d)) bytes += fs.statSync(new URL(f, d)).size;
+  }
+  assert.ok(Math.abs(bytes / 1e6 - HOST_MB) < 30, `the page says about ${HOST_MB} MB, but they are ${Math.round(bytes / 1e6)} MB`);
+});

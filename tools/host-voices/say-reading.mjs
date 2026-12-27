@@ -60,7 +60,8 @@ export async function linesOf(app) {
     }
   }
   T.setClips(() => null);
-  const { hostKey } = await J("host-voice.js"); // "Bag." and "bag!" are one recording
+  const { hostKey, letterParts } = await J("host-voice.js"); for (const S of Object.values(out)) for (const x of [...S]) for (const p of letterParts(x) ?? []) if (p.text) S.add(p.text); // the words around a letter's name, which is Mom's or Dad's
+  // "Bag." and "bag!" are one recording
   return Object.fromEntries(Object.entries(out).map(([h, s]) => [h, [...new Map([...s].sort().reverse().map((x) => [hostKey(x), x])).values()].sort()]));
 }
 if (process.argv[1]?.endsWith("say-reading.mjs")) {

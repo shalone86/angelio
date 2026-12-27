@@ -381,3 +381,4 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - **People who sing have music notes** (`sing: true` on the cue), **the ruler who "was angry" looks angry, and whoever "got sick" looks sick**, in every video (Dec 26).
 - **Someone we see says his own line**: a Bible quote spoken by a person on the screen gets a `voices:` entry, so his bubble shows (Dec 26).
 - **The right answer isn't always the first** (Dec 26): move it in the spoken question, the cards and the recap together.
+- **It has to run on a TV** (his Fire TV, Dec 26): "pressing play takes so long to start and the fps is real slow". People build only the poses they take, the voice is made a section at a time, a TV gets a lighter picture (`LessonCore.pace`), as sharp as it can keep smooth ("really low poly" was 540 lines). Left and right step from answer to answer.

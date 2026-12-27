@@ -146,9 +146,13 @@ export function artUrls(art) {
 }
 
 /** Learning apps whose animals read their own lessons. */
-export const HOST_APPS = ["snap", "fractions", "maps", "measure", "doubles"];
+export const HOST_APPS = ["snap", "fractions", "maps", "measure", "doubles", "grammar", "regroup", "write", "letters", "read", "spell"];
+/** About how much all of those recordings take, for the page's line (test/trip.test.js keeps it honest). */
+export const HOST_MB = 550;
 /** One app's animals' recordings (apps/<app>/public/js/host-lines.js: { animal: "id id …" } and their version). */
 export const hostUrls = (lines = {}, version = "", app = "snap") => Object.entries(lines).flatMap(([who, ids]) => ids.split(" ").filter(Boolean).map((id) => `/${app}/said/${who}/line-${id}.m4a?v=${version}`));
+/** Each app's animals have a cache of their own: with all of them in one (40,000 files), Chrome won't list it ("Operation too large"). */
+export const HOST_CACHE = "angelio-hosts-";
 
 /**
  * Every recorded line a game might play, at the address the games ask for it (kit/tts.js, the reading apps' clips.js):

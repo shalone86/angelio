@@ -288,7 +288,7 @@ function lineClip(text) {
 // Letter names ("B, A, G."): Mom's or Dad's own, recorded at angelio.org/admin/sounds, "Letter names" (saved as "name-b"). Six are
 // the same as a sound they recorded ("ay" is A). A run of letters is theirs only when one of them has every letter in it.
 const NAME_ALSO = { a: "ay", e: "ee", i: "eye", o: "oh", r: "ar", u: "yoo" };
-function nameClips(letters) {
+export function nameClips(letters) {
   const want = chosenVoice();
   for (const set of new Set([want, "f", "m"])) {
     if (set.startsWith("v-")) continue; // family friends record lines only

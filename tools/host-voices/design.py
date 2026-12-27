@@ -16,6 +16,10 @@ WHO = {
  "horse": ("A friendly cowboy, an easygoing man's voice, medium low and sunny, neutral accent.", "A cheerful, hearty man's voice, energetic, like a trail guide.", ["Use the map key. Tap the church!", "Go two North and one West to the library.", "North is up, and south is down."]),
  "giraffe": ("An elegant, gentle woman's voice, medium low, smooth and graceful.", "A curious, friendly woman's voice, clear and medium pitch, a little amused.", ["A right angle is a square corner.", "Is it bigger or smaller than a square corner?", "Opposite sides match."]),
  "beaver": ("A cheerful builder, a sturdy man's voice, medium pitch, busy and upbeat.", "A kindly older man's voice, a grandfather in his workshop, warm and patient.", ["First go across, then go up.", "Count the cubes in one layer.", "Three times two times two is twelve cubes."]),
+ # The main Angelio voice: home pages, the games and stickers, in place of Cloudflare's. The owner picks one.
+ "main-1": ("A warm young mother's voice, bright and smiling, medium pitch, like reading to her children.", "A warm young father's voice, friendly and smiling, medium low, like reading to his children.", ["Hi! Welcome to Angelio.", "Keep going with Short a and i!", "Pick a floor of the Bell Tower!", "Someone is knocking at the monastery gate!", "You sang the whole song! Here is your gold star."]),
+ "main-2": ("A gentle, joyful woman's voice, soft and clear, medium low, like a kind religious sister teaching.", "A gentle, joyful man's voice, calm and clear, like a kind young priest talking with children.", ["Hi! Welcome to Angelio.", "Keep going with Short a and i!", "Pick a floor of the Bell Tower!", "Someone is knocking at the monastery gate!", "You sang the whole song! Here is your gold star."]),
+ "main-3": ("A lively woman's voice, playful and full of wonder, clear and quick, like a favorite storyteller.", "A lively man's voice, playful and full of wonder, clear, like a favorite storyteller.", ["Hi! Welcome to Angelio.", "Keep going with Short a and i!", "Pick a floor of the Bell Tower!", "Someone is knocking at the monastery gate!", "You sang the whole song! Here is your gold star."]),
 }
 # Voices he already chose, for new animals (his rule: a voice may come back in another app, never twice in one app; no animal hosts two apps; men and women equal).
 # Animal: (voice A, voice B, lines). Within an app all of A and B are different, so any choice keeps the rule. Women: cat elephant sheep squirrel-a chick owl duck giraffe; men: the rest.
@@ -67,7 +71,7 @@ REUSE = {
 }
 ONLY = sys.argv[2].split(",") if len(sys.argv) > 2 else list(WHO)  # design.py <out folder> mouse,donkey: just these
 T = "Hello, friend! I am so happy you came to play with me today. Let's look at something fun together, and you can tell me what you see."
-MEN = {"lion-a": 150, "horse-b": 165, "eagle-b": 165, "duck-b": 175, "beaver-a": 165}  # these takes came out too high for a man: try more seeds until the middle pitch (Hz) is at or under this
+MEN = {"lion-a": 150, "horse-b": 165, "eagle-b": 165, "duck-b": 175, "beaver-a": 165, "main-1-a": 255, "main-2-a": 245, "main-3-a": 255, "main-3-b": 165}  # these takes came out too high for a man: try more seeds until the middle pitch (Hz) is at or under this
 def pitch(a, sr):
     import numpy as np
     o, n = [], sr // 25

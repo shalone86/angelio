@@ -143,8 +143,10 @@ test("offline, recorded lines and his models come from what the trip saved", asy
   await (await caches.open("angelio-voice")).put("/api/clip?set=f&id=line-abc&v=3", new Response("mom's voice"));
   await (await caches.open("angelio-data")).put("/api/art/vox?slug=ox&v=1", new Response("ox"));
   await (await caches.open("angelio-data")).put("/api/art", new Response('{"voxels":{}}'));
+  await (await caches.open("angelio-hosts-read")).put("/read/said/turtle/line-trip.m4a?v=1", new Response("the turtle"));
   online = false;
   try {
+    assert.equal(await (await workers.read.fetch("/read/said/turtle/line-trip.m4a?v=1")).text(), "the turtle");
     assert.equal(await (await workers.letters.fetch("/api/clip?set=f&id=line-abc&v=3")).text(), "mom's voice");
     assert.equal(await (await workers.candles.fetch("/api/art/vox?slug=ox&v=1")).text(), "ox");
     assert.equal(await (await workers.candles.fetch("/api/art/vox?slug=ox&v=2")).text(), "ox", "an older save of the same model");

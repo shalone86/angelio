@@ -44,7 +44,7 @@
   const octx = ov.getContext("2d");
   let VW = 1280, scale = 1;
   const fit = () => {
-    const w = box.clientWidth, h = Math.round(w * 9 / 16), dpr = Math.min(devicePixelRatio || 1, pace.tv && h ? Math.min(2, 720 / h) : 2);
+    const w = box.clientWidth, h = Math.round(w * 9 / 16), full = Math.min(devicePixelRatio || 1, 2), dpr = pace.tv && h ? Math.min(full, Math.max(pace.ratio(h), 720 / h)) : full;   // the words stay sharp
     renderer.setPixelRatio(pace.ratio(h)); renderer.setSize(w, h, false);
     ov.width = Math.round(w * dpr); ov.height = Math.round(h * dpr);
     stage.camera.aspect = w / h; stage.camera.updateProjectionMatrix();
