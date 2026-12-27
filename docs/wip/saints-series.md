@@ -25,8 +25,8 @@ The home row stays one long row in order. The Saints page has three sections, ea
 | Section | Groups | Party |
 |---|---|---|
 | Friends and Martyrs (12) | Friends of Jesus + Brave Martyrs | live: `workshop/courses/saints-3d/party`, `kits/party-saints.js` |
-| Teachers and Knights (12) | Teachers, Monks and Missionaries + Knights, Friars and Queens | after 6 more saints |
-| Saints of the Whole World (12) | 1600 to today | after all 12 |
+| Teachers and Knights (12) | Teachers, Monks and Missionaries + Knights, Friars and Queens | drafted Dec 26: `workshop/courses/saints-knights-3d/party`, `kits/party-knights.js`, song `crown-him-dance` |
+| Saints of the Whole World (13) | 1600 to today | drafted Dec 26: `workshop/courses/saints-world-3d/party`, `kits/party-world.js`, song `for-all-the-saints-calypso` |
 
 **The six more modern saints** (to make that section twelve: 6 men and 6 women, 6 West and 6 East). None has a figure yet. Facts of the first three are not checked yet.
 - Charles Lwanga (Uganda, layman) · Elizabeth Ann Seton (United States, wife, mother, then sister) · Gianna Molla (Italy, mother and doctor)
@@ -158,6 +158,12 @@ Under 5 minutes (aim for 4:30), with tap-alongs and "Let's remember". Voice for 
 **Review pages (private, waiting for his notes):** John Chrysostom https://claude.ai/artifact/HCoPjpUjgxNrbx3gfWrdSj · Dunstan https://claude.ai/artifact/VjNJPH845iVNtqBfaaf3H3 · Olga https://claude.ai/artifact/4e3CcyMpqyw7f3Fg4b2Xzn · The Friends and Martyrs Party https://claude.ai/artifact/FDPvr3PtN3LfqyQmPWUCE1. The party went live Dec 24 (862e9b74, Watch v182, hub v133). The three lessons are on main as drafts, not sent to the library.
 
 **Party songs (his preference, passed on by Kids Catechism 1, Dec 24):** every course party gets a new song, not one the lessons already use. Friends and Martyrs: `when-the-saints` (only used there). Teachers and Knights, and Saints of the Whole World: each needs its own new song. Taken: The Church's One Foundation (Early Church party).
+
+## The two last parties (drafted Dec 26, 2026, waiting for his notes)
+- Teachers and Knights: before the gates of heaven, twelve banners (one per lesson); 3 stars: the gates open, a crown comes down over each saint and all twelve fly to Jesus; horse, bear and farm animals walk by. Host Saint Martin. https://claude.ai/artifact/StJLCupMvZRDJW7z4iFVvm
+- Whole World: under a great tree of life with thirteen fruits (one per lesson); 3 stars: they light up one by one, a rainbow, doves, an elephant, a llama and more. Host Saint Josephine Bakhita. https://claude.ai/artifact/HGZWFPUMf4dmz481pML9J7
+- After a change: `node tools/party-files.mjs saints-teachers-and-knights saints-whole-world` with my Studio, then the pictures `party/<id>.jpg`. They go live with the push, not with "send".
+- "For All the Saints": the tune (Vaughan Williams, 1906) is public domain in the United States; in countries that count 70 years after death it is free from 2029.
 
 ## Notes on Carlo and Mariam (Dec 26)
 

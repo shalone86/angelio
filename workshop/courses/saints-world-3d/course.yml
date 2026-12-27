@@ -6,4 +6,6 @@ style: kids
 watch: saints-of-the-world
 watchOrder: number
 watchTitle: "Saints: Saints of the Whole World"
+# party/ belongs to a section of the Saints page (apps/watch/public/js/saints.js SECTIONS)
+partyFor: saints-whole-world
 emoji: "🌍"

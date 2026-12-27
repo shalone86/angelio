@@ -51,6 +51,8 @@ const SET_MODELS = {
   'world-party': ['lesson-wooden-church', 'lesson-round-hut', 'lesson-georgian-church', 'lesson-thomas-church', 'lesson-domed-church', 'lesson-rome-basilica', 'supper-strawberry-cake', 'supper-varenyky', 'supper-tacos', 'supper-braided-bread', 'supper-fruit-bowl', 'lesson-milk-jug'],
   'cathedral-party': ['supper-braided-bread', 'supper-fruit-bowl', 'supper-berry-pie', 'supper-varenyky', 'lesson-milk-jug', 'lesson-flower-vase', 'lesson-bread-basket'],
   'harbor-party': ['supper-braided-bread', 'supper-fruit-bowl', 'supper-berry-pie', 'supper-varenyky', 'lesson-milk-jug', 'lesson-flower-vase', 'lesson-loaves-fish', 'lesson-bread-basket'],
+  'knights-party': ['supper-braided-bread', 'supper-roast-chicken', 'supper-fruit-bowl', 'supper-berry-pie', 'lesson-soul-cakes', 'lesson-milk-jug', 'lesson-flower-vase', 'dish-citrus-spritzer', 'lesson-bread-basket'],
+  'nations-party': ['learn-elephant', 'supper-varenyky', 'supper-tacos', 'supper-braided-bread', 'supper-fruit-bowl', 'supper-spaghetti', 'lesson-soul-cakes', 'lesson-milk-jug', 'lesson-flower-vase', 'dish-citrus-spritzer', 'lesson-bread-basket'],
   'saints-party': ['supper-braided-bread', 'supper-fruit-bowl', 'supper-berry-pie', 'lesson-loaves-fish', 'lesson-soul-cakes', 'lesson-milk-jug', 'lesson-flower-vase', 'dish-citrus-spritzer', 'lesson-bread-basket'],
   'celebrate-party': ['town-house-corner', 'diorama-nativity-mary', 'diorama-nativity-joseph', 'diorama-nativity-baby-jesus', 'diorama-nativity-shepherd', 'diorama-nativity-wise-man'],
   'celebrate-party:christmas': ['garden-snowman', 'garden-present', 'lesson-king-cake', 'supper-berry-pie', 'supper-braided-bread', 'lesson-soul-cakes'],   // more, for a yard in one season

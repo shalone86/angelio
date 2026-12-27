@@ -6,4 +6,6 @@ style: kids
 watch: saints-knights-friars
 watchOrder: number
 watchTitle: "Saints: Knights, Friars and Queens"
+# party/ belongs to a section of the Saints page, two story groups together (apps/watch/public/js/saints.js SECTIONS)
+partyFor: saints-teachers-and-knights
 emoji: "🛡️"

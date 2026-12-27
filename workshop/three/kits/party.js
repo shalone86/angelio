@@ -161,5 +161,25 @@
       m.place = (i, x, y, z, ry = 0, s = 1, tip = 0) => m.setMatrixAt(i, M4.compose(PO.set(x, y, z), QU.setFromEuler(EU.set(tip, ry, tip * 0.7)), SC.setScalar(Math.max(0.0001, s)))); return m; };
     return { lib, glowAt, cloth, light, direct, frame, since, many, beat: () => beat, song: () => song, ringer: () => ringer };
   }
-  root.LessonCore.party = { plan, dance, dress, along };
+  // ───────── for the parties of the saints (party-knights.js, party-world.js) ─────────
+  /** A picture 30 by 30, drawn with boxes, rounds and lines; y goes up. `at(x, y)` gives its color, or undefined. */
+  const drawing = (draw) => { const m = new Map(), put = (x, y, c) => { x = Math.round(x); y = Math.round(y); if (x >= 0 && x < 30 && y >= 0 && y < 30) c ? m.set(x * 30 + y, c) : m.delete(x * 30 + y); };
+    draw({ put, B: (x0, y0, x1, y1, c) => { for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) put(x, y, typeof c === "function" ? c(x, y) : c); }, O: (cx, cy, rx, ry, c) => { for (let x = Math.floor(cx - rx); x <= cx + rx; x++) for (let y = Math.floor(cy - ry); y <= cy + ry; y++) if (Math.hypot((x - cx) / rx, (y - cy) / ry) <= 1) put(x, y, typeof c === "function" ? c(x, y) : c); },
+      L: (x0, y0, x1, y1, w, c) => { const n = Math.ceil(Math.hypot(x1 - x0, y1 - y0) * 2); for (let i = 0; i <= n; i++) { const x = x0 + (x1 - x0) * i / n, y = y0 + (y1 - y0) * i / n; for (let a = 0; a < w; a++) for (let b = 0; b < w; b++) put(x + a - (w - 1) / 2, y + b - (w - 1) / 2, c); } } });
+    return (x, y) => m.get(x * 30 + y); };
+  /** A big animal that walks, from a model all in one piece: `cells` [x, y, z, color] (y up, nose at +z). Its four feet are found on the ground; `trunk`: the first thing on the ground is no foot. */
+  const walker = (THREE, cells, U, { hip = 6, trunk = false } = {}) => {
+    const lo = Math.min(...cells.map((c) => c[1])), xs = cells.map((c) => c[0]), X0 = (Math.min(...xs) + Math.max(...xs)) / 2, zs = cells.map((c) => c[2]), Z0 = (Math.min(...zs) + Math.max(...zs)) / 2, ground = [...new Set(cells.filter((c) => c[1] < lo + 2).map((c) => c[2]))].sort((a, b) => b - a), runs = [];
+    for (const z of ground) { const r = runs.at(-1); if (r && r[0] - z <= 1) r[0] = z; else runs.push([z, z]); } if (trunk) runs.shift();
+    const front = runs[0] || [0, 0], back = runs.at(-1) || [0, 0], L = Array.from({ length: 5 }, () => fineLayer(U)), mid = [front, back].map(([a, b]) => (a + b) / 2);
+    for (const [x, y, z, c] of cells) { const Y = y - lo, q = Y < hip ? [front, back].findIndex(([a, b]) => z >= a - 1 && z <= b + 1) : -1, i = q < 0 ? 0 : 1 + q * 2 + (x > X0 ? 1 : 0); L[i].set(Math.round(x - X0), q < 0 ? Y : Y - hip, Math.round(z - (q < 0 ? Z0 : mid[q])), c); if (q >= 0 && Y === hip - 1) L[0].set(Math.round(x - X0), Y, Math.round(z - Z0), c); }
+    const g = new THREE.Group(), body = new THREE.Group(), [m, ...legs] = L.map((l) => l.mesh(THREE)); body.add(m); legs.forEach((p, i) => { p.position.set(0, hip * U, (mid[i >> 1] - Z0) * U); body.add(p); }); g.add(body);
+    return { g, walk(ph) { const w = Math.sin(ph) * 0.4; legs.forEach((p, i) => { p.rotation.x = i === 0 || i === 3 ? w : -w; }); body.position.y = Math.abs(Math.cos(ph)) * 0.025; body.rotation.z = Math.sin(ph) * 0.012; } };
+  };
+  const cellsOf = (vox) => [...vox.m.values()], modelCells = (m) => { const b = unpack(m.data), [sx, sy] = m.size, out = []; for (let i = 0; i + 3 < b.length; i += 4) out.push([b[i] - (sx >> 1), b[i + 2], sy - 1 - b[i + 1] - (sy >> 1), m.pal[b[i + 3]]]); return out; };
+  /** All the animals walk by, one behind the other, from left to right: [{ g, gap: meters behind the first, z, walk, hop, two, tail }]. Call it every frame with `beats` since it began (-1: not on). */
+  const parade = (scene, list, { speed = 0.56, from = -9, to = 9.4 } = {}) => { for (const p of list) { p.g.userData.ignoreBounds = true; p.g.visible = false; scene.add(p.g); }
+    return (x, idle) => { for (const p of list) { const X = from + (x * speed - p.gap); p.g.visible = x >= 0 && X > from && X < to; if (!p.g.visible) continue; const hop = p.hop ? mod(x * speed / 0.42, 1) : 0; p.g.position.set(X, p.hop ? Math.sin(hop * Math.PI) * 0.13 : 0, p.z); p.g.rotation.set(0, Math.PI / 2, p.two ? Math.sin(x * Math.PI) * 0.06 : 0); if (!p.hop) p.walk?.(x * Math.PI); if (p.tail) p.tail.rotation.x = -0.15 + Math.sin(idle * 4 + p.gap) * 0.2; } }; };
+  const small = (THREE, is, size, gap, z) => { const a = root.LessonCore.animal?.(THREE, is, { size }); return a && { g: a.group, gap, z, walk: a.walk, tail: a.parts?.tail, hop: /rabbit/.test(is), two: /duck|goose|chicken/.test(is) }; };
+  root.LessonCore.party = { plan, dance, dress, along, drawing, walker, cellsOf, modelCells, parade, small };
 })(typeof window !== "undefined" ? window : globalThis);

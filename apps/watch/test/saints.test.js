@@ -54,6 +54,6 @@ test("the Friends and Martyrs party opens after the lessons of both groups", () 
   const s = saintSection(full, "saints-friends-and-martyrs"), by = (...ids) => ({ watched: (id) => ids.includes(id) });
   assert.deepEqual(partyFor(s, by("john", "andrew")).left, ["lucy"]);
   assert.equal(partyFor(s, by("john", "andrew", "lucy")).open, true);
-  assert.equal(partyFor(saintSection(full, "saints-teachers-monks"), by("brigid")), null, "no party made yet");
+  assert.equal(partyFor(saintSection(full, "saints-teachers-monks"), by("brigid")), null, "no party before the section has its twelve lessons");
   for (const id of Object.keys(PARTIES).filter((id) => id.startsWith("saints-"))) assert.ok(SECTIONS.some((x) => x.id === id), id);
 });
