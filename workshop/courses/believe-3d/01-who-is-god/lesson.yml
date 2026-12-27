@@ -11,8 +11,7 @@ excerpt: >-
 kits: [believe]
 kicker: What We Believe · Lesson 1
 voice:
-  speaker: "qwen:storyteller"       # the same dad as the rest of the course (was Aura Arcas; Dec 26)
-  speed: 0.9
+  speaker: "qwen:own-b"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
 music:
   song: holy-god
   volume: 0.08
@@ -27,7 +26,7 @@ stage:
   mouths: true                # small block mouths (his yes, Dec 26)
   set: classroom
   cast:
-    dad: { body: man-beard, figure: man-beard-idle, mark: host, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
+    dad: { body: man-beard, figure: host-dad-idle, mark: host, look: { hair: "#0e0c0d", eyes: "#120d0b", skin: "#94694e" } }
     kid: { body: child, figure: child-idle, mark: kid, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#e8574a", shoes: "#3a2a20" } }
     s1:  { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c68c5a", dress: "#f0b632", shoes: "#5a3a1e" } }
     s2:  { body: child, figure: child-idle, mark: class-b, hidden: true, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a48", shoes: "#3a2a20" } }

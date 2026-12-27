@@ -65,8 +65,9 @@ for n, sents in enumerate(json.load(sys.stdin)):              # (his Take 1 goes
         a = np.concatenate([np.array(r.audio).reshape(-1) for r in res]).astype(np.float32); sr = res[0].sample_rate; p = pitch(a, sr); c = cuts(a, sr, say)
         if c is None: continue
         if len(say) > len(sents): a = a[:int(c.pop() * sr)]
+        # (under 0.056 s a letter it had skipped words: "God made the and the earth")
         last = a[int(c[-1] * sr) if c else 0:]; cut = max(ending(last, sr, sents[-1]), -99 if chopped(last, sr, sents[-1]) is None else -10); pace = len(a) / sr / max(1, len(" ".join(sents)))
-        far = (abs(12 * np.log2(p[0] / REAL[0])) + 0.4 * abs(p[1] - REAL[1]) if p else 9) + (4 + max(0, cut - CUT) * 0.2 if cut > CUT else 0) + (6 if not 0.045 < pace < 0.11 else 0)
+        far = (abs(12 * np.log2(p[0] / REAL[0])) + 0.4 * abs(p[1] - REAL[1]) if p else 9) + (4 + max(0, cut - CUT) * 0.2 if cut > CUT else 0) + (6 if not 0.056 < pace < 0.11 else 0)
         if best is None or far < best[0]: best = (far, a, c, sr, p)
     if best is None: print(f"  passage {n + 1}: NO GOOD TAKE: {sents}", flush=True); continue
     far, a, c, sr, p = best; end, k = np.nonzero(np.abs(a) > 0.002)[0][-1] + 1, int(sr * 0.05); a = a.copy(); a[end - k:end] *= np.cos(np.linspace(0, np.pi / 2, k)) ** 2

@@ -1,2341 +1,2341 @@
 {
- "speaker": "qwen:storyteller",
+ "speaker": "qwen:own-b",
  "lines": {
   "lead-1": {
    "text": "Who made the sun, the stars, the puppies, and you? The Bible begins with the answer, and the Catechism starts there too.",
-   "key": "qwen:storyteller|0.9|Who made the sun, the stars, the puppies, and you? The Bible begins with the answer, and the Catechism starts there too.",
+   "key": "qwen:own-b|1.0|Who made the sun, the stars, the puppies, and you? The Bible begins with the answer, and the Catechism starts there too.",
    "words": [
     [
-     0.382,
-     0.613,
+     0.244,
+     0.415,
      "Who"
     ],
     [
-     0.628,
-     1.038,
+     0.426,
+     0.728,
      "made"
     ],
     [
-     1.064,
-     1.295,
+     0.747,
+     0.917,
      "the"
     ],
     [
-     1.31,
-     1.631,
+     0.928,
+     1.164,
      "sun,"
     ],
     [
-     1.651,
-     1.883,
+     1.463,
+     1.677,
      "the"
     ],
     [
-     1.898,
-     2.396,
+     1.691,
+     2.151,
      "stars,"
     ],
     [
-     2.428,
-     2.66,
+     2.466,
+     2.641,
      "the"
     ],
     [
-     2.675,
-     3.173,
+     2.652,
+     3.027,
      "puppies,"
     ],
     [
-     3.205,
-     3.526,
+     3.214,
+     3.432,
      "and"
     ],
     [
-     3.546,
-     3.778,
+     3.446,
+     3.603,
      "you?"
     ],
     [
-     5.073,
-     5.24,
+     4.273,
+     4.426,
      "The"
     ],
     [
-     5.251,
-     5.675,
+     4.436,
+     4.824,
      "Bible"
     ],
     [
-     5.702,
-     6.127,
+     4.849,
+     5.237,
      "begins"
     ],
     [
-     6.154,
-     6.385,
+     5.262,
+     5.473,
      "with"
     ],
     [
-     6.4,
-     6.567,
+     5.487,
+     5.64,
      "the"
     ],
     [
-     6.578,
-     6.873,
+     5.649,
+     5.92,
      "answer,"
     ],
     [
-     7.531,
-     7.745,
+     6.062,
+     6.254,
      "and"
     ],
     [
-     7.758,
-     7.913,
+     6.267,
+     6.406,
      "the"
     ],
     [
-     7.923,
-     8.552,
+     6.415,
+     6.982,
      "Catechism"
     ],
     [
-     8.593,
-     8.985,
+     7.019,
+     7.372,
      "starts"
     ],
     [
-     9.01,
-     9.224,
+     7.395,
+     7.587,
      "there"
     ],
     [
-     9.237,
-     9.392,
+     7.6,
+     7.739,
      "too."
     ]
    ],
-   "dur": 9.657
+   "dur": 8.23
   },
   "quote-1": {
    "text": "In the beginning God created the heavens and the earth.",
-   "key": "qwen:storyteller|0.81|In the beginning God created the heavens and the earth.",
+   "key": "qwen:own-b|0.9|In the beginning God created the heavens and the earth.",
    "words": [
     [
-     0.889,
-     1.046,
+     0.264,
+     0.418,
      "In"
     ],
     [
-     1.056,
-     1.213,
+     0.428,
+     0.582,
      "the"
     ],
     [
-     1.223,
-     1.683,
+     0.592,
+     1.042,
      "beginning"
     ],
     [
-     1.712,
-     1.93,
+     1.071,
+     1.284,
      "God"
     ],
     [
-     1.944,
-     2.464,
+     1.297,
+     1.806,
      "created"
     ],
     [
-     2.497,
-     2.654,
+     1.839,
+     1.993,
      "the"
     ],
     [
-     2.664,
-     3.064,
+     2.003,
+     2.393,
      "heavens"
     ],
     [
-     3.089,
-     3.307,
+     2.418,
+     2.631,
      "and"
     ],
     [
-     3.321,
-     3.478,
+     2.645,
+     2.799,
      "the"
     ],
     [
-     3.488,
-     3.645,
+     2.809,
+     2.963,
      "earth."
     ]
    ],
-   "dur": 3.963
+   "dur": 3.232
   },
   "explain-1": {
    "text": "Before anything else existed, there was God. He made the sky, the sea, the animals, the plants, and people too. Nothing made itself. Everything we can see, and even things we can't see, like angels, comes from God.",
-   "key": "qwen:storyteller|0.9|Before anything else existed, there was God. He made the sky, the sea, the animals, the plants, and people too. Nothing made itself. Everything we can see, and even things we can't see, like angels, comes from God.",
+   "key": "qwen:own-b|1.0|Before anything else existed, there was God. He made the sky, the sea, the animals, the plants, and people too. Nothing made itself. Everything we can see, and even things we can't see, like angels, comes from God.",
    "words": [
     [
-     0.851,
-     1.174,
+     0.312,
+     0.742,
      "Before"
     ],
     [
-     1.194,
-     1.574,
+     0.769,
+     1.275,
      "anything"
     ],
     [
-     1.598,
-     1.806,
+     1.307,
+     1.583,
      "else"
     ],
     [
-     1.819,
-     2.314,
+     1.601,
+     2.26,
      "existed,"
     ],
     [
-     2.936,
-     3.149,
+     2.586,
+     2.784,
      "there"
     ],
     [
-     3.162,
-     3.375,
+     2.797,
+     2.996,
      "was"
     ],
     [
-     3.388,
-     3.601,
+     3.009,
+     3.207,
      "God."
     ],
     [
-     4.53,
-     4.714,
+     3.899,
+     4.064,
      "He"
     ],
     [
-     4.726,
-     5.052,
+     4.074,
+     4.365,
      "made"
     ],
     [
-     5.072,
-     5.256,
+     4.384,
+     4.549,
      "the"
     ],
     [
-     5.268,
-     5.594,
+     4.559,
+     4.85,
      "sky,"
     ],
     [
-     5.957,
-     6.256,
+     5.054,
+     5.317,
      "the"
     ],
     [
-     6.275,
-     6.574,
+     5.334,
+     5.597,
      "sea,"
     ],
     [
-     6.914,
-     7.089,
+     5.994,
+     6.166,
      "the"
     ],
     [
-     7.101,
-     7.612,
+     6.177,
+     6.681,
      "animals,"
     ],
     [
-     7.943,
-     8.117,
+     6.899,
+     7.073,
      "the"
     ],
     [
-     8.128,
-     8.57,
+     7.084,
+     7.524,
      "plants,"
     ],
     [
-     8.888,
-     9.125,
+     7.718,
+     7.949,
      "and"
     ],
     [
-     9.14,
-     9.508,
+     7.964,
+     8.323,
      "people"
     ],
     [
-     9.532,
-     9.702,
+     8.346,
+     8.513,
      "too."
     ],
     [
-     10.454,
-     10.813,
+     9.044,
+     9.352,
      "Nothing"
     ],
     [
-     10.836,
-     11.131,
+     9.372,
+     9.625,
      "made"
     ],
     [
-     11.149,
-     11.572,
+     9.641,
+     10.005,
      "itself."
     ],
     [
-     12.441,
-     12.962,
+     10.755,
+     11.301,
      "Everything"
     ],
     [
-     12.995,
-     13.173,
+     11.336,
+     11.523,
      "we"
     ],
     [
-     13.185,
-     13.431,
+     11.535,
+     11.794,
      "can"
     ],
     [
-     13.447,
-     13.625,
+     11.81,
+     11.997,
      "see,"
     ],
     [
-     14.107,
-     14.331,
+     12.009,
+     12.268,
      "and"
     ],
     [
-     14.346,
-     14.632,
+     12.284,
+     12.615,
      "even"
     ],
     [
-     14.65,
-     14.936,
+     12.636,
+     12.967,
      "things"
     ],
     [
-     14.955,
-     15.116,
+     12.988,
+     13.175,
      "we"
     ],
     [
-     15.127,
-     15.413,
+     13.187,
+     13.517,
      "can't"
     ],
     [
-     15.431,
-     15.593,
+     13.538,
+     13.725,
      "see,"
     ],
     [
-     16.11,
-     16.382,
+     13.737,
+     14.068,
      "like"
     ],
     [
-     16.4,
-     16.909,
+     14.089,
+     14.707,
      "angels,"
     ],
     [
-     17.383,
-     17.67,
+     14.746,
+     15.077,
      "comes"
     ],
     [
-     17.688,
-     17.975,
+     15.098,
+     15.429,
      "from"
     ],
     [
-     17.993,
-     18.218,
+     15.45,
+     15.709,
      "God."
     ]
    ],
-   "dur": 18.594
+   "dur": 15.98
+  },
+  "tap-world": {
+   "text": "God made the whole world! Tap the world.",
+   "key": "qwen:own-b|1.0|God made the whole world! Tap the world.",
+   "words": [
+    [
+     0.261,
+     0.511,
+     "God"
+    ],
+    [
+     0.527,
+     0.847,
+     "made"
+    ],
+    [
+     0.868,
+     1.048,
+     "the"
+    ],
+    [
+     1.06,
+     1.38,
+     "whole"
+    ],
+    [
+     1.4,
+     1.72,
+     "world!"
+    ],
+    [
+     2.382,
+     2.663,
+     "Tap"
+    ],
+    [
+     2.681,
+     2.884,
+     "the"
+    ],
+    [
+     2.897,
+     3.256,
+     "world."
+    ]
+   ],
+   "dur": 3.56
   },
   "tap-world-recap": {
    "text": "True or false? God made the heavens and the earth.",
-   "key": "qwen:storyteller|0.9|True or false? God made the heavens and the earth.",
+   "key": "qwen:own-b|1.0|True or false? God made the heavens and the earth.",
    "words": [
     [
-     0.302,
-     0.561,
+     0.25,
+     0.488,
      "True"
     ],
     [
-     0.578,
-     0.765,
+     0.504,
+     0.676,
      "or"
     ],
     [
-     0.777,
-     1.108,
+     0.687,
+     0.992,
      "false?"
     ],
     [
-     1.753,
-     1.946,
+     1.391,
+     1.6,
      "God"
     ],
     [
-     1.959,
-     2.206,
+     1.614,
+     1.881,
      "made"
     ],
     [
-     2.222,
-     2.361,
+     1.899,
+     2.05,
      "the"
     ],
     [
-     2.37,
-     2.725,
+     2.059,
+     2.443,
      "heavens"
     ],
     [
-     2.747,
-     2.941,
+     2.468,
+     2.677,
      "and"
     ],
     [
-     2.953,
-     3.093,
+     2.691,
+     2.842,
      "the"
     ],
     [
-     3.101,
-     3.241,
+     2.852,
+     3.003,
      "earth."
     ]
    ],
-   "dur": 3.612
+   "dur": 3.16
   },
   "lead-2": {
    "text": "When you draw something you love, you look at it and smile. An Eastern Catholic catechism says God is like that.",
-   "key": "qwen:storyteller|0.9|When you draw something you love, you look at it and smile. An Eastern Catholic catechism says God is like that.",
+   "key": "qwen:own-b|1.0|When you draw something you love, you look at it and smile. An Eastern Catholic catechism says God is like that.",
    "words": [
     [
-     0.73,
-     0.971,
+     0.212,
+     0.447,
      "When"
     ],
     [
-     0.986,
-     1.16,
+     0.462,
+     0.632,
      "you"
     ],
     [
-     1.171,
-     1.412,
+     0.643,
+     0.879,
      "draw"
     ],
     [
-     1.427,
-     1.869,
+     0.894,
+     1.325,
      "something"
     ],
     [
-     1.897,
-     2.071,
+     1.352,
+     1.522,
      "you"
     ],
     [
-     2.082,
-     2.323,
+     1.533,
+     1.768,
      "love,"
     ],
     [
-     2.712,
-     2.867,
+     2.26,
+     2.441,
      "you"
     ],
     [
-     2.877,
-     3.092,
+     2.453,
+     2.704,
      "look"
     ],
     [
-     3.106,
-     3.261,
+     2.72,
+     2.902,
      "at"
     ],
     [
-     3.271,
-     3.427,
+     2.913,
+     3.095,
      "it"
     ],
     [
-     3.437,
-     3.652,
+     3.107,
+     3.358,
      "and"
     ],
     [
-     3.666,
-     4.0,
+     3.374,
+     3.765,
      "smile."
     ],
     [
-     4.72,
-     4.875,
+     4.159,
+     4.342,
      "An"
     ],
     [
-     4.885,
-     5.219,
+     4.353,
+     4.747,
      "Eastern"
     ],
     [
-     5.24,
-     5.634,
+     4.772,
+     5.236,
      "Catholic"
     ],
     [
-     5.659,
-     6.291,
+     5.266,
+     6.011,
      "catechism"
     ],
     [
-     6.331,
-     6.546,
+     6.058,
+     6.311,
      "says"
     ],
     [
-     6.559,
-     6.774,
+     6.328,
+     6.581,
      "God"
     ],
     [
-     6.788,
-     6.943,
+     6.597,
+     6.78,
      "is"
     ],
     [
-     6.953,
-     7.227,
+     6.791,
+     7.115,
      "like"
     ],
     [
-     7.244,
-     7.459,
+     7.135,
+     7.388,
      "that."
     ]
    ],
-   "dur": 7.79
+   "dur": 7.56
   },
   "quote-2": {
    "text": "Like an artist, God creates a masterpiece; he examines his creation with attention, and he delights in it.",
-   "key": "qwen:storyteller|0.81|Like an artist, God creates a masterpiece; he examines his creation with attention, and he delights in it.",
+   "key": "qwen:own-b|0.9|Like an artist, God creates a masterpiece; he examines his creation with attention, and he delights in it.",
    "words": [
     [
-     0.653,
-     0.939,
+     0.274,
+     0.591,
      "Like"
     ],
     [
-     0.958,
-     1.12,
+     0.611,
+     0.79,
      "an"
     ],
     [
-     1.13,
-     1.541,
+     0.802,
+     1.257,
      "artist,"
     ],
     [
-     2.086,
-     2.372,
+     1.879,
+     2.176,
      "God"
     ],
     [
-     2.39,
-     2.994,
+     2.195,
+     2.823,
      "creates"
     ],
     [
-     3.032,
-     3.238,
+     2.863,
+     3.078,
      "a"
     ],
     [
-     3.252,
-     3.934,
+     3.092,
+     3.803,
      "masterpiece;"
     ],
     [
-     4.564,
-     4.719,
+     3.983,
+     4.14,
      "he"
     ],
     [
-     4.729,
-     5.241,
+     4.15,
+     4.671,
      "examines"
     ],
     [
-     5.273,
-     5.488,
+     4.704,
+     4.922,
      "his"
     ],
     [
-     5.501,
-     6.013,
+     4.936,
+     5.456,
      "creation"
     ],
     [
-     6.046,
-     6.26,
+     5.489,
+     5.707,
      "with"
     ],
     [
-     6.273,
-     6.726,
+     5.721,
+     6.181,
      "attention,"
     ],
     [
-     7.156,
-     7.316,
+     6.479,
+     6.688,
      "and"
     ],
     [
-     7.327,
-     7.443,
+     6.701,
+     6.853,
      "he"
     ],
     [
-     7.45,
-     7.79,
+     6.862,
+     7.304,
      "delights"
     ],
     [
-     7.811,
-     7.927,
+     7.333,
+     7.484,
      "in"
     ],
     [
-     7.935,
-     8.051,
+     7.493,
+     7.645,
      "it."
     ]
    ],
-   "dur": 8.309
+   "dur": 7.943
   },
   "explain-2": {
    "text": "In the Bible, after each day of creation, God saw that it was good. He's happy with what he made, and that includes you!",
-   "key": "qwen:storyteller|0.9|In the Bible, after each day of creation, God saw that it was good. He's happy with what he made, and that includes you!",
+   "key": "qwen:own-b|1.0|In the Bible, after each day of creation, God saw that it was good. He's happy with what he made, and that includes you!",
    "words": [
     [
-     0.821,
-     1.033,
+     0.297,
+     0.439,
      "In"
     ],
     [
-     1.047,
-     1.259,
+     0.448,
+     0.591,
      "the"
     ],
     [
-     1.272,
-     1.811,
+     0.6,
+     0.961,
      "Bible,"
     ],
     [
-     1.954,
-     2.203,
+     1.092,
+     1.373,
      "after"
     ],
     [
-     2.219,
-     2.414,
+     1.391,
+     1.611,
      "each"
     ],
     [
-     2.427,
-     2.622,
+     1.625,
+     1.846,
      "day"
     ],
     [
-     2.635,
-     2.776,
+     1.86,
+     2.019,
      "of"
     ],
     [
-     2.785,
-     3.251,
+     2.029,
+     2.555,
      "creation,"
     ],
     [
-     3.778,
-     4.029,
+     2.946,
+     3.246,
      "God"
     ],
     [
-     4.045,
-     4.226,
+     3.265,
+     3.482,
      "saw"
     ],
     [
-     4.238,
-     4.488,
+     3.495,
+     3.795,
      "that"
     ],
     [
-     4.504,
-     4.686,
+     3.814,
+     4.031,
      "it"
     ],
     [
-     4.697,
-     4.948,
+     4.045,
+     4.344,
      "was"
     ],
     [
-     4.964,
-     5.215,
+     4.364,
+     4.663,
      "good."
     ],
     [
-     6.229,
-     6.427,
+     5.252,
+     5.515,
      "He's"
     ],
     [
-     6.44,
-     6.693,
+     5.532,
+     5.868,
      "happy"
     ],
     [
-     6.709,
-     6.907,
+     5.889,
+     6.152,
      "with"
     ],
     [
-     6.919,
-     7.117,
+     6.169,
+     6.432,
      "what"
     ],
     [
-     7.13,
-     7.273,
+     6.448,
+     6.638,
      "he"
     ],
     [
-     7.282,
-     7.535,
+     6.65,
+     6.986,
      "made,"
     ],
     [
-     7.975,
-     8.19,
+     7.008,
+     7.27,
      "and"
     ],
     [
-     8.204,
-     8.419,
+     7.287,
+     7.55,
      "that"
     ],
     [
-     8.433,
-     8.887,
+     7.567,
+     8.122,
      "includes"
     ],
     [
-     8.916,
-     9.071,
+     8.157,
+     8.347,
      "you!"
     ]
    ],
-   "dur": 9.301
+   "dur": 8.75
   },
   "masterpiece": {
    "text": "Like an artist, God creates a what? A mess, a masterpiece, or a mistake?",
-   "key": "qwen:storyteller|0.9|Like an artist, God creates a what? A mess, a masterpiece, or a mistake?",
+   "key": "qwen:own-b|1.0|Like an artist, God creates a what? A mess, a masterpiece, or a mistake?",
    "words": [
     [
-     1.039,
-     1.34,
+     0.308,
+     0.597,
      "Like"
     ],
     [
-     1.359,
-     1.529,
+     0.616,
+     0.78,
      "an"
     ],
     [
-     1.539,
-     1.97,
+     0.79,
+     1.205,
      "artist,"
     ],
     [
-     2.193,
-     2.407,
+     1.232,
+     1.458,
      "God"
     ],
     [
-     2.42,
-     2.871,
+     1.473,
+     1.951,
      "creates"
     ],
     [
-     2.9,
-     3.055,
+     1.981,
+     2.145,
      "a"
     ],
     [
-     3.064,
-     3.278,
+     2.155,
+     2.382,
      "what?"
     ],
     [
-     4.974,
-     5.229,
+     2.998,
+     3.204,
      "A"
     ],
     [
-     5.245,
-     5.598,
+     3.217,
+     3.501,
      "mess,"
     ],
     [
-     6.143,
-     6.342,
+     3.519,
+     3.724,
      "a"
     ],
     [
-     6.355,
-     7.013,
+     3.737,
+     4.416,
      "masterpiece,"
     ],
     [
-     7.492,
-     7.604,
+     4.46,
+     4.665,
      "or"
     ],
     [
-     7.611,
-     7.722,
+     4.678,
+     4.883,
      "a"
     ],
     [
-     7.73,
-     8.056,
+     4.896,
+     5.496,
      "mistake?"
     ]
    ],
-   "dur": 8.412
+   "dur": 5.64
   },
   "masterpiece-recap": {
    "text": "Like an artist, God creates a what? A mess, a masterpiece, or a mistake?",
-   "key": "qwen:storyteller|0.9|Like an artist, God creates a what? A mess, a masterpiece, or a mistake?",
+   "key": "qwen:own-b|1.0|Like an artist, God creates a what? A mess, a masterpiece, or a mistake?",
    "words": [
     [
-     1.039,
-     1.34,
+     0.308,
+     0.597,
      "Like"
     ],
     [
-     1.359,
-     1.529,
+     0.616,
+     0.78,
      "an"
     ],
     [
-     1.539,
-     1.97,
+     0.79,
+     1.205,
      "artist,"
     ],
     [
-     2.193,
-     2.407,
+     1.232,
+     1.458,
      "God"
     ],
     [
-     2.42,
-     2.871,
+     1.473,
+     1.951,
      "creates"
     ],
     [
-     2.9,
-     3.055,
+     1.981,
+     2.145,
      "a"
     ],
     [
-     3.064,
-     3.278,
+     2.155,
+     2.382,
      "what?"
     ],
     [
-     4.974,
-     5.229,
+     2.998,
+     3.204,
      "A"
     ],
     [
-     5.245,
-     5.598,
+     3.217,
+     3.501,
      "mess,"
     ],
     [
-     6.143,
-     6.342,
+     3.519,
+     3.724,
      "a"
     ],
     [
-     6.355,
-     7.013,
+     3.737,
+     4.416,
      "masterpiece,"
     ],
     [
-     7.492,
-     7.604,
+     4.46,
+     4.665,
      "or"
     ],
     [
-     7.611,
-     7.722,
+     4.678,
+     4.883,
      "a"
     ],
     [
-     7.73,
-     8.056,
+     4.896,
+     5.496,
      "mistake?"
     ]
    ],
-   "dur": 8.412
+   "dur": 5.64
   },
-  "quote-3": {
-   "text": "Creatures came into existence when the key of love opened his hand.",
-   "key": "qwen:storyteller|0.81|Creatures came into existence when the key of love opened his hand.",
+  "lead-3": {
+   "text": "A masterpiece! So why did God make the world? The Catechism gives a beautiful answer.",
+   "key": "qwen:own-b|1.0|A masterpiece! So why did God make the world? The Catechism gives a beautiful answer.",
    "words": [
     [
-     0.908,
-     1.405,
-     "Creatures"
+     0.266,
+     0.502,
+     "A"
     ],
     [
-     1.437,
-     1.738,
-     "came"
+     0.517,
+     1.296,
+     "masterpiece!"
     ],
     [
-     1.757,
-     2.059,
-     "into"
+     1.946,
+     2.153,
+     "So"
     ],
     [
-     2.078,
-     2.706,
-     "existence"
+     2.167,
+     2.374,
+     "why"
     ],
     [
-     2.747,
-     2.982,
-     "when"
+     2.387,
+     2.595,
+     "did"
     ],
     [
-     2.997,
-     3.168,
-     "the"
-    ],
-    [
-     3.178,
-     3.349,
-     "key"
-    ],
-    [
-     3.36,
-     3.53,
-     "of"
-    ],
-    [
-     3.541,
-     3.776,
-     "love"
-    ],
-    [
-     3.791,
-     4.224,
-     "opened"
-    ],
-    [
-     4.251,
-     4.487,
-     "his"
-    ],
-    [
-     4.502,
-     4.803,
-     "hand."
-    ]
-   ],
-   "dur": 5.148
-  },
-  "explain-3": {
-   "text": "God didn't need anything. He made the world because he loves! Love is like a key that opened God's hand, and out came the stars, the animals, and you. You are here because God loves you.",
-   "key": "qwen:storyteller|0.9|God didn't need anything. He made the world because he loves! Love is like a key that opened God's hand, and out came the stars, the animals, and you. You are here because God loves you.",
-   "words": [
-    [
-     0.817,
-     1.057,
+     2.608,
+     2.815,
      "God"
     ],
     [
-     1.072,
-     1.445,
-     "didn't"
+     2.828,
+     3.093,
+     "make"
     ],
     [
-     1.469,
-     1.708,
-     "need"
-    ],
-    [
-     1.724,
-     2.163,
-     "anything."
-    ],
-    [
-     3.426,
-     3.59,
-     "He"
-    ],
-    [
-     3.6,
-     3.889,
-     "made"
-    ],
-    [
-     3.908,
-     4.071,
+     3.11,
+     3.26,
      "the"
     ],
     [
-     4.081,
-     4.371,
+     3.269,
+     3.534,
+     "world?"
+    ],
+    [
+     4.183,
+     4.326,
+     "The"
+    ],
+    [
+     4.335,
+     4.917,
+     "Catechism"
+    ],
+    [
+     4.954,
+     5.207,
+     "gives"
+    ],
+    [
+     5.223,
+     5.366,
+     "a"
+    ],
+    [
+     5.375,
+     5.847,
+     "beautiful"
+    ],
+    [
+     5.877,
+     6.13,
+     "answer."
+    ]
+   ],
+   "dur": 6.57
+  },
+  "quote-3": {
+   "text": "Creatures came into existence when the key of love opened his hand.",
+   "key": "qwen:own-b|0.9|Creatures came into existence when the key of love opened his hand.",
+   "words": [
+    [
+     0.274,
+     0.802,
+     "Creatures"
+    ],
+    [
+     0.836,
+     1.156,
+     "came"
+    ],
+    [
+     1.177,
+     1.497,
+     "into"
+    ],
+    [
+     1.517,
+     2.185,
+     "existence"
+    ],
+    [
+     2.228,
+     2.478,
+     "when"
+    ],
+    [
+     2.494,
+     2.675,
+     "the"
+    ],
+    [
+     2.686,
+     2.867,
+     "key"
+    ],
+    [
+     2.879,
+     3.06,
+     "of"
+    ],
+    [
+     3.071,
+     3.322,
+     "love"
+    ],
+    [
+     3.338,
+     3.797,
+     "opened"
+    ],
+    [
+     3.826,
+     4.077,
+     "his"
+    ],
+    [
+     4.093,
+     4.413,
+     "hand."
+    ]
+   ],
+   "dur": 5.154
+  },
+  "explain-3": {
+   "text": "God didn't need anything. He made the world because he loves! Love is like a key that opened God's hand, and out came the stars, the animals, and you. You are here because God loves you.",
+   "key": "qwen:own-b|1.0|God didn't need anything. He made the world because he loves! Love is like a key that opened God's hand, and out came the stars, the animals, and you. You are here because God loves you.",
+   "words": [
+    [
+     0.25,
+     0.461,
+     "God"
+    ],
+    [
+     0.474,
+     0.803,
+     "didn't"
+    ],
+    [
+     0.824,
+     1.035,
+     "need"
+    ],
+    [
+     1.048,
+     1.436,
+     "anything."
+    ],
+    [
+     2.242,
+     2.391,
+     "He"
+    ],
+    [
+     2.4,
+     2.664,
+     "made"
+    ],
+    [
+     2.681,
+     2.83,
+     "the"
+    ],
+    [
+     2.84,
+     3.104,
      "world"
     ],
     [
-     4.389,
-     4.741,
+     3.121,
+     3.442,
      "because"
     ],
     [
-     4.763,
-     4.927,
+     3.463,
+     3.612,
      "he"
     ],
     [
-     4.937,
-     5.226,
+     3.621,
+     3.885,
      "loves!"
     ],
     [
-     6.333,
-     6.612,
+     4.595,
+     4.858,
      "Love"
     ],
     [
-     6.629,
-     6.831,
+     4.875,
+     5.064,
      "is"
     ],
     [
-     6.844,
-     7.2,
+     5.076,
+     5.412,
      "like"
+    ],
+    [
+     5.433,
+     5.623,
+     "a"
+    ],
+    [
+     5.635,
+     5.825,
+     "key"
+    ],
+    [
+     5.837,
+     6.1,
+     "that"
+    ],
+    [
+     6.116,
+     6.598,
+     "opened"
+    ],
+    [
+     6.629,
+     6.964,
+     "God's"
+    ],
+    [
+     6.986,
+     7.321,
+     "hand,"
+    ],
+    [
+     7.664,
+     7.896,
+     "and"
+    ],
+    [
+     7.911,
+     8.143,
+     "out"
+    ],
+    [
+     8.157,
+     8.453,
+     "came"
+    ],
+    [
+     8.472,
+     8.64,
+     "the"
+    ],
+    [
+     8.65,
+     9.011,
+     "stars,"
+    ],
+    [
+     9.355,
+     9.514,
+     "the"
+    ],
+    [
+     9.524,
+     9.989,
+     "animals,"
+    ],
+    [
+     10.126,
+     10.321,
+     "and"
+    ],
+    [
+     10.333,
+     10.474,
+     "you."
+    ],
+    [
+     11.293,
+     11.453,
+     "You"
+    ],
+    [
+     11.464,
+     11.624,
+     "are"
+    ],
+    [
+     11.634,
+     11.857,
+     "here"
+    ],
+    [
+     11.871,
+     12.216,
+     "because"
+    ],
+    [
+     12.239,
+     12.461,
+     "God"
+    ],
+    [
+     12.475,
+     12.759,
+     "loves"
+    ],
+    [
+     12.777,
+     12.938,
+     "you."
+    ]
+   ],
+   "dur": 13.23
+  },
+  "why-world": {
+   "text": "Why did God make the world? Because he was bored, because he needed help, or because he loves?",
+   "key": "qwen:own-b|1.0|Why did God make the world? Because he was bored, because he needed help, or because he loves?",
+   "words": [
+    [
+     0.189,
+     0.423,
+     "Why"
+    ],
+    [
+     0.438,
+     0.672,
+     "did"
+    ],
+    [
+     0.687,
+     0.922,
+     "God"
+    ],
+    [
+     0.937,
+     1.236,
+     "make"
+    ],
+    [
+     1.255,
+     1.424,
+     "the"
+    ],
+    [
+     1.435,
+     1.735,
+     "world?"
+    ],
+    [
+     2.545,
+     2.881,
+     "Because"
+    ],
+    [
+     2.902,
+     3.058,
+     "he"
+    ],
+    [
+     3.068,
+     3.284,
+     "was"
+    ],
+    [
+     3.298,
+     3.574,
+     "bored,"
+    ],
+    [
+     3.785,
+     4.175,
+     "because"
+    ],
+    [
+     4.2,
+     4.381,
+     "he"
+    ],
+    [
+     4.392,
+     4.782,
+     "needed"
+    ],
+    [
+     4.807,
+     5.128,
+     "help,"
+    ],
+    [
+     5.432,
+     5.644,
+     "or"
+    ],
+    [
+     5.657,
+     6.113,
+     "because"
+    ],
+    [
+     6.142,
+     6.354,
+     "he"
+    ],
+    [
+     6.367,
+     6.742,
+     "loves?"
+    ]
+   ],
+   "dur": 7.25
+  },
+  "why-world-recap": {
+   "text": "Why did God make the world? Because he was bored, because he needed help, or because he loves?",
+   "key": "qwen:own-b|1.0|Why did God make the world? Because he was bored, because he needed help, or because he loves?",
+   "words": [
+    [
+     0.189,
+     0.423,
+     "Why"
+    ],
+    [
+     0.438,
+     0.672,
+     "did"
+    ],
+    [
+     0.687,
+     0.922,
+     "God"
+    ],
+    [
+     0.937,
+     1.236,
+     "make"
+    ],
+    [
+     1.255,
+     1.424,
+     "the"
+    ],
+    [
+     1.435,
+     1.735,
+     "world?"
+    ],
+    [
+     2.545,
+     2.881,
+     "Because"
+    ],
+    [
+     2.902,
+     3.058,
+     "he"
+    ],
+    [
+     3.068,
+     3.284,
+     "was"
+    ],
+    [
+     3.298,
+     3.574,
+     "bored,"
+    ],
+    [
+     3.785,
+     4.175,
+     "because"
+    ],
+    [
+     4.2,
+     4.381,
+     "he"
+    ],
+    [
+     4.392,
+     4.782,
+     "needed"
+    ],
+    [
+     4.807,
+     5.128,
+     "help,"
+    ],
+    [
+     5.432,
+     5.644,
+     "or"
+    ],
+    [
+     5.657,
+     6.113,
+     "because"
+    ],
+    [
+     6.142,
+     6.354,
+     "he"
+    ],
+    [
+     6.367,
+     6.742,
+     "loves?"
+    ]
+   ],
+   "dur": 7.25
+  },
+  "lead-4": {
+   "text": "Because he loves! And God didn't make the world and then leave. The same catechism tells us.",
+   "key": "qwen:own-b|1.0|Because he loves! And God didn't make the world and then leave. The same catechism tells us.",
+   "words": [
+    [
+     0.295,
+     0.748,
+     "Because"
+    ],
+    [
+     0.777,
+     0.987,
+     "he"
+    ],
+    [
+     1.001,
+     1.373,
+     "loves!"
+    ],
+    [
+     1.805,
+     2.001,
+     "And"
+    ],
+    [
+     2.013,
+     2.209,
+     "God"
+    ],
+    [
+     2.221,
+     2.525,
+     "didn't"
+    ],
+    [
+     2.545,
+     2.794,
+     "make"
+    ],
+    [
+     2.81,
+     2.952,
+     "the"
+    ],
+    [
+     2.961,
+     3.21,
+     "world"
+    ],
+    [
+     3.226,
+     3.422,
+     "and"
+    ],
+    [
+     3.434,
+     3.63,
+     "then"
+    ],
+    [
+     3.642,
+     3.838,
+     "leave."
+    ],
+    [
+     4.505,
+     4.658,
+     "The"
+    ],
+    [
+     4.668,
+     4.94,
+     "same"
+    ],
+    [
+     4.957,
+     5.583,
+     "catechism"
+    ],
+    [
+     5.623,
+     5.895,
+     "tells"
+    ],
+    [
+     5.912,
+     6.066,
+     "us."
+    ]
+   ],
+   "dur": 6.17
+  },
+  "quote-4": {
+   "text": "God is the Creator. This means that God not only created the world, but that he is always present in his creation",
+   "key": "qwen:own-b|0.9|God is the Creator. This means that God not only created the world, but that he is always present in his creation",
+   "words": [
+    [
+     0.248,
+     0.535,
+     "God"
+    ],
+    [
+     0.554,
+     0.761,
+     "is"
+    ],
+    [
+     0.774,
+     0.982,
+     "the"
+    ],
+    [
+     0.995,
+     1.601,
+     "Creator."
+    ],
+    [
+     2.212,
+     2.456,
+     "This"
+    ],
+    [
+     2.471,
+     2.782,
+     "means"
+    ],
+    [
+     2.802,
+     3.046,
+     "that"
+    ],
+    [
+     3.062,
+     3.305,
+     "God"
+    ],
+    [
+     3.321,
+     3.565,
+     "not"
+    ],
+    [
+     3.58,
+     3.959,
+     "only"
+    ],
+    [
+     3.984,
+     4.566,
+     "created"
+    ],
+    [
+     4.603,
+     4.779,
+     "the"
+    ],
+    [
+     4.79,
+     5.102,
+     "world,"
+    ],
+    [
+     5.499,
+     5.755,
+     "but"
+    ],
+    [
+     5.772,
+     6.028,
+     "that"
+    ],
+    [
+     6.044,
+     6.229,
+     "he"
+    ],
+    [
+     6.241,
+     6.425,
+     "is"
+    ],
+    [
+     6.437,
+     6.906,
+     "always"
+    ],
+    [
+     6.936,
+     7.477,
+     "present"
+    ],
+    [
+     7.511,
+     7.696,
+     "in"
+    ],
+    [
+     7.708,
+     7.964,
+     "his"
+    ],
+    [
+     7.98,
+     8.591,
+     "creation"
+    ]
+   ],
+   "dur": 8.953
+  },
+  "explain-4": {
+   "text": "God is like a parent who never leaves the room. He's with you when you wake up, at school, and when you sleep. You can talk to him anytime. That's called prayer!",
+   "key": "qwen:own-b|1.0|God is like a parent who never leaves the room. He's with you when you wake up, at school, and when you sleep. You can talk to him anytime. That's called prayer!",
+   "words": [
+    [
+     0.323,
+     0.547,
+     "God"
+    ],
+    [
+     0.561,
+     0.723,
+     "is"
+    ],
+    [
+     0.733,
+     1.019,
+     "like"
+    ],
+    [
+     1.037,
+     1.199,
+     "a"
+    ],
+    [
+     1.209,
+     1.62,
+     "parent"
+    ],
+    [
+     1.646,
+     1.808,
+     "who"
+    ],
+    [
+     1.818,
+     2.104,
+     "never"
+    ],
+    [
+     2.122,
+     2.409,
+     "leaves"
+    ],
+    [
+     2.427,
+     2.589,
+     "the"
+    ],
+    [
+     2.599,
+     2.823,
+     "room."
+    ],
+    [
+     3.485,
+     3.717,
+     "He's"
+    ],
+    [
+     3.732,
+     3.963,
+     "with"
+    ],
+    [
+     3.978,
+     4.145,
+     "you"
+    ],
+    [
+     4.156,
+     4.388,
+     "when"
+    ],
+    [
+     4.402,
+     4.57,
+     "you"
+    ],
+    [
+     4.58,
+     4.876,
+     "wake"
+    ],
+    [
+     4.895,
+     5.063,
+     "up,"
+    ],
+    [
+     5.073,
+     5.241,
+     "at"
+    ],
+    [
+     5.251,
+     5.547,
+     "school,"
+    ],
+    [
+     5.566,
+     5.798,
+     "and"
+    ],
+    [
+     5.813,
+     6.044,
+     "when"
+    ],
+    [
+     6.059,
+     6.226,
+     "you"
+    ],
+    [
+     6.237,
+     6.533,
+     "sleep."
+    ],
+    [
+     7.066,
+     7.212,
+     "You"
     ],
     [
      7.222,
      7.424,
-     "a"
-    ],
-    [
-     7.436,
-     7.638,
-     "key"
-    ],
-    [
-     7.651,
-     7.929,
-     "that"
-    ],
-    [
-     7.947,
-     8.458,
-     "opened"
-    ],
-    [
-     8.49,
-     8.846,
-     "God's"
-    ],
-    [
-     8.869,
-     9.225,
-     "hand,"
-    ],
-    [
-     9.248,
-     9.527,
-     "and"
-    ],
-    [
-     9.544,
-     9.823,
-     "out"
-    ],
-    [
-     9.841,
-     10.197,
-     "came"
-    ],
-    [
-     10.22,
-     10.421,
-     "the"
-    ],
-    [
-     10.434,
-     10.867,
-     "stars,"
-    ],
-    [
-     10.895,
-     11.096,
-     "the"
-    ],
-    [
-     11.109,
-     11.697,
-     "animals,"
-    ],
-    [
-     11.735,
-     12.013,
-     "and"
-    ],
-    [
-     12.031,
-     12.232,
-     "you."
-    ],
-    [
-     13.182,
-     13.36,
-     "You"
-    ],
-    [
-     13.371,
-     13.549,
-     "are"
-    ],
-    [
-     13.561,
-     13.807,
-     "here"
-    ],
-    [
-     13.822,
-     14.206,
-     "because"
-    ],
-    [
-     14.23,
-     14.476,
-     "God"
-    ],
-    [
-     14.492,
-     14.807,
-     "loves"
-    ],
-    [
-     14.827,
-     15.004,
-     "you."
-    ]
-   ],
-   "dur": 15.306
-  },
-  "why-world": {
-   "text": "Why did God make the world? Because he was bored, because he needed help, or because he loves?",
-   "key": "qwen:storyteller|0.9|Why did God make the world? Because he was bored, because he needed help, or because he loves?",
-   "words": [
-    [
-     0.82,
-     1.032,
-     "Why"
-    ],
-    [
-     1.045,
-     1.257,
-     "did"
-    ],
-    [
-     1.271,
-     1.482,
-     "God"
-    ],
-    [
-     1.496,
-     1.766,
-     "make"
-    ],
-    [
-     1.783,
-     1.936,
-     "the"
-    ],
-    [
-     1.946,
-     2.216,
-     "world?"
-    ],
-    [
-     3.298,
-     3.636,
-     "Because"
-    ],
-    [
-     3.657,
-     3.814,
-     "he"
-    ],
-    [
-     3.824,
-     4.041,
-     "was"
-    ],
-    [
-     4.055,
-     4.333,
-     "bored,"
-    ],
-    [
-     4.845,
-     5.146,
-     "because"
-    ],
-    [
-     5.166,
-     5.306,
-     "he"
-    ],
-    [
-     5.315,
-     5.616,
-     "needed"
-    ],
-    [
-     5.635,
-     5.883,
-     "help,"
-    ],
-    [
-     6.457,
-     6.663,
-     "or"
-    ],
-    [
-     6.677,
-     7.12,
-     "because"
-    ],
-    [
-     7.149,
-     7.355,
-     "he"
-    ],
-    [
-     7.368,
-     7.732,
-     "loves?"
-    ]
-   ],
-   "dur": 7.968
-  },
-  "why-world-recap": {
-   "text": "Why did God make the world? Because he was bored, because he needed help, or because he loves?",
-   "key": "qwen:storyteller|0.9|Why did God make the world? Because he was bored, because he needed help, or because he loves?",
-   "words": [
-    [
-     0.82,
-     1.032,
-     "Why"
-    ],
-    [
-     1.045,
-     1.257,
-     "did"
-    ],
-    [
-     1.271,
-     1.482,
-     "God"
-    ],
-    [
-     1.496,
-     1.766,
-     "make"
-    ],
-    [
-     1.783,
-     1.936,
-     "the"
-    ],
-    [
-     1.946,
-     2.216,
-     "world?"
-    ],
-    [
-     3.298,
-     3.636,
-     "Because"
-    ],
-    [
-     3.657,
-     3.814,
-     "he"
-    ],
-    [
-     3.824,
-     4.041,
-     "was"
-    ],
-    [
-     4.055,
-     4.333,
-     "bored,"
-    ],
-    [
-     4.845,
-     5.146,
-     "because"
-    ],
-    [
-     5.166,
-     5.306,
-     "he"
-    ],
-    [
-     5.315,
-     5.616,
-     "needed"
-    ],
-    [
-     5.635,
-     5.883,
-     "help,"
-    ],
-    [
-     6.457,
-     6.663,
-     "or"
-    ],
-    [
-     6.677,
-     7.12,
-     "because"
-    ],
-    [
-     7.149,
-     7.355,
-     "he"
-    ],
-    [
-     7.368,
-     7.732,
-     "loves?"
-    ]
-   ],
-   "dur": 7.968
-  },
-  "lead-4": {
-   "text": "Because he loves! And God didn't make the world and then leave. The same catechism tells us.",
-   "key": "qwen:storyteller|0.9|Because he loves! And God didn't make the world and then leave. The same catechism tells us.",
-   "words": [
-    [
-     0.655,
-     1.067,
-     "Because"
-    ],
-    [
-     1.093,
-     1.284,
-     "he"
-    ],
-    [
-     1.296,
-     1.634,
-     "loves!"
-    ],
-    [
-     2.749,
-     2.94,
-     "And"
-    ],
-    [
-     2.952,
-     3.143,
-     "God"
-    ],
-    [
-     3.155,
-     3.452,
-     "didn't"
-    ],
-    [
-     3.471,
-     3.715,
-     "make"
-    ],
-    [
-     3.731,
-     3.868,
-     "the"
-    ],
-    [
-     3.877,
-     4.121,
-     "world"
-    ],
-    [
-     4.137,
-     4.328,
-     "and"
-    ],
-    [
-     4.34,
-     4.531,
-     "then"
-    ],
-    [
-     4.543,
-     4.734,
-     "leave."
-    ],
-    [
-     5.77,
-     5.932,
-     "The"
-    ],
-    [
-     5.942,
-     6.227,
-     "same"
-    ],
-    [
-     6.245,
-     6.903,
-     "catechism"
-    ],
-    [
-     6.945,
-     7.231,
-     "tells"
-    ],
-    [
-     7.249,
-     7.41,
-     "us."
-    ]
-   ],
-   "dur": 7.814
-  },
-  "quote-4": {
-   "text": "God is the Creator. This means that God not only created the world, but that he is always present in his creation",
-   "key": "qwen:storyteller|0.81|God is the Creator. This means that God not only created the world, but that he is always present in his creation",
-   "words": [
-    [
-     0.828,
-     1.065,
-     "God"
-    ],
-    [
-     1.08,
-     1.252,
-     "is"
-    ],
-    [
-     1.263,
-     1.434,
-     "the"
-    ],
-    [
-     1.445,
-     1.945,
-     "Creator."
-    ],
-    [
-     3.12,
-     3.363,
-     "This"
-    ],
-    [
-     3.379,
-     3.689,
-     "means"
-    ],
-    [
-     3.709,
-     3.952,
-     "that"
-    ],
-    [
-     3.968,
-     4.211,
-     "God"
-    ],
-    [
-     4.226,
-     4.469,
-     "not"
-    ],
-    [
-     4.485,
-     4.863,
-     "only"
-    ],
-    [
-     4.887,
-     5.468,
-     "created"
-    ],
-    [
-     5.505,
-     5.68,
-     "the"
-    ],
-    [
-     5.692,
-     6.002,
-     "world,"
-    ],
-    [
-     6.539,
-     6.765,
-     "but"
-    ],
-    [
-     6.78,
-     7.005,
-     "that"
-    ],
-    [
-     7.02,
-     7.183,
-     "he"
-    ],
-    [
-     7.193,
-     7.356,
-     "is"
-    ],
-    [
-     7.367,
-     7.781,
-     "always"
-    ],
-    [
-     7.807,
-     8.284,
-     "present"
-    ],
-    [
-     8.314,
-     8.477,
-     "in"
-    ],
-    [
-     8.487,
-     8.713,
-     "his"
-    ],
-    [
-     8.728,
-     9.267,
-     "creation"
-    ]
-   ],
-   "dur": 9.479
-  },
-  "explain-4": {
-   "text": "God is like a parent who never leaves the room. He's with you when you wake up, at school, and when you sleep. You can talk to him anytime. That's called prayer!",
-   "key": "qwen:storyteller|0.9|God is like a parent who never leaves the room. He's with you when you wake up, at school, and when you sleep. You can talk to him anytime. That's called prayer!",
-   "words": [
-    [
-     0.947,
-     1.177,
-     "God"
-    ],
-    [
-     1.192,
-     1.358,
-     "is"
-    ],
-    [
-     1.369,
-     1.663,
-     "like"
-    ],
-    [
-     1.682,
-     1.848,
-     "a"
-    ],
-    [
-     1.858,
-     2.28,
-     "parent"
-    ],
-    [
-     2.307,
-     2.474,
-     "who"
-    ],
-    [
-     2.484,
-     2.778,
-     "never"
-    ],
-    [
-     2.797,
-     3.091,
-     "leaves"
-    ],
-    [
-     3.11,
-     3.276,
-     "the"
-    ],
-    [
-     3.287,
-     3.517,
-     "room."
-    ],
-    [
-     5.057,
-     5.252,
-     "He's"
-    ],
-    [
-     5.264,
-     5.458,
-     "with"
-    ],
-    [
-     5.471,
-     5.611,
-     "you"
-    ],
-    [
-     5.62,
-     5.814,
-     "when"
-    ],
-    [
-     5.827,
-     5.967,
-     "you"
-    ],
-    [
-     5.976,
-     6.224,
-     "wake"
-    ],
-    [
-     6.24,
-     6.381,
-     "up,"
-    ],
-    [
-     6.679,
-     6.888,
-     "at"
-    ],
-    [
-     6.901,
-     7.27,
-     "school,"
-    ],
-    [
-     7.799,
-     7.969,
-     "and"
-    ],
-    [
-     7.98,
-     8.15,
-     "when"
-    ],
-    [
-     8.161,
-     8.283,
-     "you"
-    ],
-    [
-     8.291,
-     8.509,
-     "sleep."
-    ],
-    [
-     9.652,
-     9.804,
-     "You"
-    ],
-    [
-     9.814,
-     10.026,
      "can"
     ],
     [
-     10.039,
-     10.251,
+     7.437,
+     7.639,
      "talk"
     ],
     [
-     10.264,
-     10.417,
+     7.652,
+     7.798,
      "to"
     ],
     [
-     10.427,
-     10.639,
+     7.807,
+     8.01,
      "him"
     ],
     [
-     10.652,
-     11.099,
+     8.023,
+     8.45,
      "anytime."
     ],
     [
-     12.221,
-     12.572,
+     9.043,
+     9.419,
      "That's"
     ],
     [
-     12.595,
-     12.946,
+     9.443,
+     9.818,
      "called"
     ],
     [
-     12.969,
-     13.321,
+     9.842,
+     10.218,
      "prayer!"
     ]
    ],
-   "dur": 13.528
+   "dur": 10.46
   },
   "teach": {
    "text": "Now you're the teacher! Your class wants to know about God. Which sentence goes on the board? God is always with us, God made the world and then went away, or God only made the stars?",
-   "key": "qwen:storyteller|0.9|Now you're the teacher! Your class wants to know about God. Which sentence goes on the board? God is always with us, God made the world and then went away, or God only made the stars?",
+   "key": "qwen:own-b|1.0|Now you're the teacher! Your class wants to know about God. Which sentence goes on the board? God is always with us, God made the world and then went away, or God only made the stars?",
    "words": [
     [
-     0.614,
-     0.86,
+     0.228,
+     0.516,
      "Now"
     ],
     [
-     0.876,
-     1.122,
+     0.534,
+     0.822,
      "you're"
     ],
     [
-     1.138,
-     1.316,
+     0.84,
+     1.048,
      "the"
     ],
     [
-     1.328,
-     1.711,
+     1.061,
+     1.509,
      "teacher!"
     ],
     [
-     2.712,
-     2.915,
+     2.069,
+     2.289,
      "Your"
     ],
     [
-     2.928,
-     3.187,
+     2.303,
+     2.585,
      "class"
     ],
     [
-     3.204,
-     3.519,
+     2.603,
+     2.945,
      "wants"
     ],
     [
-     3.54,
-     3.686,
+     2.967,
+     3.126,
      "to"
     ],
     [
-     3.695,
-     3.898,
+     3.136,
+     3.356,
      "know"
     ],
     [
-     3.911,
-     4.227,
+     3.37,
+     3.713,
      "about"
     ],
     [
-     4.247,
-     4.45,
+     3.735,
+     3.955,
      "God."
     ],
     [
-     5.752,
-     6.002,
+     4.648,
+     4.948,
      "Which"
     ],
     [
-     6.018,
-     6.432,
+     4.967,
+     5.461,
      "sentence"
     ],
     [
-     6.458,
-     6.708,
+     5.493,
+     5.792,
      "goes"
     ],
     [
-     6.724,
-     6.866,
+     5.811,
+     5.981,
      "on"
     ],
     [
-     6.875,
-     7.016,
+     5.991,
+     6.161,
      "the"
     ],
     [
-     7.025,
-     7.276,
+     6.172,
+     6.471,
      "board?"
     ],
     [
-     8.38,
-     8.643,
+     7.227,
+     7.508,
      "God"
     ],
     [
-     8.659,
-     8.849,
+     7.526,
+     7.729,
      "is"
     ],
     [
-     8.862,
-     9.344,
+     7.742,
+     8.257,
      "always"
     ],
     [
-     9.375,
-     9.638,
+     8.29,
+     8.571,
      "with"
     ],
     [
-     9.654,
-     9.844,
+     8.589,
+     8.792,
      "us,"
     ],
     [
-     10.386,
-     10.6,
+     9.196,
+     9.444,
      "God"
     ],
     [
-     10.613,
-     10.886,
+     9.46,
+     9.777,
      "made"
     ],
     [
-     10.903,
-     11.057,
+     9.797,
+     9.977,
      "the"
     ],
     [
-     11.067,
-     11.34,
+     9.988,
+     10.305,
      "world"
     ],
     [
-     11.357,
-     11.571,
+     10.325,
+     10.573,
      "and"
     ],
     [
-     11.584,
-     11.798,
+     10.589,
+     10.837,
      "then"
     ],
     [
-     11.811,
-     12.084,
+     10.853,
+     11.17,
      "went"
     ],
     [
-     12.101,
-     12.374,
+     11.191,
+     11.508,
      "away,"
     ],
     [
-     12.805,
-     12.991,
+     11.84,
+     12.004,
      "or"
     ],
     [
-     13.003,
-     13.261,
+     12.014,
+     12.241,
      "God"
     ],
     [
-     13.277,
-     13.679,
+     12.255,
+     12.608,
      "only"
     ],
     [
-     13.704,
-     14.034,
+     12.631,
+     12.921,
      "made"
     ],
     [
-     14.055,
-     14.241,
+     12.939,
+     13.103,
      "the"
     ],
     [
-     14.253,
-     14.655,
+     13.113,
+     13.466,
      "stars?"
     ]
    ],
-   "dur": 14.861
+   "dur": 13.66
   },
   "teach-recap": {
    "text": "True or false? God made the world and then went away.",
-   "key": "qwen:storyteller|0.9|True or false? God made the world and then went away.",
+   "key": "qwen:own-b|1.0|True or false? God made the world and then went away.",
    "words": [
     [
-     0.302,
-     0.561,
+     0.224,
+     0.539,
      "True"
     ],
     [
-     0.578,
-     0.765,
+     0.559,
+     0.787,
      "or"
     ],
     [
-     0.777,
-     1.108,
+     0.801,
+     1.204,
      "false?"
     ],
     [
-     2.374,
-     2.579,
+     1.789,
+     2.01,
      "God"
     ],
     [
-     2.592,
-     2.853,
+     2.025,
+     2.307,
      "made"
     ],
     [
-     2.87,
-     3.018,
+     2.325,
+     2.485,
      "the"
     ],
     [
-     3.027,
-     3.289,
+     2.495,
+     2.778,
      "world"
     ],
     [
-     3.305,
-     3.51,
+     2.796,
+     3.017,
      "and"
     ],
     [
-     3.523,
-     3.728,
+     3.031,
+     3.252,
      "then"
     ],
     [
-     3.741,
-     4.002,
+     3.266,
+     3.548,
      "went"
     ],
     [
-     4.019,
-     4.281,
+     3.566,
+     3.849,
      "away."
     ]
    ],
-   "dur": 4.501
+   "dur": 4.04
   },
   "taught": {
    "text": "Your class learned it! God is always with us. You're a great teacher.",
-   "key": "qwen:storyteller|0.9|Your class learned it! God is always with us. You're a great teacher.",
+   "key": "qwen:own-b|1.0|Your class learned it! God is always with us. You're a great teacher.",
    "words": [
     [
-     0.682,
-     0.879,
+     0.361,
+     0.596,
      "Your"
     ],
     [
-     0.892,
-     1.144,
+     0.611,
+     0.911,
      "class"
     ],
     [
-     1.16,
-     1.411,
+     0.93,
+     1.23,
      "learned"
     ],
     [
-     1.427,
-     1.57,
+     1.249,
+     1.418,
      "it!"
     ],
     [
-     2.794,
-     3.044,
+     1.976,
+     2.197,
      "God"
     ],
     [
-     3.06,
-     3.242,
+     2.211,
+     2.371,
      "is"
     ],
     [
-     3.253,
-     3.713,
+     2.382,
+     2.788,
      "always"
     ],
     [
-     3.742,
-     3.993,
+     2.814,
+     3.036,
      "with"
     ],
     [
-     4.009,
-     4.191,
+     3.05,
+     3.21,
      "us."
     ],
     [
-     5.043,
-     5.239,
+     3.843,
+     4.098,
      "You're"
     ],
     [
-     5.252,
-     5.394,
+     4.114,
+     4.298,
      "a"
     ],
     [
-     5.403,
-     5.708,
+     4.31,
+     4.706,
      "great"
     ],
     [
-     5.728,
-     6.033,
+     4.731,
+     5.127,
      "teacher."
     ]
    ],
-   "dur": 6.214
+   "dur": 5.29
   },
   "remember": {
    "text": "Let's remember! Four quick questions.",
-   "key": "qwen:storyteller|0.9|Let's remember! Four quick questions.",
+   "key": "qwen:own-b|1.0|Let's remember! Four quick questions.",
    "words": [
     [
-     0.74,
-     1.056,
+     0.368,
+     0.675,
      "Let's"
     ],
     [
-     1.076,
-     1.598,
+     0.695,
+     1.201,
      "remember!"
     ],
     [
-     2.478,
-     2.652,
+     1.594,
+     1.798,
      "Four"
     ],
     [
-     2.663,
-     2.885,
+     1.811,
+     2.072,
      "quick"
     ],
     [
-     2.899,
-     3.363,
+     2.089,
+     2.634,
      "questions."
     ]
    ],
-   "dur": 4.057
+   "dur": 3.0
   },
   "goodbye": {
    "text": "Great remembering! God made you out of love, and he is always with you. Next time, we learn about the Trinity!",
-   "key": "qwen:storyteller|0.9|Great remembering! God made you out of love, and he is always with you. Next time, we learn about the Trinity!",
+   "key": "qwen:own-b|1.0|Great remembering! God made you out of love, and he is always with you. Next time, we learn about the Trinity!",
    "words": [
     [
-     0.478,
-     0.741,
+     0.327,
+     0.602,
      "Great"
     ],
     [
-     0.758,
-     1.257,
+     0.62,
+     1.142,
      "remembering!"
     ],
     [
-     2.39,
-     2.596,
+     1.756,
+     2.008,
      "God"
     ],
     [
-     2.609,
-     2.872,
+     2.024,
+     2.346,
      "made"
     ],
     [
-     2.889,
-     3.038,
+     2.367,
+     2.549,
      "you"
     ],
     [
-     3.047,
-     3.253,
+     2.561,
+     2.813,
      "out"
     ],
     [
-     3.266,
-     3.415,
+     2.829,
+     3.011,
      "of"
     ],
     [
-     3.424,
-     3.63,
+     3.023,
+     3.275,
      "love,"
     ],
     [
-     4.17,
-     4.345,
+     3.291,
+     3.543,
      "and"
     ],
     [
-     4.356,
-     4.482,
+     3.559,
+     3.741,
      "he"
     ],
     [
-     4.49,
-     4.616,
+     3.753,
+     3.935,
      "is"
     ],
     [
-     4.624,
-     4.943,
+     3.947,
+     4.409,
      "always"
     ],
     [
-     4.964,
-     5.138,
+     4.439,
+     4.691,
      "with"
     ],
     [
-     5.149,
-     5.275,
+     4.707,
+     4.889,
      "you."
     ],
     [
-     6.395,
-     6.693,
+     5.547,
+     5.872,
      "Next"
     ],
     [
-     6.712,
-     6.956,
+     5.893,
+     6.159,
      "time,"
     ],
     [
-     6.972,
-     7.11,
+     6.176,
+     6.327,
      "we"
     ],
     [
-     7.119,
-     7.31,
+     6.337,
+     6.546,
      "learn"
     ],
     [
-     7.322,
-     7.62,
+     6.559,
+     6.884,
      "about"
     ],
     [
-     7.639,
-     7.777,
+     6.904,
+     7.055,
      "the"
     ],
     [
-     7.785,
-     8.189,
+     7.065,
+     7.506,
      "Trinity!"
     ]
    ],
-   "dur": 8.526
-  },
-  "tap-world": {
-   "text": "God made the whole world! Tap the world.",
-   "key": "qwen:storyteller|0.9|God made the whole world! Tap the world.",
-   "words": [
-    [
-     0.753,
-     0.984,
-     "God"
-    ],
-    [
-     0.999,
-     1.295,
-     "made"
-    ],
-    [
-     1.314,
-     1.481,
-     "the"
-    ],
-    [
-     1.492,
-     1.787,
-     "whole"
-    ],
-    [
-     1.806,
-     2.102,
-     "world!"
-    ],
-    [
-     2.687,
-     2.926,
-     "Tap"
-    ],
-    [
-     2.941,
-     3.114,
-     "the"
-    ],
-    [
-     3.125,
-     3.43,
-     "world."
-    ]
-   ],
-   "dur": 3.701
-  },
-  "lead-3": {
-   "text": "A masterpiece! So why did God make the world? The Catechism gives a beautiful answer.",
-   "key": "qwen:storyteller|0.9|A masterpiece! So why did God make the world? The Catechism gives a beautiful answer.",
-   "words": [
-    [
-     0.6,
-     0.823,
-     "A"
-    ],
-    [
-     0.837,
-     1.575,
-     "masterpiece!"
-    ],
-    [
-     3.198,
-     3.421,
-     "So"
-    ],
-    [
-     3.435,
-     3.657,
-     "why"
-    ],
-    [
-     3.672,
-     3.894,
-     "did"
-    ],
-    [
-     3.908,
-     4.131,
-     "God"
-    ],
-    [
-     4.145,
-     4.43,
-     "make"
-    ],
-    [
-     4.448,
-     4.609,
-     "the"
-    ],
-    [
-     4.619,
-     4.903,
-     "world?"
-    ],
-    [
-     5.496,
-     5.643,
-     "The"
-    ],
-    [
-     5.652,
-     6.251,
-     "Catechism"
-    ],
-    [
-     6.29,
-     6.55,
-     "gives"
-    ],
-    [
-     6.566,
-     6.713,
-     "a"
-    ],
-    [
-     6.723,
-     7.209,
-     "beautiful"
-    ],
-    [
-     7.24,
-     7.5,
-     "answer."
-    ]
-   ],
-   "dur": 7.814
+   "dur": 7.69
   }
  }
 }
