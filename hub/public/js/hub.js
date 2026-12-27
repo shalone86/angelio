@@ -165,7 +165,7 @@ if (codeForm) showCode(getCode());
   const { lineId, lineKey } = await import("/letters/js/kit/tts.js");
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const draw = () => {
-    const now = get("angelio:voice") || "m";
+    const now = get("angelio:voice") || "f";
     row.innerHTML = [...voices, { id: "robot", name: "Robot", emoji: "🤖" }].map((v) =>
       `<button type="button" class="reader" data-reader="${esc(v.id)}" aria-pressed="${v.id === now}"><span class="em" aria-hidden="true">${esc(v.emoji)}</span>${esc(v.name)}</button>`).join("");
   };
