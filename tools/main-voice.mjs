@@ -15,9 +15,10 @@ import { lineId, lineKey } from "../kit/tts.js";
 const run = promisify(execFile), [who, from, app] = process.argv.slice(2), root = path.join(import.meta.dirname, app ? `../apps/${app}/public` : "../hub/public/voices"), list = path.join(root, "js/host-lines.js");
 if (!/^[fm]$/.test(who ?? "") || !from) { console.error("node tools/main-voice.mjs m|f <folder> [articulate]"); process.exit(1); }
 const CUT = "silenceremove=start_periods=1:start_threshold=-48dB:start_silence=0.03,areverse,silenceremove=start_periods=1:start_threshold=-48dB:start_silence=0.09,areverse";
-// Dad reads close to the microphone, so his bass is turned down a little (he compared four sounds on Dec 27: "A and B are both good"; this is B).
+// Dad's copy was boxy, nasal and sharp beside his real reading. This is "C", the sound he picked on Dec 27 for the lessons and the apps, the same as
+// HIS_TONE in workshop/three/voice.py. For untreated recordings only.
 // TOPS hold the loudest moments down: without them 1 line in 16 went over full scale and could crackle.
-const TONE = { m: "highpass=f=70,bass=g=-3:f=180,", f: "" }, TOPS = [0.71, 0.6, 0.5, 0.42, 0.35];
+const TONE = { m: "highpass=f=70,equalizer=f=90:t=q:w=1.2:g=-1.6,equalizer=f=250:t=q:w=1.5:g=-3.0,equalizer=f=880:t=q:w=1.0:g=1.8,equalizer=f=2020:t=q:w=2.4:g=-2.6,highshelf=f=2900:t=q:w=0.7:g=-2.7,equalizer=f=3200:t=q:w=0.9:g=-1.2,highshelf=f=4200:t=q:w=0.7:g=-2.2,", f: "" }, TOPS = [0.71, 0.6, 0.5, 0.42, 0.35];
 const out = path.join(root, "said", who), ids = new Map(), parts = new Set();
 for (const mood of ["calm", "excited"]) {
   const dir = path.join(from, mood);
