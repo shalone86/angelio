@@ -2,8 +2,9 @@
 
 **Status (Dec 27, 2026):** he tried the Fire TV app with the old site in it: the remote and the site slow, the lessons "extremely choppy",
 "waiting or skip, but you can't skip". So: this menu instead of the site, and lessons as filmed clips, like on his Roku ("very smooth").
-Both built and played with only remote keys on the Mac. **Not live, not tried on a TV yet.** Branch: `claude/roku-app`.
-**Next step:** his yes to put the menu and the first clips on the site. The Fire TV app then shows them by itself: no new upload to Amazon.
+Both built and played with only remote keys on the Mac. **Live since Dec 27 (his yes)** with two filmed lessons: What Is the Trinity? and
+What Is Christmas?. The Fire TV app shows it by itself: no new upload to Amazon. The regular site is as it was.
+**Next step:** he tries it on his Fire TV. If the filmed two are smooth: film and send the other 126 (his yes first).
 
 | Measured on a processor slowed 6 times | The site in the app | This menu |
 |---|---|---|
@@ -35,6 +36,7 @@ series that is easy to get around, a search, seasonal pop-ups; every party open 
 |---|---|
 | Film a published lesson, just as it is on Watch & Sing | `node tv/roku/film.mjs what-is-the-trinity` (85 s for two side by side, about 72 MB each) |
 | All of them | 128 lessons, 9.7 hours: about 2 hours of the Mac's time, 10 to 14 GB |
+| Put them online | `node tv/roku/upload.mjs`: checks every file there, then lists the lesson |
 | Where they go | `media/tv/<lesson file's name>/`, and `media/tv/index.json` lists them: `{"lessons": ["click-along-7e36f1", …]}` |
 | A lesson not filmed, or sent again since | plays in 3D, as before (choppy on his TV) until it is filmed |
 | The player | `apps/watch/public/js/tv/clips.js`, tests `apps/watch/test/tv-clips.test.js` |
