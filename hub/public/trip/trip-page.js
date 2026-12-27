@@ -227,7 +227,7 @@ async function downloadNow() {
     const saved = async (c) => { try { return (await c.keys()).map((r) => new URL(r.url).pathname + new URL(r.url).search); } catch { return []; } };
     const inVoice = await saved(voice), haveVoice = new Set(inVoice);
     const hosts = [], packs = [];
-    for (const a of HOST_APPS) { // the learning apps' animals: what's new is saved, what no lesson plays any more goes
+    for (const a of [...HOST_APPS, "voices"]) { // the learning apps' animals, and Dad's and Mom's copied voices: what's new is saved, what no lesson plays any more goes
       const h = await import(`/${a}/js/host-lines.js`).catch(() => null);
       if (!h) continue; // couldn't be read: it keeps what it has
       const c = await caches.open(HOST_CACHE + a), want = hostUrls(h.HOST_LINES, h.HOST_VERSION, a), wanted = new Set(want), got = new Set(await saved(c));

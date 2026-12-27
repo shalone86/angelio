@@ -47,7 +47,6 @@ def spoken(t):
     t = t.replace("Is it is less than, is more than, or equals", "Is it less than, more than, or equal").replace("Is it is more than, is less than, or equals", "Is it more than, less than, or equal").replace("The answer is equals", "They are equal")
     t = re.sub(r"\b([A-Z]{2}) (\d{5})\b", lambda m: STATES.get(m[1], m[1]) + ", " + " ".join("oh" if c == "0" else ONES[int(c)] for c in m[2]), t)  # TX 78704, on an envelope
     t = re.sub(r"\bSt\. (?=[A-Z])", "Saint ", t)
-    t = t.replace("Assisi", "Uhseesee")  # the owner says it uh-SEE-see
     t = measures(t)
     t = re.sub(r"\(\s*\)", "", t)                                                       # the picture in brackets
     t = re.sub(r"\((\d+), ?(\d+)\)", r"\1, \2", t)                                    # (3, 2): an address on the grid

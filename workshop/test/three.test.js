@@ -353,7 +353,7 @@ test("every teaching lesson has a host whose mouth moves as the lesson is told (
 
 test("gray spots in the hosts' hair and beard go with the head (his note, Dec 26, 2026)", needsYaml, async () => {
   const { figureCells } = await import("../scripts/three.mjs"), { splitHead } = loadCore(), look = { hair: "#0e0c0d", eyes: "#120d0b", skin: "#94694e" };
-  const gray = (c) => ["#75716f", "#4e4b4a", "#8f8b8c", "#5f5b5d"].includes(String(c[3]).toLowerCase());
+  const gray = (c) => ["#75716f", "#4e4b4a", "#8f8b8c", "#5f5b5d", "#2c292b"].includes(String(c[3]).toLowerCase());
   for (const who of ["host-dad-idle", "host-mom-idle"]) for (const f of figureCells(who, look)) {
     const { head, body } = splitHead(f, look.eyes, 1, look.hair);
     assert.ok(head.some(gray), who); assert.equal(body.filter(gray).length, 0, `${who}: a gray spot stays on the clothes`);

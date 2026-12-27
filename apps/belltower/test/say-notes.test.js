@@ -16,6 +16,7 @@ test("note names are said doe, ray, me, fah, sol, la, tee", () => {
   assert.equal(sayNotes("Do, mi and sol together make a chord."), "Doe, me and sol together make a chord.");
   assert.equal(sayNotes("Brother Guido's Notes. Ut re mi fa sol la"), "Brother Guido's Notes. Ut ray me fah sol la");
   assert.equal(sayNotes("Ti and do"), "Tee and doe");
+  assert.equal(sayNotes("Why do we make the sign of the cross?"), "Why do we make the sign of the cross?");
 });
 
 test("other words are left alone", () => {

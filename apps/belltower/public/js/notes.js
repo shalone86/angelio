@@ -42,8 +42,9 @@ export function parseLine(text) {
 // How the voice says a note's name (Dec 7, Shalone: "it should say: ray, me, fah, sol, la, tee, doe"). The screen
 // keeps the written names; only what's spoken changes. sol, la and ut are already said right.
 const SAY = { do: "doe", re: "ray", mi: "me", fa: "fah", ti: "tee" };
+// "Why do we…" is the everyday word, not the note.
 // A whole word only: "re" in "you're", "do" in "adore" or a hyphenated "re- ceive" stays as it is.
-const NOTE_WORD = /(^|[^\p{L}'’-])(do|re|mi|fa|ti)(?![\p{L}'’-])/giu; // (the char before is captured: no lookbehind, old Safari can't parse it)
+const NOTE_WORD = /(^|[^\p{L}'’-])(do(?!\s+(?:we|you|I|they|not|it|this|that)(?![\p{L}]))|re|mi|fa|ti)(?![\p{L}'’-])/giu; // (the char before is captured: no lookbehind, old Safari can't parse it)
 /** The line as the voice should say it: "Ti wants to go up to do." → "Tee wants to go up to doe." */
 export const sayNotes = (text) => String(text ?? "").replace(NOTE_WORD, (_, pre, w) => {
   const s = SAY[w.toLowerCase()];

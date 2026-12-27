@@ -24,7 +24,7 @@ const SOFT = { soft: true }; // small lines (Listen!, Your turn!, Amen!) wait th
 /** The words of a hymn's first line, read before it's rung: "Joyful, joyful, we adore Thee…" */
 export const firstLine = (h) => (h?.lines?.[0]?.w ? wordsOf(h.lines[0]).map((w) => w.text).join(" ") : "");
 /** What a hymn's part says before it's rung: its title, then the words of its first line. */
-const titleLine = (h) => `${h.title}.${firstLine(h) ? ` ${firstLine(h)}` : ""}`;
+export const titleLine = (h) => `${h.title}.${firstLine(h) ? ` ${firstLine(h)}` : ""}`;
 
 /**
  * The next note to ring in a timed part, for the pointing hand: the first one not rung or missed yet that can still be

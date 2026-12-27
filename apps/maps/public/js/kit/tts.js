@@ -260,10 +260,11 @@ let clipFor = () => null;
 // Whole lines a real person recorded, found by their exact words: a whole thing to say, or one sentence of it
 // ("Great job!"). Mom and Dad record at angelio.org/admin/sounds; family and friends with their own recording link
 // (angelio.org/voice/; the hub's worker/voices.js). Whose voice reads is the child's pick, shared by every game on
-// angelio.org ("angelio:voice": a voice's id, or "robot"); a line that person didn't record is read by Mom, else
-// Dad, else the robot. The list of voices and recordings comes from the hub (/api/clips); family-only voices come
+// angelio.org ("angelio:voice": a voice's id, or "robot"); Mom until somebody picks (the owner, Dec 27: she is the apps' voice, he hosts the videos). A line that person didn't record is read by
+// Mom, else Dad, else the robot. Dad and Mom also read what they never recorded, in copies of their voices made ahead on the Mac
+// (the hub's voices/, tools/main-voice.mjs). The list of voices and recordings comes from the hub (/api/clips); family-only voices come
 // only with the family code (localStorage "angelio:code").
-let lineIndex = null, voiceList = [];
+let lineIndex = null, voiceList = [], copies = {};
 /** The id of a line: "line-" + a short hash of its words (the recorder uses the same one). */
 export function lineId(text) {
   let h = 0x811c9dc5;
@@ -275,13 +276,27 @@ const local = (k) => { try { return localStorage.getItem(k); } catch { return nu
 export const chosenVoice = () => { try { return local("angelio:voice") || settings().soundVoice || "f"; } catch { return "f"; } };
 /** Pick whose voice reads, for every game on this site. */
 export function chooseVoice(id) { try { localStorage.setItem("angelio:voice", id); } catch { /* storage blocked */ } }
+const LONE = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+/** The words alone, so "Great job!" and "great job." are one recording made ahead, a counted "3" is "three", and a 💡 in front doesn't matter. */
+export const lineKey = (text) => {
+  const t = String(text ?? "").toLowerCase().replace(/\s?°/g, " degrees").replace(/[\p{So}\ufe0f\u200d]/gu, " ").replace(/\s+/g, " ").trim().replace(/[.!?…:,\s]+$/, "");
+  return (/^\d+$/.test(t) && LONE[t]) || t; // only a number: LONE["at"] is a function
+};
+/** The lines Dad's and Mom's copied voices have: { m: "id id …", f: … } and their version (voices/js/host-lines.js; tests give their own). */
+export function setCopies(lines, version) { copies = Object.fromEntries(Object.entries(lines ?? {}).map(([who, ids]) => [who, { version, ids: new Set(ids.split(" ")) }])); }
+function copyClip(set, text) {
+  const c = copies[set], id = c && lineId(lineKey(text));
+  return id && c.ids.has(id.slice(5)) ? `/voices/said/${set}/${id}.m4a?v=${c.version}` : null;
+}
 function lineClip(text) {
   const want = chosenVoice();
-  if (!lineIndex || want === "robot") return null;
+  if (want === "robot") return null;
   const id = lineId(text), code = local("angelio:code");
   for (const set of [...new Set([want, "f", "m"])]) {
-    const v = lineIndex[set]?.[id];
+    const v = lineIndex?.[set]?.[id];
     if (v != null) return `/api/clip?set=${set}&id=${id}&v=${v}${set.startsWith("v-") && code ? `&code=${encodeURIComponent(code)}` : ""}`;
+    const copy = copyClip(set, text);
+    if (copy) return copy;
   }
   return null;
 }
@@ -319,11 +334,12 @@ function namedPieces(s) {
 let voicesReady = Promise.resolve([]);
 if (typeof fetch !== "undefined" && typeof location !== "undefined" && location.protocol === "https:") {
   const code = local("angelio:code");
+  const made = import("/voices/js/host-lines.js").then((h) => setCopies(h.HOST_LINES, h.HOST_VERSION)).catch(() => {});
   voicesReady = fetch("/api/clips", code ? { headers: { "x-angelio-code": code } } : undefined).then((r) => (r.ok ? r.json() : null))
-    .then((j) => { if (j?.clips) lineIndex = j.clips; voiceList = j?.voices ?? []; return voiceList; }).catch(() => []);
+    .then((j) => { if (j?.clips) lineIndex = j.clips; voiceList = j?.voices ?? []; return voiceList; }).catch(() => []).then((v) => made.then(() => v));
 }
 /** The people who can read (Mom and Dad, then family and friends who recorded at least one line): [{ id, name, emoji, lines }]. */
-export const familyVoices = () => voicesReady.then(() => voiceList.filter((v) => v.lines > 0 || v.id === "f" || v.id === "m"));
+export const familyVoices = () => voicesReady.then(() => voiceList.map((v) => (copies[v.id] ? { ...v, lines: Math.max(v.lines, copies[v.id].ids.size) } : v)).filter((v) => v.lines > 0 || v.id === "f" || v.id === "m"));
 /** Has someone recorded this exact line (in the chosen voice, else Mom's or Dad's)? */
 export const hasLine = (text) => Boolean(lineClip(text));
 /** A word sounded out part by part: ["ba", "na", "na"] → "ba · na · na". Said with a clear pause between the parts, or
@@ -331,11 +347,12 @@ export const hasLine = (text) => Boolean(lineClip(text));
 export const soundOutLine = (parts) => parts.join(" · ");
 export const SOUND_OUT_GAP = 450;
 // A lesson's own host can read it (PreK Math's bear, cat and others, recorded ahead): fn(sentence) → [{ clip, text } | { pause }] or null.
-// Only while the family hasn't picked someone else to read; a line the host doesn't have is read as always.
+// Whether Dad or Mom reads the rest; not when the family picked a friend or the robot. A line the host doesn't have is read as always.
 let hostLines = null;
 export function setHostLines(fn, hello = null) { hostLines = fn; opening = hello; }
 let opening = null; // what a host says before its first line to a child, ever ("Hi! I'm Crab …"): fn() → pieces, or null once it has been said
-const hostSays = (sentence) => (hostLines && chosenVoice() === "f" ? hostLines(sentence) : null);
+const hosted = () => hostLines && /^[fm]$/.test(chosenVoice());
+const hostSays = (sentence) => (hosted() ? hostLines(sentence) : null);
 /** fn(sound) → URL of a recording of that sound, or null. */
 export function setClips(fn) { clipFor = fn; }
 const MARK = /\{\{([^}]+)\}\}/g;
@@ -402,7 +419,7 @@ function markedPieces(text) {
 }
 
 async function playPieces(text, rate, id, server) {
-  const hello = player && hostLines && chosenVoice() === "f" ? opening?.() : null, list = [...(hello ? [...hello, { pause: 300 }] : []), ...pieces(text)];
+  const hello = player && hosted() ? opening?.() : null, list = [...(hello ? [...hello, { pause: 300 }] : []), ...pieces(text)];
   const whole = player && !hostLines && (lineClip(text) || lineClip(text.replace(/\.$/, ""))); // the whole thing, recorded in one go
   if (whole) { try { await playThrough(whole, rate); return; } catch { /* fall back to the pieces */ } }
   const voice = settings().voice;
@@ -445,17 +462,15 @@ function cleanText(text) {
   return clean;
 }
 
-/** With a host reading: load just the pieces that will be played (recordings, and the voice for the rest). */
-const loadPieces = (texts) => Promise.all(texts.flatMap(pieces).map((p) => (p.clip ? fetch(p.clip) : p.text ? serverUrl(p.text, settings().voice) : null))).catch(() => {});
+/** Load just the pieces that will be played (recordings, and the voice for the rest). */
+const loadPieces = (texts) => Promise.all(texts.flatMap(pieces).map((p) => (p.clip ? fetch(p.clip) : p.text ? serverUrl(p.text, settings().voice) : null)));
 
 /** Load these lines now (numbers a board will count, for example), so saying them later is instant. */
 export function warmUp(texts) {
   if (!player) return;
-  const voice = settings().voice;
   useServer().then((ok) => {
     if (!ok) return;
-    if (hostLines) return loadPieces([...new Set(texts.map(cleanText).filter(Boolean))]);
-    for (const t of new Set(texts.map(cleanText).filter(Boolean))) serverUrl(t, voice).catch(() => {});
+    return loadPieces([...new Set(texts.map(cleanText).filter(Boolean))]).catch(() => {});
   }).catch(() => {});
 }
 /** Like warmUp, gently: a few at a time after a short wait, and it stops if the server isn't answering. */
@@ -467,7 +482,7 @@ export function preload(texts) {
     while (queue.length && failures < 3) {
       const text = queue.shift();
       if (!isVoiceActive() || !(await useServer())) return;
-      try { if (hostLines) await loadPieces([text]); else await serverUrl(text, settings().voice); } catch { failures++; }
+      try { await loadPieces([text]); } catch { failures++; }
     }
   };
   setTimeout(() => { for (let i = 0; i < 3; i++) worker(); }, 1500);

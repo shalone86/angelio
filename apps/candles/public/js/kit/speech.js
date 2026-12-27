@@ -33,7 +33,7 @@ export function spoken(text) {
     .replace(/\s*−\s*/g, " minus ")
     .replace(/\s*\+\s*/g, " plus ")
     .replace(/\s*[×✕]\s*/g, " times ")
-    .replace(/\s*÷\s*/g, " divided by ")
+    .replace(/\s*÷\s*(?:by\s+)?/g, " divided by ")
     .replace(/\s*=\s*/g, " equals ")
     .replace(/□+|_{2,}/g, " blank ")
     .replace(/[⬅➡]/g, "")
