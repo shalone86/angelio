@@ -125,7 +125,7 @@ One button in the sing-along steps through them and remembers the last:
 
 ## His own voice, cloned (his ask, Dec 27, 2026)
 
-**Status:** two test takes of Holy, Holy, Holy verse 1 made and sent to him; waiting for his ear. **Next step:** if it's close, he records a clean sample.
+**Status:** two test takes of Holy, Holy, Holy verse 1 made. **His verdict, Dec 27: close; B (split by syllable) is better.** **Next step:** he records a clean sample (Holy, Holy, Holy verse 1 and the Who Are the Saints? chorus, no music), then the same verse again from it. Nothing on the site yet.
 
 - **Tool:** SoulX-Singer (github.com/Soul-AILab/SoulX-Singer, Apache 2.0): notes + words + a few seconds of a voice; it makes its own English, so no
   accent carried over from CHiAKi or Lem. No graphics card needed: about 2.5 to 3 minutes per line, 11 a verse. Python 3.10, torch 2.2, `model.pt`
