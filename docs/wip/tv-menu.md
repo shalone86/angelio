@@ -4,9 +4,11 @@
 "waiting or skip, but you can't skip". So: this menu instead of the site, and lessons as filmed clips, like on his Roku ("very smooth").
 Both built and played with only remote keys on the Mac. **Live since Dec 27 (his yes)** with two filmed lessons: What Is the Trinity? and
 What Is Christmas?. The Fire TV app shows it by itself: no new upload to Amazon. The regular site is as it was.
-He tried it: the clips "play smoothly", but there are "flashes of black or another screen when I select answers". The empty video showed between two clips:
-10 of 14 clips were uncovered before they had drawn. Fixed (now 0 of 14; `try.mjs --only=clips` checks it), **not live yet**, and only his TV can show it's gone.
-**Next step:** his yes to put the fix live; he tries it; then film and send the other 126 (his yes first).
+He tried it: the clips "play smoothly", but "only a quick black flash when selecting an answer and going back to normal video". Hiding the change
+from file to file better (live, v231) didn't cure it: the TV blinks when the video changes at all. So now **a lesson is one video** that pauses at
+each question and carries on (v233). **Not live yet**, and only his TV can show it's gone.
+**Next step:** his yes to put it live; he tries it; then film and send the others (his yes first). Some What We Believe lessons are being made again in his voice
+(`claude/how-we-celebrate`): film those once they are sent, or they'd have to be filmed twice.
 
 | Measured on a processor slowed 6 times | The site in the app | This menu |
 |---|---|---|
@@ -30,7 +32,7 @@ series that is easy to get around, a search, seasonal pop-ups; every party open 
 | Just watch (top line, or press OK in a lesson): questions answer themselves, it ends before the quiz | |
 | Back: up to the top, then out of the app | |
 
-## Filmed lessons (Fire TV and Roku play the same clips)
+## Filmed lessons (Fire TV: one video a lesson; Roku: the clips it is joined from)
 
 ![A question, paused, a building question, the end of Just watch](../img/tv-clips.jpg)
 
@@ -38,8 +40,9 @@ series that is easy to get around, a search, seasonal pop-ups; every party open 
 |---|---|
 | Film a published lesson, just as it is on Watch & Sing | `node tv/roku/film.mjs what-is-the-trinity` (85 s for two side by side, about 72 MB each) |
 | All of them | 128 lessons, 9.7 hours: about 2 hours of the Mac's time, 10 to 14 GB |
+| Join clips into one video | `node tv/roku/join.mjs tv/roku/clips/tv/click-along-7e36f1` (filming does it by itself) |
 | Put them online | `node tv/roku/upload.mjs`: checks every file there, then lists the lesson |
-| Where they go | `media/tv/<lesson file's name>/`, and `media/tv/index.json` lists them: `{"lessons": ["click-along-7e36f1", …]}` |
+| Where they go | `media/tv/<lesson file's name>/` (`film.mp4`, `film.json`), and `media/tv/index.json` lists them: `{"films": ["click-along-7e36f1", …]}` |
 | A lesson not filmed, or sent again since | plays in 3D, as before (choppy on his TV) until it is filmed |
 | The player | `apps/watch/public/js/tv/clips.js`, tests `apps/watch/test/tv-clips.test.js` |
 

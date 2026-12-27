@@ -1,7 +1,6 @@
-// Plays a filmed lesson (tv/roku/film.mjs) on a TV that can't draw 3D fast enough: clip, question, clip, question… Clip i ends where
-// question i waits; its last picture stays up while the child thinks and the next clip loads. The same rules as the Roku app (LessonScene.brs).
-// No flash between two clips (a TV is slow to paint, and an empty video is black): the video only lets go of a clip once that clip's last
-// picture is truly on the screen over it (lay), and the picture only goes once the next clip has truly drawn (drawn). Under and in the empty video: the same picture.
+// Plays a filmed lesson (tv/roku/film.mjs) on a TV that can't draw 3D fast enough. The whole lesson is one video (tv/roku/join.mjs): it pauses in
+// the short still moment after each question, and the answer lets it carry on. The video never changes: going from one file to the next made his
+// Fire TV blink black, however well it was hidden. lesson.clips[i] is the part up to question i: { from, seconds }, and times in questions count from there.
 //   const c = playClips(box, "media/tv/click-along-…/", { poster, watch, onWatch, onEnd, onLeave })     c.key("a")   c.stop()
 import { esc } from "../kit/ui.js";
 import { sfx } from "../kit/sound.js";
@@ -16,49 +15,44 @@ export function shuffle(choices, rnd = Math.random) {
 export const skipTo = (at, by, seconds, ask) => { const last = ask ? ask.askAt : seconds - 1; return by > 0 && at >= last ? at : Math.max(0, Math.min(last, at + by)); };
 
 export function playClips(box, base, { poster = "", watch = false, onWatch = () => {}, onEnd = () => {}, onLeave = () => {} } = {}) {
-  box.innerHTML = `<div class="clips"><img class="still back" alt="" src="${esc(poster)}"><video playsinline preload="auto" poster="${esc(poster)}"></video><img class="still cover" alt="" decoding="sync" src="${esc(poster)}"><div class="over"></div><div class="paused" hidden></div><p class="wait-note" hidden></p></div>`;
-  const root = box.firstElementChild, video = root.querySelector("video"), cover = root.querySelector(".cover"), back = root.querySelector(".back"), over = root.querySelector(".over"), paused = root.querySelector(".paused"), note = root.querySelector(".wait-note");
-  let lesson = null, mode = "loading", i = 0, ask = null, cued = -1, seekTo = 0, covered = true, list = null, focus = 0, ready = false, aimed = false, out = null, orders = {}, first = {}, missed = false, played = 0, before = 0, btns = [], bpick = 0, think = 0, slow = 0, tries = 0, quizOnly = false, dead = false, laying = null, drawn = false, turn = 0;
+  box.innerHTML = `<div class="clips"><video playsinline preload="auto" poster="${esc(poster)}"></video><img class="still cover" alt="" src="${esc(poster)}"><div class="over"></div><div class="paused" hidden></div><p class="wait-note" hidden></p></div>`;
+  const root = box.firstElementChild, video = root.querySelector("video"), cover = root.querySelector(".cover"), over = root.querySelector(".over"), paused = root.querySelector(".paused"), note = root.querySelector(".wait-note");
+  let lesson = null, mode = "loading", i = 0, ask = null, covered = true, list = null, focus = 0, ready = false, aimed = false, out = null, orders = {}, first = {}, missed = false, played = 0, before = 0, btns = [], bpick = 0, think = 0, slow = 0, tries = 0, quizOnly = false, dead = false, drawn = false, turn = 0;
   const fit = () => { over.style.transform = `scale(${root.clientWidth / 1920})`; }; addEventListener("resize", fit); fit();
-  const clip = () => lesson.clips[i], src = (n) => base + lesson.clips[n].video, last = (n) => base + lesson.clips[n].still, wait = (ms) => new Promise((done) => setTimeout(done, ms));
+  const clip = () => lesson.clips[i], now = () => video.currentTime - (lesson?.clips[i].from ?? 0);
 
-  // ───────── clips ─────────
-  function cue(n) { cued = n; video.src = src(n); video.load(); new Image().src = last(n); }
-  const dress = (n) => { if (!cover.src.endsWith(last(n))) cover.src = last(n); };
-  /** Clip n's last picture over the video. Done when it is on the screen, and only then may the video change. */
-  function lay(n) {
-    dress(n); const mine = laying = Promise.race([cover.decode?.().catch(() => {}) ?? wait(300), wait(1500)]).then(() => { cover.classList.remove("off"); video.poster = back.src = last(n); return wait(250); }).then(() => { if (laying === mine) laying = null; });
-    return mine;
-  }
-  /** Has the clip drawn a picture since it started? (Its clock runs before its first picture is there.) */
-  function firstPicture(at) {
-    drawn = false; const mine = ++turn, look = (_, m) => { if (mine !== turn || dead) return; if (video.paused || m.mediaTime < at - 0.1) return video.requestVideoFrameCallback(look); requestAnimationFrame(() => requestAnimationFrame(() => { if (mine === turn) drawn = true; })); };
+  // ───────── the video ─────────
+  /** Has it truly drawn a picture? (Its clock runs before its first picture is there.) */
+  function firstPicture() {
+    drawn = false; const mine = ++turn, look = () => { if (mine !== turn || dead) return; if (video.paused) return video.requestVideoFrameCallback(look); requestAnimationFrame(() => requestAnimationFrame(() => { if (mine === turn) drawn = true; })); };
     video.requestVideoFrameCallback?.(look);
   }
+  function load2(at) { covered = true; cover.classList.remove("off"); video.src = base + lesson.video; video.load(); if (at) video.currentTime = at; firstPicture(); still(); }
+  /** On with part n. Coming from the question before it, the video is already there and only has to go on. */
   function play(n, at = 0) {
-    clearTimeout(think); mode = "clip"; i = n; ask = lesson.asks[n] ?? null; covered = true; seekTo = at; before = at; missed = false;
-    const start = () => { if (dead || mode !== "clip" || i !== n) return; if (cued !== n) cue(n); if (at || video.currentTime) video.currentTime = at; firstPicture(at); still(); go(); };
-    if (laying) laying.then(start); else start();
+    clearTimeout(think); mode = "clip"; i = n; ask = lesson.asks[n] ?? null; missed = false; const to = clip().from + at, here = video.currentTime;
+    if (!video.src) load2(to); else if (here < to - lesson.still - 0.1 || here > to + 0.6) video.currentTime = to;
+    before = now(); go();
   }
   const go = () => video.play().catch(() => { if (!dead && mode === "clip" && video.paused && !video.error) { mode = "clip"; pause(true); } });   // (a browser that wants a press first: the pause buttons show, and OK goes on)
   function tick() {
-    if (dead || mode !== "clip" || video.paused || video.seeking || cued !== i) return;
-    const p = video.currentTime;
-    if (covered) { if (p <= seekTo + 0.01 || (!drawn && p < seekTo + 0.4)) return; covered = false; tries = 0; cover.classList.add("off"); clearTimeout(slow); note.hidden = true; const n = i; setTimeout(() => { if (!covered && !laying && i === n) dress(n); }, 250); }
+    if (dead || mode !== "clip" || video.paused || video.seeking) return;
+    const p = now();
+    if (covered) { if (!drawn && video.currentTime < 0.4) return; covered = false; tries = 0; cover.classList.add("off"); clearTimeout(slow); note.hidden = true; }
     if (p > before && p - before < 1.5) played += p - before; before = p;
     if (watch && !quizOnly && lesson.quiz && i === lesson.quiz.clip && p >= lesson.quiz.at) return finish();
+    if (ask && p >= clip().seconds) return question();
     if (out != null && p >= out) clear();
     if (out == null && ask) draw(p);
   }
-  const timer = setInterval(tick, 80);
-  video.addEventListener("ended", () => {
-    if (dead || mode !== "clip") return;
-    clearTimeout(slow); note.hidden = true; const n = i, laid = lay(n); if (!ask) return finish();
-    mode = "wait"; out = null; draw(9999); laid.then(() => { if (!dead && mode === "wait" && i === n && n + 1 < lesson.clips.length) cue(n + 1); });
+  const timer = setInterval(tick, 60);
+  function question() {
+    video.pause(); clearTimeout(slow); note.hidden = true; mode = "wait"; if (out != null) clear(); draw(9999);
     if (watch && !quizOnly) think = setTimeout(reveal, ask.kind === "build" ? 500 : 1300); else aim();
-  });
+  }
+  video.addEventListener("ended", () => { if (!dead && mode === "clip") finish(); });
   video.addEventListener("waiting", () => { if (mode === "clip" && !covered) still(); });
-  video.addEventListener("error", () => { if (dead || !video.src) return; if (tries++ < 2 && mode === "clip") { const at = before; cued = -1; setTimeout(() => !dead && play(i, at), 800); } else if (mode === "clip") fail(); });
+  video.addEventListener("error", () => { if (dead || !video.src) return; const at = video.currentTime || clip().from + Math.max(0, before); if (tries++ < 3 && mode !== "end") setTimeout(() => { if (dead) return; load2(at); if (mode === "clip") go(); }, 800); else if (mode === "clip") fail(); });
   const still = () => { clearTimeout(slow); slow = setTimeout(() => { if (dead || mode !== "clip" || !paused.hidden) return; note.textContent = "Loading…"; note.hidden = false; const n = setInterval(() => { if (dead || mode !== "clip" || (!video.paused && video.readyState > 2)) { note.hidden = true; clearInterval(n); } }, 200); }, 1500); };
   function fail() { mode = "error"; clear(); note.textContent = "The lesson can't be reached. Press OK to try again."; note.hidden = false; }
 
@@ -113,12 +107,12 @@ export function playClips(box, base, { poster = "", watch = false, onWatch = () 
 
   async function load() {
     mode = "loading"; note.hidden = true; clearTimeout(slow); slow = setTimeout(() => { note.textContent = "Loading…"; note.hidden = false; }, 1500);
-    try { const r = await fetch(`${base}lesson.json`); if (!r.ok) throw new Error(r.status); lesson = await r.json(); } catch { if (!dead) fail(); return; }
-    if (!dead) play(0, 0);
+    try { const r = await fetch(`${base}film.json`); if (!r.ok) throw new Error(r.status); lesson = await r.json(); } catch { if (!dead) fail(); return; }
+    if (!dead) { video.removeAttribute("src"); play(0, 0); }
   }
   load();
   return {
-    get state() { return { mode, i, t: video.currentTime, ready, watch, paused: !paused.hidden, played }; },
+    get state() { return { mode, i, t: now(), ready, watch, paused: !paused.hidden, played }; },
     key(b) {
       if (!paused.hidden) { if (b === "a") return btns[bpick][1](); bpick = Math.max(0, Math.min(btns.length - 1, bpick + (b === "right" || b === "down" ? 1 : -1))); return mark(); }
       if (mode === "error") return b === "a" ? load() : undefined;
@@ -126,7 +120,7 @@ export function playClips(box, base, { poster = "", watch = false, onWatch = () 
       if (ready && !(watch && !quizOnly)) { if (b === "a") return choose(); return list && step(b === "right" || b === "down" ? 1 : -1); }
       if (mode === "wait" || covered) return;
       if (b === "a") return pause();
-      if (b === "left" || b === "right") { const at = skipTo(video.currentTime, b === "right" ? 10 : -10, clip().seconds, ask); if (at !== video.currentTime) { if (out == null || at < out) clear(); before = at; video.currentTime = at; } }
+      if (b === "left" || b === "right") { const was = now(), at = skipTo(was, b === "right" ? 10 : -10, clip().seconds, ask); if (at !== was) { if (out == null || at < out) clear(); before = at; video.currentTime = clip().from + at; } }
     },
     stop() { dead = true; clearInterval(timer); clearTimeout(think); clearTimeout(slow); removeEventListener("resize", fit); video.pause(); video.removeAttribute("src"); video.load(); },
   };

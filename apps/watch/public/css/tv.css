@@ -62,10 +62,9 @@ html, body { height: 100%; overflow: hidden; background: var(--night); color: #f
 #note { position: fixed; inset: 0; display: grid; place-items: center; font-size: 2.4vw; background: var(--night); text-align: center; }
 @media (prefers-reduced-motion: reduce) { #rows, .strip, #hits, .tile .pic { transition: none; } .sheet { animation: none; } }
 
-/* a filmed lesson: the clip, its last picture over it, and the answers (their places are for a picture 1920 wide, scaled to the TV) */
+/* a filmed lesson: the video, the lesson's picture over it until it moves, and the answers (their places are for a picture 1920 wide, scaled to the TV) */
 .clips { position: absolute; inset: 0; margin: auto; width: min(100vw, calc(100vh * 16 / 9)); aspect-ratio: 16/9; overflow: hidden; background: #120c1e; }
 .clips video, .clips .still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.clips .cover { opacity: .999; } /* not quite 1: or the browser may not draw the video under it, and its first picture would come late */
 .clips .cover.off { visibility: hidden; }
 .clips .over { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
 .card { position: absolute; display: flex; align-items: center; gap: 18px; padding: 0 22px; border-radius: 34px; background: #fff6e4; color: #2a1a3a; line-height: 1.25; white-space: pre-line; box-shadow: 0 9px 0 #0004; opacity: 0; transition: opacity .2s; }
