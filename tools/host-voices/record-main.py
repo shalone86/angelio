@@ -16,6 +16,7 @@ def mood(app, x): return "excited" if app in GAMES and x.rstrip('"”').endswith
 MOODS = {"dad": {"excited": ("own-h", (220, 273), range(11, 18), (.6,)), "calm": ("own-f", (108, 192), (13, 12, 14, 11, 15), (None,))},
          "mom": {"excited": ("wife-x", (229, 333), range(11, 19), (.6, None)), "calm": ("wife-e", (163, 200), (13, 12, 14, 11, 15), (None,))}}  # both read again and picked on Dec 26
 PRINTS = {"dad": "own-likeness.npz", "mom": "wife-likeness.npz"}
+ENOUGH = {"calm": .82, "excited": .78}  # likeness that needs no more takes
 MORE = range(20, 32)  # every take was cut off or ran on: more tries, until one is whole
 def far(a, sr, REAL):
     import numpy as np
@@ -59,6 +60,7 @@ def main():
                     long = len(a) / sr > 2.5 + .14 * len(say); cut = chopped(a, sr, say) is not None or ending(a, sr, say) > CUT
                     near = like(a); s = -near + .02 * min(far(a, sr, real), 10) + 20 * cut + 20 * long
                     if best is None or s < best[0]: best = (s, a, sr, near)
+                    if best[3] >= ENOUGH[m] and best[0] < .1 - best[3]: break  # clean, clearly that person, near their own pitch
                 if best: write(f"{d}/_{k}.wav", best[1], best[2]); os.replace(f"{d}/_{k}.wav", f"{d}/{k}.wav"); scores.append(best[3]); open(f"{d}/scores.txt", "a").write(f"{k} {best[3]:.2f} {best[0]:.2f}\n")
                 if i % 20 == 0 or i == len(todo): print(m, i, "of", len(todo), round(time.time() - t0), "s, like him", round(float(np.median(scores or [0])), 2), "lowest", round(min(scores or [0]), 2), flush=True); time.sleep(2)
             del q

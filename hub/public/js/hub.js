@@ -158,11 +158,11 @@ if (codeForm) showCode(getCode());
   let j;
   try { j = await (await fetch("/api/clips", code ? { headers: { "x-angelio-code": code } } : undefined)).json(); } catch { return; }
   const voices = (j.voices ?? []).filter((v) => v.lines > 0 || v.id === "f" || v.id === "m");
-  if (!voices.some((v) => v.lines > 0)) return;
+  const copied = await import("/voices/js/host-lines.js").catch(() => null); // Dad's and Mom's copied voices
+  if (!copied && !voices.some((v) => v.lines > 0)) return;
   // a short sample in their own voice: the first of the shared lines they recorded ("Great job!" if they did)
   const lines = await fetch("/admin/lines.json").then((r) => r.json()).then((x) => x.groups[0].lines.map((l) => l.text)).catch(() => []);
   const { lineId, lineKey } = await import("/letters/js/kit/tts.js");
-  const copied = await import("/voices/js/host-lines.js").catch(() => null); // Dad's and Mom's copied voices
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const draw = () => {
     const now = get("angelio:voice") || "m";
