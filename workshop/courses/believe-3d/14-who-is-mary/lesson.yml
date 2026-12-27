@@ -13,7 +13,7 @@ watch_id: who-is-mary
 kits: [believe, christmas, after-christmas, places-bible, places-world, east, latin, places, the-cross, ascension, pentecost, how-we-live, mary]
 kicker: What We Believe · Lesson 14
 voice:
-  speaker: "qwen:own-b"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
+  speaker: "qwen:own-f"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
   cast: { gabriel: { speaker: "qwen:saint-lawrence", speed: 0.95, fx: soft } }
   respell: { Theotokos: "Thay-oh-toh-kohs" }
 music:
@@ -199,8 +199,8 @@ sections:
       to be his mother. And he gave her to all of us, too! After Jesus went up to heaven, she prayed with his friends, and the
       Holy Spirit came.
     cues:
-      - { at: 0, go: friday, camera: wide, jesus-x: { head: down }, mary-x: { eyes: sad, head: up-left }, john-x: { eyes: sad, head: up-right }, w1: { pose: kneel, eyes: sad }, w2: { eyes: sad, head: down } }
-      - { at: Jesus gave, camera: foot, mary-x: { head: left }, john-x: { head: right } }
+      - { at: 0, go: friday, camera: wide, thief-l: { head: [0.42, -0.12], eyes: sad }, thief-r: { head: [0.42, 0.12], eyes: sad }, jesus-x: { head: down }, mary-x: { eyes: sad, head: up-left }, john-x: { eyes: sad, head: up-right }, w1: { pose: kneel, eyes: sad }, w2: { eyes: sad, head: down } }
+      - { at: Jesus gave, jesus-x: { head: down }, mary-x: { head: left }, john-x: { head: right } }
       - { at: After Jesus, go: room, camera: wide, light: spirit.light }
       - { at: with his friends, light: spirit.fire }
 

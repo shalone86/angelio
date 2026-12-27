@@ -16,6 +16,8 @@ kicker: What We Believe · Lesson 9
 voice:
   speaker: "qwen:own-f"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
   respell: { Pascha: Paska }   # the plain spelling came out as "Passa", "Pah-skuh" as "Pasku" (his note); this one ends in a clear "ah"
+  apart: ["Mary!", "Some women"]   # these start a fresh breath
+  wait: { "Mary!": 0.6 }   # a longer pause before her name (his note)
 music:
   song: praise-bright
   volume: 0.08
@@ -268,6 +270,7 @@ sections:
       - { at: we go to church, camera: doors, boy-d: { walk: in-1 }, girl-d: { walk: in-2, pose: stand }, priest-d: stand, mom-d: hands-back }
       - { at: In the dark, go: pascha, camera: wide, holds: { candle1: n1, candle2: n2, candle3: n3, candle4: n4, candle5: n5, candle6: n6, candle7: n7, candle8: n8, cross: priest-p }, priest-p: hold-one }
       - { at: The priest knocks, camera: doors }
+      - { at: on the doors with, knock: true }
       - { at: and the doors, light: church-n.doors }
       - { at: And they tell, camera: faces, priest-p: { walk: priest-turn, pose: hold-one }, n2: { head: ahead }, n4: { head: left }, n5: { head: ahead }, n8: { head: right } }
 
@@ -285,12 +288,12 @@ sections:
   - id: teach
     say: >-
       Every Sunday! Now you're the teacher! Which sentence goes on the board? Jesus was only asleep. Jesus rose from the dead. Or,
-      Jesus' friends had a dream?
+      his friends had a dream?
     ask:
       choose:
         - { text: Jesus was only asleep., say: Jesus was only asleep }
         - { text: Jesus rose from the dead., say: Jesus rose from the dead }
-        - { text: "Jesus' friends had a dream.", say: "Jesus' friends had a dream" }
+        - { text: His friends had a dream., say: his friends had a dream }
       answer: 2
       write: board
       hold: 4.4
