@@ -90,8 +90,8 @@ def like(a):
 
 
 for n, sents in enumerate(json.load(sys.stdin)):              # (his Take 1 goes first)
-    if USE:                                                    # USE_TAKES=<folder>:1,1,6: the clearest take of each sentence, all as loud as their middle
-        from_, ks = USE.rsplit(":", 1); W = [audio_read(os.path.join(from_, f"{n}-{k}-{i}.wav")) for i, k in enumerate(ks.split(","))]; assert len(W) == len(sents)
+    if USE:                                                    # USE_TAKES=<folder>:1,1,6/2 (a slash between passages): the clearest take of each sentence, all as loud as their middle
+        from_, ks = USE.rsplit(":", 1); W = [audio_read(os.path.join(from_, f"{n}-{k}-{i}.wav")) for i, k in enumerate(ks.split("/")[n].split(","))]; assert len(W) == len(sents)
         W = [(np.asarray(w, np.float32).reshape(-1), r) for w, r in W]; db = [20 * np.log10(np.sqrt((w[np.abs(w) > 0.01] ** 2).mean())) for w, _ in W]; mid = float(np.median(db))
         for i, (w, r) in enumerate(W): audio_write(os.path.join(out, f"{n}-{i}.wav"), w * 10 ** (np.clip(mid - db[i], -4, 4) / 20), r)
         print(f"  passage {n + 1}: sentences from takes {ks}", flush=True); continue
