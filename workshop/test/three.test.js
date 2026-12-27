@@ -343,7 +343,7 @@ test("the voice comes a section at a time, and nothing waits for the whole lesso
 
 test("every teaching lesson has a host whose mouth moves as the lesson is told (his note, Dec 26, 2026)", needsYaml, async () => {
   const { parse } = await import("yaml"), dir = path.join(ROOT, "courses"), core = fs.readFileSync(path.join(THREE, "core.js"), "utf8");
-  const marks = new RegExp(core.match(/const host = .*?\/(\^\(host\|[^/]*\$)\/\.test/)[1]);
+  const marks = new RegExp(core.match(/const storyteller = .*?\/(\^\(host\|[^/]*\$)\/\.test/)[1]);
   for (const c of ["believe-3d", "celebrate-3d", "pray-3d", "live-3d", "history-3d", "history-middle-3d", "history-missions-3d"]) for (const d of fs.readdirSync(path.join(dir, c))) {
     const f = path.join(dir, c, d, "lesson.yml"); if (!fs.existsSync(f)) continue;
     const cast = parse(fs.readFileSync(f, "utf8")).stage?.cast || {};

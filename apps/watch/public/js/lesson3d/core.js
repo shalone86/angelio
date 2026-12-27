@@ -1071,8 +1071,8 @@
       let talker = null, talk = 0, singing = false;
       if (lesson.stage.mouths) {
         const sec = tl.sections.find((x) => t >= x.t0 && t < x.t1), sp = sec && !sec.recapOf && sec.speaks.find(([a, b]) => t >= a && t <= b);
-        if (!sp && sec && host && cast[host].group.visible && (cast[host].place || null) === (st.place || null)) { talker = host; talk = mouthOpen(sec.words, t); }   // the teacher says all the rest (his note, Dec 26: "none of the hosts have their mouths moving")
         if (sp) { talker = speaker(sp[2], st, sp[3]); talk = mouthOpen(sec.words, t); }
+        else if (sec && storyteller && cast[storyteller].group.visible && !st.place) { talker = storyteller; talk = mouthOpen(sec.words, t); }
         singing = Object.values(props).some((p) => /song-notes/.test(p.spec.kit || "") && p.group.visible);
       }
       const choir = singers(st, t);
@@ -1198,9 +1198,9 @@
       const [prop, part] = key.split(".");
       return props[prop] && props[prop].hits && props[prop].hits[part];
     }
-    /** Who teaches: the one of the lesson's own room on the host's mark (a lesson told by a narrator has nobody there).
-     *  Everything no `voices:` gives to somebody else is his, so his mouth moves with it. */
-    const host = Object.keys(lesson.stage.cast || {}).find((n) => /^(host|lectern-side)$/.test(lesson.stage.cast[n].mark || "")) || null;
+    /** The one who tells the lesson: whoever stands on the mark `host` (or `lectern-side`) at home (or `stage: { host: name }`, `host: false` for nobody). His
+     *  mouth moves for every word that isn't somebody else's, questions too (the owner's note, Dec 26, 2026). */
+    const storyteller = lesson.stage.host === false ? null : lesson.stage.host ?? Object.keys(cast).find((n) => !cast[n].place && /^(host|lectern-side)$/.test(cast[n].spec.mark)) ?? null;
     /** Who on stage now is the one talking: `who` is a name in voice.cast; the same person is `martha` at home and
      *  `martha-r` on the road. `as`: the name he goes by on stage, if it's another (voice.cast `on_stage`). */
     function speaker(who, st, as = who) {
