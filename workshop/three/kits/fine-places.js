@@ -51,7 +51,7 @@
   // ───────── the hill of the Cross, at dusk ─────────
   if (SETS["good-friday"]) SETS["good-friday-fine"] = function (THREE, scene, opts) {
     const before = new Set(scene.children), base = SETS["good-friday"](THREE, scene, opts), hx = -2.6, hz = -3.2, ROCK = ["9a8e7a", "8a7e6a", "a69a86", "7e7260"], tone = ["#a0947f", "#8f836e", "#ada18b", "#847864", "#988b76"], GREEN = ["6a5438", "7a9060", "6a8052", "5a8a4a"];
-    for (const o of kids(scene, before)) { if (o.userData.land) { o.visible = false; continue; } if (!o.isMesh || o.userData.cloud) continue; const g = size(o), c = hex(o), p = o.position;
+    for (const o of kids(scene, before)) { if (o.userData.land) { o.visible = false; continue; } if (!o.isMesh || o.userData.cloud) continue; const g = size(o), c = hex(o), p = o.position; if (g.width === 40 && g.depth === 30) { p.y -= 0.12; continue; }   // the plain ground lay level with the new one, and the two flickered (his note, Dec 27)
       const stone = ROCK.includes(c) && p.x < 0.9 && p.z < 0.2, tuft = (g.width || 9) <= 0.071 && p.y < 0.2, path = g.width === 1.4 && g.depth === 5, far = p.z <= -11.9 && g.height && g.depth, foot = stone && p.y > 1.8; if ((stone && !foot) || tuft || path || far || GREEN.includes(c)) o.visible = false; }
     const G = fineLayer(0.1), B = fineLayer(0.1), F = fineLayer(0.04), C = fineLayer(0.15), D = fineLayer(0.3);
     const way = (x, z) => Math.abs(x - (0.35 + 0.42 * Math.max(0, 2.6 - z) + Math.sin(z * 1.3) * 0.12)) < 0.55 && z > -1.7;
@@ -72,7 +72,8 @@
     for (let n = 0; n < 32; n++) house(-3.2 + (n % 16) * 1.2 + (n > 15 ? 0.6 : 0), n > 15 ? -15.2 : -13.8, 0.95 + hash(n, 21) * 0.5, 2.9 + hash(n, 22) * 1.3 + (n > 15 ? 1.0 : 0), n);
     for (let i = C.r(7.2); i < C.r(11.2); i++) for (let y = 0; y < C.r(5.7); y++) for (let q = 0; q < 2; q++) { const u = i - C.r(7.2), door = u > 10 && u < 16 && y < C.r(4.6), gold = y > C.r(5.7) - 3; if (q && !(md(u, 5) < 2 && !door) && !gold) continue; C.set(i, y, C.r(-16) + q, door ? "#3a3038" : gold ? (md(u, 3) ? "#c09a50" : "#a8843e") : pick(["#a2948a", "#9a8c82"], u >> 1, y >> 2)); }
     for (let i = -80; i < -8; i++) for (let k = 0; k < 2; k++) { const x = i * 0.3, h = 1.5 + Math.sin(x * 0.5) * 0.5 + Math.sin(x * 1.3 + 1) * 0.3 + k * 0.9; for (let y = 0; y < h / 0.3; y++) D.set(i, y, -46 - k * 5, pick(k ? ["#5a4e68", "#564a64"] : ["#66586e", "#605268"], i >> 1, y)); }
-    scene.add(G.mesh(THREE, { cast: false }), B.mesh(THREE), aside(F.mesh(THREE)), C.mesh(THREE, { cast: false, recv: false }), D.mesh(THREE, { cast: false, recv: false }));
+    const rock = B.mesh(THREE); rock.position.set(0.004, 0.004, 0.004);   // a hair off the tomb's own stones, which flickered through
+    scene.add(G.mesh(THREE, { cast: false }), rock, aside(F.mesh(THREE)), C.mesh(THREE, { cast: false, recv: false }), D.mesh(THREE, { cast: false, recv: false }));
     [[5.7, -0.6, 5, 0.075], [0.85, -5.6, 9, 0.075], [6.6, -3.6, 13, 0.08], [-7.6, -2.6, 17, 0.08], [-6.8, -6.4, 21, 0.075]].forEach(([x, z, s, k], i) => put(THREE, scene, oliveVox(s), k, x, 0, z, i * 1.7));
     return base;
   };
