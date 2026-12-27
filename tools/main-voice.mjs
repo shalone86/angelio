@@ -18,19 +18,29 @@ const CUT = "silenceremove=start_periods=1:start_threshold=-48dB:start_silence=0
 // Dad reads close to the microphone, so his bass is turned down a little (he compared four sounds on Dec 27: "A and B are both good"; this is B).
 // TOPS hold the loudest moments down: without them 1 line in 16 went over full scale and could crackle.
 const TONE = { m: "highpass=f=70,bass=g=-3:f=180,", f: "" }, TOPS = [0.71, 0.6, 0.5, 0.42, 0.35];
-const out = path.join(root, "said", who), ids = new Map();
+const out = path.join(root, "said", who), ids = new Map(), parts = new Set();
 for (const mood of ["calm", "excited"]) {
   const dir = path.join(from, mood);
   if (!fs.existsSync(`${dir}/lines.json`)) continue;
-  for (const [id, words] of Object.entries(JSON.parse(fs.readFileSync(`${dir}/lines.json`, "utf8")))) if (fs.existsSync(`${dir}/${id}.wav`)) ids.set(app ? id : lineId(lineKey(words)), `${dir}/${id}.wav`);
+  for (const [id, words] of Object.entries(JSON.parse(fs.readFileSync(`${dir}/lines.json`, "utf8")))) if (fs.existsSync(`${dir}/${id}.wav`)) { ids.set(app ? id : lineId(lineKey(words)), `${dir}/${id}.wav`); if (words.includes("#") || (app && !/\s/.test(words))) parts.add(`${dir}/${id}.wav`); }
+}
+/** A part of a line with a number (kit/tts.js countKeys) or a single word is too short for loudnorm: the gain that makes its voice as loud as the rest, and a
+ * tight cut, so the parts follow each other like one sentence. */
+const LEVEL = -16;
+async function short(file) {
+  const { stdout } = await run("ffmpeg", ["-v", "error", "-i", file, "-af", TONE[who].replace(/,$/, "") || "anull", "-ac", "1", "-ar", "24000", "-f", "s16le", "-"], { encoding: "buffer", maxBuffer: 1e8 });
+  const a = new Int16Array(stdout.buffer.slice(stdout.byteOffset, stdout.byteOffset + (stdout.length & ~1))), n = 480, e = [];
+  for (let i = 0; i + n <= a.length; i += n) { let t = 0; for (let j = i; j < i + n; j++) t += (a[j] / 32768) ** 2; e.push(t / n); }
+  const top = Math.max(...e), on = e.filter((x) => x > top * 0.02), db = 10 * Math.log10(on.reduce((x, y) => x + y, 0) / on.length), first = e.findIndex((x) => x > top * 0.0004), last = e.findLastIndex((x) => x > top * 0.0004);
+  return `atrim=${Math.max(0, first * 0.02 - 0.03)}:${last * 0.02 + 0.05},asetpts=PTS-STARTPTS,${TONE[who]}volume=${(LEVEL - db).toFixed(2)}dB,afade=t=in:d=0.008`;
 }
 fs.mkdirSync(out, { recursive: true }); fs.mkdirSync(path.dirname(list), { recursive: true });
 const jobs = [...ids];
 await Promise.all(Array.from({ length: 8 }, async () => {
   for (let j; (j = jobs.shift());) {
-    const file = path.join(out, `${j[0]}.m4a`);
+    const file = path.join(out, `${j[0]}.m4a`), sound = parts.has(j[1]) ? await short(j[1]) : `${CUT},${TONE[who]}loudnorm=I=-18:TP=-3:LRA=11`;
     for (const top of TOPS) { // making the file small can push a loud moment back up: hold it lower until the finished file is under full scale
-      await run("ffmpeg", ["-v", "error", "-y", "-i", j[1], "-af", `${CUT},${TONE[who]}loudnorm=I=-18:TP=-3:LRA=11,alimiter=limit=${top}:attack=2:release=40:level=false`, "-ar", "24000", "-ac", "1", "-c:a", "aac", "-b:a", "40k", "-movflags", "+faststart", file]);
+      await run("ffmpeg", ["-v", "error", "-y", "-i", j[1], "-af", `${sound},alimiter=limit=${top}:attack=2:release=40:level=false`, "-ar", "24000", "-ac", "1", "-c:a", "aac", "-b:a", "40k", "-movflags", "+faststart", file]);
       const { stderr } = await run("ffmpeg", ["-hide_banner", "-i", file, "-af", "astats=measure_perchannel=none", "-f", "null", "-"]);
       if (Number(/Peak level dB: (\S+)/.exec(stderr)?.[1]) < -0.2) break;
       if (top === TOPS.at(-1)) console.log("still loud:", j[0]);

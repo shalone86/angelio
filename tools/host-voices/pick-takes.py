@@ -2,7 +2,7 @@
 well it fits every word that sounds one sound away (ship: sheep, chip, shop), so a take that could be heard as its look-alike never wins.
 Run: ~/voice/mlx/.venv/bin/python -B tools/host-voices/pick-takes.py <counts|words> <takes folder> <n> <of>   (several at once), then
      ... pick-takes.py choose <takes folder> <folder for main-voice.mjs>. Heard scores are kept in <takes folder>/heard<n>.tsv; safe to run again."""
-import collections, glob, json, os, re, shutil, sys
+import collections, glob, json, math, os, re, shutil, sys
 HERE, HOME = os.path.dirname(os.path.abspath(__file__)), os.path.expanduser("~")
 os.environ["PATH"] = "/opt/homebrew/bin:" + os.environ["PATH"]; os.environ["HF_HUB_OFFLINE"] = "1"
 D = glob.glob(HOME + "/catechism-voices/.venv/lib/python*/site-packages/misaki/data")[0]; PRON = {}
@@ -11,6 +11,13 @@ for f in ("us_silver", "us_gold"):
         p = p.get("DEFAULT") if isinstance(p, dict) else p
         if p: PRON.setdefault(w.lower(), set()).add(re.sub("[ˈˌː]", "", p).replace("ɾ", "t"))
 plain = lambda t: re.sub(r"[^a-z' ]", "", t.lower().replace("-", " ")).strip()
+ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(); TENS = "- - twenty thirty forty fifty sixty seventy eighty ninety".split()
+def digits(t):
+    """What Whisper writes for a number, in words: "2,000." → "two thousand"."""
+    m = re.fullmatch(r"\W*(\d{1,3}(?:,\d{3})*|\d+)\W*", t)
+    if not m: return t
+    n = int(m[1].replace(",", "")); two = lambda v: ONES[v] if v < 20 else TENS[v // 10] + (" " + ONES[v % 10] if v % 10 else "")
+    return f"{two(n // 1000)} thousand" if n >= 1000 and n % 1000 == 0 and n < 100000 else f"{two(n // 100)} hundred" if 100 <= n < 1000 and n % 100 == 0 else two(n) if n < 100 else t
 def pron(w): return set().union(*(PRON.get(x, set()) for x in ({"read": ["reed"], "lead": ["lead"]}.get(w, [w]))))
 def same(a, b): return plain(a).replace(" ", "") == plain(b).replace(" ", "") or bool(pron(plain(a)) & pron(plain(b)))
 def near(p):  # every pronunciation one sound away, as patterns
@@ -47,7 +54,10 @@ def hear(kind, d, n, of):
         w = word(i); C = [w] + R.get(w, [])
         toks = [tok.encode(" " + c[0].upper() + c[1:]) + tok.encode(".") + [tok.eot] for c in C]; m = max(map(len, toks))
         x = mx.array([lead + t + [tok.eot] * (m - len(t)) for t in toks]); p = nn.log_softmax(model.decoder(x, mx.broadcast_to(enc, (len(C), *enc.shape[1:])))[0].astype(mx.float32), axis=-1); p = np.array(mx.take_along_axis(p[:, len(lead) - 1:-1], x[:, len(lead):, None], axis=-1))[..., 0]
-        fit = [float(p[j, :len(t) - 2].sum()) for j, t in enumerate(toks)]  # the words only, not the full stop
+        # the word, and that it ends there (else "four" fits "fourteen" as well as "fourteen" does)
+        full = nn.log_softmax(model.decoder(x, mx.broadcast_to(enc, (len(C), *enc.shape[1:])))[0].astype(mx.float32), axis=-1); stops = mx.array([tok.eot, *(tok.encode(z)[0] for z in (".", ",", "!", "?", "..."))])
+        last = np.array(mx.logsumexp(full[mx.arange(len(C)), mx.array([len(lead) - 1 + len(t) - 2 for t in toks])][:, stops], axis=-1))
+        fit = [float(p[j, :len(t) - 2].sum() + last[j]) for j, t in enumerate(toks)]
         ids = []; q = mx.array([lead])  # and what it hears when nobody asks
         for _ in range(12):
             z = int(mx.argmax(model.decoder(q, enc)[0][0, -1]).item())
@@ -61,11 +71,13 @@ def choose(d, to):
         for l in open(f):
             k, fit, riv, who, free, sec = l.rstrip("\n").split("\t"); H.setdefault(k.split("/")[0], []).append((k, float(fit), float(riv), who, free, float(sec)))
     os.makedirs(to + "/calm", exist_ok=True); bad = {}; mid = sorted(float(x) for x in like.values())[len(like) // 2]
+    kindof = lambda i: re.sub(r"\d+", "7", L[i]) if counts else len(L[i])  # a take much slower or faster than others of its kind is passed over
+    secs = collections.defaultdict(list); [secs[kindof(i)].append(h[5]) for i, hs in H.items() for h in hs]; usual = {i: sorted(secs[kindof(i)])[len(secs[kindof(i)]) // 2] for i in H}
     for i, w in L.items():
         want = plain(S[i]) if counts else w; ok = []
         for k, fit, riv, who, free, sec in H.get(i, []):
-            sure = fit - riv
-            if sure > 1.5 and fit > -4 and (same(free, want) or (counts and plain(free).replace(" ", "") in (want.replace(" ", ""),)) or fit > -.7): ok.append((min(sure, 6) / 6 + max(fit, -4) / 4 + 1.5 * min(float(like.get(k, 0)) - mid, .05), k))
+            sure = fit - riv; heard = same(digits(free), want)
+            if sure > 1.5 and ((heard and (fit > -4 or counts)) or fit > -.7): ok.append((min(sure, 6) / 6 + max(fit, -4) / 4 + 1.5 * min(float(like.get(k, 0)) - mid, .05) - .8 * abs(math.log(sec / usual[i])), k))
         if ok: best[i] = max(ok)[1]; shutil.copy(f"{d}/{best[i]}.wav", f"{to}/calm/{i}.wav")
         else: bad[i] = [want, [(h[0].split("/")[1], round(h[1], 1), round(h[2], 1), h[3], h[4]) for h in H.get(i, [])]]
     json.dump({i: L[i] for i in best}, open(to + "/calm/lines.json", "w"), indent=0); json.dump(bad, open(d + "/bad.json", "w"), indent=0, ensure_ascii=False); print(len(best), "chosen,", len(bad), "with no sure take")
