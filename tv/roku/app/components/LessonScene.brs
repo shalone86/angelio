@@ -11,7 +11,7 @@ sub init()
     m.video.observeField("state", "onState")
     m.video.observeField("position", "onPosition")
     m.slow.observeField("fire", "onSlow")
-    m.video.setFocus(true)
+    m.top.setFocus(true)
 end sub
 
 ' ---- getting the lesson
@@ -330,7 +330,7 @@ sub finish()
     showFocus()
 end sub
 
-' ---- the remote (Back leaves the app, * is Roku's own menu: both are left to Roku)
+' ---- the remote (Back leaves the app: left to Roku)
 
 function onKeyEvent(key as string, press as boolean) as boolean
     if not press or key = "back" or key = "options" then return false

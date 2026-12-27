@@ -4,7 +4,7 @@
 `claude/festive-bell-lc398m`). Played start to end in a Roku simulator; **not yet on a real Roku**. Branch: `claude/roku-app`.
 **Next step:** he picks how to put it on his Roku (below) and plays it. Only then: more lessons, then the game (step 5).
 
-![The world to pick, the answer cards, the right answer, the end](../img/roku-app.jpg)
+![The world to pick, the answer cards, the review, the end](../img/roku-app.jpg)
 
 **First lesson:** Who Is God? (Believe, lesson 1). The shortest 3D lesson, 4 questions and the same 4 again at the end.
 
@@ -37,7 +37,7 @@ answer cards in the picture. It also writes `lesson.json` (each question, its an
 | Lasts | Until another test app replaces it | 120 days |
 
 **To look for on the real Roku:** how fast it starts, a black blink between clips, how quickly OK answers.
-**Before the public store:** direct links to a lesson, voice "play", Roku's caption setting, store pictures and text.
+**Before the public store:** the * button must open Roku's own menu while a video plays, direct links to a lesson, voice "play", Roku's caption setting, store pictures and text.
 
 **Roku's rules** (developer.roku.com, read Dec 26, 2026)
 
