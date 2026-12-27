@@ -8,7 +8,7 @@ course: believe-3d
 number: 1
 excerpt: >-
   God made everything, like an artist making a masterpiece, out of love, and he is always with us. For kids.
-kits: [believe]
+kits: [believe, how-we-live]
 kicker: What We Believe · Lesson 1
 voice:
   speaker: "qwen:own-b"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
@@ -46,9 +46,12 @@ stage:
       cast:
         kid-am: { body: child, figure: child-idle, mark: bedside, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#e8574a", shoes: "#3a2a20" } }
         kid-pm: { body: child, figure: child-asleep, mark: bed, hidden: true, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#e8574a", shoes: "#3a2a20" } }
-        kid-school: { body: child, figure: child-idle, mark: school-a, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#e8574a", shoes: "#3a2a20" } }
-        pal-1: { body: child-girl, figure: child-girl-idle, mark: school-b, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c68c5a", dress: "#f0b632", shoes: "#5a3a1e" } }
-        pal-2: { body: child, figure: child-idle, mark: school-c, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a48", shoes: "#3a2a20" } }
+    school:                   # the brick school of the other lessons (his note, Dec 26: this one still had the old school)
+      set: schoolyard
+      cast:
+        kid-school: { body: child, figure: child-idle, mark: play-1, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#e8574a", shoes: "#3a2a20" } }
+        pal-1: { body: child-girl, figure: child-girl-idle, mark: play-2, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c68c5a", dress: "#f0b632", shoes: "#5a3a1e" } }
+        pal-2: { body: child, figure: child-idle, mark: play-3, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a48", shoes: "#3a2a20" } }
 
 images:
   creation: { file: images/creation.jpg, credit: "Jacopo Torriti, Creation of the World (13th century), Wikimedia Commons" }
@@ -190,8 +193,8 @@ sections:
     cues:
       - { at: 0, camera: window }
       - { at: He's with you, go: day, camera: morning }
-      - { at: at school, camera: school, ease: 0.01, hide: kid-am, show: kid-pm }
-      - { at: when you sleep, camera: night, ease: 0.01, light: day.night }
+      - { at: at school, go: school, camera: wide, kid-school: wave }
+      - { at: when you sleep, go: day, camera: night, hide: kid-am, show: kid-pm, light: day.night }
       - { at: You can talk, go: home, camera: host, dad: wave }
       - { at: That's called prayer, dad: pray }
 

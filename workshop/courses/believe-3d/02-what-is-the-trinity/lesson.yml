@@ -12,8 +12,7 @@ excerpt: >-
 kits: [believe, latin]
 kicker: What We Believe · Lesson 2
 voice:                        # Cloudflare's Aura-2 voice, as on the website (his pick, Dec 16: Arcas for men, Helena for women)
-  speaker: "qwen:storyteller"       # his pick, Dec 18: local Qwen, slowed a little (was Aura Arcas)
-  speed: 0.9
+  speaker: "qwen:own-b"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
 music:
   song: holy-god
   volume: 0.08
@@ -27,7 +26,7 @@ stage:
   mouths: true                # small block mouths (his yes, Dec 26)
   set: classroom
   cast:
-    dad: { body: man-beard, figure: man-beard-idle, mark: host, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
+    dad: { body: man-beard, figure: host-dad-idle, mark: host, look: { hair: "#0e0c0d", eyes: "#120d0b", skin: "#94694e" } }
     kid: { body: child, figure: child-idle, mark: kid, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#e8574a", shoes: "#3a2a20" } }
     s1:  { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c68c5a", dress: "#f0b632", shoes: "#5a3a1e" } }
     s2:  { body: child, figure: child-idle, mark: class-b, hidden: true, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a48", shoes: "#3a2a20" } }
@@ -46,14 +45,14 @@ stage:
       cast:
         priest:   { body: man, figure: priest-idle, mark: priest, look: { hair: "#5a5a5a", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#f4f1e8" } }
         kid-font: { body: child, figure: child-idle, mark: kid, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#ffffff", shoes: "#3a2a20" } }
-        mom-font: { body: woman, figure: woman-idle, mark: mom, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#8a5ac2", belt: "#4a2c1a", shoes: "#3a2a20" } }
-        dad-font: { body: man, figure: man-idle, mark: dad, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#2f5fae", shoes: "#2a1a10" } }
+        mom-font: { body: woman, figure: host-mom-idle, mark: mom, look: { hair: "#1b1719", eyes: "#120d0b", skin: "#bd9068" } }
+        dad-font: { body: man-beard, figure: host-dad-idle, mark: dad, look: { hair: "#0e0c0d", eyes: "#120d0b", skin: "#94694e" } }
     family:
       set: family
       table: 2.4   # his note, Dec 19: a big family, different in every video. Here: Mom, Dad, five kids (one a teen) and Grandpa
       cast:
-        dad-home: { body: man-beard, figure: man-beard-idle, mark: dad-seat, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#4f9a48", belt: "#4a2c1a", shoes: "#4a2c1a" }, pose: sit }
-        mom-home: { body: woman, figure: woman-idle, mark: mom-seat, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#c0262d", belt: "#4a2c1a", shoes: "#3a2a20" }, pose: sit }
+        dad-home: { body: man-beard, figure: host-dad-idle, mark: dad-seat, look: { hair: "#0e0c0d", eyes: "#120d0b", skin: "#94694e" }, pose: sit }
+        mom-home: { body: woman, figure: host-mom-idle, mark: mom-seat, look: { hair: "#1b1719", eyes: "#120d0b", skin: "#bd9068" }, pose: sit }
         kid-home: { body: child, figure: child-idle, mark: back-1, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#e8574a", shoes: "#3a2a20" }, pose: sit }
         sis-home: { body: child-girl, figure: child-girl-idle, mark: back-4, bow: "#f4efe2", look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#f0b632", shoes: "#3a2a20" }, pose: sit }
         gpa-home: { body: grandfather, figure: grandfather-idle, mark: end-l, pose: sit, poses: { sheet: old-man-poses }, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
