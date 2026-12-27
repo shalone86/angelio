@@ -374,21 +374,37 @@
   // Cloth of light (his note, Dec 26, 2026: "the lady's clothes should be shimmering just like her halo"): the halo's gold band slides over white
   // or blue cloth in one of these colors, which shines by itself. For Our Lady when she appears, and only then. 4 in the same block attribute.
   const LIGHT_CLOTH = { "#fefaef": 4, "#f8f3e5": 4, "#f3ecda": 4, "#4a8bdb": 4 };
+  // Easter sunrise (his pick in the risen Jesus workshop, Dec 27, 2026): the risen Jesus' white robe, and only his, is rose and gold at the hem and
+  // white at the shoulders, with little lights rising (`morning`). By the figure's name, not a color: 5 cloth, 6 belt in the block attribute, then its place.
+  const RISEN = { "#f2efe4": 5, "#e6dfcc": 6 };
+  function risenRobe(c) {
+    if (!/^jesus-risen/.test(String(c.figure || ""))) return undefined;
+    const to = Object.fromEntries(Object.entries(c.recolor || {}).map(([k, v]) => [k.toLowerCase(), String(c.look?.[v] ?? v).toLowerCase()]));
+    return Object.fromEntries(Object.entries(RISEN).map(([k, n]) => [to[k] ?? k, n]));
+  }
   const CLOCK = { value: 0 };                                                               // the idle time, for silk and clouds
   const shineOf = (c) => { const k = String(c).toLowerCase().slice(0, 7); return METALS[k] || SILKS[k] || LIGHT_CLOTH[k] || 0; };
   function metalMat(THREE, params) {
     const mat = new THREE.MeshLambertMaterial(params);
     mat.onBeforeCompile = (sh) => {
       sh.uniforms.silkT = CLOCK;
-      sh.vertexShader = "attribute vec4 metal;\nvarying vec4 vMetal;\nvarying vec3 vMetalN;\nvarying vec3 vMetalP;\n" + sh.vertexShader.replace("#include <fog_vertex>", `#include <fog_vertex>
-        vMetal = metal; vMetalN = inverseTransformDirection(transformedNormal, viewMatrix);
+      sh.vertexShader = "attribute vec4 metal;\nvarying vec4 vMetal;\nvarying vec3 vMetalN;\nvarying vec3 vMetalP;\nvarying vec3 vMetalB;\n" + sh.vertexShader.replace("#include <fog_vertex>", `#include <fog_vertex>
+        vMetal = metal; vMetalB = sign(position) * 0.5; vMetalN = inverseTransformDirection(transformedNormal, viewMatrix);
         vec4 metalP = vec4(transformed, 1.0);
         #ifdef USE_INSTANCING
           metalP = instanceMatrix * metalP;
         #endif
         vMetalP = (modelMatrix * metalP).xyz;`);
-      sh.fragmentShader = "uniform float silkT;\nvarying vec4 vMetal;\nvarying vec3 vMetalN;\nvarying vec3 vMetalP;\n" + sh.fragmentShader.replace("#include <tonemapping_fragment>", `
-        if (vMetal.x > 3.5) {
+      sh.fragmentShader = "uniform float silkT;\nvarying vec4 vMetal;\nvarying vec3 vMetalN;\nvarying vec3 vMetalP;\nvarying vec3 vMetalB;\n" + sh.fragmentShader.replace("#include <tonemapping_fragment>", `
+        if (vMetal.x > 4.5) {
+          vec3 mC = diffuseColor.rgb, mLit = gl_FragColor.rgb, mQ = vMetal.yzw + vMetalB;
+          float mShade = clamp(dot(mLit, vec3(0.34)) / dot(max(mC, vec3(0.02)), vec3(0.34)), 0.0, 1.1);
+          float mUp = clamp(mQ.y / 4.0 + 0.07 * sin(mQ.x * 1.2 + silkT * 0.7) + 0.05 * sin(silkT * 0.9), 0.0, 1.0);
+          vec3 mOut = mix(mix(vec3(1.0, 0.7, 0.64), vec3(1.0, 0.87, 0.58), smoothstep(0.0, 0.36, mUp)), vec3(1.0, 0.985, 0.94), smoothstep(0.3, 0.74, mUp));
+          mOut = mOut * mix(0.8, 1.0, mShade) + vec3(1.0, 0.93, 0.75) * pow(max(0.0, cos(mQ.y * 1.1 - silkT * 0.9)), 12.0) * 0.22;
+          mOut = mix(mOut, vec3(1.0, 0.82, 0.42), step(5.5, vMetal.x) * 0.35);
+          gl_FragColor.rgb = min(mOut, vec3(1.0)) * min(1.0, dot(mC, vec3(0.3333)) / 0.86);   // a robe painted a little darker (before a white sky) stays so
+        } else if (vMetal.x > 3.5) {
           vec3 mN = normalize(vMetalN), mV = normalize(cameraPosition - vMetalP), mC = diffuseColor.rgb, mLit = gl_FragColor.rgb;
           float mShade = clamp(dot(mLit, vec3(0.34)) / dot(max(mC, vec3(0.02)), vec3(0.34)), 0.0, 1.1);
           float mE = (vMetalP.x + vMetalP.y * 0.7) * 5.2 + (mN.x * 1.45 + mN.y * 1.15 + (mV.x + mV.y) * 0.35) * 0.5 + silkT * 1.1;
@@ -428,13 +444,26 @@
     return mat;
   }
   /** The metal blocks of one instanced mesh, by their colors in order; the mesh is left alone when it has none. */
-  function shineMetal(THREE, mesh, colors, params = {}) {
-    if (!colors.some(shineOf)) return mesh;
+  function shineMetal(THREE, mesh, colors, params = {}, robe = null) {   // robe: { of: risenRobe(), cells, mid, big }
+    const cloth = (c) => (robe && robe.of[String(c).toLowerCase()]) || 0;
+    if (!colors.some((c) => cloth(c) || shineOf(c))) return mesh;
     const a = new Float32Array(colors.length * 4);
-    colors.forEach((c, i) => { a[i * 4] = shineOf(c); for (let k = 1; k < 4; k++) a[i * 4 + k] = hash(i, k, 7) * 2 - 1; });
+    colors.forEach((c, i) => { if (cloth(c)) { const q = robe.cells[i]; a.set([cloth(c), (q[0] - robe.mid) / robe.big, q[1] / robe.big, q[2] / robe.big], i * 4); return; } a[i * 4] = shineOf(c); for (let k = 1; k < 4; k++) a[i * 4 + k] = hash(i, k, 7) * 2 - 1; });
     const was = mesh.geometry.parameters; mesh.geometry = mesh.geometry.clone(); mesh.geometry.parameters ??= was; mesh.geometry.setAttribute("metal", new THREE.InstancedBufferAttribute(a, 4));
     mesh.material = metalMat(THREE, { color: 0xffffff, ...params });
     return mesh;
+  }
+
+  /** The risen Jesus' morning: a soft light behind him, and little lights that rise from his robe. */
+  function morning(THREE, V, glow) {
+    const g = new THREE.Group(), N = 26, u = V / FIG_V, m4 = new THREE.Matrix4(), r = (i, k) => hash(i, k, 11), back = glow ? glow("#ffe09a", 2.5 * u) : null;
+    const bits = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ color: "#fff0b4", transparent: true, opacity: 0.95 }), N);
+    bits.frustumCulled = false; bits.castShadow = false; bits.userData.ignoreBounds = true; g.add(bits);
+    if (back) { back.position.y = 0.55 * u; back.material.uniforms.push.value = -0.55 * u; back.userData.ignoreBounds = true; back.renderOrder = 0.5; g.add(back); }   // pushed away from the camera: always behind him
+    return { group: g, tick(t) {
+      for (let i = 0; i < N; i++) { const p = (t * (0.1 + 0.07 * r(i, 1)) + r(i, 2)) % 1, a = r(i, 3) * 6.283 + t * 0.15, d = (0.36 + 0.2 * r(i, 4) + p * 0.1) * u, s = 0.026 * u * Math.sin(p * Math.PI) * (0.6 + 0.8 * r(i, 5)); bits.setMatrixAt(i, m4.makeScale(s, s, s).setPosition(Math.cos(a) * d, (0.05 + p * 1.25) * u, Math.sin(a) * d)); }
+      bits.instanceMatrix.needsUpdate = true; if (back) back.material.uniforms.amt.value = 0.4 + 0.05 * Math.sin(t * 1.5);
+    } };
   }
 
   /** Her veil is drawn as one skin, like hair: where it is cloth of light, it shimmers too. */
@@ -806,7 +835,7 @@
     // the cast: his characters. Stand-ins are built here only until his <body>-poses.vox files are loaded instead.
     const cast = {};
     for (const [name, c] of Object.entries(lesson.stage.cast || {})) {
-      const fig = (opts.figures && opts.figures[name]) || (c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), false, c.poseCells, { bob: c.bob, ash: c.ash, tattoo: c.tattoo, walks: c.walks || tl.cues.some((q) => q[name]?.walk), lamp: c.halo !== "add", halo: (c.halo === "add" ? true : c.halo) ?? (isAngel(c) || undefined), angel: isAngel(c), glow, eyes: c.look?.eyes ?? "#0066ff", hair: c.look?.hair ?? "#255359", skin: c.look?.skin, crown: c.crown, up: c.pose === "hands-up" || tl.cues.some((q) => q[name] === "hands-up" || q[name]?.pose === "hands-up"), uses: usesOf(name, c) }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name));
+      const fig = (opts.figures && opts.figures[name]) || (c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), false, c.poseCells, { bob: c.bob, ash: c.ash, tattoo: c.tattoo, walks: c.walks || tl.cues.some((q) => q[name]?.walk), lamp: c.halo !== "add", halo: (c.halo === "add" ? true : c.halo) ?? (isAngel(c) || undefined), angel: isAngel(c), robe: risenRobe(c), glow, eyes: c.look?.eyes ?? "#0066ff", hair: c.look?.hair ?? "#255359", skin: c.look?.skin, crown: c.crown, up: c.pose === "hands-up" || tl.cues.some((q) => q[name] === "hands-up" || q[name]?.pose === "hands-up"), uses: usesOf(name, c) }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name));
       const mark = set.marks[c.mark];
       fig.group.position.set(...mark.pos);
       fig.group.rotation.y = mark.face ?? 0;
@@ -815,7 +844,7 @@
     }
     // people in an away scene (`stage.away.<name>.cast`): his characters there, on that scene's marks (`lie: true` lies down)
     for (const a of Object.values(away)) for (const [name, c] of Object.entries(a.spec.cast || {})) {
-      const fig = c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), c.lie, c.poseCells, { bob: c.bob, ash: c.ash, tattoo: c.tattoo, walks: c.walks || tl.cues.some((q) => q[name]?.walk), lamp: c.halo !== "add", halo: (c.halo === "add" ? true : c.halo) ?? (isAngel(c) || undefined), angel: isAngel(c), glow, eyes: c.look?.eyes ?? "#0066ff", hair: c.look?.hair ?? "#255359", skin: c.look?.skin, crown: c.crown, up: c.pose === "hands-up" || tl.cues.some((q) => q[name] === "hands-up" || q[name]?.pose === "hands-up"), uses: usesOf(name, c) }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name);
+      const fig = c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), c.lie, c.poseCells, { bob: c.bob, ash: c.ash, tattoo: c.tattoo, walks: c.walks || tl.cues.some((q) => q[name]?.walk), lamp: c.halo !== "add", halo: (c.halo === "add" ? true : c.halo) ?? (isAngel(c) || undefined), angel: isAngel(c), robe: risenRobe(c), glow, eyes: c.look?.eyes ?? "#0066ff", hair: c.look?.hair ?? "#255359", skin: c.look?.skin, crown: c.crown, up: c.pose === "hands-up" || tl.cues.some((q) => q[name] === "hands-up" || q[name]?.pose === "hands-up"), uses: usesOf(name, c) }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name);
       a.scene.add(fig.group); glowFigure(THREE, fig, c.glow, c.glowAmount);
       cast[name] = { ...fig, spec: c, home: c.mark, marks: a.set.marks, solids: a.set.solids, ground: a.set.ground, place: Object.keys(away).find((k) => away[k] === a) };
     }
@@ -1913,7 +1942,8 @@
       const cen = f0.find((c) => c[5] === 1);                         // his censer voxel (three.mjs marks it): the smoke's source
       if (cen) mesh.userData.censer = [cen[0] * V, (cen[1] + 0.6) * V, cen[2] * V];
       torso.forEach(([x, y, z, c], j) => { m4.makeTranslation(x * V, y * V, z * V); mesh.setMatrixAt(j, m4); mesh.setColorAt(j, col.set(c)); });
-      if (!opts.angel) shineMetal(THREE, mesh, torso.map((c) => c[3]));
+      const eyesAt = opts.robe ? drawCells.filter((c) => String(c[3]).toLowerCase() === String(opts.eyes).toLowerCase()).map((c) => c[0]) : [];
+      if (!opts.angel) shineMetal(THREE, mesh, torso.map((c) => c[3]), {}, opts.robe ? { of: opts.robe, cells: torso, mid: eyesAt.length ? (Math.min(...eyesAt) + Math.max(...eyesAt)) / 2 : 0, big: tall > 12 ? 2 : 1 } : null);
       for (const h of mesh.userData.hair || []) h.hide();             // the skin draws these
       mesh.castShadow = true; mesh.receiveShadow = true; mesh.visible = i === 0; body.add(mesh);
       if (opts.angel) mesh.add(angelDepth(THREE, mesh));
@@ -1994,8 +2024,9 @@
       for (const o of worn) { const g = o.userData.gear, k = V / FIG_V; o.visible = !!h; if (!h) continue; if (g.hand === "shield") o.position.set(mid + Math.sign(mid - h[0]) * (2.6 * V + g.half * k), Math.max(0.02, h[1] - 0.45 * V - g.grip * k), h[2] + 2.05 * V + g.depth * k); else o.position.set(h[0] - Math.sign(mid - h[0]) * 0.32 * V, h[1] - g.grip * k, h[2] + 0.5 * V); }
     }
     const S_cross = (n) => sheetIds[n]?.length === 4;
+    const dawn = opts.robe && !lie ? morning(THREE, V, opts.glow) : null; if (dawn) group.add(dawn.group);
     function pose(poseName, k, walk, idle, prev, since = 0, carrying = false) {
-      haloClock.value = idle || 0;
+      haloClock.value = idle || 0; dawn?.tick(idle || 0);
       // walking: his walk frames in step (else the idle, bobbing); kneel or pray: his kneel model; else his idle
       // his poses file has them all: each pose its frames (SHEET), the hand where he painted it
       if (walk && carrying && carry[poseName]) { const m = Math.floor(walk.phase / Math.PI) % 2; show(carry[poseName][m]); if (made[poseName][m].userData.hand) handSpot.position.set(...made[poseName][m].userData.hand); body.position.y = 0; return; }
