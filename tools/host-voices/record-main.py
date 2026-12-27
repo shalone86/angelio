@@ -1,6 +1,6 @@
 """Records the main Angelio voice (lines-main.json from say-main.mjs): the owner's own voice, copied from two readings that stay on his Mac
-(~/catechism-voices/refs-own: own-b calm, own-d excited), never in the repo. Calm for home pages and directions, excited for praise and the games.
-Qwen's takes of one line differ a lot in pitch, so each line is made a few times (excited 7, calm 3) and the take nearest the one he picked is kept.
+(~/catechism-voices/refs-own: own-f calm, own-h excited: his picks on Dec 26, read again without the fan), never in the repo. Calm for home pages and directions, excited for praise and the games.
+Qwen's takes of one line differ a lot in pitch, so each line is made a few times (excited 6, calm 3) and the take nearest the one he picked is kept.
 Run: ~/catechism-voices/.venv/bin/python tools/host-voices/record-main.py <out folder> [calm|excited] [how many]. Safe to run again: only missing lines."""
 import json, os, re, sys, time
 HERE, HOME = os.path.dirname(os.path.abspath(__file__)), os.path.expanduser("~/catechism-voices"); SHOP = os.path.join(HERE, "../../workshop/three"); REFS = HOME + "/refs-own/"; sys.path[:0] = [HERE, SHOP]
@@ -10,8 +10,8 @@ GAMES = ("kit", "belltower", "candles", "garden", "kitchen", "match", "porter", 
 DIRECT = re.compile(r"^(Tap|Find|Get|Pick|Write|Play|Finish|Choose|Look|Drag|Hold|Press|Wait|Move|Put|Turn|Use|Start|Say|Fill|Open|Reset|Scratchpad|Keep)\b")
 def mood(app, x): return "excited" if app in GAMES and x.rstrip('"”').endswith("!") and not DIRECT.match(x) else "calm"
 # the reading each mood copies, the middle and the high (Hz) to aim for, the takes to make, and how freely Qwen speaks (None: its own setting).
-# Excited: his real reading. Calm: the take he picked on Dec 26 (refs-own/own-b.json: 117 Hz, seed 13, then 12), with his real reading's high.
-MOODS = {"excited": ("own-d", (178, 229), range(11, 18), .6), "calm": ("own-b", (117, 182), (13, 12, 14), None)}
+# The middle and the high are each reading's own.
+MOODS = {"excited": ("own-h", (220, 273), range(11, 17), .6), "calm": ("own-f", (108, 192), (13, 12, 14), None)}
 def far(a, sr, REAL):
     import numpy as np
     n, o = sr // 25, []; top = max((float(np.sqrt((a[i:i + n] ** 2).mean())) for i in range(0, max(1, len(a) - n), n)), default=0)
@@ -28,7 +28,7 @@ def main():
     for app, L in json.load(open(f"{HERE}/lines-main.json")).items():
         for x in L: want[mood(app, x)][lid(key(x))] = x
     t0 = time.time(); left = 0
-    for m in ("excited", "calm"):
+    for m in ("calm", "excited"):
         if only and m != only: continue
         d = f"{out}/{m}"; os.makedirs(d, exist_ok=True); json.dump(want[m], open(d + "/lines.json", "w"), indent=0)
         todo = [(i, x) for i, x in want[m].items() if not os.path.exists(f"{d}/{i}.wav")][:most]; print(m, len(want[m]), "lines,", len(todo), "to make", flush=True)
