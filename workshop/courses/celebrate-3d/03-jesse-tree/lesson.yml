@@ -25,6 +25,7 @@ images:                       # real pictures, saved with the lesson
   forefathers: { file: images/forefathers.jpg, credit: "The Sunday of the Holy Forefathers, Menologion of Basil II (about 1000), Vatican Library. Wikimedia Commons" }
 
 stage:
+  mouths: true                # small block mouths (his yes, Dec 26)
   set: jesse-corner           # the Advent prayer corner, with camera spots for the tree (kit.js)
   cast:
     dad: { body: woman, figure: woman-idle, mark: lectern-side, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#3a2a20", shoes: "#3a2a20" } }   # Mom teaches the whole series (his pick, Dec 22; the cue name stays dad)

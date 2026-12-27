@@ -28,6 +28,7 @@ images:
   picture: { file: images/nativity.jpg, credit: "The Nativity, icon (15th century), Annunciation Cathedral, Moscow. Wikimedia Commons" }
 
 stage:
+  mouths: true                # small block mouths (his yes, Dec 26)
   set: prayer-corner-day
   touch: [[jesus-h, fr2], [fr3, h4]]   # the friends are up on the roof, over the others
   cast:

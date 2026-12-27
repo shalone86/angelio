@@ -33,6 +33,7 @@ thumb:
     - { figure: child-idle, size: 1.25, pos: [-1.2, 0, 0.1], face: 0.35, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#4a8a8a", shoes: "#5a3b26" } }
     - { figure: child-girl-idle, size: 1.25, pos: [1.2, 0, 0.1], face: -0.35, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", dress: "#d8a03a", shoes: "#5a3b26" } }
 stage:
+  mouths: true                # small block mouths (his yes, Dec 26)
   set: lawrence-rome
   cast:
     lawrence: { body: man, figure: lawrence-deacon-idle, mark: lawrence, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }

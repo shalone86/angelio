@@ -32,6 +32,7 @@ thumb:
     - { figure: child-idle, size: 1.25, pos: [-1.38, 0, 0.1], face: 0.35, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#6f4329", shirt: "#c8843c", shoes: "#5a3b26" } }
     - { figure: child-idle, size: 1.25, pos: [1.38, 0, 0.1], face: -0.35, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#5a3520", shirt: "#a85a34", shoes: "#5a3b26" } }
 stage:
+  mouths: true                # small block mouths (his yes, Dec 26)
   set: buganda-court
   cast:
     king-v: { body: man, figure: king-mwanga-idle, mark: king, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#6f4329" } }

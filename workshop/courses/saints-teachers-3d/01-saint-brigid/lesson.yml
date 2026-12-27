@@ -34,6 +34,7 @@ thumb:
     - { figure: child-idle, size: 1.25, pos: [-1.2, 0, 0.1], face: 0.35, look: { hair: "#c86a34", eyes: "#2a1a10", skin: "#f2cfae", shirt: "#c8503a", shoes: "#5a3b26" } }
     - { figure: child-girl-idle, size: 1.25, pos: [1.2, 0, 0.1], face: -0.35, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#a8703e", dress: "#e8b83a", shoes: "#5a3b26" } }
 stage:
+  mouths: true                # small block mouths (his yes, Dec 26)
   set: irish-dairy
   cast:
     brigid: { body: woman, figure: woman-idle, mark: brigid-churn, recolor: { "#3399cc": "#f2cfae" }, look: { hair: "#a8502a", eyes: "#2a1a10", skin: "#f2cfae", dress: "#4f8a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }

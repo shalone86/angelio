@@ -32,6 +32,7 @@ thumb:
     - { figure: child-girl-idle, size: 1.25, pos: [-1.38, 0, 0.1], face: 0.35, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#dcaa7c", dress: "#3f8ab0", shoes: "#5a3b26" } }
     - { figure: child-idle, size: 1.25, pos: [1.38, 0, 0.1], face: -0.35, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#c8603a", shoes: "#5a3b26" } }
 stage:
+  mouths: true                # small block mouths (his yes, Dec 26)
   set: galilee-yard
   cast:
     mar-v: { body: child-girl, figure: child-girl-idle, mark: girl, recolor: { "#3399cc": "#dcaa7c" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#dcaa7c", dress: "#3f8ab0", shoes: "#5a3b26" } }

@@ -30,6 +30,7 @@ thumb:
     - { figure: st-raphael-idle, size: 0.9, pos: [1.0, 0, -0.1], face: -0.3, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
 
 stage:
+  mouths: true                # small block mouths (his yes, Dec 26)
   set: classroom
   cast:
     dad: { body: man-beard, figure: man-beard-idle, mark: host, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }

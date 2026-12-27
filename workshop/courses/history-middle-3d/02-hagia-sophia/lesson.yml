@@ -29,6 +29,7 @@ thumb:
     - { figure: woman-veil-idle, size: 0.5, pos: [0.52, 0, -0.1], face: -0.35, recolor: { "#f4efe6": "#d8a050" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#c89060", dress: "#3f6a8a", belt: "#3a2a20", shoes: "#5a4030" } }
 
 stage:
+  mouths: true                # small block mouths (his yes, Dec 26)
   set: grandpas-study
   cast:
     grandpa: { body: old-man, figure: old-man-idle, mark: host, hidden: true, poses: { sheet: old-man-poses }, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#8a5638", shirt: "#8c3b46", belt: "#3a2820", shoes: "#3a2a20" } }

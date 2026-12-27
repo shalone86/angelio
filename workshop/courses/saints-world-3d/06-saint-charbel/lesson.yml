@@ -31,6 +31,7 @@ thumb:
     - { figure: child-girl-idle, size: 1.25, pos: [-1.38, 0, 0.1], face: 0.35, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c", dress: "#c8503a", shoes: "#5a3b26" } }
     - { figure: child-idle, size: 1.25, pos: [1.38, 0, 0.1], face: -0.35, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", shirt: "#4a9a6a", shoes: "#5a3b26" } }
 stage:
+  mouths: true                # small block mouths (his yes, Dec 26)
   set: kafra-meadow
   cast:
     you-v: { body: child, figure: child-idle, mark: boy, recolor: { "#3399cc": "#dcae84" }, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#dcae84", shirt: "#c8a05a", shoes: "#5a3b26" } }

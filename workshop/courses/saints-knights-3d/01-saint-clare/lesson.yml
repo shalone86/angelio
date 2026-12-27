@@ -31,6 +31,7 @@ thumb:
     - { figure: child-girl-idle, size: 1.25, pos: [-1.62, 0, 0.1], face: 0.35, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", dress: "#c8503a", shoes: "#5a3b26" } }
     - { figure: child-idle, size: 1.25, pos: [1.62, 0, 0.1], face: -0.35, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#e0a83a", shoes: "#5a3b26" } }
 stage:
+  mouths: true                # small block mouths (his yes, Dec 26)
   set: assisi-square
   cast:
     francis: { body: man, figure: saint-francis-idle, tonsure: crown, mark: francis, recolor: { "#3b82f6": none, "#60a5fa": none }, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#d8a878" } }

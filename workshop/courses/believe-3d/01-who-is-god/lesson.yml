@@ -24,6 +24,7 @@ thumb:
     - { kit: heart, pos: [0.26, 0.03, 0.08], face: -0.22, scale: 1.25, light: [glow] }
 
 stage:
+  mouths: true                # small block mouths (his yes, Dec 26)
   set: classroom
   cast:
     dad: { body: man-beard, figure: man-beard-idle, mark: host, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }

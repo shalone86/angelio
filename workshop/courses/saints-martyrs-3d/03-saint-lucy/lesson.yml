@@ -32,6 +32,7 @@ thumb:
     - { figure: child-girl-idle, size: 1.25, pos: [-1.2, 0, 0.1], face: 0.35, look: { hair: "#141014", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#f4f1e8", shoes: "#5a3b26" } }
     - { figure: child-idle, size: 1.25, pos: [1.2, 0, 0.1], face: -0.35, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#e0b48c", shirt: "#f4f1e8", shoes: "#5a3b26" } }
 stage:
+  mouths: true                # small block mouths (his yes, Dec 26)
   set: lucy-harbor
   cast:
     lucy: { body: woman, figure: woman-veil-idle, mark: lucy, recolor: { "#f4efe6": "#f6e2b4" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", dress: "#f4f1e8", belt: "#b8566e", shoes: "#3a2a20" } }

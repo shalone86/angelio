@@ -32,6 +32,7 @@ thumb:
     - { figure: child-idle, size: 1.25, pos: [-1.38, 0, 0.1], face: 0.35, look: { hair: "#c86a34", eyes: "#2a1a10", skin: "#f2cfae", shirt: "#4a7ab8", shoes: "#5a3b26" } }
     - { figure: child-girl-idle, size: 1.25, pos: [1.38, 0, 0.1], face: -0.35, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#c8506a", shoes: "#5a3b26" } }
 stage:
+  mouths: true                # small block mouths (his yes, Dec 26)
   set: dunstan-cell
   cast:
     dunstan: { body: man, figure: monk-brown-idle, tonsure: crown, mark: dunstan, recolor: { "#4a2c1a": "#2e2e36" }, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a" } }

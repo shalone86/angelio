@@ -32,6 +32,7 @@ thumb:
     - { figure: child-girl-idle, size: 1.25, pos: [-1.38, 0, 0.1], face: 0.35, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#e0b48c", dress: "#3f8a7a", shoes: "#5a3b26" } }
     - { figure: child-idle, size: 1.25, pos: [1.38, 0, 0.1], face: -0.35, look: { hair: "#c8904a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#c8503a", shoes: "#5a3b26" } }
 stage:
+  mouths: true                # small block mouths (his yes, Dec 26)
   set: kolbe-chapel
   cast:
     ray: { body: child, figure: child-idle, mark: boy, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#5a3a22", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4a7aa8", shoes: "#5a3b26" } }

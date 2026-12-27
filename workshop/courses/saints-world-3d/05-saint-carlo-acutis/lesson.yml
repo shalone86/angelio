@@ -30,6 +30,7 @@ thumb:
     - { figure: child-girl-idle, size: 1.25, pos: [-1.38, 0, 0.1], face: 0.35, look: { hair: "#c8904a", eyes: "#2a1a10", skin: "#f2cfae", dress: "#7a5aa0", shoes: "#5a3b26" } }
     - { figure: child-idle, size: 1.25, pos: [1.38, 0, 0.1], face: -0.35, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#e0a83a", shoes: "#5a3b26" } }
 stage:
+  mouths: true                # small block mouths (his yes, Dec 26)
   set: carlo-room
   cast:
     car-v: { body: child, figure: child-idle, mark: carlo, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#3f7ab8", shoes: "#5a3b26" } }

@@ -21,6 +21,7 @@ images:
   magi: { file: images/adoration-of-the-magi.jpg, credit: "The Adoration of the Magi, icon by Emmanuel Tzanes (1667). Wikimedia Commons" }
 
 stage:
+  mouths: true                # small block mouths (his yes, Dec 26)
   set: epiphany-corner # the prayer corner with a front door on the left wall (for the chalk blessing)
   cast:
     # his characters (`figure:`), dressed with `look`

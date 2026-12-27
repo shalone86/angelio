@@ -31,6 +31,7 @@ thumb:
     - { figure: child-girl-idle, size: 1.25, pos: [-1.38, 0, 0.1], face: 0.35, look: { hair: "#1f140c", eyes: "#2a1a10", skin: "#cf9a68", dress: "#c8503a", shoes: "#5a3b26" } }
     - { figure: child-idle, size: 1.25, pos: [1.38, 0, 0.1], face: -0.35, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c", shirt: "#e0a83a", shoes: "#5a3b26" } }
 stage:
+  mouths: true                # small block mouths (his yes, Dec 26)
   set: red-monastery
   cast:
     ners-b: { body: child, figure: child-idle, mark: nerses, recolor: { "#3399cc": "#cf9a68" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#cf9a68", shirt: "#3f7a9a", shoes: "#5a3b26" } }
