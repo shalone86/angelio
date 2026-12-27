@@ -28,9 +28,8 @@ thumb:
   lower: 20
   hero:
     - { kit: carmel-window, scale: 1.0, pos: [0, -0.3, -1.2] }
-    - { figure: saint-therese-idle, size: 1.72, pos: [-0.48, -0.12, 0.1], face: 0.25, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
-    - { kit: thumb-halo, v: 0.22, pos: [-0.48, -0.12, 0.1], face: 0.15 }
-    - { kit: red-roses, scale: 1.5, pos: [0.72, -0.12, 0.2], face: -0.2 }
+    - { figure: child-girl-idle, size: 1.4, pos: [-0.55, -0.12, 0.25], face: 0.35, look: { hair: "#c8903a", eyes: "#2a1a10", skin: "#f0c69a", dress: "#a8c4e4" } }
+    - { kit: smile-statue, scale: 2.0, pos: [0.52, -0.12, 0.0], face: -0.2 }
 
 stage:
   set: grandpas-study

@@ -26,10 +26,10 @@ thumb:
   lower: 20
   hero:
     - { kit: council-window, scale: 1.0, pos: [0, -0.3, -1.2] }
-    - { figure: saint-john-xxiii-idle, size: 1.72, pos: [-0.62, -0.12, 0.1], face: 0.25, look: { hair: "#d8d4cc", eyes: "#2a1a10", skin: "#f0c69a" } }
-    - { kit: thumb-halo, v: 0.22, pos: [-0.62, -0.12, 0.1], face: 0.15 }
-    - { figure: east-bishop-liturgy-idle, size: 2.0, pos: [0.42, -0.12, 0.05], face: -0.2, recolor: { "#ffff33": "#e0b44a", "#ffcc66": "#e0b44a" }, look: { hair: "#5a4030", eyes: "#2a1a10", skin: "#c89060" } }
-    - { figure: bishop-mass-idle, size: 2.05, pos: [1.2, -0.12, -0.15], face: -0.35, recolor: { "#ffff33": "#e0b44a", "#ffff00": "#e0b44a" }, look: { hair: "#1a1210", eyes: "#2a1a10", chasuble: "#f4efe2", skin: "#6f4329" } }
+    - { figure: saint-john-xxiii-idle, size: 1.72, pos: [0, -0.12, 0.35], face: 0.05, look: { hair: "#d8d4cc", eyes: "#2a1a10", skin: "#f0c69a" } }
+    - { kit: thumb-halo, v: 0.22, pos: [0, -0.12, 0.35], face: 0.02 }
+    - { figure: east-bishop-liturgy-idle, size: 2.0, pos: [-1.0, -0.12, -0.2], face: 0.3, recolor: { "#ffff33": "#e0b44a", "#ffcc66": "#e0b44a" }, look: { hair: "#5a4030", eyes: "#2a1a10", skin: "#c89060" } }
+    - { figure: bishop-mass-idle, size: 2.05, pos: [1.0, -0.12, -0.2], face: -0.35, recolor: { "#ffff33": "#e0b44a", "#ffff00": "#e0b44a" }, look: { hair: "#1a1210", eyes: "#2a1a10", chasuble: "#f4efe2", skin: "#6f4329" } }
 
 stage:
   set: grandpas-study
