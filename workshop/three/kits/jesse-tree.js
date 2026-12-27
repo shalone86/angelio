@@ -477,7 +477,6 @@
   // ───────── away scene: the hills by Bethlehem, where Samuel anoints young David (1 Samuel 16). Part hills.oil: the
   // oil from Samuel's horn, and a soft light over David. The flock is the Christmas kit's (load christmas too). ─────────
   SETS.hills = function (THREE, scene) {
-    const { Vox } = LC;
     // who comes by now and then, behind and above the people
     const beasts = LC.critters(THREE, scene, [
       { is: "rabbit-a", from: [-2.3, 0, -3.1], to: [2.2, 0, -2.9], first: 4, every: 23 },
@@ -491,23 +490,19 @@
     };
     scene.background = new THREE.Color("#a8d4f0");
     scene.fog = new THREE.Fog("#cfe4f0", 10, 34);
-    const G = 0.25, ground = new Vox();
-    for (let x = -40; x <= 40; x++) for (let z = -60; z <= 20; z++) {
-      const h = Math.max(0, Math.round(Math.sin(x * 0.11) * 1.5 + Math.sin(z * 0.09 + 1) * 1.5 + (z < -16 ? (-16 - z) * 0.18 : 0)));
-      const near = Math.hypot(x * G, z * G + 1.2) < 3.2 || Math.hypot(x * G + 3.3, z * G + 0.5) < 2.3;   // and level under the flock
-      const top = near ? 0 : h, c = hash(x, top, z) < 0.5 ? "#7aa84a" : "#6e9a42";
-      ground.set(x, top, z, (hash(x, 1, z) < 0.06 ? "#b8a070" : c));
-      if (top > 0) ground.set(x, top - 1, z, "#8a7a50");
-    }
-    const gm = ground.mesh(THREE, G, { shadow: false }); gm.position.y = -G; gm.receiveShadow = true; scene.add(gm);
-    // little Bethlehem on a far hill: white houses with flat roofs
-    for (let i = 0; i < 14; i++) box(0.5 + hash(i, 1, 1) * 0.5, 0.4 + hash(i, 2, 2) * 0.5, 0.5 + hash(i, 3, 3) * 0.4, hash(i, 4, 4) < 0.5 ? "#efe4cc" : "#e2d4b4", -3.5 + (i % 7) * 0.75, 2.4 + Math.floor(i / 7) * 0.3, -13 - Math.floor(i / 7) * 0.8);
-    // olive trees
-    for (const [x, z] of [[-2.6, -1.6], [2.8, -2.4], [-3.4, -4.2], [3.8, 0.4]]) {
-      box(0.16, 0.9, 0.16, "#7a5a3a", x, 0.45, z);
-      // each leaf clump a little different in size and height: clumps with faces in the same plane flickered (his note, Dec 18)
-      for (let k = 0; k < 5; k++) box(0.55 - k * 0.017, 0.35 - k * 0.013, 0.55 - k * 0.021, k % 2 ? "#7a9a5a" : "#6a8a50", x + Math.sin(k * 2.1) * 0.25, 1.0 + (k % 3) * 0.15 + k * 0.009, z + Math.cos(k * 2.1) * 0.25);
-    }
+    // rolling pasture in small blocks, level under the people and the flock; terraces and olive groves; Bethlehem on its hill behind
+    const V = LC.voxels, soft = (k) => { k = Math.max(0, Math.min(1, k)); return k * k * (3 - 2 * k); }, off = (x, z) => Math.min(Math.hypot(x, z + 1.2) - 3.2, Math.hypot(x + 3.3, z + 0.5) - 2.3), T = [[-2.6, -1.6], [2.8, -2.4], [-3.4, -4.2], [3.8, 0.4]];
+    const ground = V.meadow(THREE, scene, { x: [-13, 13], z: [-14, 5.5], high: (x, z) => soft(off(x, z) / 5) * (0.35 + 0.3 * Math.sin(x * 0.5) + 0.22 * Math.sin(z * 0.6 + 1) + Math.max(0, -3 - z) * 0.24),
+      clear: (x, z) => z > -3 && z < 0.4 && Math.abs(x) < 3.6, grass: ["#86a852", "#7ea04a", "#8fb15a", "#769844"], paint: (x, z, i, k) => (hash(i >> 1, 3, k >> 1) > 0.965 ? "#c2ab7a" : null),
+      drifts: [[-1.7, 0.9, "#e8574a"], [1.6, 0.9, "#fbf6ee"], [-4.4, 1.2, "#f0d060"], [4.5, -1.2, "#e8574a"], [-4.8, -2.6, "#fbf6ee"], [1.0, -4.2, "#e8574a"], [-1.2, -4.6, "#f0d060"], [3.6, -4.4, "#b07ad0"], [5.6, 1.2, "#f0d060"]],
+      bushes: [[-4.4, -3.2, 0.26], [4.6, -3.0, 0.3], [0.6, -5.4, 0.28], [-6.0, 0.4, 0.34], [6.4, -0.6, 0.3], [-1.9, -6.2, 0.3]],
+      trees: [...T.map(([x, z], i) => [x, z, i === 2 ? 0.064 : 0.054, 3 + i * 2, "olive"]), [-6.4, -5.2, 0.075, 4, "olive"], [6.0, -5.6, 0.075, 6, "olive"], [-8.2, -8.4, 0.08, 8, "olive"], [2.2, -7.6, 0.07, 10, "olive"], [8.6, -9.0, 0.08, 5, "olive"], [-4.6, -9.2, 0.075, 7, "cypress"], [5.0, -10.2, 0.08, 3, "cypress"]],
+      far: [[-58, 16, 5, ["#bccfd8", "#b4c8d2"]], [-46, 11, 4, ["#b4c08a", "#acb882", "#bcc892"]]] });
+    // little Bethlehem: flat-roofed houses of cut stone in rows up the hill, dark doors and windows, a wall, cypresses between
+    { const L = V.fineLayer(0.08), W = [["#efe4cc", "#e6dac0", "#f4ead4"], ["#e2d4b4", "#d8c9a6", "#eadcbe"], ["#e8d8bc", "#deceb0", "#f0e2c8"]];
+      for (let i = 0; i < 17; i++) { const row = i < 7 ? 0 : i < 13 ? 1 : 2, n = i - [0, 7, 13][row], x = -3.6 + n * 1.02 + row * 0.5 + (hash(i, 1, 1) - 0.5) * 0.2, z = -11.6 - row * 0.95, y = ground(x, z) - 0.1 + row * 0.3, w = 0.72 + hash(i, 2, 2) * 0.24, h = 0.62 + hash(i, 3, 3) * 0.4, st = V.ashlar(W[i % 3], "x", 2, 4);
+        L.box(x, y - 0.8, z, x + w, y + h, z + 0.72, st); L.box(x - 0.08, y + h, z - 0.08, x + w + 0.08, y + h + 0.08, z + 0.8, "#cbb88e"); L.box(x + 0.16, y, z + 0.72, x + 0.32, y + 0.36, z + 0.8, "#5a4432"); L.box(x + w - 0.3, y + 0.32, z + 0.72, x + w - 0.14, y + 0.48, z + 0.8, "#4a3a30"); if (i % 4 === 1) L.box(x + 0.16, y + h + 0.08, z + 0.1, x + w - 0.2, y + h + 0.4, z + 0.5, st); }
+      const m = L.mesh(THREE, { cast: false }); scene.add(m); }
     // the oil: drops from the horn, and a soft light on David
     const drops = []; for (let i = 0; i < 8; i++) { const d = box(0.03, 0.05, 0.03, "#e8c860", 0, 0, 0, { cast: false, emissive: new THREE.Color("#a07820") }); d.visible = false; drops.push(d); }
     const glowL = new THREE.PointLight("#ffe8a0", 0, 2.5); glowL.position.set(-0.35, 1.3, -0.9); scene.add(glowL);

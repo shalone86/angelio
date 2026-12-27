@@ -406,29 +406,17 @@
   // ───────── Eden: the garden God planted (Genesis 2) ─────────
   // A green garden full of trees and flowers, a river through it, and the great fruit tree in the middle.
   // Marks: adam, eve (by the tree), walk-a, walk-b. Shots: wide, pair, tree.
+  const pick2 = (list, i, k) => list[Math.floor(hash(i, k, 5) * list.length)];
   SETS.eden = function (THREE, scene) {
     scene.background = new THREE.Color("#bfe6ff"); scene.fog = new THREE.Fog("#d8f0ff", 20, 48);
-    const box = boxer(THREE, scene), G = ["#6fb850", "#64ac48", "#7ac45a", "#5ea444"];
-    box(40, 0.1, 30, G[0], 0, -0.05, -4, { cast: false });
-    for (let i = 0; i < 30; i++) box(1.6 + hash(i, 1) * 2.4, 0.02, 1.2 + hash(i, 2) * 1.8, G[1 + (i % 3)], (hash(i, 3) - 0.5) * 22, -0.007 + i * 0.0012, -9 + hash(i, 4) * 12, { cast: false });   // every patch under the river, or the two flicker (his note, Dec 23)
-    // far hills, and the river winding across behind the tree
-    for (let i = 0; i < 9; i++) box(7, 1.8 + hash(i, 5) * 2.6, 2, i % 2 ? "#7fb86a" : "#6aa85a", -28 + i * 7, 0.8, -17 - hash(i, 6) * 2, { cast: false, recv: false });
-    for (let i = 0; i < 12; i++) box(2.6, 0.04, 1.1, "#4aa0e0", -13.5 + i * 2.4, 0.034 + (i % 2) * 0.003, -5.6 + Math.sin(i * 0.9) * 0.7, { cast: false, emissive: new THREE.Color("#0c2a48") });
-    // a leafy tree: a trunk and round clumps of leaves, with fruit when asked
-    const tree = (x, z, sc = 1, fruit = null, leaf = ["#3f9a3e", "#4aa848", "#358a36"]) => {
-      box(0.26 * sc, 1.2 * sc, 0.26 * sc, "#7a5632", x, 0.6 * sc, z);
-      const clumps = [[0, 1.75, 0, 1.3], [-0.55, 1.5, 0.1, 0.9], [0.55, 1.55, -0.1, 0.95], [0.05, 2.25, 0, 0.85], [0, 1.5, 0.5, 0.8], [0.1, 1.55, -0.5, 0.8]];
-      clumps.forEach(([dx, dy, dz, k], i) => box(k * sc, k * 0.62 * sc, k * sc, leaf[i % 3], x + dx * sc, dy * sc, z + dz * sc));
-      if (fruit) for (let i = 0; i < 12; i++) { const a = i * 2.4, r = (0.5 + hash(i, 31) * 0.35) * sc; box(0.1 * sc, 0.1 * sc, 0.1 * sc, fruit, x + Math.cos(a) * r, (1.3 + hash(i, 32) * 0.9) * sc, z + Math.sin(a) * r * 0.9 + 0.12, { cast: false, emissive: new THREE.Color(fruit), emissiveIntensity: 0.25 }); }
-    };
-    tree(0, -2.6, 1.7, "#e03a2e");                                                                // the tree in the middle of the garden
-    const spots = [[-4.2, -3.6, 1.2, "#f0b632"], [4.4, -3.2, 1.25, "#e8743a"], [-6.6, -1.2, 1.1, null], [6.8, -0.6, 1.15, "#f0b632"], [-2.9, -6.4, 1.3, null], [3.0, -6.8, 1.2, "#e03a2e"], [-8.2, -5.2, 1.4, null], [8.6, -5.6, 1.3, null], [-5.2, 1.6, 1.0, "#e8743a"], [5.6, 1.9, 1.0, null]];
-    for (const [x, z, sc, f] of spots) tree(x, z, sc, f);
-    for (const [x, z, sc] of [[-1.9, -4.6, 1.0], [2.1, -4.9, 1.1], [-7.6, 0.8, 0.9]]) olive(box, x, z, sc);
-    // bushes and flowers everywhere (never bare)
-    for (let i = 0; i < 16; i++) { const x = (hash(i, 41) - 0.5) * 17, z = -5 + hash(i, 42) * 7; if (Math.abs(x) < 2.2 && z > -3.4 && z < 1.6) continue; box(0.5 + hash(i, 43) * 0.4, 0.3 + hash(i, 44) * 0.2, 0.5, ["#3f9a3e", "#4aa848"][i % 2], x, 0.18, z); }
-    const FL = ["#f25a7a", "#ffd23f", "#ffffff", "#b06ae0", "#ff8a3a"];
-    for (let i = 0; i < 90; i++) { const x = (hash(i, 51) - 0.5) * 18, z = -5 + hash(i, 52) * 8.5 + (i % 7) * 0.0031; if (Math.abs(x) < 1.7 && z > -1.6 && z < 0.2) continue; box(0.05, 0.14 + hash(i, 53) * 0.1, 0.05, "#3f8a3a", x, 0.08, z, { cast: false }); box(0.11, 0.09, 0.11, FL[i % 5], x, 0.2 + hash(i, 53) * 0.1, z, { cast: false }); }
+    const { meadow, plantVox, treeVox, fineLayer, BLOOM } = root.LessonCore.voxels, river = (x) => -5.4 + Math.sin(x * 0.55) * 0.8, wet = (x, z) => Math.abs(z - river(x)) < 0.6;
+    meadow(THREE, scene, { high: (x, z) => (z > -6.6 ? 0 : Math.min(1.4, (-6.6 - z) * 0.3) * (0.75 + 0.25 * Math.sin(x * 0.6))), clear: (x, z) => Math.abs(z - river(x)) < 0.85 || (Math.abs(x) < 1.7 && z > -1.6 && z < 0.1) || Math.hypot(Math.abs(x) - 2.6, z - 0.4) < 0.5,
+      grass: ["#74b84e", "#6aae46", "#7ec458", "#62a43e"], paint: (x, z, i, k) => (wet(x, z) ? pick2(["#58b0dc", "#64bae2", "#4ca4d2", "#bfe6f6"], i >> 2, k) : Math.abs(z - river(x)) < 0.8 ? pick2(["#c8b080", "#bca474"], i >> 1, k) : null),
+      drifts: [[-2.6, -0.7, BLOOM[0]], [2.7, -0.8, BLOOM[1]], [-1.4, 0.7, BLOOM[2]], [1.3, 0.8, BLOOM[4]], [-3.9, 0.6, BLOOM[3]], [4.0, 0.7, BLOOM[5]], [-1.3, -3.2, BLOOM[4]], [1.5, -3.3, BLOOM[2]], [-5.8, -1.0, BLOOM[1]], [6.0, -1.6, BLOOM[0]], [0.2, 1.9, BLOOM[1]], [-2.4, 2.0, BLOOM[5]], [2.6, 2.1, BLOOM[3]]],
+      bushes: [[-3.1, -2.2, 0.3, "#f0a0b8"], [3.2, -2.0, 0.32, "#fbf6ee"], [-5.6, -4.2, 0.36], [5.6, -4.0, 0.34, "#e8574a"], [-7.4, 0.2, 0.4], [7.4, 0.4, 0.38, "#f0a0b8"]],
+      trees: [[-4.2, -3.6, 0.09, 1, "tree", "#f0b632"], [4.4, -3.2, 0.092, 2, "tree", "#e8743a"], [-6.6, -1.2, 0.085, 3, "tree", "#f7b8cc"], [6.8, -0.8, 0.088, 4, "tree", "#f0b632"], [-2.9, -7.4, 0.1, 5, "tree", "#f7b8cc"], [3.0, -7.6, 0.1, 6, "tree", "#e03a2e"], [-8.2, -6.6, 0.11, 7], [8.6, -6.6, 0.11, 8], [0.4, -10.2, 0.11, 9], [-5.8, -9.8, 0.09, 2, "cypress"], [6.0, -10.4, 0.09, 5, "cypress"], [-5.4, 1.6, 0.075, 3, "tree", "#e8743a"], [5.7, 1.9, 0.075, 6]] });
+    plantVox(THREE, scene, "eden-tree", () => treeVox(12, "#e03a2e"), 0.125, 0, -2.6, 0.4).castShadow = true;           // the tree in the middle of the garden
+    { const R = fineLayer(0.05); for (let i = 0; i < 70; i++) { const x = -8 + hash(i, 81) * 16, e = i % 3 ? -0.72 : 0.72, z = river(x) + e, h = 0.2 + hash(i, 82) * 0.3; if (e > 0 && Math.abs(x) < 1.6) continue; R.box(x, 0, z, x + 0.05, h, z + 0.05, "#6a9a48"); if (i % 3 === 0) R.box(x, h, z, x + 0.05, h + 0.12, z + 0.05, "#7a4e2c"); } scene.add(R.mesh(THREE)); }
     scene.add(new THREE.HemisphereLight("#f4fbff", "#8ac870", 0.9));
     sun(THREE, scene, "#fff6dc", 0.62, [2, 10, 5], [0, 0, -1.5], 10);
     return {

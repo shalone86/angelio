@@ -139,21 +139,18 @@
   SETS["church-green"] = function (THREE, scene, opts = {}) {
     scene.background = new THREE.Color("#9fd0f4"); scene.fog = new THREE.Fog("#c4e2f6", 26, 60);
     const beasts = critters ? critters(THREE, scene, [{ is: "bird-c", from: [9, 6.6, -12], to: [-9, 7.1, -11.6], first: 6, every: 23 }]) : () => {};
-    const box = boxer(THREE, scene), G = ["#6aa04c", "#629646", "#74aa56"], X = 3.55, CZ = -9, FRONT = CZ + 1.75;
-    box(60, 0.1, 40, G[0], 0, -0.05, -8, { cast: false });
-    for (let i = 0; i < 120; i++) box(0.5 + hash(i, 1) * 0.9, 0.012, 0.4 + hash(i, 2) * 0.7, G[1 + (i & 1)], (hash(i, 3) - 0.5) * 22, 0.002 + i * 0.0003, -10.6 + hash(i, 4) * 17, { cast: false });
+    const box = boxer(THREE, scene), X = 3.55, CZ = -9, FRONT = CZ + 1.75;
     // a path from each door; they meet in the middle and go on as one
     const S = ["#c2b498", "#b4a688", "#ccbfa4"]; let n = 0;
     const slab = (x, z, ry) => box(0.42, 0.03, 0.4, S[Math.floor(hash(n, 20) * 3)], x, 0.032 + (n++ % 90) * 0.00025, z, { cast: false, ry });
     for (const s of [-1, 1]) for (let k = 0; k <= 24; k++) { const u = k / 24, x = s * (X - 0.45) * (1 - u) ** 1.25, z = FRONT + 0.1 + u * 7.7; for (let i = 0; i < 3; i++) slab(x + (i - 1) * 0.43 + (hash(k, i) - 0.5) * 0.05, z, 0); }
     for (let k = 0; k < 9; k++) for (let i = 0; i < 4; i++) slab((i - 1.5) * 0.44, FRONT + 8.1 + k * 0.42, 0);
-    // trees, round bushes and flower beds, always the same number on both sides
-    const tree = (x, z, s) => { box(0.26 * s, 1.4 * s, 0.26 * s, "#5a4030", x, 0.7 * s, z); [[0, 1.7, 0, 1.4], [-0.5, 1.5, 0.2, 0.9], [0.5, 1.6, -0.1, 1.0], [0.1, 2.3, 0.04, 0.9]].forEach(([dx, y, dz, k], i) => box(k * s, k * 0.7 * s, k * s, y > 2 ? "#6cae54" : i ? "#62a24c" : "#5c9c48", x + dx * s, y * s, z + dz * s)); };
-    tree(-8.2, -9.2, 1.35); tree(8.2, -9.2, 1.3); tree(-7.2, -12.4, 1.2); tree(7.4, -12.6, 1.3); tree(0.1, -12.2, 1.5); tree(-10.8, -6.6, 1.2); tree(10.8, -6.8, 1.2);
-    for (const s of [-1, 1]) for (let i = 0; i < 9; i++) { const x = s * (1.0 + i * 0.62), z = FRONT + 0.22; if (Math.abs(x - s * (X - 0.4)) < 0.95) continue; box(0.07, 0.15, 0.07, "#4f8a45", x, 0.075, z, { cast: false }); box(0.14, 0.1, 0.14, ["#ffffff", "#f2a0b4", "#ffe07a", "#e8604e"][i % 4], x, 0.19, z, { cast: false }); }
-    // hills far off
-    const far = new Vox(); for (let x = -70; x <= 70; x++) { const h = Math.round(5 + Math.sin(x * 0.09) * 2.4 + Math.sin(x * 0.23 + 1) * 1.4); for (let y = 0; y <= h; y++) far.set(x, y, 0, y > h - 2 ? "#a4c890" : "#98bc86"); }
-    const fm = far.mesh(THREE, 0.42, { shadow: false }); fm.position.set(0, -0.6, -22); scene.add(fm);
+    // grass, flowers, round bushes and trees, always the same number on both sides
+    { const onPath = (x, z) => { const u = Math.max(0, Math.min(1, (z - FRONT - 0.1) / 7.7)); return Math.abs(Math.abs(x) - (X - 0.45) * (1 - u) ** 1.25) < 0.8 || (z > FRONT + 7.6 && Math.abs(x) < 1.05); }, B = root.LessonCore.voxels.BLOOM, two = (l) => l.flatMap(([x, z, ...r]) => [[x, z, ...r], [-x, z, ...r]]);
+      root.LessonCore.voxels.meadow(THREE, scene, { x: [-14, 14], z: [-15, 7], high: (x, z) => (Math.abs(x) > 6.8 ? Math.min(0.5, (Math.abs(x) - 6.8) * 0.18) : 0), tufts: 620,
+        clear: (x, z) => onPath(x, z) || (Math.abs(x) < 5.4 && z > -3.2 && z < 2.9) || (Math.abs(Math.abs(x) - X) < 2.8 && z < FRONT + 0.1 && z > CZ - 1.8),
+        drifts: two([[1.2, FRONT + 0.7, B[4]], [5.7, FRONT + 0.9, B[1]], [6.2, -3.4, B[0]], [6.0, -1.0, B[2]], [6.4, 1.6, B[3]], [2.4, 4.0, B[1]], [4.4, 3.8, B[4]], [0.7, -4.4, B[2]]]), bushes: two([[0.62, FRONT - 0.5, 0.3, "#fbf6ee"], [6.5, FRONT + 0.2, 0.36, "#f0a0b8"], [7.2, -2.2, 0.36]]),
+        trees: [...two([[8.2, -9.2, 0.11, 1], [7.3, -12.5, 0.105, 2, "tree", "#f7b8cc"], [10.8, -6.7, 0.1, 3], [11.6, -11.0, 0.12, 5], [7.9, -4.9, 0.075, 4, "tree", "#f7b8cc"]]), [0.1, -12.4, 0.12, 6], [-1.6, -13.6, 0.085, 2, "cypress"], [1.8, -13.6, 0.085, 5, "cypress"]] }); }
     const drift = clouds(THREE, scene, [[-9, 8.4, 1.1], [0.4, 9.4, 1.0], [9.5, 8.0, 1.0], [-15, 7, 0.9], [16, 7.2, 0.9]]);
     sunlight(THREE, scene, { span: 12 });    // a wide, low stone step where the back row stands, so every face is seen
     const UP = opts.table ? 0 : 0.3; if (UP) { box(10.2, UP - 0.06, 1.0, "#b8b2a6", 0, (UP - 0.06) / 2, -2.42); box(10.3, 0.06, 1.1, "#cfc9bc", 0, UP - 0.03, -2.42); for (let i = 0; i < 11; i++) box(0.02, UP - 0.07, 0.02, "#98928a", -4.9 + i * 0.98, (UP - 0.07) / 2, -1.915, { cast: false }); }
