@@ -21,7 +21,7 @@
 | 15 | "What we'll talk about" scene: someone stands on the couch. Stand on the floor, or raise a hand sitting down | ✅ They raise a hand sitting down; a test forbids standing on a seat |
 | 16 | Adoption should be rarer than having a baby (he got it 3 times in 4 lives) | ✅ Now 1 life in 9 (having a baby or twins: 8 in 9) |
 
-## Third round (Dec 27, 2026; branch `claude/roku-app`, not live yet: his yes first)
+## Third round (Dec 27, 2026; live with his yes, Watch v236)
 
 ![The water falls over the baby's head; families of three, seven and twelve](../img/which-way-family.jpg)
 
