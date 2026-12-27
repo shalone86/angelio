@@ -797,7 +797,7 @@ function viewQuiz(id, courseId) {
         await afterVoice(1500);
         if (!alive) return;
       }
-      say(bubble, miss >= 2 && (q.type === "choice" || q.type === "blank") ? `Here's the answer: ${esc(answerText(q))}.` : praise());
+      say(bubble, miss >= 2 && (q.type === "choice" || q.type === "blank") ? `Here's the answer! ${esc(answerText(q))}.` : praise());
       if (q.why) { // say why before Next starts counting, so it isn't cut off
         why.innerHTML = `<p>📜 ${esc(q.why)}</p>`; why.hidden = false;
         await beforeWhy(); // the praise finishes first, so the why doesn't cut it off

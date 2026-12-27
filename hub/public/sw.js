@@ -5,7 +5,7 @@
 // (an app's icon, the Watch library…). The Studio, the recording pages and the API go straight to the network.
 // ASSETS is written by `node tools/offline-assets.mjs` (it follows each page's files); bump VERSION when files change.
 
-const VERSION = "v183";
+const VERSION = "v184";
 const SHELL = `hub-shell-${VERSION}`;
 importScripts("/js/sw-offline.js"); // trip downloads and the offline fallback, shared by every app (kit/sw-offline.js)
 
@@ -150,7 +150,7 @@ const ASSETS = [
   "/stickers/world.js", "/terms", "/today/", "/today/build/",
   "/today/build/build-page.js", "/today/build/build.css", "/today/custom.js", "/today/today-page.js",
   "/today/today.css", "/today/track-view.js", "/trip/", "/trip/trip-page.js",
-  "/trip/trip.css", "/vendor/three-r128.min.js",
+  "/trip/trip.css", "/vendor/three-r128.min.js", "/voices/js/host-lines.js",
 ];
 const SAVED = new Set(ASSETS);
 

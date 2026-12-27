@@ -158,13 +158,14 @@ if (codeForm) showCode(getCode());
   let j;
   try { j = await (await fetch("/api/clips", code ? { headers: { "x-angelio-code": code } } : undefined)).json(); } catch { return; }
   const voices = (j.voices ?? []).filter((v) => v.lines > 0 || v.id === "f" || v.id === "m");
-  if (!voices.some((v) => v.lines > 0)) return;
+  const copied = await import("/voices/js/host-lines.js").catch(() => null); // Dad's and Mom's copied voices
+  if (!copied && !voices.some((v) => v.lines > 0)) return;
   // a short sample in their own voice: the first of the shared lines they recorded ("Great job!" if they did)
   const lines = await fetch("/admin/lines.json").then((r) => r.json()).then((x) => x.groups[0].lines.map((l) => l.text)).catch(() => []);
-  const { lineId } = await import("/letters/js/kit/tts.js");
+  const { lineId, lineKey } = await import("/letters/js/kit/tts.js");
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const draw = () => {
-    const now = get("angelio:voice") || "f";
+    const now = get("angelio:voice") || "m";
     row.innerHTML = [...voices, { id: "robot", name: "Robot", emoji: "🤖" }].map((v) =>
       `<button type="button" class="reader" data-reader="${esc(v.id)}" aria-pressed="${v.id === now}"><span class="em" aria-hidden="true">${esc(v.emoji)}</span>${esc(v.name)}</button>`).join("");
   };
@@ -175,7 +176,9 @@ if (codeForm) showCode(getCode());
     if (!b) return;
     try { localStorage.setItem("angelio:voice", b.dataset.reader); } catch { /* storage blocked */ }
     draw();
-    const set = b.dataset.reader, idx = j.clips?.[set] ?? {};
+    const set = b.dataset.reader, great = lineId(lineKey("Great job!"));
+    if (copied?.HOST_LINES[set]?.split(" ").includes(great.slice(5))) return void new Audio(`/voices/said/${set}/${great}.m4a?v=${copied.HOST_VERSION}`).play().catch(() => {});
+    const idx = j.clips?.[set] ?? {};
     const sample = ["Great job!", ...lines].find((t) => idx[lineId(t)] != null);
     if (sample) new Audio(`/api/clip?set=${set}&id=${lineId(sample)}&v=${idx[lineId(sample)]}${set.startsWith("v-") && code ? `&code=${encodeURIComponent(code)}` : ""}`).play().catch(() => {});
   };

@@ -227,7 +227,7 @@ async function downloadNow() {
     const saved = async (c) => { try { return (await c.keys()).map((r) => new URL(r.url).pathname + new URL(r.url).search); } catch { return []; } };
     const inVoice = await saved(voice), haveVoice = new Set(inVoice);
     const hosts = [], packs = [];
-    for (const a of HOST_APPS) { // the learning apps' animals: what's new is saved, what no lesson plays any more goes
+    for (const a of [...HOST_APPS, "voices"]) { // the learning apps' animals, and Dad's and Mom's copied voices: what's new is saved, what no lesson plays any more goes
       const h = await import(`/${a}/js/host-lines.js`).catch(() => null);
       if (!h) continue; // couldn't be read: it keeps what it has
       const c = await caches.open(HOST_CACHE + a), want = hostUrls(h.HOST_LINES, h.HOST_VERSION, a), wanted = new Set(want), got = new Set(await saved(c));
@@ -240,7 +240,7 @@ async function downloadNow() {
       const plan = packPlan(list, h.HOST_VERSION, a, missing);
       packs.push(...plan.packs.map((x) => [c, x])); hosts.push(...plan.left.map((u) => [c, u]));
     }
-    const voices = voiceUrls(clips?.clips, get("angelio:voice") || "f", code).filter((u) => !haveVoice.has(u));
+    const voices = voiceUrls(clips?.clips, get("angelio:voice") || "m", code).filter((u) => !haveVoice.has(u));
     const models = artUrls(art);
     const small = [...models.map((u) => [data, u]), ...voices.map((u) => [voice, u]), ...hosts];
     const count = small.length + packs.reduce((s, [, x]) => s + x.clips.length, 0);
@@ -291,7 +291,7 @@ async function downloadNow() {
   });
 
   // done
-  saved = { at: Date.now(), apps: current, installed, ticked: [...ticked], voice: get("angelio:voice") || "f" };
+  saved = { at: Date.now(), apps: current, installed, ticked: [...ticked], voice: get("angelio:voice") || "m" };
   write(saved);
   busy = false;
   setProgress(1);
