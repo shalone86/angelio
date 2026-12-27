@@ -350,6 +350,53 @@
    ],
    "dur": 15.27
   },
+  "quote": {
+   "text": "Lord, do not hold this sin against them.",
+   "key": "qwen:presenter-woman|0.9|Lord, do not hold this sin against them.|[[\"Lord, do not hold this sin against them.\", \"qwen:saint-lawrence\", 0.95]]",
+   "words": [
+    [
+     0.746,
+     1.197,
+     "Lord,"
+    ],
+    [
+     1.471,
+     1.64,
+     "do"
+    ],
+    [
+     1.65,
+     1.884,
+     "not"
+    ],
+    [
+     1.899,
+     2.262,
+     "hold"
+    ],
+    [
+     2.285,
+     2.518,
+     "this"
+    ],
+    [
+     2.533,
+     2.767,
+     "sin"
+    ],
+    [
+     2.782,
+     3.209,
+     "against"
+    ],
+    [
+     3.237,
+     3.47,
+     "them."
+    ]
+   ],
+   "dur": 3.672
+  },
   "forgave": {
    "text": "Stephen looked up and saw Jesus in heaven. And he forgave the people who hurt him, just like Jesus did. Latin Catholics keep his feast on December twenty-sixth. Byzantine Catholics keep it on December twenty-seventh.",
    "key": "qwen:presenter-woman|1.0|Stephen looked up and saw Jesus in heaven. And he forgave the people who hurt him, just like Jesus did. Latin Catholics keep his feast on December twenty-sixth. Byzantine Catholics keep it on December twenty-seventh.",
@@ -531,6 +578,215 @@
     ]
    ],
    "dur": 14.31
+  },
+  "martyr": {
+   "text": "So, what is a martyr? Someone who sings in church, someone who bakes bread, or someone who dies for Jesus?",
+   "key": "qwen:presenter-woman|1.0|So, what is a martyr? Someone who sings in church, someone who bakes bread, or someone who dies for Jesus?",
+   "words": [
+    [
+     0.7,
+     0.891,
+     "So,"
+    ],
+    [
+     0.903,
+     1.094,
+     "what"
+    ],
+    [
+     1.106,
+     1.244,
+     "is"
+    ],
+    [
+     1.253,
+     1.391,
+     "a"
+    ],
+    [
+     1.4,
+     1.697,
+     "martyr?"
+    ],
+    [
+     2.974,
+     3.349,
+     "Someone"
+    ],
+    [
+     3.373,
+     3.52,
+     "who"
+    ],
+    [
+     3.529,
+     3.79,
+     "sings"
+    ],
+    [
+     3.807,
+     3.954,
+     "in"
+    ],
+    [
+     3.964,
+     4.281,
+     "church,"
+    ],
+    [
+     4.801,
+     5.183,
+     "someone"
+    ],
+    [
+     5.208,
+     5.358,
+     "who"
+    ],
+    [
+     5.368,
+     5.692,
+     "bakes"
+    ],
+    [
+     5.713,
+     5.98,
+     "bread,"
+    ],
+    [
+     6.541,
+     6.693,
+     "or"
+    ],
+    [
+     6.703,
+     7.09,
+     "someone"
+    ],
+    [
+     7.114,
+     7.266,
+     "who"
+    ],
+    [
+     7.276,
+     7.545,
+     "dies"
+    ],
+    [
+     7.563,
+     7.773,
+     "for"
+    ],
+    [
+     7.787,
+     8.173,
+     "Jesus?"
+    ]
+   ],
+   "dur": 8.63
+  },
+  "martyr-recap": {
+   "text": "What is a martyr? Someone who sings in church, someone who bakes bread, or someone who dies for Jesus?",
+   "key": "qwen:presenter-woman|1.0|What is a martyr? Someone who sings in church, someone who bakes bread, or someone who dies for Jesus?",
+   "words": [
+    [
+     0.183,
+     0.364,
+     "What"
+    ],
+    [
+     0.375,
+     0.506,
+     "is"
+    ],
+    [
+     0.514,
+     0.645,
+     "a"
+    ],
+    [
+     0.653,
+     0.935,
+     "martyr?"
+    ],
+    [
+     2.014,
+     2.389,
+     "Someone"
+    ],
+    [
+     2.413,
+     2.56,
+     "who"
+    ],
+    [
+     2.569,
+     2.83,
+     "sings"
+    ],
+    [
+     2.847,
+     2.994,
+     "in"
+    ],
+    [
+     3.004,
+     3.321,
+     "church,"
+    ],
+    [
+     3.841,
+     4.223,
+     "someone"
+    ],
+    [
+     4.248,
+     4.398,
+     "who"
+    ],
+    [
+     4.408,
+     4.732,
+     "bakes"
+    ],
+    [
+     4.753,
+     5.02,
+     "bread,"
+    ],
+    [
+     5.581,
+     5.733,
+     "or"
+    ],
+    [
+     5.743,
+     6.13,
+     "someone"
+    ],
+    [
+     6.154,
+     6.306,
+     "who"
+    ],
+    [
+     6.316,
+     6.585,
+     "dies"
+    ],
+    [
+     6.603,
+     6.813,
+     "for"
+    ],
+    [
+     6.827,
+     7.213,
+     "Jesus?"
+    ]
+   ],
+   "dur": 7.67
   },
   "herod": {
    "text": "Yes! Next comes a sad story with a brave ending. A wicked king named Herod wanted to hurt baby Jesus. So one night, an angel came to Joseph in a dream.",
@@ -2332,265 +2588,9 @@
    ],
    "dur": 6.23
   },
-  "quote": {
-   "text": "Lord, do not hold this sin against them.",
-   "key": "qwen:presenter-woman|0.9|Lord, do not hold this sin against them.|[[\"Lord, do not hold this sin against them.\", \"qwen:saint-lawrence\", 0.95]]",
-   "words": [
-    [
-     0.746,
-     1.197,
-     "Lord,"
-    ],
-    [
-     1.471,
-     1.64,
-     "do"
-    ],
-    [
-     1.65,
-     1.884,
-     "not"
-    ],
-    [
-     1.899,
-     2.262,
-     "hold"
-    ],
-    [
-     2.285,
-     2.518,
-     "this"
-    ],
-    [
-     2.533,
-     2.767,
-     "sin"
-    ],
-    [
-     2.782,
-     3.209,
-     "against"
-    ],
-    [
-     3.237,
-     3.47,
-     "them."
-    ]
-   ],
-   "dur": 3.672
-  },
-  "martyr": {
-   "text": "So, what is a martyr? Someone who sings in church, someone who bakes bread, or someone who dies for Jesus?",
-   "key": "qwen:presenter-woman|1.0|So, what is a martyr? Someone who sings in church, someone who bakes bread, or someone who dies for Jesus?",
-   "words": [
-    [
-     0.7,
-     0.891,
-     "So,"
-    ],
-    [
-     0.903,
-     1.094,
-     "what"
-    ],
-    [
-     1.106,
-     1.244,
-     "is"
-    ],
-    [
-     1.253,
-     1.391,
-     "a"
-    ],
-    [
-     1.4,
-     1.697,
-     "martyr?"
-    ],
-    [
-     2.974,
-     3.349,
-     "Someone"
-    ],
-    [
-     3.373,
-     3.52,
-     "who"
-    ],
-    [
-     3.529,
-     3.79,
-     "sings"
-    ],
-    [
-     3.807,
-     3.954,
-     "in"
-    ],
-    [
-     3.964,
-     4.281,
-     "church,"
-    ],
-    [
-     4.801,
-     5.183,
-     "someone"
-    ],
-    [
-     5.208,
-     5.358,
-     "who"
-    ],
-    [
-     5.368,
-     5.692,
-     "bakes"
-    ],
-    [
-     5.713,
-     5.98,
-     "bread,"
-    ],
-    [
-     6.541,
-     6.693,
-     "or"
-    ],
-    [
-     6.703,
-     7.09,
-     "someone"
-    ],
-    [
-     7.114,
-     7.266,
-     "who"
-    ],
-    [
-     7.276,
-     7.545,
-     "dies"
-    ],
-    [
-     7.563,
-     7.773,
-     "for"
-    ],
-    [
-     7.787,
-     8.173,
-     "Jesus?"
-    ]
-   ],
-   "dur": 8.63
-  },
-  "martyr-recap": {
-   "text": "What is a martyr? Someone who sings in church, someone who bakes bread, or someone who dies for Jesus?",
-   "key": "qwen:presenter-woman|1.0|What is a martyr? Someone who sings in church, someone who bakes bread, or someone who dies for Jesus?",
-   "words": [
-    [
-     0.183,
-     0.364,
-     "What"
-    ],
-    [
-     0.375,
-     0.506,
-     "is"
-    ],
-    [
-     0.514,
-     0.645,
-     "a"
-    ],
-    [
-     0.653,
-     0.935,
-     "martyr?"
-    ],
-    [
-     2.014,
-     2.389,
-     "Someone"
-    ],
-    [
-     2.413,
-     2.56,
-     "who"
-    ],
-    [
-     2.569,
-     2.83,
-     "sings"
-    ],
-    [
-     2.847,
-     2.994,
-     "in"
-    ],
-    [
-     3.004,
-     3.321,
-     "church,"
-    ],
-    [
-     3.841,
-     4.223,
-     "someone"
-    ],
-    [
-     4.248,
-     4.398,
-     "who"
-    ],
-    [
-     4.408,
-     4.732,
-     "bakes"
-    ],
-    [
-     4.753,
-     5.02,
-     "bread,"
-    ],
-    [
-     5.581,
-     5.733,
-     "or"
-    ],
-    [
-     5.743,
-     6.13,
-     "someone"
-    ],
-    [
-     6.154,
-     6.306,
-     "who"
-    ],
-    [
-     6.316,
-     6.585,
-     "dies"
-    ],
-    [
-     6.603,
-     6.813,
-     "for"
-    ],
-    [
-     6.827,
-     7.213,
-     "Jesus?"
-    ]
-   ],
-   "dur": 7.67
-  },
   "flee": {
    "text": "Rise, take the child and his mother, flee to Egypt.",
-   "key": "qwen:presenter-woman|0.9|Rise, take the child and his mother, flee to Egypt.|[[\"Rise, take the child and his mother, flee to Egypt.\", \"qwen:saint-thomas\", 0.95]]",
+   "key": "qwen:presenter-woman|0.9|Rise, take the child and his mother, flee to Egypt.|[[\"Rise, take the child and his mother, flee to Egypt.\", \"qwen:saint-thomas\", 0.95, \"soft\"]]",
    "words": [
     [
      0.436,
@@ -2643,7 +2643,7 @@
      "Egypt."
     ]
    ],
-   "dur": 4.514
+   "dur": 5.214
   }
  }
 }

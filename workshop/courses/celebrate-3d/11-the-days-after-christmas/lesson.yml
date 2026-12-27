@@ -12,7 +12,7 @@ watch_id: the-days-after-christmas-3d
 seasons: [christmas]
 kits: [christmas, east, after-christmas]   # the room's star and the angel's light (christmas), the Byzantine church (east), this lesson's three places
 kicker: How We Celebrate · Christmas
-voice: { speaker: "qwen:presenter-woman", cast: { stephen: { speaker: "qwen:saint-lawrence", speed: 0.95 }, angel: { speaker: "qwen:saint-thomas", speed: 0.95 } } }   # the Warm woman: one host for the whole series
+voice: { speaker: "qwen:presenter-woman", cast: { stephen: { speaker: "qwen:saint-lawrence", speed: 0.95 }, angel: { speaker: "qwen:saint-thomas", speed: 0.95, fx: soft } } }   # the Warm woman: one host for the whole series
 music: { song: silent-night, volume: 0.08 }   # Silent Night under the voice, at his 8%
 thumb:
   bg: ["#6b1420", "#b8323a", "#ffe2a0"]
