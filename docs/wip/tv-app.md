@@ -50,7 +50,7 @@ Try it on any computer: add `?tv=1` to the address (`?tv=0` turns it off), then 
 
 **Tried on an Android 11 pretend TV (Dec 27):** arrows, OK, play/pause, Back, Home, closing from the first page, the no-internet page. Not tried: the real site and 3D speed inside the app (no internet there); his TV will show it.
 
-**Status:** he has the developer account. **Next step:** he uploads `out/angelio-firetv.apk` to Live App Testing (words: `tv/firetv/store/listing.md`), then tries it on his TV.
+**Status:** he has the developer account; a chat on his Mac does the upload with computer control: `docs/wip/firetv-upload-handoff.md`.
 
 | For the store | Known |
 |---|---|
