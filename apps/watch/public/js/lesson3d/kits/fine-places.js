@@ -16,7 +16,7 @@
   // ───────── the upper room ─────────
   const room = (name, o0 = {}) => function (THREE, scene, opts = {}) {
     const before = new Set(scene.children), base = SETS[name](THREE, scene, opts), day = opts.night === false || o0.day, WZ = -2.45, HX = 5.4, H = 2.9;
-    for (const o of kids(scene, before)) { if (!o.isMesh) continue; const g = size(o), c = hex(o);
+    for (const o of kids(scene, before)) { if (o.userData.land) { o.visible = false; continue; } if (!o.isMesh) continue; const g = size(o), c = hex(o);
       if ((g.width === 0.9 && g.depth === 0.9) || (g.depth === 0.06 && o.position.z < -2.3) || (g.width === 3.4 && g.depth === 1.6) || ((c === "a8623a" || c === "8a4a2a") && Math.abs(o.position.z + 2.1) < 0.01 && Math.abs(o.position.x) > 4)) o.visible = false; }
     const V = 0.05, W = fineLayer(V), F = fineLayer(V), S = fineLayer(0.03), C = fineLayer(0.2), wins = [-3.3, 0, 3.3], ST = ["#c8b48e", "#bfaa84", "#d0bd98", "#b8a27c", "#c4af88"], MORT = "#a8936e";
     // stones in rows of different lengths, set a little in and out, with arches of cut stone round the windows
@@ -51,7 +51,7 @@
   // ───────── the hill of the Cross, at dusk ─────────
   if (SETS["good-friday"]) SETS["good-friday-fine"] = function (THREE, scene, opts) {
     const before = new Set(scene.children), base = SETS["good-friday"](THREE, scene, opts), hx = -2.6, hz = -3.2, ROCK = ["9a8e7a", "8a7e6a", "a69a86", "7e7260"], tone = ["#a0947f", "#8f836e", "#ada18b", "#847864", "#988b76"], GREEN = ["6a5438", "7a9060", "6a8052", "5a8a4a"];
-    for (const o of kids(scene, before)) { if (!o.isMesh || o.userData.cloud) continue; const g = size(o), c = hex(o), p = o.position;
+    for (const o of kids(scene, before)) { if (o.userData.land) { o.visible = false; continue; } if (!o.isMesh || o.userData.cloud) continue; const g = size(o), c = hex(o), p = o.position;
       const stone = ROCK.includes(c) && p.x < 0.9 && p.z < 0.2, tuft = (g.width || 9) <= 0.071 && p.y < 0.2, path = g.width === 1.4 && g.depth === 5, far = p.z <= -11.9 && g.height && g.depth, foot = stone && p.y > 1.8; if ((stone && !foot) || tuft || path || far || GREEN.includes(c)) o.visible = false; }
     const G = fineLayer(0.1), B = fineLayer(0.1), F = fineLayer(0.04), C = fineLayer(0.15), D = fineLayer(0.3);
     const way = (x, z) => Math.abs(x - (0.35 + 0.42 * Math.max(0, 2.6 - z) + Math.sin(z * 1.3) * 0.12)) < 0.55 && z > -1.7;
@@ -116,7 +116,7 @@
   // ───────── the churchyard ─────────
   const yard = (name, night) => function (THREE, scene, opts) {
     const before = new Set(scene.children), base = SETS[name](THREE, scene, opts), wood = ["5a4030"], leaf = night ? ["3a6248", "2f543e"] : ["6cae54", "5c9c48"];
-    for (const o of kids(scene, before)) { if (!o.isMesh) continue; const g = size(o), c = hex(o); if (wood.includes(c) || leaf.includes(c) || (g.height === 0.012 && o.position.y < 0.05) || g.height === 0.13 || (g.width === 0.11 && g.height === 0.08) || (o.material.isMeshBasicMaterial && g.depth === 0.4) || g.height === 0.03) o.visible = false; }
+    for (const o of kids(scene, before)) { if (o.userData.land) { o.visible = false; continue; } if (!o.isMesh) continue; const g = size(o), c = hex(o); if (wood.includes(c) || leaf.includes(c) || (g.height === 0.012 && o.position.y < 0.05) || g.height === 0.13 || (g.width === 0.11 && g.height === 0.08) || (o.material.isMeshBasicMaterial && g.depth === 0.4) || g.height === 0.03) o.visible = false; }
     const G = fineLayer(0.1), S = fineLayer(0.05), F = fineLayer(0.04), L = fineLayer(0.4), GR = night ? ["#34523f", "#2f4b3a", "#3a5a46"] : ["#72aa50", "#69a049", "#7bb458"], way = (x, z) => Math.abs(x - 0.15) < 0.84 && z > -2.9;
     for (let i = -160; i < 160; i++) for (let k = -170; k < 80; k++) { const x = (i + 0.5) * 0.1, z = (k + 0.5) * 0.1; if (way(x, z)) continue; const m = Math.floor((x + z * 0.35) / 0.9) & 1; G.set(i, -1, k, hash(i, k) > 0.9 ? GR[2] : pick(m ? GR : [GR[1], GR[1], GR[0]], i >> 1, k >> 1)); }
     // the path: worn stones, close together
