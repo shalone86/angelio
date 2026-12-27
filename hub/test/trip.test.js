@@ -211,7 +211,7 @@ test("the hosts' recordings come in packs: every recording is in one, byte for b
   const app = path.resolve(new URL("../../apps/letters", import.meta.url).pathname), out = fs.mkdtempSync(path.join(os.tmpdir(), "packs-"));
   try {
     const { HOST_LINES, HOST_VERSION } = await import("../../apps/letters/public/js/host-lines.js"), want = hostUrls(HOST_LINES, HOST_VERSION, "letters");
-    await makePacks(app, out);
+    await makePacks(`${app}/public`, out);
     const list = JSON.parse(fs.readFileSync(`${out}/packs.json`)), all = packPlan(list, HOST_VERSION, "letters", want);
     assert.deepEqual(all.left, []);
     assert.deepEqual(all.packs.flatMap((p) => p.clips.map(([u]) => u)).sort(), [...want].sort());

@@ -150,6 +150,7 @@ const ASSETS = [
   "/today/", "/today/build/", "/today/build/build-page.js", "/today/build/build.css",
   "/today/custom.js", "/today/today-page.js", "/today/today.css", "/today/track-view.js",
   "/trip/", "/trip/trip-page.js", "/trip/trip.css", "/vendor/three-r128.min.js",
+  "/voices/js/host-lines.js",
 ];
 const SAVED = new Set(ASSETS);
 

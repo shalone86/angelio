@@ -11,3 +11,5 @@ __pycache__/
 # the hosts' recordings packed for trips, made when an app is put up (tools/host-packs.mjs)
 apps/*/public/said/*.pack
 apps/*/public/said/packs.json
+hub/public/voices/said/*.pack
+hub/public/voices/said/packs.json
