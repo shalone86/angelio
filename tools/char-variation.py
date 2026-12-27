@@ -4102,12 +4102,12 @@ MAKERS.update({"lady-of-lourdes-idle": lambda: lady_in_white("lourdes"), "lady-o
 def host_dad(pose="idle"):
     """The dad host in black (his picks, Dec 26, 2026): the plain man with a beard, a few gray spots in the beard, a black hoodie with the hood
     down and gray strings, black trousers. Hair and skin are the usual markers; the clothes are a cooler, lighter black than the hair."""
-    h, k, p, fs = read(f"man-beard-{pose}")
+    h, k, p, fs = man_beard_poses() if pose == "poses" else read(f"man-beard-{pose}")
     out = []
     for f in fs:
         v = {(x, y, z): c for x, y, z, c in f if c != INSIDE}; e = max(z for (_, _, z), c in v.items() if c == "#0066ff")
         for q, c in v.items():
-            if c not in (HAIR, SKIN, "#0066ff"): v[q] = "#15161a" if q[2] == 0 else "#23252b" if q[2] == 1 else "#2b2d34"
+            if c not in (HAIR, SKIN, "#0066ff", "#00ff00"): v[q] = "#15161a" if q[2] == 0 else "#23252b" if q[2] == 1 else "#2b2d34"
         for x, y, z, c in ((2, 2, e - 2, "#75716f"), (5, 2, e - 1, "#4e4b4a"), (5, 3, e - 1, "#75716f"), (1, 3, e, "#4e4b4a")):
             if v.get((x, y, z)) == HAIR: v[(x, y, z)] = c
         for x in (2, 3, 4): v.setdefault((x, 6, e - 2), "#23252b")   # the hood on his back
@@ -4119,7 +4119,7 @@ def host_dad(pose="idle"):
 
 
 def host_mom(pose="idle"):
-    """The mom host (her husband's pick, Dec 26, 2026): the plain woman in a green dress, with a gray streak at the front of her black hair."""
+    """The mom host (his pick, Dec 26, 2026): the plain woman in a green dress, with a gray streak at the front of her black hair."""
     h, k, p, fs = read(f"woman-{pose}")
     out = []
     for f in fs:
@@ -4138,6 +4138,7 @@ def host_mom(pose="idle"):
 for _p in ("idle", "walk"):
     MAKERS[f"host-dad-{_p}"] = lambda _p=_p: host_dad(_p)
     MAKERS[f"host-mom-{_p}"] = lambda _p=_p: host_mom(_p)
+MAKERS["host-dad-poses"] = lambda: host_dad("poses")                # he dances at the party
 
 
 if __name__ == "__main__":
