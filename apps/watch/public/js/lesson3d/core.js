@@ -3073,7 +3073,7 @@
   const DRESS = root.LessonCore.DRESS = {
     "jerusalem-gate": { rug: false }, "myra-house": { wall: "plaster" }, "nazareth-home": { wall: "plaster" }, "mary-home": { wall: "plaster" }, "nazareth-boy": { wall: "plaster" }, "macrina-house": { wall: "plaster" },
     giving: { rug: false }, "kings-street": { ground: "paving", rug: false }, "kings-street-day": { ground: "paving", rug: false }, "hallow-street": { ground: "paving", rug: false }, "souling-lane": { ground: "paving", rug: false }, "mercy-street": { ground: "paving", rug: false },
-    heaven: { rug: false }, "chief-bed": {}, "monk-cell": {}, "macrina-evening": {}, "brothers-cell": {}, "dominic-cell": {}, "dunstan-cell": {}, "martin-dream": {}, "jericho-road": { wall: "rock" }, "thomas-road": { wall: "rock" }, wilderness: { wall: "rock" }, "lent-desert": { wall: "rock" }, sinai: { wall: "rock" }, "church-green": { rug: false }, santiago: { rug: false }, "mercy-green": { rug: false }, "cross-green": { rug: false }, "apostles-room": {}, "last-supper": {}, "john-supper": {}, "eucharist-supper": {}, "forty-days": {}, "pentecost-room": {}, "upper-room-prayer": {}, "capernaum-house": {}, "matthews-house": {}, "temple-court": { ground: "paving", rug: false }, "temple-steps": { ground: "paving", rug: false }, "house-supper": {}, "bethany-home": {}, "thomas-room": {},
+    heaven: { rug: false }, "chief-bed": {}, "monk-cell": {}, "macrina-evening": {}, "brothers-cell": {}, "dominic-cell": {}, "dunstan-cell": {}, "martin-dream": {}, "jericho-road": { wall: "rock" }, "thomas-road": { wall: "rock" }, wilderness: { wall: "rock" }, "lent-desert": { wall: "rock" }, sinai: { wall: "rock" }, "church-green": { rug: false }, santiago: { rug: false }, "mercy-green": { rug: false }, "cross-green": { rug: false }, "apostles-room": {}, "last-supper": {}, "john-supper": {}, "eucharist-supper": {}, "forty-days": {}, "pentecost-room": {}, "upper-room-prayer": {}, "capernaum-house": {}, "matthews-house": {}, "temple-court": { ground: "paving", rug: false }, "temple-steps": { ground: "paving", rug: false }, "house-supper": {}, "bethany-home": {}, "thomas-room": {}, "mary-room": {}, "john-ephesus": {}, "ignatius-ephesus": {}, "bethany-supper": {}, "feet-washing": {},
   };
   root.LessonCore.waterClock = { value: 0 };       // moves all the water (waterMat, below)
   root.LessonCore.voxels = (() => {
@@ -3343,13 +3343,13 @@
   // ───────── old places in small blocks (his note, Dec 27: "non-detailed backgrounds") ─────────
   // The first places were built of big plain boxes. `dress` goes over a finished place and gives every big box a skin of small blocks, the same
   // size and in the same spot, so marks, shots, solids and parts stay true: walls in cut stone or old plaster, planks, earth or paving underfoot,
-  // round leafy trees, turned jars. Boxes that glow, are see-through, thin as cloth, moving, or already in small blocks are left alone.
+  // round leafy trees, turned jars. Boxes that glow, are marked `userData.plain` (a far sea), are see-through, thin as cloth, moving, or already in small blocks are left alone.
   const shade = (hex, k) => "#" + [16, 8, 0].map((q) => Math.max(0, Math.min(255, Math.round(((hex >> q) & 255) * k))).toString(16).padStart(2, "0")).join("");
   const dress = (THREE, scene, { wall = "stone", ground = "earth", least = 0.42, rug = true } = {}) => {
     const md = (a, n) => ((a % n) + n) % n, hsl = { h: 0, s: 0, l: 0 }, done = [];
     for (const o of [...scene.children]) {
       const g = o.geometry?.type === "BoxGeometry" && !o.isInstancedMesh ? o.geometry.parameters : null, m = o.material;
-      if (!g || !o.visible || !m?.isMeshLambertMaterial || m.transparent || m.map || m.vertexColors || o.userData.flame || o.scale.x !== 1 || (m.emissive && m.emissive.getHex() !== 0)) continue;
+      if (!g || !o.visible || !m?.isMeshLambertMaterial || m.transparent || m.map || m.vertexColors || o.userData.flame || o.userData.plain || o.scale.x !== 1 || (m.emissive && m.emissive.getHex() !== 0)) continue;
       if (["a8623a", "b8724a"].includes(m.color.getHexString()) && g.width === g.depth && g.width >= 0.18 && g.width <= 0.5 && g.height >= g.width * 0.95) {   // a jar made of two boxes: a turned one
         const L = fineLayer(1), W = g.width * 1.2 / 19, Y = g.height * 1.25 / 21; for (const [x, y, z, c] of jarVox().m.values()) L.set(x, y, z, c); const q = L.mesh(THREE, { under: true }).geometry; q.translate(-0.5, 0, -0.5); q.scale(W, Y, W); q.translate(0, -g.height / 2, 0); q.parameters = g; o.geometry = q; o.material = new THREE.MeshLambertMaterial({ color: 0xffffff, vertexColors: true });
         for (const n of scene.children) if (n !== o && n.geometry?.type === "BoxGeometry" && Math.abs(n.position.x - o.position.x) < 0.01 && Math.abs(n.position.z - o.position.z) < 0.01 && n.position.y > o.position.y && n.position.y < o.position.y + g.height) n.visible = false; continue;

@@ -194,17 +194,17 @@
   // ───────── old Saint John's house in Ephesus ─────────
   SETS["john-ephesus"] = function (THREE, scene, opts) {
     const base = SETS["upper-room"](THREE, scene, { ...opts, night: false, table: false }), box = boxer(THREE, scene), fine = root.LessonCore.fine;
+    scene.traverse((o) => { if (o.userData.land) o.visible = false; });   // not Jerusalem's roofs: Ephesus is by the sea
     // the sea and an island outside the windows
-    box(44, 1.7, 0.1, "#4a92c8", 0, 0.85, -12, { cast: false, recv: false }); for (let i = 0; i < 16; i++) box(1.2 + hash(i, 1), 0.03, 0.02, "#a8d8f0", (hash(i, 2) - 0.5) * 22, 0.8 + hash(i, 3) * 0.8, -11.9, { cast: false, recv: false });
+    box(44, 1.7, 0.1, "#4a92c8", 0, 0.85, -12, { cast: false, recv: false }).userData.plain = true; for (let i = 0; i < 16; i++) box(1.2 + hash(i, 1), 0.03, 0.02, "#a8d8f0", (hash(i, 2) - 0.5) * 22, 0.8 + hash(i, 3) * 0.8, -11.9, { cast: false, recv: false });
     for (let i = 0; i < 9; i++) box(1.1, 0.5 + 0.5 * Math.sin(i * 0.4) + hash(i, 5) * 0.25, 0.4, i % 2 ? "#8aa884" : "#7a9a78", 1.8 + i * 0.9, 1.85, -11.6 - i * 0.011, { cast: false, recv: false });
     const X = 0.25, Z = -0.35, DT = 0.66, SZ = -1.02;
     box(1.5, 0.06, 0.62, "#7a4e2c", X, DT - 0.03, Z); box(1.42, 0.09, 0.03, "#6a4022", X, DT - 0.105, Z + 0.26); for (const a of [-1, 1]) for (const b of [-1, 1]) box(0.08, DT - 0.06, 0.08, "#5e3a1e", X + a * 0.67, (DT - 0.06) / 2, Z + b * 0.25);
     root.LessonCore.furnish.stool(THREE, scene, X, SZ, { h: 0.5, w: 0.44 });
-    // rolled books of Scripture in a chest and on the wall shelf, jars, a rug
+    // rolled books of Scripture in a chest and on the wall shelf, jars
     const roll = (x, y, z, i) => box(0.09, 0.09, 0.42, ["#efe2bc", "#e4d4a8", "#f4ead0"][i % 3], x, y, z, { ry: (hash(i, 8) - 0.5) * 0.3 });
     box(1.0, 0.44, 0.5, "#6e4526", -3.9, 0.22, -1.85); box(1.06, 0.05, 0.56, "#8a5a32", -3.9, 0.455, -1.85); for (let i = 0; i < 6; i++) roll(-4.22 + (i % 4) * 0.2, i > 3 ? 0.61 : 0.527, -1.85, i);
     for (const y of [1.25, 1.75]) { box(1.3, 0.05, 0.3, "#6e4526", 1.65, y, -2.3); for (let i = 0; i < 5; i++) box(0.1, 0.1, 0.26, ["#efe2bc", "#e4d4a8", "#f4ead0"][i % 3], 1.15 + i * 0.16, y + 0.075, -2.3, { cast: false }); fine.put(THREE, scene, "jug", 2.12, y + 0.025, -2.3, { size: 0.014 }); }
-    box(3.8, 0.014, 1.5, "#3f6a7a", 0.2, 0.008, 1.15, { cast: false }); box(3.5, 0.016, 1.24, "#c8a058", 0.2, 0.009, 1.15, { cast: false }); box(3.3, 0.018, 1.06, "#4a7a8a", 0.2, 0.01, 1.15, { cast: false });
     const face = new THREE.PointLight("#fff0d8", 0.55, 6, 1.2); face.position.set(0.3, 1.7, 2.0); scene.add(face);
     return { ...base,
       marks: { ...base.marks, scroll: { pos: [X - 0.05, DT + 0.004, Z + 0.04], face: 0 }, writer: { pos: [X, 0.5, SZ], face: 0 }, speaker: { pos: [1.75, 0, -0.75], face: -0.35 },
