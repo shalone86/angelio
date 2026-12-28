@@ -2,6 +2,7 @@
 // Pure data module: 100 collectible figurines/props, 14 unlockable 3D worlds, and Studio scene merge helpers.
 
 import { ANIMAL_VARIANTS } from "./animals.js";
+const DIORAMA_CATS = new Set(["cat-neat-gray", "cat-neat-calico", "cat-neat-siamese", "cat-fluffy-ginger", "cat-fluffy-gray", "cat-fluffy-white", "cat-kitten-ginger", "cat-kitten-gray"]);
 import { FOOD_CATALOG } from "../../js/food-voxels.js";
 
 export const GRID = 8;
@@ -736,7 +737,8 @@ export const PIECES = [
     vox: ["dog-idle"], animal: "dog-a", procedural: "dog",
     blurb: "The friendly monastery pup with floppy ears and a wagging tail!", sound: "dog",
   },
-  ...ANIMAL_VARIANTS.filter((a) => a.id !== "sheep-a" && a.id !== "dog-a").map((a) => ({
+  // (all 24 cats walk in Procession and Monastery Porter; the Diorama has these ten)
+  ...ANIMAL_VARIANTS.filter((a) => a.id !== "sheep-a" && a.id !== "dog-a" && (!/^cat-(neat|fluffy|kitten)/.test(a.id) || DIORAMA_CATS.has(a.id))).map((a) => ({
     id: `animal-${a.id}`,
     name: a.name,
     category: "animals",
@@ -1312,7 +1314,7 @@ export const WEIGHT_CLASSES = ["tiny", "small", "medium", "large"];
 export const ANIMAL_WEIGHT = {
   "goose-d": "tiny", "duck-b": "tiny",
   "sheep-a": "small", "goat-a": "small", "pig-a": "small",
-  "dog-a": "small", "dog-b": "small", "dog-c": "small", "cat-a": "small", "cat-b": "small",
+  "dog-a": "small", "dog-b": "small", "dog-c": "small", "cat-a": "small", "cat-b": "small", ...Object.fromEntries([...DIORAMA_CATS].map((id) => [id, /kitten/.test(id) ? "tiny" : "small"])),
   "chicken-a": "small", "chicken-b": "small", "chicken-c": "small", "duck-a": "small", "duck-c": "small",
   "goose-a": "small", "goose-b": "small", "goose-c": "small", "rabbit-a": "small", "rabbit-b": "small", "rabbit-c": "small",
   "sheep-b": "medium", "goat-b": "medium", "goat-c": "medium", "pig-b": "medium", "pig-c": "medium",

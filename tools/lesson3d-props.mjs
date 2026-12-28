@@ -500,7 +500,7 @@ for (const f of ["core.js", ...new Set(Object.values(LESSON3D_PROPS).flatMap((p)
 const out = path.join(root, "hub", "public", "studio", "lesson3d");
 fs.mkdirSync(out, { recursive: true });
 // the lessons' animals, sculpted from small blocks (SCULPT in core.js)
-const ANIMALS = ["sheep-a", "sheep-b", "goat-c", "pig-a", "cow-b", "dog-b", "cat-a", "cat-b", "chicken-b", "duck-c", "duck-b", "goose-b", "rabbit-a", "rabbit-c"];
+const ANIMALS = ctx.LessonCore.animalIds;
 const all = [...Object.entries(LESSON3D_PROPS).map(([kit, { slug }]) => [slug, () => ctx.LessonCore.PROPS[kit].vox()]), ...ANIMALS.map((id) => [`lesson-animal-${id}`, () => ctx.LessonCore.animalVox(id)])];
 for (const [slug, make] of all) {
   const v = make();

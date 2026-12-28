@@ -94,7 +94,7 @@
     { const g = PROPS["hand-drum"](THREE).group, m = MARKS.drum; g.position.set(m.pos[0] + Math.sin(m.face) * 0.46, 0.012, m.pos[2] + Math.cos(m.face) * 0.46); scene.add(g); }
     // ── petals in the air: a soft burst on the first beat, then one now and then. One mesh, 56 of them
     // ── animals: a cat strolls by in front, then a rabbit hops the other way; birds cross the evening sky; a lamb by the musicians nods to the beat
-    const walkers = stars > 1 && critters?.(THREE, scene, [{ is: "cat-a", from: [-5.85, 0, 6.15], to: [5.85, 0, 6.15], first: 14, every: 47, speed: 0.55, across: true }, { is: "rabbit-a", from: [5.85, 0, 6.3], to: [-5.85, 0, 6.3], first: 39, every: 47, across: true },
+    const walkers = stars > 1 && critters?.(THREE, scene, [{ is: "cat-kitten-ginger", from: [-5.85, 0, 6.15], to: [5.85, 0, 6.15], first: 14, every: 47, speed: 0.55, across: true }, { is: "rabbit-a", from: [5.85, 0, 6.3], to: [-5.85, 0, 6.3], first: 39, every: 47, across: true },
       { is: "bird-b", from: [-14, 4.1, -2.5], to: [14, 4.6, -3.2], first: 5, every: 31, across: true }, { is: "bird-c", from: [14, 3.9, -2.8], to: [-14, 4.5, -2.2], first: 9, every: 43, across: true }]);
     const lamb = stars > 1 ? root.LessonCore.animal?.(THREE, "sheep-a", { size: 0.8 }) : null; if (lamb) { lamb.group.position.set(-5.65, 0, 4.75); lamb.group.rotation.y = 1.0; scene.add(lamb.group); solids.push([-5.65, 4.75, 0.6, 0.6, 0.6]); names.push("the lamb"); }
     // ── three stars: at the end of the round the evening comes, the stars come out, and lanterns rise from the garden "like prayers" (Psalm 141: as incense)
