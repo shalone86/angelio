@@ -126,7 +126,14 @@
   "Next, let's do Fraction Feast!",
   "Next, let's do Measure, Time and Money!",
   "Next, let's do Maps and Grids!",
-  "Next, let's do Watch and Sing!"
+  "Next, let's do Watch and Sing!",
+  "Blue plays the left side, Red plays the right side.",
+  "Blue plays the top side, Red plays the bottom side.",
+  "New best!",
+  "First three stars!",
+  "You both did it!",
+  "15 bonus bells!",
+  "50 bonus bells!"
  ],
  "belltower": [
   "You sang the whole song!",
@@ -644,7 +651,14 @@
   "The Divine Liturgy is starting.",
   "Too many candles went out.",
   "The server lit them from behind.",
-  "The priest lit them from behind."
+  "The priest lit them from behind.",
+  "The altar server lit them from behind.",
+  "The bell boy lit them from behind.",
+  "The sacristan lit them from behind.",
+  "The sister sacristan lit them from behind.",
+  "The grandmother lit them from behind.",
+  "The deacon lit them from behind.",
+  "The old brother lit them from behind."
  ],
  "garden": [
   "Pick a stage in Garden Givers!",

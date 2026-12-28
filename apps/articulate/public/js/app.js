@@ -21,7 +21,7 @@ import { jingleOnce } from "./jingle.js";
 import { sfx, installClickSounds } from "./sound.js";
 import { initGamepad } from "./gamepad.js";
 /** Split after . ! ? and the spaces that follow (written without a regex lookbehind: old Safari cannot parse one). */
-const splitSentences = (s) => { const out = []; let from = 0; for (const m of s.matchAll(/[.!?]\s+/g)) { out.push(s.slice(from, m.index + 1)); from = m.index + m[0].length; } out.push(s.slice(from)); return out; };
+import { splitSentences } from "./said.js";
 
 initGamepad();
 
@@ -1459,7 +1459,7 @@ async function viewSettings() {
       <fieldset><legend>Voice</legend>
         <label>Voice source
           <select id="ttsSource">
-            <option value="auto" ${s.ttsSource === "auto" ? "selected" : ""}>Automatic (server voice if available)</option>
+            <option value="auto" ${s.ttsSource === "auto" ? "selected" : ""}>Automatic (Mom’s and Dad’s recordings, then the server voice)</option>
             <option value="server" ${s.ttsSource === "server" ? "selected" : ""}>Server voice</option>
             <option value="browser" ${s.ttsSource === "browser" ? "selected" : ""}>This device’s built-in voice (works offline)</option>
           </select></label>

@@ -300,6 +300,37 @@ function lineClip(text) {
   }
   return null;
 }
+// A line with a number in it ("You scored 340."), which can't be recorded ahead: its words and the parts of its number, each a recording
+// (tools/host-voices/say-counts.mjs makes the list). A "#" in a key is where a number goes; "+" is a part with more to come after it.
+/** The parts of a number as it's said: 1210 → ["#+12 hundred", "#10"] (the owner's way: "twelve hundred ten"), 2005 → ["#+2 thousand", "#5"]; more: words follow it. Null from 100,000 up. */
+export function numberKeys(n, more = false) {
+  if (!Number.isInteger(n) || n < 0 || n > 99999) return null;
+  const hundreds = n > 1000 && n < 10000 && n % 1000 >= 100; // twelve hundred, not one thousand two hundred
+  const out = [[hundreds ? 0 : Math.floor(n / 1000), " thousand"], [Math.floor((hundreds ? n : n % 1000) / 100), " hundred"], [n % 100, ""]].filter(([v]) => v).map(([v, w]) => v + w);
+  if (!out.length) out.push("0");
+  return out.map((p, i) => `#${more || i < out.length - 1 ? "+" : ""}${p}`);
+}
+/** Every key of a line with numbers: "Together you lit 26 candles!" → ["together you lit #", "#+26", "# candles"]; null when it has none. */
+export function countKeys(text) {
+  const t = lineKey(text), bits = t.split(/(\d{1,3}(?:,\d{3})+|\d+)/);
+  if (bits.length < 3 || /\d[.:/]\d/.test(t)) return null;
+  const out = [];
+  for (let i = 0; i < bits.length; i++) {
+    const s = bits[i].trim();
+    if (i % 2) { const parts = numberKeys(Number(s.replace(/,/g, "")), Boolean(bits[i + 1].trim())); if (!parts) return null; out.push(...parts); }
+    else if (s) out.push(`${i ? "# " : ""}${s}${i < bits.length - 1 ? " #" : ""}`);
+  }
+  return out;
+}
+function countedPieces(text) {
+  const want = chosenVoice(), keys = want === "robot" ? null : countKeys(text);
+  if (!keys) return null;
+  for (const set of new Set([want, "f", "m"])) { // one person says all of it
+    const c = copies[set], ids = c && keys.map((k) => lineId(k));
+    if (ids?.every((id) => c.ids.has(id.slice(5)))) return ids.map((id, i) => ({ clip: `/voices/said/${set}/${id}.m4a?v=${c.version}`, text: i ? "" : text, joined: true }));
+  }
+  return null;
+}
 // Letter names ("B, A, G."): Mom's or Dad's own, recorded at angelio.org/admin/sounds, "Letter names" (saved as "name-b"). Six are
 // the same as a sound they recorded ("ay" is A). A run of letters is theirs only when one of them has every letter in it.
 const NAME_ALSO = { a: "ay", e: "ee", i: "eye", o: "oh", r: "ar", u: "yoo" };
@@ -381,7 +412,7 @@ function pieces(text) {
     const host = hostSays(sentence);
     if (host) { out.push(...host); continue; }
     const rec = lineClip(sentence) || lineClip(sentence.replace(/\.$/, "")); // the voice may have added the full stop
-    if (rec) out.push({ clip: rec, text: unmark(sentence) }); else out.push(...piecesOf(sentence));
+    if (rec) out.push({ clip: rec, text: unmark(sentence) }); else out.push(...(countedPieces(sentence) ?? piecesOf(sentence)));
   }
   while (out[out.length - 1]?.pause) out.pop(); // no wait after the last word
   return out;
@@ -423,18 +454,37 @@ function markedPieces(text) {
   return out;
 }
 
+/** The parts of each line with a number, fetched together so they follow each other closely: Map(where the line starts → [object URL] or null if one is missing). */
+function joinedClips(list) {
+  const out = new Map();
+  for (let i = 0; i < list.length; i++) {
+    if (!list[i].joined || !list[i].text) continue;
+    const clips = [list[i].clip];
+    for (let j = i + 1; list[j]?.joined && !list[j].text; j++) clips.push(list[j].clip);
+    out.set(i, Promise.all(clips.map((c) => fetch(c).then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.blob(); }))).then((bs) => bs.map((b) => URL.createObjectURL(b))).catch(() => null));
+  }
+  return out;
+}
 async function playPieces(text, rate, id, server) {
   const hello = player && hosted() ? opening?.() : null, list = [...(hello ? [...hello, { pause: 300 }] : []), ...pieces(text)];
   const whole = player && !hostLines && (lineClip(text) || lineClip(text.replace(/\.$/, ""))); // the whole thing, recorded in one go
   if (whole) { try { await playThrough(whole, rate); return; } catch { /* fall back to the pieces */ } }
   const voice = settings().voice;
   const urls = list.map((p) => (p.clip || p.pause || !server ? null : serverUrl(p.text, voice)));
+  const joins = joinedClips(list);
   urls.forEach((u) => u?.catch(() => {}));
   for (let i = 0; i < list.length; i++) {
     if (id !== playId) return;
     const p = list[i];
     if (p.pause) { await sleep(p.pause); continue; }
-    if (p.clip && player) {
+    if (p.joined && player) { // a line with a number: all its parts, or the usual voice for the whole line
+      const got = await joins.get(i);
+      if (id !== playId) return;
+      if (got === undefined) continue; // part of the line that was just said
+      try { if (!got) throw 0; for (const u of got) { if (id !== playId) return; await playThrough(u, rate); } continue; } catch { if (id !== playId) return; if (server) urls[i] = serverUrl(p.text, voice); }
+      finally { got?.forEach((u) => URL.revokeObjectURL(u)); }
+    }
+    if (p.clip && player && !p.joined) {
       try { await playThrough(p.clip, rate, p.host); continue; } catch { if (server) urls[i] = serverUrl(p.text, voice); }
     }
     if (!server) { await speakBrowser(p.text, rate * 0.95, id); continue; }

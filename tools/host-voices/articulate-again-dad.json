@@ -1,0 +1,382 @@
+{
+ "Tongue tip lightly between your teeth like the quiet th, but turn your voice on — your tongue should tickle.": [
+  "Tongue tip lightly between your teeth like the quiet T, H, but turn your voice on. Your tongue should tickle.",
+  "tongue tip lightly between your teeth like the quiet (th|t h) but turn your voice on your tongue should tickle"
+ ],
+ "If your tongue pokes out you’ll hear “th”; if the air leaks out the sides it sounds slushy.": [
+  "If your tongue pokes out, you'll hear T, H. If the air leaks out the sides, it sounds slushy.",
+  "if your tongue pokes out you'll hear (th|t h) if the air leaks out the sides it sounds slushy"
+ ],
+ "Luganda has no “sh” of its own, so ship can come out close to “sip”.": [
+  "Luganda has no S, H, of its own, so ship can come out close to sip.",
+  "luganda has no (sh|s h) of its own so ship can come out close to sip"
+ ],
+ "Often becomes “ch”.": [
+  "Often becomes C, H.",
+  "often becomes (ch|c h)"
+ ],
+ "Watch that “sh” words don’t also come out as “ch”.": [
+  "Watch that S, H, words don't also come out as C, H.",
+  "watch that (sh|s h) words don't also come out as (ch|c h)"
+ ],
+ "Watch final “ch” (watch, lunch): don’t add a vowel (“watchi”).": [
+  "Watch final C, H, as in watch and lunch. Don't add a vowel, watchy.",
+  "watch final (ch|c h) as in watch and lunch don't add a vowel (watch(y|ee|ie|i)|watch e)"
+ ],
+ "Often fine; watch “ch” vs “sh”.": [
+  "Often fine. Watch C, H, versus S, H.",
+  "often fine watch (ch|c h) versus (sh|s h)"
+ ],
+ "Use it!": [
+  "",
+  "use it"
+ ],
+ "Round your lips more for English “ch”.": [
+  "Round your lips more, for the English C, H.",
+  "round your lips more for (the )?english (ch|c h)"
+ ],
+ "Polish cz is close.": [
+  "Polish C, Z, is close.",
+  "polish c ?z is close"
+ ],
+ "So “yes” may come out as “jes” — and “job” as “yob” or “hob”.": [
+  "So yes may come out as jess, and jahb as yahb, or hahb.",
+  "so yes may come out as jess and job as yob or hob"
+ ],
+ "Don’t devoice it to “nk” at the end.": [
+  "Don't dee-voice it to N, K, at the end.",
+  "don't de ?voice it to n ?k at the end"
+ ],
+ "Japanese has no “yi” or “ye” in common words, so “year” often becomes “ear” and “yeast” becomes “east”.": [
+  "Japanese has no yee or yeh in common words, so year often becomes ear, and yeast becomes east.",
+  "japanese has no \\w+ or \\w+ in common words so year often becomes ear and yeast becomes east"
+ ],
+ "Korean speakers often merge bad and bed.": [
+  "Korean speakers often merge bad, and bed.",
+  "korean speakers often merge bad and bed"
+ ],
+ "Watch pen vs pan and pen vs pin.": [
+  "Watch pen, versus pan. And pen, versus pin.",
+  "watch pen (versus|vs) pan and pen (versus|vs) pin"
+ ],
+ "French has only “ou”.": [
+  "French has only ooh.",
+  "french has only (ooh|oo|u|oo)"
+ ],
+ "German “ee” (See) doesn’t glide.": [
+  "German A, as in zay, doesn't glide.",
+  "german (a|ay|eh|e) as in (say|zay|zey|ze|z) doesn't glide"
+ ],
+ "Often becomes おー.": [
+  "Often becomes oh.",
+  "often becomes (oh|o)"
+ ],
+ "Often becomes あー (“baado” for bird).": [
+  "Often becomes ah. Bahdo, for bird.",
+  "often becomes ah? (bahdo|bado|bardo|baddo|bato) for bird"
+ ],
+ "Often becomes “aa” (“kaa” for car).": [
+  "Often becomes ah. Kah, for car.",
+  "often becomes ah? (kah|ka|cah|caw|ca) for car"
+ ],
+ "Often becomes “oo” (“foo” for four).": [
+  "Often becomes ooh. Foo, for four.",
+  "often becomes (ooh|oo|u) (foo|fu|phu) for (four|4)"
+ ],
+ "At the end, use ay.": [
+  "At the end, use A, Y.",
+  "at the end use (ay|a y)"
+ ],
+ "Which spelling means past of win?": [
+  "",
+  "which spelling means past of win"
+ ],
+ "Which spelling means past of fly?": [
+  "Which spelling means past, of fly?",
+  "which spelling means past of fly"
+ ],
+ "Wind the clock.": [
+  "Whined the clock.",
+  "(whined|wined|wind|wine) the clock"
+ ],
+ "Great.": [
+  "",
+  "great"
+ ],
+ "You too.": [
+  "",
+  "you too"
+ ],
+ "Good morning!": [
+  "",
+  "good morning"
+ ],
+ "Is this your first time here?": [
+  "",
+  "is this your first time here"
+ ],
+ "Welcome!": [
+  "",
+  "welcome"
+ ],
+ "Where is the hall?": [
+  "",
+  "where('s| is) the hall"
+ ],
+ "Hi there!": [
+  "",
+  "hi there"
+ ],
+ "Good afternoon.": [
+  "",
+  "good afternoon"
+ ],
+ "Hi!": [
+  "Hi.",
+  "(hi|hey|high)"
+ ],
+ "Okay.": [
+  "",
+  "(okay|ok)"
+ ],
+ "Have a good day!": [
+  "",
+  "have a good day"
+ ],
+ "Can I have a phone number in case we need to reach you?": [
+  "",
+  "can i have a phone number in case we need to reach you"
+ ],
+ "Can you say the time again, please?": [
+  "",
+  "can you say the time again please"
+ ],
+ "Goodbye.": [
+  "",
+  "goodbye"
+ ],
+ "Where are you from?": [
+  "",
+  "where are you from"
+ ],
+ "We usually watch television in the garage.": [
+  "",
+  "we usually watch television in the garage"
+ ],
+ "Which chair is cheaper?": [
+  "",
+  "which chair is cheaper"
+ ],
+ "Don’t stare, it is rare.": [
+  "Don't stare. It is rare.",
+  "don't stare (it is|it's) rare"
+ ],
+ "Do we have enough dough?": [
+  "",
+  "do we have enough dough"
+ ],
+ "Use blue glue.": [
+  "",
+  "use blue glue"
+ ],
+ "Boil the oil.": [
+  "",
+  "boil the oil"
+ ],
+ "Can you jump over the puddle?": [
+  "",
+  "can you jump over the puddle"
+ ],
+ "Can I have a turn?": [
+  "",
+  "can i have a turn"
+ ],
+ "Rosie peeled an orange.": [
+  "",
+  "ros(ie|y) peeled an orange"
+ ],
+ "Can I have more, please?": [
+  "",
+  "can i have more please"
+ ],
+ "Who is at the door?": [
+  "",
+  "who is at the door"
+ ],
+ "What did you say?": [
+  "",
+  "what did you say"
+ ],
+ "Did you receive my letter?": [
+  "Did you receive my letter?",
+  "did you receive my letter"
+ ],
+ "Pinch your nose — the sound should stop.": [
+  "Pinch your nose. The sound should stop.",
+  "pinch your nose the sound should stop"
+ ],
+ "Of course I poured it.": [
+  "Of course, I pord it.",
+  "of course i (poured|pored) it"
+ ],
+ "The gh is silent.": [
+  "The G, H, is silent.",
+  "the (gh|g h) is silent"
+ ],
+ "Comb your hair.": [
+  "Kohm your hair.",
+  "comb your hair"
+ ],
+ "Comb out the crumbs.": [
+  "Kohm out the crumbs.",
+  "comb out the crumbs"
+ ],
+ "Round your lips.": [
+  "",
+  "round your lips"
+ ],
+ "Watch bed vs bad.": [
+  "Watch bed, versus bad.",
+  "watch ?bed (versus|vs) bad"
+ ],
+ "Open your jaw more.": [
+  "",
+  "open your jaw more"
+ ],
+ "Compare: sheep (smile, long) vs ship (relaxed, short).": [
+  "Compare sheep, smile, long. Versus ship, relaxed, short.",
+  "compare sheep smile long (versus|vs) ship relaxed short"
+ ],
+ "Hair, care, bear, where and their all rhyme — five spellings, one sound.": [
+  "Hair, care, bair, where and their all rhyme. Five spellings, one sound.",
+  "(hair|hare) care (bear|bare) (where|wear) and (their|there|they're) all rhyme (five|5) spellings (one|1) sound"
+ ],
+ "Start with a tight “ee” before the vowel.": [
+  "Start with a tight ee before the vowel.",
+  "start with a tight (ee|e) before the vowel"
+ ],
+ "A huge cute cube played the flute.": [
+  "",
+  "a huge cute cube played the flute"
+ ],
+ "Russian devoices final consonants: “cab” sounds like “cap”.": [
+  "Russian D-voices final consonants. Cab, sounds like cap.",
+  "russian (d|de|dee) ?voices final consonants cab sounds like cap"
+ ],
+ "The kids grabbed their coats.": [
+  "",
+  "the kids grabbed their coats"
+ ],
+ "I resigned from the campaign.": [
+  "",
+  "i resigned from the campaign"
+ ],
+ "Italian has one “a” sound.": [
+  "Italian has one A sound.",
+  "italian has one a sound"
+ ],
+ "Spanish has only “oo”, so full and fool sound the same.": [
+  "Spanish has only ooh, so full, and fool, sound the same.",
+  "spanish has only (ooh|oo|u) so full and fool sound the same"
+ ],
+ "A fish swam in the bowl.": [
+  "",
+  "a fish swam in the bowl"
+ ],
+ "We bathe the dog on Saturday.": [
+  "",
+  "we bathe the dog on saturday"
+ ],
+ "Mandarin “ei” is close — use it.": [
+  "Mandarin ay is close. Use it.",
+  "mandarin (a|ay|ei|8|eh) is close use it"
+ ],
+ "Bring the ring to the wedding.": [
+  "",
+  "bring the ring to the wedding"
+ ],
+ "The hoe goes in the shed.": [
+  "The ho goes in the shed.",
+  "the hoe goes in the shed"
+ ],
+ "Use the hoe in the garden.": [
+  "",
+  "use the hoe in the garden"
+ ],
+ "Which spelling means past of send?": [
+  "",
+  "which spelling means past of send"
+ ],
+ "Luganda has one a sound, so cat, cut and cart can all sound the same.": [
+  "Luganda has one A sound, so cat, cut and cart can all sound the same.",
+  "luganda has (one|won|1) a sound so cat cut and cart can all sound the same"
+ ],
+ "It’s between “ih” (sit) and “a” (cat).": [
+  "It's between the sound in sit, and the sound in cat.",
+  "it's between the sound in sit and the sound in cat"
+ ],
+ "I think three thin thieves thanked Theo.": [
+  "",
+  "i think (three|3) thin thieves thanked theo"
+ ],
+ "Tom tied two tents to the tall tree.": [
+  "Tom tied two... tents, to the tall tree.",
+  "tom tied (two|2) tents to the tall tree"
+ ],
+ "Pick up a pen and copy the plan.": [
+  "",
+  "pick up a pen and copy the plan"
+ ],
+ "They gave the monkey a key and honey.": [
+  "",
+  "they gave the monkey a key and honey"
+ ],
+ "If your lips are spread in a smile and it’s long, it’s “ee” (sheep), not “ih” (ship).": [
+  "If your lips are spread in a smile, and it's long, it's the sound in sheep, not ship.",
+  "if your lips are spread in a smile and it's long it's the sound in sheep not ship"
+ ],
+ "The gnome made a sign with a gnat.": [
+  "",
+  "the (gnome|nome) made a sign with a (gnat|nat)"
+ ],
+ "Use it at the end of English words too.": [
+  "",
+  "use it at the end of english words (too|2|to)"
+ ],
+ "Luganda has no “th”, so this often becomes “dis” or “zis”.": [
+  "Luganda has no T, H, so this often becomes diss, or ziss.",
+  "luganda has no (th|t h) so this often becomes diss? or (ziss?|zis)"
+ ],
+ "Luganda has no “th”, so think often becomes “tink” or “sink”.": [
+  "Luganda has no T, H, so think often becomes tink or sink.",
+  "luganda has no (th|t h) so think often becomes tink or sink"
+ ],
+ "Small everyday words (the, this, that, they, there) use the buzzy one.": [
+  "Small everyday words, the, this, that, they, there, use the buzzy one.",
+  "small everyday words the this that they there use the buzzy one"
+ ],
+ "Just make sure ship (short, relaxed) sounds different from sheep (long, smiling).": [
+  "Just make sure ship, short, relaxed, sounds different from sheep, long, smiling.",
+  "just make sure ship short relaxed sounds different from sheep long smiling"
+ ],
+ "Many Americans say “poor” and “tour” with “or” instead — that’s fine too.": [
+  "",
+  "many americans say (poor|pore|pour) and (tour|tore|tor) with (or|ore) instead that's fine (too|2)"
+ ],
+ "Which spelling means just, or a carnival?": [
+  "Which spelling means just, or, a carnival?",
+  "which spelling means just or a carnival"
+ ],
+ "Which spelling means a tiny unit, or a room in jail?": [
+  "Which spelling means a tiny unit, or, a room in jail?",
+  "which spelling means a tiny unit or a room in jail"
+ ],
+ "A tiny, quick, relaxed “uh” in syllables that are NOT stressed.": [
+  "A tiny, quick, relaxed \"uhh\" in syllables that are not stressed.",
+  "a tiny quick relaxed uh+ in syllables that are not stressed"
+ ],
+ "“Fa, fi, fe, fo” sounds may also become “ha, hi…”.": [
+  "Fah, fee, feh, foe, sounds may also become hah, hee.",
+  "(fa|fah) (fi|fee|fe) (fa|fe|feh|fay) (fo|foe) sounds may also become (ha|hah) (hi|hee|he)"
+ ]
+}
