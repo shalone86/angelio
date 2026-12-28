@@ -75,4 +75,4 @@ def main():
             del q
         left += sum(not os.path.exists(f"{d}/{i}.wav") for i in want[m])
     print("ALL DONE" if not left else f"{left} still to make", flush=True)
-main()
+if __name__ == "__main__": main()
