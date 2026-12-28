@@ -253,7 +253,7 @@
   SETS["red-sea"] = function (THREE, scene) {
     scene.background = new THREE.Color("#a8d4ec"); scene.fog = new THREE.Fog("#d8e6e4", 16, 44);
     const land = fineLayer(0.2), SAND = ["#e0c088", "#d6b47a", "#e8ca94", "#dcbc82"], P = (x, z, f) => ({ pos: [x, 0, z], face: f });
-    land.box(-26, -0.4, -26, 26, 0, 24, (x, y, z) => pick(SAND, x >> 1, 1, z >> 1)); for (const [x, z, r, h] of [[-13, 17, 7, 3.4], [2, 21, 9, 4.4], [14, 18, 7, 3.0], [-9, -23, 7, 3.2], [7, -24, 9, 4.2], [22, 6, 6, 3], [-22, 4, 6, 2.6]]) land.ball(x, 0, z, r, h, r * 0.7, (a, b, c) => pick(["#c8a070", "#bc9464", "#d2ac7c"], a >> 1, b, c >> 1), 0.12);
+    land.box(-26, -0.4, -26, 26, 0, 24, (x, y, z) => pick(SAND, x >> 1, 1, z >> 1)); const far = fineLayer(0.4), DUNE = ["#c8a070", "#bc9464", "#d2ac7c", "#b48a5c"], PALE = ["#c4a494", "#b8988a", "#ceb09e"]; root.LessonCore.voxels.farRange(far, [-1, 1].flatMap((s) => [{ z: s * 24, flip: s > 0, d: 13, C: DUNE, seed: s, x0: -30, x1: 30, top: (x) => 2.9 + 1.1 * Math.sin(x * 0.31 + s) + 0.7 * Math.abs(Math.sin(x * 0.62 + 1)) + 0.25 * Math.sin(x * 1.9) }, { z: s * 29.6, flip: s > 0, d: 12, C: PALE, seed: s + 3, x0: -32, x1: 32, top: (x) => 5.6 + 1.5 * Math.sin(x * 0.23 + s * 2) + 1.1 * Math.abs(Math.sin(x * 0.5)) + 0.4 * Math.sin(x * 1.6) }])); scene.add(far.mesh(THREE, { cast: false, recv: false }));
     const lm = land.mesh(THREE); lm.position.y = -0.001; scene.add(lm);
     // the sea floor: wet sand, shells, stones and seaweed
     const V = 0.05, floor = fineLayer(V); for (let x = -36; x < 36; x++) for (let z = -290; z < -10; z += 1) if (hash(x >> 2, z >> 2) > 0.5) floor.set(x, 0, z, pick(["#c4a470", "#b89864", "#ccae7a"], x >> 1, z >> 1));

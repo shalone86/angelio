@@ -2818,6 +2818,7 @@
         const c = ["#6b4528", "#734b2b", "#5f3d23", "#7a5130"][i % 4];
         box(0.26, 0.04, 6, c, -3.1 + i * 0.27, -0.02, 0, { cast: false });
       }
+      box(6.5, 0.02, 6, "#2a1810", 0, -0.06, 0, { cast: false });   // boards under them: the bright grass outside blinked through the cracks (his note, Dec 28)
       // walls: back wall with a window opening, left wall, a darker skirting
       const wall = "#d9c9b0", wx = 1.55, ww = 1.0, wy = 1.0, wh = 1.25;
       box(wx - ww / 2 + 3.2, 3.2, 0.12, wall, (-3.2 + wx - ww / 2) / 2, 1.6, -2.56);
@@ -2834,7 +2835,7 @@
       box(0.06, wh, 0.16, "#efe6d4", wx - ww / 2, wy + wh / 2, -2.5);
       box(0.06, wh, 0.16, "#efe6d4", wx + ww / 2, wy + wh / 2, -2.5);
       box(0.04, wh, 0.08, "#efe6d4", wx, wy + wh / 2, -2.52);
-      box(ww, 0.04, 0.08, "#efe6d4", wx, wy + wh * 0.55, -2.52);
+      box(ww, 0.04, 0.07, "#efe6d4", wx, wy + wh * 0.55, -2.52);   // a little thinner than the upright, so the two never tie where they cross
       const world = outside(THREE, scene, { x: wx, z: -2.62, day: opts.sky === "day" ? 1 : 0 });   // the same world in every window
       // table with an Advent-purple runner
       box(1.3, 0.06, 0.75, "#8a5a32", 0.2, 0.74, -1.45);
@@ -3307,6 +3308,24 @@
     m.frustumCulled = false; return m;
   };
 
+  /** Far hills and mountains with real depth, put into a fineLayer (his question, Dec 28: "did we ensure all 2d mountains
+   *  became detailed?"). Each row keeps its skyline `top(x)` (meters) at `z` and comes down toward us over `d` blocks to
+   *  `lo`: ridges and gullies, a lit side and a shaded side. `snow(x, y)` says where snow lies, `woods` puts trees on it,
+   *  `flip` turns the slope the other way (mountains behind the camera). */
+  const farRange = (L, rows) => { const V = L.V; rows.forEach(({ z, top, lo = 0, d = 10, x0 = -30, x1 = 30, C, snow, S = ["#ffffff", "#f3f7fc", "#e8eff8"], woods = 0, W = ["#6e9e58", "#639250"], seed = 0, flip = false }, n) => {
+    const a = L.r(x0), b = L.r(x1), Z = L.r(z), base = L.r(lo), q = V / 0.4, H = [], at = (i, k) => H[i - a + 1][Math.max(0, k)];
+    for (let i = a - 1; i <= b; i++) { const x = (i + 0.5) * V, t = top(x) / V, row = []; for (let k = 0; k < d; k++) { const u = (k + 1) / d, g = Math.abs(Math.sin(x * 0.68 + k * q * 0.22 + z + seed + Math.sin(x * 0.28) * 1.4)); row.push(t <= base ? base - 1 : Math.round(base + (t - base) * Math.pow(u, 0.72) * (1 - 0.46 * g * (1 - u)) + (u < 1 ? (hash(i, k, n + 9) - 0.5) * 0.9 : 0))); } H.push(row); }
+    for (let i = a; i < b; i++) for (let k = 0; k < d; k++) {
+      const h = at(i, k), side = at(Math.min(i + 1, b - 1), k) - at(i - 1, k), low = Math.min(h, k ? at(i, k - 1) + 1 : base, at(i - 1, k) + 1, at(Math.min(i + 1, b - 1), k) + 1), lit = side > 0 ? 0.9 : side < 0 ? 1.06 : 0.98, zz = Z + (flip ? -1 : 1) * (d - 1 - k); if (h < base) continue;
+      for (let y = Math.max(base, low); y <= h; y++) { const white = snow && snow((i + 0.5) * V, y * V + (hash(i >> 1, k >> 1, 5) - 0.5) * 0.7); L.set(i, y, zz, shade(parseInt((white ? pick(S, i >> 1, y, k) : pick(C, i >> 1, y >> 1, k >> 1)).slice(1), 16), white && lit < 0.95 ? 0.88 : lit * (y === h ? 1.03 : 0.95))); }
+      if (woods && k > 0 && k < d - 1 && hash(i, k, 77 + n) < woods) L.ball((i + 0.5) * V, (h + 1) * V, (zz + 0.5) * V, V * 1.4, V * 1.5, V * 1.3, hash(i, k, 78) > 0.5 ? W[0] : W[1], 0.15);
+    } }); };
+
+  /** One round far hill where `L.ball` was a smooth dome: the same place and size, with folds, a lit and a shaded side. */
+  const farHill = (L, cx, y0, cz, w, h, d, C) => { const V = L.V, tone = (i, y, k) => { const c = Array.isArray(C) ? pick(C, i >> 1, y >> 1, k >> 1) : typeof C === "function" ? C(i, y, k) : mix(C, 0.05)(i >> 1, y, k >> 1); return parseInt(c.slice(1), 16); };
+    const up = (i, k) => { const x = (i + 0.5) * V, u = (x - cx) / w, v = ((k + 0.5) * V - cz) / d, r = u * u + v * v; if (r >= 1) return L.r(y0) - 1; const g = Math.abs(Math.sin(x * 0.75 + v * 1.1 + cx + Math.sin(x * 0.31) * 1.3)); return Math.round((y0 + h * Math.sqrt(1 - r) * (1 - 0.2 * g * Math.min(1, Math.sqrt(r) + 0.25))) / V + (hash(i, k, 4) - 0.5) * 0.7); };
+    for (let i = L.r(cx - w); i <= L.r(cx + w); i++) for (let k = L.r(cz) - 1; k <= L.r(cz + d); k++) { const t = up(i, k); if (t < L.r(y0)) continue; const side = up(i + 1, k) - up(i - 1, k), lit = side > 0 ? 0.92 : side < 0 ? 1.05 : 0.99; for (let y = Math.max(L.r(y0), Math.min(t, up(i, k + 1) + 1, up(i - 1, k) + 1, up(i + 1, k) + 1)); y <= t; y++) L.set(i, y, k, shade(tone(i, y, k), lit * (y === t ? 1.03 : 0.95))); } };
+
   // a place shown twice is worked out once (its blocks are shared), so the page opens fast
   const kept = new Map(), again = (key, make) => { if (!kept.has(key)) kept.set(key, make()); return kept.get(key); };
   const plantVox = (THREE, scene, key, make, size, x, z, ry = 0) => { const m = again(key, () => { const L = fineLayer(size); for (const [a, b, c, k] of make().m.values()) L.set(a, b, c, k); return L.mesh(THREE); }).clone(); m.position.set(x, 0, z); m.rotation.y = ry; scene.add(m); return m; };
@@ -3443,6 +3462,6 @@
     return done;
   };
 
-  return { dress, liveWater, waterMat, drain, meadow, palmVox, desertRange, riverBank, plantVox, again, hash, toward, boxer, sun, fineLayer, aside, mix, pick, ashlar, heldVox, putBack, asProp, treeVox, cypressVox, oliveVox, jarVox, soupVox, wellVox, CREAM, WARM, ROOF, LEAF, BLOOM };
+  return { dress, liveWater, waterMat, drain, meadow, palmVox, desertRange, farRange, farHill, riverBank, plantVox, again, hash, toward, boxer, sun, fineLayer, aside, mix, pick, ashlar, heldVox, putBack, asProp, treeVox, cypressVox, oliveVox, jarVox, soupVox, wellVox, CREAM, WARM, ROOF, LEAF, BLOOM };
   })();
 })(typeof window !== "undefined" ? window : globalThis);

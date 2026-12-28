@@ -416,3 +416,5 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - A painted wall, a new layer or a skin stands at least 1 cm clear of the wall behind it: the Byzantine church's side walls flickered all over (Nicaea, East and West).
 - Changing how much `untie` nudges a piece (`ahead` in core.js) means running the look check on ALL lessons: a flat -8 brought a far hill through a real 1 cm gap (Guadalupe), -3 left an edge-on wall flickering (Jesus Is Risen).
 - The flicker checks are happy when something is GONE (moving a halo's light behind its own hidden shape hid every halo, Dec 27). After an engine change also compare whole pictures, before and after, over all lessons: `tools/lesson-compare.cjs`.
+- Floorboards with gaps need plain dark boards under them: the bright grass outside blinked through the cracks when the camera moved (prayer corner, classroom, family bedroom).
+- Far hills and mountains are never one flat wall or a smooth dome (his question, Dec 28: "did we ensure all 2d mountains became detailed?"). Use `farRange` or `farHill`, and look at the far background of every new set.

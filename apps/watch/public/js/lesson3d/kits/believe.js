@@ -23,6 +23,7 @@
       m.position.set(x, y, z); m.castShadow = cast ?? true; m.receiveShadow = true; scene.add(m); return m;
     };
     for (let i = 0; i < 24; i++) box(0.26, 0.04, 6, ["#c99a64", "#d1a36d", "#c0905c", "#d8ad78"][i % 4], -3.1 + i * 0.27, -0.02, 0, { cast: false });
+    box(6.5, 0.02, 6, "#7a552e", 0, -0.06, 0, { cast: false });   // boards under them, so nothing outside shows through the cracks
     // walls: a soft green back wall with a window opening, cream side walls, white skirting
     const wall = "#cfe0c4", wx = 1.9, ww = 1.2, wy = 0.95, wh = 1.3;
     box(wx - ww / 2 + 3.2, 3.2, 0.12, wall, (-3.2 + wx - ww / 2) / 2, 1.6, -2.56);
@@ -39,7 +40,7 @@
     box(0.06, wh, 0.16, "#ffffff", wx - ww / 2, wy + wh / 2, -2.5);
     box(0.06, wh, 0.16, "#ffffff", wx + ww / 2, wy + wh / 2, -2.5);
     box(0.04, wh, 0.08, "#ffffff", wx, wy + wh / 2, -2.52);
-    box(ww, 0.04, 0.08, "#ffffff", wx, wy + wh / 2, -2.52);
+    box(ww, 0.04, 0.07, "#ffffff", wx, wy + wh / 2, -2.52);
     outside(THREE, scene, { x: wx, z: -2.62, day: 1 });
     // a table (for the globe and what we look at)
     box(1.1, 0.06, 0.66, "#a8743f", 1.0, 0.71, -1.75);
@@ -306,7 +307,7 @@
     box(0.06, wh, 0.14, "#ffffff", wx - ww / 2, wy + wh / 2, -2.36);
     box(0.06, wh, 0.14, "#ffffff", wx + ww / 2, wy + wh / 2, -2.36);
     box(0.05, wh, 0.08, "#ffffff", wx, wy + wh / 2, -2.38);
-    box(ww, 0.05, 0.08, "#ffffff", wx, wy + wh / 2, -2.38);
+    box(ww, 0.05, 0.07, "#ffffff", wx, wy + wh / 2, -2.38);
     outside(THREE, scene, { x: wx, z: -2.48, day: 1 });
     // the easel and its big canvas, turned a little toward us
     const easel = new THREE.Group(); easel.position.set(-0.35, 0, -1.0); easel.rotation.y = 0.3; scene.add(easel);
@@ -387,7 +388,7 @@
     box(0.06, wh, 0.14, "#ffffff", wx - ww / 2, wy + wh / 2, -2.16);
     box(0.06, wh, 0.14, "#ffffff", wx + ww / 2, wy + wh / 2, -2.16);
     box(0.05, wh, 0.08, "#ffffff", wx, wy + wh / 2, -2.18);
-    box(ww, 0.05, 0.08, "#ffffff", wx, wy + wh / 2, -2.18);
+    box(ww, 0.05, 0.07, "#ffffff", wx, wy + wh / 2, -2.18);
     const out = outside(THREE, scene, { x: wx, z: -2.28, day: 1 });
     // the bed: frame, mattress, pillow (the kid lies on top at night)
     box(1.1, 0.3, 2.0, "#8a5a32", -1.6, 0.15, -1.1); box(1.1, 0.7, 0.08, "#8a5a32", -1.6, 0.35, -2.1);
@@ -690,7 +691,7 @@
     box(0.06, wh, 0.14, "#ffffff", wx - ww / 2, wy + wh / 2, -2.16);
     box(0.06, wh, 0.14, "#ffffff", wx + ww / 2, wy + wh / 2, -2.16);
     box(0.05, wh, 0.08, "#ffffff", wx, wy + wh / 2, -2.18);
-    box(ww, 0.05, 0.08, "#ffffff", wx, wy + wh / 2, -2.18);
+    box(ww, 0.05, 0.07, "#ffffff", wx, wy + wh / 2, -2.18);
     outside(THREE, scene, { x: wx, z: -2.28, day: 0 });
     box(0.07, 0.45, 0.04, "#7a4b28", -1.0, 2.0, -2.12); box(0.28, 0.07, 0.04, "#7a4b28", -1.0, 2.1, -2.12);
     // the table (one of his voxels lower than before, his note), a cloth, a braided voxel loaf, soup bowls, cups, and a hanging lamp
