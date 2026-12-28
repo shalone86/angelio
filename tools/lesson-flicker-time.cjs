@@ -31,5 +31,5 @@ const { chromium } = require(process.env.PLAYWRIGHT || "playwright"), fs = requi
     const worst = new Map(); for (const h of r.hits) if (!(worst.get(h.sec)?.n >= h.n)) worst.set(h.sec, h);
     for (const h of worst.values()) fs.writeFileSync(`${out}/${id.replace("/", "~").slice(0, 34)}-${String(Math.round(h.t)).padStart(3, "0")}-${h.sec}.png`, Buffer.from(h.png, "base64"));
   }));
-  await b.close();
+  setTimeout(() => process.exit(0), 3000); await b.close(); process.exit(0);   // (Chrome sometimes never answers)
 })();
