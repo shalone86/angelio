@@ -21,6 +21,15 @@ test("sounds and lone letters are never on the list to record", () => {
   const L = JSON.parse(fs.readFileSync(new URL("../../../tools/host-voices/lines-articulate.json", import.meta.url)));
   for (const t of [...Object.values(L.words), ...Object.values(L.sentences)]) assert.ok(!/[/ʃθðŋəæ]/.test(t) && !/^[b-hj-z]$/i.test(t), t);
 });
+test("a tip with a single sound in it leaves that sound to a real recording", () => {
+  const T = JSON.parse(fs.readFileSync(new URL("../../../tools/host-voices/lines-tips.json", import.meta.url)));
+  for (const [key, t] of Object.entries(T)) {
+    assert.equal(key, `line-${id(t.text)}`);
+    const spoken = t.say.replace(/\{\w+\}/g, " ");
+    assert.ok(!/[/{}ʃθðŋəæ]/.test(spoken) && !/(^|\s)[b-hj-z](?=[\s.,!?]|$)/i.test(spoken), t.say);
+    assert.equal(splitSentences(t.text).length, 1, t.text);
+  }
+});
 test("every recording on the list is there", () => {
   for (const [who, ids] of Object.entries(HOST_LINES)) for (const x of ids.split(" ")) assert.ok(fs.existsSync(new URL(`../public/said/${who}/line-${x}.m4a`, import.meta.url)), `${who} ${x}`);
 });
