@@ -310,8 +310,8 @@
     const step = new Vox(); for (let k = 0; k < 3; k++) for (let x = -39 - k * 4; x < 39 + k * 4; x++) for (let z = 0; z < 20 + k * 5; z++) for (let y = 0; y < 3; y++) if (y === 2 || z >= 18 + k * 5 || x < -37 - k * 4 || x > 36 + k * 4) step.set(x, 6 - k * 3 + y, z, (x + 200 + k * 5) % 12 === 0 || y === 0 ? "#b8a478" : pick(LIME, Math.floor((x + 200 + k * 5) / 12), k, 4));
     put(step, 0.06, 0, 0, HZ + 0.02);
     // neighbours on both sides, turned a little toward the square
-    put(houseVox(34, 33, 24, [[12, 0, 10, 17, true, "door"], [4, 20, 6, 8, true], [24, 20, 6, 8, true]], 2), B, -6.35, 0, -3.3, 0.5);
-    put(houseVox(34, 30, 24, [[12, 0, 10, 17, true, "door"], [4, 19, 6, 7, false, "lattice"], [24, 19, 6, 7, true]], 3), B, 4.0, 0, -4.6, -0.5);
+    put(houseVox(34, 33, 24, [[12, 0, 10, 17, true, "door"], [4, 20, 6, 8, true], [24, 20, 6, 8, true]], 2), B, -6.35, -0.006, -3.3, 0.5);   // their threshold a hair under the paving: level with it, it flickered (Dec 27)
+    put(houseVox(34, 30, 24, [[12, 0, 10, 17, true, "door"], [4, 19, 6, 7, false, "lattice"], [24, 19, 6, 7, true]], 3), B, 4.0, -0.006, -4.6, -0.5);
     put(awningVox("#a8423a", "#efe2c4"), B, -5.55, 1.62, -3.6, 0.5); put(awningVox("#3f6a8a", "#efe2c4"), B, 4.55, 1.62, -4.3, -0.5);
     [[-2.95, -2.75, 0, 0.034], [3.0, -2.8, 1, 0.034], [-4.3, -2.55, 2, 0.044], [4.4, -3.1, 0, 0.04]].forEach(([x, z, s, k], i) => put(i < 2 ? plantVox() : jarVox(s), k, x, 0, z, s));
     put(palmVox(), 0.092, -3.35, 0, -5.5); put(palmVox(), 0.08, 3.25, 0, -5.9, 2.2);

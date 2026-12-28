@@ -412,3 +412,5 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - **One hand is enough for a torch or a pole** (Dec 27): `hold-side` (his right arm) or `hold-side-left`, with `holds:`. The thing is beside his face and the other arm stays down.
 - **Hills far off have slopes, ridges and a lit side** (Dec 27: "the mountains in the back are 2d"). `meadow` in core.js makes them so; never a flat row of blocks.
 - **Holy Communion in an Eastern lesson is a plain loaf**, with no tray and no marks that read as candles (Dec 27).
+- **A still picture never shows flicker** (his note, Dec 27: "Some flickering was missed. I couldn't see that from screenshots"). After any change to a set, the kit or the engine, run `tools/lesson-flicker-look.cjs` (surfaces that tie) AND `tools/lesson-flicker-time.cjs` (what blinks from frame to frame; `TV=1` for a TV) on the lessons that use it, all of them for the engine. About 6 seconds a lesson.
+- A painted wall, a new layer or a skin stands at least 1 cm clear of the wall behind it: the Byzantine church's side walls flickered all over (Nicaea, East and West).

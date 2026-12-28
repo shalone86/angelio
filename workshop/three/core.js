@@ -518,9 +518,9 @@
       mat.onBeforeCompile = (sh) => {
         sh.uniforms.cloudT = CLOCK; sh.uniforms.cloudW = { value: W };
         sh.vertexShader = "attribute vec2 cloud;\nuniform float cloudT;\nuniform float cloudW;\n" + sh.vertexShader.replace("#include <project_vertex>", `#include <project_vertex>
-          mvPosition.xyz += (viewMatrix * vec4(mod(cloud.x + cloudT * cloud.y + cloudW, 2.0 * cloudW) - cloudW - cloud.x, 0.0, 0.0, 0.0)).xyz;
+          mvPosition.xyz += (viewMatrix * vec4(mod(cloud.x + cloudT * cloud.y + cloudW, 2.0 * cloudW) - cloudW - cloud.x, 0.0, 0.37 * fract(sin(cloud.x * 12.9898) * 437.585), 0.0)).xyz;   // each cloud at its own depth: level, two that pass flickered
           gl_Position = projectionMatrix * mvPosition;
-          gl_Position.z = min(gl_Position.z, gl_Position.w * 0.99999);   // seen even past the end of the camera's reach`);
+          gl_Position.z = min(gl_Position.z, gl_Position.w * (0.99995 + 0.00004 * -mvPosition.z / (40.0 - mvPosition.z)));   // seen even past the end of the camera's reach, the nearer one still in front`);
       };
       mat.customProgramCacheKey = () => "angelio-cloud"; o.frustumCulled = false;
       // few clouds would leave the sky empty for a while: the same ones come again half the way behind, a little higher
@@ -837,6 +837,7 @@
       a.scene.add(built.group);
       props[name] = { ...built, spec: p };
     }
+    for (const sc of [scene, ...Object.values(away).map((a) => a.scene)]) untie(THREE, sc);     // before anybody walks in
     // The poses a person really takes in this lesson: only those get built (each one is a whole figure). null: all of them (a party makes up its own dances).
     const usesOf = (name, c) => tl.loop ? null : new Set([c.pose || "stand", ...tl.cues.map((q) => (typeof q[name] === "string" ? q[name] : q[name]?.pose)).filter(Boolean)]);
     // the cast: his characters. Stand-ins are built here only until his <body>-poses.vox files are loaded instead.
@@ -1387,6 +1388,50 @@
   // `cells`: his idle's frames, each [[x, y, z, "#color"]] (y up, centered, standing on y = 0, facing +z), already in
   // the lesson's look. It plays its two idle frames; walking bobs it along. His other poses come with his poses file.
   function dressed(THREE, scene, name) { const o = root.LessonCore.DRESS?.[name]; if (o && !scene.userData.dressed) { scene.userData.dressed = true; root.LessonCore.voxels.dress(THREE, scene, o); } }
+  // NO TWO FACES TIE. Two blocks that overlap often have faces in exactly the same plane (the bars of a window, books on a shelf),
+  // and then the screen can't decide which is in front: they flicker as the camera drifts, which no still picture shows (his note,
+  // Dec 27, 2026). So once a scene is built, each pair like that is found, and one of the two grows by a hair (an odd third of a
+  // millimeter, so it never lands on somebody's round step; a third one there by two hairs). Only those: growing every block made hairlines between neighbors. It happens once and costs no frame.
+  const HAIR = 0.00037, untied = new WeakSet();
+  function untie(THREE, scene) {
+    const M = new THREE.Matrix4(), W = new THREE.Matrix4(), I = new THREE.Matrix4(), c = new THREE.Vector3(), X = [0, 1, 2].map(() => new THREE.Vector3()), size = new THREE.Vector3(), mid = new THREE.Vector3(), col = new THREE.Color(), rooms = new Map();
+    const straight = (m) => { const e = m.elements; for (let k = 0; k < 3; k++) { const q = [e[k * 4], e[k * 4 + 1], e[k * 4 + 2]].map(Math.abs).sort((x, y) => x - y); if (q[1] > q[2] * 1e-4) return false; } return true; };
+    scene.updateMatrixWorld(true);
+    scene.traverse((o) => {
+      const g = o.geometry, m = [].concat(o.material)[0];
+      if (!o.isMesh || untied.has(o) || g?.type !== "BoxGeometry" || !m || m.isShaderMaterial || m.transparent || m.polygonOffset || o.children.length) return; untied.add(o);
+      if (!g.boundingBox) g.computeBoundingBox(); g.boundingBox.getSize(size); g.boundingBox.getCenter(mid);
+      const n = o.isInstancedMesh ? o.count : 1; if (n > 4000) return;                            // small blocks on one grid: they only touch
+      const here = straight(o.matrixWorld) || o.isInstancedMesh ? null : o.parent, room = rooms.get(here) || rooms.set(here, []).get(here); W.copy(here ? o.matrix : o.matrixWorld);   // a turned group is looked at in its own directions
+      for (let i = 0; i < n; i++) {
+        M.copy(W); if (o.isInstancedMesh) { o.getMatrixAt(i, I); M.multiply(I); } if (!straight(M)) continue;
+        c.copy(mid).applyMatrix4(M); M.extractBasis(...X); const h = [0, 0, 0]; X.forEach((v, k) => { const l = size.getComponent(k) / 2; h[0] += Math.abs(v.x) * l; h[1] += Math.abs(v.y) * l; h[2] += Math.abs(v.z) * l; });
+        if (o.isInstancedMesh && o.instanceColor) o.getColorAt(i, col); else if (m.color) col.copy(m.color);
+        room.push({ o, i, a: [c.x - h[0], c.y - h[1], c.z - h[2]], b: [c.x + h[0], c.y + h[1], c.z + h[2]], col: col.getHex(), m, up: 0 });
+      }
+    });
+    let ties = 0;
+    // pieces made of small blocks share one grid, so where two of them run through each other whole faces tie: each such piece moves by its own hair
+    const big = []; scene.traverse((o) => { const g = o.geometry, m = [].concat(o.material)[0]; if (!o.isMesh || o.isInstancedMesh || o.isSkinnedMesh || untied.has(o) || g?.type !== "BufferGeometry" || !m || m.isShaderMaterial || m.transparent || m.polygonOffset) return; untied.add(o); if (!g.boundingBox) g.computeBoundingBox(); const b = g.boundingBox.clone().applyMatrix4(o.matrixWorld); if (b.max.y - b.min.y > 0.07) big.push({ o, b, up: 0 }); });   // (flat things on a floor have their own heights already)
+    big.forEach((q, n) => { const taken = new Set(); for (let i = 0; i < n; i++) if (big[i].b.intersectsBox(q.b)) taken.add(big[i].up); while (taken.has(q.up) && q.up < 6) q.up++; if (q.up) { q.o.position.addScalar(HAIR * q.up); ties++; } });
+    for (const room of rooms.values()) {
+      const planes = new Map();
+      room.forEach((q, n) => { for (let k = 0; k < 6; k++) { const v = Math.round((k < 3 ? q.a[k] : q.b[k - 3]) * 5000) * 6 + k, l = planes.get(v); if (l) l.push(n); else planes.set(v, [n]); } });
+      const foes = new Map(), add = (x, y) => { (foes.get(x) || foes.set(x, new Set()).get(x)).add(y); };
+      for (const [key, l] of planes) if (l.length > 1) {
+        const k = (((key % 6) + 6) % 6) % 3, u = (k + 1) % 3, w = (k + 2) % 3; l.sort((x, y) => room[x].a[u] - room[y].a[u]);
+        for (let i = 0; i < l.length; i++) for (let j = i + 1; j < l.length; j++) { const p = room[l[i]], q = room[l[j]]; if (q.a[u] > p.b[u] - 0.002) break;
+          if ((p.col !== q.col || p.m !== q.m) && Math.min(p.b[u], q.b[u]) - q.a[u] > 0.002 && Math.min(p.b[w], q.b[w]) - Math.max(p.a[w], q.a[w]) > 0.002) add(Math.max(l[i], l[j]), Math.min(l[i], l[j])); }
+      }
+      for (const n of [...foes.keys()].sort((x, y) => x - y)) {
+        const q = room[n], taken = new Set([...foes.get(n)].map((f) => room[f].up)); while (taken.has(q.up)) q.up++; if (!q.up) continue; ties++;
+        const { o, i } = q; o.geometry.boundingBox.getSize(size); const grow = (len) => (len > 1e-3 ? 1 + 2 * HAIR * Math.min(q.up, 5) / len : 1);
+        if (o.isInstancedMesh) { o.getMatrixAt(i, I); I.extractBasis(...X); c.setFromMatrixPosition(I); X.forEach((v, k) => v.multiplyScalar(grow(v.length() * size.getComponent(k)))); I.makeBasis(...X).setPosition(c); o.setMatrixAt(i, I); o.instanceMatrix.needsUpdate = true; }
+        else o.scale.set(...o.scale.toArray().map((v, k) => v * grow(Math.abs(v) * size.getComponent(k))));
+      }
+    }
+    return ties;
+  }
   const FIG_V = 0.15;                                                   // one of his voxels: a grown-up (8 tall) is 1.2 high
   // His models are 8 blocks tall; one made at double detail (16 tall, like Mary holding Jesus) is drawn at half the
   // block size, so everyone stands the same height. `poses` ({ walk, kneel }: his walk and kneel models' frames) are
@@ -1636,7 +1681,8 @@
     const mid = (a) => (Math.min(...a) + Math.max(...a)) / 2 * V, r = (Math.max(...xs) - Math.min(...xs) + 1) / 2 * V;
     const depth = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ colorWrite: false, transparent: true, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 4 }));
     const light = new THREE.Mesh(geo, new THREE.ShaderMaterial({
-      uniforms: { mid: { value: new THREE.Vector2(mid(xs), mid(ys)) }, r: { value: r }, t: haloClock }, transparent: true, depthWrite: false, premultipliedAlpha: true,
+      uniforms: { mid: { value: new THREE.Vector2(mid(xs), mid(ys)) }, r: { value: r }, t: haloClock }, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 40, premultipliedAlpha: true,   // (level with a wing's front, the two flickered: the light is behind)
+     
       vertexShader: "varying vec3 vP; varying vec3 vN; varying float vT; void main(){ vP = position; vN = normal; vec4 w = modelMatrix * vec4(position,1.0); vec3 n = normalize(mat3(modelMatrix) * vec3(0.0,0.0,1.0)), v = normalize(cameraPosition - w.xyz); vT = n.x * 1.45 + n.y * 1.15 + (v.x + v.y) * 0.35; gl_Position = projectionMatrix * viewMatrix * w; }",
       // adds light and covers it like gold, but fades toward the edge, so what is behind it still shows through
       fragmentShader: "uniform vec2 mid; uniform float r, t; varying vec3 vP; varying vec3 vN; varying float vT; void main(){ vec2 p = (vP.xy - mid) / r; float d = clamp(length(p) / 1.15, 0.0, 1.0), k = mix(0.78, 0.3, smoothstep(0.35, 1.0, d)) * (abs(vN.z) > 0.5 ? 1.0 : 0.8), e = (p.x + p.y * 0.7) * 2.2 + vT * 3.0 + t * 0.9, s = pow(max(0.0, cos(e)), 10.0), b = smoothstep(-0.5, 1.0, cos(e * 0.5 + 0.6)); vec3 c = mix(vec3(0.96, 0.66, 0.2), vec3(1.0, 0.9, 0.52), b) + vec3(1.0, 0.96, 0.82) * s * 0.75; k = min(1.3, k * (1.1 + 0.25 * s)); gl_FragColor = vec4(c * k, min(1.0, k * 0.98)); }",
@@ -1921,7 +1967,8 @@
           // the hair is one skin over head and body: a corner that touches his face or hat stays on it, one below the head
           // follows its turn less and less, so nothing tears between the two
           const k = skinOf(THREE, hair.map((h) => [h.x, h.y, h.z, (h.head ? split.head : torso)[h.j][3]]), V), sk = new THREE.Mesh(k.geo, opts.angel ? angelMat(THREE) : lightVeil(THREE, k.geo) || new THREE.MeshLambertMaterial({ color: 0xffffff }));
-          sk.material.vertexColors = true; sk.castShadow = true; sk.receiveShadow = true; sk.frustumCulled = false; mesh.add(sk);
+          sk.material.vertexColors = true; Object.assign(sk.material, { polygonOffset: true, polygonOffsetFactor: 0, polygonOffsetUnits: -6 });   // hair that brushes a raised hand or a wing is in front, or the two flicker
+          sk.castShadow = true; sk.receiveShadow = true; sk.frustumCulled = false; mesh.add(sk);
           if (opts.angel) { const d = new THREE.Mesh(k.geo, new THREE.MeshBasicMaterial({ colorWrite: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 4 })); d.frustumCulled = false; d.renderOrder = 1; d.userData.ignoreBounds = true; sk.add(d); }
           const mineHead = new Set(hair.filter((h) => h.head).map((h) => h.j)), pins = new Set(), near = (c, f) => { for (const a of [-0.5, 0.5]) for (const b of [-0.5, 0.5]) for (const d of [-0.5, 0.5]) f(placeKey(c[0] + a, c[1] + b, c[2] + d)); };
           split.head.forEach((c, j) => { if (!mineHead.has(j)) near(c, (q) => pins.add(q)); });
