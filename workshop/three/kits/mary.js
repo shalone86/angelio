@@ -165,14 +165,14 @@
     for (const s of [-1, 1]) { put(0.13, 0.14, 0.2, "#ffd75e", s * 0.275, 0.335, 0.255); put(0.15, 0.1, 0.14, "#d8a878", s * 0.165, 0.292, 0.375); put(0.15, 0.06, 0.05, "#d8a878", s * 0.165, 0.345, 0.465); }
     arms.position.set(AT[0], 0, AT[1]); arms.rotation.y = TURN; scene.add(arms);
     const soft = new THREE.PointLight("#ffdcae", 0.55, 5, 1.2); soft.position.set(0.1, 1.5, 2.0); scene.add(soft);   // so their faces are easy to see
-    return { ...base, marks: { ...base.marks, mother: { pos: [AT[0], 0, AT[1]], face: TURN }, father: { pos: [0.68, 0, -0.25], face: -0.5 } },
+    return { ...base, marks: { ...base.marks, mother: { pos: [AT[0], 0, AT[1]], face: TURN }, father: { pos: [0.68, 0, -0.25], face: -0.5 }, ox: { pos: [-1.72, 0, -0.35], face: -0.75 }, donkey: { pos: [1.72, 0, -0.35], face: -2.4 } },   // beside them, not hidden behind them
       shots: { ...base.shots, cave: { pos: [0.1, 1.5, 5.6], look: [0, 1.15, -0.9] }, mother: { pos: [0.05, 1.3, 3.6], look: [0, 0.56, -0.4] } },
       tick(t, idle, since) { base.tick?.(t, idle, since); } };
   };
 
   // ───────── Good Friday (the-cross.js), seen so that everyone stands above the words ─────────
   SETS["mary-cross"] = function (THREE, scene, opts) {
-    const base = SETS["good-friday"](THREE, scene, opts);
+    const base = (SETS["good-friday-fine"] || SETS["good-friday"])(THREE, scene, opts);   // with fine-places.js: the detailed hill
     return { ...base, shots: { ...base.shots, wide: { pos: [-1.9, 1.9, 7.6], look: [-2.25, 1.55, -2.8] }, foot: { pos: [-2.3, 1.45, 5.0], look: [-2.35, 0.75, 0.0] } } };
   };
 

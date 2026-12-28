@@ -2,7 +2,7 @@
 # garden with the river and trees of life (Revelation 21 and 22), the family of the saints on a hill there, the Byzantine church,
 # the gates of heaven, a schoolyard, a family praying for someone who died, and the sky at the second coming. God is not drawn:
 # he is light. Nobody is said to turn into an angel, and no one's own dead are promised to be in heaven already: we pray and hope.
-# No intro or outro. Computer voice. All characters are his.
+# No intro or outro. The owner's own voice. All characters are his.
 title: What Is Heaven?
 slug: what-is-heaven
 status: reviewed
@@ -14,7 +14,7 @@ watch_id: what-is-heaven
 kits: [believe, places-bible, places-world, christmas, east, town, advent, how-we-live, heaven-home]
 kicker: What We Believe · Lesson 15
 voice:
-  speaker: "qwen:own-b"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
+  speaker: "qwen:own-f"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
 music:
   song: holy-god
   volume: 0.08

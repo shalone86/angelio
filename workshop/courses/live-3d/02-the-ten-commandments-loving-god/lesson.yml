@@ -9,7 +9,7 @@ number: 2
 excerpt: >-
   God gave Moses ten commandments on two tables of stone. The first three teach us to love God: put him first, honor his name, and keep Sunday holy. For kids.
 watch_id: the-ten-commandments-loving-god
-kits: [believe, places-bible, places-world, latin, the-cross, east, town, how-we-live]
+kits: [believe, places-bible, places-world, latin, the-cross, east, town, constantine-free, how-we-live]
 kicker: How We Live · Lesson 2
 voice:
   speaker: "qwen:live"
@@ -38,7 +38,7 @@ stage:
     board: { kit: chalkboard, mark: board, title: "Loving God" }
   away:
     sinai:
-      set: sinai
+      set: sinai-fine
       cast:
         moses: { body: man-beard, figure: moses-idle, mark: moses, look: { hair: "#d8d8d8", eyes: "#2a1a10", skin: "#c89060" } }
         i1: { body: man-beard, figure: joseph-idle, mark: i1, recolor: { "#b8863b": "#7a4a6a", "#3f6b4a": "#c8a878" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b08a5a" } }

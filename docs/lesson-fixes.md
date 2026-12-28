@@ -415,3 +415,6 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - **A knock on a door you can hear:** `knock: true` at any words (three knocks; `knock: 4` for four), soft enough to sit under the voice (his note on Jesus Is Risen, Dec 27).
 - **Two sentences that run together in every take:** `apart: ["He said, Jesus"]` in the lesson's `voice:` starts that sentence on a fresh breath. `wait: { "Mary!": 0.6 }` adds that much silence before a sentence, for emphasis (his notes, Dec 27).
 - **The robbers beside Jesus have their heads down and stressed faces; Jesus bows his head and closes his eyes at "he gave his life"** (his note, Dec 27). Check every lesson with a cross scene.
+- Far hills and mountains have depth (rows of steps with folds), never one flat wall. `fine-places.js`, `how-we-live.js` and `ascension.js` have examples; `LessonCore.voxels.farRange` once it is on main.
+- Animals at the manger stand beside the family where the camera sees them, not behind the people.
+- After choosing takes, check the pitch of each short sentence: a take can jump an octave higher than the sentences around it.

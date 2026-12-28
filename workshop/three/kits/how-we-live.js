@@ -316,7 +316,9 @@
     st.castShadow = false; st.frustumCulled = false; st.userData.ignoreBounds = true; scene.add(st);
     // far hills, each row paler than the one before it
     for (const [z, h, V, c, seed] of [[-27, 4.4, 0.4, ["#4c4a80", "#48467a", "#504e86"], 2], [-20, 2.9, 0.3, ["#3e3c68", "#3a3862", "#42406e"], 7], [-14, 1.5, 0.2, ["#4a4468", "#464062", "#4e486e"], 12]]) {
-      const L = fineLayer(V), n = Math.ceil(22 / V); for (let i = -n; i < n; i++) { const x = i * V, top = h * (0.42 + 0.3 * Math.sin(x * 0.33 + seed) + 0.17 * Math.sin(x * 0.81 + seed * 2) + 0.08 * hash(i >> 1, seed)); for (let y = 0; y < top / V; y++) { const d = Math.min(3, Math.floor((top / V - y) * 0.4)); for (let q = 0; q <= d; q++) L.set(i, y, q, pick(c, i >> 1, y >> 1, q)); } }
+      const L = fineLayer(V), n = Math.ceil(24 / V), deep = Math.round(4.4 / V);   // deep hills with folds (they were flat walls)
+      const high = (i, j) => { const x = i * V, u = j / deep; return Math.max(1, Math.round((h * (0.62 + 0.26 * Math.sin(x * 0.33 + seed) + 0.12 * Math.sin(x * 0.7 + seed * 2)) * (1 - 0.36 * Math.abs(Math.sin(x * 0.42 + seed + u * 1.5)) * (1 - u)) * Math.sin(Math.min(1, u * 1.1 + 0.12) * Math.PI / 2)) / V)); };
+      for (let i = -n; i < n; i++) for (let j = 0; j <= deep; j++) { const t = high(i, j), low = Math.min(j ? high(i, j - 1) : 0, high(i - 1, j), high(i + 1, j), t - 1); for (let y = low; y < t; y++) L.set(i, y, -j, y === t - 1 && j > 1 ? c[2] : pick(c, i >> 1, y >> 1, j >> 1)); }
       const m = L.mesh(THREE, { cast: false, recv: false }); m.position.z = z; scene.add(m);
     }
     // the sand, blown into ripples, with a path worn from the tents to the fire

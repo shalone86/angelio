@@ -11,7 +11,7 @@ excerpt: >-
 kits: [believe, places-bible, places-world, christmas, after-christmas, east, latin, places, the-cross, ascension, pentecost, how-we-live, party, party-believe]
 kicker: What We Believe
 voice:
-  speaker: "qwen:own-b"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
+  speaker: "qwen:own-f"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
 # "Praise to the Lord, the Almighty", four times: everybody, then the music box leads the children's line, then the whole band, then quietly without the drums.
 # The welcome is spoken over the end of the quiet part, so the party starts on the first beat of the song.
 music:
