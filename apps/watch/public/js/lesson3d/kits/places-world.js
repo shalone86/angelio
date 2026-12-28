@@ -274,11 +274,12 @@
     scene.background = new THREE.Color(night ? "#101638" : "#a8d4f4");
     const box = boxer(THREE, scene), HX = 3.3, WZ = -2.5, H = 3.0, WALL = opts.color || "#cfdcec", SKIRT = "#f4efe2";
     for (let i = 0; i < 26; i++) box(0.26, 0.04, 6, ["#a8824e", "#b08a56", "#9c7846", "#b4905c"][i % 4], -3.38 + i * 0.27, -0.02, 0.2, { cast: false });
+    box(7, 0.02, 6, "#5f4524", 0, -0.06, 0.2, { cast: false });   // boards under them, so nothing outside shows through the cracks
     // the back wall with a real window; the side walls; skirting
     const wx = 1.35, WW = 1.1, S0 = 1.05, S1 = 2.25;
     box(wx - WW / 2 + HX + 0.15, H, 0.2, WALL, (wx - WW / 2 - HX - 0.15) / 2, H / 2, WZ - 0.1, { recv: false }); box(HX + 0.15 - wx - WW / 2, H, 0.2, WALL, (HX + 0.15 + wx + WW / 2) / 2, H / 2, WZ - 0.1, { recv: false });
     box(WW, S0, 0.2, WALL, wx, S0 / 2, WZ - 0.1, { recv: false }); box(WW, H - S1, 0.2, WALL, wx, (H + S1) / 2, WZ - 0.1, { recv: false });
-    box(WW + 0.16, 0.06, 0.3, SKIRT, wx, S0, WZ - 0.02, { recv: false }); box(0.05, S1 - S0, 0.05, SKIRT, wx, (S0 + S1) / 2, WZ - 0.1, { cast: false }); box(WW, 0.05, 0.05, SKIRT, wx, (S0 + S1) / 2, WZ - 0.1, { cast: false });
+    box(WW + 0.16, 0.06, 0.3, SKIRT, wx, S0, WZ - 0.02, { recv: false }); box(0.05, S1 - S0, 0.05, SKIRT, wx, (S0 + S1) / 2, WZ - 0.1, { cast: false }); box(WW, 0.05, 0.04, SKIRT, wx, (S0 + S1) / 2, WZ - 0.1, { cast: false });
     if (night) { box(0.2, 0.2, 0.04, "#eef0ff", wx + 0.25, 1.95, WZ - 5, { cast: false, recv: false, emissive: new THREE.Color("#eef0ff") }); }
     else { box(3, 0.5, 0.3, "#ffffff", wx + 0.3, 1.9, WZ - 5, { cast: false, recv: false, emissive: new THREE.Color("#ffffff"), emissiveIntensity: 0.6 }); box(8, 1.2, 0.3, "#7aa858", wx, 0.3, WZ - 6, { cast: false, recv: false }); }
     box(0.2, H, 6, WALL, -HX - 0.1, H / 2, 0.2, { recv: false }); box(0.2, H, 6, WALL, HX + 0.1, H / 2, 0.2, { recv: false });

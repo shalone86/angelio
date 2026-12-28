@@ -102,7 +102,7 @@
   };
   const skyOf = (THREE, scene) => {
     scene.background = new THREE.Color("#b4d6ee"); scene.fog = new THREE.Fog("#d4e4ec", 22, 58);
-    const far = fineLayer(0.4); for (let x = -70; x <= 70; x++) for (const [z, b, a, c] of [[-58, 11, 4, ["#b8ccd4", "#b0c5ce"]], [-50, 7, 3, ["#a8bc98", "#a0b490", "#b2c4a2"]]]) { const h = Math.round(b + Math.sin(x * 0.11 + z) * a * 0.6 + Math.sin(x * 0.27 + z) * a * 0.35); for (let y = 0; y <= h; y++) far.set(x, y, z, pick(c, x >> 1, y >> 1)); }
+    const far = fineLayer(0.4); root.LessonCore.voxels.farRange(far, [[-58, 11, 4, ["#b8ccd4", "#b0c5ce"]], [-50, 7, 3, ["#a8bc98", "#a0b490", "#b2c4a2"]]].map(([z, b, a, C], n) => ({ z: z * 0.4, C, d: n ? 9 : 12, x0: -28, x1: 28.4, woods: n ? 0.06 : 0, top: (x) => (b + Math.sin(x * 2.5 * 0.11 + z) * a * 0.6 + Math.sin(x * 2.5 * 0.27 + z) * a * 0.35) * 0.4 })));
     scene.add(far.mesh(THREE, { cast: false, recv: false }));
     const puffs = [[-9, 9.0, 1.2], [1.5, 10.2, 1.0], [10, 9.2, 1.2]].map(([x, y, s], n) => { const L = fineLayer(0.14); for (const [d, e, r] of [[0, 0, 1], [1.05, -0.12, 0.72], [-1.05, -0.15, 0.66], [0.4, 0.34, 0.7]]) L.ball(d * s, e * s, 0, r * s * 0.95, r * s * 0.5, r * s * 0.5, "#ffffff"); const m = L.mesh(THREE, { cast: false, recv: false, mat: { emissive: new THREE.Color("#8a8a8a"), fog: false } }); m.position.set(x, y, -18.5); scene.add(m); return [m, x, n]; });
     return (idle) => { for (const [m, x, n] of puffs) m.position.x = x + Math.sin(idle * 0.03 + n) * 0.7; };
@@ -183,7 +183,7 @@
     const trees = [[-3.5, -2.6, 0.095, 1, "#d8402e"], [-6.4, -1.2, 0.1, 3, "#f0a030"], [0.55, -4.6, 0.115, 2, "#e0503a"], [5.6, -3.2, 0.1, 5, "#f4c040"], [7.8, -0.8, 0.095, 6, "#d8402e"], [-2.6, -7.4, 0.11, 7, "#f7b8cc"], [-8.0, -5.6, 0.11, 8, "#d8402e"], [6.2, -7.8, 0.11, 9, "#f0a030"], [-9.4, 0.4, 0.1, 4, "#f7b8cc"], [2.4, -10.5, 0.11, 10, "#f7b8cc"]], solids = [], solidNames = [];
     for (const [x, z, s, q, c] of trees) { plant(THREE, scene, treeVox(q, c), s, x, z, q, step(x, z) * 0.1 - 0.04); solids.push([x, z, 0.5, 0.5, 2]); solidNames.push("a tree"); }
     plant(THREE, scene, cypressVox(2), 0.09, -5.0, -8.6, 0, high(-5, -8.6) - 0.1); plant(THREE, scene, cypressVox(6), 0.09, 9.2, -6.0, 0, high(9.2, -6) - 0.1);
-    const far = fineLayer(0.4); for (let x = -70; x <= 70; x++) for (const [z, b, a, c] of [[-56, 14, 6, ["#c4d4dc", "#bccfd8"]], [-46, 8, 4, ["#a4cc94", "#9cc48c", "#acd49c"]]]) { const h = Math.round(b + Math.sin(x * 0.13 + z) * a * 0.6 + Math.sin(x * 0.31 + z) * a * 0.35); for (let y = 0; y <= h; y++) if (y > h - 11) far.set(x, y, z, pick(c, x >> 1, y >> 1)); } scene.add(far.mesh(THREE, { cast: false, recv: false }));
+    const far = fineLayer(0.4); root.LessonCore.voxels.farRange(far, [[-56, 14, 6, ["#c4d4dc", "#bccfd8"]], [-46, 8, 4, ["#a4cc94", "#9cc48c", "#acd49c"]]].map(([z, b, a, C], n) => ({ z: z * 0.4, C, d: n ? 9 : 12, x0: -28, x1: 28.4, woods: n ? 0.06 : 0, top: (x) => (b + Math.sin(x * 2.5 * 0.13 + z) * a * 0.6 + Math.sin(x * 2.5 * 0.31 + z) * a * 0.35) * 0.4 }))); scene.add(far.mesh(THREE, { cast: false, recv: false }));
     const hemi = new THREE.HemisphereLight("#fffaf0", "#94b070", 0.72); scene.add(hemi); sun(THREE, scene, "#ffeec4", 0.6, [-3, 11, 5], [0, 0, -1.5], 9);
     // the warm light, and the dust that rises in it
     const AX = -0.35, AZ = -0.2, warm = new THREE.PointLight("#ffd48a", 0, 5, 1.3); warm.position.set(AX, 2.2, AZ + 0.9); scene.add(warm);

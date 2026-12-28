@@ -38,6 +38,10 @@ for (const a of ["candles", "garden", "kitchen", "porter", "procession", "usher"
 { const { TODAY_APPS } = await import(new URL("kit/today.js", ROOT)); add("kit", all(TODAY_APPS).filter((a) => a.say).map((a) => `Next, let's do ${a.say}! Tap the orange Next button!`)); }
 add("candles", [...MASS.map((m) => `Thirty seconds until ${m}!`), ...STARTS.map((m) => `Ding, dong! ${m} is starting. Thank you for getting the church ready!`), "Too many candles went out. Time to rest!", "Thank you! The server lit them from behind.", "Thank you! The priest lit them from behind."]);
 add("usher", [...MASS.map((m) => `Everyone's ready for ${m}!`), ...STARTS.map((m) => `The church is full! ${m} can start early. Ding, dong! ${m} is starting.`), "Thank you for being such kind ushers!", "Thank you for being such a kind usher!", "The line at the doors got too long. Time to rest!", ...["monks", "nuns"].flatMap((r) => [`The ${r}, side by side!`, `Perfect, the ${r} all together!`, `Seated! The ${r} like to sit together, so try to keep them in one pew.`])]);
+// the score screens (the lines with a score in them are joined from parts: say-counts.mjs)
+{ const { BONUS } = await import(new URL("kit/stickers.js", ROOT)), { HELPERS } = await mod("candles/public/js/helpers");
+  add("kit", ["Blue plays the left side, Red plays the right side.", "Blue plays the top side, Red plays the bottom side.", "New best!", "First three stars!", "You both did it!", ...Object.values(BONUS).map((n) => `${n} bonus bells!`)]);
+  add("candles", HELPERS.map((h) => `${h.the[0].toUpperCase()}${h.the.slice(1)} lit them from behind.`)); }
 add("garden", Array.from({ length: 15 }, (_, i) => `Wave ${i + 1}!`)); add("garden", ["More critters!"]);
 const missing = [];
 for (const a of LEARN) { // "Keep going with …!": every lesson's title

@@ -2,7 +2,7 @@
 (~/catechism-voices/refs-own: own-f calm, own-h excited: his picks on Dec 26, read again without the fan), never in the repo. Calm for home pages and directions, excited for praise and the games.
 Qwen's takes of one line differ a lot in pitch, so each line is made a few times (excited 6, calm 5) and the take that sounds most like him is kept: Qwen's own voice print of it, less what all voices share, beside his real readings'
 (~/catechism-voices/refs-own/own-likeness.npz: mean, calm, excited), with a little taken off for a pitch far from his.
-WHO=mom records his wife's voice (wife-e calm, wife-x excited) the same way. WATCH=1 records Watch & Sing's lines (lines-watch.json) instead, with record-watch.py's way of saying names and years.
+WHO=mom records his wife's voice (wife-e calm, wife-x excited) the same way. WATCH=1 records Watch & Sing's lines (lines-watch.json) instead, with record-watch.py's way of saying names and years. LIST=lines-articulate.json records Articulate's sentences.
 Run: ~/catechism-voices/.venv/bin/python tools/host-voices/record-main.py <out folder> [calm|excited] [how many]. Safe to run again: only missing lines."""
 import json, os, re, sys, time
 HERE, HOME = os.path.dirname(os.path.abspath(__file__)), os.path.expanduser("~/catechism-voices"); SHOP = os.path.join(HERE, "../../workshop/three"); REFS = HOME + "/refs-own/"; sys.path[:0] = [HERE, SHOP]
@@ -39,7 +39,8 @@ def main():
     if os.environ.get("WATCH"):
         import importlib; spell = importlib.import_module("record-watch").watch; want = json.load(open(f"{HERE}/lines-watch.json"))
     else: spell = main_say
-    for app, L in (json.load(open(f"{HERE}/lines-main.json")) if spell is main_say else {}).items():
+    if os.environ.get("LIST"): want["calm"] = json.load(open(f"{HERE}/{os.environ['LIST']}"))["sentences"]
+    for app, L in (json.load(open(f"{HERE}/lines-main.json")) if spell is main_say and not os.environ.get("LIST") else {}).items():
         for x in L: want[mood(app, x)][lid(key(x))] = x
     t0 = time.time(); left = 0
     for m in ("calm", "excited"):
@@ -74,4 +75,4 @@ def main():
             del q
         left += sum(not os.path.exists(f"{d}/{i}.wav") for i in want[m])
     print("ALL DONE" if not left else f"{left} still to make", flush=True)
-main()
+if __name__ == "__main__": main()

@@ -384,3 +384,9 @@ test("a TV's picture gets as sharp as it can keep up with, and no sharper", () =
   assert.equal(run((h) => (h * h) / 4000)[0], 432, "a weak one goes all the way down");
   assert.equal(run(() => 90)[0], 720, "slow whatever the picture: it stays as sharp as it began");
 });
+
+test("a halo's hidden shape stays behind its light, or every halo is gone (Dec 27)", () => {
+  const src = fs.readFileSync(new URL("../three/core.js", import.meta.url), "utf8"), f = src.slice(src.indexOf("function haloLight("), src.indexOf("function haloLight(") + 3500);
+  const [shape, light] = [...f.matchAll(/polygonOffsetUnits: (\d+)/g)].map((m) => +m[1]);
+  assert.ok(shape > light, `shape ${shape}, light ${light}`);
+});

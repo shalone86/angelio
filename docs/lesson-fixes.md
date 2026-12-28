@@ -418,3 +418,10 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Far hills and mountains have depth (rows of steps with folds), never one flat wall. `fine-places.js`, `how-we-live.js` and `ascension.js` have examples; `LessonCore.voxels.farRange` once it is on main.
 - Animals at the manger stand beside the family where the camera sees them, not behind the people.
 - After choosing takes, check the pitch of each short sentence: a take can jump an octave higher than the sentences around it.
+- **A still picture never shows flicker** (his note, Dec 27: "Some flickering was missed. I couldn't see that from screenshots"). After any change to a set, the kit or the engine, run `tools/lesson-flicker-look.cjs` (surfaces that tie) AND `tools/lesson-flicker-time.cjs` (what blinks from frame to frame; `TV=1` for a TV) on the lessons that use it, all of them for the engine. About 6 seconds a lesson.
+- A painted wall, a new layer or a skin stands at least 1 cm clear of the wall behind it: the Byzantine church's side walls flickered all over (Nicaea, East and West).
+- Changing how much `untie` nudges a piece (`ahead` in core.js) means running the look check on ALL lessons: a flat -8 brought a far hill through a real 1 cm gap (Guadalupe), -3 left an edge-on wall flickering (Jesus Is Risen).
+- The flicker checks are happy when something is GONE (moving a halo's light behind its own hidden shape hid every halo, Dec 27). After an engine change also compare whole pictures, before and after, over all lessons: `tools/lesson-compare.cjs`.
+- Floorboards with gaps need plain dark boards under them: the bright grass outside blinked through the cracks when the camera moved (prayer corner, classroom, family bedroom).
+- Far hills and mountains are never one flat wall or a smooth dome (his question, Dec 28: "did we ensure all 2d mountains became detailed?"). Use `farRange` or `farHill`, and look at the far background of every new set.
+- A sea or lake runs past BOTH sides of the picture and back to a far shore ("it looks like a small river", Dec 28), also while it stands open: one wide sheet of `liveWater`, not a strip.
