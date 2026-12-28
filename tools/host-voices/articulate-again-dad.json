@@ -7,10 +7,6 @@
   "If your tongue pokes out, you'll hear T, H. If the air leaks out the sides, it sounds slushy.",
   "if your tongue pokes out you'll hear (th|t h) if the air leaks out the sides it sounds slushy"
  ],
- "Japanese turns “si” into “shi”: “sea” comes out as “she”, “seat” as “sheet”.": [
-  "Japanese turns \"see\" into \"she\". So sea comes out as she, and seat comes out as sheet.",
-  "japanese turns (see|c|si|sea) into (she|shi) so (sea|see|c|si) comes out as (she|shi) and (seat|seed) comes out as sheet"
- ],
  "Luganda has no “sh” of its own, so ship can come out close to “sip”.": [
   "Luganda has no S, H, of its own, so ship can come out close to sip.",
   "luganda has no (sh|s h) of its own so ship can come out close to sip"
@@ -24,7 +20,7 @@
   "watch that (sh|s h) words don't also come out as (ch|c h)"
  ],
  "Watch final “ch” (watch, lunch): don’t add a vowel (“watchi”).": [
-  "Watch final C, H, as in watch and lunch. Don't add a vowel. Watchee.",
+  "Watch final C, H, as in watch and lunch. Don't add a vowel, watchy.",
   "watch final (ch|c h) as in watch and lunch don't add a vowel (watch(y|ee|ie|i)|watch e)"
  ],
  "Often fine; watch “ch” vs “sh”.": [
@@ -96,7 +92,7 @@
   "which spelling means past of win"
  ],
  "Which spelling means past of fly?": [
-  "",
+  "Which spelling means past, of fly?",
   "which spelling means past of fly"
  ],
  "Wind the clock.": [
@@ -136,8 +132,8 @@
   "good afternoon"
  ],
  "Hi!": [
-  "",
-  "hi"
+  "Hi.",
+  "(hi|hey|high)"
  ],
  "Okay.": [
   "",
@@ -172,8 +168,8 @@
   "which chair is cheaper"
  ],
  "Don’t stare, it is rare.": [
-  "",
-  "don't stare it is rare"
+  "Don't stare. It is rare.",
+  "don't stare (it is|it's) rare"
  ],
  "Do we have enough dough?": [
   "",
@@ -212,7 +208,7 @@
   "what did you say"
  ],
  "Did you receive my letter?": [
-  "",
+  "Did you receive my letter?",
   "did you receive my letter"
  ],
  "Pinch your nose — the sound should stop.": [
@@ -241,7 +237,7 @@
  ],
  "Watch bed vs bad.": [
   "Watch bed, versus bad.",
-  "watch bed (versus|vs) bad"
+  "watch ?bed (versus|vs) bad"
  ],
  "Open your jaw more.": [
   "",
@@ -264,16 +260,12 @@
   "a huge cute cube played the flute"
  ],
  "Russian devoices final consonants: “cab” sounds like “cap”.": [
-  "Russian dee-voices final consonants. Cab sounds like cap.",
-  "russian de ?voices final consonants cab sounds like cap"
+  "Russian D-voices final consonants. Cab, sounds like cap.",
+  "russian (d|de|dee) ?voices final consonants cab sounds like cap"
  ],
  "The kids grabbed their coats.": [
   "",
   "the kids grabbed their coats"
- ],
- "We watched TV after dinner.": [
-  "",
-  "we watched tv after dinner"
  ],
  "I resigned from the campaign.": [
   "",
@@ -316,7 +308,7 @@
   "which spelling means past of send"
  ],
  "Luganda has one a sound, so cat, cut and cart can all sound the same.": [
-  "Luganda has one A sound. So cat, cut, and cart, can all sound the same.",
+  "Luganda has one A sound, so cat, cut and cart can all sound the same.",
   "luganda has (one|won|1) a sound so cat cut and cart can all sound the same"
  ],
  "It’s between “ih” (sit) and “a” (cat).": [
@@ -328,7 +320,7 @@
   "i think (three|3) thin thieves thanked theo"
  ],
  "Tom tied two tents to the tall tree.": [
-  "",
+  "Tom tied two... tents, to the tall tree.",
   "tom tied (two|2) tents to the tall tree"
  ],
  "Pick up a pen and copy the plan.": [
@@ -380,8 +372,8 @@
   "which spelling means a tiny unit or a room in jail"
  ],
  "A tiny, quick, relaxed “uh” in syllables that are NOT stressed.": [
-  "A tiny, quick, relaxed uh, in syllables that are not stressed.",
-  "a tiny quick relaxed uh in syllables that are not stressed"
+  "A tiny, quick, relaxed \"uhh\" in syllables that are not stressed.",
+  "a tiny quick relaxed uh+ in syllables that are not stressed"
  ],
  "“Fa, fi, fe, fo” sounds may also become “ha, hi…”.": [
   "Fah, fee, feh, foe, sounds may also become hah, hee.",
