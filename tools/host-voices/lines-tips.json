@@ -77,7 +77,7 @@
  "line-1v1311v": {
   "n": 19,
   "text": "At the end of a word, German turns /b/ into /p/ (“cap” for cab).",
-  "say": "At the end of a word, German turns {buh} into {puh}, cap for cab."
+  "say": "At the end of a word, German turns {buh} into {puh}. Cap, instead of cab."
  },
  "line-1f0k8df": {
   "n": 20,
@@ -187,7 +187,7 @@
  "line-6dwwrf": {
   "n": 44,
   "text": "Final /d/ devoices to /t/ (“bet” for bed).",
-  "say": "Final {duh} devoices to {tuh}, bet for bed."
+  "say": "Final {duh} becomes {tuh}. Bet, instead of bed."
  },
  "line-epkfsx": {
   "n": 45,
@@ -282,7 +282,7 @@
  "line-6e7z17": {
   "n": 68,
   "text": "English /g/ needs your voice on.",
-  "say": "English {guh} needs your voice on."
+  "say": "The English {guh} needs your voice on."
  },
  "line-1fl4c79": {
   "n": 69,
@@ -362,7 +362,7 @@
  "line-96xf01": {
   "n": 85,
   "text": "Arabic has no /v/; it often becomes /f/ (“fan” for van).",
-  "say": "Arabic has no {vvv}. It often becomes {fff}, fan for van."
+  "say": "Arabic has no {vvv}. It often becomes {fff}. Fan, instead of van."
  },
  "line-1eo57ek": {
   "n": 87,
@@ -397,7 +397,7 @@
  "line-153oxdo": {
   "n": 93,
   "text": "Final /v/ devoices to /f/ (“leaf” for leave).",
-  "say": "Final {vvv} devoices to {fff}, leaf for leave."
+  "say": "Final {vvv} becomes {fff}. Leaf, instead of leave."
  },
  "line-1qxctum": {
   "n": 94,
@@ -497,7 +497,7 @@
  "line-64gwlg": {
   "n": 116,
   "text": "Often becomes /z/ (“zis” for this).",
-  "say": "Often becomes {z}, zis for this."
+  "say": "Often becomes {z}. Zis, instead of this."
  },
  "line-iuilkw": {
   "n": 117,
@@ -507,7 +507,7 @@
  "line-1x9qt08": {
   "n": 118,
   "text": "Often becomes /d/ (“dis” for this).",
-  "say": "Often becomes {duh}, dis for this."
+  "say": "Often becomes {duh}. Dis, instead of this."
  },
  "line-1dx99a5": {
   "n": 119,
@@ -562,7 +562,7 @@
  "line-a5sifb": {
   "n": 131,
   "text": "Arabic speakers may add a vowel before s-clusters (“estreet” or “sitreet”).",
-  "say": "Arabic speakers may add a vowel before {sss} clusters, estreet or sitreet."
+  "say": "Arabic speakers may add a vowel before {sss} clusters. Eh-street, or sit-reet."
  },
  "line-1oeuoaw": {
   "n": 132,
@@ -587,7 +587,7 @@
  "line-t9aaz1": {
   "n": 136,
   "text": "Watch /s/ vs /ʃ/ (sip/ship) and /s/ vs /θ/ (sink/think).",
-  "say": "Watch {sss} versus {shh}, sip and ship, and {sss} versus {thuh}, sink and think."
+  "say": "Watch {sss} versus {shh}. Sip, and ship. Also {sss} versus {thuh}. Sink, and think."
  },
  "line-se1s1n": {
   "n": 137,
@@ -617,7 +617,7 @@
  "line-1fkach5": {
   "n": 146,
   "text": "Final /z/ becomes /s/ (“bus” for buzz, “ice” for eyes).",
-  "say": "Final {z} becomes {sss}, bus for buzz, ice for eyes."
+  "say": "Final {z} becomes {sss}. Bus, instead of buzz. Ice, instead of eyes."
  },
  "line-1j10lfo": {
   "n": 147,
@@ -772,7 +772,7 @@
  "line-p8gia1": {
   "n": 184,
   "text": "Spanish has no /ʒ/; it often becomes “j” /dʒ/, “sh”, or /s/ (“vishon” for vision).",
-  "say": "Spanish has no sound like the middle of vision. It often becomes {juh}, {shh}, or {sss}. Vishon, for vision."
+  "say": "Spanish has no sound like the middle of vision. It often becomes {juh}, {shh}, or {sss}. Vish-un, instead of vision."
  },
  "line-188c2s7": {
   "n": 185,
@@ -1017,7 +1017,7 @@
  "line-qkwih6": {
   "n": 263,
   "text": "For /n/, the air goes through your nose.",
-  "say": "For {nnn}, the air goes through your nose."
+  "say": "To make {nnn}, let the air go through your nose."
  },
  "line-109f4q7": {
   "n": 264,
@@ -1032,7 +1032,7 @@
  "line-1v0shja": {
   "n": 267,
   "text": "Lift the back of your tongue to the soft palate (like /g/), keep it there and hum through your nose.",
-  "say": "Lift the back of your tongue to the soft palate, like {guh}, keep it there and hum through your nose."
+  "say": "Lift the back of your tongue to the soft palate, like {guh}. Keep it there, and hum through the nose."
  },
  "line-hcmrj1": {
   "n": 268,
@@ -1047,7 +1047,7 @@
  "line-1w3xtls": {
   "n": 272,
   "text": "Stop on the hum: no g, no vowel after it.",
-  "say": "Stop on the hum. No {guh}, no vowel after it."
+  "say": "Stop on the hum. There is no {guh}, and no vowel after it."
  },
  "line-1ve6oep": {
   "n": 275,
@@ -1092,7 +1092,7 @@
  "line-17o6kfb": {
   "n": 289,
   "text": "For /l/, press your tongue tip on the ridge behind your top teeth and let the air flow around the sides.",
-  "say": "For {lll}, press your tongue tip on the ridge behind your top teeth and let the air flow around the sides."
+  "say": "To make {lll}, press your tongue tip on the ridge behind your top teeth, and let the air flow around the sides."
  },
  "line-p9x4ou": {
   "n": 290,
@@ -1157,7 +1157,7 @@
  "line-107ay83": {
   "n": 304,
   "text": "French l is always “light”.",
-  "say": "French {lll} is always light."
+  "say": "The French {lll} is always a light one."
  },
  "line-1uu1amn": {
   "n": 305,
@@ -1397,12 +1397,12 @@
  "line-19bt8m7": {
   "n": 364,
   "text": "Spanish “y” and “ll” are often said like English “j” (“jes” for yes, “jellow” for yellow).",
-  "say": "In Spanish, this is often said like English {juh}. Jess for yes, jellow for yellow."
+  "say": "In Spanish, this is often said like English {juh}. Jess, instead of yes. Jellow, instead of yellow."
  },
  "line-1xqwtej": {
   "n": 365,
   "text": "Watch yes/jess.",
-  "say": "Watch yes and jess."
+  "say": "Watch the words yes, and Jess."
  },
  "line-1p1wph8": {
   "n": 370,
@@ -1942,7 +1942,7 @@
  "line-88elu6": {
   "n": 526,
   "text": "Stressed: /jʊr/ (pure, cure).",
-  "say": "Stressed, it's the sound in pure and cure."
+  "say": "Stressed, it's the sound you hear in pure, and in cure."
  },
  "line-d1pywm": {
   "n": 527,

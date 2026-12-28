@@ -33,7 +33,7 @@ def hear(f, **k): return mlx_whisper.transcribe(f, path_or_hf_repo="mlx-communit
 toks = lambda x: re.findall(r"[a-z0-9']+", x.lower().replace("’", "'").replace("over-correct", "overcorrect"))
 # How the listening program may spell a word that sounds the same. Every other word must be heard, each time it is said: "best for vest" heard as "best for best" is a wrong take.
 SAME = {"two": "2 to too", "five": "5", "for": "4 four", "four": "for", "to": "2 two", "dock": "doc", "soo": "sue su", "bu": "buh", "bery": "berry bury", "wery": "wary weary", "berry": "barry", "eschool": "school", "ischool": "is", "kah": "ca cah ka", "kaa": "ca cah ka", "are": "r", "tejure": "tedger tej", "ca": "ka calf",
-        "damma": "dhamma", "thai": "ty", "cue": "q", "flew": "flu", "vein": "vain", "wice": "weiss", "sheese": "she's", "coppee": "copy", "but": "butt", "yawn": "yon", "jew": "ju", "sitreet": "citreet", "jellow": "jello jell", "brasiw": "brasiu brassu brasou", "espeak": "speak", "there's": "there", "tea": "t", "doo": "do dua", "singen": "zinn", "vowel's": "vowel", "our": "hour", "hour": "our", "cheap": "cheep", "than": "then", "doo": "do dua", "uh": "", "wan": "wann juan", "bah": "ba", "nah": "na", "kalb": "calb", "sipoon": "poon"}
+        "damma": "dhamma", "thai": "ty", "cue": "q", "flew": "flu", "vein": "vain", "wice": "weiss", "sheese": "she's", "coppee": "copy", "but": "butt", "yawn": "yon", "jew": "ju", "sitreet": "citreet", "jellow": "jello jell", "brasiw": "brasiu brassu brasou", "espeak": "speak", "there's": "there", "tea": "t", "doo": "do dua", "singen": "zinn", "vowel's": "vowel", "our": "hour", "hour": "our", "cheap": "cheep", "than": "then", "doo": "do dua", "uh": "", "zis": "ziz zizz z's zs", "eh": "a", "dis": "diss", "bus": "buss", "sun": "son", "whole": "hole", "whose": "who's", "un": "on", "reet": "treat read", "sit": "sitreet", "street": "estreet", "wan": "wann juan", "bah": "ba", "nah": "na", "kalb": "calb", "sipoon": "poon"}
 def missing(say, h):
     have = toks(h); out = []
     for x in toks(re.sub(r"\{\w+\}", " ", say)):
@@ -70,6 +70,8 @@ for i, t in mine:
         if a is not None:
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-c:a", "pcm_s16le", o], input=np.clip(a, -1, 1).astype(np.float32).tobytes(), check=True)
             h = hear(o)["text"]; miss = missing(t["say"], h)
+            if not miss and "blank" not in h.lower(): # and again as small as the app plays it
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", o, "-c:a", "aac", "-b:a", "40k", o[:-3] + "m4a"], check=True); h = hear(o[:-3] + "m4a", temperature=0)["text"]; miss = missing(t["say"], h); os.remove(o[:-3] + "m4a")
             if "blank" in h.lower() or miss: bad = f"heard {h.strip()} missing {miss}"
             else: os.replace(o, f"{W}/ready/{i}.wav"); json.dump([h.strip(), miss], open(f"{W}/ready/{i}.heard", "w")); good += 1; break
         open(f + ".no", "w").write(bad); why.append(bad)
