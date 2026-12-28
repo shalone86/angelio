@@ -161,9 +161,7 @@
 
   // his cat, asleep and awake by turns: it lies curled, breathes, looks about and swishes its tail (as `restingCat` in doing-good.js)
   function chairCat(THREE) {
-    const cat = animal(THREE, "cat-a"), { body, parts: P } = cat, U = body.scale.x, head = new THREE.Group(); head.position.set(0, 3, 1.2);
-    for (const m of body.children.filter((c) => c.isMesh && c.position.z > 1.4 && c.position.y > 2.6)) { m.position.sub(head.position); head.add(m); }
-    body.add(head); P.tail.rotation.order = "YXZ"; head.rotation.order = "YXZ";
+    const cat = animal(THREE, "cat-a"), { body, parts: P } = cat, U = body.scale.x, head = P.head; P.tail.rotation.order = "YXZ"; head.rotation.order = "YXZ";
     for (const i of [0, 1, 2, 3]) { P["leg" + i].rotation.x = -Math.PI / 2 + 0.06; if (i % 2 === 0) P["leg" + i].position.x = (i ? 1 : -1) * 0.86; }
     return { group: cat.group, tick(idle) { const c = ((idle % 27) + 27) % 27, w = (a, b) => smooth((c - a) / 0.8) * (1 - smooth((c - b) / 0.8)), nap = w(12, 17.5), lick = w(20, 24.5); body.position.y = (-1.1 + Math.sin(idle * 1.9) * 0.04) * U;   // it looks about, puts its head down for a nap, washes a paw
       head.position.set(0, 3 - 1.05 * nap - 0.5 * lick, 1.2 + 0.35 * nap + 0.3 * lick); head.rotation.set(Math.sin(idle * 0.9) * 0.03 + lick * (0.55 + Math.sin(idle * 9) * 0.12), (w(2, 5) - w(7, 10)) * 0.5 + lick * 0.35, 0); P.leg3.rotation.x = -Math.PI / 2 + 0.06 - lick * (0.45 + Math.sin(idle * 9) * 0.08); P.tail.rotation.set(-1.92, Math.sin(idle * 1.3) * 0.4 + Math.sin(idle * 0.6) * 0.2, 0); } };
