@@ -591,6 +591,9 @@ function framed(frame, onEnd = () => {}) {
 
 // ───────── a lesson ─────────
 
+/** Under every lesson, for parents: who checked it (his wording, Dec 27, 2026). */
+export const REVIEWED = `<p class="reviewed">Script and visuals reviewed by Shalone Cason, MAT, EdS, licensed special education teacher and parish catechist.</p>`;
+
 /** The words of a lesson for "Read the words": after each line, small numbers for where it comes from (`refs`: for each line,
  *  places in `sources`), and the list of sources under them, for parents. Plain words, never links: this is a kids' site
  *  (his decision, Dec 26, 2026). */
@@ -621,6 +624,7 @@ function viewLesson(id, courseId) {
       </div>
       <div class="up-next" hidden></div>
       ${l.transcript ? `<div class="card words" hidden>${wordsHtml(l)}</div>` : ""}
+      ${REVIEWED}
     </section>`;
   const video = app.querySelector("video");
   start(video);
@@ -655,6 +659,7 @@ function viewClickAlong(l, course, list, next, back) {
         ${l.transcript ? `<button class="btn" data-words aria-expanded="false">📖 Read the words</button>` : ""}
       </div>
       ${l.transcript ? `<div class="card words" hidden>${wordsHtml(l)}</div>` : ""}
+      ${REVIEWED}
     </section>`;
   const frame = app.querySelector(".click-along iframe");
   if (atQuiz === l.id) openAtQuiz(frame);
