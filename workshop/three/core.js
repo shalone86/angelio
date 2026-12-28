@@ -2712,7 +2712,7 @@
   function animal(THREE, id, { size = 1, mats = {} } = {}) {
     const a = ANIMALS[id], group = new THREE.Group(), body = new THREE.Group(), parts = {}, unitBox = new THREE.BoxGeometry(1, 1, 1);
     const mat = (col, glow) => mats[col + glow] ??= new THREE.MeshLambertMaterial(glow ? { color: col, emissive: col, emissiveIntensity: 0.6 } : { color: col });
-    group.add(body); body.scale.setScalar(a.unit * size);
+    group.add(body); body.scale.setScalar(a.unit * size); group.userData.animal = id;
     // a rabbit's boxes name no parts: its back feet, front paws and ears are found by where they are
     const RABBIT = { back: [0, 0.7, -0.5], front: [0, 1.0, 1.1], ears: [0, 4.05, 0.85] };
     // a goose, duck or hen: its two shins and feet are found the same way, and step in turn from the hip (his note, Dec 26: "the goose feet should actually move")
@@ -2728,6 +2728,95 @@
       } else { m.position.set(x, y + h / 2, z); body.add(m); }
     }
     return { group, body, parts, walk(phase, k = 1) { const w = Math.sin(phase); stepLegs(parts, w * 0.5 * k); body.position.y = Math.abs(w) * 0.012 * k; } };
+  }
+
+  // ───────── 4d-2. animals that are alive: each kind does what its kind does (his notes, Dec 26 and 28: "idles that cows or dogs would do", "a few idles for each animal") ─────────
+  // beastFree(THREE, scene, id, x, z, face, size, y, recolor, to, { acts, still }): one of the games' animals. `to`: [x, z], the other end of its run or stroll (without it the animal stays in its place).
+  // voxBeast(THREE, "donkey" | "horse" | "llama", parts, opts): one of the voxel animals, cut into a body, a head, ears, legs and a tail. Both give tick(idle, i, f): i sets its own clock apart from the others';
+  // f: { act, D, t } plays one act now, { act: "step", phase, amp } walks on the spot while a kit moves the group. `still: true`: the kit places the group itself (a ridden or harnessed animal).
+  // Every pose is worked out from the clock and set down so its lowest block touches the ground. ACTS: what each kind does, in turn, and for how many seconds.
+  const ACTS = {
+    dog: [["look", 2.4], ["stretch", 3.4], ["go", 3.2], ["look", 1.2], ["go", 3.0], ["sit", 4], ["lie", 5.5], ["roll", 6.5], ["go", 3.0], ["stretch", 3], ["go", 3.2]], cat: [["sit", 6], ["stretch", 3.6], ["lie", 10], ["look", 2.5]], cow: [["graze", 8], ["go", 7], ["graze", 7], ["look", 2.5], ["go", 7], ["lie", 12], ["look", 2]],
+    ox: [["lie", 15], ["look", 2.6], ["shake", 1.8], ["graze", 7], ["look", 2.2]],
+    donkey: [["look", 2.8], ["nod", 2.6], ["paw", 3], ["graze", 7], ["shake", 1.7], ["call", 2.8], ["look", 2.4], ["lie", 11]],
+    horse: [["look", 2.6], ["paw", 3.2], ["graze", 8], ["shake", 1.8], ["nod", 2.6], ["graze", 6], ["call", 2.4]],
+    llama: [["graze", 6], ["look", 3], ["shake", 1.6], ["nod", 2.4], ["graze", 5], ["lie", 11], ["look", 2.4]],
+    sheep: [["graze", 7], ["go", 4.4], ["look", 2.2], ["graze", 5], ["shake", 1.6], ["go", 4.4], ["lie", 9], ["hop", 2.4]],
+    goat: [["look", 2], ["graze", 5.5], ["hop", 2.6], ["go", 4], ["stretch", 3], ["shake", 1.5], ["graze", 5], ["go", 4], ["lie", 8]],
+    pig: [["root", 6.5], ["go", 4.6], ["look", 2], ["root", 5], ["roll", 6.5], ["shake", 1.5], ["go", 4.6], ["lie", 9]],
+    hen: [["peck", 4], ["go", 3], ["scratch", 3.4], ["peck", 3.4], ["look", 1.5], ["flap", 1.8], ["go", 3], ["preen", 3.2], ["nest", 7]],
+    duck: [["look", 1.8], ["preen", 3.6], ["go", 3.4], ["flap", 2], ["peck", 3.6], ["shake", 1.5], ["go", 3.4], ["nest", 8]],
+    rabbit: [["sniff", 4], ["situp", 3.6], ["go", 3], ["sniff", 3], ["wash", 4.4], ["go", 3], ["nest", 7]],
+    other: [["graze", 6], ["go", 4.5], ["look", 2], ["graze", 5], ["go", 4.5], ["lie", 8]],
+  };
+  // where each head turns, in the animal's own boxes: [lowest box that belongs to it, pivot height, pivot depth, how far forward it starts]; EARS: how far out and how high its ears sit
+  const HEADS = { "dog-b": [4.2, 3.9, 1.5], "cow-b": [4.5, 5.0, 2.6], "cat-a": [2.9, 2.9, 1.1], "cat-b": [2.9, 2.9, 1.1], "sheep-a": [3.1, 3.4, 1.4], "sheep-b": [3.1, 3.4, 1.4], "goat-c": [4.1, 4.1, 1.5], "pig-a": [2.7, 3.0, 1.7], "chicken-b": [3.2, 3.5, 0.8, 0.8], "duck-c": [3.1, 3.2, 1.3], "duck-b": [3.1, 3.2, 1.3], "goose-b": [3.4, 3.3, 2.0], "rabbit-a": [2.8, 2.6, 0.7], "rabbit-c": [2.8, 2.6, 0.7] };
+  const EARS = { "cow-b": [1.8, 6.4], "sheep-a": [1.45, 3.7], "sheep-b": [1.25, 3.1], "goat-c": [1.35, 6.3], "pig-a": [1.1, 4.0] };
+  const mod1 = (a, n) => ((a % n) + n) % n, soft1 = (k) => { k = Math.max(0, Math.min(1, k)); return k * k * (3 - 2 * k); };
+  /** The clockwork. R: { group, body (scale u), legs, L0, tail, head, H, ears, wings, back, ear2, lids, kind, belly, C, s (blocks in one box of the games' animals), meshes: [mesh, middle, half size] }. */
+  function alive(THREE, R, { x = 0, y = 0, z = 0, face = 0, to = null, acts: own, still = false } = {}) {
+    const { kind, legs, L0, H, s, u, body, head, ears = [], wings = [], lids = [], C } = R, two = kind === "hen" || kind === "duck", four = legs.length === 4, dog = kind === "dog", cowish = kind === "cow" || kind === "ox", old = /^(dog|cat|cow)$/.test(kind), turn = new THREE.Group(); R.group.userData.beast = kind; R.group.add(turn); turn.add(body); body.position.y = -C * u; turn.position.y = C * u;
+    const tuck = four && !two ? Math.max(0, R.belly + 0.36 * s * (cowish ? 1.3 : 1) - L0[0]) : 0, near = (a, b) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a)), list = (own || ACTS[kind] || ACTS.other).filter(([n]) => to || n !== "go"), T = list.reduce((q, a) => q + a[1], 0), out = to ? Math.atan2(to[0] - x, to[1] - z) : 0, away = Math.sin(face) * Math.sin(out) >= 0 ? face : -face, bent = R.voxel ? 1 : 0;
+    const all = (v) => legs.map(() => v), feet = R.box;
+    return (idle, i = 0, f) => {
+      let t = mod1(idle + i * 7.3 + 1, T), n = 0, there = 0; while (t > list[n][1]) { t -= list[n][1]; if (list[n][0] === "go") there = 1 - there; n++; } let [act, D] = list[n]; if (f) { act = f.act; D = f.D ?? 1e6; t = f.t ?? 1e3; there = f.there ?? 0; }
+      const e = smooth(Math.min(t / 0.8, (D - t) / 0.8)), P = { px: there, yaw: f?.yaw ?? (there ? away : face), pitch: 0, roll: 0, up: 0, hx: 0, hy: Math.sin(idle * 0.8 + i * 1.9) * 0.22, hz: 0, hd: 0, hf: 0, tk: 0, tail: Math.sin(idle * 9 + i) * 0.4, legs: [0, 0, 0, 0], sink: 0, wing: 0, back: 0, paws: 0, flop: 0, ear: 0 };
+      if (act === "look") { P.hy = Math.sin((t / D) * 6.28) * 0.55 * e; P.hz = dog || kind === "goat" || two ? Math.sin((t / D) * 6.28 + 1) * 0.2 * e : 0; }
+      if (act === "stretch") { const q = e * (0.94 + Math.sin(t * 5) * 0.06); P.pitch = 0.42 * q; P.legs = [-0.42 * q, -1.15 * q, -0.42 * q, -1.15 * q]; P.hx = -0.62 * q; }
+      if (act === "sit") { P.pitch = -0.6 * e; P.legs = [-0.95 * e, 0.6 * e, -0.95 * e, 0.6 * e]; P.hx = 0.5 * e; P.hz = Math.sin(t * 1.5) * 0.16 * e; }
+      if (act === "lie") { const nap = smooth((t - 1.6) / 1.2) * smooth((D - 1.6 - t) / 0.8); P.tk = e; P.legs = legs.map((_, k) => (kind === "llama" && k & 1 ? 1.5708 : -1.5708) * e); if (cowish || bent) { P.hx = 0.1 * e + Math.sin(t * 5) * 0.035 * e; } else { P.hd = -1.15 * nap * (kind === "sheep" ? 0.45 : kind === "pig" ? 0.3 : 1); P.hf = 0.35 * nap; P.hy *= 1 - nap; } P.tail *= 1 - nap * 0.8; }
+      if (act === "roll") { const r = smooth((t - 0.8) / 1.0), b = smooth((t - D + 1.9) / 1.0), on = r * (1 - b); P.tk = e * (1 - on); P.roll = (i % 2 ? -1 : 1) * (Math.PI * (r + b) + Math.sin(t * 7) * 0.2 * on); P.legs = legs.map((_, k) => -1.5708 * e * (1 - on) + on * ((k & 1 ? 0.5 : -0.4) + Math.sin(t * 8 + k * 1.7) * 0.4)); P.hx = (kind === "pig" ? 0.2 : 1.25) * on; P.hy *= 1 - e; }
+      if (act === "graze") { const g = e; if (bent) { P.hx = (R.reach + Math.sin(t * 3.4) * 0.05) * g; P.hd = -(R.dip || 0) * g; P.pitch = 0.05 * g; P.legs = all(-0.05 * g); } else { P.pitch = 0.05 * g; P.legs = all(-0.05 * g); const q = { sheep: [0.42, 1.5, 0.35], goat: [1.35, 1.5, 0.5] }[kind] || [0.95, 1.25, 0.5]; P.hx = (q[0] + Math.sin(t * 3.4) * 0.05) * g; P.hd = -q[1] * g; P.hf = q[2] * g; } P.hy = Math.sin(t * 0.9) * 0.16 * g; }
+      if (act === "root") { P.pitch = 0.1 * e; P.legs = all(-0.1 * e); P.hx = (0.4 + Math.sin(t * 6) * 0.09) * e; P.hd = -0.75 * e; P.hf = (0.15 + Math.sin(t * 6) * 0.12) * e; P.hy = Math.sin(t * 1.3) * 0.3 * e; }
+      if (act === "nod") { P.hx = (0.12 + Math.sin(t * 4.6) * 0.16) * e; P.hy *= 0.4; }
+      if (act === "shake") { const q = smooth(t / 0.25) * smooth((D - t) / 0.5), r = Math.sin(t * 21); P.hz = r * 0.26 * q; P.hy = Math.sin(t * 21 + 1) * 0.16 * q; P.ear = r * 0.5 * q; if (!R.rider && !cowish) P.roll = Math.sin(t * 21 - 0.8) * 0.055 * q; P.wing = two ? Math.abs(r) * 0.22 * q : 0; }
+      if (act === "call") { P.hx = ((bent ? -0.2 : -0.34) + Math.sin(t * 7) * 0.05) * e; P.hy *= 0.3; P.flop = -0.45 * e; }
+      if (act === "paw") { const k = i & 1 ? 3 : 1; P.legs[k] = e * (-0.3 + Math.sin(t * 5.2) * 0.42); P.hx = 0.14 * e; }
+      if (act === "hop") { const q = Math.abs(Math.sin(t * 5.2)), a = Math.sin(t * 5.2) > 0 ? 1 : -1; P.up = q * 0.9 * e; P.pitch = Math.cos(t * 10.4) * 0.12 * e; P.legs = [0.45 * q * e, -0.45 * q * e, 0.45 * q * e, -0.45 * q * e]; P.yaw += Math.sin(t * 2.6) * 0.3 * e * (still ? 0 : 1); P.hz = a * 0.08 * q * e; P.hy = 0; }
+      if (act === "peck") { const p = Math.max(0, Math.sin(t * 4.2)) ** 2 * e; P.pitch = (kind === "duck" ? 0.5 : 0.62) * p; P.legs = all(-P.pitch); P.hx = 0.45 * p; }
+      if (act === "scratch") { const k = Math.sin(t * 1.9) > 0 ? 0 : 1; P.pitch = 0.2 * e; P.legs = all(-0.2 * e); P.legs[k] = (-0.2 + Math.max(0, Math.sin(t * 11)) * 0.95) * e; P.hx = 0.35 * e; P.hy *= 0.3; }
+      if (act === "flap") { const q = smooth(t / 0.3) * smooth((D - t) / 0.4); P.wing = (0.75 + Math.sin(t * 24) * 0.55) * q; P.pitch = -0.24 * q; P.legs = all(0.24 * q); P.hx = 0.1 * q; }
+      if (act === "preen") { const d = i & 1 ? -1 : 1; P.hy = d * 1.75 * e; P.hx = (0.42 + Math.sin(t * 9) * 0.1) * e; P.wing = 0.16 * e; }
+      if (act === "nest") { P.sink = e; P.hx = kind === "rabbit" ? 0.08 * e : 0; P.flop = -0.75 * e; P.hy *= 1 - 0.6 * e; }
+      if (act === "sniff") { P.hx = (0.1 + Math.sin(t * 13) * 0.05) * e; P.ear = Math.sin(t * 1.7) * 0.12 * e; }
+      if (act === "situp" || act === "wash") { P.pitch = -0.62 * e; P.back = 0.62 * e; P.paws = 0.5 * e; P.hx = 0.45 * e; if (act === "wash") { P.hx = (0.72 + Math.sin(t * 9) * 0.14) * e; P.paws = (-1.35 + Math.sin(t * 9) * 0.3) * e; P.hy = Math.sin(t * 1.4) * 0.35 * e; } else P.hy = Math.sin((t / D) * 6.28) * 0.6 * e; }
+      if (act === "step") { const a = f.amp ?? 0.42, k = f.k ?? 1; P.legs = (four ? [1, -1, -1, 1] : [1, -1]).map((q) => q * Math.sin(f.phase) * a * k); P.hx = Math.sin(f.phase * 2) * 0.035 * k; P.hy *= 1 - k * 0.7; }
+      if (act === "go") { const w = 0.7, q = smooth((t - w * 0.7) / (D - w * 1.4)), h = there ? out + Math.PI : out, y0 = there ? away : face, y1 = f ? f.yaw : there ? face : away, a = near(y0, h), b = near(a, y1), m = smooth((t - w * 0.4) / 0.5) * smooth((D - w * 0.4 - t) / 0.5); P.px = there ? 1 - q : q; P.yaw = y0 + (a - y0) * smooth(t / w) + (b - a) * smooth((t - D + w) / w);
+        if (dog) { const g = t * 13; P.up = Math.abs(Math.sin(g / 2)) * 1.3 * m; P.pitch = Math.sin(g) * 0.14 * m; P.legs = [Math.sin(g) * 0.8 * m, -Math.sin(g) * 0.8 * m, Math.sin(g + 0.5) * 0.8 * m, -Math.sin(g + 0.5) * 0.8 * m]; P.hy = 0; }
+        else if (kind === "rabbit") { const g = Math.sin(t * 9); P.up = Math.max(0, g) * 2.6 * m; P.pitch = -Math.cos(t * 9) * 0.22 * m; P.back = Math.max(0, g) * 0.8 * m; P.paws = Math.max(0, g) * 0.5 * m; P.flop = -Math.max(0, g) * 0.45 * m; P.hy = 0; }
+        else { const g = t * (cowish ? 5 : 9); P.legs = (four ? [1, -1, -1, 1] : [1, -1]).map((q) => q * Math.sin(g) * 0.42 * m); P.hx = Math.sin(g) * 0.05 * m; P.hy = 0; if (two) P.roll = Math.sin(g) * 0.07 * m; } }
+      if (!still) { R.group.position.set(x + (to ? (to[0] - x) * P.px : 0), y, z + (to ? (to[1] - z) * P.px : 0)); R.group.rotation.y = P.yaw; }
+      turn.rotation.set(P.pitch, 0, P.roll); turn.position.y = C * u; legs.forEach((l, k) => { l.rotation.x = P.legs[k] || 0; l.position.y = L0[k] + tuck * P.tk; l.scale.y = 1 - 0.85 * P.sink - (kind === "llama" ? 0.48 * P.tk : 0); });
+      if (R.tail) { const q = dog ? P.tail : kind === "pig" ? Math.sin(idle * 7 + i) * 0.3 * (mod1(idle + i, 5) < 2.4 ? 1 : 0.2) : Math.sin(idle * 2.2 + i) * 0.35; R.tail.rotation.set(bent ? (R.tailUp || 0) + P.tk * 1.2 : 0, 0, act === "roll" && kind === "pig" ? 0 : q); }
+      if (R.back) { R.back.rotation.x = P.back; R.back.scale.y = 1 - 0.5 * P.sink; } if (R.front) { R.front.rotation.x = P.paws; R.front.scale.y = 1 - 0.8 * P.sink; } if (R.lop) R.lop.rotation.x = P.flop + (mod1(idle + i * 2.3, 4.7) < 0.4 ? Math.sin(idle * 25) * 0.12 : 0);
+      if (!old || kind === "cow") ears.forEach((g, k) => { const a = mod1(idle + i * 1.7, k ? 4.3 : 3.1), flick = a < 0.45 ? Math.sin((a / 0.45) * 9.42) * 0.38 : 0; g.rotation.set(P.flop + Math.sin(idle * 0.6 + k * 2 + i) * 0.1 * bent, 0, (k ? -1 : 1) * flick + P.ear); });
+      wings.forEach((g, k) => { g.rotation.z = (k ? 1 : -1) * P.wing * 1.6; }); const shut = mod1(idle + i * 1.3, 3.9) < 0.14; for (const m of lids) m.visible = shut;
+      if (head) { head.rotation.set(P.hx, P.hy, P.hz); head.position.set(0, H[0] + P.hd * (bent ? 1 : s), H[1] + P.hf * s); }
+      // set it down: the lowest corner of any part, measured from the ground its group stands on
+      R.group.updateWorldMatrix(true, true); const g = R.group.matrixWorld.elements, k = Math.hypot(g[4], g[5], g[6]) || 1; let low = 1e9; for (const [o, m, h] of feet) { const q = o.matrixWorld.elements; low = Math.min(low, q[13] + q[1] * m[0] + q[5] * m[1] + q[9] * m[2] - Math.abs(q[1]) * h[0] - Math.abs(q[5]) * h[1] - Math.abs(q[9]) * h[2]); } turn.position.y += (g[13] - low) / k + P.up * u * s;
+    };
+  }
+  function beastFree(THREE, scene, id, x, z, face, size = 1, y = 0, recolor, to, opts = {}) {
+    const c = animal(THREE, id, { size }); if (recolor) c.group.traverse((o) => { if (o.material?.color) { const q = recolor["#" + o.material.color.getHexString()]; if (q) { o.material = o.material.clone(); o.material.color.set(q); } } });
+    const kind = opts.kind || (/^(chicken)/.test(id) ? "hen" : /^(duck|goose)/.test(id) ? "duck" : /^(dog|cat|cow|sheep|goat|pig|rabbit)/.exec(id)?.[1] || "other"), H = HEADS[id], kids = c.body.children.filter((o) => o.isMesh), trunk = kids.slice().sort((a, b) => b.scale.x * b.scale.y * b.scale.z - a.scale.x * a.scale.y * a.scale.z)[0], head = new THREE.Group(), ears = [], wings = [], cow = kind === "cow" || kind === "ox";
+    const into = (o, g, px, py, pz) => { o.position.x -= px; o.position.y -= py; o.position.z -= pz; g.add(o); };
+    if (H) { head.position.set(0, H[1], H[2]); const E = EARS[id]; if (E) for (const q of [-1, 1]) { const g = new THREE.Group(), list = kids.filter((o) => Math.abs(o.position.x - q * E[0]) < 0.06 && o.position.y >= E[1] && o.scale.z < 0.7 && o.scale.z > 0.3 && o.scale.y > 0.4); if (!list.length) continue; const m = list[0], ix = m.position.x - q * m.scale.x / 2, iy = m.position.y; g.position.set(ix, iy - H[1], m.position.z - H[2]); const pz = m.position.z; for (const o of list) { o.userData.ear = true; into(o, g, ix, iy, pz); } head.add(g); ears.push(g); }
+      for (const o of kids) if (o !== trunk && !o.userData.ear && ((o.position.y >= H[0] && o.position.z > (H[3] ?? 1)) || (cow && o.position.z > 3.4))) into(o, head, 0, H[1], H[2]);
+      if (c.parts.ears) into(c.parts.ears, head, 0, H[1], H[2]);
+      if (cow) { const n = new THREE.Mesh(trunk.geometry, trunk.material); n.scale.set(2.5, 2.4, 2.9); n.position.set(0, -0.2, 0.35); n.castShadow = true; head.add(n); }
+      if (kind === "goat" || kind === "sheep") { const m = kids.find((o) => o.parent === head && o.scale.y > 1.8) || trunk, n = new THREE.Mesh(trunk.geometry, m.material); n.scale.set(kind === "goat" ? 1.7 : 1.9, kind === "goat" ? 1.8 : 1.6, 1.5); n.position.set(0, -0.3, -0.35); n.castShadow = true; head.add(n); }   // a neck, so the head stays joined when it goes down
+      if (kind === "hen" || kind === "duck") for (const q of [-1, 1]) { const list = kids.filter((o) => o.parent === c.body && Math.sign(o.position.x) === q && Math.abs(o.position.x) > 1.3 && o.scale.z > 1.5); if (!list.length) continue; const g = new THREE.Group(), top = Math.max(...list.map((o) => o.position.y + o.scale.y / 2)), px = q * (Math.abs(list[0].position.x) - list[0].scale.x / 2), pz = list[0].position.z; g.position.set(px, top, pz); for (const o of list) into(o, g, px, top, pz); c.body.add(g); wings.push(g); }
+      c.body.add(head); }
+    const legs = [0, 1, 2, 3].map((k) => c.parts["leg" + k]).filter(Boolean), box = []; scene.add(c.group); c.group.traverse((o) => { if (o.isMesh) box.push([o, [0, 0, 0], [0.5, 0.5, 0.5]]); });
+    const R = { group: c.group, body: c.body, u: c.body.scale.x, s: 1, kind, legs, L0: legs.map((l) => l.position.y), tail: c.parts.tail, head: H ? head : null, H: H && [H[1], H[2]], ears, wings, back: c.parts.back, front: c.parts.front, lop: c.parts.ears, belly: trunk.position.y - trunk.scale.y / 2, C: trunk.position.y, box };
+    const tick = alive(THREE, R, { x, y, z, face, to, acts: opts.acts, still: opts.still }); tick.group = c.group; tick.parts = c.parts; return tick;
+  }
+  // The voxel animals. V: { body, head, legs: [back, front, back, front], tail, ears: [left, right] }, each a Vox with its own turning point at 0, 0, 0 and its middle on x = 0, looking toward +z; `at`: where each turning point is, in voxels.
+  function voxBeast(THREE, kind, V, { D, at, reach = 1.1, dip = 0, tailUp = 0, s = 5, belly = 8, middle = 11, lids = [], rider = false, acts, still = true } = {}) {
+    const group = new THREE.Group(), body = new THREE.Group(), box = [], piece = (v, into, p) => { const g = new THREE.Group(), L = fine1(v); if (p) g.position.set(...p); if (L) { g.add(L.mesh); box.push([L.mesh, L.mid, L.half]); } into.add(g); return g; }, fine1 = (v) => { if (!v?.m.size) return null; const L = root.LessonCore.voxels.fineLayer(1), a = [1e9, 1e9, 1e9], b = [-1e9, -1e9, -1e9]; for (const [x, y, z, c] of v.m.values()) { L.set(x, y, z, c); [x, y, z].forEach((q, k) => { a[k] = Math.min(a[k], q); b[k] = Math.max(b[k], q + 1); }); } const mesh = L.mesh(THREE, { under: true }); mesh.position.x = -0.5; return { mesh, mid: a.map((q, k) => (q + b[k]) / 2), half: a.map((q, k) => (b[k] - q) / 2) }; };
+    body.scale.setScalar(D); group.add(body); piece(V.body, body); const head = piece(V.head, body, at.head), ears = (V.ears || []).map((v, k) => piece(v, head, at.ears[k])), legs = V.legs.map((v, k) => piece(v, body, at.legs[k])), tail = V.tail ? piece(V.tail, body, at.tail) : null;
+    const shut = lids.map(([x, y, z, w, h, d, c]) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshLambertMaterial({ color: c })); m.position.set(x, y, z); m.visible = false; head.add(m); return m; });
+    const tick = alive(THREE, { group, body, u: D, s, kind, voxel: true, rider, reach, dip, tailUp, legs, L0: legs.map((l) => l.position.y), tail, head, H: [at.head[1], at.head[2]], ears, lids: shut, belly, C: middle, box }, { acts, still }); return { group, tick };
   }
 
   // ───────── 4d. critters: one or two animals that come by now and then outside (his note, Dec 18) ─────────
@@ -3124,7 +3213,7 @@
     c.restore();
   }
 
-  root.LessonCore = { compile, buildStage, pace, onTv, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, furnish, critters, animal, walkWay, walkAlong, onlyBobs, bobInfo, splitHead, voxFigure, eyeShines, ASH, ASH_V, INK, INK_V, inkSpot, madeFrame, UP_FRONT, haloLight, hasHalo, HALO, METALS, shineMetal, SICK, healing, livingFire };
+  root.LessonCore = { compile, buildStage, pace, onTv, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, furnish, critters, animal, beastFree, voxBeast, walkWay, walkAlong, onlyBobs, bobInfo, splitHead, voxFigure, eyeShines, ASH, ASH_V, INK, INK_V, inkSpot, madeFrame, UP_FRONT, haloLight, hasHalo, HALO, METALS, shineMetal, SICK, healing, livingFire };
   // ───────── building blocks for the kits: small voxels drawn as one skin, cut stone, trees, jars, things for a hand ─────────
   // Old places of big plain boxes, and how they are dressed in small blocks (`dress`, below). A name here is all it takes: no kit and no lesson changes.
   const DRESS = root.LessonCore.DRESS = {
@@ -3238,6 +3327,50 @@
     return v;
   };
   const asProp = (vox, size) => { const P = (THREE, { spec } = {}) => { const group = new THREE.Group(); group.add(vox().mesh(THREE, spec?.size ?? size)); return { group }; }; P.vox = vox; return P; };
+  // a donkey a grown-up can ride (his note, Dec 22), and alive in the stable (his note, Dec 28)
+  const donkeyVox = (plain = false) => {
+    const v = new Vox(), coat = (x, y, z) => pick(["#8f8a86", "#87827e", "#96918c"], x, y, z), dark = "#4a4542", pale = "#ddd5c8";
+    for (const [x, z] of [[-11, -4], [8, -4], [-11, 2], [8, 2]]) { v.box(x, 0, z, x + 2, 1, z + 2, "#3a3532"); v.box(x, 2, z, x + 2, 7, z + 2, (a, y, c) => (y === 5 && x > 0 ? "#6a6561" : coat(a, y, c))); }
+    for (let x = -13; x <= 12; x++) for (let y = 6; y <= 14; y++) for (let z = -5; z <= 5; z++) { const end = x < -11 || x > 10 ? 1 : 0, r = Math.hypot(z / (5.6 - end), (y - 10.2) / (4.9 - end)); if (r <= 1) v.set(x, y, z, y <= 7 ? pale : coat(x, y, z)); }
+    for (let x = -12; x <= 9; x++) v.set(x, 14, 0, dark);
+    for (let k = 0; k <= 6; k++) v.box(8 + k, 10 + k, -2, 14 + k, 12 + k, 2, coat);                     // a thick neck that leans forward, and the stiff mane along it
+    for (let k = 0; k <= 7; k++) { v.box(6 + k, 13 + k, 0, 8 + k, 14 + k, 0, dark); if (k % 2) v.set(6 + k, 15 + k, 0, dark); }
+    v.box(14, 15, -3, 20, 21, 3, coat); v.box(20, 14, -2, 24, 18, 2, coat); v.box(23, 13, -3, 26, 17, 3, pale); v.box(13, 22, -1, 17, 22, 1, dark);   // a big head and a pale nose
+    for (const s of [-1, 1]) {
+      v.set(27, 16, s * 2, "#5a4f4a"); v.box(17, 18, s * 4, 18, 19, s * 4, "#1a1410"); v.set(18, 19, s * 4, "#ffffff"); v.box(16, 17, s * 4, 19, 17, s * 4, pale); v.set(19, 18, s * 4, pale); v.set(16, 18, s * 4, pale);
+      for (let k = 0; k < 9; k++) { const x = 14 - (k >> 2), z = s * (3 + (k >> 1)), w = k > 7 ? 0 : k > 0 && k < 6 ? 2 : 1; v.box(x, 21 + k, z, x + w, 21 + k, z, k > 7 ? dark : coat); if (k > 1 && k < 7) v.set(x + w, 21 + k, z, "#d8b8a8"); if (k < 8) v.box(x, 21 + k, z - s, x + w - 1, 21 + k, z - s, coat); }   // long ears that spread apart, pink inside
+      if (plain) continue; v.box(22, 13, s * 3, 22, 18, s * 3, "#7a4c28"); v.box(14, 16, s * 4, 21, 16, s * 4, "#7a4c28");
+      for (let k = 0; k <= 9; k++) v.set(13 - k, 15 - (k > 2 && k < 7 ? 1 : 0), s * (k > 6 ? 3 : 4), "#c9a86a");
+    }
+    if (!plain) {
+    v.box(22, 19, -2, 22, 19, 2, "#7a4c28");
+    const cloth = ["#a8322c", "#a8322c", "#e8c25a", "#2f5a8a", "#e8c25a", "#a8322c"];                   // the riding blanket: over the back and down both sides
+    for (let x = -7; x <= 5; x++) { const c = cloth[(x + 7) % 6]; v.box(x, 15, -5, x, 15, 5, c); for (const s of [-1, 1]) { v.box(x, 8, s * 6, x, 15, s * 6, c); if (x % 2) v.box(x, 7, s * 6, x, 7, s * 6, "#e8c25a"); } }
+    }
+    v.box(-14, 9, 0, -14, 13, 0, coat); v.box(-15, 5, 0, -14, 9, 0, coat); v.box(-15, 2, -1, -14, 5, 1, dark);
+    return v;
+  };
+  /** The donkey, alive: { group, tick(idle, i, f) }, nose toward +x like its model. plain: no blanket or bridle; rider: somebody sits on it, so it never lies down or shakes its whole body. */
+  // inside the neck, a piece of the body reaches up: when the head goes up or down no gap opens at the throat
+  const collar = (body, head, y0, z0, h) => { const m = head.m; for (const [x, y, z, c] of [...m.values()]) if (y <= h && z <= 3 && [[1, 0], [-1, 0], [0, 1], [0, -1]].every(([a, b]) => m.has(`${x + a},${y},${z + b}`)) && m.has(`${x},${y + 1},${z}`)) body.set(x, y + y0, z + z0, c); };
+  const RIDDEN = [["look", 2.8], ["nod", 2.6], ["shake", 1.7], ["paw", 3], ["look", 2.4], ["call", 2.4]];
+  const donkeyIn = (THREE, { D = 0.045, plain = false, rider = false, acts, face = Math.PI / 2 } = {}) => {
+    const all = donkeyVox(plain), P = { body: new Vox(), head: new Vox(), tail: new Vox(), ears: [new Vox(), new Vox()], legs: [0, 1, 2, 3].map(() => new Vox()) }, L = [[-11, -4], [8, -4], [-11, 2], [8, 2]];
+    for (const [x, y, z, c] of all.m.values()) { const l = y <= 7 && x > -13 ? L.findIndex((q) => x >= q[0] && x <= q[0] + 2 && z >= q[1] && z <= q[1] + 2) : -1;
+      if (l >= 0) P.legs[l].set(-z + L[l][1] + 1, y - 8, x - L[l][0] - 1, c); else if (x <= -14) P.tail.set(-z, y - 13, x + 14, c); else if (y >= 22 && Math.abs(z) >= 2 && x <= 18) { const k = z > 0 ? 1 : 0; P.ears[k].set(-z + (k ? 3 : -3), y - 22, x - 15, c); } else if ((x >= 7 && y >= 13) || x >= 13) P.head.set(-z, y - 12, x - 9, c); else P.body.set(-z, y, x, c); }
+    if (plain) { const B = P.body.m, X = {}; for (const [x, y, z, c] of B.values()) { const q = (X[z] ??= [99, -99, 99, -99, c]); q[0] = Math.min(q[0], x); q[1] = Math.max(q[1], x); q[2] = Math.min(q[2], y); q[3] = Math.max(q[3], y); } for (const [z, [x0, x1, y0, y1, c]] of Object.entries(X)) if (z < 12) for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) if (!B.has(`${x},${y},${z}`) && !((x === x0 || x === x1) && (y === y0 || y === y1))) P.body.set(x, y, +z, B.get(`${x < 0 ? x + 1 : x - 1},${y},${z}`)?.[3] || B.get(`${x},${y - 1},${z}`)?.[3] || c); }   // its back as smooth as the horses': under the stable's lamp the thin steps looked like a zebra's stripes
+    collar(P.body, P.head, 12, 9, 2);
+    const r = root.LessonCore.voxBeast(THREE, "donkey", P, { D, at: { head: [0, 12, 9], tail: [0, 13, -14], ears: [[3, 10, 6], [-3, 10, 6]], legs: L.map(([x, z]) => [-(z + 1), 8, x + 1]) }, reach: 1.0, dip: 0, s: 4.4, belly: 6, middle: 10.5, rider, acts: acts || (rider ? RIDDEN : undefined), lids: [-4, 4].map((q) => [q, 7, 9.5, 1.16, 2.1, 2.1, "#7f7a76"]) });
+    const g = new THREE.Group(); r.group.rotation.y = face; g.add(r.group); return { group: g, tick: r.tick };
+  };
+  /** A horse, alive, from his pony's model in any colors: vox("leg" | "body" | "tail"). It looks toward +z. */
+  const horseIn = (THREE, vox, { D = 0.061, rider = false, acts } = {}) => {
+    const L = [[-2, -6], [-2, 4], [2, -6], [2, 4]], P = { body: new Vox(), head: new Vox(), tail: vox("tail"), ears: [new Vox(), new Vox()], legs: L.map(() => { const v = new Vox(); for (const [x, y, z, c] of vox("leg").m.values()) v.set(x, y - 8, z, c); return v; }) };
+    for (const [x, y, z, c] of vox("body").m.values()) { if (y >= 21 && Math.abs(x) === 2 && z === 6) P.ears[x > 0 ? 0 : 1].set(0, y - 21, 0, c); else if (z >= 2 && y >= 15) P.head.set(x, y - 14, z - 4, c); else P.body.set(x, y, z, c); }
+    collar(P.body, P.head, 14, 4, 1);
+    const r = root.LessonCore.voxBeast(THREE, "horse", P, { D, at: { head: [0, 14, 4], tail: [0, 13, -9], ears: [[2, 7, 2], [-2, 7, 2]], legs: L.map(([x, z]) => [x, 8, z]) }, reach: 1.3, dip: 1.5, s: 2.6, belly: 7, middle: 10.5, rider, acts: acts || (rider ? RIDDEN : undefined), lids: [-2, 2].map((q) => [q, 5, 5, 1.12, 2.1, 2.1, c1(vox)]) }); return r;
+  };
+  const c1 = (vox) => { for (const [x, y, z, c] of vox("body").m.values()) if (x === 2 && y === 17 && z === 9) return c; return "#a06a40"; };
   // a big round water jar of clay: two handles, a painted band, a wooden lid
   const jarVox = () => {
     const v = new Vox(), R = [4, 5, 6, 7, 8, 8, 9, 9, 9, 9, 8, 8, 7, 6, 5, 4, 4, 5];
@@ -3462,6 +3595,6 @@
     return done;
   };
 
-  return { dress, liveWater, waterMat, drain, meadow, palmVox, desertRange, farRange, farHill, riverBank, plantVox, again, hash, toward, boxer, sun, fineLayer, aside, mix, pick, ashlar, heldVox, putBack, asProp, treeVox, cypressVox, oliveVox, jarVox, soupVox, wellVox, CREAM, WARM, ROOF, LEAF, BLOOM };
+  return { donkeyVox, donkeyIn, horseIn, dress, liveWater, waterMat, drain, meadow, palmVox, desertRange, farRange, farHill, riverBank, plantVox, again, hash, toward, boxer, sun, fineLayer, aside, mix, pick, ashlar, heldVox, putBack, asProp, treeVox, cypressVox, oliveVox, jarVox, soupVox, wellVox, CREAM, WARM, ROOF, LEAF, BLOOM };
   })();
 })(typeof window !== "undefined" ? window : globalThis);

@@ -218,8 +218,8 @@
         "joseph-side": { pos: [1.0, 0, -0.6], face: -1.15 },               // his baby (lying) in the manger's straw
         gifts: { pos: [0, 0, -0.85] },
         star: { pos: [0.15, 3.1, 1.15] },
-        ox: { pos: [-0.62, 0, -1.78], face: -0.98 },
-        donkey: { pos: [0.6, 0, -1.85], face: -2.08 },
+        ox: { pos: [-0.36, 0, -2.0], face: -1.42 },
+        donkey: { pos: [0.42, 0, -2.1], face: -1.75 },
         mary: { pos: [-0.6, 0, -0.95], face: 1.5 },
         joseph: { pos: [0.9, 0, -1.25], face: -1.2 },
         shepherd: { pos: [3.75, 0, 0.25], face: 0.35 },          // out in the field, clear of the cave rock
@@ -569,11 +569,11 @@
     };
   };
 
-  // The flock: his Woolly Lamb and Fluffy Ewe (core.js ANIMALS), walking a few steps and back, each on its own clock (his
+  // The flock: his Woolly Lamb and Fluffy Ewe (core.js ANIMALS), grazing, walking a few steps, lying down (core.js ACTS), each on its own clock (his
   // note, Dec 22: no more of the old stiff sheep). Each one's place and way are picked clear of trees, people, the lines
   // people walk, other props and the other sheep (`near`, from core.js); one with no room isn't drawn.
   PROPS.flock = function (THREE, { near } = {}) {
-    const LC = root.LessonCore, group = new THREE.Group(), T = 15, R = 0.4, FAR = 0.5, taken = [], cl = (x) => Math.max(0, Math.min(1, x)), sm = (x) => { x = cl(x); return x * x * (3 - 2 * x); };
+    const LC = root.LessonCore, group = new THREE.Group(), R = 0.4, FAR = 0.5, taken = [], cl = (x) => Math.max(0, Math.min(1, x));
     const [px, , pz] = near?.mark?.pos || [0, 0, 0], ry = near?.mark?.face || 0, world = (x, z) => [px + x * Math.cos(ry) + z * Math.sin(ry), pz - x * Math.sin(ry) + z * Math.cos(ry)];
     const seg = (x, z, [a, b, c, d]) => { const l = (c - a) ** 2 + (d - b) ** 2, k = l ? cl(((x - a) * (c - a) + (z - b) * (d - b)) / l) : 0; return Math.hypot(x - a - k * (c - a), z - b - k * (d - b)); };
     const clear = (x, z) => (near?.solids || []).every(([sx, sz, w, d]) => Math.hypot(Math.max(0, Math.abs(x - sx) - w / 2), Math.max(0, Math.abs(z - sz) - d / 2)) > R + 0.05)
@@ -586,42 +586,18 @@
           const f = face + k * Math.PI / 4, way = [0, 0.25, 0.5, 0.75, 1].map((q) => world(x + Math.sin(f) * FAR * q, z + Math.cos(f) * FAR * q));
           if (!way.every(([wx, wz]) => clear(wx, wz))) continue;
           taken.push([...way[0], ...way[4]]);
-          const s = LC.animal(THREE, i % 2 ? "sheep-b" : "sheep-a", { size: i % 2 ? 1 : 0.88 }); group.add(s.group); list.push({ s, x, z, f, off: i * 3.7 + 1 }); return;
+          list.push({ go: LC.beastFree(THREE, group, i % 2 ? "sheep-b" : "sheep-a", x, z, f, i % 2 ? 1 : 0.88, 0, null, [x + Math.sin(f) * FAR, z + Math.cos(f) * FAR]), i }); return;
         }
       }
     });
-    return { group, pieces: list.map((l) => l.s.group), tick(t, idle) {
-      for (const { s, x, z, f, off } of list) {
-        const k = (idle + off) % T, out = cl((k - 1) / 2.4), turn = sm((k - 6.2) / 1.1), back = cl((k - 7.5) / 2.4), home = sm((k - 13) / 1.1);
-        const at = (sm(out) - sm(back)) * FAR, go = (out > 0 && out < 1) || (back > 0 && back < 1) ? 1 : (turn > 0 && turn < 1) || (home > 0 && home < 1) ? 0.5 : 0;
-        s.group.position.set(x + Math.sin(f) * at, 0, z + Math.cos(f) * at); s.group.rotation.y = f + (turn + home) * Math.PI; s.walk(idle * 8, go);
-      }
-    } };
+    return { group, pieces: list.map((l) => l.go.group), tick(t, idle) { for (const { go, i } of list) go(idle, i); } };
   };
 
   // The ox and the donkey, by the manger (a tradition from Isaiah 1:3; Luke names only the manger).
-  PROPS.ox = function (THREE, { Vox }) {
-    const v = new Vox(), hide = (x, y, z) => (hash(x, y, z) < 0.5 ? "#7a5a3e" : "#6b4e35");
-    v.box(-7, 0, -3, 7, 4, 3, hide);                                 // lying down: body
-    v.box(-6, 5, -2, 5, 6, 2, hide);
-    v.box(8, 2, -2, 11, 6, 2, "#6b4e35"); v.box(12, 2, -1, 13, 4, 1, "#c9b39a");        // head, muzzle
-    v.box(9, 7, -4, 9, 7, -3, "#e8dcc4"); v.box(9, 7, 3, 9, 7, 4, "#e8dcc4"); v.set(9, 8, -4, "#e8dcc4"); v.set(9, 8, 4, "#e8dcc4");  // horns
-    v.set(11, 5, -2, "#1a1410"); v.set(11, 5, 2, "#1a1410");
-    v.box(-8, 2, 0, -8, 3, 0, "#5e4430");
-    const group = new THREE.Group(), m = v.mesh(THREE, 0.04); group.add(m);
-    return { group, tick(t, idle) { m.position.y = Math.sin(idle * 0.9) * 0.004; } };
-  };
-  PROPS.donkey = function (THREE, { Vox }) {
-    const v = new Vox(), coat = (x, y, z) => (hash(x, y, z) < 0.5 ? "#8a8580" : "#7a7570");
-    for (const [x, z] of [[-5, -2], [4, -2], [-5, 1], [4, 1]]) v.box(x, 0, z, x + 1, 8, z + 1, "#5f5a55");
-    v.box(-6, 9, -2, 6, 14, 2, coat);
-    v.box(6, 13, -1, 8, 18, 1, coat); v.box(8, 17, -1, 12, 20, 1, coat); v.box(11, 17, -1, 13, 18, 1, "#d8d0c4");     // neck, head
-    v.box(8, 21, -1, 8, 25, -1, "#7a7570"); v.box(9, 21, 1, 9, 25, 1, "#7a7570");                                   // ears
-    v.set(11, 20, -2, "#1a1410"); v.set(11, 20, 2, "#1a1410");
-    v.box(-7, 10, 0, -7, 13, 0, "#4a4542");
-    const group = new THREE.Group(), m = v.mesh(THREE, 0.035); group.add(m);
-    return { group, tick(t, idle) { m.rotation.z = Math.sin(idle * 0.5) * 0.01; } };
-  };
+  // Both are alive (his note, Dec 28): the ox lies and chews, looks round, gets up and eats; the donkey nods, flicks its ears, paws, eats, brays without a sound and lies down.
+  const OX = { "#d88a4a": "#7a5638", "#c47536": "#6b4a30", "#fbf7ee": "#8a6444", "#f3d5bd": "#cdb498", "#8c5024": "#5a3c26" };
+  PROPS.ox = function (THREE) { const group = new THREE.Group(), tick = root.LessonCore.beastFree(THREE, group, "cow-b", 0, 0, Math.PI / 2, 0.8, 0, OX, null, { kind: "ox", acts: [["look", 3], ["graze", 6], ["shake", 1.8], ["look", 2.6], ["lie", 9], ["nod", 2.4]] }); return { group, tick(t, idle) { tick(idle, 0); } }; };
+  PROPS.donkey = function (THREE) { const a = root.LessonCore.voxels.donkeyIn(THREE, { D: 0.034, plain: true, acts: [["look", 2.8], ["nod", 2.6], ["graze", 5], ["shake", 1.7], ["paw", 3], ["look", 2.4], ["call", 2.8], ["lie", 8]] }); return { group: a.group, tick(t, idle) { a.tick(idle, 1); } }; };
 
   // Small drawn icons for the cards (the player draws these beside a card's words): a note, a star, a chest, a heart.
   root.LessonKitIcons = {

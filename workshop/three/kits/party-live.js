@@ -100,7 +100,7 @@
     v.box(-1, 15, 15 - 12, 1, 18, 4, H); v.box(-1, 14, 2, 1, 16, 3, H); v.box(-1, 18, 4, 1, 22, 5, H); v.box(-1, 22, 6, 1, 22, 8, H); v.box(0, 21, 10, 0, 21, 11, H); for (const s of [-1, 1]) { v.box(s * 3, 16, 4, s * 3, 20, 5, H); v.box(s * 3, 14, 3, s * 3, 16, 5, S); v.box(s * 2, 14, 2, s * 2, 17, 3, H); }   // the mane, down both sides
     for (const s of [-1, 1]) { v.box(s * 5, 9, -5, s * 5, 13, 0, R); v.box(s * 5, 9, -5, s * 5, 9, 0, G); v.box(s * 2, 16, 11, s * 2, 19, 11, R); } v.box(-4, 14, -5, 4, 14, 0, R); v.box(-3, 15, -5, 3, 15, 0, R); v.box(-2, 16, -4, 2, 16, -1, "#7a3b2e"); v.box(-2, 17, -4, 2, 17, -4, "#7a3b2e"); v.box(-1, 17, -1, 1, 17, -1, "#7a3b2e"); v.box(-1, 20, 11, 1, 20, 11, R);   // blanket with a gold hem, saddle, halter
     return v; };
-  PROPS["parish-pony"] = asProp(ponyVox, PONY.u);
+  PROPS["parish-pony"] = Object.assign((THREE, { spec } = {}) => { const a = root.LessonCore.voxels.horseIn(THREE, ponyVox, { D: spec?.size ?? PONY.u, acts: [["look", 2.6], ["nod", 2.6], ["paw", 3.2], ["shake", 1.8], ["look", 2.4], ["graze", 6], ["call", 2.4]] }); return { group: a.group, tick(t, idle) { a.tick(idle, 1); } }; }, { vox: ponyVox });
   PROPS["gubbio-wolf"] = asProp(wolfVox, 0.031);
   PROPS.wheelchair = asProp(wholeChair, CV); PROPS["portative-organ"] = asProp(organVox, 0.0185); PROPS["upright-bass"] = asProp(bassVox, 0.0205); PROPS["francis-statue"] = asProp(francisVox, 0.0265); PROPS["flower-swag"] = asProp(() => swagVox(), 0.04);
 
