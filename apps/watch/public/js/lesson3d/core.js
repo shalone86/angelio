@@ -1390,9 +1390,16 @@
   function dressed(THREE, scene, name) { const o = root.LessonCore.DRESS?.[name]; if (o && !scene.userData.dressed) { scene.userData.dressed = true; root.LessonCore.voxels.dress(THREE, scene, o); } }
   // NO TWO FACES TIE. Two blocks that overlap often have faces in exactly the same plane (the bars of a window, books on a shelf),
   // and then the screen can't decide which is in front: they flicker as the camera drifts, which no still picture shows (his note,
-  // Dec 27, 2026). So once a scene is built, each pair like that is found, and one of the two grows by a hair (an odd third of a
-  // millimeter, so it never lands on somebody's round step; a third one there by two hairs). Only those: growing every block made hairlines between neighbors. It happens once and costs no frame.
-  const HAIR = 0.00037, untied = new WeakSet();
+  // Dec 27, 2026). So once a scene is built, each pair like that is found, and one of the two
+  // comes first, always the same one. Only those: growing every block made hairlines between neighbors. It happens once and costs no frame.
+  // A piece by itself doesn't grow at all: it is only drawn as a hair nearer (`ahead`), since the side of even a tiny step catches the
+  // light now and then. A block in a row of many can't be told apart that way, so it grows, by less than a sheet of paper.
+  const HAIR = 0.00013, untied = new WeakSet();
+  function ahead(o, n) {
+    if (Object.prototype.hasOwnProperty.call(o, "onBeforeRender")) return;
+    o.onBeforeRender = (r, s, c, g, m) => { m.polygonOffset = true; m.polygonOffsetFactor = -0.02 * n; m.polygonOffsetUnits = -2 * n; };   // the material may be shared, so it is put back right after
+    o.onAfterRender = (r, s, c, g, m) => { m.polygonOffset = false; m.polygonOffsetUnits = 0; };
+  }
   function untie(THREE, scene) {
     const M = new THREE.Matrix4(), W = new THREE.Matrix4(), I = new THREE.Matrix4(), c = new THREE.Vector3(), X = [0, 1, 2].map(() => new THREE.Vector3()), size = new THREE.Vector3(), mid = new THREE.Vector3(), col = new THREE.Color(), rooms = new Map();
     const straight = (m) => { const e = m.elements; for (let k = 0; k < 3; k++) { const q = [e[k * 4], e[k * 4 + 1], e[k * 4 + 2]].map(Math.abs).sort((x, y) => x - y); if (q[1] > q[2] * 1e-4) return false; } return true; };
@@ -1411,9 +1418,9 @@
       }
     });
     let ties = 0;
-    // pieces made of small blocks share one grid, so where two of them run through each other whole faces tie: each such piece moves by its own hair
+    // pieces made of small blocks share one grid, so where two of them run through each other whole faces tie: each such piece gets its own place in the row
     const big = []; scene.traverse((o) => { const g = o.geometry, m = [].concat(o.material)[0]; if (!o.isMesh || o.isInstancedMesh || o.isSkinnedMesh || untied.has(o) || g?.type !== "BufferGeometry" || !m || m.isShaderMaterial || m.transparent || m.polygonOffset) return; untied.add(o); if (!g.boundingBox) g.computeBoundingBox(); const b = g.boundingBox.clone().applyMatrix4(o.matrixWorld); if (b.max.y - b.min.y > 0.07) big.push({ o, b, up: 0 }); });   // (flat things on a floor have their own heights already)
-    big.forEach((q, n) => { const taken = new Set(); for (let i = 0; i < n; i++) if (big[i].b.intersectsBox(q.b)) taken.add(big[i].up); while (taken.has(q.up) && q.up < 6) q.up++; if (q.up) { q.o.position.addScalar(HAIR * q.up); ties++; } });
+    big.forEach((q, n) => { const taken = new Set(); for (let i = 0; i < n; i++) if (big[i].b.intersectsBox(q.b)) taken.add(big[i].up); while (taken.has(q.up) && q.up < 6) q.up++; if (q.up) { ahead(q.o, q.up); ties++; } });
     for (const room of rooms.values()) {
       const planes = new Map();
       room.forEach((q, n) => { for (let k = 0; k < 6; k++) { const v = Math.round((k < 3 ? q.a[k] : q.b[k - 3]) * 5000) * 6 + k, l = planes.get(v); if (l) l.push(n); else planes.set(v, [n]); } });
@@ -1427,7 +1434,7 @@
         const q = room[n], taken = new Set([...foes.get(n)].map((f) => room[f].up)); while (taken.has(q.up)) q.up++; if (!q.up) continue; ties++;
         const { o, i } = q; o.geometry.boundingBox.getSize(size); const grow = (len) => (len > 1e-3 ? 1 + 2 * HAIR * Math.min(q.up, 5) / len : 1);
         if (o.isInstancedMesh) { o.getMatrixAt(i, I); I.extractBasis(...X); c.setFromMatrixPosition(I); X.forEach((v, k) => v.multiplyScalar(grow(v.length() * size.getComponent(k)))); I.makeBasis(...X).setPosition(c); o.setMatrixAt(i, I); o.instanceMatrix.needsUpdate = true; }
-        else o.scale.set(...o.scale.toArray().map((v, k) => v * grow(Math.abs(v) * size.getComponent(k))));
+        else ahead(o, q.up);
       }
     }
     return ties;
