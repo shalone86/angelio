@@ -418,3 +418,4 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - The flicker checks are happy when something is GONE (moving a halo's light behind its own hidden shape hid every halo, Dec 27). After an engine change also compare whole pictures, before and after, over all lessons: `tools/lesson-compare.cjs`.
 - Floorboards with gaps need plain dark boards under them: the bright grass outside blinked through the cracks when the camera moved (prayer corner, classroom, family bedroom).
 - Far hills and mountains are never one flat wall or a smooth dome (his question, Dec 28: "did we ensure all 2d mountains became detailed?"). Use `farRange` or `farHill`, and look at the far background of every new set.
+- A sea or lake runs past BOTH sides of the picture and back to a far shore ("it looks like a small river", Dec 28), also while it stands open: one wide sheet of `liveWater`, not a strip.
