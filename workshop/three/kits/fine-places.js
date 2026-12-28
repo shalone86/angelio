@@ -111,10 +111,11 @@
     for (const s of [-1, 1]) for (let i = F.r(1.35); i < F.r(5.15); i++) for (let k = F.r(-2.85); k < F.r(-1.84); k++) { const fr = k >= F.r(-1.84) - 2; if (fr) for (let y = 0; y < 7; y++) F.set(s > 0 ? i : -i - 1, y, k, y === 6 ? pick(PALE, i >> 1, y) : md(i + (y > 3 ? 5 : 0), 10) === 0 || y === 3 ? "#a06a40" : pick(T, i >> 2, y >> 1, 8)); }
     for (let n = 0; n < 60; n++) { const s = n & 1 ? 1 : -1, x = s * (1.7 + hash(n, 11) * 4.2), z = 1.0 + hash(n, 15) * 1.7; if (n % 3) { const q = 0.05 + hash(n, 12) * 0.1; F.ball(x, q * 0.4, z, q * 1.2, q * 0.8, q, (a, b, c) => pick(T, a >> 1, b >> 1, c >> 1), 0.12); } else for (let m = 0; m < 5; m++) { const a = x + (hash(n, m) - 0.5) * 0.24, h = 0.1 + hash(n, m, 2) * 0.12; F.box(a, 0, z + (m % 2) * 0.05, a + 0.05, h, z + (m % 2) * 0.05 + 0.05, pick(["#6a8a4a", "#7c9a58"], n, m)); if (m === 2) F.box(a, h, z, a + 0.05, h + 0.05, z + 0.05, n % 2 ? "#e8574a" : "#fbf2dc"); } }
     // the pit of death under the broken doors goes down in layers of rock that get darker, so it reads as deep (his note, Dec 27: "a black spot")
+    // (near the top its back wall stays behind the oval of light, or the two flicker)
     const PIT = fineLayer(0.1), rock0 = new THREE.Color(), deep = new THREE.Color("#2c1c30"), down = (x, y, z, c) => "#" + rock0.set(c).lerp(deep, cl(-y * 0.1 / 1.35)).getHexString();
     for (let y = -1; y >= -14; y--) { const st = Math.floor(-y / 4) * 0.5, b = (a, q) => Math.round(st + hash(a >> 1, y >> 1, q) * 1.2);
-      for (let k = -19; k < 15; k++) for (const s of [-1, 1]) { const n = b(k, s + 40), e = 8 - n; for (let i = e; i <= 9; i++) PIT.set(s > 0 ? i : -i - 1, y, k, down(i, y, k, md(y, 4) === 0 ? "#8a5a38" : pick(T, k >> 2, y >> 1, s + 5))); }
-      for (let i = -10; i < 10; i++) { const n = b(i, 47); for (let q = 0; q <= n; q++) PIT.set(i, y, -19 + q, down(i, y, 0, md(y, 4) === 0 ? "#8a5a38" : pick(T, i >> 2, y >> 1, 9))); } }
+      for (let k = -19; k < 15; k++) for (const s of [-1, 1]) { const n = b(k, s + 40), e = y > -5 && k < -16 ? 8 : 8 - n; for (let i = e; i <= 9; i++) PIT.set(s > 0 ? i : -i - 1, y, k, down(i, y, k, md(y, 4) === 0 ? "#8a5a38" : pick(T, k >> 2, y >> 1, s + 5))); }
+      for (let i = -10; i < 10; i++) { const n = b(i, 47); for (let q = 0; q <= (y > -5 ? 0 : n); q++) PIT.set(i, y, -19 + q, down(i, y, 0, md(y, 4) === 0 ? "#8a5a38" : pick(T, i >> 2, y >> 1, 9))); } }
     for (let i = -10; i < 10; i++) for (let k = -19; k < 15; k++) PIT.set(i, -15 + (hash(i >> 1, k >> 1, 51) > 0.7 ? 1 : 0), k, pick(["#3a2638", "#34223a", "#402a3c"], i >> 1, k >> 1));
     const pit = PIT.mesh(THREE, { cast: false }); pit.position.set(0, -0.002, 0); scene.add(pit);
     const rock = B.mesh(THREE); rock.position.y = 0.004; scene.add(rock, aside(F.mesh(THREE)));
