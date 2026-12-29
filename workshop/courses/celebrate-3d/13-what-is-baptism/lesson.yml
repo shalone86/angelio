@@ -143,6 +143,7 @@ sections:
       - { at: Or he may, go: east, camera: dip }
       - { at: immerse the, light: font.dip }
       - { at: it is one, sis-e: wave, pa-e: stand }
+      - { at: pour the, sfx: pour }
 
   - id: times
     say: "How many times does the water flow over the person? Three times, ten times, or a hundred times?"

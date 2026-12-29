@@ -206,6 +206,7 @@ sections:
     cues:
       - { at: 0, go: woods, camera: wide, gran: { walk: near-1, speed: 0.6 }, sam: { walk: near-2, speed: 0.6 } }
       - { at: You can pray when, go: storm, camera: safe, big: { head: right }, small: { head: left } }
+      - { at: You can pray when, sfx: rain }
 
   - id: when-q
     say: "When can we pray the Jesus Prayer? Only on Mondays, any time, or only in the bathtub?"

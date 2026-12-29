@@ -223,6 +223,7 @@ sections:
       - { at: Then Joan took, go: crowning, camera: wide, joan-r: hands-back, king-r: { crown: none } }
       - { at: And he was, camera: near, bishop-r: hold-out, king-r: { crown: bishop-r } }
       - { at: with Joan standing, camera: wide, king-r: { crown: on }, joan-r: pray-standing, lord-r: hold-wide, lady-r: hold-wide, lord-s: hold-wide }
+      - { at: Soon the city, sfx: cheer }
 
   # 5. God first
   - id: lead-5

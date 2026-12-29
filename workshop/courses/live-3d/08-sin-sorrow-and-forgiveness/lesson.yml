@@ -101,6 +101,7 @@ sections:
       - { at: And Leo, camera: talk, leo: point, mom-l: stand }
       - { at: That is a lie, leo: { pose: hands-back, head: down, eyes: sad } }
       - { at: That is a sin, mom-l: arms-crossed }
+      - { at: 2.3, sfx: crash }
 
   - id: sin
     say: "Which one is a sin? telling a lie on purpose, dropping a cup by accident, or getting a math problem wrong?"

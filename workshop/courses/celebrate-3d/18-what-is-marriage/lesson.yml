@@ -154,6 +154,7 @@ sections:
       - { at: And Jesus changed, light: jars.wine, jesus-c: { head: down } }
       - { at: It was his, camera: taste, holds: { pitcher: none, cup: stew }, stew: { head: down }, sv1: stand }
       - { at: A Byzantine, camera: wide }
+      - { at: He asked, sfx: pour }
 
   - id: quote-2
     say: how precious marriage is.

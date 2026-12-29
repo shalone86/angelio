@@ -170,6 +170,7 @@ sections:
       - { at: And now, camera: card, ease: 6, m1: { walk: door-0, speed: 1.6 }, m3: pray-standing }
       - { at: together, m1: { walk: door-1, speed: 1.6 } }
       - { at: in the daylight, m2: { walk: door-2, speed: 1.25 } }
+      - { at: prison doors, sfx: door }
 
   - id: law-q
     say: "What did the new law do? It closed all the roads, it made candy free, or it made Christians free?"

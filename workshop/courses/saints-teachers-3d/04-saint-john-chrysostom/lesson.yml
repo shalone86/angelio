@@ -130,6 +130,7 @@ sections:
       - { at: Sometimes the, camera: wide, l-1: hold-out, l-2: hold-out, l-5: hold-wide, l-6: hold-wide, john-p: stand }
       - { at: So John got, camera: near, l-1: stand, l-2: stand }
       - { at: No It means, john-p: hold-out }
+      - { at: even clapped, sfx: clap }
 
   - id: name-q
     say: "What does the name Chrysostom mean? Golden mouth, big boat, or tall tower?"

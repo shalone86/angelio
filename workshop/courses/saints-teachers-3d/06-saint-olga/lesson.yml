@@ -189,6 +189,7 @@ sections:
       - { at: Vladimir called his, camera: wide, vladimir-r: hold-wide, r-1: { walk: r1, speed: 0.8 }, r-2: { walk: r2, speed: 0.7 }, r-3: { walk: r3, speed: 0.95 }, r-4: { walk: r4, speed: 0.7 }, r-5: { walk: r5, speed: 0.5 } }
       - { at: all together, priest-r: bless, r-1: pray-standing, r-2: pray-standing, r-3: hold-wide, r-4: pray-standing, r-5: pray-standing }
       - { at: God answered, vladimir-r: pray-standing }
+      - { at: to the river, sfx: splash }
 
   - id: grandson-q
     say: "Who called the people to the river to be baptized? A fisherman, olga's grandson, Vladimir, or the king of England?"

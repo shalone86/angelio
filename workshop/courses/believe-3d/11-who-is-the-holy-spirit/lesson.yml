@@ -168,6 +168,8 @@ sections:
       - { at: Then they saw, light: spirit.light, mary: { head: ahead }, peter: { head: ahead }, andrew: { pose: pray-standing, head: ahead }, james-2: { pose: pray-standing, head: ahead }, thomas: { pose: pray-standing, head: ahead }, simon: { pose: pray-standing, head: ahead }, philip: { pose: pray-standing, head: ahead }, bart: { head: ahead }, jude: { head: ahead }, matthew: { head: ahead } }
       - { at: flames of, light: spirit.fire }
       - { at: One came, unlight: spirit.wind }
+      - { at: 0, sfx: wind }
+      - { at: One came, sfx: none }
 
   - id: flames
     say: "What did they see over each one? Flames like fire, snowflakes, or butterflies?"

@@ -160,7 +160,8 @@ sections:
     say: Now you try! Tap the cross to pick it up. Then tap the water three times.
     ask:
       tap: [church-water.cross, church-water.bowl, church-water.bowl, church-water.bowl]   # his note: the cross, then the water three times
-      each: [{ light: church-water.lift }, { light: church-water.dip1 }, { light: church-water.dip2 }, { light: church-water.dip3 }]
+      sound: none
+      each: [{ light: church-water.lift, chime: 1 }, { light: church-water.dip1, sfx: splash }, { light: church-water.dip2, sfx: splash }, { light: church-water.dip3, sfx: splash }]
       q: Tap the cross, then tap the water three times.
       hint: 4
       auto: 1.6

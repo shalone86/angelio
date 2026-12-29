@@ -542,10 +542,16 @@
   // Dec 26, 2026), and played live: they stop at a question and start again after it. The music plays live on its own (musicLoop),
   // straight through the questions, so it never stutters. soundBuf: everything mixed, for the video (which never waits).
   let soundBuf = null, musicLoop = null;
+  /** When a sound effect is over: a short one after its own length, a long one at `sfx: none` or where its section ends. */
+  const sfxEnd = (c) => {
+    if (!window.LessonSounds) return c.t; const s = TL.sections.find((x) => c.t >= x.t0 && c.t < x.t1), own = c.t + LessonSounds.seconds(c.sfx), off = TL.cues.find((o) => o.sfx === "none" && o.t > c.t && s && o.t < s.t1);
+    return LessonSounds.long(c.sfx) ? (off ? off.t + 0.4 : s ? s.t1 : own) : off ? Math.min(own, off.t + 0.4) : own;
+  };
   /** The sound of the sections from..to (all of them: the video's), starting at the first one's t0. What still rings after the last one is in it too. */
   async function makeVoice(from = 0, to = TL.sections.length - 1) {
     const mine = TL.sections.slice(from, to + 1), z = from ? mine[0].t0 : 0, z1 = to === TL.sections.length - 1 ? Infinity : TL.sections[to + 1].t0;
     const cues = TL.cues.filter((c) => c.t >= z && c.t < z1), dec = new OfflineAudioContext(1, 1, SR);
+    if (window.LessonSounds) await LessonSounds.load(cues.map((c) => c.sfx), dec);   // the real recordings
     const files = await Promise.all(mine.map(async (s) => {
       if (!s.audio || !s.words.length) return null;
       try {
@@ -557,7 +563,7 @@
     let end = Math.min(z1, TL.duration + 0.5);
     if (z1 !== Infinity) {
       mine.forEach((s, i) => { if (files[i]) end = Math.max(end, s.t0 + files[i].duration); });
-      for (const c of cues) end = Math.max(end, c.t + (c.toll ? 6.6 : c.ring ? (c.ring === true ? 3 : c.ring) * 0.38 + 1 : c.chime ? 1.9 : c.write ? c.text.length / 22 + 0.4 : 0));
+      for (const c of cues) end = Math.max(end, c.t + (c.toll ? 6.6 : c.heartbeat ? 4.2 : c.knock ? 1.6 : c.sfx ? Math.min(sfxEnd(c) - c.t, 9) : c.ring ? (c.ring === true ? 3 : c.ring) * 0.38 + 1 : c.chime ? 1.9 : c.write ? c.text.length / 22 + 0.4 : 0));
     }
     const off = new OfflineAudioContext(1, Math.ceil((Math.min(end, TL.duration + 0.5) - z) * SR), SR);
     const out = off.createGain(); out.gain.value = 0.95; out.connect(off.destination);
@@ -592,7 +598,8 @@
       }
       // a church bell (`sound: bell` on a tap; his note, Dec 24): the strike, then its own notes dying away one after another, the low hum last
       if (cue.toll) for (const [m, v, d] of [[0.5, 0.1, 5], [1, 0.15, 4], [1.19, 0.1, 3.2], [1.5, 0.06, 2.4], [2, 0.12, 2.2], [2.52, 0.05, 1.3], [2.67, 0.05, 1.1], [3.01, 0.06, 0.9], [4.1, 0.05, 0.5], [5.4, 0.03, 0.25]]) for (const beat of [0, 1.4]) {
-        const o = off.createOscillator(), g = off.createGain(), t0 = cue.t - z + beat, l = v * (beat ? 0.55 : 1);
+        const o = off.createOscillator(), g = off.createGain(), t0 = cue.t - z + beat, l = v * (beat ? 0.55 : 1) * cue.toll;   // `toll: 0.6`: softer, under the words
+       
         o.type = "sine"; o.frequency.value = 392 * m * (beat ? 1.001 : 1);
         g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(l, t0 + 0.004); g.gain.exponentialRampToValueAtTime(0.0003, t0 + d);
         o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + d + 0.05);
@@ -600,7 +607,7 @@
       // a heartbeat (`sound: heartbeat` on a tap, or `heartbeat: true` at any words; his note on Gianna, Dec 26): lub-dub, four times, from 1 s after.
       // Each thump falls in pitch like a real one; the soft overtone lets a phone's small speaker carry it.
       if (cue.heartbeat) for (let n = 0; n < 4; n++) for (const [at, f, v, d] of [[0, 120, 0.5, 0.2], [0.3, 160, 0.34, 0.15]]) for (const [m, w] of [[1, 1], [2, 0.4], [3, 0.12]]) {
-        const o = off.createOscillator(), g = off.createGain(), t0 = cue.t + 1 + n * 0.87 + at;
+        const o = off.createOscillator(), g = off.createGain(), t0 = cue.t - z + 1 + n * 0.87 + at;
         o.type = "sine"; o.frequency.setValueAtTime(f * m, t0); o.frequency.exponentialRampToValueAtTime(f * m * 0.45, t0 + d);
         g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(v * w, t0 + 0.012); g.gain.exponentialRampToValueAtTime(0.0004, t0 + d);
         o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + d + 0.03);
@@ -618,6 +625,17 @@
         const tap = off.createBuffer(1, Math.round(SR * 0.03), SR), td = tap.getChannelData(0); for (let i = 0; i < td.length; i++) td[i] = (hashStr("k" + n + i) * 2 - 1) * Math.exp(-i / (SR * 0.005));
         const b = off.createBufferSource(), bp = off.createBiquadFilter(), g = off.createGain(); b.buffer = tap; bp.type = "bandpass"; bp.frequency.value = 1500; bp.Q.value = 0.9; g.gain.value = 0.34 * hard;
         b.connect(bp); bp.connect(g); g.connect(out); b.start(t0);
+      }
+      // a sound effect (`sfx: splash` at any words, or `sound: organ` on a tap; three/sounds.js, his ask, Dec 28). The long ones (wind, rain, a storm,
+      // a fire, a train) go on until `sfx: none` or the end of the section.
+      const fx = cue.sfx && cue.sfx !== "none" && window.LessonSounds ? LessonSounds.make(cue.sfx, SR) : null;
+      if (fx) {
+        const b = off.createBuffer(1, fx.length, SR), len = fx.length / SR, stop = sfxEnd(cue) - z, t0 = cue.t - z; b.copyToChannel(fx, 0);
+        for (let at = t0; at < stop - 0.2; at += len - Math.min(0.9, len / 4)) {
+          const n = off.createBufferSource(), g = off.createGain(); n.buffer = b; n.connect(g); g.connect(out);
+          g.gain.setValueAtTime(1, at); if (at + len > stop) { g.gain.setValueAtTime(1, Math.max(at, stop - 0.5)); g.gain.linearRampToValueAtTime(0, stop); }
+          n.start(at); n.stop(Math.min(at + len, stop)); if (!LessonSounds.long(cue.sfx)) break;
+        }
       }
       if (cue.write) {                                                  // chalk on the board, a scratch per few letters
         const dur = cue.text.length / 22, noise = off.createBuffer(1, SR * 0.08, SR), d = noise.getChannelData(0);

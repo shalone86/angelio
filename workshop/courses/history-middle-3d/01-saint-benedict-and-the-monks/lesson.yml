@@ -190,6 +190,8 @@ sections:
       - { at: The monks opened, light: guest.door, porter: { head: right } }
       - { at: They washed, boy: { walk: in-1, speed: 1.1, pose: stand }, mother: { walk: in-2, speed: 1.1, pose: stand }, porter: { pose: wave, head: ahead } }
       - { at: Benedict's Rule, camera: card, ease: 5, porter: hands-back }
+      - { at: knocked, knock: true }
+      - { at: The monks opened, sfx: door }
 
   - id: quote-3
     say: "it is especially in them that Christ is received"
@@ -218,7 +220,7 @@ sections:
 
   - id: lead-4
     say: >-
-      Benedict's sister was Saint Scholastica, and she loved Jesus too. Once a year they met, and talked about God all day. One evening, she said, Please stay! Let's talk about heaven until the morning. But Benedict said, I have to go home. So Scholastica folded her hands, bowed her head, and prayed. The sky was clear. Not one cloud! And suddenly, boom! Thunder and rain! So much rain that Benedict couldn't go home! And they talked about God until the sun came up. The Bible says,
+      Benedict's sister was Saint Scholastica, and she loved Jesus too. Once a year they met, and talked about God all day. One evening, she said, Please stay! Let's talk about heaven until the morning. But Benedict said, I have to go home. So Scholastica folded her hands, bowed her head, and prayed. The sky was clear. Not one cloud! And suddenly, thunder and rain! So much rain that Benedict couldn't go home! And they talked about God until the sun came up. The Bible says,
     voices: { "Please stay!": scholastica, "Let's talk about heaven": scholastica, "I have to go home.": benedict }
     cues:
       - { at: 0, go: house, camera: wide, monk-h: hands-back, nun-h: hands-back }
@@ -230,6 +232,9 @@ sections:
       - { at: So much rain, benedict-h: think, monk-h: { head: left } }
       - { at: And they talked, light: house.dawn, scholastica: { pose: stand, head: left }, benedict-h: { pose: stand, head: right } }
       - { at: The Bible, camera: card, ease: 5 }
+      - { at: thunder, sfx: thunder }
+      - { at: So much rain, sfx: rain }
+      - { at: And they talked, sfx: none }
 
   - id: quote-4
     say: "God is love."

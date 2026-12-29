@@ -206,6 +206,7 @@ sections:
       - { at: Then the bells, go: gloria, camera: sing, light: vigil.lights, holds: { bell-1: sv1-g, bell-2: sv2-g } }
       - { at: everyone sings, sing: true }
       - { at: And at last, camera: joy, ease: 5 }
+      - { at: Then the bells, ring: 3 }
 
   - id: first
     say: "Which story comes first at the Easter Vigil? How God made the world, a lost puppy, or a pirate ship?"
@@ -262,6 +263,8 @@ sections:
       - { at: with his cross, byz-w: hold-close }
       - { at: and the doors, light: [church-p.doors, church-p.glow, round.flood], byz-w: { pose: hold-close, walk: priest-out, speed: 0.5 } }
       - { at: They sing, sing: true }
+      - { at: knocks, knock: true }
+      - { at: and the doors, sfx: door }
 
   - id: quote-4
     say: "This is the day of Resurrection! Let us be illumined by the feast!"

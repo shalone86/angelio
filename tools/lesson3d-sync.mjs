@@ -15,7 +15,7 @@ const OUT = path.join(ROOT, "apps/watch/public");
 export function lesson3dFiles() {
   const read = (f) => fs.readFileSync(path.join(SRC, f), "utf8");
   const kits = fs.readdirSync(path.join(SRC, "kits")).filter((f) => f.endsWith(".js")).sort();
-  const files = { "js/lesson3d/core.js": read("core.js"), "js/lesson3d/boba-synth.js": read("boba-synth.js"), "js/lesson3d/vcsl-pack.js": read("vcsl-pack.js"), "js/lesson3d/music.js": read("music.js"), "js/lesson3d/player.js": read("player.js") };
+  const files = { "js/lesson3d/core.js": read("core.js"), "js/lesson3d/sounds.js": read("sounds.js"), "js/lesson3d/boba-synth.js": read("boba-synth.js"), "js/lesson3d/vcsl-pack.js": read("vcsl-pack.js"), "js/lesson3d/music.js": read("music.js"), "js/lesson3d/player.js": read("player.js") };
   for (const k of kits) files[`js/lesson3d/kits/${k}`] = read(`kits/${k}`);
   files["lesson3d.html"] = page(read("page.html"), kits.map((k) => k.replace(/\.js$/, "")));
   return files;
@@ -38,7 +38,7 @@ function page(html, kits) {
   const load = (f) => new Promise((ok, no) => { const s = document.createElement("script"); s.src = f; s.async = false; s.onload = ok; s.onerror = () => no(new Error(f)); document.body.append(s); });
   try {
     // fetched side by side, run in this order. boba-synth: the Boba Beats synth & drums; vcsl-pack: the acoustic samples (VCSL, CC0); music: LessonMusic, under the voice
-    const files = ["vendor/three-r128.min.js", ...["core", "boba-synth", "vcsl-pack", "music"].map((f) => \`js/lesson3d/\${f}.js\`)];
+    const files = ["vendor/three-r128.min.js", ...["core", "sounds", "boba-synth", "vcsl-pack", "music"].map((f) => \`js/lesson3d/\${f}.js\`)];
     const kits = b.kits || [];
     if (!kits.includes("icon-screen") && (kits.includes("east") || kits.includes("mary"))) kits.unshift("icon-screen");   // lessons sent before the painted icons get them too
     await Promise.all([...files, ...kits.filter((k) => KITS.includes(k)).map((k) => \`js/lesson3d/kits/\${k}.js\`), "js/lesson3d/player.js"].map(load));

@@ -333,7 +333,7 @@
           recapOf: s.recapOf, t0: sec.t0, t1: sec.t1, q: A.q || s.q ? boardLine(A.q || s.q, s.say) : askLine(s.say) };
         if (!s.recapOf) a.qAt = findAt(a.q, sec) ?? findAt(askLine(s.say), sec) ?? null;   // when the written question comes up: as it is asked
         sec.ask = a; asks.push(a);
-        if (A.sound !== "none") steps.forEach((st) => cues.push({ [A.sound === "bell" ? "toll" : A.sound === "heartbeat" ? "heartbeat" : "chime"]: kind === "build" ? 0.75 : 1, t: st.autoAt, from: s.id }));
+        if (A.sound !== "none") steps.forEach((st) => cues.push({ ...({ bell: { toll: 1 }, ring: { ring: 3 }, heartbeat: { heartbeat: 1 }, knock: { knock: true } }[A.sound] ?? (A.sound ? { sfx: A.sound } : { chime: kind === "build" ? 0.75 : 1 })), t: st.autoAt, from: s.id }));
         if (kind === "build") A.build.forEach((b, i) => cues.push({ place: b.slot, t: steps[i].autoAt, from: s.id }));
         if (kind === "tap" && A.each) A.each.forEach((e, i) => e && steps[i] && cues.push({ ...e, t: steps[i].autoAt, from: s.id }));   // what each tap does
         if (kind === "teach") cues.push({ write: A.write, text: choices.find((c) => c.right).text, t: a.autoAt, from: s.id });

@@ -184,8 +184,10 @@
   };
   SETS["martyrs-heaven"] = function (THREE, scene, opts) {
     const base = SETS["heaven-saints"](THREE, scene, opts), M = base.marks;
-    return { ...base, marks: { ...M, martyr: { ...M.mary, face: -0.35 }, jesus: { ...M.jesus, face: 0.3 }, h1: M.f2, h2: M.m2, h3: M.f5, h4: M.m3, h5: M.k2, h6: M.k6, h7: M.f6, h8: M.f1 },
-      shots: { ...base.shots, wide: { pos: [0.1, 2.3, 6.6], look: [0.05, 1.35, -1.2] }, card: { pos: [0.1, 2.0, 5.4], look: [0.05, 1.3, -0.9] }, ask: { pos: [0.1, 2.4, 7.2], look: [0.05, 0.75, -1.2] } } };
+    return { ...base, marks: { ...M, martyr: { ...M.jesus, face: -0.35 }, jesus: { ...M.mary, face: 0.3 }, h1: M.f2, h2: M.m2, h3: M.f5, h4: M.m3, h5: M.k2, h6: M.k6, h7: M.f6, h8: M.f1,
+      // with Our Lady there: she is always right beside Jesus, at his right hand (his note, Dec 28, 2026), and the saint is on his other side
+      "mary-by": { ...M.mary, pos: [-1.24, M.mary.pos[1], M.mary.pos[2]], face: 0.12 }, "jesus-by": { ...M.jesus, pos: [0.02, M.jesus.pos[1], M.jesus.pos[2]], face: 0.02 }, "martyr-by": { ...M.mary, pos: [1.34, M.mary.pos[1], M.mary.pos[2]], face: -0.22 }, "angel-l": { ...M.m1, pos: [-2.62, M.m1.pos[1], M.m1.pos[2]] }, "angel-r": { ...M.m4, pos: [2.72, M.m4.pos[1], M.m4.pos[2]] }, "front-r": { ...M.f6, pos: [3.3, M.f6.pos[1], 0] } },
+      shots: { ...base.shots, beside: { pos: [0.08, 1.95, 4.6], look: [0.05, 1.45, -1.1] }, wide: { pos: [0.1, 2.3, 6.6], look: [0.05, 1.35, -1.2] }, card: { pos: [0.1, 2.0, 5.4], look: [0.05, 1.3, -0.9] }, ask: { pos: [0.1, 2.4, 7.2], look: [0.05, 0.75, -1.2] } } };
   };
 
   // ───────── Lucy: the harbor of Syracuse, Agatha's tomb, a December morning ─────────

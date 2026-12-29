@@ -191,6 +191,8 @@ sections:
       - { at: And flames, light: spirit.light, mary: { head: ahead }, peter: { head: ahead }, andrew: { pose: pray-standing, head: ahead }, james-2: { pose: pray-standing, head: ahead }, thomas: { pose: pray-standing, head: ahead }, simon: { pose: pray-standing, head: ahead }, philip: { pose: pray-standing, head: ahead }, bart: { head: ahead }, jude: { head: ahead }, matthew: { head: ahead } }
       - { at: like fire, light: spirit.fire }
       - { at: The Holy, unlight: spirit.wind }
+      - { at: strong wind, sfx: wind }
+      - { at: The Holy, sfx: none }
 
   - id: quote-2
     say: The Holy Spirit grants understanding among peoples
@@ -246,6 +248,7 @@ sections:
       - { at: 0, peter-q: stand }
       - { at: That day, go: pools, camera: wide, light: pools.pour }
       - { at: Jesus washed, camera: near, ease: 5 }
+      - { at: That day, sfx: pour }
 
   - id: thousands
     say: "How many people were baptized that day? About three thousand people, only three people, or about thirty?"

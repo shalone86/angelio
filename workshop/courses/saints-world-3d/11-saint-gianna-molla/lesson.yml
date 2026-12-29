@@ -74,11 +74,11 @@ stage:
     heaven:
       set: martyrs-heaven
       cast:
-        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
-        gianna-h: { body: woman, figure: saint-gianna-idle, mark: martyr, halo: add, look: { hair: "#3a2216", eyes: "#2a1a10", skin: "#f0c69a" } }
-        angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
-        angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
-        mary-h: { body: woman, figure: mary-idle, mark: h3, pose: pray-standing, halo: add, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#d8a878" } }
+        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus-by, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        gianna-h: { body: woman, figure: saint-gianna-idle, mark: martyr-by, halo: add, look: { hair: "#3a2216", eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-h1: { body: man, figure: angel-halo-pray, mark: angel-l, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-h2: { body: man, figure: angel-halo-pray, mark: angel-r, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
+        mary-h: { body: woman, figure: mary-idle, recolor: { "#2a4f8f": "#4a8bdb", "#203d70": "#4a8bdb", "#7b2333": "#a8324c" }, mark: mary-by, pose: pray-standing, halo: add, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#d8a878" } }
     rome:
       set: peters-day
       cast:
@@ -106,11 +106,11 @@ sections:
   # 1. The mountains
   - id: lead-1
     say: >-
-      In the year 1922, a girl named Gianna was born in Italy. She loved to pray, and she loved to play outside. And in the winter, she went skiing in the snow. Wheee!
+      In the year 1922, a girl named Gianna was born in Italy. She loved to pray, and she loved to play outside. And in the winter, she went skiing in the snow, fast down the hill!
     cues:
       - { at: 0, camera: wide, card: none, gianna-v: stand, f-1: hands-back, f-2: stand }
-      - { at: And in the, gianna-v: { walk: gianna, speed: 1.5 }, f-1: wave, f-2: hands-up }
-      - { at: Wheee, gianna-v: hands-up, f-1: hands-up }
+      - { at: And in the, sfx: ski, gianna-v: { walk: gianna, speed: 1.5 }, f-1: wave, f-2: hands-up }
+      - { at: fast down, gianna-v: hands-up, f-1: hands-up }
 
   - id: explain-1
     say: >-
@@ -253,7 +253,7 @@ sections:
       Jesus, I love you! One week after her baby was born, Gianna died. She was thirty-nine. She gave her life, so her baby could live. Now she is with Jesus in heaven.
     cues:
       - { at: 0, camera: wide, pie-l: { pose: pray-standing, eyes: sad } }
-      - { at: Now she is, go: heaven, camera: wide, gianna-h: pray-standing }
+      - { at: Now she is, go: heaven, camera: beside, gianna-h: pray-standing }
 
   - id: explain-5
     say: >-

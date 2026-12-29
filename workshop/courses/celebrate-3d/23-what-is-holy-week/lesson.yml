@@ -124,6 +124,7 @@ sections:
       - { at: 0, camera: dad, card: none, dad: wave, kid: { head: up-left } }
       - { at: Let's walk, dad: point, kid: hands-back }
       - { at: It starts, go: palms, camera: wide, jesus-p: { walk: rider-go, speed: 0.22 }, holds: { palm-1: pl1, palm-2: pr2, palm-3: pl3, palm-5: pl2, palm-6: pr1 } }
+      - { at: Listen to, sfx: cheer }
 
   - id: quote-1
     say: "Hosanna to the Son of David"
@@ -231,7 +232,7 @@ sections:
       - { at: end, card: none }
 
   - id: explain-4
-    say: "Shhh! The stone is shut, and the whole Church is quiet. We wait with Jesus' friends. But when night comes, look! The priest lights a new fire, and a tall Easter candle. The light goes from one candle to the next. Something wonderful is coming!"
+    say: "Now everything is quiet. The stone is shut, and the whole Church waits. We wait with Jesus' friends. But when night comes, look! The priest lights a new fire, and a tall Easter candle. The light goes from one candle to the next. Something wonderful is coming!"
     cues:
       - { at: We wait, camera: friends, t2: { head: ahead, pose: hands-back } }
       - { at: But when, go: fire, camera: wide, light: fire.flames, holds: { candle1: n1, candle2: n2, candle3: n3, candle5: n4, candle6: n5, candle7: n6 } }

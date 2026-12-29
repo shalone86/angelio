@@ -271,7 +271,7 @@ sections:
       - { at: In the dark, go: pascha, camera: wide, holds: { candle1: n1, candle2: n2, candle3: n3, candle4: n4, candle5: n5, candle6: n6, candle7: n7, candle8: n8, cross: priest-p }, priest-p: hold-one }
       - { at: The priest knocks, camera: doors }
       - { at: on the doors with, knock: true }
-      - { at: and the doors, light: church-n.doors }
+      - { at: and the doors, sfx: door, light: church-n.doors }
       - { at: And they tell, camera: faces, priest-p: { walk: priest-turn, pose: hold-one }, n2: { head: ahead }, n4: { head: left }, n5: { head: ahead }, n8: { head: right } }
 
   - id: celebrate
