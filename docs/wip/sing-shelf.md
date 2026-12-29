@@ -143,6 +143,9 @@ One button in the sing-along steps through them and remembers the last:
 - **All four samples saved, Dec 29, all usable** (no fade; every word heard; the clipping is under 0.1 ms at a time). He sings Holy with do near G#2, lower than take B.
   Being made from its line "Early in the morning…" (`clone/make2.py`): Holy in his key and in B's, and Amazing Grace, which he never recorded.
   Next: his verdict, then a spiritual from the "Go Tell It" sample and a chant from the Our Father one.
+- **His verdict on the three clips (Dec 29): "all sound good but could be better, like more precise hitting of the notes", and more clarity.**
+  Clarity: the clone copies the sample's background noise (pauses at -29 dB in both), so the sample is cleaned first (demucs, vocals only: about -38 to -50 dB).
+  Notes: `clone/tune.py` puts each note on pitch after singing (within 1/10 of a half step: Holy 19 to 41 of 48, Amazing Grace 10 to 25 of 35).
 - **His voice stays out of the repo** and off outside services unless he says so.
 
 ## Stand-in until he records: the tune on "la" or "doo" (his idea, Dec 21): no
