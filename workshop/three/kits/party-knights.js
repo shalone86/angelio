@@ -14,7 +14,7 @@
   const at = (x, z, face = 0, y = 0) => ({ pos: [x, y, z], face }), UP = 0.5;
   const C = [0, 3.2], RING = 1.72, GOLD = ["#e2b444", "#d6a636", "#eec25a"];
   const MARKS = {
-    host: at(0, 3.15, 0.03), jesus: at(-0.62, -1.05, 0.04, UP), mary: at(0.72, -1.05, -0.04, UP),
+    host: at(0, 3.15, 0.03), jesus: at(0.72, -1.05, -0.04, UP), mary: at(-0.62, -1.05, 0.04, UP),
     harp: at(-4.7, 1.5, 0.45), drum: at(-3.2, 1.25, 0.3), tambourine: at(-4.75, 3.55, 0.75),
     "table-1": at(4.1, 1.5, -0.2), "table-2": at(5.25, 1.45, -0.35), "table-3": at(3.0, 1.35, 0), "lane-t": at(2.86, 2.6, 0.5), "lane-f": at(2.86, 4.6, 0.1), "by-table": at(6.35, 2.35, -0.55),
     "wall-l1": at(-1.95, -1.1, 0.12, UP), "wall-l2": at(-3.15, -1.1, 0.2, UP), "wall-l3": at(-6.3, 0.5, 0.4), "wall-r1": at(2.05, -1.1, -0.12, UP), "wall-r2": at(3.25, -1.1, -0.2, UP), "wall-r3": at(6.3, 0.35, -0.4),

@@ -551,6 +551,7 @@
   async function makeVoice(from = 0, to = TL.sections.length - 1) {
     const mine = TL.sections.slice(from, to + 1), z = from ? mine[0].t0 : 0, z1 = to === TL.sections.length - 1 ? Infinity : TL.sections[to + 1].t0;
     const cues = TL.cues.filter((c) => c.t >= z && c.t < z1), dec = new OfflineAudioContext(1, 1, SR);
+    if (window.LessonSounds) await LessonSounds.load(cues.map((c) => c.sfx), dec);   // the real recordings
     const files = await Promise.all(mine.map(async (s) => {
       if (!s.audio || !s.words.length) return null;
       try {
