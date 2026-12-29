@@ -2706,13 +2706,184 @@
     },
   };
 
+  // ───────── 4d-1. the same animals, sculpted from small blocks (his note, Dec 28: "some older animals are low voxel"; the horse is "a good middle ground") ─────────
+  // Each keeps its colors, size and stance from ANIMALS, about as many blocks as the horse has: three to a box unit. Measured in those units, looking toward +z.
+  // blob: a block with rounded corners (p: 2 round, 5 square); chain: blobs from one point to another; eyes: one dark block at each front corner of the face, with white beside it.
+  // pets:begin (the games' cats and dogs are built from this same code: node tools/pets.mjs copies it into hub/public/games/diorama/animals.js and its copies)
+  const SQ = 3;
+  function sculptor(re = (c) => c) {
+    const P = {}, part = (n) => (P[n] ??= { at: [0, 0, 0], m: new Map() }), shade = (hex, k) => "#" + [1, 3, 5].map((i) => Math.max(0, Math.min(255, Math.round(parseInt(hex.slice(i, i + 2), 16) * k))).toString(16).padStart(2, "0")).join("");
+    const S = {
+      P, c: (hex, k = 1) => shade(re(hex), k), at(n, x, y, z) { part(n).at = [x, y, z]; return S; },
+      set(n, i, j, k, c) { part(n).m.set(i + "," + j + "," + k, [i, j, k, c]); },
+      blob(n, x, y, z, rx, ry, rz, c, p = 4, keep) { const f = Math.floor, m = part(n).m; for (let i = f((x - rx) * SQ); i <= f((x + rx) * SQ); i++) for (let j = f((y - ry) * SQ); j <= f((y + ry) * SQ); j++) for (let k = f((z - rz) * SQ); k <= f((z + rz) * SQ); k++) { const a = (i + 0.5) / SQ, b = (j + 0.5) / SQ, d = (k + 0.5) / SQ; if (Math.abs((a - x) / rx) ** p + Math.abs((b - y) / ry) ** p + Math.abs((d - z) / rz) ** p > 1 || (keep && !keep(a, b, d, i, j, k))) continue; const col = typeof c === "function" ? c(a, b, d, i, j, k) : c; if (col) m.set(i + "," + j + "," + k, [i, j, k, col]); } return S; },
+      box(n, x0, y0, z0, x1, y1, z1, c) { const r = (v) => Math.round(v * SQ); for (let i = r(x0); i < Math.max(r(x1), r(x0) + 1); i++) for (let j = r(y0); j < Math.max(r(y1), r(y0) + 1); j++) for (let k = r(z0); k < Math.max(r(z1), r(z0) + 1); k++) S.set(n, i, j, k, typeof c === "function" ? c((i + 0.5) / SQ, (j + 0.5) / SQ, (k + 0.5) / SQ) : c); return S; },
+      two(f) { for (const s of [-1, 1]) f(s, (a, b) => (s > 0 ? [a, b] : [-b, -a])); return S; },
+      chain(n, a, b, ra, rb, c, p = 4, N = 5) { for (let i = 0; i < N; i++) { const t = i / (N - 1), q = (u, v) => u + (v - u) * t; S.blob(n, q(a[0], b[0]), q(a[1], b[1]), q(a[2], b[2]), q(ra[0], rb[0]), q(ra[1], rb[1]), q(ra[2], rb[2]), c, p); } return S; },
+      /** Draw on the front of what is there (nostrils, a mouth, a blaze). */
+      face(n, x0, y0, x1, y1, c) { const r = (v) => Math.round(v * SQ), top = new Map(); for (const v of part(n).m.values()) if (v[0] >= r(x0) && v[0] < r(x1) && v[1] >= r(y0) && v[1] < Math.max(r(y1), r(y0) + 1)) { const q = top.get(v[0] + "," + v[1]); if (!q || q[2] < v[2]) top.set(v[0] + "," + v[1], v); } for (const v of top.values()) v[3] = c; return S; },
+      /** Recolor what is there. */
+      paint(n, f) { for (const v of part(n).m.values()) v[3] = f((v[0] + 0.5) / SQ, (v[1] + 0.5) / SQ, (v[2] + 0.5) / SQ, v[3], v) || v[3]; return S; },
+      /** The four legs, each with its hoof or paw; `top`: what the thigh is made of. */
+      legs(x, zs, hip, r, c, hoof, { up = 0.6, thigh = c, toe = 0 } = {}) { let n = 0; for (const s of [-1, 1]) for (const z of zs) { const L = "leg" + n++; S.at(L, s * x, hip, z); S.box(L, s * x - r, 0, z - r, s * x + r, hip + 0.35, z + r, c); S.box(L, s * x - r, 0, z - r, s * x + r, up, z + r + toe, hoof); S.blob(L, s * x, hip + 0.1, z, r + 0.24, 0.75, r + 0.3, thigh, 3.4); } return S; },
+      /** A bird's leg and foot, a block clear of the other: webbed, or with three toes and a spur. */
+      web(n, s, h, c, toes) { const x = (i) => (s > 0 ? i : -1 - i); for (let j = 0; j < h * SQ; j++) S.set(n, x(2), j, 0, c); for (const i of [1, 2, 3]) for (let k = toes ? (i === 2 ? -2 : 1) : -1; k <= (i === 2 ? 3 : 2); k++) S.set(n, x(i), 0, k, toes ? c : k === 2 && i === 2 ? S.c(c, 0.9) : c); return S; },
+      /** Eyes at the front corners of a face: `w` half its width, `z` its front, `y` the bottom of the eye. */
+      eyes(w, y, z, dark, lid, { white = "#fffaf2", h = 2, front = false } = {}) { const W = Math.round(w * SQ), Y = Math.round(y * SQ), Z = Math.round(z * SQ), H = S.P.head.at; S.lids = []; for (const s of [-1, 1]) { const i = (q) => (s > 0 ? W - 1 - q : -W + q); for (let j = 0; j < h; j++) { S.set("head", i(0), Y + j, Z - 1, dark); if (front) S.set("head", i(1), Y + j, Z - 1, white); S.set("head", i(0), Y + j, Z - 2, white); } S.lids.push([s * (W - 1) / SQ - H[0], (Y + h / 2) / SQ - H[1], (Z - 1) / SQ - H[2], 2.14 / SQ, (h + 0.1) / SQ, 2.14 / SQ, shade(lid, parseInt(lid.slice(1, 3), 16) < 90 ? 1.6 : 0.84)]); } return S; },
+    };
+    return S;
+  }
+  /** The cats and dogs (his picks, Dec 28): three cats (the old cat's shape in small blocks, a fluffy one, a kitten) in eight coats, and three dogs. */
+  const PETS = (() => {
+    const T = 1 / 3;
+    const lids = (S, list) => { const H = S.P.head.at; S.lids = list.map(([x, y, z, h, c, w = 1]) => [x - H[0], y - H[1], z - H[2], (w + .14) * T, (h + .1) * T, 1.14 * T, c]); };
+    // a box with its long edges trimmed by one block
+    const slab = (S, n, x0, y0, z0, x1, y1, z1, c, cut = () => false) => { const r = (v) => Math.round(v * 3), [a, b, d, e, f, g] = [x0, y0, z0, x1, y1, z1].map(r); for (let i = a; i < e; i++) for (let j = b; j < f; j++) for (let k = d; k < g; k++) { const X = i === a || i === e - 1, Y = j === f - 1, B = j === b, Z = k === d || k === g - 1; if (cut(X, Y, B, Z, k === g - 1)) continue; S.set(n, i, j, k, typeof c === "function" ? c((i + .5) / 3, (j + .5) / 3, (k + .5) / 3, i, j, k) : c); } };
+    const COATS = {
+      ginger: { f: "#e08a38", d: "#c4702a", w: "#f7f1e6", eye: "#fff08a", stripes: 1 }, tuxedo: { f: "#32353d", d: "#282a31", w: "#f8f6f0", eye: "#9ff06b", bib: 1 },
+      gray: { f: "#8d929c", d: "#6b707b", w: "#f1f1ee", eye: "#b8f07a", stripes: 1 }, calico: { f: "#f6efe2", d: "#e08a38", w: "#fffaf0", eye: "#ffe07a", patch: ["#e08a38", "#3a3430"] },
+      siamese: { f: "#ecdcc0", d: "#5a4030", w: "#ecdcc0", eye: "#7fd0ff", points: "#5a4030", nose: "#2e1f18" }, black: { f: "#2b2c33", d: "#23242a", w: "#2b2c33", eye: "#ffd84a" }, white: { f: "#f6f2ea", d: "#e6e0d4", w: "#fffdf8", eye: "#86d4ff" }, brown: { f: "#9a6b42", d: "#6f4a2c", w: "#f3e6d0", eye: "#d8f07a", stripes: 1 } };
+    const paint = (o) => (x, y, z, i, j, k) => { if (o.bib && z > .9 && y < 2.67 && Math.abs(x) < .68) return o.w; if (o.patch) { const p = Math.sin(x * 1.1 + z * 1.5 + 1) + Math.sin(y * 1.3 - z * 1.1); if (p > .95) return o.patch[0]; if (p < -1.0) return o.patch[1]; return o.f; } if (o.stripes && y > 2.0 && (((k % 4) + 4) % 4 === 1)) return o.d; return o.f; };
+    const headPaint = (o) => (x, y, z, i, j, k) => (o.stripes && y > 4.3 && z > 1.6 && (i === 0 || i === -1) ? o.d : o.patch && x > 0 && y > 3.6 + Math.max(0, 1.6 - z) ? o.patch[0] : o.patch && x < -T && y > 3.3 + Math.max(0, z - 1.5) * 1.4 ? o.patch[1] : o.f);
+    const ears = (S, o, y, tall, z = 1.33) => S.two((s, b) => { const c = o.points || (o.patch ? o.patch[s > 0 ? 0 : 1] : o.f), [x0, x1] = b(T, 1), [a, d] = b(2 * T, 1); S.box("head", x0, y, z, x1, y + T, z + 2 * T, c); S.box("head", a, y + T, z, d, y + (tall ? 3 : 2) * T, z + T * (tall ? 1 : 2), c); S.box("head", a, y, z + T, d, y + T, z + 2 * T, "#f0a0b0"); S.box("head", ...(s > 0 ? [T, y, z + T, 2 * T] : [-2 * T, y, z + T, -T]), y + T, z + 2 * T, c); });
+    const eyes = (S, o, y, z, h = 2, pupil) => { const l = []; for (const s of [-1, 1]) { const i = s > 0 ? 1 : -2; for (let j = 0; j < h; j++) S.set("head", i, Math.round(y * 3) + j, Math.round(z * 3) - 1, o.eye); if (pupil) for (let j = 0; j < h; j++) S.set("head", s > 0 ? 2 : -3, Math.round(y * 3) + j, Math.round(z * 3) - 1, "#1b1c22"); l.push([s * (pupil ? 2 : 1.5) * T, y + h * T / 2, z - T / 2, h, S.c(o.f, parseInt(o.f.slice(1, 3), 16) < 90 ? 1.6 : .84), pupil ? 2 : 1]); } lids(S, l); };
+    const leg = (S, o, zs, r0 = 2) => { let n = 0; const c = o.points || o.f, p = o.points || o.w; for (const s of [-1, 1]) for (const z of zs) { const L = "leg" + n++, x0 = s > 0 ? T : -1, x1 = s > 0 ? 1 : -T; S.at(L, s * .67, 1.4, z); S.box(L, x0, 0, z - T, x1, 1.67, z + T, c); S.box(L, x0, 0, z - T, x1, T, z + T, p); } };
+    // B. the old cat's own shape, in small blocks
+    const neat = (C) => (S) => { const o = COATS[C]; leg(S, o, [-1.33, 1.33]);
+      slab(S, "body", -1, 1.33, -2, 1, 3.33, 2, paint(o), (X, Y, B, Z) => (X && Y) || (X && B) || (Z && (X || Y)));
+      S.at("head", 0, 2.9, 1.1); slab(S, "head", -1, 2.67, .67, 1, 4.67, 2.67, headPaint(o), (X, Y, B, Z) => (X && Y) || (X && B && Z));
+      slab(S, "head", -2 * T, 2.67, 2.67, 2 * T, 3.67, 3, o.points || o.w); S.box("head", -T, 3.33, 2.67, T, 3.67, 3, o.nose || "#eb889c"); S.box("head", -T, 2.67, 2.67, T, 3, 3, S.c(o.points || o.w, .84));
+      eyes(S, o, 3.67, 2.67); ears(S, o, 4.67, 0);
+      S.at("tail", 0, 2.9, -1.9); for (const [y, z, h] of [[2.67, -2.33, 2], [3, -2.67, 4], [4.33, -2.67, 1], [4.33, -3, 1]]) S.box("tail", -T / 2 - .17, y, z, T / 2 + .17, y + h * T, z + T, o.points || o.f); S.box("tail", -T, 4.67, -3, T, 5.33, -2.67, o.points || o.w); };
+    // C. the fluffy cat: cheeks, a ruff and a plume for a tail
+    const fluffy = (C) => (S) => { const o = COATS[C], c = paint(o); leg(S, o, [-1.33, 1.33]);
+      S.blob("body", 0, 2.4, -.1, 1.3, 1.15, 2.1, c, 3); S.blob("body", 0, 2.3, 1.45, 1.05, 1.05, .8, o.points ? o.f : o.w, 2.8);
+      S.at("head", 0, 3, 1.1); S.blob("head", 0, 3.75, 1.6, 1.36, 1.1, 1.1, headPaint(o), 3.4); S.two((s) => S.blob("head", s * 1.2, 3.2, 1.8, .5, .45, .55, o.f, 3)); slab(S, "head", -2 * T, 2.67, 2.67, 2 * T, 3.67, 3, o.points || o.w); S.box("head", -T, 3.33, 2.67, T, 3.67, 3, o.nose || "#eb889c"); S.box("head", -T, 2.67, 2.67, T, 3, 3, S.c(o.points || o.w, .84));
+      slab(S, "head", -1, 3.33, 2.33, 1, 4.33, 2.67, headPaint(o)); slab(S, "head", -2 * T, 3.33, 2.67, 2 * T, 3.67, 3, o.points || o.w); S.box("head", -T, 3.33, 2.67, T, 3.67, 3, o.nose || "#eb889c"); eyes(S, o, 3.67, 2.67); ears(S, o, 4.67, 0);
+      S.at("tail", 0, 2.7, -1.9); S.chain("tail", [0, 2.8, -2.1], [0, 4.6, -3.0], [.5, .5, .5], [.75, .7, .7], o.points || o.f, 2.8, 6); S.blob("tail", 0, 5.2, -3.0, .5, .55, .5, o.points || o.w, 2.8); };
+    // D. the kitten: a big head on a small body
+    const kitten = (C) => (S) => { const o = COATS[C]; leg(S, o, [-1, 1]);
+      slab(S, "body", -1, 1, -1.67, 1, 2.67, 1.33, paint(o), (X, Y, B, Z) => (X && Y) || (X && B) || (Z && (X || Y)));
+      S.at("head", 0, 2.4, .8); slab(S, "head", -4 * T, 2.33, 0, 4 * T, 4.67, 2.33, headPaint(o), (X, Y, B, Z) => (X && Y) || (X && B) || (X && Z) || (Y && Z)); slab(S, "head", -2 * T, 2.33, 2.33, 2 * T, 3, 2.67, o.points || o.w); S.box("head", -T, 2.67, 2.33, T, 3, 2.67, o.nose || "#eb889c");
+      { const l = []; for (const s of [-1, 1]) { for (const i of [1, 2]) for (let j = 0; j < 3; j++) S.set("head", s > 0 ? i : -1 - i, 9 + j, 6, i === 1 && j < 2 ? "#1b1c22" : o.eye); l.push([s * 2 * T, 3.5, 2.33 - T / 2, 3, S.c(o.f, parseInt(o.f.slice(1, 3), 16) < 90 ? 1.6 : .84), 2]); } lids(S, l); }
+      ears(S, { ...o }, 4.67, 0, .67); S.at("tail", 0, 2.3, -1.5); for (const [y, z, h] of [[2, -2, 2], [2.33, -2.33, 4]]) S.box("tail", -T, y, z, T, y + h * T, z + T, o.points || o.f); S.box("tail", -T, 3.67, -2.33, T, 4, -2, o.points || o.w); };
+    const dog = (o) => (S) => { S.legs(.9, [-1.6, 1.5], 1.65, .34, o.leg, o.paw, { up: .45, toe: .33 }); S.blob("body", 0, 3.1, -.1, 1.3, 1.2, 2.4, o.coat, 3.6); S.blob("body", 0, 3.1, 1.7, 1.15, 1.15, .85, (x, y, z) => (z > 1.8 || y < 2.9 ? o.chest : o.coat(x, y, z)), 3.2);
+      S.at("head", 0, 3.7, 1.5); S.blob("head", 0, 3.8, 1.6, 1.0, .75, .95, o.neck, 3.6); S.blob("head", 0, 4.9, 2.0, 1.3, 1.15, 1.2, o.head, 4.2); if (o.blaze) S.face("head", -T, 5, T, 6.1, o.blaze); S.blob("head", 0, 4.4, 3.4, .72, .6, .8, o.muzzle, 4); S.box("head", -T, 4.67, 4, T, 5, 4.34, "#241d19"); if (o.tongue) S.box("head", -T, 3.67, 3.67, T, 4, 4.34, o.tongue);
+      S.two((s, b) => { const [a, c] = b(4 * T, 5 * T); S.box("head", a, 4, 1.67, c, 5.67, 2.67, o.ear); S.box("head", a, 3.67, 1.67, c, 4, 2.33, o.ear); const [p, q] = b(1, 5 * T); S.box("head", p, 5.67, 1.67, q, 6, 2.33, o.ear); });
+      S.eyes(1, 4.67, 3.33, "#231c18", o.lid, { front: true }); S.at("tail", 0, 3.7, -2.2); S.chain("tail", [0, 3.7, -2.3], [0, 5.0, -3.0], [.4, .4, .4], [.36, .4, .36], o.tail, 3.4, 6); S.blob("tail", 0, 5.4, -3.05, .36, .4, .36, o.tip, 3.4); };
+    const out = { "cat-a": neat("ginger"), "cat-b": neat("tuxedo") };
+    for (const [k, f] of Object.entries({ neat, fluffy, kitten })) for (const C of Object.keys(COATS)) if (k !== "neat" || (C !== "ginger" && C !== "tuxedo")) out[`cat-${k}-${C}`] = f(C);
+    out["dog-a"] = dog({ leg: "#bd7b38", paw: "#f4efe2", coat: (x, y) => (y < 2.3 ? "#f5ead6" : "#c88642"), chest: "#f5ead6", neck: "#c88642", head: "#c88642", muzzle: "#f5ead6", ear: "#7d4a22", tail: "#c88642", tip: "#c88642", tongue: "#e86b7f", lid: "#c88642" });
+    out["dog-c"] = dog({ leg: "#f5efe6", paw: "#d8cfc2", coat: (x, y, z) => (y > 2.6 && z < 1 && z > -1.8 ? "#362f2c" : y > 3.3 ? "#b86b32" : "#f5efe6"), chest: "#f5efe6", neck: "#b86b32", head: "#b86b32", blaze: "#f5efe6", muzzle: "#f5efe6", ear: "#4d2f1a", tail: "#b86b32", tip: "#ffffff", lid: "#b86b32" });
+    out["dog-b"] = (S) => {
+        const f = S.c("#e3b26f"), b = S.c("#c9924d"), leg = S.c("#d8a45e"), w = S.c("#fbf3e3"), e = S.c("#7d4f28"), m = S.c("#4c382a");
+        S.legs(0.9, [-1.7, 1.5], 1.7, 0.34, leg, S.c("#f7ecd7"), { up: 0.45, toe: 0.33 }); S.blob("body", 0, 3.25, -0.1, 1.35, 1.2, 2.5, (x, y, z) => (y > 4.0 && z < 1.2 ? b : y < 2.4 ? w : f), 3.6); S.blob("body", 0, 3.35, 1.75, 1.2, 1.2, 0.9, (x, y, z) => (z > 1.9 || y < 3 ? w : f), 3.2);
+        S.at("head", 0, 3.9, 1.5); S.blob("head", 0, 3.95, 1.6, 1.05, 0.75, 0.95, f, 3.6); S.box("head", -1.0, 3.67, 0.8, 1.0, 4.0, 2.67, S.c("#c83838")); S.box("head", -0.34, 3.33, 2.67, 0.34, 3.67, 3.0, S.c("#e9ba42")); S.blob("head", 0, 5.15, 2.0, 1.3, 1.15, 1.2, f, 4.2); S.blob("head", 0, 4.6, 3.45, 0.72, 0.58, 0.85, (x, y) => (y < 4.4 ? w : m), 4); S.box("head", -0.34, 4.8, 4.2, 0.34, 5.13, 4.34, S.c("#241d19"));
+        S.two((s, b2) => { for (const [a, c, y] of [[0.34, 1.33, 6.0], [0.34, 1.0, 6.33], [0.67, 1.0, 6.67]]) { const [x0, x1] = b2(a, c); S.box("head", x0, y, 1.33, x1, y + 0.33, 2.0, e); } });
+        S.eyes(1, 5.0, 3.33, "#231c18", f, { front: true }); S.at("tail", 0, 3.8, -2.3); S.chain("tail", [0, 3.8, -2.4], [0, 4.8, -3.3], [0.45, 0.45, 0.45], [0.55, 0.6, 0.55], b, 3.4, 5); S.blob("tail", 0, 5.4, -3.35, 0.36, 0.42, 0.4, w, 3);
+      };
+    return out;
+  })();
+  // pets:end
+  const SCULPT = (() => {
+    const curl = (i, j, k) => (((i + j * 2) % 5) + 5) % 5 === 0 && ((k + j) & 1) === 0;   // the little shaded curls in wool
+    const sheep = (S, o) => {
+      const w = S.c(o.wool), hi = S.c(o.light), lo = S.c(o.wool, 0.88), f = S.c(o.face), wool = (x, y, z, i, j, k) => (y < o.low ? lo : curl(i, j, k) ? lo : curl(i + 2, j + 1, k + 1) ? hi : w);
+      S.legs(1.15, [-1.5, 1.4], 1.75, 0.34, f, S.c(o.hoof), { up: 0.45, thigh: wool });
+      S.blob("body", 0, 3.15, -0.1, o.w, 1.62, 2.55, wool, 3.2); for (const [x, y, z, r] of [[0, 4.65, -1.3, 1], [0, 4.7, 0.3, 1.05], [1.3, 3.9, -1.2, 0.95], [1.35, 3.8, 0.6, 0.95], [1.45, 2.9, -0.4, 0.8], [0.9, 3.3, -2.1, 0.8]]) for (const s of x ? [-1, 1] : [1]) S.blob("body", s * x, y, z, r, r * 0.62, r, wool, 2.4);   // the fleece is in puffs
+      S.at("head", 0, 3.4, 1.4); S.blob("head", 0, 3.55, 1.6, 1.25, 1.25, 1.15, wool, 3); S.blob("head", 0, 3.95, 2.55, 1.02, 1.12, 1.1, f, 4.5); S.blob("head", 0, 3.35, 3.55, 0.7, 0.62, 0.62, S.c(o.nose), 4.5); S.face("head", -0.34, 3.0, 0.34, 3.32, S.c(o.nose, 0.7));
+      S.blob("head", 0, 5.0, 2.2, 1.2, 0.62, 1.05, wool, 2.8); S.blob("head", 0, 4.95, 3.0, 0.7, 0.4, 0.5, wool, 2.8); S.two((s) => S.face("head", s > 0 ? 0.33 : -0.67, 3.34, s > 0 ? 0.67 : -0.33, 3.67, S.c(o.face, 0.6)));
+      S.two((s) => { const n = s > 0 ? "ear1" : "ear0"; S.at(n, s * 1.0, o.ear, 2.2); S.blob(n, s * 1.5, o.ear - 0.12 - (o.droop || 0), 2.2, 0.62, 0.3 + (o.droop || 0), 0.36, f, 3.4); S.blob(n, s * 1.5, o.ear - 0.16 - (o.droop || 0), 2.45, 0.36, 0.17 + (o.droop || 0) * 0.6, 0.2, S.c("#c98a8c"), 4); });
+      S.eyes(1, 3.99, 3.67, "#08090c", f, { front: true }); S.at("tail", 0, 3.8, -2.4); S.blob("tail", 0, 3.45, -2.75, 0.55, 0.75, 0.5, wool, 2.8);
+    };
+    const duck = (S, o) => {
+      const b = S.c(o.body), lo = S.c(o.body, 0.88), feather = (x, y, z, i, j, k) => (((k + (j & 1) * 2) % 4 + 4) % 4 === 0 ? lo : b), F = S.c(o.foot);
+      S.two((s) => { const n = s < 0 ? "leg0" : "leg1"; S.at(n, s * 0.67, 1.5, 0); S.web(n, s, 1.6, F); });
+      S.blob("body", 0, 2.2, -0.05, 1.4, 1.05, 2.1, feather, 3); if (o.breast) S.blob("body", 0, 2.5, 1.15, 1.2, 0.95, 0.95, S.c(o.breast), 3); S.blob("body", 0, 2.75, -2.0, 0.75, 0.5, 0.75, S.c(o.tail), 3); S.box("body", -0.34, 3.0, -2.6, 0.34, 3.6, -2.3, S.c(o.tail));
+      S.at("head", 0, 3.2, 1.3); if (o.ring) S.blob("head", 0, 3.2, 1.35, 0.88, 0.34, 0.85, S.c(o.ring), 4); else S.blob("head", 0, 3.1, 1.35, 0.9, 0.5, 0.88, b, 4); S.blob("head", 0, 4.3, 1.55, 1.05, 1.0, 1.05, (x, y, z, i, j, k) => (y > 4.9 && o.crown ? S.c(o.crown) : S.c(o.head)), 3.6);
+      S.box("head", -0.67, 3.67, 2.33, 0.67, 4.0, 3.67, S.c(o.bill)); S.box("head", -0.34, 4.0, 2.33, 0.34, 4.33, 3.0, S.c(o.bill)); S.box("head", -0.67, 3.34, 2.33, 0.67, 3.67, 3.33, S.c(o.bill, 0.82)); S.eyes(1, 4.33, 2.33, "#16171b", S.c(o.head));
+      S.two((s) => { const n = s > 0 ? "wing1" : "wing0"; S.at(n, s * 1.25, 2.9, -0.1); S.blob(n, s * 1.5, 2.25, -0.2, 0.36, 0.72, 1.45, (x, y, z) => (o.bar && z < -0.5 && y < 2.2 ? S.c(o.bar) : y < 1.95 ? S.c(o.wing, 0.82) : S.c(o.wing)), 3); S.box(n, s > 0 ? 1.33 : -1.67, 2.33, -2.0, s > 0 ? 1.67 : -1.33, 2.67, -1.4, S.c(o.wing, 0.82)); });
+    };
+    const rabbit = (S, o) => {
+      const f = S.c(o.fur), lo = S.c(o.fur, 0.9), w = S.c("#ffffff"), pink = S.c("#f2b0bf"), coat = (x, y, z) => (o.band && z > 0.35 && z < 1.4 ? S.c(o.band) : y < 0.9 ? lo : f);
+      S.at("back", 0, 0.7, -0.5).at("front", 0, 1.0, 1.1); S.two((s, b) => { const [x0, x1] = b(0.67, 1.33); S.box("back", x0, 0, -1.33, x1, 0.4, 0.33, S.c(o.feet)); S.blob("back", s * 1.0, 0.95, -0.75, 0.5, 0.85, 0.85, f, 3); const [a0, a1] = b(0.34, 1.0); S.box("front", a0, 0, 0.8, a1, 1.2, 1.33, S.c(o.paws)); S.box("front", a0, 0, 1.33, a1, 0.33, 1.67, S.c(o.paws)); });
+      S.blob("body", 0, 1.65, -0.35, 1.28, 1.22, 1.55, coat, 2.8); S.blob("body", 0, 1.6, 0.75, 1.05, 1.0, 0.85, coat, 3); S.blob("body", 0, 1.4, -1.95, 0.5, 0.5, 0.45, w, 2.6);
+      S.at("head", 0, 2.6, 0.7); S.blob("head", 0, 3.05, 1.2, 1.18, 1.0, 1.08, f, 3.6); S.blob("head", 0, 2.6, 2.0, 0.7, 0.45, 0.5, o.blaze ? S.c(o.blaze) : S.c(o.fur, 1.06), 3.4); if (o.blaze) S.face("head", -0.34, 3.0, 0.34, 4.0, S.c(o.blaze)); S.face("head", -0.34, 2.67, 0.34, 2.99, S.c("#f08ea6"));
+      S.at("ears", 0, 4.0, 0.85); S.two((s, b) => { const [x0, x1] = b(0.34, 1.0); S.box("ears", x0, 3.7, 0.67, x1, 6.0, 1.0, f); S.box("ears", s > 0 ? 0.34 : -0.67, 6.0, 0.67, s > 0 ? 0.67 : -0.34, 6.33, 1.0, f); S.face("ears", s > 0 ? 0.34 : -0.67, 4.33, s > 0 ? 0.67 : -0.34, 5.67, pink); });
+      S.eyes(1, 3.0, 2.0, "#1e1f24", f, { front: true });
+    };
+    return {
+      ...PETS,
+      "sheep-a": (S) => sheep(S, { wool: "#f5f1e6", light: "#fffaf0", face: "#363840", hoof: "#1e1f24", nose: "#4c4e59", w: 1.95, low: 2.0, ear: 4.35 }),
+      "sheep-b": (S) => sheep(S, { wool: "#fbf6eb", light: "#fffdf8", face: "#3a3634", hoof: "#242120", nose: "#524c49", w: 2.1, low: 1.95, ear: 4.3, droop: 0.25 }),
+      "goat-c": (S) => {
+        const w = S.c("#ede8de"), lo = S.c("#e0d6c6"), d = S.c("#423a35"), k0 = S.c("#241e1a"), horn = S.c("#756a5e"), coat = (x, y, z, i, j, k) => (z > 0.55 + ((j & 1) ? 0.34 : 0) ? d : y > 4.2 && Math.abs(x) < 0.4 ? d : y < 2.7 ? lo : w);
+        S.legs(0.95, [-1.7, 1.65], 1.75, 0.34, d, k0, { up: 0.5 }); S.P.leg0 && ["leg0", "leg2"].forEach((n) => S.paint(n, (x, y) => (y > 1.45 ? w : null))); S.blob("body", 0, 3.35, 0, 1.36, 1.25, 2.4, coat, 4); S.blob("body", 0, 2.1, -0.4, 0.9, 0.4, 1.5, lo, 4, (x, y, z, i, j, k) => ((i + k) & 1) === 0 || y > 2.0);   // its shaggy belly
+        S.at("head", 0, 4.1, 1.5); S.chain("head", [0, 4.0, 1.5], [0, 5.5, 2.1], [0.95, 0.9, 0.95], [0.75, 0.8, 0.8], d, 4); S.blob("head", 0, 6.2, 2.45, 1.02, 1.0, 1.12, (x, y, z) => (Math.abs(x) < 0.34 ? d : w), 4.4); S.blob("head", 0, 5.7, 3.7, 0.7, 0.62, 0.75, lo, 4.2); S.face("head", -0.67, 5.0, 0.67, 5.33, S.c("#e0d6c6", 0.82)); S.two((s) => S.face("head", s > 0 ? 0.33 : -0.67, 5.67, s > 0 ? 0.67 : -0.33, 6, d));
+        S.box("head", -0.34, 4.67, 3.33, 0.34, 5.1, 3.99, k0); S.box("head", -0.34, 4.0, 3.33, 0.34, 4.67, 3.67, k0); S.box("head", -0.99, 4.67, 1.0, 0.99, 5.0, 2.67, S.c("#8a4a2a")); S.box("head", -0.34, 4.0, 2.67, 0.34, 4.67, 3.33, S.c("#d4a634")); S.box("head", -0.34, 4.0, 2.67, 0.34, 4.33, 3.33, S.c("#a87e20"));
+        S.two((s, b) => { [[7.0, 2.33, 0], [7.33, 2.0, 0], [7.67, 2.0, 1], [8.0, 1.67, 0], [8.33, 1.33, 1], [8.67, 1.0, 0]].forEach(([y, z, ring], n) => { const [x0, x1] = b(n > 3 ? 0.67 : 0.34, n > 3 ? 1.33 : 1.0); S.box("head", x0, y, z, x1, y + 0.33, z + (n > 4 ? 0.33 : 0.67), ring ? S.c("#756a5e", 0.78) : horn); }); const n = s > 0 ? "ear1" : "ear0"; S.at(n, s * 0.95, 6.6, 1.9); S.blob(n, s * 1.5, 6.5, 1.9, 0.62, 0.3, 0.36, d, 3.4); S.blob(n, s * 1.5, 6.5, 2.15, 0.36, 0.17, 0.2, S.c("#c08a80"), 4); });
+        S.eyes(1, 6.0, 3.33, "#231e1b", w); S.at("tail", 0, 4.3, -2.2); S.box("tail", -0.34, 4.2, -2.67, 0.34, 5.33, -2.2, d); S.box("tail", -0.34, 4.67, -3.0, 0.34, 5.0, -2.67, w);
+      },
+      "pig-a": (S) => {
+        const p = S.c("#f6adc0"), hi = S.c("#f8b8c8"), d = S.c("#eb7f99"), lo = S.c("#f29fb2"), nose = S.c("#9c3e55");
+        S.legs(1.1, [-1.5, 1.4], 1.25, 0.38, lo, S.c("#6e4c44"), { up: 0.42, thigh: p }); S.blob("body", 0, 2.8, -0.1, 1.85, 1.5, 2.7, (x, y, z) => (y < 1.67 ? lo : y > 4.0 ? hi : p), 3); S.blob("body", 0, 2.7, -1.5, 1.95, 1.45, 1.2, (x, y) => (y < 1.67 ? lo : y > 3.99 ? hi : p), 3);   // round hams
+        S.at("head", 0, 3.0, 1.7); S.blob("head", 0, 3.05, 2.3, 1.5, 1.4, 1.35, hi, 3.6); S.two((s) => S.blob("head", s * 1.0, 2.45, 2.75, 0.6, 0.6, 0.75, hi, 3)); S.blob("head", 0, 2.75, 3.75, 0.95, 0.7, 0.62, d, 4.4); S.two((s) => S.face("head", s > 0 ? 0.33 : -0.67, 2.67, s > 0 ? 0.67 : -0.33, 3.33, nose)); 
+        S.two((s, b) => { const n = s > 0 ? "ear1" : "ear0"; S.at(n, s * 1.0, 4.25, 2.0); for (const [y, a, c, z] of [[4.0, 0.67, 1.67, 1.67], [4.33, 0.67, 1.67, 1.67], [4.33, 0.67, 1.67, 2.0], [4.67, 1.0, 1.67, 2.0], [4.67, 1.0, 1.67, 2.33], [4.33, 1.0, 1.67, 2.33], [4.33, 1.0, 1.67, 2.67]]) { const [x0, x1] = b(a, c); S.box(n, x0, y, z, x1, y + 0.33, z + 0.34, d); } });
+        S.eyes(1.33, 3.33, 3.67, "#231f20", hi, { front: true }); S.at("tail", 0, 3.4, -2.6); for (const [x, y, z] of [[0, 3.33, -3.0], [0.33, 3.33, -3.0], [0.33, 3.67, -3.33], [0.33, 4.0, -3.33], [0, 4.0, -3.33], [-0.33, 4.0, -3.0], [-0.33, 4.33, -3.0]]) S.box("tail", x - 0.01, y, z, x + 0.3, y + 0.3, z + 0.3, d);
+      },
+      "cow-b": (S) => {
+        const f = S.c("#d88a4a"), hi = S.c("#d88a4a", 1.08), lo = S.c("#c47536"), w = S.c("#fbf7ee"), muz = S.c("#f3d5bd"), horn = S.c("#f0e5d1"), ear = S.c("#8c5024"), dark = S.c("#4a2c16");
+        const patch = (y, z) => (y - 5.1) ** 2 / 1.5 + (z - 0.1) ** 2 / 1.9 < 1 || (y - 4.2) ** 2 / 0.7 + (z + 2.4) ** 2 / 0.6 < 1, coat = (x, y, z) => (patch(y, z) && Math.abs(x) > 0.3 ? w : y < 3.0 ? lo : y > 5.95 ? hi : f);
+        S.legs(1.45, [-2.5, 2.2], 2.6, 0.45, f, S.c("#3a271a"), { up: 0.6 }); S.blob("body", 0, 4.45, 0, 2.15, 1.9, 3.65, coat, 4); S.blob("body", 0, 4.6, 2.2, 2.2, 1.75, 1.3, coat, 3.4); S.blob("body", 0, 5.7, -2.6, 1.6, 0.75, 0.9, coat, 3.4); S.blob("body", 0, 3.0, 2.9, 0.65, 0.85, 0.8, lo, 3);   // shoulders, hips, brisket
+        S.at("head", 0, 5.0, 2.6); S.chain("head", [0, 4.8, 2.6], [0, 5.7, 3.8], [1.4, 1.45, 1.1], [1.2, 1.2, 1.0], lo, 3.6); S.blob("head", 0, 6.15, 4.55, 1.5, 1.45, 1.35, (x, y, z) => (z > 5.3 && Math.abs(x) < 0.4 && y > 6 ? w : f), 4.2); S.blob("head", 0, 5.35, 6.05, 1.2, 0.85, 0.9, muz, 3.8); S.face("head", -0.99, 4.67, 0.99, 5.0, S.c("#f3d5bd", 0.76)); S.two((s) => S.face("head", s > 0 ? 0.33 : -0.99, 5.34, s > 0 ? 0.99 : -0.33, 5.67, S.c("#f3d5bd", 0.55)));
+        S.blob("head", 0, 7.6, 4.5, 0.85, 0.42, 0.8, lo, 3); S.box("head", -1.33, 3.99, 3.33, 1.33, 4.33, 4.0, dark); S.box("head", -0.34, 3.33, 3.67, 0.34, 3.99, 4.33, S.c("#e3b341")); S.box("head", -0.34, 3.33, 3.67, 0.34, 3.66, 4.33, S.c("#e3b341", 0.8));
+        S.two((s, b) => { for (const [a, c, y, col] of [[1.0, 1.67, 7.33, horn], [1.33, 2.0, 7.67, horn], [1.67, 2.0, 8.0, horn], [1.67, 2.0, 8.33, dark]]) { const [x0, x1] = b(a, c); S.box("head", x0, y, 4.0, x1, y + 0.33, 4.0 + (y < 8 ? 0.67 : 0.34), col); } const n = s > 0 ? "ear1" : "ear0"; S.at(n, s * 1.4, 6.75, 3.9); S.blob(n, s * 2.1, 6.6, 3.9, 0.75, 0.4, 0.36, ear, 3.2); S.blob(n, s * 2.1, 6.55, 4.2, 0.45, 0.2, 0.2, S.c("#d8a090"), 4); });
+        S.eyes(1.33, 6.33, 5.67, "#241911", f); S.at("tail", 0, 5.7, -3.5); S.box("tail", -0.17, 3.0, -4.0, 0.17, 5.9, -3.67, f); S.blob("tail", 0, 2.75, -3.85, 0.4, 0.65, 0.4, dark, 3.4);
+      },
+      "duck-c": (S) => duck(S, { body: "#9c948c", breast: "#753f28", ring: "#f7f4ec", head: "#1f6e3f", crown: "#267d49", bill: "#f0c22e", tail: "#2f2f35", foot: "#e87e22", wing: "#857d76", bar: "#3d62a8" }),
+      "duck-b": (S) => duck(S, { body: "#fff29c", head: "#fff29c", bill: "#f07e22", tail: "#f2dc72", foot: "#e87820", wing: "#f2dc72" }),
+      "goose-b": (S) => {
+        const b = S.c("#f6f3ec"), hi = S.c("#fffdf8"), lo = S.c("#e3ded1"), F = S.c("#ee8a22");
+        S.two((s) => { const n = s < 0 ? "leg0" : "leg1"; S.at(n, s * 0.75, 1.5, -0.1); S.web(n, s, 1.6, F); });
+        S.blob("body", 0, 2.4, 0, 1.55, 1.15, 2.4, (x, y, z, i, j, k) => (y < 1.7 ? lo : ((k + (j & 1) * 2) % 4 + 4) % 4 === 0 ? lo : b), 3); S.blob("body", 0, 2.75, 1.6, 1.3, 1.1, 1.05, hi, 3); S.blob("body", 0, 3.05, -2.4, 0.85, 0.5, 0.85, (x, y, z) => (z < -2.7 ? hi : lo), 3);
+        S.at("head", 0, 3.3, 2.0); S.chain("head", [0, 3.2, 1.9], [0, 5.3, 2.5], [0.82, 0.7, 0.8], [0.6, 0.6, 0.6], b, 3.6, 7); S.blob("head", 0, 6.0, 2.9, 0.86, 0.75, 1.0, b, 3.6); S.box("head", -0.34, 6.0, 3.67, 0.34, 6.33, 4.67, S.c("#f39a1f")); S.box("head", -0.67, 5.67, 3.67, 0.67, 6.0, 4.99, S.c("#f39a1f")); S.box("head", -0.34, 5.34, 3.67, 0.34, 5.67, 4.67, S.c("#e8801a")); S.box("head", -0.34, 6.33, 3.33, 0.34, 6.67, 4.0, S.c("#e8801a"));
+        S.eyes(0.67, 6.0, 3.67, "#16161a", b, { white: "#ffffff" }); S.two((s) => { const n = s > 0 ? "wing1" : "wing0"; S.at(n, s * 1.4, 3.2, -0.2); S.blob(n, s * 1.7, 2.45, -0.3, 0.36, 0.85, 1.85, (x, y, z) => (y < 1.95 ? hi : y < 2.35 ? lo : b), 3); S.box(n, s > 0 ? 1.34 : -1.67, 2.33, -2.6, s > 0 ? 1.67 : -1.34, 2.67, -1.9, lo); });
+      },
+      "chicken-b": (S) => {
+        const b = S.c("#c87138"), lo = S.c("#a85624"), hi = S.c("#d47e42"), F = S.c("#df9822"), red = S.c("#cf2924"), t = S.c("#2c4c3b");
+        S.two((s) => { const n = s < 0 ? "leg0" : "leg1"; S.at(n, s * 0.67, 1.9, 0.1); S.web(n, s, 2.0, F, true); });
+        S.blob("body", 0, 2.75, -0.05, 1.42, 1.22, 1.8, (x, y, z, i, j, k) => (((k + (j & 1) * 2) % 4 + 4) % 4 === 0 ? lo : b), 2.8); S.blob("body", 0, 3.7, -1.5, 0.6, 0.9, 0.7, lo, 3); for (const [y, z] of [[3.67, -2.33], [4.0, -2.67], [4.33, -2.67], [4.67, -2.33], [4.67, -2.0]]) S.box("body", -0.34, y - 0.34, z, 0.34, y + 0.33, z + 0.67, y > 4.4 ? S.c("#3c6450") : t);
+        S.at("head", 0, 3.5, 0.8); S.blob("head", 0, 3.6, 0.95, 1.0, 0.95, 0.95, (x, y, z, i, j) => ((i + j) & 1 ? hi : S.c("#e09a58")), 3); S.blob("head", 0, 4.65, 1.05, 0.86, 0.75, 0.9, hi, 3.6); for (const [z, h] of [[0.33, 1], [0.67, 2], [1.0, 1], [1.33, 2], [1.67, 1]]) S.box("head", -0.17, 5.33, z, 0.17, 5.33 + h * 0.33, z + 0.33, red); S.box("head", -0.34, 4.33, 2.0, 0.34, 4.67, 2.67, S.c("#f5be32")); S.box("head", -0.34, 3.67, 1.67, 0.34, 4.33, 2.33, red);
+        S.eyes(0.67, 4.67, 2.0, "#1e1f24", hi, { h: 1 }); S.two((s) => { const n = s > 0 ? "wing1" : "wing0"; S.at(n, s * 1.3, 3.4, 0); S.blob(n, s * 1.6, 2.75, -0.15, 0.36, 0.75, 1.25, (x, y, z, i, j, k) => (y < 2.4 ? S.c("#a85624", 0.82) : (k & 1) && y < 2.8 ? S.c("#a85624", 0.9) : lo), 3); });
+      },
+      "rabbit-a": (S) => rabbit(S, { fur: "#dcd5c8", feet: "#c4bbb0", paws: "#c4bbb0" }),
+      "rabbit-c": (S) => rabbit(S, { fur: "#34353c", feet: "#34353c", paws: "#f7f5f0", band: "#f7f5f0", blaze: "#f7f5f0" }),
+    };
+  })();
+  /** All its blocks in one piece, for the Drawings checklist (tools/lesson3d-props.mjs). */
+  const animalVox = (id) => { const S = sculptor(), m = new Map(); SCULPT[id](S); for (const p of Object.values(S.P)) for (const [k, v] of p.m) m.set(k, v); return { m }; };
+  /** One of them, in the shape animal() gives. Its skins are kept, so a flock shares them. */
+  function sculpted(THREE, id, { size = 1, recolor } = {}) {
+    const V = root.LessonCore.voxels, group = new THREE.Group(), body = new THREE.Group(), parts = {}, pts = [], u = ANIMALS[id].unit * size, key = "beast " + id + JSON.stringify(recolor || "");
+    const S = V.again(key, () => { const S = sculptor((c) => recolor?.[c] || c); SCULPT[id](S); for (const p of Object.values(S.P)) { const L = V.fineLayer(1); for (const [i, j, k, c] of p.m.values()) L.set(i, j, k, c); p.mesh = L.mesh(THREE, { under: true }); p.pts = supports([...p.m.values()].map(([i, j, k]) => [i, j, k])); p.low = Math.min(...[...p.m.values()].map((v) => v[1])) / SQ; } return S; });
+    group.add(body); body.scale.setScalar(u); group.userData.animal = id;
+    let e = 0; for (const [n, p] of Object.entries(S.P)) { e++; const m = p.mesh.clone(), g = (parts[n] = new THREE.Group()), on = /^ear/.test(n) ? S.P.head.at : [0, 0, 0]; m.scale.setScalar(1 / SQ); m.position.set(-p.at[0] + e * 0.011, -p.at[1] + (/^leg/.test(n) ? 0 : e * 0.009), -p.at[2] + e * 0.013);   // a hair out of line, so two parts never share a plane and flicker
+       g.position.set(p.at[0] - on[0], p.at[1] - on[1], p.at[2] - on[2]); g.add(m); g.userData.y = g.position.y; pts.push([m, p.pts, /^(head|ear)/.test(n) ? "head" : /^leg/.test(n) ? "leg" : "body"]); }
+    for (const [n, g] of Object.entries(parts)) (/^ear/.test(n) ? parts.head : body).add(g);
+    const shut = (S.lids || []).map(([x, y, z, w, h, d, c]) => { const m = new THREE.Mesh(V.again("lid " + [w, h, d], () => new THREE.BoxGeometry(w, h, d)), V.again("lid " + c, () => new THREE.MeshLambertMaterial({ color: c }))); const q = (Object.keys(S.P).indexOf("head") + 1); m.position.set(x + q * 0.011, y + q * 0.009, z + q * 0.013); m.visible = false; parts.head.add(m); return m; });
+    return { group, body, parts, pts, lids: shut, H: [S.P.head.at[1], S.P.head.at[2]], belly: S.P.body.low, walk(phase, k = 1) { const w = Math.sin(phase); stepLegs(parts, w * 0.5 * k); body.position.y = Math.abs(w) * 0.012 * k; } };
+  }
+  /** The corners of a voxel shape that can ever be its lowest point as it nods and tips. */
+  function supports(list) { const out = new Map(); for (let a = 0; a < 20; a++) for (const s of [-1, 1]) { const y = Math.cos((a / 20) * 6.2832), z = Math.sin((a / 20) * 6.2832); let best = -1e9, at = null; for (const [i, j, k] of list) { const q = (j + (y > 0 ? 1 : 0)) * y + (k + (z > 0 ? 1 : 0)) * z + (i + (s > 0 ? 1 : 0)) * s * 0.12; if (q > best) { best = q; at = [i + (s > 0 ? 1 : 0), j + (y > 0 ? 1 : 0), k + (z > 0 ? 1 : 0)]; } } if (at) out.set(at.join(), at); } return [...out.values()]; }
+
   /** One of the games' animals (ANIMALS), standing at its group's origin and facing +z: { group, body, parts, walk(phase, k) }.
    *  walk: its four legs swing cross-wise, k 0 (standing) to 1 (walking). For a prop that is an animal. */
   const stepLegs = (P, a) => { for (let i = 0; i < 4; i++) if (P["leg" + i]) P["leg" + i].rotation.x = i === 0 || i === 3 ? a : -a; };   // like a real walk
-  function animal(THREE, id, { size = 1, mats = {} } = {}) {
+  function animal(THREE, id, { size = 1, mats = {}, recolor } = {}) {
+    if (SCULPT[id]) return sculpted(THREE, id, { size, recolor });
     const a = ANIMALS[id], group = new THREE.Group(), body = new THREE.Group(), parts = {}, unitBox = new THREE.BoxGeometry(1, 1, 1);
     const mat = (col, glow) => mats[col + glow] ??= new THREE.MeshLambertMaterial(glow ? { color: col, emissive: col, emissiveIntensity: 0.6 } : { color: col });
-    group.add(body); body.scale.setScalar(a.unit * size);
+    group.add(body); body.scale.setScalar(a.unit * size); group.userData.animal = id;
     // a rabbit's boxes name no parts: its back feet, front paws and ears are found by where they are
     const RABBIT = { back: [0, 0.7, -0.5], front: [0, 1.0, 1.1], ears: [0, 4.05, 0.85] };
     // a goose, duck or hen: its two shins and feet are found the same way, and step in turn from the hip (his note, Dec 26: "the goose feet should actually move")
@@ -2730,18 +2901,138 @@
     return { group, body, parts, walk(phase, k = 1) { const w = Math.sin(phase); stepLegs(parts, w * 0.5 * k); body.position.y = Math.abs(w) * 0.012 * k; } };
   }
 
+  // ───────── 4d-2. animals that are alive: each kind does what its kind does (his notes, Dec 26 and 28: "idles that cows or dogs would do", "a few idles for each animal") ─────────
+  // beastFree(THREE, scene, id, x, z, face, size, y, recolor, to, { acts, still }): one of the games' animals. `to`: [x, z], the other end of its run or stroll (without it the animal stays in its place).
+  // voxBeast(THREE, "donkey" | "horse" | "llama", parts, opts): one of the voxel animals, cut into a body, a head, ears, legs and a tail. Both give tick(idle, i, f): i sets its own clock apart from the others';
+  // f: { act, D, t } plays one act now, { act: "step", phase, amp } walks on the spot while a kit moves the group. `still: true`: the kit places the group itself (a ridden or harnessed animal).
+  // Every pose is worked out from the clock and set down so its lowest block touches the ground. ACTS: what each kind does, in turn, and for how many seconds.
+  const ACTS = {
+    dog: [["look", 2.4], ["stretch", 3.4], ["go", 3.2], ["look", 1.2], ["go", 3.0], ["sit", 4], ["lie", 5.5], ["roll", 6.5], ["go", 3.0], ["stretch", 3], ["go", 3.2]], cat: [["sit", 6], ["stretch", 3.6], ["lie", 10], ["look", 2.5]], cow: [["graze", 8], ["go", 7], ["graze", 7], ["look", 2.5], ["go", 7], ["lie", 12], ["look", 2]],
+    ox: [["lie", 15], ["look", 2.6], ["shake", 1.8], ["graze", 7], ["look", 2.2]],
+    donkey: [["look", 2.8], ["nod", 2.6], ["paw", 3], ["graze", 7], ["shake", 1.7], ["call", 2.8], ["look", 2.4], ["lie", 11]],
+    horse: [["look", 2.6], ["paw", 3.2], ["graze", 8], ["shake", 1.8], ["nod", 2.6], ["graze", 6], ["call", 2.4]],
+    llama: [["graze", 6], ["look", 3], ["shake", 1.6], ["nod", 2.4], ["graze", 5], ["lie", 11], ["look", 2.4]],
+    sheep: [["graze", 7], ["go", 4.4], ["look", 2.2], ["graze", 5], ["shake", 1.6], ["go", 4.4], ["lie", 9], ["hop", 2.4]],
+    goat: [["look", 2], ["graze", 5.5], ["hop", 2.6], ["go", 4], ["stretch", 3], ["shake", 1.5], ["graze", 5], ["go", 4], ["lie", 8]],
+    pig: [["root", 6.5], ["go", 4.6], ["look", 2], ["root", 5], ["roll", 6.5], ["shake", 1.5], ["go", 4.6], ["lie", 9]],
+    hen: [["peck", 4], ["go", 3], ["scratch", 3.4], ["peck", 3.4], ["look", 1.5], ["flap", 1.8], ["go", 3], ["preen", 3.2], ["nest", 7]],
+    duck: [["look", 1.8], ["preen", 3.6], ["go", 3.4], ["flap", 2], ["peck", 3.6], ["shake", 1.5], ["go", 3.4], ["nest", 8]],
+    rabbit: [["sniff", 4], ["situp", 3.6], ["go", 3], ["sniff", 3], ["wash", 4.4], ["go", 3], ["nest", 7]],
+    other: [["graze", 6], ["go", 4.5], ["look", 2], ["graze", 5], ["go", 4.5], ["lie", 8]],
+  };
+  // where each head turns, in the animal's own boxes: [lowest box that belongs to it, pivot height, pivot depth, how far forward it starts]; EARS: how far out and how high its ears sit
+  const HEADS = { "dog-b": [4.2, 3.9, 1.5], "cow-b": [4.5, 5.0, 2.6], "cat-a": [2.9, 2.9, 1.1], "cat-b": [2.9, 2.9, 1.1], "sheep-a": [3.1, 3.4, 1.4], "sheep-b": [3.1, 3.4, 1.4], "goat-c": [4.1, 4.1, 1.5], "pig-a": [2.7, 3.0, 1.7], "chicken-b": [3.2, 3.5, 0.8, 0.8], "duck-c": [3.1, 3.2, 1.3], "duck-b": [3.1, 3.2, 1.3], "goose-b": [3.4, 3.3, 2.0], "rabbit-a": [2.8, 2.6, 0.7], "rabbit-c": [2.8, 2.6, 0.7] };
+  const EARS = { "cow-b": [1.8, 6.4], "sheep-a": [1.45, 3.7], "sheep-b": [1.25, 3.1], "goat-c": [1.35, 6.3], "pig-a": [1.1, 4.0] };
+  const ON_FEET = new Set(["look", "graze", "root", "nod", "shake", "call", "paw", "hop", "peck", "scratch", "flap", "preen", "sniff", "step", "go"]);
+  const mod1 = (a, n) => ((a % n) + n) % n, soft1 = (k) => { k = Math.max(0, Math.min(1, k)); return k * k * (3 - 2 * k); };
+  /** The clockwork. R: { group, body (scale u), legs, L0, tail, head, H, ears, wings, back, ear2, lids, kind, belly, C, s (blocks in one box of the games' animals), meshes: [mesh, middle, half size] }. */
+  function alive(THREE, R, { x = 0, y = 0, z = 0, face = 0, to = null, acts: own, still = false } = {}) {
+    const { kind, legs, L0, H, s, u, body, head, ears = [], wings = [], lids = [], C } = R, two = kind === "hen" || kind === "duck", four = legs.length === 4, dog = kind === "dog", cowish = kind === "cow" || kind === "ox", old = /^(dog|cat|cow)$/.test(kind), turn = new THREE.Group(); R.group.userData.beast = kind; R.group.add(turn); turn.add(body); body.position.y = -C * u; turn.position.y = C * u;
+    const tuck = four && !two ? Math.max(0, R.belly + 0.36 * s * (cowish ? 1.3 : 1) - L0[0]) : 0, near = (a, b) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a)), list = (own || ACTS[kind] || ACTS.other).filter(([n]) => to || n !== "go"), T = list.reduce((q, a) => q + a[1], 0), out = to ? Math.atan2(to[0] - x, to[1] - z) : 0, away = Math.sin(face) * Math.sin(out) >= 0 ? face : -face, bent = R.voxel ? 1 : 0;
+    const all = (v) => legs.map(() => v), feet = R.box;
+    return (idle, i = 0, f) => {
+      let t = mod1(idle + i * 7.3 + 1, T), n = 0, there = 0; while (t > list[n][1]) { t -= list[n][1]; if (list[n][0] === "go") there = 1 - there; n++; } let [act, D] = list[n]; if (f) { act = f.act; D = f.D ?? 1e6; t = f.t ?? 1e3; there = f.there ?? 0; }
+      const e = smooth(Math.min(t / 0.8, (D - t) / 0.8)), P = { px: there, yaw: f?.yaw ?? (there ? away : face), pitch: 0, roll: 0, up: 0, hx: 0, hy: Math.sin(idle * 0.8 + i * 1.9) * 0.22, hz: 0, hd: 0, hf: 0, tk: 0, tail: Math.sin(idle * 9 + i) * 0.4, legs: [0, 0, 0, 0], sink: 0, wing: 0, back: 0, paws: 0, flop: 0, ear: 0 };
+      if (act === "look") { P.hy = Math.sin((t / D) * 6.28) * 0.55 * e; P.hz = dog || kind === "goat" || two ? Math.sin((t / D) * 6.28 + 1) * 0.2 * e : 0; }
+      if (act === "stretch") { const q = e * (0.94 + Math.sin(t * 5) * 0.06); P.pitch = 0.42 * q; P.legs = [-0.42 * q, -1.15 * q, -0.42 * q, -1.15 * q]; P.hx = -0.62 * q; }
+      if (act === "sit") { P.pitch = -0.6 * e; P.legs = [-0.95 * e, 0.6 * e, -0.95 * e, 0.6 * e]; P.hx = 0.5 * e; P.hz = Math.sin(t * 1.5) * 0.16 * e; }
+      if (act === "lie") { const nap = smooth((t - 1.6) / 1.2) * smooth((D - 1.6 - t) / 0.8); P.tk = e; P.legs = legs.map((_, k) => (kind === "llama" && k & 1 ? 1.5708 : -1.5708) * e); if (cowish || bent) { P.hx = 0.1 * e + Math.sin(t * 5) * 0.035 * e; } else { P.hd = -1.15 * nap * (kind === "sheep" ? 0.45 : kind === "pig" ? 0.3 : 1); P.hf = 0.35 * nap; P.hy *= 1 - nap; } P.tail *= 1 - nap * 0.8; }
+      if (act === "roll") { const r = smooth((t - 0.8) / 1.0), b = smooth((t - D + 1.9) / 1.0), on = r * (1 - b); P.tk = e * (1 - on); P.roll = (i % 2 ? -1 : 1) * (Math.PI * (r + b) + Math.sin(t * 7) * 0.2 * on); P.legs = legs.map((_, k) => -1.5708 * e * (1 - on) + on * ((k & 1 ? 0.5 : -0.4) + Math.sin(t * 8 + k * 1.7) * 0.4)); P.hx = (kind === "pig" ? 0.9 : 1.6) * on; P.hy *= 1 - e; }
+      if (act === "graze") { const g = e; if (bent) { P.hx = (R.reach + Math.sin(t * 3.4) * 0.05) * g; P.hd = -(R.dip || 0) * g; } else { const q = { sheep: [0.42, 1.5, 0.35], goat: [1.35, 1.5, 0.5] }[kind] || [0.95, 1.25, 0.5]; P.hx = (q[0] + Math.sin(t * 3.4) * 0.05) * g; P.hd = -q[1] * g; P.hf = q[2] * g; } P.hy = Math.sin(t * 0.9) * 0.16 * g; }
+      if (act === "root") { P.hx = (0.4 + Math.sin(t * 6) * 0.09) * e; P.hd = -0.75 * e; P.hf = (0.15 + Math.sin(t * 6) * 0.12) * e; P.hy = Math.sin(t * 1.3) * 0.3 * e; }
+      if (act === "nod") { P.hx = (0.12 + Math.sin(t * 4.6) * 0.16) * e; P.hy *= 0.4; }
+      if (act === "shake") { const q = smooth(t / 0.25) * smooth((D - t) / 0.5), r = Math.sin(t * 21); P.hz = r * 0.26 * q; P.hy = Math.sin(t * 21 + 1) * 0.16 * q; P.ear = r * 0.5 * q; if (!R.rider && !cowish) P.roll = Math.sin(t * 21 - 0.8) * 0.055 * q; P.wing = two ? Math.abs(r) * 0.22 * q : 0; }
+      if (act === "call") { P.hx = ((bent ? -0.2 : -0.34) + Math.sin(t * 7) * 0.05) * e; P.hy *= 0.3; P.flop = -0.45 * e; }
+      if (act === "paw") { const k = i & 1 ? 3 : 1; P.legs[k] = e * (-0.3 + Math.sin(t * 5.2) * 0.42); P.hx = 0.14 * e; }
+      if (act === "hop") { const q = Math.abs(Math.sin(t * 5.2)), a = Math.sin(t * 5.2) > 0 ? 1 : -1; P.up = q * 0.9 * e; P.pitch = Math.cos(t * 10.4) * 0.12 * e; P.legs = [0.45 * q * e, -0.45 * q * e, 0.45 * q * e, -0.45 * q * e]; P.yaw += Math.sin(t * 2.6) * 0.3 * e * (still ? 0 : 1); P.hz = a * 0.08 * q * e; P.hy = 0; }
+      if (act === "peck") { const p = Math.max(0, Math.sin(t * 4.2)) ** 2 * e; P.pitch = (kind === "duck" ? 0.5 : 0.62) * p; P.legs = all(-P.pitch); P.hx = 0.95 * p; }
+      if (act === "scratch") { const k = Math.sin(t * 1.9) > 0 ? 0 : 1; P.pitch = 0.2 * e; P.legs = all(-0.2 * e); P.legs[k] = (-0.2 + Math.max(0, Math.sin(t * 11)) * 0.95) * e; P.hx = 0.35 * e; P.hy *= 0.3; }
+      if (act === "flap") { const q = smooth(t / 0.3) * smooth((D - t) / 0.4); P.wing = (0.75 + Math.sin(t * 24) * 0.55) * q; P.pitch = -0.24 * q; P.legs = all(0.24 * q); P.hx = 0.1 * q; }
+      if (act === "preen") { const d = i & 1 ? -1 : 1; P.hy = d * 1.75 * e; P.hx = (0.42 + Math.sin(t * 9) * 0.1) * e; P.wing = 0.16 * e; }
+      if (act === "nest") { P.sink = e; P.hx = kind === "rabbit" ? 0.08 * e : 0; P.flop = -0.75 * e; P.hy *= 1 - 0.6 * e; }
+      if (act === "sniff") { P.hx = (0.1 + Math.sin(t * 13) * 0.05) * e; P.ear = Math.sin(t * 1.7) * 0.12 * e; }
+      if (act === "situp" || act === "wash") { P.pitch = -0.62 * e; P.back = 0.62 * e; P.paws = 0.5 * e; P.hx = 0.45 * e; if (act === "wash") { P.hx = (0.72 + Math.sin(t * 9) * 0.14) * e; P.paws = (-1.35 + Math.sin(t * 9) * 0.3) * e; P.hy = Math.sin(t * 1.4) * 0.35 * e; } else P.hy = Math.sin((t / D) * 6.28) * 0.6 * e; }
+      if (act === "step") { const a = f.amp ?? 0.42, k = f.k ?? 1; P.legs = (four ? [1, -1, -1, 1] : [1, -1]).map((q) => q * Math.sin(f.phase) * a * k); P.hx = Math.sin(f.phase * 2) * 0.035 * k; P.hy *= 1 - k * 0.7; }
+      if (act === "go") { const w = 0.7, q = smooth((t - w * 0.7) / (D - w * 1.4)), h = there ? out + Math.PI : out, y0 = there ? away : face, y1 = f ? f.yaw : there ? face : away, a = near(y0, h), b = near(a, y1), m = smooth((t - w * 0.4) / 0.5) * smooth((D - w * 0.4 - t) / 0.5); P.px = there ? 1 - q : q; P.yaw = y0 + (a - y0) * smooth(t / w) + (b - a) * smooth((t - D + w) / w);
+        if (dog) { const g = t * 13; P.up = Math.abs(Math.sin(g / 2)) * 1.3 * m; P.pitch = Math.sin(g) * 0.14 * m; P.legs = [Math.sin(g) * 0.8 * m, -Math.sin(g) * 0.8 * m, Math.sin(g + 0.5) * 0.8 * m, -Math.sin(g + 0.5) * 0.8 * m]; P.hy = 0; }
+        else if (kind === "rabbit") { const g = Math.sin(t * 9); P.up = Math.max(0, g) * 2.6 * m; P.pitch = -Math.cos(t * 9) * 0.22 * m; P.back = Math.max(0, g) * 0.8 * m; P.paws = Math.max(0, g) * 0.5 * m; P.flop = -Math.max(0, g) * 0.45 * m; P.hy = 0; }
+        else { const g = t * (cowish ? 5 : 9); P.legs = (four ? [1, -1, -1, 1] : [1, -1]).map((q) => q * Math.sin(g) * 0.42 * m); P.hx = Math.sin(g) * 0.05 * m; P.hy = 0; if (two) P.roll = Math.sin(g) * 0.07 * m; } }
+      if (!still) { R.group.position.set(x + (to ? (to[0] - x) * P.px : 0), y, z + (to ? (to[1] - z) * P.px : 0)); R.group.rotation.y = P.yaw; }
+      turn.rotation.set(P.pitch, 0, P.roll); turn.position.y = C * u; legs.forEach((l, k) => { l.rotation.x = P.legs[k] || 0; l.position.y = L0[k] + tuck * P.tk; l.scale.y = 1 - 0.85 * P.sink - (kind === "llama" ? 0.48 * P.tk : 0); });
+      if (R.tail) { const q = dog ? P.tail : kind === "pig" ? Math.sin(idle * 7 + i) * 0.3 * (mod1(idle + i, 5) < 2.4 ? 1 : 0.2) : Math.sin(idle * 2.2 + i) * 0.35; R.tail.rotation.set(bent ? (R.tailUp || 0) + P.tk * 1.2 : 0, 0, act === "roll" && kind === "pig" ? 0 : q); }
+      if (R.back) { R.back.rotation.x = P.back; R.back.scale.y = 1 - 0.5 * P.sink; } if (R.front) { R.front.rotation.x = P.paws; R.front.scale.y = 1 - 0.8 * P.sink; } if (R.lop) R.lop.rotation.x = P.flop + (mod1(idle + i * 2.3, 4.7) < 0.4 ? Math.sin(idle * 25) * 0.12 : 0);
+      if (!old || kind === "cow") ears.forEach((g, k) => { const a = mod1(idle + i * 1.7, k ? 4.3 : 3.1), flick = a < 0.45 ? Math.sin((a / 0.45) * 9.42) * 0.38 : 0; g.rotation.set(P.flop + Math.sin(idle * 0.6 + k * 2 + i) * 0.1 * bent, 0, (k ? -1 : 1) * flick + P.ear); });
+      wings.forEach((g, k) => { g.rotation.z = (k ? 1 : -1) * P.wing * 1.6; }); const shut = mod1(idle + i * 1.3, 3.9) < 0.14 || (act === "lie" && P.hf > 0.2) /* a blink, or a nap */; for (const m of lids) m.visible = shut;
+      if (head) { head.rotation.set(P.hx, P.hy, P.hz); head.position.set(0, H[0] + P.hd * (bent ? 1 : s), H[1] + P.hf * s); }
+      // set it down on its feet (his note, Dec 28: "many animals rise up off the ground when doing eat animation"): a head that goes down stops at the grass, it never pushes the animal up.
+      // Lying, sitting and rolling, it rests on whatever is lowest.
+      R.group.updateWorldMatrix(true, true); const g = R.group.matrixWorld.elements, k = Math.hypot(g[4], g[5], g[6]) || 1, onFeet = ON_FEET.has(act), over = act === "roll";
+      const low = (which) => { let m = 1e9; for (const [o, pts, w] of feet) if (which(w)) { const q = o.matrixWorld.elements; for (const [a, b, d] of pts) m = Math.min(m, q[13] + q[1] * a + q[5] * b + q[9] * d); } return m; };
+      const base = low((w) => (onFeet && legs.length ? w === "leg" : over || w !== "head")); turn.position.y += (g[13] - base) / k + P.up * u * s;
+      if (head && !over) { const air = act === "graze" ? Math.max(0, Math.sin(t * 3.4)) * 0.16 * s * u * k : 0, isHead = (w) => w === "head", lever = 2.6 * s * u * k; for (let n = 0; n < 4; n++) { const d = base + air - low(isHead) + (P.up < 0.01 ? 0 : -P.up * u * s * k); if (d <= 0.004 * k) break; head.rotation.x -= Math.min(0.5, d / lever); head.updateWorldMatrix(false, true); } }
+    };
+  }
+  const corners = (m, h) => { const out = []; for (const a of [-1, 1]) for (const b of [-1, 1]) for (const d of [-1, 1]) out.push([m[0] + a * h[0], m[1] + b * h[1], m[2] + d * h[2]]); return out; }, isPart = (o, g) => { for (; o; o = o.parent) if (o === g) return true; return false; };
+  function beastFree(THREE, scene, id, x, z, face, size = 1, y = 0, recolor, to, opts = {}) {
+    const c = animal(THREE, id, { size, recolor }), fine = !!c.pts; if (recolor && !fine) c.group.traverse((o) => { if (o.material?.color) { const q = recolor["#" + o.material.color.getHexString()]; if (q) { o.material = o.material.clone(); o.material.color.set(q); } } });
+    const kind = opts.kind || (/^(chicken)/.test(id) ? "hen" : /^(duck|goose)/.test(id) ? "duck" : /^(dog|cat|cow|sheep|goat|pig|rabbit)/.exec(id)?.[1] || "other"), H = fine ? null : HEADS[id], kids = c.body.children.filter((o) => o.isMesh), trunk = kids.slice().sort((a, b) => b.scale.x * b.scale.y * b.scale.z - a.scale.x * a.scale.y * a.scale.z)[0], head = new THREE.Group(), ears = [], wings = [], cow = kind === "cow" || kind === "ox";
+    const into = (o, g, px, py, pz) => { o.position.x -= px; o.position.y -= py; o.position.z -= pz; g.add(o); };
+    if (H) { head.position.set(0, H[1], H[2]); const E = EARS[id]; if (E) for (const q of [-1, 1]) { const g = new THREE.Group(), list = kids.filter((o) => Math.abs(o.position.x - q * E[0]) < 0.06 && o.position.y >= E[1] && o.scale.z < 0.7 && o.scale.z > 0.3 && o.scale.y > 0.4); if (!list.length) continue; const m = list[0], ix = m.position.x - q * m.scale.x / 2, iy = m.position.y; g.position.set(ix, iy - H[1], m.position.z - H[2]); const pz = m.position.z; for (const o of list) { o.userData.ear = true; into(o, g, ix, iy, pz); } head.add(g); ears.push(g); }
+      for (const o of kids) if (o !== trunk && !o.userData.ear && ((o.position.y >= H[0] && o.position.z > (H[3] ?? 1)) || (cow && o.position.z > 3.4))) into(o, head, 0, H[1], H[2]);
+      if (c.parts.ears) into(c.parts.ears, head, 0, H[1], H[2]);
+      if (cow) { const n = new THREE.Mesh(trunk.geometry, trunk.material); n.scale.set(2.5, 2.4, 2.9); n.position.set(0, -0.2, 0.35); n.castShadow = true; head.add(n); }
+      if (kind === "goat" || kind === "sheep") { const m = kids.find((o) => o.parent === head && o.scale.y > 1.8) || trunk, n = new THREE.Mesh(trunk.geometry, m.material); n.scale.set(kind === "goat" ? 1.7 : 1.9, kind === "goat" ? 1.8 : 1.6, 1.5); n.position.set(0, -0.3, -0.35); n.castShadow = true; head.add(n); }   // a neck, so the head stays joined when it goes down
+      if (kind === "hen" || kind === "duck") for (const q of [-1, 1]) { const list = kids.filter((o) => o.parent === c.body && Math.sign(o.position.x) === q && Math.abs(o.position.x) > 1.3 && o.scale.z > 1.5); if (!list.length) continue; const g = new THREE.Group(), top = Math.max(...list.map((o) => o.position.y + o.scale.y / 2)), px = q * (Math.abs(list[0].position.x) - list[0].scale.x / 2), pz = list[0].position.z; g.position.set(px, top, pz); for (const o of list) into(o, g, px, top, pz); c.body.add(g); wings.push(g); }
+      c.body.add(head); }
+    const legs = [0, 1, 2, 3].map((k) => c.parts["leg" + k]).filter(Boolean), box = []; scene.add(c.group); if (fine) box.push(...c.pts); else c.group.traverse((o) => { if (o.isMesh) box.push([o, corners([0, 0, 0], [0.5, 0.5, 0.5]), isPart(o, head) ? "head" : legs.some((l) => isPart(o, l)) ? "leg" : "body"]); });
+    if (fine) { const p = c.parts, R = { group: c.group, body: c.body, u: c.body.scale.x, s: 1, kind, legs, L0: legs.map((l) => l.position.y), tail: p.tail, head: p.head, H: c.H, ears: [p.ear1, p.ear0].filter(Boolean), wings: [p.wing0, p.wing1].filter(Boolean), lids: c.lids, back: p.back, front: p.front, lop: p.ears, belly: c.belly, C: ANIMALS[id].boxes.reduce((m, b) => (b[0] * b[1] * b[2] > m[0] ? [b[0] * b[1] * b[2], b[4] + b[1] / 2] : m), [0, 0])[1], box }, tick = alive(THREE, R, { x, y, z, face, to, acts: opts.acts, still: opts.still }); tick.group = c.group; tick.parts = p; return tick; }
+    const R = { group: c.group, body: c.body, u: c.body.scale.x, s: 1, kind, legs, L0: legs.map((l) => l.position.y), tail: c.parts.tail, head: H ? head : null, H: H && [H[1], H[2]], ears, wings, back: c.parts.back, front: c.parts.front, lop: c.parts.ears, belly: trunk.position.y - trunk.scale.y / 2, C: trunk.position.y, box };
+    const tick = alive(THREE, R, { x, y, z, face, to, acts: opts.acts, still: opts.still }); tick.group = c.group; tick.parts = c.parts; return tick;
+  }
+  // The voxel animals. V: { body, head, legs: [back, front, back, front], tail, ears: [left, right] }, each a Vox with its own turning point at 0, 0, 0 and its middle on x = 0, looking toward +z; `at`: where each turning point is, in voxels.
+  function voxBeast(THREE, kind, V, { D, at, reach = 1.1, dip = 0, tailUp = 0, s = 5, belly = 8, middle = 11, lids = [], rider = false, acts, still = true } = {}) {
+    const group = new THREE.Group(), body = new THREE.Group(), box = [], piece = (v, into, p, what = "body") => { const g = new THREE.Group(), L = fine1(v); if (p) g.position.set(...p); if (L) { g.add(L.mesh); box.push([L.mesh, L.pts, what]); } into.add(g); return g; }, fine1 = (v) => { if (!v?.m.size) return null; const L = root.LessonCore.voxels.fineLayer(1); for (const [x, y, z, c] of v.m.values()) L.set(x, y, z, c); const mesh = L.mesh(THREE, { under: true }); mesh.position.x = -0.5; return { mesh, pts: supports([...v.m.values()]) }; };
+    body.scale.setScalar(D); group.add(body); piece(V.body, body); const head = piece(V.head, body, at.head, "head"), ears = (V.ears || []).map((v, k) => piece(v, head, at.ears[k], "head")), legs = V.legs.map((v, k) => piece(v, body, at.legs[k], "leg")), tail = V.tail ? piece(V.tail, body, at.tail) : null;
+    const shut = lids.map(([x, y, z, w, h, d, c]) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshLambertMaterial({ color: c })); m.position.set(x, y, z); m.visible = false; head.add(m); return m; });
+    const tick = alive(THREE, { group, body, u: D, s, kind, voxel: true, rider, reach, dip, tailUp, legs, L0: legs.map((l) => l.position.y), tail, head, H: [at.head[1], at.head[2]], ears, lids: shut, belly, C: middle, box }, { acts, still }); return { group, tick };
+  }
+
   // ───────── 4d. critters: one or two animals that come by now and then outside (his note, Dec 18) ─────────
   // They are the games' sculpted animals (his rule, Dec 19: use what's on the checklist, never rough new ones; they are
   // drawn bigger than 8x8 and shrunk down), copied in below by tools/lesson-animals.mjs with their moving parts named.
   // animals:begin (made by tools/lesson-animals.mjs from the games' animals; don't edit by hand)
   const ANIMALS = {
-    "cat-a": {"name":"Ginger Tabby","move":"walk","unit":0.085,"boxes":[[0.55,0.98,0.55,-0.68,0.42,-1.45,"#e08a38",0,"leg0"],[0.61,0.42,0.61,-0.68,0,-1.45,"#f7f1e6",0,"leg0"],[0.55,0.98,0.55,-0.68,0.42,1.3,"#e08a38",0,"leg1"],[0.61,0.42,0.61,-0.68,0,1.3,"#f7f1e6",0,"leg1"],[0.55,0.98,0.55,0.68,0.42,-1.45,"#e08a38",0,"leg2"],[0.61,0.42,0.61,0.68,0,-1.45,"#f7f1e6",0,"leg2"],[0.55,0.98,0.55,0.68,0.42,1.3,"#e08a38",0,"leg3"],[0.61,0.42,0.61,0.68,0,1.3,"#f7f1e6",0,"leg3"],[2,1.9,3.9,0,1.4,0,"#e08a38",0,null],[2.1,1.9,2,0,2.65,1.7,"#e08a38",0,null],[1.3,0.95,0.7,0,2.6,2.7,"#f7f1e6",0,null],[0.45,0.35,0.25,0,3.2,3.05,"#e87e92",0,null],[0.6,0.95,0.55,-0.72,4.4,1.5,"#e08a38",0,null],[0.3,0.5,0.2,-0.72,4.45,1.72,"#f0a0b0",0,null],[0.6,0.95,0.55,0.72,4.4,1.5,"#e08a38",0,null],[0.3,0.5,0.2,0.72,4.45,1.72,"#f0a0b0",0,null],[0.55,2.4,0.55,0,2.4,-2.15,"#e08a38",0,"tail"],[0.58,0.75,0.65,0,4.4,-2.45,"#f7f1e6",0,"tail"],[0.44,0.46,0.25,-0.56,3.65,2.7,"#fff08a",1,null],[0.44,0.46,0.25,0.56,3.65,2.7,"#fff08a",1,null]],"parts":{"leg0":[-0.68,1.4,-1.45],"leg1":[-0.68,1.4,1.3],"leg2":[0.68,1.4,-1.45],"leg3":[0.68,1.4,1.3],"tail":[0,2.4,-2.15]}},
-    "cat-b": {"name":"Tuxedo Cat","move":"walk","unit":0.085,"boxes":[[0.55,0.95,0.55,-0.68,0.45,-1.45,"#32353d",0,"leg0"],[0.61,0.45,0.61,-0.68,0,-1.45,"#f4f2ec",0,"leg0"],[0.55,0.95,0.55,-0.68,0.45,1.3,"#32353d",0,"leg1"],[0.61,0.45,0.61,-0.68,0,1.3,"#f4f2ec",0,"leg1"],[0.55,0.95,0.55,0.68,0.45,-1.45,"#32353d",0,"leg2"],[0.61,0.45,0.61,0.68,0,-1.45,"#f4f2ec",0,"leg2"],[0.55,0.95,0.55,0.68,0.45,1.3,"#32353d",0,"leg3"],[0.61,0.45,0.61,0.68,0,1.3,"#f4f2ec",0,"leg3"],[2.05,1.95,3.9,0,1.4,0,"#32353d",0,null],[1.6,1.5,1.1,0,1.55,1.5,"#f8f6f0",0,null],[2.15,1.95,2.05,0,2.7,1.7,"#32353d",0,null],[1.35,0.95,0.55,0,2.7,2.7,"#f8f6f0",0,null],[0.45,0.32,0.22,0,3.28,2.98,"#eb889c",0,null],[0.6,0.95,0.55,-0.72,4.45,1.5,"#32353d",0,null],[0.6,0.95,0.55,0.72,4.45,1.5,"#32353d",0,null],[0.55,2.3,0.55,0,2.5,-2.1,"#32353d",0,"tail"],[0.6,0.7,0.6,0,4.5,-2.4,"#f8f6f0",0,"tail"],[0.42,0.48,0.25,-0.56,3.7,2.72,"#9ff06b",1,null],[0.42,0.48,0.25,0.56,3.7,2.72,"#9ff06b",1,null]],"parts":{"leg0":[-0.68,1.4,-1.45],"leg1":[-0.68,1.4,1.3],"leg2":[0.68,1.4,-1.45],"leg3":[0.68,1.4,1.3],"tail":[0,2.5,-2.1]}},
+    "dog-a": {"name":"Parish Pup","move":"walk","unit":0.096,"boxes":[[2.6,2.5,4.8,0,2,0,"#e3b26f",0,null]],"parts":{}},
+    "dog-b": {"name":"Shepherd Dog","move":"walk","unit":0.1,"boxes":[[2.6,2.5,4.8,0,2,0,"#e3b26f",0,null]],"parts":{}},
+    "dog-c": {"name":"Abbey Hound","move":"walk","unit":0.096,"boxes":[[2.6,2.5,4.8,0,2,0,"#e3b26f",0,null]],"parts":{}},
+    "cat-a": {"name":"Ginger Tabby","move":"walk","unit":0.085,"boxes":[[2,1.9,3.9,0,1.4,0,"#e08a38",0,null]],"parts":{}},
+    "cat-b": {"name":"Tuxedo Cat","move":"walk","unit":0.085,"boxes":[[2,1.9,3.9,0,1.4,0,"#e08a38",0,null]],"parts":{}},
+    "cat-neat-gray": {"name":"Gray Tabby Cat","move":"walk","unit":0.085,"boxes":[[2,1.9,3.9,0,1.4,0,"#e08a38",0,null]],"parts":{}},
+    "cat-neat-calico": {"name":"Calico Cat","move":"walk","unit":0.085,"boxes":[[2,1.9,3.9,0,1.4,0,"#e08a38",0,null]],"parts":{}},
+    "cat-neat-siamese": {"name":"Siamese Cat","move":"walk","unit":0.085,"boxes":[[2,1.9,3.9,0,1.4,0,"#e08a38",0,null]],"parts":{}},
+    "cat-neat-black": {"name":"Black Cat","move":"walk","unit":0.085,"boxes":[[2,1.9,3.9,0,1.4,0,"#e08a38",0,null]],"parts":{}},
+    "cat-neat-white": {"name":"White Cat","move":"walk","unit":0.085,"boxes":[[2,1.9,3.9,0,1.4,0,"#e08a38",0,null]],"parts":{}},
+    "cat-neat-brown": {"name":"Brown Tabby Cat","move":"walk","unit":0.085,"boxes":[[2,1.9,3.9,0,1.4,0,"#e08a38",0,null]],"parts":{}},
+    "cat-fluffy-ginger": {"name":"Fluffy Ginger Cat","move":"walk","unit":0.085,"boxes":[[2,1.9,3.9,0,1.4,0,"#e08a38",0,null]],"parts":{}},
+    "cat-fluffy-tuxedo": {"name":"Fluffy Tuxedo Cat","move":"walk","unit":0.085,"boxes":[[2,1.9,3.9,0,1.4,0,"#e08a38",0,null]],"parts":{}},
+    "cat-fluffy-gray": {"name":"Fluffy Gray Tabby Cat","move":"walk","unit":0.085,"boxes":[[2,1.9,3.9,0,1.4,0,"#e08a38",0,null]],"parts":{}},
+    "cat-fluffy-calico": {"name":"Fluffy Calico Cat","move":"walk","unit":0.085,"boxes":[[2,1.9,3.9,0,1.4,0,"#e08a38",0,null]],"parts":{}},
+    "cat-fluffy-siamese": {"name":"Fluffy Siamese Cat","move":"walk","unit":0.085,"boxes":[[2,1.9,3.9,0,1.4,0,"#e08a38",0,null]],"parts":{}},
+    "cat-fluffy-black": {"name":"Fluffy Black Cat","move":"walk","unit":0.085,"boxes":[[2,1.9,3.9,0,1.4,0,"#e08a38",0,null]],"parts":{}},
+    "cat-fluffy-white": {"name":"Fluffy White Cat","move":"walk","unit":0.085,"boxes":[[2,1.9,3.9,0,1.4,0,"#e08a38",0,null]],"parts":{}},
+    "cat-fluffy-brown": {"name":"Fluffy Brown Tabby Cat","move":"walk","unit":0.085,"boxes":[[2,1.9,3.9,0,1.4,0,"#e08a38",0,null]],"parts":{}},
+    "cat-kitten-ginger": {"name":"Ginger Kitten","move":"walk","unit":0.08,"boxes":[[2,1.9,3.9,0,1.4,0,"#e08a38",0,null]],"parts":{}},
+    "cat-kitten-tuxedo": {"name":"Tuxedo Kitten","move":"walk","unit":0.08,"boxes":[[2,1.9,3.9,0,1.4,0,"#e08a38",0,null]],"parts":{}},
+    "cat-kitten-gray": {"name":"Gray Tabby Kitten","move":"walk","unit":0.08,"boxes":[[2,1.9,3.9,0,1.4,0,"#e08a38",0,null]],"parts":{}},
+    "cat-kitten-calico": {"name":"Calico Kitten","move":"walk","unit":0.08,"boxes":[[2,1.9,3.9,0,1.4,0,"#e08a38",0,null]],"parts":{}},
+    "cat-kitten-siamese": {"name":"Siamese Kitten","move":"walk","unit":0.08,"boxes":[[2,1.9,3.9,0,1.4,0,"#e08a38",0,null]],"parts":{}},
+    "cat-kitten-black": {"name":"Black Kitten","move":"walk","unit":0.08,"boxes":[[2,1.9,3.9,0,1.4,0,"#e08a38",0,null]],"parts":{}},
+    "cat-kitten-white": {"name":"White Kitten","move":"walk","unit":0.08,"boxes":[[2,1.9,3.9,0,1.4,0,"#e08a38",0,null]],"parts":{}},
+    "cat-kitten-brown": {"name":"Brown Tabby Kitten","move":"walk","unit":0.08,"boxes":[[2,1.9,3.9,0,1.4,0,"#e08a38",0,null]],"parts":{}},
     "sheep-a": {"name":"Woolly Lamb","move":"walk","unit":0.115,"boxes":[[0.65,1.25,0.65,-1.15,0.45,-1.5,"#363840",0,"leg0"],[0.71,0.45,0.71,-1.15,0,-1.5,"#1e1f24",0,"leg0"],[0.65,1.25,0.65,-1.15,0.45,1.4,"#363840",0,"leg1"],[0.71,0.45,0.71,-1.15,0,1.4,"#1e1f24",0,"leg1"],[0.65,1.25,0.65,1.15,0.45,-1.5,"#363840",0,"leg2"],[0.71,0.45,0.71,1.15,0,-1.5,"#1e1f24",0,"leg2"],[0.65,1.25,0.65,1.15,0.45,1.4,"#363840",0,"leg3"],[0.71,0.45,0.71,1.15,0,1.4,"#1e1f24",0,"leg3"],[3.6,2.9,4.6,0,1.7,0,"#f5f1e6",0,null],[3.9,2.2,3.8,0,2,0,"#fffaf0",0,null],[2.2,1.2,2.2,0,4.3,1.6,"#fffaf0",0,null],[2.1,2,1.9,0,2.9,2.2,"#363840",0,null],[1.4,1.1,0.9,0,2.9,3.1,"#4c4e59",0,null],[1.1,0.65,0.55,-1.45,3.8,2,"#363840",0,null],[1.1,0.65,0.55,1.45,3.8,2,"#363840",0,null],[1.2,1.2,0.9,0,3.2,-2.5,"#fffaf0",0,"tail"],[0.64,0.58,0.18,-0.62,3.81,3.11,"#fffaf2",0,null],[0.36,0.44,0.25,-0.62,3.85,3.16,"#14151a",0,null],[0.64,0.58,0.18,0.62,3.81,3.11,"#fffaf2",0,null],[0.36,0.44,0.25,0.62,3.85,3.16,"#14151a",0,null]],"parts":{"leg0":[-1.15,1.75,-1.5],"leg1":[-1.15,1.75,1.4],"leg2":[1.15,1.75,-1.5],"leg3":[1.15,1.75,1.4],"tail":[0,3.2,-2.5]}},
     "sheep-b": {"name":"Fluffy Ewe","move":"walk","unit":0.115,"boxes":[[0.7,1.25,0.7,-1.2,0.4,-1.55,"#3a3634",0,"leg0"],[0.76,0.4,0.76,-1.2,0,-1.55,"#242120",0,"leg0"],[0.7,1.25,0.7,-1.2,0.4,1.45,"#3a3634",0,"leg1"],[0.76,0.4,0.76,-1.2,0,1.45,"#242120",0,"leg1"],[0.7,1.25,0.7,1.2,0.4,-1.55,"#3a3634",0,"leg2"],[0.76,0.4,0.76,1.2,0,-1.55,"#242120",0,"leg2"],[0.7,1.25,0.7,1.2,0.4,1.45,"#3a3634",0,"leg3"],[0.76,0.4,0.76,1.2,0,1.45,"#242120",0,"leg3"],[3.8,3,4.6,0,1.65,0,"#fbf6eb",0,null],[4.3,2.1,3.5,0,2.1,-0.1,"#f2eadb",0,null],[3,0.7,3.4,0,4.5,-0.2,"#fffdf8",0,null],[2.3,2.2,2,0,3,2.25,"#3a3634",0,null],[1.8,0.9,1.4,0,4.9,2,"#fffdf8",0,null],[0.55,1.1,0.65,-1.25,3.2,2,"#3a3634",0,null],[0.55,1.1,0.65,1.25,3.2,2,"#3a3634",0,null],[1.3,1.3,1,0,3,-2.6,"#fbf6eb",0,"tail"],[0.64,0.58,0.18,-0.68,3.91,3.2,"#fffaf2",0,null],[0.36,0.44,0.25,-0.68,3.95,3.25,"#19191c",0,null],[0.64,0.58,0.18,0.68,3.91,3.2,"#fffaf2",0,null],[0.36,0.44,0.25,0.68,3.95,3.25,"#19191c",0,null]],"parts":{"leg0":[-1.2,1.7,-1.55],"leg1":[-1.2,1.7,1.45],"leg2":[1.2,1.7,-1.55],"leg3":[1.2,1.7,1.45],"tail":[0,3,-2.6]}},
     "goat-c": {"name":"Bell Goat","move":"walk","unit":0.115,"boxes":[[0.65,1.55,0.65,-0.95,0.55,-1.7,"#423a35",0,"leg0"],[0.71,0.55,0.71,-0.95,0,-1.7,"#241e1a",0,"leg0"],[0.65,1.55,0.65,-0.95,0.55,1.65,"#423a35",0,"leg1"],[0.71,0.55,0.71,-0.95,0,1.65,"#241e1a",0,"leg1"],[0.65,1.55,0.65,0.95,0.55,-1.7,"#423a35",0,"leg2"],[0.71,0.55,0.71,0.95,0,-1.7,"#241e1a",0,"leg2"],[0.65,1.55,0.65,0.95,0.55,1.65,"#423a35",0,"leg3"],[0.71,0.55,0.71,0.95,0,1.65,"#241e1a",0,"leg3"],[2.6,2.5,4.5,0,2.1,0,"#ede8de",0,null],[2.7,2.1,1.9,0,2.6,1.35,"#423a35",0,null],[1.9,2.5,1.5,0,3.6,1.9,"#423a35",0,null],[2.1,2.2,2,0,5.3,2.3,"#ede8de",0,null],[1.5,0.45,2.05,0,6.2,2.35,"#423a35",0,null],[1.3,1.2,1.2,0,5.1,3.5,"#e0d6c6",0,null],[0.55,1.5,0.6,0,3.7,3.4,"#241e1a",0,null],[0.75,0.65,0.6,0,4.1,2.9,"#d4a634",0,null],[0.45,2,0.45,-0.65,7.2,2,"#756a5e",0,null],[0.9,0.5,0.4,-1.35,6.4,1.95,"#423a35",0,null],[0.45,2,0.45,0.65,7.2,2,"#756a5e",0,null],[0.9,0.5,0.4,1.35,6.4,1.95,"#423a35",0,null],[0.55,1.2,0.8,0,4.3,-2.4,"#423a35",0,"tail"],[0.66,0.56,0.18,-0.7,6.16,3.23,"#fffaf2",0,null],[0.38,0.42,0.25,-0.7,6.2,3.28,"#231e1b",0,null],[0.66,0.56,0.18,0.7,6.16,3.23,"#fffaf2",0,null],[0.38,0.42,0.25,0.7,6.2,3.28,"#231e1b",0,null]],"parts":{"leg0":[-0.95,1.6,-1.7],"leg1":[-0.95,1.6,1.65],"leg2":[0.95,1.6,-1.7],"leg3":[0.95,1.6,1.65],"tail":[0,4.3,-2.4]}},
     "cow-b": {"name":"Jersey Cow","move":"walk","unit":0.14,"boxes":[[0.88,2,0.88,-1.45,0.6,-2.5,"#d88a4a",0,"leg0"],[0.94,0.6,0.94,-1.45,0,-2.5,"#3a271a",0,"leg0"],[0.88,2,0.88,-1.45,0.6,2.2,"#d88a4a",0,"leg1"],[0.94,0.6,0.94,-1.45,0,2.2,"#3a271a",0,"leg1"],[0.88,2,0.88,1.45,0.6,-2.5,"#d88a4a",0,"leg2"],[0.94,0.6,0.94,1.45,0,-2.5,"#3a271a",0,"leg2"],[0.88,2,0.88,1.45,0.6,2.2,"#d88a4a",0,"leg3"],[0.94,0.6,0.94,1.45,0,2.2,"#3a271a",0,"leg3"],[4.3,3.8,7.2,0,2.6,0,"#d88a4a",0,null],[4.4,1.9,2.4,0,3.5,0.3,"#fbf7ee",0,null],[2.8,2.7,1.8,0,3.8,2.9,"#c47536",0,null],[3,3,2.7,0,4.6,4.2,"#d88a4a",0,null],[2.3,1.6,1.5,0,4.4,5.6,"#f3d5bd",0,null],[0.95,0.75,0.7,0,3.4,3.9,"#e3b341",0,null],[0.5,1.1,0.5,-1,7.4,4,"#f0e5d1",0,null],[1.1,0.65,0.6,-1.8,6.5,3.8,"#8c5024",0,null],[0.5,1.1,0.5,1,7.4,4,"#f0e5d1",0,null],[1.1,0.65,0.6,1.8,6.5,3.8,"#8c5024",0,null],[0.45,2.4,0.45,0,3.5,-3.7,"#d88a4a",0,"tail"],[0.65,0.85,0.65,0,2.9,-3.9,"#4a2c16",0,"tail"],[0.76,0.66,0.18,-0.9,6.06,5.5,"#fffaf2",0,null],[0.48,0.52,0.25,-0.9,6.1,5.55,"#241911",0,null],[0.76,0.66,0.18,0.9,6.06,5.5,"#fffaf2",0,null],[0.48,0.52,0.25,0.9,6.1,5.55,"#241911",0,null]],"parts":{"leg0":[-1.45,1.8,-2.5],"leg1":[-1.45,1.8,2.2],"leg2":[1.45,1.8,-2.5],"leg3":[1.45,1.8,2.2],"tail":[0,3.5,-3.7]}},
-    "dog-b": {"name":"Shepherd Dog","move":"walk","unit":0.1,"boxes":[[0.68,1.5,0.68,-0.9,0.5,-1.7,"#d8a45e",0,"leg0"],[0.74,0.5,0.74,-0.9,0,-1.7,"#f7ecd7",0,"leg0"],[0.68,1.5,0.68,-0.9,0.5,1.5,"#d8a45e",0,"leg1"],[0.74,0.5,0.74,-0.9,0,1.5,"#f7ecd7",0,"leg1"],[0.68,1.5,0.68,0.9,0.5,-1.7,"#d8a45e",0,"leg2"],[0.74,0.5,0.74,0.9,0,-1.7,"#f7ecd7",0,"leg2"],[0.68,1.5,0.68,0.9,0.5,1.5,"#d8a45e",0,"leg3"],[0.74,0.5,0.74,0.9,0,1.5,"#f7ecd7",0,"leg3"],[2.6,2.5,4.8,0,2,0,"#e3b26f",0,null],[2.4,1.7,1.8,0,2.7,1.8,"#fbf3e3",0,null],[2.4,2.3,2.3,0,3.8,2,"#e3b26f",0,null],[1.5,1.2,1.4,0,3.8,3.3,"#4c382a",0,null],[0.7,0.5,0.4,0,4.5,3.9,"#241d19",0,null],[2.7,0.45,2,0,2.9,1.8,"#c83838",0,null],[0.55,1.2,0.6,-0.85,5.9,1.7,"#7d4f28",0,null],[0.55,1.2,0.6,0.85,5.9,1.7,"#7d4f28",0,null],[0.75,1.7,1.2,0,3.4,-2.7,"#c9924d",0,"tail"],[0.7,0.6,0.18,-0.68,5.06,3.11,"#fffaf2",0,null],[0.42,0.46,0.25,-0.68,5.1,3.16,"#231c18",0,null],[0.7,0.6,0.18,0.68,5.06,3.11,"#fffaf2",0,null],[0.42,0.46,0.25,0.68,5.1,3.16,"#231c18",0,null]],"parts":{"leg0":[-0.9,1.6,-1.7],"leg1":[-0.9,1.6,1.5],"leg2":[0.9,1.6,-1.7],"leg3":[0.9,1.6,1.5],"tail":[0,3.4,-2.7]}},
     "pig-a": {"name":"Rosy Piglet","move":"walk","unit":0.1,"boxes":[[0.72,0.93,0.72,-1.1,0.42,-1.5,"#f29fb2",0,"leg0"],[0.78,0.42,0.78,-1.1,0,-1.5,"#6e4c44",0,"leg0"],[0.72,0.93,0.72,-1.1,0.42,1.4,"#f29fb2",0,"leg1"],[0.78,0.42,0.78,-1.1,0,1.4,"#6e4c44",0,"leg1"],[0.72,0.93,0.72,1.1,0.42,-1.5,"#f29fb2",0,"leg2"],[0.78,0.42,0.78,1.1,0,-1.5,"#6e4c44",0,"leg2"],[0.72,0.93,0.72,1.1,0.42,1.4,"#f29fb2",0,"leg3"],[0.78,0.42,0.78,1.1,0,1.4,"#6e4c44",0,"leg3"],[3.5,2.9,5,0,1.35,0,"#f6adc0",0,null],[3,2.6,2.2,0,1.85,2.3,"#f8b8c8",0,null],[1.75,1.25,1,0,2.15,3.4,"#eb7f99",0,null],[0.32,0.42,0.25,-0.42,2.6,3.85,"#9c3e55",0,null],[0.7,1,0.55,-1.1,4.1,2.1,"#eb7f99",0,null],[0.32,0.42,0.25,0.42,2.6,3.85,"#9c3e55",0,null],[0.7,1,0.55,1.1,4.1,2.1,"#eb7f99",0,null],[0.45,0.95,0.45,0,3.1,-2.7,"#eb7f99",0,"tail"],[0.65,0.45,0.45,0.35,3.85,-2.9,"#eb7f99",0,"tail"],[0.68,0.62,0.18,-0.88,3.26,3.35,"#fffaf2",0,null],[0.4,0.48,0.25,-0.88,3.3,3.4,"#231f20",0,null],[0.68,0.62,0.18,0.88,3.26,3.35,"#fffaf2",0,null],[0.4,0.48,0.25,0.88,3.3,3.4,"#231f20",0,null]],"parts":{"leg0":[-1.1,1.2,-1.5],"leg1":[-1.1,1.2,1.4],"leg2":[1.1,1.2,-1.5],"leg3":[1.1,1.2,1.4],"tail":[0,3.1,-2.7]}},
     "duck-c": {"name":"Mallard Drake","move":"walk","unit":0.085,"boxes":[[0.36,1.05,0.36,-0.65,0.24,0,"#e87e22",0,null],[1.1,0.25,1.25,-0.65,0,0.35,"#e87e22",0,null],[0.42,1.2,2.4,-1.45,1.6,-0.1,"#3d62a8",0,null],[0.36,1.05,0.36,0.65,0.24,0,"#e87e22",0,null],[1.1,0.25,1.25,0.65,0,0.35,"#e87e22",0,null],[0.42,1.2,2.4,1.45,1.6,-0.1,"#3d62a8",0,null],[2.6,1.95,3.8,0,1.2,0,"#9c948c",0,null],[2.1,1.4,1.6,0,1.95,1.2,"#753f28",0,null],[1.78,0.45,1.5,0,3.1,1.45,"#f7f4ec",0,null],[1.9,1.8,1.8,0,3.5,1.55,"#1f6e3f",0,null],[1.4,0.45,1.2,0,3.75,2.75,"#f0c22e",0,null],[0.9,0.8,0.9,0,2.6,-2.1,"#2f2f35",0,null],[0.54,0.52,0.18,-0.92,4.36,1.9,"#fffaf2",0,null],[0.26,0.38,0.25,-0.92,4.4,1.95,"#191a1d",0,null],[0.54,0.52,0.18,0.92,4.36,1.9,"#fffaf2",0,null],[0.26,0.38,0.25,0.92,4.4,1.95,"#191a1d",0,null]],"parts":{}},
     "duck-b": {"name":"Sunny Duckling","move":"walk","unit":0.085,"boxes":[[0.36,1.05,0.36,-0.65,0.24,0,"#e87820",0,null],[1.1,0.25,1.25,-0.65,0,0.35,"#e87820",0,null],[0.42,1.25,2.5,-1.45,1.65,-0.1,"#f2dc72",0,null],[0.36,1.05,0.36,0.65,0.24,0,"#e87820",0,null],[1.1,0.25,1.25,0.65,0,0.35,"#e87820",0,null],[0.42,1.25,2.5,1.45,1.65,-0.1,"#f2dc72",0,null],[2.6,2,3.9,0,1.2,0,"#fff29c",0,null],[1.9,1.8,1.85,0,3.2,1.55,"#fff29c",0,null],[1.5,0.48,1.2,0,3.45,2.8,"#f07e22",0,null],[1.2,0.85,0.9,0,2.45,-2.1,"#fff29c",0,null],[0.28,0.4,0.25,-0.92,4.1,1.95,"#1b1c20",0,null],[0.28,0.4,0.25,0.92,4.1,1.95,"#1b1c20",0,null]],"parts":{}},
@@ -3124,7 +3415,7 @@
     c.restore();
   }
 
-  root.LessonCore = { compile, buildStage, pace, onTv, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, furnish, critters, animal, walkWay, walkAlong, onlyBobs, bobInfo, splitHead, voxFigure, eyeShines, ASH, ASH_V, INK, INK_V, inkSpot, madeFrame, UP_FRONT, haloLight, hasHalo, HALO, METALS, shineMetal, SICK, healing, livingFire };
+  root.LessonCore = { compile, buildStage, pace, onTv, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, furnish, critters, animal, animalVox, animalIds: Object.keys(SCULPT), beastFree, voxBeast, walkWay, walkAlong, onlyBobs, bobInfo, splitHead, voxFigure, eyeShines, ASH, ASH_V, INK, INK_V, inkSpot, madeFrame, UP_FRONT, haloLight, hasHalo, HALO, METALS, shineMetal, SICK, healing, livingFire };
   // ───────── building blocks for the kits: small voxels drawn as one skin, cut stone, trees, jars, things for a hand ─────────
   // Old places of big plain boxes, and how they are dressed in small blocks (`dress`, below). A name here is all it takes: no kit and no lesson changes.
   const DRESS = root.LessonCore.DRESS = {
@@ -3238,6 +3529,50 @@
     return v;
   };
   const asProp = (vox, size) => { const P = (THREE, { spec } = {}) => { const group = new THREE.Group(); group.add(vox().mesh(THREE, spec?.size ?? size)); return { group }; }; P.vox = vox; return P; };
+  // a donkey a grown-up can ride (his note, Dec 22), and alive in the stable (his note, Dec 28)
+  const donkeyVox = (plain = false) => {
+    const v = new Vox(), coat = (x, y, z) => pick(["#8f8a86", "#87827e", "#96918c"], x, y, z), dark = "#4a4542", pale = "#ddd5c8";
+    for (const [x, z] of [[-11, -4], [8, -4], [-11, 2], [8, 2]]) { v.box(x, 0, z, x + 2, 1, z + 2, "#3a3532"); v.box(x, 2, z, x + 2, 7, z + 2, (a, y, c) => (y === 5 && x > 0 ? "#6a6561" : coat(a, y, c))); }
+    for (let x = -13; x <= 12; x++) for (let y = 6; y <= 14; y++) for (let z = -5; z <= 5; z++) { const end = x < -11 || x > 10 ? 1 : 0, r = Math.hypot(z / (5.6 - end), (y - 10.2) / (4.9 - end)); if (r <= 1) v.set(x, y, z, y <= 7 ? pale : coat(x, y, z)); }
+    for (let x = -12; x <= 9; x++) v.set(x, 14, 0, dark);
+    for (let k = 0; k <= 6; k++) v.box(8 + k, 10 + k, -2, 14 + k, 12 + k, 2, coat);                     // a thick neck that leans forward, and the stiff mane along it
+    for (let k = 0; k <= 7; k++) { v.box(6 + k, 13 + k, 0, 8 + k, 14 + k, 0, dark); if (k % 2) v.set(6 + k, 15 + k, 0, dark); }
+    v.box(14, 15, -3, 20, 21, 3, coat); v.box(20, 14, -2, 24, 18, 2, coat); v.box(23, 13, -3, 26, 17, 3, pale); v.box(13, 22, -1, 17, 22, 1, dark);   // a big head and a pale nose
+    for (const s of [-1, 1]) {
+      v.set(27, 16, s * 2, "#5a4f4a"); v.box(17, 18, s * 4, 18, 19, s * 4, "#1a1410"); v.set(18, 19, s * 4, "#ffffff"); v.box(16, 17, s * 4, 19, 17, s * 4, pale); v.set(19, 18, s * 4, pale); v.set(16, 18, s * 4, pale);
+      for (let k = 0; k < 9; k++) { const x = 14 - (k >> 2), z = s * (3 + (k >> 1)), w = k > 7 ? 0 : k > 0 && k < 6 ? 2 : 1; v.box(x, 21 + k, z, x + w, 21 + k, z, k > 7 ? dark : coat); if (k > 1 && k < 7) v.set(x + w, 21 + k, z, "#d8b8a8"); if (k < 8) v.box(x, 21 + k, z - s, x + w - 1, 21 + k, z - s, coat); }   // long ears that spread apart, pink inside
+      if (plain) continue; v.box(22, 13, s * 3, 22, 18, s * 3, "#7a4c28"); v.box(14, 16, s * 4, 21, 16, s * 4, "#7a4c28");
+      for (let k = 0; k <= 9; k++) v.set(13 - k, 15 - (k > 2 && k < 7 ? 1 : 0), s * (k > 6 ? 3 : 4), "#c9a86a");
+    }
+    if (!plain) {
+    v.box(22, 19, -2, 22, 19, 2, "#7a4c28");
+    const cloth = ["#a8322c", "#a8322c", "#e8c25a", "#2f5a8a", "#e8c25a", "#a8322c"];                   // the riding blanket: over the back and down both sides
+    for (let x = -7; x <= 5; x++) { const c = cloth[(x + 7) % 6]; v.box(x, 15, -5, x, 15, 5, c); for (const s of [-1, 1]) { v.box(x, 8, s * 6, x, 15, s * 6, c); if (x % 2) v.box(x, 7, s * 6, x, 7, s * 6, "#e8c25a"); } }
+    }
+    v.box(-14, 9, 0, -14, 13, 0, coat); v.box(-15, 5, 0, -14, 9, 0, coat); v.box(-15, 2, -1, -14, 5, 1, dark);
+    return v;
+  };
+  /** The donkey, alive: { group, tick(idle, i, f) }, nose toward +x like its model. plain: no blanket or bridle; rider: somebody sits on it, so it never lies down or shakes its whole body. */
+  // inside the neck, a piece of the body reaches up: when the head goes up or down no gap opens at the throat
+  const collar = (body, head, y0, z0, h) => { const m = head.m; for (const [x, y, z, c] of [...m.values()]) if (y <= h && z <= 3 && [[1, 0], [-1, 0], [0, 1], [0, -1]].every(([a, b]) => m.has(`${x + a},${y},${z + b}`)) && m.has(`${x},${y + 1},${z}`)) body.set(x, y + y0, z + z0, c); };
+  const RIDDEN = [["look", 2.8], ["nod", 2.6], ["shake", 1.7], ["paw", 3], ["look", 2.4], ["call", 2.4]];
+  const donkeyIn = (THREE, { D = 0.045, plain = false, rider = false, acts, face = Math.PI / 2 } = {}) => {
+    const all = donkeyVox(plain), P = { body: new Vox(), head: new Vox(), tail: new Vox(), ears: [new Vox(), new Vox()], legs: [0, 1, 2, 3].map(() => new Vox()) }, L = [[-11, -4], [8, -4], [-11, 2], [8, 2]];
+    for (const [x, y, z, c] of all.m.values()) { const l = y <= 7 && x > -13 ? L.findIndex((q) => x >= q[0] && x <= q[0] + 2 && z >= q[1] && z <= q[1] + 2) : -1;
+      if (l >= 0) P.legs[l].set(-z + L[l][1] + 1, y - 8, x - L[l][0] - 1, c); else if (x <= -14) P.tail.set(-z, y - 13, x + 14, c); else if (y >= 22 && Math.abs(z) >= 2 && x <= 18) { const k = z > 0 ? 1 : 0; P.ears[k].set(-z + (k ? 3 : -3), y - 22, x - 15, c); } else if ((x >= 7 && y >= 13) || x >= 13) P.head.set(-z, y - 12, x - 9, c); else P.body.set(-z, y, x, c); }
+    if (plain) { const B = P.body.m, X = {}; for (const [x, y, z, c] of B.values()) { const q = (X[z] ??= [99, -99, 99, -99, c]); q[0] = Math.min(q[0], x); q[1] = Math.max(q[1], x); q[2] = Math.min(q[2], y); q[3] = Math.max(q[3], y); } for (const [z, [x0, x1, y0, y1, c]] of Object.entries(X)) if (z < 12) for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) if (!B.has(`${x},${y},${z}`) && !((x === x0 || x === x1) && (y === y0 || y === y1))) P.body.set(x, y, +z, B.get(`${x < 0 ? x + 1 : x - 1},${y},${z}`)?.[3] || B.get(`${x},${y - 1},${z}`)?.[3] || c); }   // its back as smooth as the horses': under the stable's lamp the thin steps looked like a zebra's stripes
+    collar(P.body, P.head, 12, 9, 2);
+    const r = root.LessonCore.voxBeast(THREE, "donkey", P, { D, at: { head: [0, 12, 9], tail: [0, 13, -14], ears: [[3, 10, 6], [-3, 10, 6]], legs: L.map(([x, z]) => [-(z + 1), 8, x + 1]) }, reach: 1.0, dip: 0, s: 4.4, belly: 6, middle: 10.5, rider, acts: acts || (rider ? RIDDEN : undefined), lids: [-4, 4].map((q) => [q, 7, 9.5, 1.16, 2.1, 2.1, "#7f7a76"]) });
+    const g = new THREE.Group(); r.group.rotation.y = face; g.add(r.group); return { group: g, tick: r.tick };
+  };
+  /** A horse, alive, from his pony's model in any colors: vox("leg" | "body" | "tail"). It looks toward +z. */
+  const horseIn = (THREE, vox, { D = 0.061, rider = false, acts } = {}) => {
+    const L = [[-2, -6], [-2, 4], [2, -6], [2, 4]], P = { body: new Vox(), head: new Vox(), tail: vox("tail"), ears: [new Vox(), new Vox()], legs: L.map(() => { const v = new Vox(); for (const [x, y, z, c] of vox("leg").m.values()) v.set(x, y - 8, z, c); return v; }) };
+    for (const [x, y, z, c] of vox("body").m.values()) { if (y >= 21 && Math.abs(x) === 2 && z === 6) P.ears[x > 0 ? 0 : 1].set(0, y - 21, 0, c); else if (z >= 2 && y >= 15) P.head.set(x, y - 14, z - 4, c); else P.body.set(x, y, z, c); }
+    collar(P.body, P.head, 14, 4, 1);
+    const r = root.LessonCore.voxBeast(THREE, "horse", P, { D, at: { head: [0, 14, 4], tail: [0, 13, -9], ears: [[2, 7, 2], [-2, 7, 2]], legs: L.map(([x, z]) => [x, 8, z]) }, reach: 1.3, dip: 1.5, s: 2.6, belly: 7, middle: 10.5, rider, acts: acts || (rider ? RIDDEN : undefined), lids: [-2, 2].map((q) => [q, 5, 5, 1.12, 2.1, 2.1, c1(vox)]) }); return r;
+  };
+  const c1 = (vox) => { for (const [x, y, z, c] of vox("body").m.values()) if (x === 2 && y === 17 && z === 9) return c; return "#a06a40"; };
   // a big round water jar of clay: two handles, a painted band, a wooden lid
   const jarVox = () => {
     const v = new Vox(), R = [4, 5, 6, 7, 8, 8, 9, 9, 9, 9, 8, 8, 7, 6, 5, 4, 4, 5];
@@ -3462,6 +3797,6 @@
     return done;
   };
 
-  return { dress, liveWater, waterMat, drain, meadow, palmVox, desertRange, farRange, farHill, riverBank, plantVox, again, hash, toward, boxer, sun, fineLayer, aside, mix, pick, ashlar, heldVox, putBack, asProp, treeVox, cypressVox, oliveVox, jarVox, soupVox, wellVox, CREAM, WARM, ROOF, LEAF, BLOOM };
+  return { donkeyVox, donkeyIn, horseIn, dress, liveWater, waterMat, drain, meadow, palmVox, desertRange, farRange, farHill, riverBank, plantVox, again, hash, toward, boxer, sun, fineLayer, aside, mix, pick, ashlar, heldVox, putBack, asProp, treeVox, cypressVox, oliveVox, jarVox, soupVox, wellVox, CREAM, WARM, ROOF, LEAF, BLOOM };
   })();
 })(typeof window !== "undefined" ? window : globalThis);

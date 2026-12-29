@@ -167,17 +167,15 @@
     [[-1.35, 0.0, 0.5], [-0.45, 0.1, -0.2], [0.35, 0.75, 0.4], [1.15, 0.85, -0.3], [-0.6, 0.95, 0.15]].forEach(([x, z, r], i) => { for (let a = -22; a <= 22; a++) for (let b = -15; b <= 15; b++) { const c = S[i], px = Math.round(x / 0.02 + a * Math.cos(r) - b * Math.sin(r)), pz = Math.round(z / 0.02 + a * Math.sin(r) + b * Math.cos(r)); for (const [ox, oz] of [[0, 0], [1, 0]]) road.set(px + ox, 0, pz + oz, Math.abs(b) === 15 || Math.abs(a) % 9 < 2 ? c[1] : c[0]); } });
     const rm = road.mesh(THREE, { cast: false }); rm.position.y = 0.012; scene.add(rm);
     [[-0.9, 0.6, 1.2], [0.1, -0.35, 2.4], [0.9, 0.3, 0.4], [0.1, 1.35, -0.7], [1.3, 1.35, 1.9], [-1.5, 0.75, 0.2]].forEach(([x, z, r], i) => { const g = new THREE.Group(), m = skin(THREE, palmVox(i), 0.021); m.rotation.x = -Math.PI / 2; m.position.z = 0.35; g.add(m); g.position.set(x, 0.045, z); g.rotation.y = r; scene.add(g); });
-    // the donkey, its legs on their own so it walks
-    const all = PROPS["riding-donkey"].vox(), D = 0.045, body = new Vox(), legs = [[-11, -4], [8, -4], [-11, 2], [8, 2]].map(([x, z]) => ({ x, z, v: new Vox() }));
-    for (const [x, y, z, c] of all.m.values()) { const l = y <= 7 && legs.find((q) => x >= q.x && x <= q.x + 2 && z >= q.z && z <= q.z + 2 && x > -13); (l ? l.v : body).set(x, l ? y - 8 : y, l ? z : z, c); }
-    const ass = new THREE.Group(), inner = new THREE.Group(); inner.add(body.mesh(THREE, D)); const hips = legs.map((l) => { const h = new THREE.Group(), v = new Vox(); for (const [x, y, z, c] of l.v.m.values()) v.set(x - l.x - 1, y, z, c); h.add(v.mesh(THREE, D)); h.position.set((l.x + 1) * D, 8 * D, 0); inner.add(h); return h; }); ass.add(inner); scene.add(ass);
+    // the donkey, alive: it walks, and looks round when it stands
+    const donkey = root.LessonCore.voxels.donkeyIn(THREE, { rider: true }), ass = donkey.group; scene.add(ass);
     const marks = { ...base.marks, rider: { pos: [-1.75, SIT, -0.35], face: 1.12 }, "rider-go": { pos: [0.05, SIT, 0.5], face: 1.12 } }; let was = null;
     for (const [k, x, z, f] of [["l1", -1.5, -1.5, 0.35], ["l2", -2.75, -1.35, 0.6], ["l3", -0.35, -1.45, 0.1], ["l4", -3.35, -0.2, 0.95], ["l5", -2.75, 1.0, 1.2], ["r1", 0.75, -1.3, -0.35], ["r2", 1.85, -1.1, -0.6], ["r3", 1.95, 0.1, -0.95], ["r4", 3.1, -0.5, -0.9], ["r5", 2.75, 1.05, -1.2]]) marks[k] = { pos: [x, 0, z], face: f };
     return { ...base, marks, held, ground: () => SIT, shots: { ...base.shots, wide: { pos: [0.3, 2.3, 6.3], look: [0.0, 1.0, -0.6] }, road: { pos: [0.75, 1.75, 4.6], look: [0.15, 0.72, 0.2] } },
       tick(t, idle, since, cast) {
         base.tick?.(t, idle, since, cast); putBack(held);
         const who = cast && Object.values(cast).find((a) => a.marks === marks && a.home === "rider"), g = who?.group, x = g ? g.position.x : marks.rider.pos[0], z = g ? g.position.z : marks.rider.pos[2], f = g ? g.rotation.y : marks.rider.face, go = Math.hypot(marks["rider-go"].pos[0] - x, marks["rider-go"].pos[2] - z) > 0.01 && Math.hypot(marks.rider.pos[0] - x, marks.rider.pos[2] - z) > 0.01;
-        ass.position.set(x + Math.sin(f) * 0.17, UP, z + Math.cos(f) * 0.17); ass.rotation.y = f - Math.PI / 2; hips.forEach((h, i) => { h.rotation.z = go ? Math.sin(idle * 5 + (i === 0 || i === 3 ? 0 : Math.PI)) * 0.3 : 0; }); was = go;
+        ass.position.set(x + Math.sin(f) * 0.17, UP, z + Math.cos(f) * 0.17); ass.rotation.y = f - Math.PI / 2; donkey.tick(idle, 0, go ? { act: "step", phase: idle * 5, amp: 0.3 } : undefined); was = go;
       } };
   };
   SETS["palm-church"] = function (THREE, scene, opts) {

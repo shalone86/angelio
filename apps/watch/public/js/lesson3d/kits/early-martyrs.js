@@ -347,14 +347,14 @@
     const onHill = (z) => Y + hill(z);
     const glow = glowDisc(THREE, scene, "#ffe6a8", 6.4, 0.75), core = glowDisc(THREE, scene, "#fff4cc", 2.6, 0.6), beam = rays(THREE, scene, { x: 0, y: Y + 5.6, z: GZ - 2.6, len: 6.6, spread: 0.62, n: 9, color: "#ffeab0" }); glow.position.set(0, Y + 1.2, GZ - 3.0); core.position.set(0, Y + 1.0, GZ - 1.9);
     // his sheep in the garden
-    const flock = animal ? [["sheep-a", -1.6, -0.35, 0.7], ["sheep-b", 1.15, -0.85, -0.6], ["sheep-a", -2.75, 0.35, 0.9]].map(([is, x, z, ry]) => { try { const a = animal(THREE, is), g = a.group || a; g.position.set(x, onHill(z), GZ + z); g.rotation.y = ry; scene.add(g); return a; } catch { return null; } }) : [];
+    const flock = animal ? [["sheep-a", -1.6, -0.35, 0.7], ["sheep-b", 1.15, -0.85, -0.6], ["sheep-a", -2.75, 0.35, 0.9]].map(([is, x, z, ry]) => { return root.LessonCore.beastFree(THREE, scene, is, x, GZ + z, ry, 1, onHill(z)); }) : [];
     const LX = 0.75, lz0 = -1.35, lz1 = GZ + 2.35, ladder = skyLadder(THREE, scene, LX, lz0, Y + 0.3, lz1, 0.06); const spark = []; for (let i = 0; i < 26; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, 0.05), new THREE.MeshBasicMaterial({ color: "#fff0a8", transparent: true })); m.userData.ignoreBounds = true; scene.add(m); spark.push(m); }
     scene.add(C.mesh(THREE, { mat: { emissive: new THREE.Color("#242a5c") } })); scene.add(new THREE.HemisphereLight("#d8dcff", "#6a6aa8", 0.72)); const face = new THREE.PointLight("#ffe8c0", 0.5, 9, 1.1); face.position.set(0.6, 2.2, 3.4); scene.add(face); const up = new THREE.PointLight("#fff0cc", 0.8, 9, 1.0); up.position.set(0, Y + 2.2, GZ + 3.4); scene.add(up); sun(THREE, scene, "#ffe8c0", 0.34, [-2, 11, 4], [0, 0, 0], 6); let k = 0;
     return {
       marks: { perpetua: at(-0.75, -0.3, 0.75), shepherd: at(-0.4, GZ - 0.35, 0.1, onHill(-0.35)) },
       shots: { wide: { pos: [0, 1.95, 8.0], look: [0, 2.0, -3.0] }, garden: { pos: [0, 4.9, -0.9], look: [0, 5.3, -9.0] } },
       parts: { "ladder.shine": { fade: 2.4, set(v) { k = smooth(v); } } },
-      tick(t, idle) { twinkle(idle); beam.set(0.5 + k * 0.6, idle); glow.material.uniforms.amt.value = 0.5 + k * 0.3; ladder.material.emissive.set("#7a5a14").multiplyScalar(0.8 + k * 0.5 + Math.sin(idle * 1.8) * 0.08); spark.forEach((m, i) => { const u = mod(idle * 0.07 + hash(i, 8), 1), s = (hash(i, 9) - 0.5) * 1.5; m.position.set(LX + s, u * (Y + 0.4), lz0 + (lz1 - lz0) * u + 0.15); m.material.opacity = Math.sin(u * 3.14) * (0.4 + k * 0.6); m.rotation.set(idle + i, idle * 0.7, 0); }); },
+      tick(t, idle) { flock.forEach((f, i) => f(idle, i));  twinkle(idle); beam.set(0.5 + k * 0.6, idle); glow.material.uniforms.amt.value = 0.5 + k * 0.3; ladder.material.emissive.set("#7a5a14").multiplyScalar(0.8 + k * 0.5 + Math.sin(idle * 1.8) * 0.08); spark.forEach((m, i) => { const u = mod(idle * 0.07 + hash(i, 8), 1), s = (hash(i, 9) - 0.5) * 1.5; m.position.set(LX + s, u * (Y + 0.4), lz0 + (lz1 - lz0) * u + 0.15); m.material.opacity = Math.sin(u * 3.14) * (0.4 + k * 0.6); m.rotation.set(idle + i, idle * 0.7, 0); }); },
     };
   };
 

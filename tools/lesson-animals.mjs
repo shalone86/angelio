@@ -6,7 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { animalVariantById } from "../hub/public/games/diorama/animals.js";
+import { ANIMAL_VARIANTS, animalVariantById } from "../hub/public/games/diorama/animals.js";
 import { critterVariantById } from "../apps/garden/public/js/critters.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -16,9 +16,7 @@ const r = (n) => Math.round(n * 100) / 100;
 /** A four-legged walker (legs() comes first in its boxes: two boxes a leg). Its tail: what sticks out behind the body. */
 function walker(v, { hip, tailFrom }) {
   const parts = {}, boxes = v.boxes.map((b, i) => {
-    let [w, h, d, x, y, z, col, glow] = b;
-    // the shepherd dog's collar shares its front face with the chest and flickers up close (his note, Dec 26): a little bigger in the lessons
-    if (v.name === "Shepherd Dog" && col === "#c83838") { w = 2.7; d = 2; }
+    const [w, h, d, x, y, z, col, glow] = b;
     let part = null;
     if (i < 8) { part = `leg${i >> 1}`; parts[part] ??= [x, hip, z]; }
     else if (tailFrom != null && z < tailFrom) { part = "tail"; parts.tail ??= [x, y, z]; }
@@ -47,13 +45,13 @@ export function lessonAnimals() {
   const A = animalVariantById, G = critterVariantById;
   const of = (v, how, move, unit) => ({ name: v.name, move, unit, ...how });
   return {
-    "cat-a": of(A("cat-a"), walker(A("cat-a"), { hip: 1.4, tailFrom: -2 }), "walk", 0.085),
-    "cat-b": of(A("cat-b"), walker(A("cat-b"), { hip: 1.4, tailFrom: -2 }), "walk", 0.085),
+    // cats and dogs are sculpted from small blocks (PETS in core.js, and in the games' animals.js): only their size and middle are needed here
+    ...Object.fromEntries(ANIMAL_VARIANTS.filter((v) => v.sculpt).map((v) => [v.id, { name: v.name, move: "walk", unit: v.kind === "dog" ? (v.id === "dog-b" ? 0.1 : 0.096) : /kitten/.test(v.id) ? 0.08 : 0.085, boxes: [v.kind === "dog" ? [2.6, 2.5, 4.8, 0, 2, 0, "#e3b26f", 0, null] : [2, 1.9, 3.9, 0, 1.4, 0, "#e08a38", 0, null]], parts: {} }])),
     // his sheep from the Diorama and Monastery Porter (his note on the lost sheep, Dec 21: use the good one, let it walk)
     "sheep-a": of(A("sheep-a"), walker(earsOut(A("sheep-a")), { hip: 1.75, tailFrom: -2.2 }), "walk", 0.115),
     "sheep-b": of(A("sheep-b"), walker(A("sheep-b"), { hip: 1.7, tailFrom: -2.2 }), "walk", 0.115),
     // the creatures who come to Brother's party
-    ...Object.fromEntries([["goat-c", 0.115, 1.6], ["cow-b", 0.14, 1.8], ["dog-b", 0.1, 1.6], ["pig-a", 0.1, 1.2]].map(([id, unit, hip]) => [id, of(A(id), walker(A(id), { hip, tailFrom: -2.3 }), "walk", unit)])),
+    ...Object.fromEntries([["goat-c", 0.115, 1.6], ["cow-b", 0.14, 1.8], ["pig-a", 0.1, 1.2]].map(([id, unit, hip]) => [id, of(A(id), walker(A(id), { hip, tailFrom: -2.3 }), "walk", unit)])),
     ...Object.fromEntries([["duck-c", 0.085], ["duck-b", 0.085], ["goose-b", 0.1], ["chicken-b", 0.085]].map(([id, unit]) => [id, of(A(id), plain(A(id)), "walk", unit)])),
     "rabbit-a": of(A("rabbit-a"), plain(A("rabbit-a")), "hop", 0.07),
     "rabbit-c": of(A("rabbit-c"), plain(A("rabbit-c")), "hop", 0.07),

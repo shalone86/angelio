@@ -11,9 +11,10 @@ const THREE = {
   Mesh: class { constructor(g, m) { this.g = g; this.m = m; this.scale = { set() {} }; this.position = { set() {} }; } },
 };
 
-test("Porter's three dogs and two cats are all there", () => {
+test("Porter's three dogs and 24 cats are all there", () => {
   assert.deepEqual(variantsOf("dog").map((v) => v.id), ["dog-a", "dog-b", "dog-c"]);
-  assert.deepEqual(variantsOf("cat").map((v) => v.id), ["cat-a", "cat-b"]);
+  assert.deepEqual(variantsOf("cat").map((v) => v.id).slice(0, 2), ["cat-a", "cat-b"]);
+  assert.equal(variantsOf("cat").length, 24);
 });
 
 test("every dog and cat variant builds and fits the road, cats smaller than dogs", () => {

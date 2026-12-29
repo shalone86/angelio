@@ -499,8 +499,11 @@ for (const f of ["core.js", ...new Set(Object.values(LESSON3D_PROPS).flatMap((p)
 
 const out = path.join(root, "hub", "public", "studio", "lesson3d");
 fs.mkdirSync(out, { recursive: true });
-for (const [kit, { slug }] of Object.entries(LESSON3D_PROPS)) {
-  const v = ctx.LessonCore.PROPS[kit].vox();
+// the lessons' animals, sculpted from small blocks (SCULPT in core.js)
+const ANIMALS = ctx.LessonCore.animalIds;
+const all = [...Object.entries(LESSON3D_PROPS).map(([kit, { slug }]) => [slug, () => ctx.LessonCore.PROPS[kit].vox()]), ...ANIMALS.map((id) => [`lesson-animal-${id}`, () => ctx.LessonCore.animalVox(id)])];
+for (const [slug, make] of all) {
+  const v = make();
   const cells = [...v.m.values()];
   const min = [0, 1, 2].map((k) => Math.min(...cells.map((c) => c[k])));
   // three.js (x right, y up, z toward you) → MagicaVoxel (x right, y away from you, z up)
