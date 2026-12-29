@@ -10,7 +10,7 @@ import { SENTENCE_SECTIONS, sectionSentences } from "./sentences.js";
 import { DECKS, deckById, cardById, ALL_CARDS, GRAPHEME_TYPES } from "./decks.js";
 import { Recorder, micSupported } from "./audio.js";
 import { scoreWord, scoreSentence, isSuccess, candidatesFor, refineWithScores, normalize } from "./score.js";
-import { speak, playUrl, stop as stopAudio, browserVoices, prefetch } from "./tts.js";
+import { speak, playUrl, stop as stopAudio, prefetch, READERS, reader } from "./tts.js";
 import { health, transcribe, familyCode, setFamilyCode, checkFamilyCode } from "./api.js";
 import { search, cardsForWord, patternsIn } from "./search.js";
 import { CHECKUP_SENTENCES, analyzeCheckup } from "./checkup.js";
@@ -1445,12 +1445,9 @@ function viewProgress() {
 }
 
 // ───────────────────────── settings ─────────────────────────
+const VOICE_TEST = "The quick brown fox jumps over the lazy dog.";
 async function viewSettings() {
   const s = store.settings();
-  const voices = browserVoices();
-  const h = await health();
-  const serverVoices = h.voices?.length ? h.voices
-    : ["helena", "thalia", "asteria", "luna", "athena", "aurora", "iris", "cora", "apollo", "arcas", "orion", "zeus"];
   render(`
     <nav class="crumbs"><a href="#/">Home</a> › Settings</nav>
     <h1>⚙️ Settings</h1>
@@ -1482,19 +1479,13 @@ async function viewSettings() {
         <label class="check"><input type="checkbox" id="autoSay" ${s.autoSay ? "checked" : ""}> Play the word right away in Pairs and Homophones</label>
       </fieldset>
       <fieldset><legend>Voice</legend>
-        <label>Voice source
-          <select id="ttsSource">
-            <option value="auto" ${s.ttsSource === "auto" ? "selected" : ""}>Automatic (Mom’s and Dad’s recordings, then the server voice)</option>
-            <option value="server" ${s.ttsSource === "server" ? "selected" : ""}>Server voice</option>
-            <option value="browser" ${s.ttsSource === "browser" ? "selected" : ""}>This device’s built-in voice (works offline)</option>
-          </select></label>
-        <label>Server voice
-          <select id="serverVoice">${serverVoices
-            .map((v) => `<option ${v === s.serverVoice ? "selected" : ""}>${v}</option>`).join("")}</select></label>
-        <label>Device voice
-          <select id="voice"><option value="">Automatic</option>${voices.map((v) => `<option ${v.name === s.voice ? "selected" : ""} value="${esc(v.name)}">${esc(v.name)} (${esc(v.lang)})</option>`).join("")}</select></label>
+        <div class="look-picker" role="radiogroup" aria-label="Voice">
+          ${Object.entries(READERS).map(([id, r]) => `
+            <label class="look-option"><input type="radio" name="reader" value="${id}" ${reader() === id ? "checked" : ""}>
+              <span><b>${esc(r.name)}</b><small>${esc(r.blurb)}</small></span></label>`).join("")}
+        </div>
         <label>Speed <input type="range" id="rate" min="0.5" max="1.2" step="0.05" value="${s.rate}"> <output id="rate-out">${s.rate}</output></label>
-        <button class="btn" data-say="The quick brown fox jumps over the lazy dog.">🔊 Test voice</button>
+        <button class="btn" data-say="${VOICE_TEST}">🔊 Test voice</button>
       </fieldset>
       <fieldset><legend>Speech checker</legend>
         <p id="health" class="muted">Checking…</p>
@@ -1518,7 +1509,8 @@ async function viewSettings() {
   on("del-learner", "click", () => {
     if (confirm(`Remove ${store.currentLearner()} and their progress?`)) { store.removeLearner(store.currentLearner()); viewSettings(); }
   });
-  for (const id of ["language", "ttsSource", "serverVoice", "voice"]) on(id, "change", (e) => store.setSetting(id, e.target.value));
+  on("language", "change", (e) => store.setSetting("language", e.target.value));
+  document.querySelectorAll('input[name="reader"]').forEach((r) => r.addEventListener("change", () => { store.setSetting("reader", r.value); speak(VOICE_TEST).catch(() => {}); }));
   on("language", "change", (e) => {
     document.getElementById("l1-preview").innerHTML = e.target.value ? l1Html(e.target.value, store.checkup()) : "";
   });
@@ -1546,7 +1538,6 @@ async function viewSettings() {
     try { store.importData(await e.target.files[0].text()); toast("Progress restored."); viewSettings(); }
     catch (err) { toast(err.message); }
   });
-  if ("speechSynthesis" in window && !voices.length) speechSynthesis.onvoiceschanged = () => location.hash === "#/settings" && viewSettings();
   showHealth();
 }
 
