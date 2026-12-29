@@ -53,7 +53,7 @@ stage:
         p8: { body: man, figure: man-idle, mark: b-l2, pose: pray-standing, halo: add, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#c84a44", belt: "#e8d8b0", shoes: "#6a4a30" } }
         p9: { body: man, figure: old-man-idle, mark: b-r1, pose: pray-standing, halo: add, look: { eyes: "#2a1a10", skin: "#b07a4a", shirt: "#5a9a5a", belt: "#e8d8b0", shoes: "#6a4a30" } }
         p10: { body: woman, figure: woman-idle, mark: b-r2, pose: pray-standing, halo: add, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#e8a83a", belt: "#e8d8b0", shoes: "#6a4a30" } }
-        mary-c: { body: woman, figure: mary-idle, mark: c-l1, poses: { kneel: mary-pray }, pose: pray, halo: add, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+        mary-c: { body: woman, figure: mary-idle, recolor: { "#2a4f8f": "#4a8bdb", "#203d70": "#4a8bdb", "#7b2333": "#a8324c" }, mark: c-l1, poses: { kneel: mary-pray }, pose: pray, halo: add, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
         francis-c: { body: man, figure: saint-francis-idle, tonsure: crown, mark: c-l2, pose: pray-standing, halo: add, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" } }
         joseph-c: { body: man-beard, figure: joseph-idle, mark: c-r1, pose: pray-standing, halo: add, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060" } }
         perpetua-c: { body: woman, figure: saint-perpetua-idle, mark: c-r2, pose: pray-standing, halo: add, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a" } }
@@ -63,7 +63,7 @@ stage:
       set: heaven-saints
       cast:
         jesus-s: { body: man-beard, figure: jesus-risen-orans, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
-        mary-s: { body: woman, figure: mary-idle, mark: mary, poses: { kneel: mary-pray }, pose: pray, halo: add, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+        mary-s: { body: woman, figure: mary-idle, recolor: { "#2a4f8f": "#4a8bdb", "#203d70": "#4a8bdb", "#7b2333": "#a8324c" }, mark: mary, poses: { kneel: mary-pray }, pose: pray, halo: add, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
         nicholas-s: { body: man-beard, figure: saint-nicholas-pray, mark: f3, halo: add, look: { hair: "#d8d8d8", eyes: "#2a1a10", skin: "#c89060" } }
         kateri-s: { body: woman, figure: saint-kateri-idle, mark: f1, pose: pray-standing, halo: add, look: { hair: "#1a171c", eyes: "#2a1a10", skin: "#c08050" } }
         bakhita-s: { body: woman, figure: saint-bakhita-idle, mark: f2, pose: pray-standing, halo: add, look: { hair: "#141014", eyes: "#2a1a10", skin: "#6f4329" } }

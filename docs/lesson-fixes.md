@@ -435,3 +435,6 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Nothing leans against a wall without a reason: poles beside Nazareth's wall looked like a crooked beam (Dec 28).
 - Ribbons, streamers and flags carried in a line fly beside the line, never into the hair of the child behind (Dec 28).
 - In a party, check that nobody walks through anybody for the whole round, not only in the pictures.
+- A big animal behind people (the ox in the cave) moves slowly and very little: `size` with `calm: true` (his note, Dec 28).
+- Parts of the clothes, like a hood, must touch the body. Look at every new character from the side, too (the dad's hood stood a block behind his back; his note, Dec 28).
+- The choices of a question are short questions of their own, "A very big toy store? Being with God? Or a long nap on a cloud?", so the list is never rushed (his note, Dec 28).
