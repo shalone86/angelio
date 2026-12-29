@@ -181,7 +181,7 @@
   SETS["our-father-hill"] = function (THREE, scene, opts) {
     const base = SETS["beatitude-hill"](THREE, scene, opts);
     return { ...base,
-      marks: { ...base.marks, h1: at(-0.35, -2.75, -0.95), h2: at(1.0, -2.95, -1.0), h3: at(2.75, -3.2, -0.95), h4: at(1.62, -1.55, -0.95), h5: at(3.05, -1.55, -0.95), k1: at(-0.75, -1.35, -0.95), k2: at(0.42, -1.25, -0.95), k3: at(-0.05, 0.0, -1.0), k4: at(1.35, 0.0, -0.95) },
-      shots: { ...base.shots, wide: { pos: [-0.2, 2.35, 5.6], look: [-0.55, 1.1, -2.4] }, card: { pos: [-0.2, 2.6, 6.2], look: [-0.4, 1.5, -2.4] } } };
+      marks: { ...base.marks, h1: at(0.12, -2.75, -0.95), h2: at(1.4, -2.95, -1.0), h3: at(3.0, -3.2, -0.95), h4: at(2.02, -1.55, -0.95), h5: at(3.4, -1.55, -0.95), k1: at(-0.2, -1.2, -0.95), k2: at(0.86, -1.25, -0.95), k3: at(0.35, 0.0, -1.0), k4: at(1.75, 0.0, -0.95) },
+      shots: { ...base.shots, wide: { pos: [0.0, 2.35, 5.75], look: [-0.35, 1.1, -2.4] }, card: { pos: [-0.2, 2.6, 6.2], look: [-0.4, 1.5, -2.4] } } };
   };
 })(typeof window !== "undefined" ? window : globalThis);

@@ -22,6 +22,7 @@ music:
 
 stage:
   set: celebrate-party
+  mouths: smile              # small block mouths (his yes, Dec 28)
   season: easter
   beats: 192
   bpm: 112

@@ -30,6 +30,7 @@ thumb:
     - { kit: supper-table, scale: 0.8, pos: [-2.0, 0, 0.1] }
 stage:
   set: bethany-home
+  mouths: true               # small block mouths (his yes, Dec 28)
   cast:
     jesus: { body: man-beard, figure: jesus-idle, mark: jesus, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
     martha: { body: woman, figure: saint-martha-idle, recolor: { "#d8dce2": none }, mark: martha, look: { hair: "#4a2c1a", eyes: "#2a1a10", skin: "#c89060" } }

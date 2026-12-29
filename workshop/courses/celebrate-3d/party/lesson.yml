@@ -22,6 +22,7 @@ music:
 
 stage:
   set: celebrate-party
+  mouths: smile              # small block mouths (his yes, Dec 28)
   # `party:` is [beat, what, …] in beats of the song, 64 to the round, 192 in all (kits/party.js has the words; `candle` and `pair` are in kits/party-celebrate.js)
   # `stars: 2` or `stars: 3`: who comes only when the child has that many stars on every lesson
   cast:

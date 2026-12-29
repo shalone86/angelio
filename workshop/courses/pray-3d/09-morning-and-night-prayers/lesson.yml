@@ -30,6 +30,7 @@ thumb:
 
 stage:
   set: sisters-garden
+  mouths: true               # small block mouths (his yes, Dec 28)
   touch: [[sleepy, the bed]]
   cast:
     sister: { body: woman, figure: east-nun-idle, mark: host, hidden: true, poses: { sheet: east-nun-poses }, look: { hair: "#111111", eyes: "#2a1a10", skin: "#8a5636" } }

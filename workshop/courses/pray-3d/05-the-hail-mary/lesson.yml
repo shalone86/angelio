@@ -32,6 +32,7 @@ thumb:
     - { kit: lily-pot, scale: 1.25, pos: [2.3, 0, 0.1] }
 stage:
   set: sisters-garden
+  mouths: true               # small block mouths (his yes, Dec 28)
   cast:
     sister: { body: woman, figure: east-nun-idle, mark: host, hidden: true, poses: { sheet: east-nun-poses }, look: { hair: "#111111", eyes: "#2a1a10", skin: "#8a5636" } }
     kid: { body: child, figure: child-idle, mark: kid, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#5a3820", eyes: "#2a1a10", skin: "#e6bf92", shirt: "#3f7fd0", shoes: "#3a2a20" } }

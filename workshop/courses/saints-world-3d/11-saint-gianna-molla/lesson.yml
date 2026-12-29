@@ -31,6 +31,7 @@ thumb:
     - { figure: child-girl-idle, size: 1.25, pos: [1.38, 0, 0.1], face: -0.35, look: { hair: "#6a4020", eyes: "#2a1a10", skin: "#f2cfae", dress: "#e0a83a", shoes: "#5a3b26" } }
 stage:
   set: alps-slope
+  mouths: true               # small block mouths (his yes, Dec 28)
   cast:
     gianna-v: { body: woman, figure: saint-gianna-ski-idle, mark: top, look: { hair: "#3a2216", eyes: "#2a1a10", skin: "#f0c69a" } }
     f-1: { body: man, figure: man-idle, mark: f1, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#c8423a", belt: "#4a3020", shoes: "#5a4030" } }

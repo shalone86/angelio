@@ -35,6 +35,7 @@ thumb:
     - { tattoo: true, figure: martyr-libya-idle, size: 1.6, pos: [1.45, 0, -0.15], face: -0.2, look: { shoes: "#4a3020", hair: "#241812", eyes: "#2a1a10", skin: "#b88858" } }
 stage:
   set: copt-village
+  mouths: true               # small block mouths (his yes, Dec 28)
   cast:
     hany-v: { tattoo: true, body: man, figure: man-idle, mark: hany, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#dcb088", shirt: "#5a9a6a", belt: "#4a3020", shoes: "#5a4030" } }
     sameh-v: { tattoo: true, body: man-beard, figure: man-beard-idle, mark: sameh, look: { hair: "#241812", eyes: "#2a1a10", skin: "#d0a078", shirt: "#8a5ab0", belt: "#4a3020", shoes: "#5a4030" } }

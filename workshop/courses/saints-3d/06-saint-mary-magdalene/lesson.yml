@@ -31,6 +31,7 @@ thumb:
     - { kit: red-egg, scale: 2.6, pos: [-1.25, 0.1, 0.3] }
 stage:
   set: saints-shore
+  mouths: true               # small block mouths (his yes, Dec 28)
   cast:
     jesus: { body: man-beard, figure: jesus-idle, mark: caller, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
     mary-m: { body: woman, figure: mary-magdalene-idle, mark: fisher-1, poses: { sheet: mary-magdalene-poses }, look: { hair: "#6a2e1a", eyes: "#2a1a10", skin: "#d8a878" } }

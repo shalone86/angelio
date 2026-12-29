@@ -27,6 +27,7 @@ thumb:
     - { figure: child-girl-kneel, size: 1.35, pos: [0.88, 0, 0.1], face: -0.2, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#5a8ad0", belt: "#3f6cb0", shoes: "#3a2a20" } }
 stage:
   set: sisters-garden
+  mouths: true               # small block mouths (his yes, Dec 28)
   cast:
     sister: { body: woman, figure: east-nun-idle, mark: host, hidden: true, poses: { sheet: east-nun-poses }, look: { hair: "#111111", eyes: "#2a1a10", skin: "#8a5636" } }
     # the class is a mix of children (his note, Dec 21)
