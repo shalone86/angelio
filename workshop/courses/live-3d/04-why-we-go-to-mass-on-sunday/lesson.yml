@@ -104,6 +104,7 @@ sections:
       That is why we call it the Lord's Day.
     cues:
       - { at: 0, mary-m: { pose: pray-standing } }
+      - { at: But on Sunday, jesus-g: { mouth: smile } }
       - { at: So every, go: home, camera: wide, monk: point, kid: hands-back }
       - { at: That is why, monk: hands-back, kid: stand }
 

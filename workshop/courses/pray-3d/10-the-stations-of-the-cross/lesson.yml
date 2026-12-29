@@ -252,7 +252,7 @@ sections:
       We thank him, and we stay with him. And the way doesn't end at the tomb. Jesus rose from the dead! He is alive!
     cues:
       - { at: 0, go: friday, camera: wide }
-      - { at: And the way, go: easter, camera: risen, light: tomb.stone }
+      - { at: And the way, go: easter, camera: risen, light: tomb.stone, jesus-e: { mouth: smile } }
 
   - id: why-q
     say: "Why did Jesus give his life for us? because he was lost, because he loves us, or because he was sleepy?"

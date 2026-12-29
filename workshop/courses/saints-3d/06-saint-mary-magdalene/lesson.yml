@@ -130,7 +130,7 @@ sections:
     voices: { "Mary": jesus }
     quote: { cite: "John 20:16", highlight: "Mary!" }
     cues:
-      - { at: 0, card: quote, mary-g: { walk: mary-turn, head: ahead, eyes: normal } }
+      - { at: 0, card: quote, jesus-g: { mouth: smile }, mary-g: { walk: mary-turn, head: ahead, eyes: normal } }
       - { at: end, card: none }
 
   - id: explain-1

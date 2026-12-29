@@ -217,7 +217,7 @@ sections:
     say: >-
       Up she goes! She said,
     cues:
-      - { at: 0, camera: top, jesus-s: hold-out, ther-s: hold-out }
+      - { at: 0, camera: top, jesus-s: { pose: hold-out, mouth: smile }, ther-s: { pose: hold-out, mouth: smile } }
 
   - id: quote-3
     say: "the elevator which must raise me to heaven is your arms, O Jesus!"
