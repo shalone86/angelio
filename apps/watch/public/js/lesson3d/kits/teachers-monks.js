@@ -213,7 +213,7 @@
     far.box(-34, -0.4, -34, 34, -0.05, 14, (x, y, z) => pick(SNOW, x >> 1, 2, z >> 1)); const land = far.mesh(THREE, { cast: false }); land.position.y = -0.07; scene.add(land, G.mesh(THREE));
     const flakes = Array.from({ length: 110 }, () => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.03, 0.03), new THREE.MeshBasicMaterial({ color: "#ffffff" })); m.userData.ignoreBounds = true; scene.add(m); return m; });
     scene.add(new THREE.HemisphereLight("#eef4ff", "#a8a8b4", 0.7)); sun(THREE, scene, "#ffe6c4", 0.5, [-4, 8, 6], [0, 0, -1.6], 8);
-    const held = { cloak: heldVox(THREE, scene, clothVox(), 0.0165) }, blade = PROPS["long-roman-sword"]?.vox?.(); if (blade) { held.sword = heldVox(THREE, scene, blade, 0.0165); }
+    const held = { cloak: heldVox(THREE, scene, clothVox(), 0.0165) }, blade = PROPS["long-roman-sword"]?.vox?.(); if (blade) { held.sword = heldVox(THREE, scene, blade, 0.0165); held.sword.userData.grip = [0, 0.08, 0]; }
     return { held, marks: { martin: at(...M, 0.55), "martin-in": at(-4.6, 1.5, 1.4), beggar: at(0.68, 0.28, -0.6), w1: at(-1.75, -0.65, 0.7), w2: at(1.95, -0.65, -0.7), w3: at(-2.75, -0.45, 0.7), w4: at(2.85, -0.1, -0.85), "w1-in": at(0.3, -7.6, 0.1), "w2-in": at(0.4, -4.6, 0.1) },
       shots: { wide: { pos: [0.0, 1.85, 5.6], look: [0.0, 1.35, -1.4] }, card: { pos: [0, 1.9, 6.0], look: [0, 1.7, -1.4] }, near: { pos: [0.15, 1.4, 3.3], look: [0.12, 0.75, 0.0] }, ask: { pos: [0.0, 2.05, 5.9], look: [0.0, 0.35, -0.7] } },
       solids: [[-2.3, GZ, 2.4, 1.6, 5], [2.3, GZ, 2.4, 1.6, 5], [-4.6, -1.35, 0.5, 0.5, 2.5], [4.75, -1.3, 0.5, 0.5, 2.5]], solidNames: ["a gate tower", "a gate tower", "a fir", "a fir"],
