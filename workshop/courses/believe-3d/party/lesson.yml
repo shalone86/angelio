@@ -22,7 +22,7 @@ music:
   takes: [{}, { solo: accent, take: 1 }, { take: 2 }, { song: praise-salsa }, { beat: false }]
 
 stage:
-  mouths: true                # small block mouths
+  mouths: smile               # small block mouths
   set: believe-party
   # `party:` is [beat, what, …] in beats of the song: 48 to the round, 240 in all, three to the bar (the words are in kits/party-pray.js and kits/party.js).
   # `ribbon`: which of the seven ribbons this child carries in the line
