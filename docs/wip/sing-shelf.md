@@ -146,6 +146,10 @@ One button in the sing-along steps through them and remembers the last:
 - **His verdict on the three clips (Dec 29): "all sound good but could be better, like more precise hitting of the notes", and more clarity.**
   Clarity: the clone copies the sample's background noise (pauses at -29 dB in both), so the sample is cleaned first (demucs, vocals only: about -38 to -50 dB).
   Notes: `clone/tune.py` puts each note on pitch after singing (within 1/10 of a half step: Holy 19 to 41 of 48, Amazing Grace 10 to 25 of 35).
+- **His verdict on the cleaned, tuned set (Dec 29):** Amazing Grace and Were You There? are good enough. Holy is usable but "doesn't sound like me" with a slight
+  accent. The Our Father chant is the worst: "a lot of accent", "too fast, not like chant at all".
+  Now: Holy and the chant again from the "Go Tell It" sample (the cleanest one), the chant about half as fast, and a batch: Lord, I Want to Be a Christian;
+  Jacob's Ladder; Faith of Our Fathers; Holy God, We Praise Thy Name; Joyful, Joyful. `clone/hymn.py` makes any English hymn (dictionary pronunciations).
 - **His voice stays out of the repo** and off outside services unless he says so.
 
 ## Stand-in until he records: the tune on "la" or "doo" (his idea, Dec 21): no
