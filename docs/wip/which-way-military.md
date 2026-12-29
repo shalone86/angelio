@@ -1,6 +1,6 @@
 # Which Way, Lord?: a life in the military (his idea, Dec 29, 2026)
 
-**Status:** he said "yes, build them as written" (Dec 29). Built: 7 places (`workshop/three/kits/life-military.js`), uniforms (`uniform`, `cap`, `pin` in `which-way/people.js`), the scenes in `which-way/story.js`. Not live. **Next step:** record the new lines in both voices, show him, and ask before going live.
+**Status:** he said "yes, build them as written" (Dec 29). Built: 7 places (`workshop/three/kits/life-military.js`), uniforms (`uniform`, `cap`, `pin` in `which-way/people.js`), the scenes in `which-way/story.js`. His note: the plane and equipment needed more detail, so every machine was sculpted again from small blocks. He said "go live when the voices are done" (Dec 29). **Next step:** finish the recordings in both voices, then push.
 
 His ask: more kinds of military life (promoted, college first and then an officer, maybe a general), stories like saving a friend, being a medic or a
 pilot, and not only "soldier". Also: **no bells, stars or stickers in this game** (done).
