@@ -158,6 +158,7 @@ sections:
       - { at: It was Jesus, mary-m: { pose: pray-standing, head: ahead } }
       - { at: So Mary Magdalene hurried, go: news, camera: news, mary-n: { walk: mary-in }, peter-n: { pose: stand, eyes: sad }, john-n: { pose: arms-crossed, head: right }, andrew-n: { pose: think }, james-n: { head: down }, philip-n: { pose: hands-back }, bart-n: { head: right } }
       - { at: I have seen, mary-n: wave, peter-n: { eyes: normal, pose: think }, john-n: { pose: stand, head: ahead }, james-n: { head: ahead } }
+      - { at: "Mary! And", jesus-g: { mouth: smile } }   # the risen Jesus: calm, a smile at the warm moments (he picked these ideas, Dec 28)
 
   - id: messengers
     say: Who told the apostles first? A king, some soldiers, or the women?
@@ -234,6 +235,7 @@ sections:
       - { at: One day, camera: wide, baptist: { head: left } }
       - { at: So when, go: home, camera: wide, dad: { pose: hands-back, head: left }, kid: { pose: stand, head: down } }
       - { at: but we have, dad: { pose: point, head: ahead }, kid: { pose: hands-back, head: ahead } }
+      - { at: "One day", jesus-i: { mouth: smile } }   # the risen Jesus: calm, a smile at the warm moments (he picked these ideas, Dec 28)
 
   - id: raiseus
     say: What will Jesus do for us one day? Raise us up, forget about us, or turn us into angels?

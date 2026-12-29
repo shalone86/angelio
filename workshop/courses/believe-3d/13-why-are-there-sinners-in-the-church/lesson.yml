@@ -229,6 +229,7 @@ sections:
       - { at: Three times, john-l: { head: right }, james-l: { head: left } }
       - { at: Yes, peter-l: { pose: pray-standing } }
       - { at: Jesus forgave, thomas-l: stand }
+      - { at: "Jesus forgave", jesus-l: { mouth: smile } }   # the risen Jesus: calm, a smile at the warm moments (he picked these ideas, Dec 28)
 
   - id: peter-q
     say: "What did Jesus ask Peter? Are you hungry, do you love me, or can you swim?"

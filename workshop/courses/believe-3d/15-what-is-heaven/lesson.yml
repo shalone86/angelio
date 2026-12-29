@@ -262,6 +262,7 @@ sections:
     cues:
       - { at: 0, camera: wide }
       - { at: and shining, go: garden, camera: wide, light: garden.glory }
+      - { at: "All who love", jesus-g: { mouth: smile } }   # the risen Jesus: calm, a smile at the warm moments (he picked these ideas, Dec 28)
 
   - id: new-q
     say: "What will Jesus do when he comes again? Take a long trip? Make everything new? Or play hide and seek?"

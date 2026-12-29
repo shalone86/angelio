@@ -237,6 +237,7 @@ sections:
       - { at: When Jesus died, show: [mary-t, john-t], mary-t: { eyes: sad, head: down }, john-t: { eyes: sad, head: down } }
       - { at: But on the third, sfx: stone, light: tomb.stone, show: jesus-r, hide: [mary-t, john-t] }
       - { at: That is why, go: east, camera: venerate-all, light: church.candles }
+      - { at: "he rose from", jesus-r: { mouth: smile } }   # the risen Jesus: calm, a smile at the warm moments (he picked these ideas, Dec 28)
       # everyone makes the Sign of the Cross and bows down to the floor, a breath after one another (the prostrations of Clean Monday)
       - { at: In Eastern, bow-e: cross-east, mom-e: cross-east, man-e: cross-east, boy-e: cross-east, girl-e: cross-east, woman-e: cross-east }
       - { at: people bow, bow-e: kneel }

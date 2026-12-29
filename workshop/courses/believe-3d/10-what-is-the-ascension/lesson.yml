@@ -170,6 +170,7 @@ sections:
       - { at: until a cloud, light: ascend.cloud }
       - { at: We call this, hide: jesus-h, light: ascend.glory }
       - { at: Ascension means, camera: wide }
+      - { at: "and blessed his", jesus-h: { mouth: smile } }   # the risen Jesus: calm, a smile at the warm moments (he picked these ideas, Dec 28)
 
   - id: doing
     say: "What was Jesus doing when he went up to heaven? Hiding from his friends, sleeping, or blessing his friends?"
@@ -239,6 +240,7 @@ sections:
     cues:
       - { at: And he is not, go: east, camera: liturgy, light: church.candles }
       - { at: And at Mass, go: communion, camera: communion-ask, holds: { chalice: priest-c, baby: ma-c } }
+      - { at: "he knows your", jesus-g: { mouth: smile } }   # the risen Jesus: calm, a smile at the warm moments (he picked these ideas, Dec 28)
 
   - id: why
     say: "What is Jesus doing for us in heaven? Nothing at all, getting a place ready for us, or forgetting about us?"

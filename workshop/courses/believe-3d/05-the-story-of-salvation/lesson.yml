@@ -246,6 +246,7 @@ sections:
     cues:
       - { at: 0, camera: holy-family }
       - { at: Jesus died, go: easter, camera: garden, light: tomb.stone }
+      - { at: "God kept", jesus: { mouth: smile } }   # the risen Jesus: calm, a smile at the warm moments (he picked these ideas, Dec 28)
 
   - id: teach
     say: >-
