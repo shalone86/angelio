@@ -159,14 +159,14 @@
 
   // ───────── the sick by the lake ─────────
   SETS["healing-shore"] = function (THREE, scene, opts) {
-    const base = (SETS["beatitude-hill"] || SETS["galilee-day"])(THREE, scene, { ...opts, path: false, back: 1.4, keep: [[2.35, -1.75, 1.05], [3.55, -1.05, 0.5], [1.2, -0.5, 0.4], [3.1, -0.85, 0.35], [1.55, -2.6, 0.5], [1.3, -1.9, 0.5], [2.6, -2.75, 0.5], [0.3, -1.3, 0.5], [0.15, -2.55, 0.5], [3.75, -1.85, 0.5], [4.8, -2.2, 0.5], [3.2, -3.05, 0.5], [-0.8, -1.7, 0.5]] }), held = { flask: heldVox(THREE, scene, flaskVox(), 0.016) }, X = 2.35, Z = -1.75; held.flask.userData.grip = [0, 0.02, 0.13];
+    const base = (SETS["tobias-road"] || SETS["beatitude-hill"] || SETS["galilee-day"])(THREE, scene, { ...opts, path: false, back: 1.4, keep: [[2.35, -1.75, 1.05], [3.55, -1.05, 0.5], [1.2, -0.5, 0.4], [3.1, -0.85, 0.35], [1.4, -2.6, 0.5], [1.3, -1.9, 0.5], [2.6, -2.75, 0.5], [-0.35, -1.6, 0.5], [0.12, -2.95, 0.5], [3.95, -1.7, 0.5], [5.0, -2.1, 0.5], [3.45, -3.0, 0.5], [-1.3, -1.9, 0.5]] }), held = { flask: heldVox(THREE, scene, flaskVox(), 0.016) }, X = 2.35, Z = -1.75; held.flask.userData.grip = [0, 0.02, 0.13];
     put(THREE, scene, matVox(), 0.0265, X, 0.012, Z); const roll = rollVox(); put(THREE, scene, roll, 0.026, 3.55, 0.115, -1.05, 0.5); fine.put(THREE, scene, "basket", 1.2, 0, -0.5, { size: 0.022 }); fine.put(THREE, scene, "jug", 3.1, 0, -0.85, { size: 0.026, ry: 0.7 });
     for (const o of scene.children) if (o.isMesh && o.geometry?.parameters?.width < 0.08 && Math.abs(o.position.x - X) < 0.95 && Math.abs(o.position.z - Z) < 0.8) o.visible = false;   // no flowers through the mat
-    const near = [[0.3, -1.3], [0.15, -2.55], [3.75, -1.85], [4.8, -2.2], [3.2, -3.05], [-0.8, -1.7]];
+    const near = [[-0.35, -1.6], [0.12, -2.95], [3.95, -1.7], [5.0, -2.1], [3.45, -3.0], [-1.3, -1.9]];   // nobody hides a face
     return { ...base, held,
-      marks: { ...base.marks, healer: { pos: [1.55, 0, -2.6], face: 0.6 }, anointer: { pos: [1.3, 0, -1.9], face: 1.25 }, "helper-2": { pos: [2.6, 0, -2.75], face: -0.1 }, "on-mat": { pos: [X, 0.045, Z], face: Math.PI / 2 }, "up-2": { pos: [X + 0.1, 0, Z + 0.1], face: -0.5 }, ...Object.fromEntries(near.map(([x, z], i) => [`near-${i + 1}`, { pos: [x, 0, z], face: toward(x, z, 2.1, -1.95) }])) },
+      marks: { ...base.marks, healer: { pos: [1.4, 0, -2.6], face: 0.6 }, anointer: { pos: [1.3, 0, -1.9], face: 1.25 }, "helper-2": { pos: [2.6, 0, -2.75], face: -0.1 }, "on-mat": { pos: [X, 0.045, Z], face: Math.PI / 2 }, "up-2": { pos: [X - 0.08, 0, Z + 0.15], face: -0.5 }, ...Object.fromEntries(near.map(([x, z], i) => [`near-${i + 1}`, { pos: [x, 0, z], face: toward(x, z, 2.1, -1.95) }])) },
       solids: [...(base.solids || []), [1.2, -0.5, 0.35, 0.35, 0.25]], solidNames: [...(base.solidNames || (base.solids || []).map(() => "something")), "a basket"],
-      shots: { ...base.shots, heal: { pos: [2.1, 2.1, 2.9], look: [2.1, 0.62, -2.1] }, oil: { pos: [2.6, 1.55, 1.1], look: [2.2, 0.55, -2.0] } },
+      shots: { ...base.shots, heal: { pos: [1.8, 2.4, 4.0], look: [1.8, 0.75, -2.1] }, oil: { pos: [2.65, 1.9, 2.75], look: [2.6, 0.65, -2.0] } },
       tick(t, idle, since) { base.tick?.(t, idle, since); putBack(held); } };
   };
 
