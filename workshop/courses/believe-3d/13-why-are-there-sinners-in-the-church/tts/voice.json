@@ -2307,164 +2307,164 @@
    "key": "qwen:own-f|1.0|What happens in Confession? We win a prize, take a test, or Jesus forgives us?",
    "words": [
     [
-     0.432,
-     0.627,
+     0.359,
+     0.57,
      "What"
     ],
     [
-     0.64,
-     0.998,
+     0.584,
+     0.971,
      "happens"
     ],
     [
-     1.021,
-     1.162,
+     0.996,
+     1.148,
      "in"
     ],
     [
-     1.171,
-     1.637,
+     1.158,
+     1.663,
      "Confession?"
     ],
     [
-     2.378,
-     2.523,
+     2.448,
+     2.604,
      "We"
     ],
     [
-     2.532,
-     2.733,
+     2.614,
+     2.83,
      "win"
     ],
     [
-     2.746,
-     2.891,
+     2.844,
+     3.0,
      "a"
     ],
     [
-     2.9,
-     3.213,
+     3.01,
+     3.347,
      "prize,"
     ],
     [
-     3.566,
-     3.746,
+     3.528,
+     3.735,
      "take"
     ],
     [
-     3.757,
-     3.859,
+     3.748,
+     3.865,
      "a"
     ],
     [
-     3.865,
-     4.045,
+     3.873,
+     4.08,
      "test,"
     ],
     [
-     4.341,
-     4.48,
+     4.251,
+     4.381,
      "or"
     ],
     [
-     4.489,
-     4.841,
+     4.389,
+     4.719,
      "Jesus"
     ],
     [
-     4.864,
-     5.216,
+     4.74,
+     5.069,
      "forgives"
     ],
     [
-     5.239,
-     5.378,
+     5.09,
+     5.22,
      "us?"
     ]
    ],
-   "dur": 5.968
+   "dur": 5.88
   },
   "confess-q-recap": {
    "text": "What happens in Confession? We win a prize, take a test, or Jesus forgives us?",
    "key": "qwen:own-f|1.0|What happens in Confession? We win a prize, take a test, or Jesus forgives us?",
    "words": [
     [
-     0.432,
-     0.627,
+     0.359,
+     0.57,
      "What"
     ],
     [
-     0.64,
-     0.998,
+     0.584,
+     0.971,
      "happens"
     ],
     [
-     1.021,
-     1.162,
+     0.996,
+     1.148,
      "in"
     ],
     [
-     1.171,
-     1.637,
+     1.158,
+     1.663,
      "Confession?"
     ],
     [
-     2.378,
-     2.523,
+     2.448,
+     2.604,
      "We"
     ],
     [
-     2.532,
-     2.733,
+     2.614,
+     2.83,
      "win"
     ],
     [
-     2.746,
-     2.891,
+     2.844,
+     3.0,
      "a"
     ],
     [
-     2.9,
-     3.213,
+     3.01,
+     3.347,
      "prize,"
     ],
     [
-     3.566,
-     3.746,
+     3.528,
+     3.735,
      "take"
     ],
     [
-     3.757,
-     3.859,
+     3.748,
+     3.865,
      "a"
     ],
     [
-     3.865,
-     4.045,
+     3.873,
+     4.08,
      "test,"
     ],
     [
-     4.341,
-     4.48,
+     4.251,
+     4.381,
      "or"
     ],
     [
-     4.489,
-     4.841,
+     4.389,
+     4.719,
      "Jesus"
     ],
     [
-     4.864,
-     5.216,
+     4.74,
+     5.069,
      "forgives"
     ],
     [
-     5.239,
-     5.378,
+     5.09,
+     5.22,
      "us?"
     ]
    ],
-   "dur": 5.968
+   "dur": 5.88
   },
   "teach": {
    "text": "Now you're the teacher! Why are there sinners in the Church? Which sentence goes on the board? The Church is for perfect people. Jesus came to help sinners. Or God does not see us.",

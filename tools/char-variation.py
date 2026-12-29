@@ -4118,8 +4118,10 @@ def host_dad(pose="idle"):
             if v.get(q) == HAIR: v[q] = "#2c292b"                    # the beard, a little lighter than the hoodie (his note, Dec 27)
         for x, y, z, c in ((2, 2, e - 2, "#75716f"), (5, 2, e - 1, "#4e4b4a"), (5, 3, e - 1, "#75716f"), (1, 3, e, "#4e4b4a")):
             if v.get((x, y, z)) in (HAIR, "#2c292b"): v[(x, y, z)] = c
-        for x in (2, 3, 4): v.setdefault((x, 6, e - 2), "#0d0d10")   # the hood on his back
-        if (3, 5, e - 3) not in v and e > 4: v[(3, 5, e - 3)] = "#0d0d10"
+        if e > 4:                                                    # the hood, lying right against his back in every frame (his note, Dec 28: from the side it stood a block away from him)
+            for x, z in ((2, e - 2), (3, e - 2), (4, e - 2), (3, e - 3)):
+                ys = [y for a, y, b in v if a == x and b == z]
+                if ys: v.setdefault((x, max(ys) + 1, z), "#1a1a1e")
         if e > 4:                                                    # (his crouched frame hides the chest)
             for x in (2, 4): v[(x, min(y for a, y, z in v if a == x and z == e - 3), e - 3)] = "#08080a"
         out.append([(*q, c) for q, c in v.items()])

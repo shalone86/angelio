@@ -596,8 +596,8 @@
   // The ox and the donkey, by the manger (a tradition from Isaiah 1:3; Luke names only the manger).
   // Both are alive (his note, Dec 28): the ox lies and chews, looks round, gets up and eats; the donkey nods, flicks its ears, paws, eats, brays without a sound and lies down.
   const OX = { "#d88a4a": "#7a5638", "#c47536": "#6b4a30", "#fbf7ee": "#8a6444", "#f3d5bd": "#cdb498", "#8c5024": "#5a3c26" };
-  PROPS.ox = function (THREE, { spec } = {}) {   // `size`: 0.8 as before; 1.25 is a real ox, 1.6 one that stands a head taller than a man (his note, Dec 28); `calm`: only looks round and flicks its ears, when someone stands close before it
-    const group = new THREE.Group(), tick = root.LessonCore.beastFree(THREE, group, "cow-b", 0, 0, Math.PI / 2, spec?.size ?? 0.8, 0, OX, null, { kind: "ox", acts: spec?.calm ? [["look", 3], ["shake", 1.8], ["look", 2.6]] : [["look", 3], ["graze", 6], ["shake", 1.8], ["look", 2.6], ["lie", 9], ["nod", 2.4]] }); return { group, tick(t, idle) { tick(idle, 0); } }; };
+  PROPS.ox = function (THREE, { spec } = {}) {   // `size`: 0.8 as before; 1.25 is a real ox, 1.6 one that stands a head taller than a man (his note, Dec 28); `calm`: stands quietly, breathes, and now and then slowly looks round, when someone stands close before it
+    const group = new THREE.Group(), tick = root.LessonCore.beastFree(THREE, group, "cow-b", 0, 0, Math.PI / 2, spec?.size ?? 0.8, 0, OX, null, { kind: "ox", calm: !!spec?.calm, acts: spec?.calm ? [["rest", 7], ["look", 5]] : [["look", 3], ["graze", 6], ["shake", 1.8], ["look", 2.6], ["lie", 9], ["nod", 2.4]] }); return { group, tick(t, idle) { tick(idle, 0); } }; };
   PROPS.donkey = function (THREE, { spec } = {}) { const a = root.LessonCore.voxels.donkeyIn(THREE, { D: spec?.size ?? 0.034, plain: true, acts: [["look", 2.8], ["nod", 2.6], ["graze", 5], ["shake", 1.7], ["paw", 3], ["look", 2.4], ["call", 2.8], ["lie", 8]] }); return { group: a.group, tick(t, idle) { a.tick(idle, 1); } }; };
 
   // Small drawn icons for the cards (the player draws these beside a card's words): a note, a star, a chest, a heart.
