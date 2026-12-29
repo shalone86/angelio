@@ -341,6 +341,30 @@
         { m: "G4 2, F4 1", c: "C7 2, F 1" },
       ],
     },
+    // The What We Believe party's salsa verse (his ask, Dec 28, 2026): the same hymn in four. Its 16 bars last exactly as long as the 16 bars in three
+    // of `praise-bright` (116 × 4/3 beats a minute), so it can stand among them: `music.takes: [{}, { song: praise-salsa }, …]`.
+    "praise-salsa": {
+      title: "Praise to the Lord, the Almighty (salsa)", style: "Salsa", vibe: "Warm 155 BPM · trumpets, piano, bass, congas, claves and a bell",
+      bpm: 116 * 4 / 3, beats: 4, key: "F", lead: "trumpets", accent: null, keys: "epiano", bass: "bassGuitar", drums: "salsa", reverb: "room", swing: 0, free: 0,
+      bars: [
+        { m: "F4 1, F4 1.5, C5 1.5", c: "F 4" },
+        { m: "A4 1.5, G4 1, F4 1.5", c: "F 2, C7 2" },
+        { m: "E4 1, D4 1.5, C4 1.5", c: "Dm 2, Am 2" },
+        { m: "D4 1, E4 1.5, F4 1.5", c: "Bb 2, C7 2" },
+        { m: "G4 2.5, F4 1.5", c: "C7 4" },
+        { m: "F4 2.5, r 1.5", c: "F 4" },
+        { m: "F4 1, F4 1.5, C5 1.5", c: "F 4" },
+        { m: "A4 1.5, G4 1, F4 1.5", c: "Dm 4" },
+        { m: "E4 1, D4 1.5, C4 1.5", c: "Am 4" },
+        { m: "D4 1, E4 1.5, F4 1.5", c: "Bb 2, Gm 2" },
+        { m: "G4 2.5, E4 1.5", c: "C7 4" },
+        { m: "F4 2.5, r 1.5", c: "F 4" },
+        { m: "C5 1, C5 1.5, C5 1.5", c: "F 2, C7 2" },
+        { m: "D5 2.5, D5 1.5", c: "Bb 4" },
+        { m: "C5 1, Bb4 1.5, A4 1.5", c: "F 2, C7 2" },
+        { m: "G4 1.5, F4 2.5", c: "C7 2, F 2" },
+      ],
+    },
     "we-three-kings-bossa": {
       title: "We Three Kings", style: "Minor Bossa-Jazz", vibe: "Light 108 BPM · kalimba + strings pad + shaker 3/4",
       bpm: 108, beats: 3, key: "G", lead: "kalimba", accent: "epiano", keys: "epiano", pad: "strings", bass: "bassGuitar", drums: "bossa3", reverb: "room", swing: 0.04,
@@ -550,7 +574,7 @@
     const inKey = (m) => scale.includes(((m % 12) + 12) % 12);
     const step = (m, dir) => { let n = m + dir; while (!inKey(n)) n += dir; return n; };
     const tight = song.drums === "rootbeer" || song.drums === "grape" || song.drums === "bossa" || song.drums === "bossa3";
-    const free = tight ? Math.min(0.35, 0.18 + take * 0.08) : Math.min(0.8, 0.3 + take * 0.15);
+    const free = song.free ?? (tight ? Math.min(0.35, 0.18 + take * 0.08) : Math.min(0.8, 0.3 + take * 0.15));
     const flat = [];
     const bars = barsOf(song);
     bars.forEach((bar, bi) => { let b = 0; for (const [n, d] of parse(bar.m)) { if (n !== "r") flat.push({ m: midi(n), at: bi * song.beats + b, d, bar: bi, more: bi >= bars.length / 2 && song.twice ? 1.5 : 1 }); b += d; } });
@@ -699,10 +723,21 @@
       fallbackBrush(ts, { dur: 0.13, vol: vel * 0.045, freq: f * 1.02, q: 2.4, attack: 0.025, bus }); fallbackBrush(ts + 0.05, { dur: Math.max(0.12, dur * 0.85), vol: vel * 0.012, freq: f * 2, q: 1.4, attack: 0.06, bus });
     };
 
+    // two trumpets side by side, bright at the start of a note and rounder after, a slow shake on long ones; the second plays softly a third or so below, in the key
+    const playTrumpets = (m, ts, dur, vel, bus) => {
+      let low = m - 3; while (!inKey(low)) low--; const end = ts + Math.max(0.1, dur * 0.9);
+      for (const [note, v, off] of [[m, vel * 0.115, 1], [low, vel * 0.055, 0.997]]) { const f = 440 * 2 ** ((note - 69) / 12) * off, o = ctx.createOscillator(), lp = ctx.createBiquadFilter(), g = ctx.createGain(); o.type = "sawtooth"; o.frequency.setValueAtTime(f * 0.985, ts); o.frequency.exponentialRampToValueAtTime(f, ts + 0.045);
+        lp.type = "lowpass"; lp.Q.value = 0.8; lp.frequency.setValueAtTime(f * 1.5, ts); lp.frequency.linearRampToValueAtTime(Math.min(5600, f * 6), ts + 0.05); lp.frequency.setTargetAtTime(Math.min(3600, f * 3.6), ts + 0.09, 0.12);
+        g.gain.setValueAtTime(0, ts); g.gain.linearRampToValueAtTime(v * 1.2, ts + 0.03); g.gain.setTargetAtTime(v * 0.8, ts + 0.06, 0.1); g.gain.setTargetAtTime(0, end, 0.035);
+        if (dur > 0.6) { const shake = ctx.createOscillator(), d = ctx.createGain(); shake.frequency.value = 5.4; d.gain.setValueAtTime(0, ts + 0.25); d.gain.linearRampToValueAtTime(f * 0.007, ts + 0.6); shake.connect(d); d.connect(o.frequency); shake.start(ts); shake.stop(end + 0.3); }
+        o.connect(lp); lp.connect(g); g.connect(bus); o.start(ts); o.stop(end + 0.3); }
+    };
+
     const playNote = (inst, m, t, dur, vel, bus, role = "lead") => {
       const ts = Math.max(0.005, t);
       if (role === "lead" && leadId === "whistle") return playWhistle(m, ts, dur, vel, bus);
       if (role === "lead" && leadId === "steelpan") return playSteelPan(m, ts, dur, vel, bus);
+      if (role === "lead" && leadId === "trumpets") return playTrumpets(m, ts, dur, vel, bus);
       if (role === "lead" && leadId === "panflute") return playPanFlute(m, ts, dur, vel, bus);
       if (usePack && role === "keys" && keysId === "harp") return playSample("harp", m, ts, dur, vel, bus, 4800, 0.4, 0.95);
       if (usePack) {
@@ -839,6 +874,12 @@
           for (let h = 0; h < ch.d * 2; h++) if (inR(ch.at + h / 2)) playNote(instKeys, up[run[h % 6] % up.length], t0 + swing(ch.at + h / 2) * spb, 1.3 * spb, h === 0 ? 0.36 : 0.24, keysBus, "keys");
           hits = [];
         }
+        // salsa: the piano's montuno, two bars long, octaves and inner notes by turns, always a little before the beat; the last note of a bar already belongs to the next chord
+        if (song.drums === "salsa") {
+          const bar = Math.floor(ch.at / 4), end = ch.at + ch.d, notes = (c, k) => { const r = 60 + c.root > 67 ? 48 + c.root : 60 + c.root, th = c.kind === "m" ? 3 : 4; return k % 2 ? [r + 7, r + 12] : k % 4 === 0 ? [r, r + 12] : [r + th, r + th + 12]; };
+          [0, 1, 1.5, 2.5, 3.5].concat([4.5, 5.5, 6.5, 7.5]).forEach((q, k) => { const at = (bar - bar % 2) * 4 + q; if (at < ch.at || at >= end || !inR(at)) return; const c = at === end - 0.5 && q % 4 === 3.5 ? chords[(ci + 1) % chords.length] : ch; for (const m of notes(c, k)) playNote(instKeys, m, t0 + at * spb, 0.42 * spb, 0.3, keysBus, "keys"); });
+          hits = [];
+        }
         const kVel = solo === "bass" ? 0.15 : (solo === "drums" || solo === "perc") ? 0.18 : 0.22;
         for (const h of hits) if (h != null && h < ch.d && inR(ch.at + h)) {
           const kDur = (solo === "drums" || solo === "perc") ? 0.42 * spb : (h === 0 ? 1.1 : 0.45) * spb;
@@ -876,6 +917,10 @@
           // Sparse grounded bass stabs leaving space for the drum or percussion solo
           const stabs = ch.d >= 4 ? [[0, base, 0.65], [2, base + 7, 0.45]] : [[0, base, 0.55]];
           for (const [o, m, d] of stabs) if (o < ch.d && inR(ch.at + o)) playNote(instBass, m, t0 + (ch.at + o) * spb, bd(o, d), 0.68, bassBus, "bass");
+        } else if (song.drums === "salsa") {
+          // the tumbao: the fifth after two, then the next chord's root already on four
+          const pat = ch.d >= 4 ? [[1.5, base + 7, 1.3], [3, nb, 1.2]] : ch.at % 4 === 0 ? [[1.5, base + 7, 0.45]] : [[1, nb, 0.95]]; if (ch.at === 0) pat.unshift([0, base, 1.3]);
+          for (const [o, m, d] of pat) if (o < ch.d && inR(ch.at + o)) playNote(instBass, m, t0 + (ch.at + o) * spb, bd(o, d), 0.8, bassBus, "bass");
         } else if (song.drums === "bossa" && song.beats === 4) {
           const pat = [[0, base, 1.4], [1.5, base + 7, 0.45], [2, base, 1.4], [3.5, nb, 0.45]];
           for (const [o, m, d] of pat) if (o < ch.d && inR(ch.at + o)) playNote(instBass, m, t0 + (ch.at + o) * spb, bd(o, d), 0.72, bassBus, "bass");
@@ -1080,6 +1125,14 @@
           hitDrum("tomLo", t + 0.5 * spb, inBar % 2 ? 0.3 : 0.2); if (inBar % 2) hitDrum("tomLo", t, 0.36); if (inBar === 1) hitDrum("tomLo", t + 0.75 * spb, 0.22);
           if (inBar % 2) hitDrum("tamb", t, 0.24); if (inBar === 0 && bar % 2 === 0) hitDrum("bell", t, 0.13);
           if (inBar === 3 && bar % 4 === 3) { hitDrum("tomLo", t + 0.25 * spb, 0.3); hitDrum("tomLo", t + 0.75 * spb, 0.42); }
+        }
+      } else if (song.drums === "salsa") {
+        // salsa: the claves (three, then two), congas with two open strokes at the end of each bar, a bell, shakers in eighths, a roll into every fifth bar
+        for (let b = 0; b < nBars * 4; b++) if (inR(b)) {
+          const bar = Math.floor(b / 4), inBar = b % 4, t = t0 + b * spb, at = (list, name, vol) => { for (const c of list) if (Math.floor(c) === inBar) hitDrum(name, t + (c - inBar) * spb, vol); };
+          at(bar % 2 ? [1, 2] : [0, 1.5, 3], "rim", 0.46); at([3, 3.5], "tomHi", 0.46); at([1], "tomHi", 0.24); at(bar % 2 ? [1.5, 2] : [], "tomLo", 0.38); at([0, 2], "tomLo", 0.14);
+          at([0, 1, 2, 3], "bell", 0.15); at([1.5, 2.5, 3.5], "bell", 0.08); hitDrum("shake1", t, 0.26); hitDrum("shake2", t + 0.5 * spb, 0.18); at([0], "kick2", 0.36); at([1.5, 3], "kick2", 0.26);
+          if (bar % 4 === 3) at([2.5, 3, 3.25, 3.5, 3.75], "kitTomHi", 0.3); if (bar % 4 === 0) at([0], "hatOpen", 0.26);
         }
       } else if (song.drums === "calypso") {
         // an island dance: a soft deep drum on every beat, shakers in fours, a bell off the beat, hand drums that push into the next bar

@@ -640,13 +640,13 @@
     return pieces_.get(i);
   }
   // A party (core.js `loop`): the last section goes round and round, and its song with it. `music.takes`: the song played several ways, one after
-  // another ([{}, { solo: accent, take: 1 }, { beat: false }]), as one long loop that starts where the party starts.
+  // another ([{}, { solo: accent, take: 1 }, { song: praise-salsa }, { beat: false }]; `song`: another song of the same length), as one long loop that starts where the party starts.
   const LOOP = TL.loop;
   if (LOOP) document.body.classList.add("party");
   const intoMusic = () => { const d = musicLoop.duration; return (((t - (LOOP ? LOOP.t0 : 0)) % d) + d) % d; };
   async function renderMusic(o) {
     if (!MUSIC.takes) return window.LessonMusic.render(MUSIC.song, o);
-    const parts = []; for (const k of MUSIC.takes) parts.push(await window.LessonMusic.render(MUSIC.song, { ...o, ...k }));
+    const parts = []; for (const k of MUSIC.takes) parts.push(await window.LessonMusic.render(k.song || MUSIC.song, { ...o, ...k }));
     const duration = parts.reduce((n, p) => n + p.duration, 0), at = [0]; for (const p of parts) at.push(at[at.length - 1] + p.duration);
     const channels = [0, 1].map((ch) => { const out = new Float32Array(Math.round(duration * o.sampleRate)); parts.forEach((p, i) => out.set(p.channels[ch].subarray(0, Math.min(p.channels[ch].length, out.length - Math.round(at[i] * o.sampleRate))), Math.round(at[i] * o.sampleRate))); return out; });
     return { sampleRate: o.sampleRate, channels, duration };

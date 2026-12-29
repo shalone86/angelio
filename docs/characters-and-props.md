@@ -5,7 +5,7 @@ what exists. Made by `node tools/asset-list.mjs` (don't edit by hand); the Studi
 (angelio.org/studio/assets/). Each line: `slug`: name (how it's made; where it's used). "Not made yet" means a game or
 lesson wants it and uses a stand-in until it's made.
 
-## Characters (985)
+## Characters (986)
 
 - `abbot-idle`: The visiting abbot, standing (not made yet; Monastery Porter)
 - `abbot-walk`: The visiting abbot, walking (not made yet; Monastery Porter)
@@ -39,7 +39,7 @@ lesson wants it and uses a stand-in until it's made.
 - `baby-held`: A parent holding a baby, walking (not made yet; Mass Usher)
 - `baby-held-sit`: A parent holding a baby, sitting (not made yet; Mass Usher)
 - `baby-idle`: Baby (held) (voxel variation; Lesson: Saint Gianna and the Baby (saints-world-3d))
-- `baby-jesus`: Baby Jesus (SVG; Sticker World)
+- `baby-jesus`: Baby Jesus (SVG; Lesson: Who Is the Virgin Mary? (believe-3d), Sticker World)
 - `baby-lying-idle`: Baby (lying) (voxel variation; Lesson: Is Christmas Really Jesus' Birthday? (celebrate-3d), Lesson: The Days After Christmas (celebrate-3d), Lesson: The Story of Salvation, from Adam to Jesus (believe-3d), Lesson: What Is Advent? (celebrate-3d), Lesson: What Is Christmas? (celebrate-3d), Lesson: What Is Midnight Mass? (celebrate-3d), Lesson: What Is a Jesse Tree? (celebrate-3d), Lesson: What Is the Christmas Vigil? (celebrate-3d), Lesson: Why Did God Become Man? (believe-3d))
 - `base-female`: Base Female (pixel art; not used yet)
 - `base-female-saint-copy`: Base Female Saint copy (pixel art; not used yet)
@@ -281,7 +281,8 @@ lesson wants it and uses a stand-in until it's made.
 - `host-dad-idle`: Host dad idle (voxel variation; Lesson: Jesus Is Risen! (believe-3d), Lesson: Jesus' Life and Miracles (believe-3d), Lesson: Michael, Gabriel and Raphael (believe-3d), Lesson: The Story of Salvation, from Adam to Jesus (believe-3d), Lesson: The What We Believe Party (believe-3d), Lesson: What Are Angels? (believe-3d), Lesson: What Is Heaven? (believe-3d), Lesson: What Is the Ascension? (believe-3d), Lesson: What Is the Church? (believe-3d), Lesson: What Is the Trinity? (believe-3d), Lesson: Who Is God? (believe-3d), Lesson: Who Is the Holy Spirit? (believe-3d), Lesson: Who Is the Virgin Mary? (believe-3d), Lesson: Why Are There Sinners in the Church? (believe-3d), Lesson: Why Did God Become Man? (believe-3d), Lesson: Why Did Jesus Die on the Cross? (believe-3d))
 - `host-dad-poses`: Host dad poses (voxel variation; not used yet)
 - `host-dad-walk`: Host dad walk (voxel variation; not used yet)
-- `host-mom-idle`: Host mom idle (voxel variation; Lesson: What Is Advent? (celebrate-3d), Lesson: What Is the Trinity? (believe-3d))
+- `host-mom-idle`: Host mom idle (voxel variation; Lesson: The What We Believe Party (believe-3d), Lesson: What Is Advent? (celebrate-3d), Lesson: What Is the Trinity? (believe-3d))
+- `host-mom-poses`: Host mom poses (voxel variation; not used yet)
 - `host-mom-walk`: Host mom walk (voxel variation; not used yet)
 - `isaac-idle`: Isaac, carrying the wood (voxel variation; not used yet)
 - `isaiah-idle`: Isaiah (voxel variation; Lesson: Jesus Is Risen! (believe-3d), Lesson: The Story of Salvation, from Adam to Jesus (believe-3d), Lesson: What Is Ash Wednesday? (celebrate-3d), Lesson: What Is Epiphany? (celebrate-3d), Lesson: What Is Heaven? (believe-3d))
@@ -1093,7 +1094,7 @@ lesson wants it and uses a stand-in until it's made.
 - `squirrel-idle`: Squirrel, sitting (built in code; Garden Givers)
 - `squirrel-walk`: Squirrel, scampering (built in code; Garden Givers)
 
-## Props (1384)
+## Props (1385)
 
 - `advent-wreath`: Advent wreath (built in code, SVG; Lesson: What Is Advent? (celebrate), Lesson: What Is Advent? (celebrate-3d), Monastery Porter, Sticker World, Voxel Diorama)
 - `agnus-dei`: Lamb of God (SVG; Sticker World)
@@ -1826,6 +1827,7 @@ lesson wants it and uses a stand-in until it's made.
 - `lesson-ash-fire-bowl`: Metal fire bowl in a ring of stones (built in code; Watch & Sing 3D lessons)
 - `lesson-baby-cradle`: Baby in a cradle (3D kit name `baby-cradle`) (built in code; Watch & Sing 3D lessons)
 - `lesson-baby-heart`: Baby heart (3D kit name `baby-heart`) (built in code; Lesson: Saint Gianna and the Baby (saints-world-3d))
+- `lesson-baby-jesus`: Baby jesus (3D kit name `baby-jesus`) (built in code; not used yet)
 - `lesson-baby-linens`: Baby linens on a line (built in code; Watch & Sing 3D lessons)
 - `lesson-banana-plant`: Lesson banana plant (built in code; not used yet)
 - `lesson-bandura`: Bandura (3D kit name `bandura`) (built in code; Watch & Sing 3D lessons)
@@ -2201,7 +2203,7 @@ lesson wants it and uses a stand-in until it's made.
 - `lesson-study-armchair`: Grandpa's armchair (3D kit name `study-armchair`) (built in code; Watch & Sing 3D lessons)
 - `lesson-study-globe`: Globe on a wooden stand (3D kit name `study-globe`) (built in code; Watch & Sing 3D lessons)
 - `lesson-summa-books`: Pile of Saint Thomas's books (3D kit name `summa-books`) (built in code; Watch & Sing 3D lessons)
-- `lesson-swaddled-baby`: Baby in white swaddling (3D kit name `swaddled-baby`) (built in code; Lesson: Who Is the Virgin Mary? (believe-3d), Watch & Sing 3D lessons)
+- `lesson-swaddled-baby`: Baby in white swaddling (3D kit name `swaddled-baby`) (built in code; Watch & Sing 3D lessons)
 - `lesson-swiss-halberd`: Swiss Guard halberd (built in code; Watch & Sing 3D lessons)
 - `lesson-tall-clock`: Tall clock (3D kit name `tall-clock`) (built in code; Watch & Sing 3D lessons)
 - `lesson-tall-ship`: Lesson tall ship (built in code; not used yet)
@@ -2935,7 +2937,7 @@ lesson wants it and uses a stand-in until it's made.
 - `perpetua-house`: Perpetua house (built in code; Lesson: The Martyrs: Saint Perpetua (history-3d))
 - `peter-keys`: Peter keys (built in code; Lesson: Saints Peter and Paul in Rome (history-3d))
 - `peter-shore`: Peter shore (built in code; Lesson: Saints Peter and Paul in Rome (history-3d))
-- `peters-day`: Peters day (built in code; Lesson: Saint Carlo and the Highway to Heaven (saints-world-3d), Lesson: Saint Gianna and the Baby (saints-world-3d), Lesson: Saint John Paul the Second and Saint Teresa of Calcutta (history-modern-3d))
+- `peters-day`: Peters day (built in code; Lesson: Saint Carlo and the Highway to Heaven (saints-world-3d), Lesson: Saint Gianna and the Baby (saints-world-3d), Lesson: Saint John Paul the Second and Saint Teresa of Calcutta (history-modern-3d), Lesson: What Is the Church? (believe-3d))
 - `peters-loggia`: Peters loggia (built in code; Lesson: Today: One Church in Every Country (history-modern-3d))
 - `peters-square`: Peters square (built in code; Lesson: Saints Peter and Paul in Rome (history-3d))
 - `playset-advent`: Advent Evening (playset) (built in code; Sticker World)
@@ -3017,7 +3019,7 @@ lesson wants it and uses a stand-in until it's made.
 - `roman-house`: Roman house (built in code; Lesson: Is Easter Pagan? (celebrate-3d))
 - `roman-street`: Roman street (built in code; not used yet)
 - `rome-market`: Rome market (built in code; Lesson: Pope Saint Gregory the Great (history-middle-3d))
-- `rome-square`: Rome square (built in code; Lesson: What Is the Church? (believe-3d), Watch & Sing)
+- `rome-square`: Rome square (built in code; Watch & Sing)
 - `rope-monastery`: Rope monastery (built in code; Lesson: The Desert Fathers: Saint Anthony (history-3d), Lesson: The Jesus Prayer (pray-3d))
 - `rosary-bethlehem`: Rosary bethlehem (built in code; Lesson: The Rosary (pray-3d))
 - `rosary-cloth`: Rosary cloth (built in code; Lesson: The Rosary (pray-3d))

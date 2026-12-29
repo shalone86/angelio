@@ -428,3 +428,10 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Every animal gets a few idles of its own kind, never only a tail or a breath ("like the donkey in the nativity scene", Dec 28). Make it with `beastFree`, `donkeyIn`, `horseIn` or `llamaAlive`, never a plain `animal()` or `asProp`. Then look where it stands: idles behind somebody's back are not seen (the ox and donkey now look over the manger).
 - An animal that eats keeps its four feet on the grass ("many animals rise up off the ground when doing eat animation", Dec 28), and no animal is made of a few big boxes: about as many blocks as the horse.
 - Cats and dogs differ from place to place (his picks, Dec 28: three cats in eight coats, three dogs), and the games have the same ones as the lessons.
+- **One Baby Jesus for every lesson, with a halo; sometimes swaddled, sometimes not** (his note, Dec 28): the prop `baby-jesus` (`swaddled: false` for the other kind, `lie: 1.3` in someone's arms). New lessons use it. Other people's babies stay `swaddled-baby` or `little-baby`, and have no halo.
+- **An ox stands a good deal taller than a grown-up** (his note, Dec 28): `{ kit: ox, size: 1.6, calm: true }` behind the family, `calm` so its big head never dips into someone. A donkey fits a rider: `size: 0.045`.
+- Our Lady in heaven stands beside Jesus, in clothes that shimmer (his note, Dec 28): `recolor` her dress to `#4a8bdb` and her veil to `#a8324c`.
+- The answers in a question are read as separate short questions, with a stop after each ("This list sounds rushed", Dec 28): "Because Jesus is holy? Because nobody ever sins? Or because it has a big door?"
+- Nothing leans against a wall without a reason: poles beside Nazareth's wall looked like a crooked beam (Dec 28).
+- Ribbons, streamers and flags carried in a line fly beside the line, never into the hair of the child behind (Dec 28).
+- In a party, check that nobody walks through anybody for the whole round, not only in the pictures.

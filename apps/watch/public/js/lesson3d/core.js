@@ -380,7 +380,7 @@
   const SILKS = { "#c02c4a": 3, "#6a35b0": 3, "#1f7fa8": 3, "#e6b03a": 2.7 };
   // Cloth of light (his note, Dec 26, 2026: "the lady's clothes should be shimmering just like her halo"): the halo's gold band slides over white
   // or blue cloth in one of these colors, which shines by itself. For Our Lady when she appears, and only then. 4 in the same block attribute.
-  const LIGHT_CLOTH = { "#fefaef": 4, "#f8f3e5": 4, "#f3ecda": 4, "#4a8bdb": 4 };
+  const LIGHT_CLOTH = { "#fefaef": 4, "#f8f3e5": 4, "#f3ecda": 4, "#4a8bdb": 4, "#a8324c": 4 };   // (the last: her own wine-red veil)
   // Easter sunrise (his pick in the risen Jesus workshop, Dec 27, 2026): the risen Jesus' white robe, and only his, is rose and gold at the hem and
   // white at the shoulders, with little lights rising (`morning`). By the figure's name, not a color: 5 cloth, 6 belt in the block attribute, then its place.
   const RISEN = { "#f2efe4": 5, "#e6dfcc": 6 };

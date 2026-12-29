@@ -4133,7 +4133,7 @@ def host_mom(pose="idle"):
     for f in fs:
         v = {(x, y, z): c for x, y, z, c in f if c != INSIDE}; e = max(z for (_, _, z), c in v.items() if c == "#0066ff")
         for q, c in v.items():
-            if c not in (HAIR, SKIN, "#0066ff"): v[q] = "#1f5a3c" if q[2] == 0 else "#2f8a58"
+            if c not in (HAIR, SKIN, "#0066ff", "#00ff00"): v[q] = "#1f5a3c" if q[2] == 0 else "#2f8a58"
         for z in range(e + 2, e - 3, -1):
             for y in (2, 3):
                 if v.get((5, y, z)) == HAIR: v[(5, y, z)] = "#8f8b8c" if (z - e) % 2 else "#5f5b5d"
@@ -4165,6 +4165,7 @@ for _p in ("idle", "walk"):
     MAKERS[f"host-dad-{_p}"] = lambda _p=_p: host_dad(_p)
     MAKERS[f"host-mom-{_p}"] = lambda _p=_p: host_mom(_p)
 MAKERS["host-dad-poses"] = lambda: host_dad("poses")                # he dances at the party
+MAKERS["host-mom-poses"] = lambda: host_mom("poses")                # and she dances with him (Dec 28, 2026)
 
 
 def john_xxiii(pose="idle"):

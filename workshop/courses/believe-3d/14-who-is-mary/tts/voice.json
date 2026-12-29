@@ -498,148 +498,148 @@
    "dur": 18.862
   },
   "yes-q": {
-   "text": "What did the Virgin Mary say to God? No, yes, or maybe later?",
-   "key": "qwen:own-f|1.0|What did the Virgin Mary say to God? No, yes, or maybe later?",
+   "text": "What did the Virgin Mary say to God? No? Yes? Or maybe later?",
+   "key": "qwen:own-f|1.0|What did the Virgin Mary say to God? No? Yes? Or maybe later?",
    "words": [
     [
-     0.342,
-     0.55,
+     0.51,
+     0.722,
      "What"
     ],
     [
-     0.563,
-     0.77,
+     0.735,
+     0.947,
      "did"
     ],
     [
-     0.784,
-     0.933,
+     0.96,
+     1.113,
      "the"
     ],
     [
-     0.943,
-     1.323,
+     1.123,
+     1.511,
      "Virgin"
     ],
     [
-     1.348,
-     1.613,
+     1.535,
+     1.806,
      "Mary"
     ],
     [
-     1.63,
-     1.837,
+     1.823,
+     2.034,
      "say"
     ],
     [
-     1.85,
-     2.0,
+     2.048,
+     2.201,
      "to"
     ],
     [
-     2.01,
-     2.217,
+     2.21,
+     2.422,
      "God?"
     ],
     [
-     2.909,
-     3.45,
-     "No,"
+     3.142,
+     3.534,
+     "No?"
     ],
     [
-     3.594,
-     3.917,
-     "yes,"
+     4.42,
+     4.683,
+     "Yes?"
     ],
     [
-     4.041,
-     4.236,
-     "or"
+     5.428,
+     5.56,
+     "Or"
     ],
     [
-     4.249,
-     4.669,
+     5.569,
+     5.852,
      "maybe"
     ],
     [
-     4.696,
-     5.116,
+     5.871,
+     6.154,
      "later?"
     ]
    ],
-   "dur": 5.703
+   "dur": 6.688
   },
   "yes-q-recap": {
-   "text": "What did the Virgin Mary say to God? No, yes, or maybe later?",
-   "key": "qwen:own-f|1.0|What did the Virgin Mary say to God? No, yes, or maybe later?",
+   "text": "What did the Virgin Mary say to God? No? Yes? Or maybe later?",
+   "key": "qwen:own-f|1.0|What did the Virgin Mary say to God? No? Yes? Or maybe later?",
    "words": [
     [
-     0.342,
-     0.55,
+     0.51,
+     0.722,
      "What"
     ],
     [
-     0.563,
-     0.77,
+     0.735,
+     0.947,
      "did"
     ],
     [
-     0.784,
-     0.933,
+     0.96,
+     1.113,
      "the"
     ],
     [
-     0.943,
-     1.323,
+     1.123,
+     1.511,
      "Virgin"
     ],
     [
-     1.348,
-     1.613,
+     1.535,
+     1.806,
      "Mary"
     ],
     [
-     1.63,
-     1.837,
+     1.823,
+     2.034,
      "say"
     ],
     [
-     1.85,
-     2.0,
+     2.048,
+     2.201,
      "to"
     ],
     [
-     2.01,
-     2.217,
+     2.21,
+     2.422,
      "God?"
     ],
     [
-     2.909,
-     3.45,
-     "No,"
+     3.142,
+     3.534,
+     "No?"
     ],
     [
-     3.594,
-     3.917,
-     "yes,"
+     4.42,
+     4.683,
+     "Yes?"
     ],
     [
-     4.041,
-     4.236,
-     "or"
+     5.428,
+     5.56,
+     "Or"
     ],
     [
-     4.249,
-     4.669,
+     5.569,
+     5.852,
      "maybe"
     ],
     [
-     4.696,
-     5.116,
+     5.871,
+     6.154,
      "later?"
     ]
    ],
-   "dur": 5.703
+   "dur": 6.688
   },
   "lead-2": {
    "text": "She said yes to God! Then Jesus was born in Bethlehem. And who is Jesus? He is God! So the Catechism says",
@@ -1465,297 +1465,297 @@
    "key": "qwen:own-f|1.0|When Jesus was on the cross, the Virgin Mary stood close to him. She was very sad, but she did not leave him. Jesus gave her to his friend John, to be his mother. And he gave her to all of us! After Jesus went up to heaven, she prayed with his friends, and the Holy Spirit came.",
    "words": [
     [
-     0.422,
-     0.629,
+     0.345,
+     0.537,
      "When"
     ],
     [
-     0.642,
-     1.021,
+     0.549,
+     0.902,
      "Jesus"
     ],
     [
-     1.046,
-     1.252,
+     0.924,
+     1.117,
      "was"
     ],
     [
-     1.266,
-     1.415,
+     1.129,
+     1.268,
      "on"
     ],
     [
-     1.424,
-     1.574,
+     1.277,
+     1.416,
      "the"
     ],
     [
-     1.583,
-     1.848,
+     1.424,
+     1.67,
      "cross,"
     ],
     [
-     2.307,
-     2.447,
+     1.864,
+     1.994,
      "the"
     ],
     [
-     2.456,
-     2.811,
+     2.002,
+     2.33,
      "Virgin"
     ],
     [
-     2.834,
-     3.081,
+     2.351,
+     2.58,
      "Mary"
     ],
     [
-     3.097,
-     3.345,
+     2.594,
+     2.823,
      "stood"
     ],
     [
-     3.36,
-     3.662,
+     2.838,
+     3.116,
      "close"
     ],
     [
-     3.681,
-     3.821,
+     3.134,
+     3.263,
      "to"
     ],
     [
-     3.83,
-     4.023,
+     3.272,
+     3.451,
      "him."
     ],
     [
-     4.823,
-     5.02,
+     4.203,
+     4.388,
      "She"
     ],
     [
-     5.033,
-     5.305,
+     4.399,
+     4.655,
      "was"
     ],
     [
-     5.323,
-     5.672,
+     4.671,
+     4.998,
      "very"
     ],
     [
-     5.694,
-     5.967,
+     5.019,
+     5.275,
      "sad,"
     ],
     [
-     6.457,
-     6.664,
+     5.291,
+     5.547,
      "but"
     ],
     [
-     6.678,
-     6.828,
+     5.563,
+     5.748,
      "she"
     ],
     [
-     6.837,
-     7.045,
+     5.76,
+     6.016,
      "did"
     ],
     [
-     7.058,
-     7.265,
+     6.032,
+     6.288,
      "not"
     ],
     [
-     7.279,
-     7.486,
+     6.304,
+     6.56,
      "leave"
     ],
     [
-     7.499,
-     7.707,
+     6.576,
+     6.832,
      "him."
     ],
     [
-     8.508,
-     8.731,
+     7.413,
+     7.828,
      "Jesus"
     ],
     [
-     8.745,
-     8.901,
+     7.854,
+     8.143,
      "gave"
     ],
     [
-     8.911,
-     8.999,
+     8.162,
+     8.325,
      "her"
     ],
     [
-     9.004,
-     9.092,
+     8.336,
+     8.499,
      "to"
     ],
     [
-     9.098,
-     9.219,
+     8.509,
+     8.736,
      "his"
     ],
     [
-     9.227,
-     9.417,
+     8.75,
+     9.102,
      "friend"
     ],
     [
-     9.429,
-     9.584,
+     9.125,
+     9.414,
      "John,"
     ],
     [
-     9.708,
-     9.956,
+     9.62,
+     9.748,
      "to"
     ],
     [
-     9.972,
-     10.219,
+     9.757,
+     9.885,
      "be"
     ],
     [
-     10.235,
-     10.578,
+     9.893,
+     10.071,
      "his"
     ],
     [
-     10.6,
-     11.039,
+     10.083,
+     10.31,
      "mother."
     ],
     [
-     11.841,
-     12.076,
+     11.028,
+     11.203,
      "And"
     ],
     [
-     12.091,
-     12.261,
+     11.214,
+     11.341,
      "he"
     ],
     [
-     12.272,
-     12.573,
+     11.349,
+     11.574,
      "gave"
     ],
     [
-     12.592,
-     12.763,
+     11.588,
+     11.715,
      "her"
     ],
     [
-     12.773,
-     12.944,
+     11.723,
+     11.85,
      "to"
     ],
     [
-     12.954,
-     13.125,
+     11.858,
+     11.984,
      "all"
     ],
     [
-     13.135,
-     13.305,
+     11.992,
+     12.119,
      "of"
     ],
     [
-     13.316,
-     13.486,
+     12.127,
+     12.254,
      "us!"
     ],
     [
-     14.4,
-     14.655,
+     13.087,
+     13.353,
      "After"
     ],
     [
-     14.671,
-     15.036,
+     13.37,
+     13.751,
      "Jesus"
     ],
     [
-     15.059,
-     15.313,
+     13.775,
+     14.041,
      "went"
     ],
     [
-     15.33,
-     15.474,
+     14.058,
+     14.208,
      "up"
     ],
     [
-     15.483,
-     15.627,
+     14.218,
+     14.368,
      "to"
     ],
     [
-     15.636,
-     15.945,
+     14.378,
+     14.701,
      "heaven,"
     ],
     [
-     16.322,
-     16.465,
+     14.722,
+     14.872,
      "she"
     ],
     [
-     16.474,
-     16.782,
+     14.881,
+     15.205,
      "prayed"
     ],
     [
-     16.802,
-     17.0,
+     15.225,
+     15.433,
      "with"
     ],
     [
-     17.013,
-     17.211,
+     15.446,
+     15.654,
      "his"
     ],
     [
-     17.223,
-     17.587,
+     15.668,
+     16.049,
      "friends,"
     ],
     [
-     17.868,
-     18.004,
+     16.073,
+     16.281,
      "and"
     ],
     [
-     18.013,
-     18.111,
+     16.294,
+     16.444,
      "the"
     ],
     [
-     18.117,
-     18.329,
+     16.454,
+     16.777,
      "Holy"
     ],
     [
-     18.342,
-     18.591,
+     16.798,
+     17.179,
      "Spirit"
     ],
     [
-     18.607,
-     18.781,
+     17.203,
+     17.469,
      "came."
     ]
    ],
-   "dur": 19.762
+   "dur": 18.104
   },
   "ours": {
    "text": "Who is the Virgin Mary for us? Only a statue, a stranger, or our mother?",
@@ -2116,346 +2116,346 @@
    "dur": 5.129
   },
   "explain-4": {
-   "text": "God took her to heaven, body and soul! Eastern Catholics call this feast the Dormition. That means falling asleep. Roman Catholics call it the Assumption. Now the Virgin Mary is with Jesus, and she prays for us. We worship only God. But we love the Virgin Mary, and we honor her with icons and with statues. And we ask her, Mother of Jesus, please pray for us!",
-   "key": "qwen:own-f|1.0|God took her to heaven, body and soul! Eastern Catholics call this feast the Dormition. That means falling asleep. Roman Catholics call it the Assumption. Now the Virgin Mary is with Jesus, and she prays for us. We worship only God. But we love the Virgin Mary, and we honor her with icons and with statues. And we ask her, Mother of Jesus, please pray for us!",
+   "text": "God took her to heaven, body and soul! Eastern Catholics call this feast the Dormition. That means falling asleep. Roman Catholics call it the Assumption. Now, the Virgin Mary is with Jesus, and she prays for us. We worship only God. But we love the Virgin Mary, and we honor her with icons and with statues. And we ask her, Mother of Jesus, please pray for us!",
+   "key": "qwen:own-f|1.0|God took her to heaven, body and soul! Eastern Catholics call this feast the Dormition. That means falling asleep. Roman Catholics call it the Assumption. Now, the Virgin Mary is with Jesus, and she prays for us. We worship only God. But we love the Virgin Mary, and we honor her with icons and with statues. And we ask her, Mother of Jesus, please pray for us!",
    "words": [
     [
-     0.295,
-     0.579,
+     0.286,
+     0.57,
      "God"
     ],
     [
-     0.597,
-     0.881,
+     0.589,
+     0.873,
      "took"
     ],
     [
-     0.899,
-     1.104,
+     0.891,
+     1.097,
      "her"
     ],
     [
-     1.117,
-     1.322,
+     1.11,
+     1.316,
      "to"
     ],
     [
-     1.335,
-     1.777,
+     1.329,
+     1.772,
      "heaven,"
     ],
     [
-     2.189,
-     2.474,
+     2.12,
+     2.487,
      "body"
     ],
     [
-     2.492,
-     2.715,
+     2.511,
+     2.798,
      "and"
     ],
     [
-     2.729,
-     3.014,
+     2.816,
+     3.183,
      "soul!"
     ],
     [
-     3.841,
-     4.206,
+     4.03,
+     4.425,
      "Eastern"
     ],
     [
-     4.229,
-     4.725,
+     4.45,
+     4.985,
      "Catholics"
     ],
     [
-     4.757,
-     4.991,
+     5.02,
+     5.273,
      "call"
     ],
     [
-     5.006,
-     5.241,
+     5.289,
+     5.543,
      "this"
     ],
     [
-     5.256,
-     5.556,
+     5.559,
+     5.883,
      "feast"
     ],
     [
-     5.575,
-     5.745,
+     5.904,
+     6.087,
      "the"
     ],
     [
-     5.755,
-     6.316,
+     6.099,
+     6.704,
      "Dormition."
     ],
     [
-     7.004,
-     7.218,
+     7.5,
+     7.694,
      "That"
     ],
     [
-     7.232,
-     7.505,
+     7.706,
+     7.954,
      "means"
     ],
     [
-     7.523,
-     7.856,
+     7.969,
+     8.271,
      "falling"
     ],
     [
-     7.877,
-     8.21,
+     8.29,
+     8.591,
      "asleep."
     ],
     [
-     8.918,
-     9.257,
+     9.335,
+     9.698,
      "Roman"
     ],
     [
-     9.278,
-     9.669,
+     9.722,
+     10.14,
      "Catholics"
     ],
     [
-     9.693,
-     9.878,
+     10.167,
+     10.365,
      "call"
     ],
     [
-     9.89,
-     10.024,
+     10.378,
+     10.521,
      "it"
     ],
     [
-     10.032,
-     10.166,
+     10.53,
+     10.673,
      "the"
     ],
     [
-     10.174,
-     10.616,
+     10.682,
+     11.156,
      "Assumption."
     ],
     [
-     11.62,
-     11.821,
-     "Now"
+     12.061,
+     12.372,
+     "Now,"
     ],
     [
-     11.833,
-     11.978,
+     12.936,
+     13.05,
      "the"
     ],
     [
-     11.988,
-     12.355,
+     13.057,
+     13.347,
      "Virgin"
     ],
     [
-     12.379,
-     12.635,
+     13.366,
+     13.568,
      "Mary"
     ],
     [
-     12.651,
-     12.796,
+     13.581,
+     13.695,
      "is"
     ],
     [
-     12.805,
-     13.006,
+     13.702,
+     13.861,
      "with"
     ],
     [
-     13.019,
-     13.386,
+     13.871,
+     14.161,
      "Jesus,"
     ],
     [
-     13.624,
-     13.768,
+     14.296,
+     14.52,
      "and"
     ],
     [
-     13.777,
-     13.881,
+     14.534,
+     14.696,
      "she"
     ],
     [
-     13.887,
-     14.111,
+     14.706,
+     15.054,
      "prays"
     ],
     [
-     14.125,
-     14.269,
+     15.076,
+     15.299,
      "for"
     ],
     [
-     14.278,
-     14.382,
+     15.314,
+     15.475,
      "us."
     ],
     [
-     15.2,
-     15.364,
+     16.54,
+     16.71,
      "We"
     ],
     [
-     15.374,
-     15.728,
+     16.721,
+     17.086,
      "worship"
     ],
     [
-     15.75,
-     16.104,
+     17.109,
+     17.474,
      "only"
     ],
     [
-     16.126,
-     16.353,
+     17.498,
+     17.732,
      "God."
     ],
     [
-     17.341,
-     17.553,
+     18.685,
+     18.897,
      "But"
     ],
     [
-     17.566,
-     17.719,
+     18.91,
+     19.063,
      "we"
     ],
     [
-     17.729,
-     17.941,
+     19.073,
+     19.285,
      "love"
     ],
     [
-     17.955,
-     18.108,
+     19.298,
+     19.451,
      "the"
     ],
     [
-     18.117,
-     18.506,
+     19.461,
+     19.85,
      "Virgin"
     ],
     [
-     18.531,
-     18.801,
+     19.874,
+     20.145,
      "Mary,"
     ],
     [
-     19.133,
-     19.392,
+     20.476,
+     20.736,
      "and"
     ],
     [
-     19.408,
-     19.596,
+     20.752,
+     20.94,
      "we"
     ],
     [
-     19.608,
-     19.867,
+     20.952,
+     21.211,
      "honor"
     ],
     [
-     19.884,
-     20.071,
+     21.227,
+     21.415,
      "her"
     ],
     [
-     20.083,
-     20.342,
+     21.427,
+     21.686,
      "with"
     ],
     [
-     20.359,
-     20.834,
+     21.703,
+     22.178,
      "icons"
     ],
     [
-     20.865,
-     21.124,
+     22.208,
+     22.468,
      "and"
     ],
     [
-     21.14,
-     21.4,
+     22.484,
+     22.744,
      "with"
     ],
     [
-     21.416,
-     21.964,
+     22.76,
+     23.308,
      "statues."
     ],
     [
-     22.652,
-     22.873,
+     23.998,
+     24.194,
      "And"
     ],
     [
-     22.887,
-     23.046,
+     24.207,
+     24.348,
      "we"
     ],
     [
-     23.056,
-     23.277,
+     24.358,
+     24.554,
      "ask"
     ],
     [
-     23.291,
-     23.45,
+     24.567,
+     24.708,
      "her,"
     ],
     [
-     23.461,
-     23.743,
+     24.837,
+     25.105,
      "Mother"
     ],
     [
-     23.761,
-     23.92,
+     25.123,
+     25.275,
      "of"
     ],
     [
-     23.93,
-     24.335,
+     25.284,
+     25.67,
      "Jesus,"
     ],
     [
-     24.36,
-     24.642,
+     25.914,
+     26.17,
      "please"
     ],
     [
-     24.66,
-     24.942,
+     26.186,
+     26.442,
      "pray"
     ],
     [
-     24.96,
-     25.181,
+     26.458,
+     26.658,
      "for"
     ],
     [
-     25.195,
-     25.355,
+     26.671,
+     26.815,
      "us!"
     ]
    ],
-   "dur": 25.916
+   "dur": 27.367
   },
   "ask-q": {
    "text": "What do we ask the Virgin Mary to do? Pray for us, clean our room, or make it snow?",
@@ -2662,233 +2662,233 @@
    "dur": 6.182
   },
   "teach": {
-   "text": "Now you're the teacher! Who is the Virgin Mary? Which sentence goes on the board? She is one of the angels. She is the Mother of God, and our mother. Or, she lived on the moon?",
-   "key": "qwen:own-f|1.0|Now you're the teacher! Who is the Virgin Mary? Which sentence goes on the board? She is one of the angels. She is the Mother of God, and our mother. Or, she lived on the moon?",
+   "text": "Now you're the teacher! Who is the Virgin Mary? Which sentence goes on the board? She is one of the angels. She is the Mother of God, and our mother. Or she lived on the moon.",
+   "key": "qwen:own-f|1.0|Now you're the teacher! Who is the Virgin Mary? Which sentence goes on the board? She is one of the angels. She is the Mother of God, and our mother. Or she lived on the moon.",
    "words": [
     [
-     0.342,
-     0.626,
+     0.386,
+     0.676,
      "Now"
     ],
     [
-     0.644,
-     0.927,
+     0.695,
+     0.984,
      "you're"
     ],
     [
-     0.945,
-     1.15,
+     1.003,
+     1.212,
      "the"
     ],
     [
-     1.163,
-     1.604,
+     1.226,
+     1.676,
      "teacher!"
     ],
     [
-     2.648,
-     2.777,
+     2.258,
+     2.423,
      "Who"
     ],
     [
-     2.785,
-     2.915,
+     2.434,
+     2.599,
      "is"
     ],
     [
-     2.923,
-     3.053,
+     2.61,
+     2.775,
      "the"
     ],
     [
-     3.061,
-     3.39,
+     2.786,
+     3.205,
      "Virgin"
     ],
     [
-     3.411,
-     3.64,
+     3.232,
+     3.524,
      "Mary?"
     ],
     [
-     4.473,
-     4.701,
+     4.251,
+     4.534,
      "Which"
     ],
     [
-     4.715,
-     5.092,
+     4.552,
+     5.019,
      "sentence"
     ],
     [
-     5.116,
-     5.344,
+     5.048,
+     5.331,
      "goes"
     ],
     [
-     5.359,
-     5.488,
+     5.349,
+     5.509,
      "on"
     ],
     [
-     5.496,
-     5.625,
+     5.519,
+     5.679,
      "the"
     ],
     [
-     5.633,
-     5.861,
+     5.689,
+     5.971,
      "board?"
     ],
     [
-     6.605,
      6.739,
+     6.875,
      "She"
     ],
     [
-     6.747,
-     6.88,
+     6.884,
+     7.021,
      "is"
     ],
     [
-     6.889,
-     7.073,
+     7.03,
+     7.219,
      "one"
     ],
     [
-     7.085,
-     7.218,
+     7.231,
+     7.368,
      "of"
     ],
     [
-     7.226,
-     7.36,
+     7.377,
+     7.513,
      "the"
     ],
     [
-     7.368,
-     7.808,
+     7.522,
+     7.975,
      "angels."
     ],
     [
-     8.526,
-     8.655,
+     8.656,
+     8.858,
      "She"
     ],
     [
-     8.663,
-     8.792,
+     8.871,
+     9.072,
      "is"
     ],
     [
-     8.8,
-     8.928,
+     9.085,
+     9.287,
      "the"
     ],
     [
-     8.937,
-     9.164,
+     9.3,
+     9.656,
      "Mother"
     ],
     [
-     9.179,
-     9.308,
+     9.679,
+     9.881,
      "of"
     ],
     [
-     9.316,
-     9.494,
+     9.894,
+     10.173,
      "God,"
     ],
     [
-     9.643,
-     9.985,
+     10.338,
+     10.594,
      "and"
     ],
     [
-     10.006,
-     10.348,
+     10.61,
+     10.866,
      "our"
     ],
     [
-     10.37,
-     10.807,
+     10.882,
+     11.209,
      "mother."
     ],
     [
-     11.668,
-     12.017,
-     "Or,"
+     11.777,
+     11.956,
+     "Or"
     ],
     [
-     12.2,
-     12.346,
+     11.968,
+     12.147,
      "she"
     ],
     [
-     12.356,
-     12.614,
+     12.158,
+     12.475,
      "lived"
     ],
     [
-     12.63,
-     12.776,
+     12.495,
+     12.674,
      "on"
     ],
     [
-     12.786,
-     12.932,
+     12.685,
+     12.864,
      "the"
     ],
     [
-     12.941,
-     13.143,
-     "moon?"
+     12.876,
+     13.124,
+     "moon."
     ]
    ],
-   "dur": 13.751
+   "dur": 13.727
   },
   "teach-recap": {
    "text": "True or false? We worship only God.",
    "key": "qwen:own-f|1.0|True or false? We worship only God.",
    "words": [
     [
-     0.455,
-     0.625,
+     0.473,
+     0.759,
      "True"
     ],
     [
-     0.636,
-     0.759,
+     0.777,
+     0.984,
      "or"
     ],
     [
-     0.767,
-     0.985,
+     0.997,
+     1.363,
      "false?"
     ],
     [
-     1.764,
-     1.938,
+     2.072,
+     2.274,
      "We"
     ],
     [
-     1.949,
-     2.323,
+     2.287,
+     2.721,
      "worship"
     ],
     [
-     2.347,
-     2.722,
+     2.749,
+     3.184,
      "only"
     ],
     [
-     2.745,
-     2.986,
+     3.212,
+     3.491,
      "God."
     ]
    ],
-   "dur": 3.692
+   "dur": 4.138
   },
   "taught": {
    "text": "Your class learned it! You're a great teacher.",

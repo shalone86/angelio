@@ -221,12 +221,12 @@
     // a niche in the wall with a clay lamp
     box(0.5, 0.4, 0.06, "#8a7654", -0.2, 1.55, WZ + 0.17, { cast: false, recv: false }); box(0.14, 0.05, 0.1, "#a8623a", -0.2, 1.4, WZ + 0.22, { cast: false });
     const nl = box(0.03, 0.06, 0.03, "#ffb347", -0.14, 1.455, WZ + 0.22, { cast: false, emissive: new THREE.Color("#ff9a2a") });
-    // Joseph's bench: a thick plank on two stumps; a board, a mallet, an adze; shavings; poles in the corner; tools on pegs
+    // Joseph's bench: a thick plank on two stumps; a board, a mallet, an adze; shavings; lumber by the wall; tools on pegs
     box(1.3, 0.1, 0.5, WOOD, -1.3, 0.62, -1.45, { ry: 0.03 }); box(0.32, 0.57, 0.32, DWOOD, -1.8, 0.285, -1.45, { ry: 0.3 }); box(0.3, 0.57, 0.3, "#5a3e20", -0.8, 0.285, -1.45, { ry: 0.6 });
     box(0.8, 0.05, 0.18, "#c8a878", -1.4, 0.695, -1.4, { ry: 0.14 });
     box(0.05, 0.05, 0.28, DWOOD, -0.85, 0.695, -1.4, { ry: 0.5 }); box(0.13, 0.09, 0.09, "#7a6a5a", -0.8, 0.7, -1.3, { ry: 0.5 });
     for (let i = 0; i < 10; i++) box(0.06, 0.02, 0.05, "#e0c898", -1.9 + hash(i, 41) * 1.3, 0.012 + (i % 3) * 0.004, -1.0 + hash(i, 42) * 0.45, { cast: false, ry: hash(i, 43) * 3 });
-    for (let i = 0; i < 3; i++) { const m = box(0.09, 1.7, 0.09, i % 2 ? "#7a5a34" : "#6a4a2a", -2.0 + 0.012 * i, 0.85, -0.3 + i * 0.2); m.rotation.z = -0.13; }
+    for (const [y, x, z, c] of [[0.04, -2.06, -0.42, "#8a6438"], [0.04, -1.93, -0.4, "#7a5a34"], [0.125, -2.05, -0.44, "#96703f"], [0.125, -1.94, -0.41, "#84603a"], [0.21, -2.0, -0.4, "#a07a48"]]) box(0.12, 0.08, 1.0, c, x, y, z);   // his lumber, stacked flat along the wall (poles that leaned there looked like a crooked beam: his note, Dec 28)
     for (const [x, w, h, c] of [[-1.75, 0.34, 0.1, "#7a7a80"], [-1.3, 0.06, 0.34, DWOOD], [-0.95, 0.2, 0.2, "#8a6a3a"]]) { box(0.04, 0.04, 0.12, DWOOD, x, 1.5, WZ + 0.2, { recv: false }); box(w, h, 0.03, c, x, 1.47 - h / 2, WZ + 0.22, { cast: false, recv: false }); }
     // the clay oven in the corner, with bread on a flat stone; a hand mill; water jars; a basket
     for (let k = 0; k < 4; k++) box(0.62 - k * 0.11, 0.14, 0.62 - k * 0.11, k % 2 ? "#a8704a" : "#9a6442", 1.72, 0.07 + k * 0.14, 1.0);
