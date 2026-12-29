@@ -8,7 +8,7 @@ const { LESSONS } = await get("data/lessons.js"), { CONVERSATIONS } = await get(
 const { CHECKUP_SENTENCES } = await get("checkup.js"), { splitSentences, saidId, saidKey } = await get("said.js");
 const words = new Set(), sent = new Set(), left = new Set(), all = (x) => (typeof x === "string" ? [x] : Array.isArray(x) ? x.flatMap(all) : x && typeof x === "object" ? Object.values(x).flatMap(all) : []);
 const w = (...t) => t.flat(9).filter(Boolean).forEach((x) => words.add(x.replace(/ \(.*\)$/, "")));
-const s = (...t) => t.flat(9).filter(Boolean).forEach((x) => { for (const p of splitSentences(x).map((y) => y.trim()).filter(Boolean)) (/[/ˈːəɪʊɛæʌɔɑθðʃʒŋɹɚɝ_~→\[\]]|(^|[\s“"'‘(])(?![AaIO]\b)\p{L}($|[\s”"'’.,;:!?)-])|(\p{L})\3\3|\p{L}- |-\p{Ll}{1,3}\b(?=[”"\s,.])/u.test(p) ? left : sent).add(p); });
+const s = (...t) => t.flat(9).filter(Boolean).forEach((x) => { for (const p of splitSentences(x).map((y) => y.trim()).filter(Boolean)) (/[/ˈːəɪʊɛæʌɔɑθðʃʒŋɹɚɝ_~→\[\]]|(^|[\s“"‘(]|(?<!\p{L})')(?![AaIO]\b)\p{L}($|[\s”"'’.,;:!?)-])|(\p{L})\3\3|\p{L}- |-\p{Ll}{1,3}\b(?=[”"\s,.])/u.test(p) ? left : sent).add(p); });
 for (const p of PHONEMES) { w(p.key, p.spellings.map((x) => x[1]), p.positions ? Object.values(p.positions) : [], p.words, p.pairs ?? []); s(p.sentence, p.how, p.tip, Object.values(p.esl ?? {})); }
 for (const g of GRAPHEMES) { w(g.sounds.map((x) => x[1]), g.words, g.pairs ?? []); s(g.sentence, g.note, GRAPHEME_TYPES[g.type].blurb); }
 for (const g of [...HOMOPHONES, ...HARD_HOMOPHONES]) { w(g[0][0]); s(g.map(([, m]) => `Which spelling means ${spokenClue(m)}?`)); }

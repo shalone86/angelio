@@ -1,0 +1,2202 @@
+{
+ "line-14l720f": {
+  "n": 1,
+  "text": "Luganda p has no puff of air, so English ears can hear “big” for pig.",
+  "say": "Luganda {puh} has no puff of air, so English ears can hear big for pig."
+ },
+ "line-t2c65b": {
+  "n": 3,
+  "text": "Arabic has no /p/, so it often becomes /b/: “bark” for park, “bin” for pin.",
+  "say": "Arabic has no {puh}, so it often becomes {buh}. Bark for park. Bin, for a pin."
+ },
+ "line-fh686a": {
+  "n": 4,
+  "text": "Korean /p/ may be unaspirated at the start of words and sound like /b/ to English ears.",
+  "say": "Korean {puh} may be unaspirated at the start of words and sound like {buh} to English ears."
+ },
+ "line-11xsec6": {
+  "n": 5,
+  "text": "/f/ words may be said with /p/ (“pan” for fan).",
+  "say": "{fff} words may be said with {puh}, pan for fan."
+ },
+ "line-1enssp7": {
+  "n": 6,
+  "text": "Keep /p/ for p-words only.",
+  "say": "Keep {puh} for {puh} words only."
+ },
+ "line-igddjj": {
+  "n": 7,
+  "text": "Spanish /p/ has almost no puff of air, so English listeners may hear “big” instead of “pig”.",
+  "say": "Spanish {puh} has almost no puff of air, so English listeners may hear big instead of pig."
+ },
+ "line-1o10oqw": {
+  "n": 8,
+  "text": "French /p/ has no puff of air.",
+  "say": "French {puh} has no puff of air."
+ },
+ "line-bbkue2": {
+  "n": 10,
+  "text": "Italian /p/ has no puff of air.",
+  "say": "Italian {puh} has no puff of air."
+ },
+ "line-1bs58n4": {
+  "n": 11,
+  "text": "Word-final /p/ is often unreleased so it can disappear.",
+  "say": "Word-final {puh} is often unreleased so it can disappear."
+ },
+ "line-g1g1wp": {
+  "n": 12,
+  "text": "Final /p/ is unreleased and can sound dropped.",
+  "say": "Final {puh} is unreleased and can sound dropped."
+ },
+ "line-2bjfg2": {
+  "n": 13,
+  "text": "Press your lips together and pop them open — like /p/, but turn your voice on.",
+  "say": "Press your lips together and pop them open, like {puh}, but turn your voice on."
+ },
+ "line-dzvubx": {
+  "n": 14,
+  "text": "Touch your throat: you should feel a buzz on /b/ but not on /p/.",
+  "say": "Touch your throat, you should feel a buzz on {buh} but not on {puh}."
+ },
+ "line-hiz5ik": {
+  "n": 16,
+  "text": "For English /b/, press your lips fully together every time, so “berry” doesn’t sound like “very”.",
+  "say": "For English {buh}, press your lips fully together every time, so berry doesn't sound like very."
+ },
+ "line-iu6jsx": {
+  "n": 17,
+  "text": "In Spanish, b and v are the same sound, and between vowels b softens (lips don’t fully close).",
+  "say": "In Spanish, {buh} and {vvv} are the same sound, and between vowels it softens. The lips don't fully close."
+ },
+ "line-e1u2n9": {
+  "n": 18,
+  "text": "Close your lips all the way for /b/; use teeth-on-lip for /v/.",
+  "say": "Close your lips all the way for {buh}. Use teeth-on-lip for {vvv}."
+ },
+ "line-1v1311v": {
+  "n": 19,
+  "text": "At the end of a word, German turns /b/ into /p/ (“cap” for cab).",
+  "say": "At the end of a word, German turns {buh} into {puh}. Cap, instead of cab."
+ },
+ "line-1f0k8df": {
+  "n": 20,
+  "text": "Final /b/ becomes /p/ in Polish.",
+  "say": "Final {buh} becomes {puh} in Polish."
+ },
+ "line-1gbs92": {
+  "n": 21,
+  "text": "Final /b/ becomes /p/ in Turkish.",
+  "say": "Final {buh} becomes {puh} in Turkish."
+ },
+ "line-zkforj": {
+  "n": 22,
+  "text": "Because Arabic lacks /p/, learners sometimes over-correct and say /p/ for /b/.",
+  "say": "Because Arabic lacks {puh}, learners sometimes over-correct and say {puh} for {buh}."
+ },
+ "line-dhqsz8": {
+  "n": 23,
+  "text": "Check the pair “pig/big”.",
+  "say": "Check the pair pig and big."
+ },
+ "line-1vqg287": {
+  "n": 24,
+  "text": "Korean has no /v/, so /v/ words are often said with /b/ (“berry” for very).",
+  "say": "Korean has no {vvv}, so {vvv} words are often said with {buh}, berry for very."
+ },
+ "line-w8exif": {
+  "n": 25,
+  "text": "Japanese has no /v/; /v/ words are often said with /b/ (“best” for vest).",
+  "say": "Japanese has no {vvv}. {vvv} words are often said with {buh}. Best, instead of vest."
+ },
+ "line-17ybyg8": {
+  "n": 26,
+  "text": "/v/ words are often said with /b/ (“bery” for very).",
+  "say": "{vvv} words are often said with {buh}, bery for very."
+ },
+ "line-n1gwyr": {
+  "n": 27,
+  "text": "Mandarin “b” is voiceless.",
+  "say": "Mandarin {buh} is voiceless."
+ },
+ "line-131r7m9": {
+  "n": 28,
+  "text": "English /b/ needs your voice on (feel the buzz).",
+  "say": "English {buh} needs your voice on, feel the buzz."
+ },
+ "line-p2bp29": {
+  "n": 30,
+  "text": "Stop cleanly on the t, with nothing after it.",
+  "say": "Stop cleanly on the {tuh}, with nothing after it."
+ },
+ "line-1jmxn78": {
+  "n": 32,
+  "text": "English /t/ is in between: tongue tip on the gum ridge, with a puff of air.",
+  "say": "English {tuh} is in between, tongue tip on the gum ridge, with a puff of air."
+ },
+ "line-129k93f": {
+  "n": 33,
+  "text": "Spanish /t/ touches the teeth and has no puff of air.",
+  "say": "Spanish {tuh} touches the teeth and has no puff of air."
+ },
+ "line-bgt6z1": {
+  "n": 34,
+  "text": "French /t/ is on the teeth with no puff.",
+  "say": "French {tuh} is on the teeth with no puff."
+ },
+ "line-elwpot": {
+  "n": 35,
+  "text": "Final /t/ is unreleased and may disappear (“ca” for cat).",
+  "say": "Final {tuh} is unreleased and may disappear, ca for cat."
+ },
+ "line-1sb4ppf": {
+  "n": 36,
+  "text": "Make sure the /t/ at the end of “cat” is there (a light tap is enough).",
+  "say": "Make sure the {tuh} at the end of cat is there, a light tap is enough."
+ },
+ "line-tq8e0n": {
+  "n": 37,
+  "text": "Final /t/ is unreleased and can be dropped.",
+  "say": "Final {tuh} is unreleased and can be dropped."
+ },
+ "line-1l15hhj": {
+  "n": 38,
+  "text": "English “tea” and “two” use a clean /t/.",
+  "say": "English tea and two use a clean {tuh}."
+ },
+ "line-1kagqeq": {
+  "n": 39,
+  "text": "Tongue tip on the ridge behind your top teeth, then release — like /t/ with your voice on.",
+  "say": "Tongue tip on the ridge behind your top teeth, then release, like {tuh} with your voice on."
+ },
+ "line-6n0g23": {
+  "n": 40,
+  "text": "Make the vowel before a final /d/ a little longer: “bed” is longer than “bet”.",
+  "say": "Make the vowel before a final {duh} a little longer. The word bed is longer than the word bet."
+ },
+ "line-xes20r": {
+  "n": 42,
+  "text": "Stop on the d and keep your voice on.",
+  "say": "Stop on the {duh} and keep your voice on."
+ },
+ "line-15b7ps8": {
+  "n": 43,
+  "text": "German turns final /d/ into /t/: “bed” sounds like “bet”.",
+  "say": "German turns final {duh} into {tuh}, bed sounds like bet."
+ },
+ "line-6dwwrf": {
+  "n": 44,
+  "text": "Final /d/ devoices to /t/ (“bet” for bed).",
+  "say": "Final {duh} becomes {tuh}. Bet, instead of bed."
+ },
+ "line-epkfsx": {
+  "n": 45,
+  "text": "Final /d/ becomes /t/.",
+  "say": "Final {duh} becomes {tuh}."
+ },
+ "line-1h88vvx": {
+  "n": 47,
+  "text": "Final /d/ is often dropped — keep it.",
+  "say": "Final {duh} is often dropped, keep it."
+ },
+ "line-1r8nbg0": {
+  "n": 48,
+  "text": "Final /d/ is often dropped or turned into /t/.",
+  "say": "Final {duh} is often dropped or turned into {tuh}."
+ },
+ "line-1t2h1oh": {
+  "n": 49,
+  "text": "Mandarin “d” is voiceless.",
+  "say": "Mandarin {duh} is voiceless."
+ },
+ "line-1mp8sbg": {
+  "n": 50,
+  "text": "English /d/ needs your voice on, especially at the end of words.",
+  "say": "The English {duh} needs your voice on, especially at the end of words."
+ },
+ "line-194jcrr": {
+  "n": 51,
+  "text": "Generally fine, but watch final /d/ after another consonant, as in “played”.",
+  "say": "Generally fine, but watch final {duh} after another consonant, as in played."
+ },
+ "line-p0yhgv": {
+  "n": 52,
+  "text": "Spanish /k/ has no puff of air, so “cold” can sound like “gold”.",
+  "say": "Spanish {kuh} has no puff of air, so cold can sound like gold."
+ },
+ "line-a6vbg8": {
+  "n": 53,
+  "text": "French /k/ has no puff.",
+  "say": "French {kuh} has no puff."
+ },
+ "line-c5zdjl": {
+  "n": 54,
+  "text": "Final /k/ is unreleased and may disappear.",
+  "say": "Final {kuh} is unreleased and may disappear."
+ },
+ "line-18z9790": {
+  "n": 55,
+  "text": "Final /k/ is unreleased.",
+  "say": "Final {kuh} is unreleased."
+ },
+ "line-shuf9t": {
+  "n": 57,
+  "text": "English /k/ is a bit more forward and gets a puff of air.",
+  "say": "English {kuh} is a bit more forward and gets a puff of air."
+ },
+ "line-28j9ea": {
+  "n": 59,
+  "text": "See the /ŋ/ card.",
+  "say": "See the card for the sound at the end of sing."
+ },
+ "line-b3kx21": {
+  "n": 61,
+  "text": "Lift the back of your tongue to the soft palate and release — like /k/ with your voice on.",
+  "say": "Lift the back of your tongue to the soft palate and release, like {kuh} with your voice on."
+ },
+ "line-12wduab": {
+  "n": 62,
+  "text": "Final /g/ turns into /k/ in German: “dog” becomes “dock”.",
+  "say": "Final {guh} turns into {kuh} in German, dog becomes dock."
+ },
+ "line-acaqu8": {
+  "n": 63,
+  "text": "Final /g/ devoices to /k/ (“back” for bag).",
+  "say": "Final {guh} devoices to {kuh}, back for bag."
+ },
+ "line-1asqyz5": {
+  "n": 64,
+  "text": "Final /g/ becomes /k/.",
+  "say": "Final {guh} becomes {kuh}."
+ },
+ "line-16h5xn4": {
+  "n": 65,
+  "text": "Some Arabic dialects use /dʒ/ (j) where others use /g/.",
+  "say": "Some Arabic dialects use {juh} where others use {guh}."
+ },
+ "line-1bod0qk": {
+  "n": 67,
+  "text": "Mandarin “g” is voiceless.",
+  "say": "Mandarin {guh} is voiceless."
+ },
+ "line-6e7z17": {
+  "n": 68,
+  "text": "English /g/ needs your voice on.",
+  "say": "The English {guh} needs your voice on."
+ },
+ "line-1fl4c79": {
+  "n": 69,
+  "text": "Thai has no /g/; it may come out as /k/.",
+  "say": "Thai has no {guh}. It may come out as {kuh}."
+ },
+ "line-1bws25b": {
+  "n": 70,
+  "text": "Final /g/ is often dropped or said as /k/.",
+  "say": "Final {guh} is often dropped or said as {kuh}."
+ },
+ "line-1n8lhrv": {
+  "n": 71,
+  "text": "You should be able to hold an /f/ for as long as you have air: ffffff.",
+  "say": "You should be able to hold the {fff} for as long as you have air. {fff}"
+ },
+ "line-1k6pcyu": {
+  "n": 72,
+  "text": "Korean has no /f/; it is often said as /p/ (“pan” for fan, “coppee” for coffee).",
+  "say": "Korean has no {fff}. It is often said as {puh}, pan for fan, coppee for coffee."
+ },
+ "line-194i4yt": {
+  "n": 73,
+  "text": "/f/ is often said as /p/ (“pish” for fish).",
+  "say": "{fff} is often said as {puh}, pish for fish."
+ },
+ "line-1q7napt": {
+  "n": 74,
+  "text": "For English /f/, use your top teeth on your bottom lip.",
+  "say": "For English {fff}, use your top teeth on your bottom lip."
+ },
+ "line-1buxl0p": {
+  "n": 76,
+  "text": "Final /f/ (as in “laugh”) may be dropped or said as /p/.",
+  "say": "Final {fff}, as in laugh, may be dropped or said as {puh}."
+ },
+ "line-cmrd8y": {
+  "n": 77,
+  "text": "Final /f/ often becomes /p/ (“lap” for laugh).",
+  "say": "Final {fff} often becomes {puh}, lap for laugh."
+ },
+ "line-1vbiybi": {
+  "n": 78,
+  "text": "Top teeth on your bottom lip, like /f/, but turn your voice on so your lip buzzes.",
+  "say": "Top teeth on your bottom lip, like {fff}, but turn your voice on so your lip buzzes."
+ },
+ "line-1nuaz62": {
+  "n": 79,
+  "text": "Lips never fully close (that would make /b/).",
+  "say": "Lips never fully close. That would make {buh}."
+ },
+ "line-3h4p3s": {
+  "n": 80,
+  "text": "Spanish b and v are the same sound.",
+  "say": "Spanish {buh} and {vvv} are the same sound."
+ },
+ "line-38breg": {
+  "n": 81,
+  "text": "For English /v/, put your top teeth on your bottom lip and buzz — your lips never touch each other.",
+  "say": "For English {vvv}, put your top teeth on your bottom lip and buzz, your lips never touch each other."
+ },
+ "line-8uavd4": {
+  "n": 82,
+  "text": "Japanese has no /v/; it often becomes /b/ (“berry” for very).",
+  "say": "Japanese has no {vvv}. It often becomes {buh}, berry for very."
+ },
+ "line-dmfy08": {
+  "n": 83,
+  "text": "Korean has no /v/; it often becomes /b/.",
+  "say": "Korean has no {vvv}. It often becomes {buh}."
+ },
+ "line-fglsx2": {
+  "n": 84,
+  "text": "/v/ is often said as /b/.",
+  "say": "{vvv} is often said as {buh}."
+ },
+ "line-96xf01": {
+  "n": 85,
+  "text": "Arabic has no /v/; it often becomes /f/ (“fan” for van).",
+  "say": "Arabic has no {vvv}. It often becomes {fff}. Fan, instead of van."
+ },
+ "line-1eo57ek": {
+  "n": 87,
+  "text": "/v/ = teeth on lip; /w/ = round lips, no teeth.",
+  "say": "{vvv} is teeth on lip. {wuh} is round lips, no teeth."
+ },
+ "line-8qeyjb": {
+  "n": 88,
+  "text": "Hindi/Urdu has one sound between /v/ and /w/.",
+  "say": "Hindi and Urdu have one sound, between {vvv} and {wuh}."
+ },
+ "line-1ihbq9c": {
+  "n": 89,
+  "text": "English /v/ needs your top teeth on your lip; /w/ needs round lips.",
+  "say": "English {vvv} needs your top teeth on your lip. {wuh} needs round lips."
+ },
+ "line-1munkg1": {
+  "n": 90,
+  "text": "Thai has no /v/; it often becomes /w/ (“wan” for van).",
+  "say": "Thai has no {vvv}. It often becomes {wuh}. Wan, instead of van."
+ },
+ "line-x2iqtx": {
+  "n": 91,
+  "text": "Mandarin speakers may say /w/ for /v/ (“wery” for very).",
+  "say": "Mandarin speakers may say {wuh} for {vvv}, wery for very."
+ },
+ "line-zb7mt0": {
+  "n": 92,
+  "text": "Often said as /f/ or /w/.",
+  "say": "Often said as {fff} or {wuh}."
+ },
+ "line-153oxdo": {
+  "n": 93,
+  "text": "Final /v/ devoices to /f/ (“leaf” for leave).",
+  "say": "Final {vvv} becomes {fff}. Leaf, instead of leave."
+ },
+ "line-1qxctum": {
+  "n": 94,
+  "text": "Final /v/ devoices to /f/.",
+  "say": "Final {vvv} devoices to {fff}."
+ },
+ "line-wqy4mi": {
+  "n": 95,
+  "text": "Turkish v is softer and can sound like /w/.",
+  "say": "Turkish {vvv} is softer and can sound like {wuh}."
+ },
+ "line-4eis87": {
+  "n": 96,
+  "text": "Farsi /v/ can be close to /w/.",
+  "say": "Farsi {vvv} can be close to {wuh}."
+ },
+ "line-8y8qyb": {
+  "n": 97,
+  "text": "Hold it: thhhhh.",
+  "say": "Hold it. {thuh}"
+ },
+ "line-16s4wxn": {
+  "n": 98,
+  "text": "If you hear /s/, your tongue is too far back.",
+  "say": "If you hear {sss}, your tongue is too far back."
+ },
+ "line-4d4tlv": {
+  "n": 99,
+  "text": "French has no “th”; it usually becomes /s/ (“sink” for think).",
+  "say": "French does not have {thuh}. It usually becomes {sss}. Sink, instead of think."
+ },
+ "line-b9xddb": {
+  "n": 100,
+  "text": "German has no “th”; it usually becomes /s/.",
+  "say": "German has no {thuh}. It usually becomes {sss}."
+ },
+ "line-vhmsuo": {
+  "n": 101,
+  "text": "Often becomes /s/ (“sank you”).",
+  "say": "Often becomes {sss}. Sank you, instead of thank you."
+ },
+ "line-9j1lsj": {
+  "n": 102,
+  "text": "Often becomes /s/ or /t/.",
+  "say": "Often becomes {sss} or {tuh}."
+ },
+ "line-1hvimz9": {
+  "n": 103,
+  "text": "Often becomes /s/ or /f/.",
+  "say": "Often becomes {sss} or {fff}."
+ },
+ "line-1lyze38": {
+  "n": 104,
+  "text": "Often becomes /f/ (“free” for three).",
+  "say": "Often becomes {fff}, free for three."
+ },
+ "line-1sp9nlb": {
+  "n": 105,
+  "text": "Often becomes /f/, /s/ or /t/.",
+  "say": "Often becomes {fff}, {sss} or {tuh}."
+ },
+ "line-15y3ln8": {
+  "n": 106,
+  "text": "Often becomes /t/ (“tink” for think).",
+  "say": "Often becomes {tuh}, tink for think."
+ },
+ "line-ttoa6z": {
+  "n": 107,
+  "text": "Often becomes /t/, /s/ or /f/.",
+  "say": "Often becomes {tuh}, {sss} or {fff}."
+ },
+ "line-1e8itht": {
+  "n": 110,
+  "text": "Often becomes /t/ or /s/.",
+  "say": "Often becomes {tuh} or {sss}."
+ },
+ "line-1r7z6w8": {
+  "n": 111,
+  "text": "Often becomes /t/ (“tree” for three).",
+  "say": "Often becomes {tuh}, tree for three."
+ },
+ "line-jpdt1m": {
+  "n": 112,
+  "text": "Many Arabic speakers know this sound (ث)!",
+  "say": "Many Arabic speakers know this sound!"
+ },
+ "line-1emuw9j": {
+  "n": 113,
+  "text": "In some dialects it’s said as /s/ or /t/ — use the Classical ث.",
+  "say": "In some dialects, it's said as {sss} or {tuh}. Use the Classical one."
+ },
+ "line-1afytkp": {
+  "n": 115,
+  "text": "Latin American speakers often use /t/ or /s/ — tongue between the teeth.",
+  "say": "Latin American speakers often use {tuh} or {sss}, tongue between the teeth."
+ },
+ "line-64gwlg": {
+  "n": 116,
+  "text": "Often becomes /z/ (“zis” for this).",
+  "say": "Often becomes {z}. Zis, instead of this."
+ },
+ "line-iuilkw": {
+  "n": 117,
+  "text": "Often becomes /z/ or /d/.",
+  "say": "Often becomes {z} or {duh}."
+ },
+ "line-1x9qt08": {
+  "n": 118,
+  "text": "Often becomes /d/ (“dis” for this).",
+  "say": "Often becomes {duh}. Dis, instead of this."
+ },
+ "line-1dx99a5": {
+  "n": 119,
+  "text": "Often becomes /d/.",
+  "say": "Often becomes {duh}."
+ },
+ "line-17qaak": {
+  "n": 120,
+  "text": "Often becomes /d/ or /v/.",
+  "say": "Often becomes {duh} or {vvv}."
+ },
+ "line-ru9ba8": {
+  "n": 122,
+  "text": "Often becomes /d/ or /z/.",
+  "say": "Often becomes {duh} or {z}."
+ },
+ "line-1hhxlih": {
+  "n": 123,
+  "text": "Often becomes /d/ (“dis is”).",
+  "say": "Often becomes {duh}, dis is."
+ },
+ "line-1ptg1kx": {
+  "n": 124,
+  "text": "Many Arabic speakers know this sound (ذ).",
+  "say": "Many Arabic speakers know this sound."
+ },
+ "line-ynfjk7": {
+  "n": 125,
+  "text": "Some dialects use /z/ or /d/ — use the Classical ذ.",
+  "say": "Some dialects use {z} or {duh}. Use the Classical one."
+ },
+ "line-6ru00z": {
+  "n": 126,
+  "text": "Luganda doesn’t put s in front of another consonant, so a vowel can sneak in: “sukulu” for school, “sipoon” for spoon.",
+  "say": "Luganda doesn't put {sss} in front of another consonant, so a vowel can sneak in, sukulu for school, sipoon for spoon."
+ },
+ "line-1pdm30d": {
+  "n": 128,
+  "text": "Many Spanish speakers add an “e” before s + consonant (“espeak”, “eschool”).",
+  "say": "Many Spanish speakers add {eh} before {sss} and another consonant. Espeak, eschool."
+ },
+ "line-1f0sprt": {
+  "n": 129,
+  "text": "Start straight on the hiss: sssspeak.",
+  "say": "Start straight on the hiss. {sss}, speak."
+ },
+ "line-15sevj7": {
+  "n": 130,
+  "text": "Brazilian speakers may add a vowel before s-clusters (“eschool”) and between consonants.",
+  "say": "Brazilian speakers may add a vowel before {sss} clusters, eschool, and between consonants."
+ },
+ "line-a5sifb": {
+  "n": 131,
+  "text": "Arabic speakers may add a vowel before s-clusters (“estreet” or “sitreet”).",
+  "say": "Arabic speakers may add a vowel before {sss} clusters. Eh-street, or sit-reet."
+ },
+ "line-1oeuoaw": {
+  "n": 132,
+  "text": "Glide straight from /s/ into the next consonant.",
+  "say": "Glide straight from {sss} into the next consonant."
+ },
+ "line-tk76pn": {
+  "n": 133,
+  "text": "Farsi speakers often add an “e” before s-clusters (“eschool”).",
+  "say": "Farsi speakers often add {eh} before {sss} and another consonant. Eschool."
+ },
+ "line-spzo2j": {
+  "n": 134,
+  "text": "Some speakers add “i” before s-clusters (“ischool”).",
+  "say": "Some speakers add {ih} before {sss} and another consonant. Is-school."
+ },
+ "line-1yobxpp": {
+  "n": 135,
+  "text": "Keep your tongue forward and smile for /s/.",
+  "say": "Keep your tongue forward and smile for {sss}."
+ },
+ "line-t9aaz1": {
+  "n": 136,
+  "text": "Watch /s/ vs /ʃ/ (sip/ship) and /s/ vs /θ/ (sink/think).",
+  "say": "Watch {sss} versus {shh}. Sip, and ship. Also {sss} versus {thuh}. Sink, and think."
+ },
+ "line-se1s1n": {
+  "n": 137,
+  "text": "Final /s/ is often dropped or turned into /t/.",
+  "say": "Final {sss} is often dropped or turned into {tuh}."
+ },
+ "line-ou5j1m": {
+  "n": 138,
+  "text": "Final /s/ is often dropped (“bu” for bus).",
+  "say": "Final {sss} is often dropped. Buh, instead of bus."
+ },
+ "line-vpx2c6": {
+  "n": 139,
+  "text": "Final /s/ is often dropped.",
+  "say": "Final {sss} is often dropped."
+ },
+ "line-lhtq8b": {
+  "n": 140,
+  "text": "Same tongue position as /s/, but turn your voice on so it buzzes like a bee.",
+  "say": "Same tongue position as {sss}, but turn your voice on so it buzzes like a bee."
+ },
+ "line-1owo1dj": {
+  "n": 141,
+  "text": "Hold it: zzzzzz.",
+  "say": "Hold it. {z}"
+ },
+ "line-1fkach5": {
+  "n": 146,
+  "text": "Final /z/ becomes /s/ (“bus” for buzz, “ice” for eyes).",
+  "say": "Final {z} becomes {sss}. Bus, instead of buzz. Ice, instead of eyes."
+ },
+ "line-1j10lfo": {
+  "n": 147,
+  "text": "Final /z/ becomes /s/.",
+  "say": "Final {z} becomes {sss}."
+ },
+ "line-qw3pul": {
+  "n": 150,
+  "text": "English /z/ is a smooth, steady buzz.",
+  "say": "English {z} is a smooth, steady buzz."
+ },
+ "line-1mv3ory": {
+  "n": 151,
+  "text": "Often becomes /s/.",
+  "say": "Often becomes {sss}."
+ },
+ "line-6yqmfr": {
+  "n": 152,
+  "text": "Thai has no /z/; it often becomes /s/.",
+  "say": "Thai has no {z}. It often becomes {sss}."
+ },
+ "line-17d6c8t": {
+  "n": 153,
+  "text": "Final /z/ is often dropped or turned into /s/.",
+  "say": "Final {z} is often dropped or turned into {sss}."
+ },
+ "line-1v4btiu": {
+  "n": 154,
+  "text": "Often becomes /s/ (“soo” for zoo).",
+  "say": "Often becomes {sss}, soo for zoo."
+ },
+ "line-vv27d9": {
+  "n": 155,
+  "text": "Some speakers use /dʒ/ (j) for /z/ (“jero” for zero).",
+  "say": "Some speakers use {juh} for {z}. Jero, for zero."
+ },
+ "line-1ukinkh": {
+  "n": 157,
+  "text": "Pull your tongue a little further back than for /s/, push your lips forward into a round shape, and blow.",
+  "say": "Pull your tongue back a little more than you do for {sss}. Push your lips forward into a round shape, and blow."
+ },
+ "line-14th5hq": {
+  "n": 158,
+  "text": "Make the “be quiet” sound: shhhh.",
+  "say": "Make the be quiet sound. {shh}"
+ },
+ "line-11zfu5n": {
+  "n": 159,
+  "text": "If your lips are flat it sounds like /s/.",
+  "say": "If your lips are flat it sounds like {sss}."
+ },
+ "line-1ki2vjr": {
+  "n": 160,
+  "text": "Round your lips and pull your tongue a little further back: shhh, like asking for quiet.",
+  "say": "Round your lips and pull your tongue a little further back. {shh}, like asking for quiet."
+ },
+ "line-a3x4zb": {
+  "n": 161,
+  "text": "Many Spanish dialects have no /ʃ/; it is often said as “ch” (“chip” for ship) — and sometimes the reverse.",
+  "say": "Many Spanish dialects have no {shh}. It is often said as {chuh}, chip for ship, and sometimes the reverse."
+ },
+ "line-15r1vrl": {
+  "n": 162,
+  "text": "/ʃ/ is a smooth flowing sound with no stop at the start.",
+  "say": "{shh} is a smooth flowing sound with no stop at the start."
+ },
+ "line-1syonpo": {
+  "n": 163,
+  "text": "French has /ʃ/ but no “ch” /tʃ/, so learners say “sheep” for cheap.",
+  "say": "French has {shh}, but no {chuh}, so learners say sheep for cheap."
+ },
+ "line-1qnjm6j": {
+  "n": 164,
+  "text": "Keep /ʃ/ smooth and start /tʃ/ with a tap.",
+  "say": "Keep {shh} smooth and start {chuh} with a tap."
+ },
+ "line-15lt7hs": {
+  "n": 165,
+  "text": "Fine on its own; watch the difference from “ch” (sheep/cheap).",
+  "say": "Fine on its own. Watch the difference from {chuh}. A sheep is not cheap."
+ },
+ "line-sgcb8n": {
+  "n": 166,
+  "text": "Keep /ʃ/ for sh-words only.",
+  "say": "Keep {shh} for {shh} words only."
+ },
+ "line-1kgdc63": {
+  "n": 167,
+  "text": "Korean /s/ before “i” sounds like /ʃ/.",
+  "say": "Korean {sss} before {ee} sounds like {shh}."
+ },
+ "line-kceum5": {
+  "n": 168,
+  "text": "Practice see/she, sip/ship.",
+  "say": "Practice see and she, sip and ship."
+ },
+ "line-14mp7yd": {
+  "n": 170,
+  "text": "English /ʃ/ is between them — lips rounded.",
+  "say": "English {shh} is between them, lips rounded."
+ },
+ "line-18hmxq5": {
+  "n": 171,
+  "text": "Cantonese has no /ʃ/; it often becomes /s/ (“sip” for ship).",
+  "say": "Cantonese has no {shh}. It often becomes {sss}. Sip, instead of ship."
+ },
+ "line-10ttem1": {
+  "n": 172,
+  "text": "Thai has no /ʃ/; it often becomes “ch” or /s/.",
+  "say": "Thai has no {shh}. It often becomes {chuh} or {sss}."
+ },
+ "line-alr0a5": {
+  "n": 173,
+  "text": "Watch ship/sip.",
+  "say": "Watch ship and sip."
+ },
+ "line-1ex1cfc": {
+  "n": 174,
+  "text": "Round your lips for /ʃ/.",
+  "say": "Round your lips for {shh}."
+ },
+ "line-86q6q8": {
+  "n": 176,
+  "text": "Fine on its own; some speakers mix /s/ and /ʃ/.",
+  "say": "Fine on its own. Some speakers mix {sss} and {shh}."
+ },
+ "line-1ie23nb": {
+  "n": 177,
+  "text": "Practice sip/ship.",
+  "say": "Practice sip and ship."
+ },
+ "line-v1t5sq": {
+  "n": 180,
+  "text": "Make /ʃ/ (shh) and turn your voice on.",
+  "say": "Make {shh}, and turn your voice on."
+ },
+ "line-3ss7hj": {
+  "n": 181,
+  "text": "It is never a “j” — there’s no stop at the start.",
+  "say": "It is never a {juh}, there's no stop at the start."
+ },
+ "line-1ne6oub": {
+  "n": 182,
+  "text": "Luganda has no /ʒ/, so it often becomes “j” or “z” (“vijon” for vision).",
+  "say": "Luganda doesn't have the sound in the middle of vision, so it often becomes {juh} or {z}."
+ },
+ "line-1kr5jut": {
+  "n": 183,
+  "text": "Say shhh, then turn your voice on.",
+  "say": "Say {shh}, then turn your voice on."
+ },
+ "line-p8gia1": {
+  "n": 184,
+  "text": "Spanish has no /ʒ/; it often becomes “j” /dʒ/, “sh”, or /s/ (“vishon” for vision).",
+  "say": "Spanish has no sound like the middle of vision. It often becomes {juh}, {shh}, or {sss}. Vish-un, instead of vision."
+ },
+ "line-188c2s7": {
+  "n": 185,
+  "text": "Often becomes /dʒ/ or /ʃ/.",
+  "say": "Often becomes {juh} or {shh}."
+ },
+ "line-nhw4aj": {
+  "n": 186,
+  "text": "Often becomes /dʒ/.",
+  "say": "Often becomes {juh}."
+ },
+ "line-grm5kw": {
+  "n": 187,
+  "text": "Often becomes /dʒ/ (“tejure”).",
+  "say": "Often becomes {juh}, tejure."
+ },
+ "line-1qo4s6p": {
+  "n": 189,
+  "text": "Often becomes /s/ or /dʒ/.",
+  "say": "Often becomes {sss} or {juh}."
+ },
+ "line-erhvik": {
+  "n": 190,
+  "text": "Often becomes /ʃ/ (voice off).",
+  "say": "Often becomes {shh}, voice off."
+ },
+ "line-1wme8kt": {
+  "n": 191,
+  "text": "Often becomes /s/ or /ʃ/ (“vishon”).",
+  "say": "Often becomes {sss} or {shh}, vishon."
+ },
+ "line-j1c5o6": {
+  "n": 192,
+  "text": "Often becomes /dʒ/ or /z/.",
+  "say": "Often becomes {juh} or {z}."
+ },
+ "line-65wzq4": {
+  "n": 193,
+  "text": "Some dialects say this as /dʒ/; others have /ʒ/ for ج — use that one!",
+  "say": "Some dialects say this as {juh}. Others have the sound in the middle of vision. Use that one!"
+ },
+ "line-1qaela3": {
+  "n": 194,
+  "text": "Often becomes /z/ or /ʃ/.",
+  "say": "Often becomes {z} or {shh}."
+ },
+ "line-18t0wwl": {
+  "n": 195,
+  "text": "/h/ is a soft breath, never a scratchy sound.",
+  "say": "{huh} is a soft breath, never a scratchy sound."
+ },
+ "line-1kk2qtb": {
+  "n": 198,
+  "text": "Breathe out on h-words only.",
+  "say": "Breathe out on {huh} words only."
+ },
+ "line-4nvhuy": {
+  "n": 205,
+  "text": "English /h/ is softer — just breath, like fogging a mirror.",
+  "say": "English {huh} is softer, just breath, like fogging a mirror."
+ },
+ "line-5bhbti": {
+  "n": 208,
+  "text": "Make English /h/ softer, just breath.",
+  "say": "Make English {huh} softer, just breath."
+ },
+ "line-e3p3uk": {
+  "n": 210,
+  "text": "German has the soft /h/ — use it!",
+  "say": "German has the soft {huh}, use it!"
+ },
+ "line-1vl09bs": {
+  "n": 211,
+  "text": "Farsi has /h/; avoid the scratchy “kh”.",
+  "say": "Farsi has {huh}. Avoid the scratchy throat sound."
+ },
+ "line-145b7m4": {
+  "n": 212,
+  "text": "Turkish h is fine; avoid making it scratchy.",
+  "say": "Turkish {huh} is fine. Avoid making it scratchy."
+ },
+ "line-l0alyz": {
+  "n": 213,
+  "text": "Mandarin “h” is scratchy (made at the back of the mouth).",
+  "say": "Mandarin {huh} is scratchy, made at the back of the mouth."
+ },
+ "line-1ax5lxd": {
+  "n": 214,
+  "text": "English /h/ is just breath.",
+  "say": "English {huh} is just breath."
+ },
+ "line-14irusk": {
+  "n": 215,
+  "text": "Watch for dropped h in fast speech.",
+  "say": "Watch for dropped {huh} in fast speech."
+ },
+ "line-x6bvui": {
+  "n": 216,
+  "text": "Start with your tongue touching just behind the gum ridge (like /t/), then release it straight into /ʃ/ (shh).",
+  "say": "Start with your tongue touching just behind the gum ridge, like {tuh}, then release it straight into {shh}."
+ },
+ "line-186keiz": {
+  "n": 218,
+  "text": "French has no /tʃ/; it often becomes /ʃ/ (“sheep” for cheap).",
+  "say": "French has no {chuh}. It often becomes {shh}. Sheep, instead of cheap."
+ },
+ "line-buyma7": {
+  "n": 219,
+  "text": "Start with a /t/ tap.",
+  "say": "Start with a {tuh} tap."
+ },
+ "line-1jebyz5": {
+  "n": 220,
+  "text": "European Portuguese speakers often say /ʃ/.",
+  "say": "European Portuguese speakers often say {shh}."
+ },
+ "line-15wu0vs": {
+  "n": 222,
+  "text": "Round your lips for the /ʃ/ part.",
+  "say": "Round your lips for the {shh} part."
+ },
+ "line-oet234": {
+  "n": 223,
+  "text": "Spanish has /tʃ/ — use it!",
+  "say": "Spanish has {chuh}, use it!"
+ },
+ "line-197sg5x": {
+  "n": 227,
+  "text": "German has /tʃ/ (tsch).",
+  "say": "German has {chuh}."
+ },
+ "line-5t2lg5": {
+  "n": 228,
+  "text": "Many Arabic dialects have no /tʃ/; it often becomes /ʃ/ (“sheese” for cheese).",
+  "say": "Many Arabic dialects have no {chuh}. It often becomes {shh}. She's, instead of cheese."
+ },
+ "line-zf1wen": {
+  "n": 229,
+  "text": "Start with the /t/ tap.",
+  "say": "Start with the {tuh} tap."
+ },
+ "line-1o6fsyy": {
+  "n": 231,
+  "text": "Make “ch” with your voice on: start with a /d/ tap and release into a buzzy /ʒ/.",
+  "say": "Make {chuh} with your voice on. Start with a {duh} tap, and release into the buzzy sound in the middle of vision."
+ },
+ "line-41l9c1": {
+  "n": 232,
+  "text": "Touch your throat — “j” buzzes, “ch” doesn’t.",
+  "say": "Touch your throat, {juh} buzzes, {chuh} doesn't."
+ },
+ "line-bhm02v": {
+  "n": 235,
+  "text": "English j = tap + buzz; y = smooth glide.",
+  "say": "English {juh} is a tap and a buzz. {yuh} is a smooth glide."
+ },
+ "line-1qu2j4b": {
+  "n": 237,
+  "text": "Also final /dʒ/ becomes /tʃ/ (“batch” for badge).",
+  "say": "Also, final {juh} becomes {chuh}. Batch, for badge."
+ },
+ "line-dsguct": {
+  "n": 238,
+  "text": "Start with a /d/ tap and keep the buzz.",
+  "say": "Start with a {duh} tap and keep the buzz."
+ },
+ "line-j2klxq": {
+  "n": 240,
+  "text": "French has /ʒ/ but not /dʒ/ (“zhoke” for joke).",
+  "say": "French has the sound in the middle of vision, but not {juh}."
+ },
+ "line-14t3z2m": {
+  "n": 241,
+  "text": "Add the /d/ tap.",
+  "say": "Add the {duh} tap."
+ },
+ "line-1v9hxze": {
+  "n": 242,
+  "text": "Often becomes /ʒ/ (“zhoke”).",
+  "say": "Often becomes the sound in the middle of vision."
+ },
+ "line-1rbvfdc": {
+  "n": 247,
+  "text": "Thai has no /dʒ/; it often becomes “ch”.",
+  "say": "Thai has no {juh}. It often becomes {chuh}."
+ },
+ "line-e5rvhu": {
+  "n": 249,
+  "text": "Watch zoo/Jew: Korean speakers may use /dʒ/ for /z/.",
+  "say": "Watch zoo and Jew. Korean speakers may use {juh} for {z}."
+ },
+ "line-4k1n6a": {
+  "n": 250,
+  "text": "Often becomes /z/ or “ch”.",
+  "say": "Often becomes {z} or {chuh}."
+ },
+ "line-lpa4ae": {
+  "n": 253,
+  "text": "Pinch your nose while saying mmmm — the sound stops!",
+  "say": "Pinch your nose while saying {mmm}. The sound stops!"
+ },
+ "line-ch3fa4": {
+  "n": 254,
+  "text": "Mandarin syllables only end in /n/ or /ŋ/, so final /m/ may become /n/ or /ŋ/ (“sun” for some).",
+  "say": "Mandarin syllables only end in {nnn} or the sound at the end of sing, so final {mmm} may become {nnn} or the sound at the end of sing, sun for some."
+ },
+ "line-1s3vk4r": {
+  "n": 255,
+  "text": "Final /m/ often becomes /n/ in Spanish (“Adan”).",
+  "say": "Final {mmm} often becomes {nnn} in Spanish, Adan."
+ },
+ "line-ihobgh": {
+  "n": 256,
+  "text": "Final m in Portuguese nasalizes the vowel instead of closing the lips.",
+  "say": "Final {mmm} in Portuguese nasalizes the vowel instead of closing the lips."
+ },
+ "line-101p4x7": {
+  "n": 258,
+  "text": "Put your tongue tip on the ridge behind your top teeth (like /t/), keep it there and hum through your nose.",
+  "say": "Put your tongue tip on the ridge behind your top teeth, like {tuh}, keep it there and hum through your nose."
+ },
+ "line-10dmheg": {
+  "n": 259,
+  "text": "Your tongue tip must touch the ridge (that’s what makes it different from /ŋ/ and /l/).",
+  "say": "Your tongue tip must touch the ridge, that's what makes it different from the sound at the end of sing and {lll}."
+ },
+ "line-kl0a7e": {
+  "n": 260,
+  "text": "Some southern Chinese speakers mix /n/ and /l/ (“light” for night).",
+  "say": "Some southern Chinese speakers mix {nnn} and {lll}, light for night."
+ },
+ "line-jl4s99": {
+  "n": 261,
+  "text": "Keep the air going out your nose for /n/ (pinch test).",
+  "say": "Keep the air going out your nose for {nnn}, pinch test."
+ },
+ "line-r7kbjv": {
+  "n": 262,
+  "text": "/n/ and /l/ are often mixed (“low” for no).",
+  "say": "{nnn} and {lll} are often mixed, low for no."
+ },
+ "line-qkwih6": {
+  "n": 263,
+  "text": "For /n/, the air goes through your nose.",
+  "say": "To make {nnn}, let the air go through your nose."
+ },
+ "line-109f4q7": {
+  "n": 264,
+  "text": "Final n nasalizes the vowel instead of touching the ridge.",
+  "say": "Final {nnn} nasalizes the vowel instead of touching the ridge."
+ },
+ "line-yoibrs": {
+  "n": 266,
+  "text": "Final /n/ can drift toward /ŋ/ in some dialects.",
+  "say": "A final {nnn} can drift toward the sound at the end of sing in some dialects."
+ },
+ "line-1v0shja": {
+  "n": 267,
+  "text": "Lift the back of your tongue to the soft palate (like /g/), keep it there and hum through your nose.",
+  "say": "Lift the back of your tongue to the soft palate, like {guh}. Keep it there, and hum through the nose."
+ },
+ "line-hcmrj1": {
+  "n": 268,
+  "text": "Then stop — don’t pop out a /g/ or /k/.",
+  "say": "Then stop, don't pop out a {guh} or {kuh}."
+ },
+ "line-opjsjd": {
+  "n": 269,
+  "text": "In “sing” there is no /g/ at the end.",
+  "say": "In sing there is no {guh} at the end."
+ },
+ "line-1w3xtls": {
+  "n": 272,
+  "text": "Stop on the hum: no g, no vowel after it.",
+  "say": "Stop on the hum. There is no {guh}, and no vowel after it."
+ },
+ "line-1ve6oep": {
+  "n": 275,
+  "text": "German has /ŋ/ (singen) — use it.",
+  "say": "German has the sound at the end of sing, singen, use it."
+ },
+ "line-19zd2bt": {
+  "n": 276,
+  "text": "Spanish /n/ before k/g is /ŋ/ — you can do it!",
+  "say": "The Spanish {nnn} before {kuh} or {guh} is the sound at the end of the word sing. You can do it!"
+ },
+ "line-1b4i6ds": {
+  "n": 277,
+  "text": "At the end of “sing”, don’t add a /g/ or switch to /n/.",
+  "say": "At the end of sing, don't add a {guh} or switch to {nnn}."
+ },
+ "line-1ai70ua": {
+  "n": 279,
+  "text": "French has /ŋ/ only in borrowed words (“parking”).",
+  "say": "French has the sound at the end of sing only in borrowed words, parking."
+ },
+ "line-7wtvur": {
+  "n": 280,
+  "text": "Don’t add /g/.",
+  "say": "Don't add {guh}."
+ },
+ "line-1h40jep": {
+  "n": 285,
+  "text": "Hold it: lllll.",
+  "say": "Hold it. {lll}"
+ },
+ "line-12g4vcq": {
+  "n": 286,
+  "text": "Your tongue tip must stay touching the ridge (unlike /r/, where the tip touches nothing).",
+  "say": "Your tongue tip must stay touching the ridge, unlike {rrr}, where the tip touches nothing."
+ },
+ "line-ofbz2v": {
+  "n": 288,
+  "text": "In Luganda, l and r are one sound (r after e and i, l elsewhere), so rice and lice, fry and fly can sound alike.",
+  "say": "In Luganda, {lll} and {rrr} are one sound, so rice and lice, fry and fly, can sound alike."
+ },
+ "line-17o6kfb": {
+  "n": 289,
+  "text": "For /l/, press your tongue tip on the ridge behind your top teeth and let the air flow around the sides.",
+  "say": "To make {lll}, press your tongue tip on the ridge behind your top teeth, and let the air flow around the sides."
+ },
+ "line-p9x4ou": {
+  "n": 290,
+  "text": "Japanese has one sound between /l/ and /r/.",
+  "say": "Japanese has one sound between {lll} and {rrr}."
+ },
+ "line-drd8hl": {
+  "n": 291,
+  "text": "For /l/, press your tongue tip on the ridge and hold it there.",
+  "say": "For {lll}, press your tongue tip on the ridge and hold it there."
+ },
+ "line-l1o5qm": {
+  "n": 292,
+  "text": "For /r/, the tip touches nothing.",
+  "say": "For {rrr}, the tip touches nothing."
+ },
+ "line-dhdox5": {
+  "n": 294,
+  "text": "English /l/ always touches the ridge; English /r/ never does.",
+  "say": "English {lll} always touches the ridge. English {rrr} never does."
+ },
+ "line-1vfnlx5": {
+  "n": 296,
+  "text": "Some southern speakers mix /l/ with /n/.",
+  "say": "Some southern speakers mix {lll} with {nnn}."
+ },
+ "line-ktpvt5": {
+  "n": 297,
+  "text": "Final /l/ is often dropped or turned into a vowel (“bow” for bowl).",
+  "say": "Final {lll} is often dropped or turned into a vowel, bow for bowl."
+ },
+ "line-783gea": {
+  "n": 298,
+  "text": "Thai r and l are often both said as l.",
+  "say": "Thai {rrr} and {lll} are often both said as {lll}."
+ },
+ "line-jqr3ay": {
+  "n": 299,
+  "text": "Final /l/ often becomes /n/ (“ban” for ball).",
+  "say": "Final {lll} often becomes {nnn}, ban for ball."
+ },
+ "line-1jmyejn": {
+  "n": 300,
+  "text": "Final /l/ is often dropped.",
+  "say": "Final {lll} is often dropped."
+ },
+ "line-a91ms6": {
+  "n": 301,
+  "text": "Brazilian final l becomes /w/ (“Brasiw”).",
+  "say": "Brazilian final {lll} becomes {wuh}, Brasiw."
+ },
+ "line-opxin5": {
+  "n": 302,
+  "text": "Spanish l is always “light”.",
+  "say": "Spanish {lll} is always light."
+ },
+ "line-z65jtj": {
+  "n": 303,
+  "text": "Final English l (ball, school) is “dark” — lift the back of your tongue too.",
+  "say": "Final English {lll}, ball, school, is dark, lift the back of your tongue too."
+ },
+ "line-107ay83": {
+  "n": 304,
+  "text": "French l is always “light”.",
+  "say": "The French {lll} is always a light one."
+ },
+ "line-1uu1amn": {
+  "n": 305,
+  "text": "Final English l is “dark” — lift the back of your tongue.",
+  "say": "Final English {lll} is dark, lift the back of your tongue."
+ },
+ "line-3typ7j": {
+  "n": 306,
+  "text": "German l is always light; English final l is dark.",
+  "say": "German {lll} is always light. English final {lll} is dark."
+ },
+ "line-b9afrb": {
+  "n": 307,
+  "text": "Italian l is always light; English final l is dark.",
+  "say": "Italian {lll} is always light. English final {lll} is dark."
+ },
+ "line-vf9o72": {
+  "n": 308,
+  "text": "Watch final dark l; it may sound too light.",
+  "say": "Watch final dark {lll}. It may sound too light."
+ },
+ "line-cokpkd": {
+  "n": 309,
+  "text": "Growl: grrrr.",
+  "say": "Growl. {rrr}"
+ },
+ "line-173d4uj": {
+  "n": 310,
+  "text": "If your lips do all the work it will sound like /w/ (“wabbit”) — let your tongue do the work.",
+  "say": "If your lips do all the work it will sound like {wuh}, wabbit, let your tongue do the work."
+ },
+ "line-ystx0g": {
+  "n": 311,
+  "text": "Luganda treats r and l as one sound, so rice can sound like “lice” and fry like “fly”.",
+  "say": "Luganda treats {rrr} and {lll} as if they are one sound, so rice can sound like lice, and fry like fly."
+ },
+ "line-vkvdco": {
+  "n": 312,
+  "text": "For English /r/, the tongue tip touches nothing: pull it back, round your lips a little, and hold it.",
+  "say": "For English {rrr}, the tongue tip touches nothing, pull it back, round your lips a little, and hold it."
+ },
+ "line-s0ehht": {
+  "n": 313,
+  "text": "Japanese r is a quick tap that can sound like /l/ or /d/ to English ears.",
+  "say": "The Japanese {rrr} is a quick tap. To English ears, it can sound like {lll} or {duh}."
+ },
+ "line-rkmet9": {
+  "n": 314,
+  "text": "English /r/: tongue pulled back, tip touches nothing, lips slightly round.",
+  "say": "English {rrr}, tongue pulled back, tip touches nothing, lips slightly round."
+ },
+ "line-194js1j": {
+  "n": 315,
+  "text": "Hold it: rrrr.",
+  "say": "Hold it. {rrr}"
+ },
+ "line-qqory7": {
+  "n": 317,
+  "text": "English /r/ has no tap — pull your tongue back and hold it.",
+  "say": "English {rrr} has no tap, pull your tongue back and hold it."
+ },
+ "line-1vl2pk0": {
+  "n": 318,
+  "text": "Mandarin “r” is close to English /r/ — use it, but don’t let it buzz like /ʒ/.",
+  "say": "The Mandarin {rrr} is close to the English {rrr}. Use it, but don't let it buzz like the middle of vision."
+ },
+ "line-1y5gwu1": {
+  "n": 319,
+  "text": "Watch r vs l.",
+  "say": "Watch {rrr} versus {lll}."
+ },
+ "line-1i5r3ic": {
+  "n": 320,
+  "text": "Cantonese has no /r/; it often becomes /l/ or /w/ (“wice” for rice).",
+  "say": "Cantonese has no {rrr}. It often becomes {lll} or {wuh}, wice for rice."
+ },
+ "line-1kh2l8f": {
+  "n": 321,
+  "text": "Spanish r is a tap or trill.",
+  "say": "Spanish {rrr} is a tap or trill."
+ },
+ "line-4ohn9p": {
+  "n": 322,
+  "text": "English /r/ never taps — pull your tongue back and hold it.",
+  "say": "English {rrr} never taps, pull your tongue back and hold it."
+ },
+ "line-yb0zsr": {
+  "n": 323,
+  "text": "Italian r is a trill or tap.",
+  "say": "Italian {rrr} is a trill or tap."
+ },
+ "line-uqsdpj": {
+  "n": 324,
+  "text": "English /r/ never taps.",
+  "say": "English {rrr} never taps."
+ },
+ "line-1ccup8j": {
+  "n": 325,
+  "text": "English /r/ is neither — pull the tongue back.",
+  "say": "English {rrr} is neither, pull the tongue back."
+ },
+ "line-en5xwf": {
+  "n": 326,
+  "text": "French r is in the throat.",
+  "say": "French {rrr} is in the throat."
+ },
+ "line-7ilnpv": {
+  "n": 327,
+  "text": "English /r/ is made with the tongue in the middle of the mouth, lips round.",
+  "say": "English {rrr} is made with the tongue in the middle of the mouth, lips round."
+ },
+ "line-ajsnfh": {
+  "n": 328,
+  "text": "German r is in the throat.",
+  "say": "German {rrr} is in the throat."
+ },
+ "line-4o41yu": {
+  "n": 329,
+  "text": "English /r/ uses the tongue — curl or bunch it.",
+  "say": "English {rrr} uses the tongue, curl or bunch it."
+ },
+ "line-1sqh75m": {
+  "n": 330,
+  "text": "Also pronounce the r at the end of “car” in American English.",
+  "say": "In American English, say the {rrr} at the end of car, too."
+ },
+ "line-1eluebc": {
+  "n": 332,
+  "text": "English /r/ is smooth — no vibration.",
+  "say": "English {rrr} is smooth, no vibration."
+ },
+ "line-7tgz34": {
+  "n": 333,
+  "text": "Polish r is a trill.",
+  "say": "Polish {rrr} is a trill."
+ },
+ "line-tb3rar": {
+  "n": 334,
+  "text": "English /r/ is smooth.",
+  "say": "English {rrr} is smooth."
+ },
+ "line-94oumj": {
+  "n": 336,
+  "text": "English /r/ is smooth with the tongue pulled back.",
+  "say": "English {rrr} is smooth with the tongue pulled back."
+ },
+ "line-shrgvn": {
+  "n": 338,
+  "text": "Also say the r after vowels in American English (car, bird).",
+  "say": "Also say the {rrr} after vowels in American English, car, bird."
+ },
+ "line-1ema8cg": {
+  "n": 339,
+  "text": "Thai r is often said as l in daily speech.",
+  "say": "Thai {rrr} is often said as {lll} in daily speech."
+ },
+ "line-1pdl80v": {
+  "n": 340,
+  "text": "Pull your tongue back for English /r/.",
+  "say": "Pull your tongue back for English {rrr}."
+ },
+ "line-1u93hnh": {
+  "n": 341,
+  "text": "Watch r at the end of words (car, door) — keep it there in American English.",
+  "say": "Watch {rrr} at the end of words, car, door, keep it there in American English."
+ },
+ "line-1p0jcrc": {
+  "n": 342,
+  "text": "Tagalog r is a tap.",
+  "say": "Tagalog {rrr} is a tap."
+ },
+ "line-n0pdzl": {
+  "n": 343,
+  "text": "Turkish r is a tap.",
+  "say": "Turkish {rrr} is a tap."
+ },
+ "line-1prob4a": {
+  "n": 344,
+  "text": "Farsi r is a tap or trill.",
+  "say": "Farsi {rrr} is a tap or trill."
+ },
+ "line-mu9gnz": {
+  "n": 346,
+  "text": "Your teeth never touch your lip (that would be /v/).",
+  "say": "Your teeth never touch your lip, that would be {vvv}."
+ },
+ "line-plf59s": {
+  "n": 348,
+  "text": "Russian has no /w/; it often becomes /v/ (“vest” for west).",
+  "say": "Russian has no {wuh}. It often becomes {vvv}. Vest, instead of west."
+ },
+ "line-npmekk": {
+  "n": 351,
+  "text": "Turkish v is close to /w/; English needs a fully rounded lip and no teeth.",
+  "say": "Turkish {vvv} is close to {wuh}. English needs a fully rounded lip and no teeth."
+ },
+ "line-1452jkn": {
+  "n": 353,
+  "text": "For English /w/, round your lips — no teeth.",
+  "say": "For English {wuh}, round your lips, no teeth."
+ },
+ "line-hwbkzy": {
+  "n": 355,
+  "text": "For English /w/, round your lips.",
+  "say": "For English {wuh}, round your lips."
+ },
+ "line-6814de": {
+  "n": 357,
+  "text": "Japanese has /w/ only before “a”.",
+  "say": "Japanese has {wuh} only before {aw}."
+ },
+ "line-et8b78": {
+  "n": 358,
+  "text": "“wood”, “woman” may lose the /w/ (“ood”).",
+  "say": "Wood, woman may lose the {wuh}, ood."
+ },
+ "line-1g566wd": {
+  "n": 359,
+  "text": "“wood” and “woman” may lose the /w/.",
+  "say": "Wood and woman may lose the {wuh}."
+ },
+ "line-hea395": {
+  "n": 360,
+  "text": "Often fine; may be used in place of /r/ or /v/.",
+  "say": "Often fine. It may be used in place of {rrr}, or in place of {vvv}."
+ },
+ "line-or3l98": {
+  "n": 361,
+  "text": "Thai uses /w/ for /v/ — keep /w/ for w-words and use teeth for v-words.",
+  "say": "Thai uses {wuh} for {vvv}. Keep {wuh} for its own words, and use your teeth for {vvv} words."
+ },
+ "line-d7tcsy": {
+  "n": 363,
+  "text": "Nothing touches — no tap at the start (a tap would make “j”).",
+  "say": "Nothing touches. No tap at the start. A tap would make {juh}."
+ },
+ "line-19bt8m7": {
+  "n": 364,
+  "text": "Spanish “y” and “ll” are often said like English “j” (“jes” for yes, “jellow” for yellow).",
+  "say": "In Spanish, this is often said like English {juh}. Jess, instead of yes. Jellow, instead of yellow."
+ },
+ "line-1xqwtej": {
+  "n": 365,
+  "text": "Watch yes/jess.",
+  "say": "Watch the words yes, and Jess."
+ },
+ "line-1p1wph8": {
+  "n": 370,
+  "text": "Drop your jaw more than for “e” in bed.",
+  "say": "Drop your jaw more than for {eh} in bed."
+ },
+ "line-1h8m8l5": {
+  "n": 372,
+  "text": "Russian has no /æ/; it often becomes /ɛ/ (“bed” for bad).",
+  "say": "Russian has no {ah}. It often becomes {eh}, bed for bad."
+ },
+ "line-e31pc5": {
+  "n": 373,
+  "text": "Often becomes /ɛ/ (“men” for man).",
+  "say": "Often becomes {eh}, men for man."
+ },
+ "line-1r093ta": {
+  "n": 374,
+  "text": "Often becomes /ɛ/ or /a/.",
+  "say": "Often becomes {eh} or {aw}."
+ },
+ "line-12c67wj": {
+  "n": 375,
+  "text": "Arabic a can be close to /æ/ — use the “fatha” in words like “kalb”.",
+  "say": "The Arabic {aw} can be close to {ah}. Use the fatha, as in the word kalb."
+ },
+ "line-18mo5pz": {
+  "n": 376,
+  "text": "French has no /æ/; it often becomes /a/ or /ɛ/.",
+  "say": "French has no {ah}. It often becomes {aw} or {eh}."
+ },
+ "line-1fgu1ra": {
+  "n": 377,
+  "text": "Often becomes /ɛ/.",
+  "say": "Often becomes {eh}."
+ },
+ "line-rzifjx": {
+  "n": 378,
+  "text": "Turkish e can be close to /æ/ in some words; drop your jaw for “cat”.",
+  "say": "Turkish {eh} can be close to {ah} in some words. Drop your jaw for cat."
+ },
+ "line-1buebol": {
+  "n": 379,
+  "text": "Close to Luganda e, which is good.",
+  "say": "Close to Luganda {eh}, which is good."
+ },
+ "line-wh46k9": {
+  "n": 380,
+  "text": "Spanish e is closer to “ay” in bait.",
+  "say": "Spanish {eh} is closer to {ay}, in bait."
+ },
+ "line-1jksk30": {
+  "n": 381,
+  "text": "Keep English /ɛ/ short, with no glide at the end.",
+  "say": "Keep English {eh} short, with no glide at the end."
+ },
+ "line-1qqu81n": {
+  "n": 385,
+  "text": "Drop your jaw more for /æ/.",
+  "say": "Drop your jaw more for {ah}."
+ },
+ "line-95ymnc": {
+  "n": 386,
+  "text": "Watch pen vs pin — some speakers mix e and i.",
+  "say": "Watch pen versus pin. Some speakers mix {eh} and {ih}."
+ },
+ "line-1vzcifz": {
+  "n": 387,
+  "text": "Luganda i is always “ee” (short or long), so ship and sheep can sound alike.",
+  "say": "Luganda {eye} is always {ee}, short or long, so ship and sheep can sound alike."
+ },
+ "line-6fth4w": {
+  "n": 388,
+  "text": "Relax and shorten for /ɪ/.",
+  "say": "Relax and shorten for {ih}."
+ },
+ "line-1g0e6hz": {
+  "n": 389,
+  "text": "Relax your lips for /ɪ/.",
+  "say": "Relax your lips for {ih}."
+ },
+ "line-1d7til8": {
+  "n": 390,
+  "text": "Relax for /ɪ/.",
+  "say": "Relax for {ih}."
+ },
+ "line-dz3hjr": {
+  "n": 392,
+  "text": "Relax and shorten for /ɪ/, stretch for /i/.",
+  "say": "Relax and shorten for {ih}, stretch for {ee}."
+ },
+ "line-1xokih2": {
+  "n": 395,
+  "text": "Arabic kasra (short i) is close to /ɪ/.",
+  "say": "Arabic kasra, short {eye}, is close to {ih}."
+ },
+ "line-dsevzr": {
+  "n": 396,
+  "text": "Tagalog i and e overlap; pin and pen and peen can merge.",
+  "say": "In Tagalog, {ih} and {eh} overlap. The words pin, and pen, and peen, can merge."
+ },
+ "line-17f8krh": {
+  "n": 397,
+  "text": "Turkish i is “ee”.",
+  "say": "Turkish {eye} is {ee}."
+ },
+ "line-1rfup3o": {
+  "n": 398,
+  "text": "Farsi short e is close to /ɛ/ — /ɪ/ is a bit higher.",
+  "say": "Farsi short {eh} is close to {eh}. {ih} is a bit higher."
+ },
+ "line-jxoxa1": {
+  "n": 400,
+  "text": "In American English, the “o” in hot, sock and stop is this open “ah” sound — not a round “o”.",
+  "say": "In American English, the {oh} in hot, sock and stop is a wide open {aw} sound, not a round {oh}."
+ },
+ "line-1nqjp9h": {
+  "n": 401,
+  "text": "Ugandan English uses a round o for hot, like British English.",
+  "say": "Ugandan English uses a round {oh} for hot, like British English."
+ },
+ "line-bmr3s3": {
+  "n": 402,
+  "text": "Spanish speakers often use a round “o” for hot.",
+  "say": "Spanish speakers often use a round {oh} for hot."
+ },
+ "line-btn5lz": {
+  "n": 403,
+  "text": "Use an open “ah”, not a round “o”.",
+  "say": "Use an open {aw}, not a round {oh}."
+ },
+ "line-132o0ht": {
+  "n": 406,
+  "text": "Russian unstressed o is already “ah” — use it even in stressed English words like “hot”.",
+  "say": "Russian unstressed {oh} is already {aw}. Use it even in stressed English words like hot."
+ },
+ "line-3k48al": {
+  "n": 407,
+  "text": "Watch cop/cup.",
+  "say": "Watch cop and cup."
+ },
+ "line-1kpanah": {
+  "n": 411,
+  "text": "Russian unstressed “a” is close to /ʌ/ — use it.",
+  "say": "Russian unstressed {ay} is close to {uh}. Use it."
+ },
+ "line-197ffib": {
+  "n": 413,
+  "text": "Watch cup/cop and cut/cat.",
+  "say": "Watch cup and cop and cut and cat."
+ },
+ "line-113enqz": {
+  "n": 416,
+  "text": "Luganda u is always “oo”, so full and fool sound alike.",
+  "say": "In Luganda, {yoo} is always {oo}. The words full, and fool, sound alike."
+ },
+ "line-h3ig3r": {
+  "n": 417,
+  "text": "Relax your lips for /ʊ/.",
+  "say": "Relax your lips for the vowel in book."
+ },
+ "line-1v6n6w5": {
+  "n": 419,
+  "text": "Full/fool merge.",
+  "say": "The words full, and fool, merge."
+ },
+ "line-6ixf4w": {
+  "n": 420,
+  "text": "Relax and shorten for /ʊ/.",
+  "say": "Relax and shorten for the vowel in book."
+ },
+ "line-oa5ggm": {
+  "n": 421,
+  "text": "Arabic damma is close to /ʊ/ — use it.",
+  "say": "Arabic damma is close to the vowel in book, use it."
+ },
+ "line-bvmayv": {
+  "n": 423,
+  "text": "Luganda says every vowel fully, so “banana” comes out as ba-na-na.",
+  "say": "Luganda says every vowel fully, so banana comes out as bah, nah, nah."
+ },
+ "line-c1i5k5": {
+  "n": 425,
+  "text": "Spanish says every vowel fully, so “banana” sounds like ba-na-na.",
+  "say": "Spanish says every vowel fully, so banana sounds like bah, nah, nah."
+ },
+ "line-1mgoh1f": {
+  "n": 427,
+  "text": "Smile wide, tongue high and forward, and stretch the sound: “eeee”.",
+  "say": "Smile wide, with your tongue high and forward, and stretch it out. {ee}"
+ },
+ "line-ldz13u": {
+  "n": 428,
+  "text": "Spanish i is “ee” — good!",
+  "say": "Spanish {eye} is {ee}. Good!"
+ },
+ "line-3h4qs9": {
+  "n": 430,
+  "text": "Start at “eh” and glide up toward “ee”: eh-ee → ay.",
+  "say": "Start at {eh}, and glide up toward {ee}. {ay}"
+ },
+ "line-1w0hf1o": {
+  "n": 432,
+  "text": "Glide up to ee at the end: g-ay-t.",
+  "say": "Glide up to {ee} at the end. Gate."
+ },
+ "line-1oi2awo": {
+  "n": 440,
+  "text": "Start with a wide-open “ah” and glide up to “ee”: ah-ee → I.",
+  "say": "Start with a wide open {aw}, and glide up to {ee}. {eye}"
+ },
+ "line-1bl99oa": {
+  "n": 441,
+  "text": "Make sure the glide is complete: ah → ee.",
+  "say": "Make sure the glide is complete. {aw}, {ee}."
+ },
+ "line-oxzacm": {
+  "n": 442,
+  "text": "Start at “oh” with rounded lips and round them a little more as you glide toward “oo”: oh-oo.",
+  "say": "Start at {oh} with rounded lips, and round them a little more as you glide toward {oo}."
+ },
+ "line-1hcfa8u": {
+  "n": 443,
+  "text": "A flat “o” without the glide can sound like “bought” or “but”.",
+  "say": "A flat {oh} without the glide can sound like bought, or but."
+ },
+ "line-1qptk3w": {
+  "n": 444,
+  "text": "Often said as a pure o, so boat can sound like “bought”.",
+  "say": "Often said as a pure {oh}, so the word boat can sound like the word bought."
+ },
+ "line-35e7nq": {
+  "n": 445,
+  "text": "Round your lips more at the end: oh-oo.",
+  "say": "Round your lips more at the end. {oh}"
+ },
+ "line-1vuo2hr": {
+  "n": 446,
+  "text": "Spanish o doesn’t glide.",
+  "say": "Spanish {oh} doesn't glide."
+ },
+ "line-wd6fl7": {
+  "n": 447,
+  "text": "Round more at the end: oh-oo.",
+  "say": "Round more at the end. {oh}"
+ },
+ "line-11tkx5b": {
+  "n": 448,
+  "text": "Italian o doesn’t glide.",
+  "say": "Italian {oh} doesn't glide."
+ },
+ "line-19hao3b": {
+  "n": 449,
+  "text": "German o doesn’t glide.",
+  "say": "German {oh} doesn't glide."
+ },
+ "line-1j5ybfx": {
+  "n": 450,
+  "text": "French o doesn’t glide.",
+  "say": "French {oh} doesn't glide."
+ },
+ "line-1qudjlt": {
+  "n": 454,
+  "text": "Push your lips into a tight little circle and stretch it out: “oooo”.",
+  "say": "Push your lips into a tight little circle and stretch it out. {oo}"
+ },
+ "line-y9541d": {
+  "n": 457,
+  "text": "Spanish u is close — good!",
+  "say": "Spanish {yoo} is close. Good!"
+ },
+ "line-1vbty1s": {
+  "n": 458,
+  "text": "Just make full/fool different.",
+  "say": "Just make the words full, and fool, different."
+ },
+ "line-urwlok": {
+  "n": 459,
+  "text": "It’s really two sounds: a quick “y” and a long “oo” — y-oo, just like the word “you”.",
+  "say": "It's really two sounds, a quick {yuh}, and a long {oo}, just like the word you."
+ },
+ "line-adil3a": {
+  "n": 460,
+  "text": "It says its letter name: U.",
+  "say": "It says its letter name. {yoo}"
+ },
+ "line-ibm8tg": {
+  "n": 461,
+  "text": "Compare: cute (k-yoo-t) vs coot (k-oo-t).",
+  "say": "Compare cute, and coot."
+ },
+ "line-50qnzj": {
+  "n": 464,
+  "text": "Often said as a round “o”.",
+  "say": "Often said as a round {oh}."
+ },
+ "line-1kl5ufe": {
+  "n": 467,
+  "text": "Start with a wide “ah” and glide to rounded “oo”: ah-oo → ow.",
+  "say": "Start with a wide {aw}, and then glide to a round {oo}. {ow}"
+ },
+ "line-3gvkr2": {
+  "n": 468,
+  "text": "Start with rounded “aw” and glide to “ee”: aw-ee → oy.",
+  "say": "Start with rounded {aw}, and glide to {ee}. {oy}"
+ },
+ "line-116mwwf": {
+  "n": 470,
+  "text": "This vowel is just a long /r/: pull your tongue back, lips a little rounded, and hold: errrr.",
+  "say": "This vowel is just a long {rrr}. Pull your tongue back, lips a little rounded, and hold. {er}"
+ },
+ "line-1o7gbsg": {
+  "n": 471,
+  "text": "No separate vowel before the r!",
+  "say": "No separate vowel before the {rrr}!"
+ },
+ "line-1bhmi74": {
+  "n": 472,
+  "text": "Ugandan English follows British English and doesn’t say r after a vowel, so bird can sound like a long “bed”.",
+  "say": "Ugandan English follows British English and doesn't say {rrr} after a vowel, so bird can sound like a long bed."
+ },
+ "line-c7ety2": {
+  "n": 473,
+  "text": "In American English the vowel IS the r: pull your tongue back and growl.",
+  "say": "In American English, the vowel is the {rrr}. Pull your tongue back and growl."
+ },
+ "line-sjj8e1": {
+  "n": 474,
+  "text": "Spanish speakers often say a vowel + tapped r (“beerd”, “gairl”).",
+  "say": "Spanish speakers often say a vowel, and a tapped {rrr}."
+ },
+ "line-4f24hw": {
+  "n": 475,
+  "text": "In English the vowel IS the r — just growl.",
+  "say": "In English, the vowel is the {rrr}. Just growl."
+ },
+ "line-1g2z12s": {
+  "n": 479,
+  "text": "Often becomes a vowel + trilled r.",
+  "say": "Often becomes a vowel, and a trilled {rrr}."
+ },
+ "line-15zuemf": {
+  "n": 480,
+  "text": "Pronounce the r — American English doesn’t drop it.",
+  "say": "Pronounce the {rrr}, American English doesn't drop it."
+ },
+ "line-hbt2pc": {
+  "n": 483,
+  "text": "Often becomes “er” with a tapped r.",
+  "say": "Often becomes {er}, with a tapped {rrr}."
+ },
+ "line-17asw3i": {
+  "n": 484,
+  "text": "Open wide for “ah”, then pull your tongue back into /r/: ah-r → ar.",
+  "say": "Open wide for {aw}, then pull your tongue back into {rrr}. {ar}"
+ },
+ "line-1d9zlol": {
+  "n": 485,
+  "text": "Say it like a pirate: “Arrr!” In American English, the r is always pronounced.",
+  "say": "Say it like a pirate. {ar} In American English, the {rrr} is always pronounced."
+ },
+ "line-1h63ebv": {
+  "n": 486,
+  "text": "Without the American r, car sounds like “kaa”.",
+  "say": "Without the American {rrr}, car sounds like kaa."
+ },
+ "line-5js17o": {
+  "n": 487,
+  "text": "Open for “ah”, then pull your tongue back for r at the end.",
+  "say": "Open for {aw}, then pull your tongue back for {rrr} at the end."
+ },
+ "line-ujln34": {
+  "n": 488,
+  "text": "Don’t drop the r (“kah” for car).",
+  "say": "Don't drop the {rrr}, kah for car."
+ },
+ "line-1cy8c4j": {
+  "n": 489,
+  "text": "Don’t tap or trill the r.",
+  "say": "Don't tap or trill the {rrr}."
+ },
+ "line-16bwmfu": {
+  "n": 490,
+  "text": "Add the r-curl.",
+  "say": "Add the {rrr} curl."
+ },
+ "line-x38zkw": {
+  "n": 491,
+  "text": "Round your lips for “oh”, then pull your tongue back into /r/: oh-r → or.",
+  "say": "Round your lips for {oh}, then pull your tongue back into {rrr}. {or}"
+ },
+ "line-h57q7a": {
+  "n": 492,
+  "text": "Without the American r, door sounds like “doo-a” or “daw”.",
+  "say": "Without the American {rrr}, door sounds like doo-uh, or daw."
+ },
+ "line-pa75bw": {
+  "n": 493,
+  "text": "Round for “aw”, then add a smooth r.",
+  "say": "Round for {aw}, then add a smooth {rrr}."
+ },
+ "line-1rggwfg": {
+  "n": 494,
+  "text": "Pronounce the r at the end.",
+  "say": "Pronounce the {rrr} at the end."
+ },
+ "line-1kacof7": {
+  "n": 495,
+  "text": "Don’t tap the r.",
+  "say": "Don't tap the {rrr}."
+ },
+ "line-1vuoi76": {
+  "n": 496,
+  "text": "Start at “eh” and pull your tongue back into /r/: eh-r → air.",
+  "say": "Start at {eh}, and pull your tongue back into {rrr}. Air."
+ },
+ "line-1vhnibh": {
+  "n": 497,
+  "text": "Pronounce the r at the end (American English).",
+  "say": "Pronounce the {rrr} at the end, American English."
+ },
+ "line-x2eplv": {
+  "n": 498,
+  "text": "Smooth r, no tap.",
+  "say": "Smooth {rrr}, no tap."
+ },
+ "line-14us5er": {
+  "n": 499,
+  "text": "Start at a relaxed “ih/ee” and pull your tongue back into /r/: ih-r → ear.",
+  "say": "Start at a relaxed {ih}, and pull your tongue back into {rrr}. Ear."
+ },
+ "line-1x8hid6": {
+  "n": 500,
+  "text": "Don’t forget the y in “year” (year vs ear).",
+  "say": "Don't forget the {yuh} in year. Year, versus ear."
+ },
+ "line-29l52d": {
+  "n": 501,
+  "text": "Pronounce the r.",
+  "say": "Pronounce the {rrr}."
+ },
+ "line-1afnqk3": {
+  "n": 504,
+  "text": "Always says /ʃ/ (shh).",
+  "say": "Always says {shh}."
+ },
+ "line-1t7josk": {
+  "n": 505,
+  "text": "Usually /tʃ/ (chip).",
+  "say": "Usually {chuh}, as in chip."
+ },
+ "line-1k8xhfl": {
+  "n": 506,
+  "text": "In Greek words it’s /k/ (school, chorus, stomach).",
+  "say": "In Greek words it's {kuh}, as in school, chorus, stomach."
+ },
+ "line-1vkbasf": {
+  "n": 507,
+  "text": "In French words it’s /ʃ/ (chef, machine).",
+  "say": "In French words it's {shh}, as in chef, machine."
+ },
+ "line-31dj81": {
+  "n": 508,
+  "text": "Two sounds: quiet /θ/ (thin, bath) and buzzy /ð/ (this, mother).",
+  "say": "Two sounds. The quiet {thuh}, as in thin and bath, and the buzzy sound, as in this, and mother."
+ },
+ "line-crtmqx": {
+  "n": 509,
+  "text": "Usually /w/ (when, white).",
+  "say": "Usually {wuh}, as in when, white."
+ },
+ "line-dby2hc": {
+  "n": 510,
+  "text": "Before o it’s often /h/ (who, whole, whose).",
+  "say": "Before {oh}, it's often {huh}. Who, whole, whose."
+ },
+ "line-1w27ihv": {
+  "n": 511,
+  "text": "Says /f/.",
+  "say": "Says {fff}."
+ },
+ "line-nnpn0e": {
+  "n": 512,
+  "text": "Says /k/.",
+  "say": "Says {kuh}."
+ },
+ "line-1vxxs8u": {
+  "n": 513,
+  "text": "One nasal sound /ŋ/ — no /g/ popped at the end of “sing”.",
+  "say": "One nasal sound, the end of sing. No {guh} popped at the end."
+ },
+ "line-rvrkm9": {
+  "n": 514,
+  "text": "At the start it’s /g/ (ghost).",
+  "say": "At the start it's {guh}, as in ghost."
+ },
+ "line-ol0wvf": {
+  "n": 515,
+  "text": "At the end it can be /f/ (laugh, tough).",
+  "say": "At the end it can be {fff}, as in laugh, tough."
+ },
+ "line-wr4uwr": {
+  "n": 516,
+  "text": "Usually /kw/ (queen).",
+  "say": "Usually {kwuh}, as in queen."
+ },
+ "line-11j2d22": {
+  "n": 519,
+  "text": "Usually /ks/ (box).",
+  "say": "Usually {ks}, as in box."
+ },
+ "line-htq6l5": {
+  "n": 521,
+  "text": "Says /tʃ/ right after a short vowel (match, catch).",
+  "say": "Says {chuh} right after a short vowel, as in match, catch."
+ },
+ "line-12cp4qw": {
+  "n": 522,
+  "text": "Says /dʒ/ right after a short vowel (bridge, badge).",
+  "say": "Says {juh} right after a short vowel, as in bridge, badge."
+ },
+ "line-1dw6zq1": {
+  "n": 523,
+  "text": "Says long i /aɪ/.",
+  "say": "Says long {eye}."
+ },
+ "line-1uw5x4f": {
+  "n": 524,
+  "text": "Most often /ɪr/ (ear, hear), but also /ɝ/ (learn, early), /ɛr/ (bear, wear), /ɑr/ (heart).",
+  "say": "Most often ear, as in hear, but also {er}, as in learn and early, air, as in bear and wear, and {ar}, as in heart."
+ },
+ "line-477066": {
+  "n": 525,
+  "text": "Says /ɛr/.",
+  "say": "Says air."
+ },
+ "line-88elu6": {
+  "n": 526,
+  "text": "Stressed: /jʊr/ (pure, cure).",
+  "say": "Stressed, it's the sound you hear in pure, and in cure."
+ },
+ "line-d1pywm": {
+  "n": 527,
+  "text": "Unstressed at the end of longer words: /tʃɚ/ (picture, nature).",
+  "say": "Unstressed at the end of longer words, it's the sound that ends picture and nature."
+ },
+ "line-vrfpct": {
+  "n": 528,
+  "text": "Says /ɪr/.",
+  "say": "Says ear."
+ },
+ "line-1566mrr": {
+  "n": 529,
+  "text": "(But “are” on its own says /ɑr/!)",
+  "say": "But are, on its own, says {ar}!"
+ },
+ "line-z0msmr": {
+  "n": 530,
+  "text": "Says /ɔr/.",
+  "say": "Says {or}."
+ },
+ "line-15vgrtl": {
+  "n": 531,
+  "text": "Can say /ɔr/ (four, your), /aʊr/ (hour, our), or /ɝ/ (journey).",
+  "say": "It can say {or}, as in four and your. It can say our, as in hour. It can say {er}, as in journey."
+ },
+ "line-1bifdwl": {
+  "n": 532,
+  "text": "Says long a /eɪ/.",
+  "say": "Says long {ay}."
+ },
+ "line-1tmzk97": {
+  "n": 533,
+  "text": "(In “height” it says long i.)",
+  "say": "In height, it says long {eye}."
+ },
+ "line-1w03l1s": {
+  "n": 535,
+  "text": "Usually /ɔ/ (caught, taught).",
+  "say": "Usually {aw}, as in caught, taught."
+ },
+ "line-1u4wefb": {
+  "n": 536,
+  "text": "In “laugh” it’s /æf/.",
+  "say": "In laugh, it's the sound in half."
+ },
+ "line-xrpk0t": {
+  "n": 537,
+  "text": "Long a /eɪ/, used in the middle of a word.",
+  "say": "Long {ay}, used in the middle of a word."
+ },
+ "line-35c9g7": {
+  "n": 538,
+  "text": "Long a /eɪ/, used at the end of a word.",
+  "say": "Long {ay}, used at the end of a word."
+ },
+ "line-1rriqrc": {
+  "n": 539,
+  "text": "Always long e /i/.",
+  "say": "Always long {ee}."
+ },
+ "line-wxxcav": {
+  "n": 540,
+  "text": "Three sounds: long e (eat — most common), short e (bread, head), long a (steak, great, break).",
+  "say": "Three sounds. Long {ee}, as in eat, is the most common. Short {eh}, as in bread and head. Long {ay}, as in a steak, great, and break."
+ },
+ "line-jhdr7e": {
+  "n": 541,
+  "text": "Long i at the end of short words (pie, tie).",
+  "say": "Long {eye} at the end of short words, as in pie, tie."
+ },
+ "line-8v0jna": {
+  "n": 542,
+  "text": "Long e in the middle (field, piece).",
+  "say": "Long {ee} in the middle, as in field, piece."
+ },
+ "line-2quj54": {
+  "n": 543,
+  "text": "Long e (ceiling, receive) or long a (vein, reindeer).",
+  "say": "Long {ee}, as in ceiling, receive, or long {ay}, as in vein, reindeer."
+ },
+ "line-14xgb4b": {
+  "n": 545,
+  "text": "Long e at the end of longer words (monkey, honey).",
+  "say": "Long {ee} at the end of longer words, as in monkey, honey."
+ },
+ "line-ptlv78": {
+  "n": 546,
+  "text": "At the end of a one-syllable word: long i (my, fly).",
+  "say": "At the end of a one-syllable word, long {eye}, as in my, fly."
+ },
+ "line-1ct7k81": {
+  "n": 547,
+  "text": "At the end of a longer word: long e (happy).",
+  "say": "At the end of a longer word, long {ee}, as in happy."
+ },
+ "line-jux7dz": {
+  "n": 548,
+  "text": "In the middle: short i (gym).",
+  "say": "In the middle, short {ih}. Gym."
+ },
+ "line-2otinu": {
+  "n": 549,
+  "text": "Long o /oʊ/, in the middle of a word.",
+  "say": "Long {oh}, in the middle of a word."
+ },
+ "line-34b5gg": {
+  "n": 550,
+  "text": "Usually long o (toe, goes).",
+  "say": "Usually long {oh}, as in toe, goes."
+ },
+ "line-1ew2z9e": {
+  "n": 551,
+  "text": "Sometimes /u/ (shoe, canoe).",
+  "say": "Sometimes {oo}, as in shoe, canoe."
+ },
+ "line-1lrwfch": {
+  "n": 552,
+  "text": "Two sounds: long o (snow, grow) and /aʊ/ (cow, town).",
+  "say": "Two sounds. Long {oh}, as in snow and grow, and {ow}, as in cow and town."
+ },
+ "line-eygb88": {
+  "n": 553,
+  "text": "Usually /aʊ/ (out, house).",
+  "say": "Usually {ow}, as in out, and in house."
+ },
+ "line-hvo1hd": {
+  "n": 554,
+  "text": "Also /u/ (soup, you), /ʌ/ (touch, young), /ʊ/ (could, would).",
+  "say": "Also {oo}, as in soup, {uh}, as in touch and young, and the vowel in could and would."
+ },
+ "line-v1w4hf": {
+  "n": 555,
+  "text": "Long /u/ (moon, food) or short /ʊ/ (book, look — especially before k).",
+  "say": "Long {oo}, as in moon and food, or the short vowel in book and look, especially before {kuh}."
+ },
+ "line-fveucx": {
+  "n": 556,
+  "text": "Rarely /ʌ/ (blood, flood).",
+  "say": "Rarely {uh}, as in blood, flood."
+ },
+ "line-e1b4cq": {
+  "n": 557,
+  "text": "Says /u/ (blue) or /ju/ (cue, rescue), usually at the end of a word.",
+  "say": "Says {oo}, as in blue. Or {yoo}, as in rescue, and in cue. Usually at the end of a word."
+ },
+ "line-1nxzqi0": {
+  "n": 558,
+  "text": "Says /u/ (flew, chew) or /ju/ (few, nephew).",
+  "say": "Says {oo}, as in flew, chew, or {yoo}, as in few, nephew."
+ },
+ "line-13a9q9q": {
+  "n": 559,
+  "text": "Says /u/ (fruit, juice) or /ɪ/ (build, guilt).",
+  "say": "Says {oo}, as in fruit, juice, or {ih}, as in build, guilt."
+ },
+ "line-176soli": {
+  "n": 560,
+  "text": "Says /ɔɪ/, in the middle of a word.",
+  "say": "Says {oy}, in the middle of a word."
+ },
+ "line-khqxph": {
+  "n": 561,
+  "text": "Says /ɔɪ/, at the end of a word or syllable.",
+  "say": "Says {oy}, at the end of a word or syllable."
+ },
+ "line-q6r7us": {
+  "n": 562,
+  "text": "Says /ɔ/, in the middle of a word.",
+  "say": "Says {aw}, in the middle of a word."
+ },
+ "line-339agw": {
+  "n": 563,
+  "text": "Says /ɔ/, at the end of a word or before n/l (yawn, crawl).",
+  "say": "Says {aw}, at the end of a word or before {nnn} or {lll}, as in yawn, crawl."
+ },
+ "line-ri7et8": {
+  "n": 565,
+  "text": "The silent e makes the a say its name: cap → cape.",
+  "say": "The silent {ee} makes the {ay} say its name. Cap, cape."
+ },
+ "line-1vujku7": {
+  "n": 566,
+  "text": "A vowel and a final e, split by a consonant.",
+  "say": "A vowel, and a final {ee}, split by a consonant."
+ },
+ "line-ej94rm": {
+  "n": 567,
+  "text": "The e is silent but changes the vowel.",
+  "say": "The {ee} is silent, but changes the vowel."
+ },
+ "line-1b9rioi": {
+  "n": 568,
+  "text": "The e makes the first e say its name.",
+  "say": "The {ee} makes the first {ee} say its name."
+ },
+ "line-rnus1w": {
+  "n": 569,
+  "text": "The silent e makes the i say its name: kit → kite.",
+  "say": "The silent {ee} makes the {eye} say its name. Kit, kite."
+ },
+ "line-11pbz56": {
+  "n": 570,
+  "text": "The silent e makes the o say its name: hop → hope.",
+  "say": "The silent {ee} makes the {oh} say its name. Hop, hope."
+ },
+ "line-1jl16g1": {
+  "n": 571,
+  "text": "Says /ju/ (cube, cute) or /u/ (rule, flute): cut → cute.",
+  "say": "Says {yoo}, as in cube and cute, or {oo}, as in rule and flute. Cut, cute."
+ },
+ "line-pzbl5d": {
+  "n": 572,
+  "text": "Usually /ɑr/.",
+  "say": "Usually {ar}."
+ },
+ "line-ikmwhq": {
+  "n": 574,
+  "text": "When r follows a vowel, it changes the vowel’s sound.",
+  "say": "When {rrr} follows a vowel, it changes the vowel's sound."
+ },
+ "line-m83dms": {
+  "n": 575,
+  "text": "Says /ɝ/.",
+  "say": "Says {er}."
+ },
+ "line-1828252": {
+  "n": 578,
+  "text": "Usually /ɔr/.",
+  "say": "Usually {or}."
+ },
+ "line-1qs9azh": {
+  "n": 585,
+  "text": "Everywhere else in English, say the /h/!",
+  "say": "Everywhere else in English, say the {huh}!"
+ },
+ "line-rr93g2": {
+  "n": 588,
+  "text": "There's a vigil Mass at five o'clock on Saturday.",
+  "say": "There's a vigil Mass at five o'clock on Saturday."
+ },
+ "line-52a9dj": {
+  "n": 589,
+  "text": "I have an appointment at two o'clock.",
+  "say": "I have an appointment at two o'clock."
+ },
+ "line-172y16j": {
+  "n": 590,
+  "text": "Yasmin can do tricks with her yo-yo.",
+  "say": "Yasmin can do tricks with her yo-yo."
+ },
+ "line-1q3h7zu": {
+  "n": 591,
+  "text": "The clock says six o'clock.",
+  "say": "The clock says six o'clock."
+ }
+}

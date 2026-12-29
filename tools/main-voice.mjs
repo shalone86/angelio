@@ -19,8 +19,8 @@ const CUT = "silenceremove=start_periods=1:start_threshold=-48dB:start_silence=0
 // HIS_TONE in workshop/three/voice.py. For untreated recordings only.
 // TOPS hold the loudest moments down: without them 1 line in 16 went over full scale and could crackle.
 const TONE = { m: "highpass=f=70,equalizer=f=90:t=q:w=1.2:g=-1.6,equalizer=f=250:t=q:w=1.5:g=-3.0,equalizer=f=880:t=q:w=1.0:g=1.8,equalizer=f=2020:t=q:w=2.4:g=-2.6,highshelf=f=2900:t=q:w=0.7:g=-2.7,equalizer=f=3200:t=q:w=0.9:g=-1.2,highshelf=f=4200:t=q:w=0.7:g=-2.2,", f: "" }, TOPS = [0.71, 0.6, 0.5, 0.42, 0.35];
-const out = path.join(root, "said", who), ids = new Map(), parts = new Set();
-for (const mood of ["calm", "excited"]) {
+const out = path.join(root, "said", who), ids = new Map(), parts = new Set(), toned = (f) => (path.basename(path.dirname(f)) === "ready" ? "" : TONE[who]); // "ready" (record-tips.py) has its sound already, and real recordings in it
+for (const mood of ["calm", "excited", "ready"]) {
   const dir = path.join(from, mood);
   if (!fs.existsSync(`${dir}/lines.json`)) continue;
   for (const [id, words] of Object.entries(JSON.parse(fs.readFileSync(`${dir}/lines.json`, "utf8")))) if (fs.existsSync(`${dir}/${id}.wav`)) { ids.set(app ? id : lineId(lineKey(words)), `${dir}/${id}.wav`); if (words.includes("#") || (app && !/\s/.test(words))) parts.add(`${dir}/${id}.wav`); }
@@ -39,7 +39,7 @@ fs.mkdirSync(out, { recursive: true }); fs.mkdirSync(path.dirname(list), { recur
 const jobs = [...ids];
 await Promise.all(Array.from({ length: 8 }, async () => {
   for (let j; (j = jobs.shift());) {
-    const file = path.join(out, `${j[0]}.m4a`), sound = parts.has(j[1]) ? await short(j[1]) : `${CUT},${TONE[who]}loudnorm=I=-18:TP=-3:LRA=11`;
+    const file = path.join(out, `${j[0]}.m4a`), sound = parts.has(j[1]) ? await short(j[1]) : `${CUT},${toned(j[1])}loudnorm=I=-18:TP=-3:LRA=11`;
     for (const top of TOPS) { // making the file small can push a loud moment back up: hold it lower until the finished file is under full scale
       await run("ffmpeg", ["-v", "error", "-y", "-i", j[1], "-af", `${sound},alimiter=limit=${top}:attack=2:release=40:level=false`, "-ar", "24000", "-ac", "1", "-c:a", "aac", "-b:a", "40k", "-movflags", "+faststart", file]);
       const { stderr } = await run("ffmpeg", ["-hide_banner", "-i", file, "-af", "astats=measure_perchannel=none", "-f", "null", "-"]);
