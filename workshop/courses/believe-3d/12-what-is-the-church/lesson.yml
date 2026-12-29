@@ -10,7 +10,7 @@ number: 12
 excerpt: >-
   The Church is more than a building. It is God's family, East and West, with Jesus as its head and the Pope in Rome to serve it. For kids.
 watch_id: what-is-the-church
-kits: [believe, places-bible, places-world, east, latin, the-cross, town, risen, the-church, advent, places, ascension, after-christmas, life-of-jesus, how-we-live, heaven-home, fine-places]
+kits: [believe, places-bible, places-world, east, latin, the-cross, town, risen, the-church, advent, places, ascension, after-christmas, life-of-jesus, how-we-live, heaven-home, fine-places, whole-world-2]
 kicker: What We Believe · Lesson 12
 voice:
   speaker: "qwen:own-f"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
@@ -81,7 +81,7 @@ stage:
         simon-k: { body: man-beard, figure: joseph-idle, mark: p10, pose: hands-back, recolor: { "#b8863b": "#3f5a8a", "#3f6b4a": "#c8b48a" }, look: { hair: "#5a3a1e", skin: "#a8703e", eyes: "#2a1a10" } }
         judas-k: { body: man, figure: man-idle, mark: p11, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b07a4a", shirt: "#7a6a4a", belt: "#4a3020", shoes: "#5a4030" } }
     rome:
-      set: rome-square
+      set: peters-day
       cast:
         pope: { body: man, figure: pope-idle, mark: pope, look: { hair: "#d8d8d8", skin: "#e8c0a0", eyes: "#2a1a10" } }
         bw1: { body: man, figure: bishop-idle, mark: w1, pose: hands-back, look: { hair: "#4a4038", skin: "#6f4329", eyes: "#2a1a10" } }
