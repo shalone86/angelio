@@ -222,7 +222,7 @@ sections:
       - { at: 0, camera: flag }
       - { at: Soon the city, camera: wide, joan-o: pray, kn-1: hold-wide, kn-2: wave, kn-3: hold-wide, kn-4: wave, kn-5: wave, kn-6: hold-wide }
       - { at: Then Joan took, go: crowning, camera: wide, joan-r: hands-back, king-r: { crown: none } }
-      - { at: And he was, camera: near, bishop-r: hold-out, king-r: { crown: bishop-r } }
+      - { at: And he was, camera: near, bishop-r: hold-low, king-r: { crown: bishop-r } }
       - { at: with Joan standing, camera: wide, king-r: { crown: on }, joan-r: pray-standing, lord-r: hold-wide, lady-r: hold-wide, lord-s: hold-wide }
       - { at: Soon the city, sfx: cheer }
 
