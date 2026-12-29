@@ -177,3 +177,12 @@ test("an Eastern monk's hat stands on top of his hair in every pose, with no loc
     }
   }
 });
+
+test("no bells, stars or stickers: it is only for fun and exploring (his ask, Dec 29)", () => {
+  assert.doesNotMatch(read("js/which-way/main.js"), /awardBells|kit\/(stickers|unlocks|today)\.js|★|⭐/);
+});
+
+test("every sentence is on the recording list (node tools/host-voices/collect-which-way.mjs)", async () => {
+  const { whichWayLines } = await import("../../tools/host-voices/collect-which-way.mjs"), list = JSON.parse(fs.readFileSync(new URL("../../tools/host-voices/lines-which-way.json", import.meta.url), "utf8")).sentences;
+  assert.deepEqual([...whichWayLines(3000)].filter(([id]) => !list[id]).map(([, t]) => t), []);
+});
