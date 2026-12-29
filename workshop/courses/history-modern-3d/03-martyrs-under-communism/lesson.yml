@@ -253,6 +253,8 @@ sections:
       - { at: the doors, light: free.doors }
       - { at: The bells, light: free.bells, show: [song], k-f1: hands-up, k-f2: hands-up, father-f: hands-up }
       - { at: And Brother, pavlo-f: wave }
+      - { at: the doors, sfx: door }
+      - { at: The bells, toll: 0.55 }
 
   - id: true-q
     say: "True or false? When the churches were locked, everybody stopped praying."

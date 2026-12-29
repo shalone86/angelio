@@ -198,6 +198,8 @@ sections:
       - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
       - { at: In 1946, go: train, camera: wide }
       - { at: And in her heart, camera: window, ease: 4, teresa-t: { head: up } }
+      - { at: In 1946, sfx: train }
+      - { at: And in her heart, sfx: none }
 
   - id: quote-2
     say: "Come be My light"

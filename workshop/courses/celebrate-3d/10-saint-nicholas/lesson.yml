@@ -118,6 +118,7 @@ sections:
     say: Now you try! Tap the window three times to toss in the gold.
     ask:
       tap: [gold.window, gold.window, gold.window]
+      sound: coins
       each: [{ light: gold.bag1 }, { light: gold.bag2 }, { light: gold.bag3 }]
       q: Tap the window three times to toss in the gold.
       hint: 4

@@ -139,6 +139,8 @@ sections:
       - { at: Before Lent, y-priest: hold-out, holds: { dry-1: y-priest }, y-girl: stand }
       - { at: They are burned, light: ashes.fire, camera: bowl, ease: 5, holds: { dry-1: none }, y-priest: hands-back }
       - { at: soft gray, light: ashes.ash }
+      - { at: They are burned, sfx: fire }
+      - { at: soft gray, sfx: none }
 
   - id: ashes
     say: "What are the ashes made of? A birthday cake, old palms, or a rainy cloud?"

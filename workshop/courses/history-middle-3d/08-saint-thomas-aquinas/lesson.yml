@@ -172,6 +172,7 @@ sections:
     cues:
       - { at: 0, camera: wide, ease: 4, thomas-s: { head: ahead }, stu-1: hands-back }
       - { at: And he was, thomas-s: stand, stu-2: hands-up }
+      - { at: an ox makes, sfx: ox }
 
   - id: ox-q
     say: "What animal did the students call Thomas? A lion, a mouse, or an ox?"

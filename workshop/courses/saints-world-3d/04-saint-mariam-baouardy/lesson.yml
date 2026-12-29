@@ -107,6 +107,7 @@ sections:
     cues:
       - { at: 0, camera: wide, card: none, mar-v: stand, uncle: hands-back, aunt: hands-back }
       - { at: Mariam had two, camera: near, mar-v: hold-wide }
+      - { at: Mariam had two, sfx: birds }
 
   - id: explain-1
     say: >-
@@ -216,6 +217,7 @@ sections:
       Tap the stones to build the house!
     ask:
       tap: convent.stones
+      sound: stones
       q: Tap the stones to build the house!
       hint: 4
       then: { light: convent.build }

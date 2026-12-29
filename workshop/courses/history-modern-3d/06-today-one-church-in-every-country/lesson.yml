@@ -235,6 +235,7 @@ sections:
     cues:
       - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
       - { at: He came out, go: balcony, camera: wide, pope-b: wave }
+      - { at: everybody cheered, sfx: cheer }
 
   - id: quote-2
     say: "Peace be with you all!"

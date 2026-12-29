@@ -188,6 +188,7 @@ sections:
       - { at: But Theodosius did, theo-s: pray-standing }
       - { at: He just climbed, camera: wide, hide: [theo-s, driver-s], show: [theo-d, driver-d], driver-d: { eyes: closed } }
       - { at: and he drove, theo-d: { walk: driver, speed: 0.3 }, driver-d: { walk: guest, speed: 0.3 } }
+      - { at: and he drove, sfx: hooves }
 
   - id: explain-4
     say: >-

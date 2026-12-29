@@ -188,6 +188,7 @@ sections:
       - { at: But she stayed, ther-w: { eyes: normal, head: ahead, pose: pray-standing }, sis-w: stand }
       - { at: And heaven, go: stair, camera: wide, jesus-s: hold-out }
       - { at: She felt, ther-s: { head: down } }
+      - { at: splashed her, sfx: splash }
 
   - id: lift-tap
     say: >-

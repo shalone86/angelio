@@ -123,6 +123,7 @@ sections:
       - { at: That shows us, shepherd: { walk: shepherd-path } }
       - { at: and the poor, shepherd: { walk: shepherd-visit } }
       - { at: came for everyone, shepherd: kneel }
+      - { at: where animals lived, sfx: ox }
 
   # quiz (his question): pick a card
   - id: shepherds

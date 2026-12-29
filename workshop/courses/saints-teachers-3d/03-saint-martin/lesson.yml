@@ -142,6 +142,8 @@ sections:
       - { at: and he kept, hide: beggar, show: beggar-warm, holds: { cloak: none }, martin-half: stand }
       - { at: Some people, camera: wide, rich-g: point, beggar-warm: hold-wide }
       - { at: But others, lady-g: think, rich-g: stand, beggar-warm: pray-standing }
+      - { at: One winter day, sfx: wind }
+      - { at: Please help, sfx: none }
 
   - id: cloak-q
     say: "What did Martin do with his cloak? He sold it, he lost it in the snow, or he cut it in two?"

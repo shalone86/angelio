@@ -104,6 +104,7 @@ sections:
       - { at: 0, camera: wide, card: none, you-v: hands-back }
       - { at: His job was, camera: near, you-v: hold-wide }
       - { at: And out in, camera: wide, you-v: { pose: hands-up, eyes: wide } }
+      - { at: the family's cows, sfx: ox }
 
   - id: explain-1
     say: >-

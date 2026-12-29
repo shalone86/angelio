@@ -106,11 +106,11 @@ sections:
   # 1. The mountains
   - id: lead-1
     say: >-
-      In the year 1922, a girl named Gianna was born in Italy. She loved to pray, and she loved to play outside. And in the winter, she went skiing in the snow. Wheee!
+      In the year 1922, a girl named Gianna was born in Italy. She loved to pray, and she loved to play outside. And in the winter, she went skiing in the snow, fast down the hill!
     cues:
       - { at: 0, camera: wide, card: none, gianna-v: stand, f-1: hands-back, f-2: stand }
       - { at: And in the, gianna-v: { walk: gianna, speed: 1.5 }, f-1: wave, f-2: hands-up }
-      - { at: Wheee, gianna-v: hands-up, f-1: hands-up }
+      - { at: fast down, sfx: whoosh, gianna-v: hands-up, f-1: hands-up }
 
   - id: explain-1
     say: >-

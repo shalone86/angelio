@@ -203,6 +203,7 @@ sections:
       Tap the bell, to call the girls to school!
     ask:
       tap: bell.rope
+      sound: ring
       q: Tap the bell, to call the girls to school!
       hint: 4
       then: { light: bell.ring }

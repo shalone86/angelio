@@ -154,10 +154,10 @@ sections:
 
   - id: explain-2
     say: >-
-      Quick! Rafqa hid the boy under her long robe. Shhh. She stood very still. The men looked, and looked. And then they went away. Rafqa was so brave! She saved the boy.
+      Quick! Rafqa hid the boy under her long robe. She stood very still, and very quiet. The men looked, and looked. And then they went away. Rafqa was so brave! She saved the boy.
     cues:
       - { at: 0, camera: near, rafqa-s: hold-wide, boy-s: { walk: boy, speed: 1.4 } }
-      - { at: Shhh, rafqa-s: { pose: hands-back, eyes: normal }, hide: boy-s }
+      - { at: She stood, rafqa-s: { pose: hands-back, eyes: normal }, hide: boy-s }
       - { at: The men looked, camera: wide }
       - { at: And then they, fig-1: { walk: off, speed: 2.2 }, fig-2: { walk: off, speed: 2.2 } }
       - { at: Rafqa was so, camera: near, hide: [fig-1, fig-2], show: boy-s, boy-s: { walk: boy-by, speed: 1.0, eyes: normal }, rafqa-s: hold-wide, w-1: { pose: hands-up, eyes: normal }, w-2: { pose: hands-up, eyes: normal } }

@@ -216,6 +216,7 @@ sections:
       Tap the door to say hello!
     ask:
       tap: gate.door
+      sound: knock
       q: Tap the door to say hello!
       hint: 4
       then: { light: gate.open }

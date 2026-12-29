@@ -112,6 +112,8 @@ sections:
       - { at: and with, light: spirit.light, andrew: { pose: pray-standing, head: ahead }, thomas: { pose: pray-standing, head: ahead }, matthew: { head: ahead } }
       - { at: flames like, light: spirit.fire }
       - { at: He filled, unlight: spirit.wind }
+      - { at: Then the Holy, sfx: wind }
+      - { at: He filled, sfx: none }
 
   - id: who
     say: "Who is given to us in Confirmation? The angel Gabriel, Saint Nicholas, or the Holy Spirit?"

@@ -115,6 +115,7 @@ sections:
       - { at: 0, go: wedding, camera: wide, holds: { tambourine: band-1, hand-drum: band-2 }, valerian-w: hands-back, g2: hands-back, g1: stand, g4: arms-crossed }
       - { at: But Cecilia, camera: song, cecilia-w: pray-standing }
       - { at: she sang in, light: song.heart }
+      - { at: The musicians played, sfx: tambourine }
 
   - id: quote-1
     say: >-
@@ -200,6 +201,7 @@ sections:
       Tap the organ!
     ask:
       tap: organ.organ
+      sound: organ
       q: Tap the organ!
       hint: 4
       auto: 1.6

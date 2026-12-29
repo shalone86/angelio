@@ -163,6 +163,7 @@ sections:
       - { at: 0, go: church, camera: liturgy }
       - { at: Exactly at midnight, camera: wide }
       - { at: A prayer called, camera: icon }
+      - { at: all the bells, toll: 0.55 }
 
   - id: light
     say: Now you try! Tap the icon of Jesus' birth to light the candles.

@@ -189,6 +189,7 @@ sections:
       - { at: He carried their, holds: { sewing: none, bucket: serg-s }, serg-s: hold-low }
       - { at: So one day, camera: wide, holds: { bucket: none }, serg-s: pray-standing }
       - { at: And right there, camera: near, light: spring.flow, mk-1: hold-wide, mk-2: hold-wide, mk-3: hold-wide, mk-4: hold-wide }
+      - { at: And right there, sfx: pour }
 
   - id: explain-5
     say: >-

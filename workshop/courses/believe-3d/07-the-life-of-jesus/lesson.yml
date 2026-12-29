@@ -197,6 +197,7 @@ sections:
       - { at: A shepherd had, go: lost, camera: looking, shepherd: { head: left } }
       - { at: He looked, shepherd: { walk: search } }
       - { at: And he was so, camera: found, light: sheep.found }
+      - { at: And he was so, sfx: sheep }
 
   - id: sheep-q
     say: What did the shepherd do when he lost a sheep? He looked until he found it, he stayed home, or he bought a new one?
@@ -239,6 +240,8 @@ sections:
       - { at: His friends, peter-s: { head: left, eyes: sad }, john-s: { head: left, eyes: sad }, andrew-s: { eyes: sad }, james-s: { eyes: sad } }
       - { at: Jesus told, hide: jesus-z, show: jesus-s }
       - { at: And everything, light: sea.calm, peter-s: { pose: think, eyes: normal }, john-s: { eyes: normal }, andrew-s: { pose: hands-back, eyes: normal }, james-s: { pose: arms-crossed, eyes: normal } }
+      - { at: Another time, sfx: storm }
+      - { at: And everything, sfx: none }
 
   - id: storm-q
     say: What happened when Jesus said, be still? The boat sank, the sea became calm, or the storm got louder?

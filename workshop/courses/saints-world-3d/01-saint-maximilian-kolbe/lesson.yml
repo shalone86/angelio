@@ -155,6 +155,7 @@ sections:
       Tap the printing press to make it go!
     ask:
       tap: machine.press
+      sound: press
       q: Tap the printing press to make it go!
       hint: 4
       then: { light: machine.run }

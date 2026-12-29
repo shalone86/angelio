@@ -109,6 +109,7 @@ sections:
       - { at: They left, james: stand, john: wave }
       - { at: Jesus gave, jesus: stand, james: { head: left } }
       - { at: Sons of, jesus: { pose: point }, john: hands-back }
+      - { at: thunder, sfx: thunder }
 
   - id: thunder-q
     say: "What did Jesus call John and James? Sons of thunder, sons of the sea, or the sleepy brothers?"
@@ -167,6 +168,7 @@ sections:
       - { at: He got, camera: tomb, john-r: { head: down } }
       - { at: Then they, peter-r: { walk: peter-tomb }, john-r: { walk: john-joy, head: ahead } }
       - { at: Jesus is, john-r: { pose: hold-wide } }
+      - { at: So he, sfx: feet }
 
   - id: race-q
     say: "Who got to the tomb first? Peter, a soldier, or John?"

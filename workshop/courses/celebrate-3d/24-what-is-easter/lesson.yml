@@ -193,6 +193,7 @@ sections:
       - { at: And everyone, n7: { head: left }, n3: { head: right } }
       - { at: Roman Catholics, go: vigil, camera: candle, holds: { candle-a: l1, candle-b: l2, candle-c: l3 } }
       - { at: and sing, sing: true }
+      - { at: 0, sfx: door }
 
   - id: answer
     say: "When someone says, Christ is risen, what do we answer? Good night, no, thank you, or indeed he is risen?"
@@ -221,12 +222,13 @@ sections:
       - { at: end, card: none }
 
   - id: explain-4
-    say: "Look at all the baskets! Many families bring their Easter food to church, and the priest blesses it. There is sweet bread, and butter, and bright red eggs. An egg looks quiet, like a tomb. But then, crack! Out comes new life! It reminds us that Jesus is alive."
+    say: "Look at all the baskets! Many families bring their Easter food to church, and the priest blesses it. There is sweet bread, and butter, and bright red eggs. An egg looks quiet, like a tomb. But then it cracks open, and out comes new life! It reminds us that Jesus is alive."
     cues:
       - { at: Many families, camera: bless, light: baskets.water, k1: { head: ahead }, k3: { head: down } }
       - { at: There is sweet, camera: basket }
       - { at: An egg looks, light: baskets.egg }
       - { at: It reminds, camera: bless, k1: wave, k3: { head: ahead } }
+      - { at: cracks open, sfx: crack }
 
   - id: egg
     say: "What does an Easter egg remind us of? A cold winter, a round ball, or new life in Jesus?"

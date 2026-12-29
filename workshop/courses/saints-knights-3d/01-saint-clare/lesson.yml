@@ -214,6 +214,7 @@ sections:
       - { at: 0, camera: wide, sol-1: { pose: hold-high, eyes: closed }, sol-2: { pose: hold-high, eyes: closed }, sol-3: { pose: hold-high, eyes: closed }, sol-4: { pose: hold-high, eyes: closed } }
       - { at: They jumped down, sol-1: { walk: g1-out, speed: 1.9, eyes: normal }, sol-2: { walk: g2-out, speed: 1.9, eyes: normal }, sol-3: { walk: g3-out, speed: 2.0, eyes: normal }, sol-4: { walk: g4-out, speed: 2.0, eyes: normal } }
       - { at: And all the, camera: window, sis-1: { pose: hold-wide, eyes: normal }, sis-2: { pose: hold-wide, eyes: normal } }
+      - { at: They jumped down, sfx: feet }
 
   - id: sacrament-q
     say: "What did Clare hold up at the window? A sword, the Blessed Sacrament, or a big drum?"

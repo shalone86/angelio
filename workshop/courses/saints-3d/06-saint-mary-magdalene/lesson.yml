@@ -197,6 +197,7 @@ sections:
       - { at: The emperor laughed, emperor: { pose: stand, head: up } }
       - { at: That egg, emperor: { pose: point, head: ahead } }
       - { at: The egg, light: egg.red, emperor: hold-wide }
+      - { at: The egg turned, chime: 1 }
 
   - id: egg-q
     say: >-

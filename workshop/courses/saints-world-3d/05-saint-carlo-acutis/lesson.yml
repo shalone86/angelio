@@ -111,6 +111,7 @@ sections:
       - { at: And his family, holds: { ball: none }, car-v: hold-wide, mom-v: hold-wide }
       - { at: But Carlo had, camera: near, car-v: hands-back, mom-v: stand }
       - { at: That friend was, car-v: pray-standing }
+      - { at: four dogs, sfx: dog }
 
   - id: explain-1
     say: >-
@@ -241,6 +242,7 @@ sections:
       - { at: His mom and, camera: pope, mom-s: pray-standing, dad-s: pray-standing, bro-s: wave, sis-s: wave }
       - { at: Now Saint Carlo, go: heaven, camera: wide, car-h: pray-standing }
       - { at: He took the, car-h: pray-standing }
+      - { at: Pope Leo named, sfx: cheer }
 
   - id: square-q
     say: "Who came to Rome when Carlo was named a saint? Nobody at all, his family, or a soccer team?"

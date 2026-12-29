@@ -101,6 +101,7 @@ sections:
       - { at: When Patrick, camera: talk, grandpa: stand, kid: stand }
       - { at: He was all, go: sheep, camera: wide, pat-boy: arms-crossed }
       - { at: But he remembered, camera: card, ease: 5, pat-boy: pray-standing }
+      - { at: He was all, sfx: sheep }
 
   - id: quote-1
     say: "in one day I would pray up to one hundred times"
@@ -216,6 +217,8 @@ sections:
       - { at: And he baptized, sl-2: pray-standing, sl-3: hands-back }
       - { at: Far away, go: georgia, camera: wide, holds: { vine-cross: nina }, nina: hold-low }
       - { at: Jesus tells, camera: card, ease: 4 }
+      - { at: on the night, sfx: fire }
+      - { at: They sang, sfx: none }
 
   - id: quote-4
     say: "Go therefore and make disciples of all nations"

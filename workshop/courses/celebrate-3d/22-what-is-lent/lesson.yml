@@ -172,6 +172,7 @@ sections:
       - { at: And see the box, camera: alms, boy-t: { pose: hold-out }, holds: { coin: boy-t } }
       - { at: Alms are, holds: { coin: none }, light: table.coin, boy-t: { pose: stand } }
       - { at: You can do, camera: wide, girl-t: pray-standing, dad-t: { head: right } }
+      - { at: Alms are, sfx: coin }
 
   - id: alms
     say: "What are alms? Gifts for people in need, a kind of soup, or a long nap?"
