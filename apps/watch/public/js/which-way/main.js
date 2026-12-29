@@ -4,7 +4,6 @@ import * as S from "../kit/store.js";
 import { speak, stop, preload, isTalking, isVoiceActive } from "../kit/tts.js";
 import { sfx } from "../kit/sound.js";
 import { wireVoiceToggle } from "../kit/ui.js";
-import { awardBells } from "../kit/stickers.js";
 import { initGamepad, onTv, pickSpatialTarget } from "../kit/gamepad.js";
 import { lockPageZoom } from "../kit/no-zoom.js";
 import { newLife, sceneOf, goOn } from "./story.js";
@@ -128,7 +127,7 @@ async function show() {
   age.hidden = !scene.age; age.textContent = scene.age ?? ""; age.dataset.on = "1"; $("again").hidden = L.n < 2;
   const t0 = Date.now(); build(scene); await sleep(Math.max(60, (title ? 850 : 0) - (Date.now() - t0))); if (mine !== run) return;
   fade.classList.remove("on"); if (scene.surprise) sfx.fanfare(); if (set?.iso && scene.road) sfx.whoosh();
-  sayEl.textContent = scene.say; if (scene.end && !L.done) { L.done = true; finished(); keep(); }      // the bells, once, whichever way the end was reached
+  sayEl.textContent = scene.say; if (scene.end && !L.done) { L.done = true; finished(); keep(); }      // once, whichever way the end was reached
   preload(scene.choices.filter((c) => c.reply || c.to || c.surprise).map((c) => c.reply ?? sceneOf(after(scene, c)).say).filter(Boolean));
   const first = scene.id === "who" || scene.looks;
   if (first) offer(scene, mine); else nextBtn.hidden = false;           // the first screens: the buttons are there at once
@@ -188,8 +187,9 @@ async function choose(scene, c, b, mine) {
   goOn(L, scene, c); keep(); show();
 }
 const keep = () => S.setSetting("life", L);
+// No bells, stars or stickers here: it is only for fun and exploring (his ask, Dec 29).
 function finished() {
-  const lives = S.settings().lives ?? []; lives.push({ sex: L.sex, rite: L.rite, job: L.job, road: L.married ? "marriage" : L.given ? "priest" : L.hermit ? "hermit" : L.vow ?? (L.single ? "single" : ""), rank: L.rank, ordained: L.ordained }); S.setSetting("lives", lives.slice(-50)); awardBells(40);
+  const lives = S.settings().lives ?? []; lives.push({ sex: L.sex, rite: L.rite, job: L.job, road: L.married ? "marriage" : L.given ? "priest" : L.hermit ? "hermit" : L.vow ?? (L.single ? "single" : ""), rank: L.rank, ordained: L.ordained }); S.setSetting("lives", lives.slice(-50));
 }
 
 // ───────── the picture book ─────────

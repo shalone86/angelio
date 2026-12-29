@@ -14,7 +14,7 @@ import { fileURLToPath } from "node:url";
 import { everyScene } from "./which-way-build.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), PUB = path.join(ROOT, "apps/watch/public");
-const { chromium } = createRequire(import.meta.url)("playwright");
+const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT ?? "playwright");
 const MIME = { js: "text/javascript", html: "text/html", json: "application/json", css: "text/css" };
 const server = http.createServer((q, r) => { const f = path.join(PUB, decodeURIComponent(q.url.split("?")[0]).replace(/^\/watch\//, "/").replace(/\/$/, "/index.html")); if (!f.startsWith(PUB) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { "content-type": MIME[f.split(".").pop()] ?? "application/octet-stream" }); fs.createReadStream(f).pipe(r); });
 await new Promise((ok) => server.listen(0, ok));
@@ -93,7 +93,7 @@ async function look(life) {
 const jobs = Math.max(1, +(process.env.JOBS ?? Math.min(4, os.availableParallelism()))), out = new Map(), queue = todo.map((x, i) => [i, x]); let done = 0, part = process.env.PART?.split("/").map(Number);
 const mine = part ? queue.filter(([i]) => i % part[1] === part[0] - 1) : queue;
 await Promise.all(Array.from({ length: jobs }, async () => {
-  const b = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] }), p = await b.newPage({ viewport: { width: 160, height: 90 } });
+  const b = await chromium.launch({ channel: process.env.CHANNEL ?? "chrome", args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] }), p = await b.newPage({ viewport: { width: 160, height: 90 } });
   await p.route(/fonts\./, (r) => r.abort()); await p.addInitScript(() => { let w; Object.defineProperty(window, "WhichWay", { get: () => w, set: (v) => { w = v; Object.defineProperty(w, "hold", { value: true }); } }); });
   await p.goto(`http://localhost:${server.address().port}/watch/which-way/`); await p.waitForFunction(() => window.WhichWay?.stage, null, { timeout: 60000 }); await p.evaluate(async (T) => { window.TIMES = !!T; window.LAST = (await import("/watch/js/which-way/stage.js")).last; }, process.env.TIMES);
   for (let x; (x = mine.shift()); ) { for (const l of await p.evaluate(look, x[1]).catch((e) => [{ key: `${x[1].at}: ${String(e.message).slice(0, 200)}`, n: 1e6, t: 0, at: [], choice: -1, life: x[1] }])) if (!(out.get(l.key)?.n >= l.n)) out.set(l.key, l); done++; }
