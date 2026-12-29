@@ -46,6 +46,107 @@ const gooseBoxes = (c) => [
   ...pairX((sx) => [[0.3, 0.45, 0.45, sx * 0.78, 6.1, 3.45, "#16161a", false, "head"]]),
 ];
 
+// ───────── cats and dogs, sculpted from small blocks: the same ones as in the lessons ─────────
+// pets:begin (copied from workshop/three/core.js by tools/pets.mjs; don't edit by hand)
+const SQ = 3;
+function sculptor(re = (c) => c) {
+  const P = {}, part = (n) => (P[n] ??= { at: [0, 0, 0], m: new Map() }), shade = (hex, k) => "#" + [1, 3, 5].map((i) => Math.max(0, Math.min(255, Math.round(parseInt(hex.slice(i, i + 2), 16) * k))).toString(16).padStart(2, "0")).join("");
+  const S = {
+    P, c: (hex, k = 1) => shade(re(hex), k), at(n, x, y, z) { part(n).at = [x, y, z]; return S; },
+    set(n, i, j, k, c) { part(n).m.set(i + "," + j + "," + k, [i, j, k, c]); },
+    blob(n, x, y, z, rx, ry, rz, c, p = 4, keep) { const f = Math.floor, m = part(n).m; for (let i = f((x - rx) * SQ); i <= f((x + rx) * SQ); i++) for (let j = f((y - ry) * SQ); j <= f((y + ry) * SQ); j++) for (let k = f((z - rz) * SQ); k <= f((z + rz) * SQ); k++) { const a = (i + 0.5) / SQ, b = (j + 0.5) / SQ, d = (k + 0.5) / SQ; if (Math.abs((a - x) / rx) ** p + Math.abs((b - y) / ry) ** p + Math.abs((d - z) / rz) ** p > 1 || (keep && !keep(a, b, d, i, j, k))) continue; const col = typeof c === "function" ? c(a, b, d, i, j, k) : c; if (col) m.set(i + "," + j + "," + k, [i, j, k, col]); } return S; },
+    box(n, x0, y0, z0, x1, y1, z1, c) { const r = (v) => Math.round(v * SQ); for (let i = r(x0); i < Math.max(r(x1), r(x0) + 1); i++) for (let j = r(y0); j < Math.max(r(y1), r(y0) + 1); j++) for (let k = r(z0); k < Math.max(r(z1), r(z0) + 1); k++) S.set(n, i, j, k, typeof c === "function" ? c((i + 0.5) / SQ, (j + 0.5) / SQ, (k + 0.5) / SQ) : c); return S; },
+    two(f) { for (const s of [-1, 1]) f(s, (a, b) => (s > 0 ? [a, b] : [-b, -a])); return S; },
+    chain(n, a, b, ra, rb, c, p = 4, N = 5) { for (let i = 0; i < N; i++) { const t = i / (N - 1), q = (u, v) => u + (v - u) * t; S.blob(n, q(a[0], b[0]), q(a[1], b[1]), q(a[2], b[2]), q(ra[0], rb[0]), q(ra[1], rb[1]), q(ra[2], rb[2]), c, p); } return S; },
+    /** Draw on the front of what is there (nostrils, a mouth, a blaze). */
+    face(n, x0, y0, x1, y1, c) { const r = (v) => Math.round(v * SQ), top = new Map(); for (const v of part(n).m.values()) if (v[0] >= r(x0) && v[0] < r(x1) && v[1] >= r(y0) && v[1] < Math.max(r(y1), r(y0) + 1)) { const q = top.get(v[0] + "," + v[1]); if (!q || q[2] < v[2]) top.set(v[0] + "," + v[1], v); } for (const v of top.values()) v[3] = c; return S; },
+    /** Recolor what is there. */
+    paint(n, f) { for (const v of part(n).m.values()) v[3] = f((v[0] + 0.5) / SQ, (v[1] + 0.5) / SQ, (v[2] + 0.5) / SQ, v[3], v) || v[3]; return S; },
+    /** The four legs, each with its hoof or paw; `top`: what the thigh is made of. */
+    legs(x, zs, hip, r, c, hoof, { up = 0.6, thigh = c, toe = 0 } = {}) { let n = 0; for (const s of [-1, 1]) for (const z of zs) { const L = "leg" + n++; S.at(L, s * x, hip, z); S.box(L, s * x - r, 0, z - r, s * x + r, hip + 0.35, z + r, c); S.box(L, s * x - r, 0, z - r, s * x + r, up, z + r + toe, hoof); S.blob(L, s * x, hip + 0.1, z, r + 0.24, 0.75, r + 0.3, thigh, 3.4); } return S; },
+    /** A bird's leg and foot, a block clear of the other: webbed, or with three toes and a spur. */
+    web(n, s, h, c, toes) { const x = (i) => (s > 0 ? i : -1 - i); for (let j = 0; j < h * SQ; j++) S.set(n, x(2), j, 0, c); for (const i of [1, 2, 3]) for (let k = toes ? (i === 2 ? -2 : 1) : -1; k <= (i === 2 ? 3 : 2); k++) S.set(n, x(i), 0, k, toes ? c : k === 2 && i === 2 ? S.c(c, 0.9) : c); return S; },
+    /** Eyes at the front corners of a face: `w` half its width, `z` its front, `y` the bottom of the eye. */
+    eyes(w, y, z, dark, lid, { white = "#fffaf2", h = 2, front = false } = {}) { const W = Math.round(w * SQ), Y = Math.round(y * SQ), Z = Math.round(z * SQ), H = S.P.head.at; S.lids = []; for (const s of [-1, 1]) { const i = (q) => (s > 0 ? W - 1 - q : -W + q); for (let j = 0; j < h; j++) { S.set("head", i(0), Y + j, Z - 1, dark); if (front) S.set("head", i(1), Y + j, Z - 1, white); S.set("head", i(0), Y + j, Z - 2, white); } S.lids.push([s * (W - 1) / SQ - H[0], (Y + h / 2) / SQ - H[1], (Z - 1) / SQ - H[2], 2.14 / SQ, (h + 0.1) / SQ, 2.14 / SQ, shade(lid, parseInt(lid.slice(1, 3), 16) < 90 ? 1.6 : 0.84)]); } return S; },
+  };
+  return S;
+}
+/** The cats and dogs (his picks, Dec 28): three cats (the old cat's shape in small blocks, a fluffy one, a kitten) in eight coats, and three dogs. */
+const PETS = (() => {
+  const T = 1 / 3;
+  const lids = (S, list) => { const H = S.P.head.at; S.lids = list.map(([x, y, z, h, c, w = 1]) => [x - H[0], y - H[1], z - H[2], (w + .14) * T, (h + .1) * T, 1.14 * T, c]); };
+  // a box with its long edges trimmed by one block
+  const slab = (S, n, x0, y0, z0, x1, y1, z1, c, cut = () => false) => { const r = (v) => Math.round(v * 3), [a, b, d, e, f, g] = [x0, y0, z0, x1, y1, z1].map(r); for (let i = a; i < e; i++) for (let j = b; j < f; j++) for (let k = d; k < g; k++) { const X = i === a || i === e - 1, Y = j === f - 1, B = j === b, Z = k === d || k === g - 1; if (cut(X, Y, B, Z, k === g - 1)) continue; S.set(n, i, j, k, typeof c === "function" ? c((i + .5) / 3, (j + .5) / 3, (k + .5) / 3, i, j, k) : c); } };
+  const COATS = {
+    ginger: { f: "#e08a38", d: "#c4702a", w: "#f7f1e6", eye: "#fff08a", stripes: 1 }, tuxedo: { f: "#32353d", d: "#282a31", w: "#f8f6f0", eye: "#9ff06b", bib: 1 },
+    gray: { f: "#8d929c", d: "#6b707b", w: "#f1f1ee", eye: "#b8f07a", stripes: 1 }, calico: { f: "#f6efe2", d: "#e08a38", w: "#fffaf0", eye: "#ffe07a", patch: ["#e08a38", "#3a3430"] },
+    siamese: { f: "#ecdcc0", d: "#5a4030", w: "#ecdcc0", eye: "#7fd0ff", points: "#5a4030", nose: "#2e1f18" }, black: { f: "#2b2c33", d: "#23242a", w: "#2b2c33", eye: "#ffd84a" }, white: { f: "#f6f2ea", d: "#e6e0d4", w: "#fffdf8", eye: "#86d4ff" }, brown: { f: "#9a6b42", d: "#6f4a2c", w: "#f3e6d0", eye: "#d8f07a", stripes: 1 } };
+  const paint = (o) => (x, y, z, i, j, k) => { if (o.bib && z > .9 && y < 2.67 && Math.abs(x) < .68) return o.w; if (o.patch) { const p = Math.sin(x * 1.1 + z * 1.5 + 1) + Math.sin(y * 1.3 - z * 1.1); if (p > .95) return o.patch[0]; if (p < -1.0) return o.patch[1]; return o.f; } if (o.stripes && y > 2.0 && (((k % 4) + 4) % 4 === 1)) return o.d; return o.f; };
+  const headPaint = (o) => (x, y, z, i, j, k) => (o.stripes && y > 4.3 && z > 1.6 && (i === 0 || i === -1) ? o.d : o.patch && x > 0 && y > 3.6 + Math.max(0, 1.6 - z) ? o.patch[0] : o.patch && x < -T && y > 3.3 + Math.max(0, z - 1.5) * 1.4 ? o.patch[1] : o.f);
+  const ears = (S, o, y, tall, z = 1.33) => S.two((s, b) => { const c = o.points || (o.patch ? o.patch[s > 0 ? 0 : 1] : o.f), [x0, x1] = b(T, 1), [a, d] = b(2 * T, 1); S.box("head", x0, y, z, x1, y + T, z + 2 * T, c); S.box("head", a, y + T, z, d, y + (tall ? 3 : 2) * T, z + T * (tall ? 1 : 2), c); S.box("head", a, y, z + T, d, y + T, z + 2 * T, "#f0a0b0"); S.box("head", ...(s > 0 ? [T, y, z + T, 2 * T] : [-2 * T, y, z + T, -T]), y + T, z + 2 * T, c); });
+  const eyes = (S, o, y, z, h = 2, pupil) => { const l = []; for (const s of [-1, 1]) { const i = s > 0 ? 1 : -2; for (let j = 0; j < h; j++) S.set("head", i, Math.round(y * 3) + j, Math.round(z * 3) - 1, o.eye); if (pupil) for (let j = 0; j < h; j++) S.set("head", s > 0 ? 2 : -3, Math.round(y * 3) + j, Math.round(z * 3) - 1, "#1b1c22"); l.push([s * (pupil ? 2 : 1.5) * T, y + h * T / 2, z - T / 2, h, S.c(o.f, parseInt(o.f.slice(1, 3), 16) < 90 ? 1.6 : .84), pupil ? 2 : 1]); } lids(S, l); };
+  const leg = (S, o, zs, r0 = 2) => { let n = 0; const c = o.points || o.f, p = o.points || o.w; for (const s of [-1, 1]) for (const z of zs) { const L = "leg" + n++, x0 = s > 0 ? T : -1, x1 = s > 0 ? 1 : -T; S.at(L, s * .67, 1.4, z); S.box(L, x0, 0, z - T, x1, 1.67, z + T, c); S.box(L, x0, 0, z - T, x1, T, z + T, p); } };
+  // B. the old cat's own shape, in small blocks
+  const neat = (C) => (S) => { const o = COATS[C]; leg(S, o, [-1.33, 1.33]);
+    slab(S, "body", -1, 1.33, -2, 1, 3.33, 2, paint(o), (X, Y, B, Z) => (X && Y) || (X && B) || (Z && (X || Y)));
+    S.at("head", 0, 2.9, 1.1); slab(S, "head", -1, 2.67, .67, 1, 4.67, 2.67, headPaint(o), (X, Y, B, Z) => (X && Y) || (X && B && Z));
+    slab(S, "head", -2 * T, 2.67, 2.67, 2 * T, 3.67, 3, o.points || o.w); S.box("head", -T, 3.33, 2.67, T, 3.67, 3, o.nose || "#eb889c"); S.box("head", -T, 2.67, 2.67, T, 3, 3, S.c(o.points || o.w, .84));
+    eyes(S, o, 3.67, 2.67); ears(S, o, 4.67, 0);
+    S.at("tail", 0, 2.9, -1.9); for (const [y, z, h] of [[2.67, -2.33, 2], [3, -2.67, 4], [4.33, -2.67, 1], [4.33, -3, 1]]) S.box("tail", -T / 2 - .17, y, z, T / 2 + .17, y + h * T, z + T, o.points || o.f); S.box("tail", -T, 4.67, -3, T, 5.33, -2.67, o.points || o.w); };
+  // C. the fluffy cat: cheeks, a ruff and a plume for a tail
+  const fluffy = (C) => (S) => { const o = COATS[C], c = paint(o); leg(S, o, [-1.33, 1.33]);
+    S.blob("body", 0, 2.4, -.1, 1.3, 1.15, 2.1, c, 3); S.blob("body", 0, 2.3, 1.45, 1.05, 1.05, .8, o.points ? o.f : o.w, 2.8);
+    S.at("head", 0, 3, 1.1); S.blob("head", 0, 3.75, 1.6, 1.36, 1.1, 1.1, headPaint(o), 3.4); S.two((s) => S.blob("head", s * 1.2, 3.2, 1.8, .5, .45, .55, o.f, 3)); slab(S, "head", -2 * T, 2.67, 2.67, 2 * T, 3.67, 3, o.points || o.w); S.box("head", -T, 3.33, 2.67, T, 3.67, 3, o.nose || "#eb889c"); S.box("head", -T, 2.67, 2.67, T, 3, 3, S.c(o.points || o.w, .84));
+    slab(S, "head", -1, 3.33, 2.33, 1, 4.33, 2.67, headPaint(o)); slab(S, "head", -2 * T, 3.33, 2.67, 2 * T, 3.67, 3, o.points || o.w); S.box("head", -T, 3.33, 2.67, T, 3.67, 3, o.nose || "#eb889c"); eyes(S, o, 3.67, 2.67); ears(S, o, 4.67, 0);
+    S.at("tail", 0, 2.7, -1.9); S.chain("tail", [0, 2.8, -2.1], [0, 4.6, -3.0], [.5, .5, .5], [.75, .7, .7], o.points || o.f, 2.8, 6); S.blob("tail", 0, 5.2, -3.0, .5, .55, .5, o.points || o.w, 2.8); };
+  // D. the kitten: a big head on a small body
+  const kitten = (C) => (S) => { const o = COATS[C]; leg(S, o, [-1, 1]);
+    slab(S, "body", -1, 1, -1.67, 1, 2.67, 1.33, paint(o), (X, Y, B, Z) => (X && Y) || (X && B) || (Z && (X || Y)));
+    S.at("head", 0, 2.4, .8); slab(S, "head", -4 * T, 2.33, 0, 4 * T, 4.67, 2.33, headPaint(o), (X, Y, B, Z) => (X && Y) || (X && B) || (X && Z) || (Y && Z)); slab(S, "head", -2 * T, 2.33, 2.33, 2 * T, 3, 2.67, o.points || o.w); S.box("head", -T, 2.67, 2.33, T, 3, 2.67, o.nose || "#eb889c");
+    { const l = []; for (const s of [-1, 1]) { for (const i of [1, 2]) for (let j = 0; j < 3; j++) S.set("head", s > 0 ? i : -1 - i, 9 + j, 6, i === 1 && j < 2 ? "#1b1c22" : o.eye); l.push([s * 2 * T, 3.5, 2.33 - T / 2, 3, S.c(o.f, parseInt(o.f.slice(1, 3), 16) < 90 ? 1.6 : .84), 2]); } lids(S, l); }
+    ears(S, { ...o }, 4.67, 0, .67); S.at("tail", 0, 2.3, -1.5); for (const [y, z, h] of [[2, -2, 2], [2.33, -2.33, 4]]) S.box("tail", -T, y, z, T, y + h * T, z + T, o.points || o.f); S.box("tail", -T, 3.67, -2.33, T, 4, -2, o.points || o.w); };
+  const dog = (o) => (S) => { S.legs(.9, [-1.6, 1.5], 1.65, .34, o.leg, o.paw, { up: .45, toe: .33 }); S.blob("body", 0, 3.1, -.1, 1.3, 1.2, 2.4, o.coat, 3.6); S.blob("body", 0, 3.1, 1.7, 1.15, 1.15, .85, (x, y, z) => (z > 1.8 || y < 2.9 ? o.chest : o.coat(x, y, z)), 3.2);
+    S.at("head", 0, 3.7, 1.5); S.blob("head", 0, 3.8, 1.6, 1.0, .75, .95, o.neck, 3.6); S.blob("head", 0, 4.9, 2.0, 1.3, 1.15, 1.2, o.head, 4.2); if (o.blaze) S.face("head", -T, 5, T, 6.1, o.blaze); S.blob("head", 0, 4.4, 3.4, .72, .6, .8, o.muzzle, 4); S.box("head", -T, 4.67, 4, T, 5, 4.34, "#241d19"); if (o.tongue) S.box("head", -T, 3.67, 3.67, T, 4, 4.34, o.tongue);
+    S.two((s, b) => { const [a, c] = b(4 * T, 5 * T); S.box("head", a, 4, 1.67, c, 5.67, 2.67, o.ear); S.box("head", a, 3.67, 1.67, c, 4, 2.33, o.ear); const [p, q] = b(1, 5 * T); S.box("head", p, 5.67, 1.67, q, 6, 2.33, o.ear); });
+    S.eyes(1, 4.67, 3.33, "#231c18", o.lid, { front: true }); S.at("tail", 0, 3.7, -2.2); S.chain("tail", [0, 3.7, -2.3], [0, 5.0, -3.0], [.4, .4, .4], [.36, .4, .36], o.tail, 3.4, 6); S.blob("tail", 0, 5.4, -3.05, .36, .4, .36, o.tip, 3.4); };
+  const out = { "cat-a": neat("ginger"), "cat-b": neat("tuxedo") };
+  for (const [k, f] of Object.entries({ neat, fluffy, kitten })) for (const C of Object.keys(COATS)) if (k !== "neat" || (C !== "ginger" && C !== "tuxedo")) out[`cat-${k}-${C}`] = f(C);
+  out["dog-a"] = dog({ leg: "#bd7b38", paw: "#f4efe2", coat: (x, y) => (y < 2.3 ? "#f5ead6" : "#c88642"), chest: "#f5ead6", neck: "#c88642", head: "#c88642", muzzle: "#f5ead6", ear: "#7d4a22", tail: "#c88642", tip: "#c88642", tongue: "#e86b7f", lid: "#c88642" });
+  out["dog-c"] = dog({ leg: "#f5efe6", paw: "#d8cfc2", coat: (x, y, z) => (y > 2.6 && z < 1 && z > -1.8 ? "#362f2c" : y > 3.3 ? "#b86b32" : "#f5efe6"), chest: "#f5efe6", neck: "#b86b32", head: "#b86b32", blaze: "#f5efe6", muzzle: "#f5efe6", ear: "#4d2f1a", tail: "#b86b32", tip: "#ffffff", lid: "#b86b32" });
+  out["dog-b"] = (S) => {
+      const f = S.c("#e3b26f"), b = S.c("#c9924d"), leg = S.c("#d8a45e"), w = S.c("#fbf3e3"), e = S.c("#7d4f28"), m = S.c("#4c382a");
+      S.legs(0.9, [-1.7, 1.5], 1.7, 0.34, leg, S.c("#f7ecd7"), { up: 0.45, toe: 0.33 }); S.blob("body", 0, 3.25, -0.1, 1.35, 1.2, 2.5, (x, y, z) => (y > 4.0 && z < 1.2 ? b : y < 2.4 ? w : f), 3.6); S.blob("body", 0, 3.35, 1.75, 1.2, 1.2, 0.9, (x, y, z) => (z > 1.9 || y < 3 ? w : f), 3.2);
+      S.at("head", 0, 3.9, 1.5); S.blob("head", 0, 3.95, 1.6, 1.05, 0.75, 0.95, f, 3.6); S.box("head", -1.0, 3.67, 0.8, 1.0, 4.0, 2.67, S.c("#c83838")); S.box("head", -0.34, 3.33, 2.67, 0.34, 3.67, 3.0, S.c("#e9ba42")); S.blob("head", 0, 5.15, 2.0, 1.3, 1.15, 1.2, f, 4.2); S.blob("head", 0, 4.6, 3.45, 0.72, 0.58, 0.85, (x, y) => (y < 4.4 ? w : m), 4); S.box("head", -0.34, 4.8, 4.2, 0.34, 5.13, 4.34, S.c("#241d19"));
+      S.two((s, b2) => { for (const [a, c, y] of [[0.34, 1.33, 6.0], [0.34, 1.0, 6.33], [0.67, 1.0, 6.67]]) { const [x0, x1] = b2(a, c); S.box("head", x0, y, 1.33, x1, y + 0.33, 2.0, e); } });
+      S.eyes(1, 5.0, 3.33, "#231c18", f, { front: true }); S.at("tail", 0, 3.8, -2.3); S.chain("tail", [0, 3.8, -2.4], [0, 4.8, -3.3], [0.45, 0.45, 0.45], [0.55, 0.6, 0.55], b, 3.4, 5); S.blob("tail", 0, 5.4, -3.35, 0.36, 0.42, 0.4, w, 3);
+    };
+  return out;
+})();
+// pets:end
+const petCache = new Map();
+/** A cat's or dog's boxes: its small blocks joined into as few boxes as they go, in the same shape as the hand-made ones below. A cat's eyes shine. */
+function petBoxes(id) {
+  if (petCache.has(id)) return petCache.get(id);
+  const S = sculptor(), at = new Map(), out = []; PETS[id](S);
+  for (const p of Object.values(S.P)) for (const [k, v] of p.m) at.set(k, v);
+  const cells = [...at.values()].sort((a, b) => a[1] - b[1] || a[2] - b[2] || a[0] - b[0]), done = new Set(), key = (i, j, k) => i + "," + j + "," + k;
+  const free = (i, j, k, c) => { const q = key(i, j, k); return !done.has(q) && at.get(q)?.[3] === c; };
+  for (const [i, j, k, c] of cells) {
+    if (done.has(key(i, j, k))) continue;
+    let w = 1, d = 1, h = 1; const row = (a, b) => { for (let x = 0; x < w; x++) if (!free(i + x, a, b, c)) return false; return true; }, slab = (a) => { for (let z = 0; z < d; z++) if (!row(a, k + z)) return false; return true; };
+    while (free(i + w, j, k, c)) w++; while (row(j, k + d)) d++; while (slab(j + h)) h++;
+    for (let x = 0; x < w; x++) for (let y = 0; y < h; y++) for (let z = 0; z < d; z++) done.add(key(i + x, j + y, k + z));
+    out.push([w / SQ, h / SQ, d / SQ, (i + w / 2) / SQ, j / SQ, (k + d / 2) / SQ, c, EYES.has(c)]);
+  }
+  petCache.set(id, out); return out;
+}
+const EYES = new Set(["#fff08a", "#9ff06b", "#b8f07a", "#ffe07a", "#7fd0ff", "#ffd84a", "#86d4ff", "#d8f07a"]);
+const pet = (v) => ({ ...v, sculpt: true, get boxes() { return petBoxes(this.id); } });
+const COAT_NAMES = { ginger: "Ginger", tuxedo: "Tuxedo", gray: "Gray Tabby", calico: "Calico", siamese: "Siamese", black: "Black", white: "White", brown: "Brown Tabby" };
+/** The cats beyond the first two: three shapes in eight coats. */
+const moreCats = () => [["neat", "Cat", "A sleek cat with bright eyes and a tall tail."], ["fluffy", "Cat", "Round cheeks, a white chest and a big fluffy tail."], ["kitten", "Kitten", "A big head, big eyes and little paws."]].flatMap(([shape, noun, blurb]) =>
+  Object.entries(COAT_NAMES).filter(([c]) => shape !== "neat" || (c !== "ginger" && c !== "tuxedo")).map(([c, name]) => pet({ id: `cat-${shape}-${c}`, kind: "cat", variant: `${shape}-${c}`, name: shape === "fluffy" ? `Fluffy ${name} Cat` : `${name} ${noun}`, rarity: "special", sound: "cat", porterScale: shape === "kitten" ? 0.8 : 0.85, blurb })));
+
 export const ANIMAL_VARIANTS = [
   // ── Goats (A, B, C) ──
   {
@@ -208,75 +309,29 @@ export const ANIMAL_VARIANTS = [
   },
 
   // ── Dogs (A, B, C) ──
-  {
+  pet({
     id: "dog-a", kind: "dog", variant: "A", name: "Parish Pup", rarity: "common", sound: "dog", porterScale: 0.96,
     blurb: "The friendly monastery pup with floppy ears and a wagging tail!",
-    boxes: [
-      ...legs([-0.85, 0.85], [-1.6, 1.5], 0.65, 1.85, 0.65, "#bd7b38", "#f4efe2", 0.45),
-      [2.4, 2.3, 4.6, 0, 1.85, 0, "#c88642"], [2.0, 1.6, 1.6, 0, 1.9, 1.8, "#f5ead6"],
-      [2.5, 2.3, 2.3, 0, 3.3, 2.0, "#c88642"], [1.6, 1.25, 1.4, 0, 3.3, 3.3, "#f5ead6"],
-      [0.75, 0.55, 0.45, 0, 4.1, 3.9, "#241d19"], [0.75, 0.3, 0.25, 0, 3.2, 3.9, "#e86b7f"],
-      ...pairX((sx) => [[0.55, 1.55, 0.85, sx * 1.25, 3.7, 1.9, "#7d4a22"]]),
-      [0.65, 1.6, 0.7, 0, 3.6, -2.5, "#c88642"],
-      ...eyes(0.7, 4.65, 3.16, "#231c18", 0.42, 0.48, false, true),
-    ],
-  },
-  {
+  }),
+  pet({
     id: "dog-b", kind: "dog", variant: "B", name: "Shepherd Dog", rarity: "rare", sound: "dog", porterScale: 1.0,
     blurb: "A loyal golden-and-sable watch dog in a bright red collar.",
-    boxes: [
-      ...legs([-0.9, 0.9], [-1.7, 1.5], 0.68, 2.0, 0.68, "#d8a45e", "#f7ecd7", 0.5),
-      [2.6, 2.5, 4.8, 0, 2.0, 0, "#e3b26f"], [2.4, 1.7, 1.8, 0, 2.7, 1.8, "#fbf3e3"],
-      [2.4, 2.3, 2.3, 0, 3.8, 2.0, "#e3b26f"], [1.5, 1.2, 1.4, 0, 3.8, 3.3, "#4c382a"],
-      [0.7, 0.5, 0.4, 0, 4.5, 3.9, "#241d19"], [2.5, 0.45, 1.8, 0, 2.9, 1.8, "#c83838"],
-      ...pairX((sx) => [[0.55, 1.2, 0.6, sx * 0.85, 5.9, 1.7, "#7d4f28"]]),
-      [0.75, 1.7, 1.2, 0, 3.4, -2.7, "#c9924d"],
-      ...eyes(0.68, 5.1, 3.16, "#231c18", 0.42, 0.46, false, true),
-    ],
-  },
-  {
+  }),
+  pet({
     id: "dog-c", kind: "dog", variant: "C", name: "Abbey Hound", rarity: "special", sound: "dog", porterScale: 0.96,
     blurb: "A tricolored beagle hound with a white-tipped tail.",
-    boxes: [
-      ...legs([-0.9, 0.9], [-1.7, 1.5], 0.65, 1.9, 0.65, "#f5efe6", "#d8cfc2", 0.4),
-      [2.5, 2.4, 4.6, 0, 1.9, 0, "#f5efe6"], [2.6, 1.8, 2.4, 0, 2.6, -0.3, "#362f2c"],
-      [2.4, 2.2, 2.2, 0, 3.5, 2.0, "#b86b32"], [0.75, 1.1, 0.3, 0, 4.5, 3.1, "#f5efe6"],
-      [1.5, 1.15, 1.3, 0, 3.4, 3.3, "#f5efe6"], [0.7, 0.5, 0.4, 0, 4.15, 3.9, "#231d1a"],
-      ...pairX((sx) => [[0.5, 1.6, 0.95, sx * 1.25, 3.7, 1.9, "#4d2f1a"]]),
-      [0.55, 1.9, 0.55, 0, 3.7, -2.5, "#b86b32"], [0.6, 0.6, 0.6, 0, 5.3, -2.5, "#ffffff"],
-      ...eyes(0.72, 4.8, 3.1, "#231d1a", 0.42, 0.48, false, true),
-    ],
-  },
+  }),
 
-  // ── Cats (A, B) ──
-  {
+  // ── Cats (A, B, and the rest) ──
+  pet({
     id: "cat-a", kind: "cat", variant: "A", name: "Ginger Tabby", rarity: "common", sound: "cat", porterScale: 0.85,
     blurb: "A sunny orange kitty with white mittens and golden eyes.",
-    boxes: [
-      ...legs([-0.68, 0.68], [-1.45, 1.3], 0.55, 1.4, 0.55, "#e08a38", "#f7f1e6", 0.42),
-      [2.0, 1.9, 3.9, 0, 1.4, 0, "#e08a38"], [2.1, 1.9, 2.0, 0, 2.65, 1.7, "#e08a38"],
-      [1.3, 0.95, 0.7, 0, 2.6, 2.7, "#f7f1e6"], [0.45, 0.35, 0.25, 0, 3.2, 3.05, "#e87e92"],
-      ...pairX((sx) => [
-        [0.6, 0.95, 0.55, sx * 0.72, 4.4, 1.5, "#e08a38"],
-        [0.3, 0.5, 0.2, sx * 0.72, 4.45, 1.72, "#f0a0b0"],
-      ]),
-      [0.55, 2.4, 0.55, 0, 2.4, -2.15, "#e08a38"], [0.58, 0.75, 0.65, 0, 4.4, -2.45, "#f7f1e6"],
-      ...eyes(0.56, 3.65, 2.7, "#fff08a", 0.44, 0.46, true, false),
-    ],
-  },
-  {
+  }),
+  pet({
     id: "cat-b", kind: "cat", variant: "B", name: "Tuxedo Cat", rarity: "rare", sound: "cat", porterScale: 0.85,
     blurb: "Dressed in a neat black-and-white coat with bright emerald eyes.",
-    boxes: [
-      ...legs([-0.68, 0.68], [-1.45, 1.3], 0.55, 1.4, 0.55, "#32353d", "#f4f2ec", 0.45),
-      [2.05, 1.95, 3.9, 0, 1.4, 0, "#32353d"], [1.6, 1.5, 1.1, 0, 1.55, 1.5, "#f8f6f0"],
-      [2.15, 1.95, 2.05, 0, 2.7, 1.7, "#32353d"], [1.35, 0.95, 0.55, 0, 2.7, 2.7, "#f8f6f0"],
-      [0.45, 0.32, 0.22, 0, 3.28, 2.98, "#eb889c"],
-      ...pairX((sx) => [[0.6, 0.95, 0.55, sx * 0.72, 4.45, 1.5, "#32353d"]]),
-      [0.55, 2.3, 0.55, 0, 2.5, -2.1, "#32353d"], [0.6, 0.7, 0.6, 0, 4.5, -2.4, "#f8f6f0"],
-      ...eyes(0.56, 3.7, 2.72, "#9ff06b", 0.42, 0.48, true, false),
-    ],
-  },
+  }),
+  ...moreCats(),
 
   // ── Chickens (A, B, C) ──
   {
@@ -497,12 +552,18 @@ export function buildAnimalGroup(THREE, variant, { box, mat, basicMat = null, fi
   const parts = {}; // pieces that move on their own (a goose's neck and wings), each turning about its own pivot
   let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity, minZ = Infinity, maxZ = -Infinity;
 
+  // a cat or dog of small blocks: every box of one color is drawn in one go, so it costs less than the big-block one did
+  const sets = variant?.sculpt && THREE.InstancedMesh ? new Map() : null;
+  if (sets) {
+    for (const b of list) { const k = b[6] + (b[7] ? "!" : ""); if (!sets.has(k)) sets.set(k, []); sets.get(k).push(b); }
+    const m4 = new THREE.Matrix4();
+    for (const bs of sets.values()) { const m = new THREE.InstancedMesh(box, bs[0][7] && basicMat ? basicMat(bs[0][6]) : mat(bs[0][6]), bs.length); bs.forEach(([w, h, d, x, y, z], i) => { m4.makeScale(w, h, d); m4.setPosition(x, y + h / 2, z); m.setMatrixAt(i, m4); }); m.frustumCulled = false; body.add(m); }
+  }
   for (const [w, h, d, x, y, z, col, emissive, part] of list) {
-    const m = emissive && basicMat ? basicMat(col) : mat(col);
-    const mesh = new THREE.Mesh(box, m);
-    mesh.scale.set(w, h, d);
+    const mesh = sets ? null : new THREE.Mesh(box, emissive && basicMat ? basicMat(col) : mat(col));
+    mesh?.scale.set(w, h, d);
     const piv = part ? variant.parts?.[part] : null;
-    if (piv) {
+    if (!mesh) { /* drawn above */ } else if (piv) {
       if (!parts[part]) { parts[part] = new THREE.Group(); parts[part].position.set(piv[0], piv[1], piv[2]); body.add(parts[part]); }
       mesh.position.set(x - piv[0], y + h / 2 - piv[1], z - piv[2]);
       parts[part].add(mesh);

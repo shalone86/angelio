@@ -214,9 +214,9 @@
     const base = SETS["red-sea"](THREE, scene, opts), M = {}, W = [[-0.1, 0.1], [-0.52, 1.3], [0.55, 1.55], [-0.55, 2.75], [0.5, 3.0], [-0.5, 4.2], [0.55, 4.45]];
     const SEA = (x, z) => 0.056 * smooth((0.1 - z) / 0.5);                // the wet sand lies a little higher than the shore
     W.forEach(([x, z], i) => { M[`walk-${i + 1}`] = P(x, z, Math.PI, SEA(x, z)); M[`go-${i + 1}`] = P(x, z - 4.7, Math.PI, SEA(x, z - 4.7)); });
-    const S = [["sheep-a", -0.62, 5.7], ["sheep-b", 0.62, 5.8], ["sheep-a", 0.02, 6.3]].map(([n, x, z], i) => { const a = root.LessonCore.animal(THREE, n); a.group.rotation.y = Math.PI; scene.add(a.group); return { a, x, z, i }; });
+    const S = [["sheep-a", -0.62, 5.7], ["sheep-b", 0.62, 5.8], ["sheep-a", 0.02, 6.3]].map(([n, x, z], i) => { const a = root.LessonCore.beastFree(THREE, scene, n, x, z, Math.PI, 1, 0, null, null, { still: true, acts: [["look", 2.6], ["shake", 1.6], ["graze", 5]] }); a.group.rotation.y = Math.PI; return { a, x, z, i }; });
     return { ...base, ground: SEA, marks: { ...base.marks, ...M }, shots: { ...base.shots, high: { pos: [0.5, 6.0, -10.0], look: [0.05, 0.2, -0.6] }, near: { pos: [0.3, 4.3, -10.4], look: [0, 0.3, -2.6] } },
-      tick(t, idle, since) { base.tick?.(t, idle, since); const s = Math.max(0, Math.min(6.3, since ?? 0)); S.forEach(({ a, x, z, i }) => { a.group.position.set(x, SEA(x, z - s * 0.746), z - s * 0.746); a.walk(s * 7 + i, s < 6.3 ? 1 : 0); }); } };
+      tick(t, idle, since) { base.tick?.(t, idle, since); const s = Math.max(0, Math.min(6.3, since ?? 0)); S.forEach(({ a, x, z, i }) => { a.group.position.set(x, SEA(x, z - s * 0.746), z - s * 0.746); a(idle, i, s < 6.3 ? { act: "step", phase: s * 7 + i, amp: 0.5 } : undefined); }); } };
   };
 
   // ───────── Glory to God! ─────────

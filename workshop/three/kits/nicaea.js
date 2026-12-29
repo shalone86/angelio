@@ -202,10 +202,8 @@
     clouds(THREE, scene, [[-14, 11.4, -33, 1.1], [3, 12.6, -33, 0.9], [20, 11.6, -32.5, 1.0]]);
     scene.add(aside(A.mesh(THREE)), B.mesh(THREE), C.mesh(THREE, { cast: false }), offGrid(far.mesh(THREE, { cast: false })));
     scene.add(new THREE.HemisphereLight("#fbf8ee", "#b8b478", 0.78)); const fill = new THREE.PointLight("#fff0d8", 0.28, 12, 1.2); fill.position.set(0, 2.4, 4.8); scene.add(fill); sun(THREE, scene, "#ffeec8", 0.58, [-3.6, 10, 5.5], [0, 0, -1.2], 9);
-    // the donkey, its legs on their own so that it walks (as in kits/lent-easter.js)
-    const SIT = 0.42, all = PROPS["riding-donkey"].vox(), D = 0.045, body = new Vox(), legs = [[-11, -4], [8, -4], [-11, 2], [8, 2]].map(([x, z]) => ({ x, z, v: new Vox() }));
-    for (const [x, y, z, c] of all.m.values()) { const l = y <= 7 && legs.find((q) => x >= q.x && x <= q.x + 2 && z >= q.z && z <= q.z + 2 && x > -13); (l ? l.v : body).set(x, l ? y - 8 : y, l ? z : z, c); }
-    const ass = new THREE.Group(), hips = legs.map((l) => { const h = new THREE.Group(), v = new Vox(); for (const [x, y, z, c] of l.v.m.values()) v.set(x - l.x - 1, y, z, c); h.add(v.mesh(THREE, D)); h.position.set((l.x + 1) * D, 8 * D, 0); ass.add(h); return h; }); ass.add(body.mesh(THREE, D)); if (opts?.donkey !== false) scene.add(ass);
+    // the donkey, alive (core.js donkeyIn)
+    const SIT = 0.42, donkey = root.LessonCore.voxels.donkeyIn(THREE, { rider: true }), ass = donkey.group; if (opts?.donkey !== false) scene.add(ass);
     const RZ = -1.75, F = 1.15, marks = { "rider-in": at(-5.7, RZ, F, SIT), rider: at(-1.85, RZ, F, SIT), "one-in": at(-5.3, 0.2, 1.2), one: at(-2.75, 0.2, 0.55), "two-in": at(0.94, -4.2, 0), two: at(0.74, -1.25, -0.05), "three-in": at(3.3, -6.2, 0), three: at(2.62, -1.5, -0.3), nicholas: at(-0.22, 0.05, 0.1), c1: at(-0.92, -3.0, 0.1), c2: at(0.02, -3.05, 0.05), c3: at(1.86, -3.0, -0.1), c4: at(3.95, -3.0, -0.35), d1: at(2.15, -4.7, 0), d2: at(3.95, -4.6, -0.25), "e1-in": at(3.2, -7.7, 0), e1: at(3.1, -6.1, 0), "e2-in": at(4.1, -8.1, 0), e2: at(4.05, -5.9, -0.1), j1: at(-3.0, -3.7, 0.35), j2: at(-3.0, -5.0, 0.3), "alex-in": at(4.9, 0.5, -1.4), alex: at(1.32, 0.45, -0.2), "ath-in": at(6.0, 0.35, -1.4), ath: at(2.88, 0.35, -0.4) };
     const birds = critters ? critters(THREE, scene, [{ is: "bird-c", from: [8, 3.8, -8], to: [-8, 4.4, -7], first: 2, every: 16 }]) : () => {};
     return {
@@ -215,7 +213,7 @@
       tick(t, idle, since, cast) {
         waves(idle); birds(idle); ship.position.y = WY + Math.sin(idle * 0.8) * 0.025; ship.rotation.z = Math.sin(idle * 0.6) * 0.01; boat.position.x = -8.5 + Math.sin(idle * 0.05);
         const who = cast && Object.values(cast).find((a) => a.marks === marks && a.home === "rider-in"), g = who?.group, x = g ? g.position.x : marks.rider.pos[0], f = g ? g.rotation.y : F, go = x > marks["rider-in"].pos[0] + 0.01 && x < marks.rider.pos[0] - 0.01;
-        ass.position.set(x + Math.sin(f) * 0.17, 0, RZ + Math.cos(f) * 0.17); ass.rotation.y = f - Math.PI / 2; hips.forEach((h, i) => { h.rotation.z = go ? Math.sin(idle * 5 + (i === 0 || i === 3 ? 0 : Math.PI)) * 0.3 : 0; });
+        ass.position.set(x + Math.sin(f) * 0.17, 0, RZ + Math.cos(f) * 0.17); ass.rotation.y = f - Math.PI / 2; donkey.tick(idle, 0, go ? { act: "step", phase: idle * 5, amp: 0.3 } : undefined);
       },
     };
   };

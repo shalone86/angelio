@@ -43,28 +43,9 @@
   };
   // a donkey a grown-up can ride (his note, Dec 22): gray coat, pale nose and belly, the dark cross on its shoulders, a
   // striped blanket with tassels, a bridle and a rope. Its nose is at +x; the back is 0.66 m up at 0.045 a voxel.
-  const donkeyVox = () => {
-    const v = new Vox(), coat = (x, y, z) => pick(["#8f8a86", "#87827e", "#96918c"], x, y, z), dark = "#4a4542", pale = "#ddd5c8";
-    for (const [x, z] of [[-11, -4], [8, -4], [-11, 2], [8, 2]]) { v.box(x, 0, z, x + 2, 1, z + 2, "#3a3532"); v.box(x, 2, z, x + 2, 7, z + 2, (a, y, c) => (y === 5 && x > 0 ? "#6a6561" : coat(a, y, c))); }
-    for (let x = -13; x <= 12; x++) for (let y = 6; y <= 14; y++) for (let z = -5; z <= 5; z++) { const end = x < -11 || x > 10 ? 1 : 0, r = Math.hypot(z / (5.6 - end), (y - 10.2) / (4.9 - end)); if (r <= 1) v.set(x, y, z, y <= 7 ? pale : coat(x, y, z)); }
-    for (let x = -12; x <= 9; x++) v.set(x, 14, 0, dark);
-    for (let k = 0; k <= 6; k++) v.box(8 + k, 10 + k, -2, 14 + k, 12 + k, 2, coat);                     // a thick neck that leans forward, and the stiff mane along it
-    for (let k = 0; k <= 7; k++) { v.box(6 + k, 13 + k, 0, 8 + k, 14 + k, 0, dark); if (k % 2) v.set(6 + k, 15 + k, 0, dark); }
-    v.box(14, 15, -3, 20, 21, 3, coat); v.box(20, 14, -2, 24, 18, 2, coat); v.box(23, 13, -3, 26, 17, 3, pale); v.box(13, 22, -1, 17, 22, 1, dark);   // a big head and a pale nose
-    for (const s of [-1, 1]) {
-      v.set(27, 16, s * 2, "#5a4f4a"); v.box(17, 18, s * 4, 18, 19, s * 4, "#1a1410"); v.set(18, 19, s * 4, "#ffffff"); v.box(16, 17, s * 4, 19, 17, s * 4, pale); v.set(19, 18, s * 4, pale); v.set(16, 18, s * 4, pale);
-      for (let k = 0; k < 9; k++) { const x = 14 - (k >> 2), z = s * (3 + (k >> 1)), w = k > 7 ? 0 : k > 0 && k < 6 ? 2 : 1; v.box(x, 21 + k, z, x + w, 21 + k, z, k > 7 ? dark : coat); if (k > 1 && k < 7) v.set(x + w, 21 + k, z, "#d8b8a8"); if (k < 8) v.box(x, 21 + k, z - s, x + w - 1, 21 + k, z - s, coat); }   // long ears that spread apart, pink inside
-      v.box(22, 13, s * 3, 22, 18, s * 3, "#7a4c28"); v.box(14, 16, s * 4, 21, 16, s * 4, "#7a4c28");
-      for (let k = 0; k <= 9; k++) v.set(13 - k, 15 - (k > 2 && k < 7 ? 1 : 0), s * (k > 6 ? 3 : 4), "#c9a86a");
-    }
-    v.box(22, 19, -2, 22, 19, 2, "#7a4c28");
-    const cloth = ["#a8322c", "#a8322c", "#e8c25a", "#2f5a8a", "#e8c25a", "#a8322c"];                   // the riding blanket: over the back and down both sides
-    for (let x = -7; x <= 5; x++) { const c = cloth[(x + 7) % 6]; v.box(x, 15, -5, x, 15, 5, c); for (const s of [-1, 1]) { v.box(x, 8, s * 6, x, 15, s * 6, c); if (x % 2) v.box(x, 7, s * 6, x, 7, s * 6, "#e8c25a"); } }
-    v.box(-14, 9, 0, -14, 13, 0, coat); v.box(-15, 5, 0, -14, 9, 0, coat); v.box(-15, 2, -1, -14, 5, 1, dark);
-    return v;
-  };
+  const donkeyVox = root.LessonCore.voxels.donkeyVox;   // it lives in core.js now, so the Nativity has it too
   root.LessonCore.fineTools = { fineLayer, aside, unpack, mix, pick, ashlar, treeVox, cypressVox, lavenderVox, sun, boxer, CREAM, WARM, ROOF, LEAF, BLOOM };   // for the other kits (how-we-pray.js)
-  PROPS["riding-donkey"] = asProp(donkeyVox, 0.045); PROPS["garden-well"] = asProp(wellVox, 0.042); PROPS["fruit-tree"] = asProp(() => treeVox(1), 0.075); PROPS.cypress = asProp(() => cypressVox(1), 0.075); PROPS.lavender = asProp(() => lavenderVox(20), 0.045);
+  PROPS["riding-donkey"] = Object.assign((THREE, { spec } = {}) => { const a = root.LessonCore.voxels.donkeyIn(THREE, { D: spec?.size ?? 0.045, rider: true, face: Math.PI / 2 }); return { group: a.group, tick(t, idle) { a.tick(idle, 1); } }; }, { vox: () => donkeyVox() }); PROPS["garden-well"] = asProp(wellVox, 0.042); PROPS["fruit-tree"] = asProp(() => treeVox(1), 0.075); PROPS.cypress = asProp(() => cypressVox(1), 0.075); PROPS.lavender = asProp(() => lavenderVox(20), 0.045);
 
   /** The cloister: garden, arcades with round arches, tiled roofs, the church with its rose window and bell tower, trees and hills. */
   function cloister(THREE, scene, opts) {

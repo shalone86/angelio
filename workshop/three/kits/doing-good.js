@@ -155,9 +155,7 @@
   // back legs for a long stretch (his note, Dec 22). It is his cat (`animal`), its head put on a pivot. Returns { group, tick } ─────────
   const REST = 11, STRETCH = 3.4;                                          // seconds from stretch to stretch, and how long one takes
   function restingCat(THREE, id = "cat-a") {
-    const cat = animal(THREE, id), { body, parts: P } = cat, U = body.scale.x, head = new THREE.Group(); head.position.set(0, 3, 1.2);
-    for (const m of body.children.filter((c) => c.isMesh && c.position.z > 1.4 && c.position.y > 2.6)) { m.position.sub(head.position); head.add(m); }
-    body.add(head); P.tail.rotation.order = "YXZ"; head.rotation.order = "YXZ";
+    const cat = animal(THREE, id), { body, parts: P } = cat, U = body.scale.x, head = P.head; P.tail.rotation.order = "YXZ"; head.rotation.order = "YXZ";
     const wave = (t, a, b) => smooth((t - a) / 0.7) * (1 - smooth((t - b) / 0.7));
     return { group: cat.group, tick(idle) {
       const c = idle % REST, k = wave(c, REST - STRETCH, REST - 0.8), look = wave(c, 1.2, 3.4) - wave(c, 4.4, 6.4), pitch = 0.34 * k;

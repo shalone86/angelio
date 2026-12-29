@@ -252,28 +252,19 @@
   };
 
   // ───────── his sheep (the Diorama's and Monastery Porter's Woolly Lamb and Fluffy Ewe), and they walk ─────────
-  // A few steps, a stand, a turn, and back again: each on its own clock, so the flock never moves as one.
+  // They graze, walk a few steps, lie down, shake their wool and skip (core.js ACTS), each on its own clock, so the flock never moves as one.
   PROPS["sheep-flock"] = function (THREE) {
-    const group = new THREE.Group(), LC = root.LessonCore, T = 15;
-    const list = [[0, 0, 0.3], [1.0, -0.75, -0.5], [-0.75, -1.0, 2.6], [1.5, 0.5, 1.9], [0.3, -1.8, 0.9]].map(([x, z, face], i) => {
-      const a = LC.animal(THREE, i % 2 ? "sheep-b" : "sheep-a", { size: i % 2 ? 1 : 0.88 }); group.add(a.group); return { a, x, z, face, off: i * 3.7 + 1, far: 0.5 };
-    });
-    return { group, pieces: list.map((l) => l.a.group), tick(t, idle) {
-      for (const { a, x, z, face, off, far } of list) {
-        const k = (idle + off) % T, out = clamp((k - 1) / 2.4), turn = smooth((k - 6.2) / 1.1), back = clamp((k - 7.5) / 2.4), home = smooth((k - 13) / 1.1);
-        const at = (smooth(out) - smooth(back)) * far, go = (out > 0 && out < 1) || (back > 0 && back < 1) ? 1 : (turn > 0 && turn < 1) || (home > 0 && home < 1) ? 0.5 : 0;
-        a.group.position.set(x + Math.sin(face) * at, 0, z + Math.cos(face) * at); a.group.rotation.y = face + (turn + home) * Math.PI; a.walk(idle * 8, go);
-      }
-    } };
+    const group = new THREE.Group(), list = [[0, 0, 0.3], [1.0, -0.75, -0.5], [-0.75, -1.0, 2.6], [1.5, 0.5, 1.9], [0.3, -1.8, 0.9]].map(([x, z, f], i) => root.LessonCore.beastFree(THREE, group, i % 2 ? "sheep-b" : "sheep-a", x, z, f, i % 2 ? 1 : 0.88, 0, null, [x + Math.sin(f) * 0.5, z + Math.cos(f) * 0.5]));
+    return { group, pieces: list.map((l) => l.group), tick(t, idle) { list.forEach((go, i) => go(idle, i)); } };
   };
   // Part `found`: it looks round and walks to its shepherd (toward -x from its mark).
   PROPS["lost-sheep"] = function (THREE) {
-    const group = new THREE.Group(), a = root.LessonCore.animal(THREE, "sheep-a"); group.add(a.group);
+    const group = new THREE.Group(), go = root.LessonCore.beastFree(THREE, group, "sheep-a", 0, 0, 0.5, 1, 0, null, null, { still: true, acts: [["look", 3], ["call", 2.4], ["shake", 1.6], ["look", 2.6], ["graze", 5]] });
     let found = 0;
     return { group, parts: { found: { fade: 2.6, set(k) { found = k; } } }, tick(t, idle) {
-      const turn = smooth(found / 0.4), go = clamp((found - 0.3) / 0.7);
-      a.group.rotation.y = 0.5 + turn * (-Math.PI / 2 - 0.5) + (1 - turn) * Math.sin(idle * 0.7) * 0.25; a.group.position.x = -0.36 * smooth(go);
-      a.walk(idle * 8, found > 0 && found < 1 ? 1 : Math.sin(idle * 0.7) > 0.75 ? 0.35 : 0);
+      const turn = smooth(found / 0.4), k = clamp((found - 0.3) / 0.7), on = found > 0 && found < 1;
+      go.group.rotation.y = 0.5 + turn * (-Math.PI / 2 - 0.5); go.group.position.x = -0.36 * smooth(k);
+      go(idle, 0, on ? { act: "step", phase: idle * 8, amp: 0.5 } : undefined);
     } };
   };
 })(typeof window !== "undefined" ? window : globalThis);

@@ -67,7 +67,7 @@
 
     // ── two stars: Saint Brigid's cow and a dog; small animals go by
     const live = stars > 1 && !still ? [LC.beastFree?.(THREE, scene, "cow-b", -7.4, 1.2, 0.8, 0.85), LC.beastFree?.(THREE, scene, "dog-b", 6.2, 4.4, -0.7, 0.85, 0, null, [5.4, 5.0])].filter(Boolean) : [];
-    const ROUND = 103, walkers = stars > 1 && critters?.(THREE, scene, [{ is: "rabbit-a", from: [-7.8, 0, 6.0], to: [7.8, 0, 6.0], first: 9, every: 2 * ROUND, across: true }, { is: "cat-b", from: [7.8, 0, 6.0], to: [-7.8, 0, 6.0], first: ROUND + 8, every: 2 * ROUND, speed: 0.75, across: true }, { is: "bird-b", from: [-14, 4.6, -3.4], to: [14, 5.2, -3.8], first: 6, every: ROUND, across: true }]);
+    const ROUND = 103, walkers = stars > 1 && critters?.(THREE, scene, [{ is: "rabbit-a", from: [-7.8, 0, 6.0], to: [7.8, 0, 6.0], first: 9, every: 2 * ROUND, across: true }, { is: "cat-neat-siamese", from: [7.8, 0, 6.0], to: [-7.8, 0, 6.0], first: ROUND + 8, every: 2 * ROUND, speed: 0.75, across: true }, { is: "bird-b", from: [-14, 4.6, -3.4], to: [14, 5.2, -3.8], first: 6, every: ROUND, across: true }]);
 
     // ── three stars: the gates open, the crowns come down and fly to Jesus, the animals walk by
     const CROWNS = 92, FLY = 124, COME = 104, who = {}; let crowns = null, walk = null; const gates = (k) => base.parts["gates.open"]?.set(k);
