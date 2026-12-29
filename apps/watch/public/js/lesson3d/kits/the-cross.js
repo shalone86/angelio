@@ -124,7 +124,7 @@
     return {
       ...base,
       marks: { ...base.marks, "before-cross": { pos: [0.0, 0, -0.25], face: Math.PI }, "priest-cross": { pos: [-0.75, 0, -2.3], face: 0.55 } },
-      shots: { ...base.shots, venerate: { pos: [2.75, 1.6, -0.35], look: [-0.2, 0.72, -0.72] } },
+      shots: { ...base.shots, venerate: { pos: [2.75, 1.6, -0.35], look: [-0.2, 0.72, -0.72] }, "venerate-all": { pos: [3.6, 3.1, -0.4], look: [-0.1, 0.2, 0.0] } },   // all: everyone bowing to the floor before the Cross
     };
   };
 })(typeof window !== "undefined" ? window : globalThis);

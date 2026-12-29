@@ -51,7 +51,7 @@
   // ───────── the hill of the Cross, at dusk ─────────
   if (SETS["good-friday"]) SETS["good-friday-fine"] = function (THREE, scene, opts) {
     const before = new Set(scene.children), base = SETS["good-friday"](THREE, scene, opts), hx = -2.6, hz = -3.2, ROCK = ["9a8e7a", "8a7e6a", "a69a86", "7e7260"], tone = ["#a0947f", "#8f836e", "#ada18b", "#847864", "#988b76"], GREEN = ["6a5438", "7a9060", "6a8052", "5a8a4a"];
-    for (const o of kids(scene, before)) { if (o.userData.land) { o.visible = false; continue; } if (!o.isMesh || o.userData.cloud) continue; const g = size(o), c = hex(o), p = o.position;
+    for (const o of kids(scene, before)) { if (o.userData.land) { o.visible = false; continue; } if (!o.isMesh || o.userData.cloud) continue; const g = size(o), c = hex(o), p = o.position; if (g.width === 40 && g.depth === 30) { p.y -= 0.12; continue; }   // the plain ground lay level with the new one, and the two flickered (his note, Dec 27)
       const stone = ROCK.includes(c) && p.x < 0.9 && p.z < 0.2, tuft = (g.width || 9) <= 0.071 && p.y < 0.2, path = g.width === 1.4 && g.depth === 5, far = p.z <= -11.9 && g.height && g.depth, foot = stone && p.y > 1.8; if ((stone && !foot) || tuft || path || far || GREEN.includes(c)) o.visible = false; }
     const G = fineLayer(0.1), B = fineLayer(0.1), F = fineLayer(0.04), C = fineLayer(0.15), D = fineLayer(0.3);
     const way = (x, z) => Math.abs(x - (0.35 + 0.42 * Math.max(0, 2.6 - z) + Math.sin(z * 1.3) * 0.12)) < 0.55 && z > -1.7;
@@ -72,7 +72,8 @@
     for (let n = 0; n < 32; n++) house(-3.2 + (n % 16) * 1.2 + (n > 15 ? 0.6 : 0), n > 15 ? -15.2 : -13.8, 0.95 + hash(n, 21) * 0.5, 2.9 + hash(n, 22) * 1.3 + (n > 15 ? 1.0 : 0), n);
     for (let i = C.r(7.2); i < C.r(11.2); i++) for (let y = 0; y < C.r(5.7); y++) for (let q = 0; q < 2; q++) { const u = i - C.r(7.2), door = u > 10 && u < 16 && y < C.r(4.6), gold = y > C.r(5.7) - 3; if (q && !(md(u, 5) < 2 && !door) && !gold) continue; C.set(i, y, C.r(-16) + q, door ? "#3a3038" : gold ? (md(u, 3) ? "#c09a50" : "#a8843e") : pick(["#a2948a", "#9a8c82"], u >> 1, y >> 2)); }
     for (let i = -80; i < -8; i++) for (let k = 0; k < 2; k++) { const x = i * 0.3, h = 1.5 + Math.sin(x * 0.5) * 0.5 + Math.sin(x * 1.3 + 1) * 0.3 + k * 0.9; for (let y = 0; y < h / 0.3; y++) D.set(i, y, -46 - k * 5, pick(k ? ["#5a4e68", "#564a64"] : ["#66586e", "#605268"], i >> 1, y)); }
-    scene.add(G.mesh(THREE, { cast: false }), B.mesh(THREE), aside(F.mesh(THREE)), C.mesh(THREE, { cast: false, recv: false }), D.mesh(THREE, { cast: false, recv: false }));
+    const rock = B.mesh(THREE); rock.position.set(0.004, 0.004, 0.004);   // a hair off the tomb's own stones, which flickered through
+    scene.add(G.mesh(THREE, { cast: false }), rock, aside(F.mesh(THREE)), C.mesh(THREE, { cast: false, recv: false }), D.mesh(THREE, { cast: false, recv: false }));
     [[5.7, -0.6, 5, 0.075], [0.85, -5.6, 9, 0.075], [6.6, -3.6, 13, 0.08], [-7.6, -2.6, 17, 0.08], [-6.8, -6.4, 21, 0.075]].forEach(([x, z, s, k], i) => put(THREE, scene, oliveVox(s), k, x, 0, z, i * 1.7));
     return base;
   };
@@ -109,6 +110,14 @@
     for (const s of [-1, 1]) for (let i = 11; i < 98; i++) for (let k = -36; k < 30; k++) { const c = md(i + Math.round(Math.sin(k * 0.3) * 3), 17) === 0 || md(k + Math.round(Math.sin(i * 0.2) * 3), 14) === 0; B.set(s > 0 ? i : -i - 1, -1, k, c ? "#a06a40" : pick(T, i >> 2, k >> 2, s + 2)); }
     for (const s of [-1, 1]) for (let i = F.r(1.35); i < F.r(5.15); i++) for (let k = F.r(-2.85); k < F.r(-1.84); k++) { const fr = k >= F.r(-1.84) - 2; if (fr) for (let y = 0; y < 7; y++) F.set(s > 0 ? i : -i - 1, y, k, y === 6 ? pick(PALE, i >> 1, y) : md(i + (y > 3 ? 5 : 0), 10) === 0 || y === 3 ? "#a06a40" : pick(T, i >> 2, y >> 1, 8)); }
     for (let n = 0; n < 60; n++) { const s = n & 1 ? 1 : -1, x = s * (1.7 + hash(n, 11) * 4.2), z = 1.0 + hash(n, 15) * 1.7; if (n % 3) { const q = 0.05 + hash(n, 12) * 0.1; F.ball(x, q * 0.4, z, q * 1.2, q * 0.8, q, (a, b, c) => pick(T, a >> 1, b >> 1, c >> 1), 0.12); } else for (let m = 0; m < 5; m++) { const a = x + (hash(n, m) - 0.5) * 0.24, h = 0.1 + hash(n, m, 2) * 0.12; F.box(a, 0, z + (m % 2) * 0.05, a + 0.05, h, z + (m % 2) * 0.05 + 0.05, pick(["#6a8a4a", "#7c9a58"], n, m)); if (m === 2) F.box(a, h, z, a + 0.05, h + 0.05, z + 0.05, n % 2 ? "#e8574a" : "#fbf2dc"); } }
+    // the pit of death under the broken doors goes down in layers of rock that get darker, so it reads as deep (his note, Dec 27: "a black spot")
+    // (near the top its back wall stays behind the oval of light, or the two flicker)
+    const PIT = fineLayer(0.1), rock0 = new THREE.Color(), deep = new THREE.Color("#2c1c30"), down = (x, y, z, c) => "#" + rock0.set(c).lerp(deep, cl(-y * 0.1 / 1.35)).getHexString();
+    for (let y = -1; y >= -14; y--) { const st = Math.floor(-y / 4) * 0.5, b = (a, q) => Math.round(st + hash(a >> 1, y >> 1, q) * 1.2);
+      for (let k = -19; k < 15; k++) for (const s of [-1, 1]) { const n = b(k, s + 40), e = y > -5 && k < -16 ? 8 : 8 - n; for (let i = e; i <= 9; i++) PIT.set(s > 0 ? i : -i - 1, y, k, down(i, y, k, md(y, 4) === 0 ? "#8a5a38" : pick(T, k >> 2, y >> 1, s + 5))); }
+      for (let i = -10; i < 10; i++) { const n = b(i, 47); for (let q = 0; q <= (y > -5 ? 0 : n); q++) PIT.set(i, y, -19 + q, down(i, y, 0, md(y, 4) === 0 ? "#8a5a38" : pick(T, i >> 2, y >> 1, 9))); } }
+    for (let i = -10; i < 10; i++) for (let k = -19; k < 15; k++) PIT.set(i, -15 + (hash(i >> 1, k >> 1, 51) > 0.7 ? 1 : 0), k, pick(["#3a2638", "#34223a", "#402a3c"], i >> 1, k >> 1));
+    const pit = PIT.mesh(THREE, { cast: false }); pit.position.set(0, -0.002, 0); scene.add(pit);
     const rock = B.mesh(THREE); rock.position.y = 0.004; scene.add(rock, aside(F.mesh(THREE)));
     return base;
   };
@@ -126,7 +135,13 @@
     const stand = [[-1.1, -2.1], [1.4, -2.1], [-1.5, -0.95], [-2.65, -0.75], [-1.7, 0.25], [-2.9, 0.55], [1.8, -0.95], [2.95, -0.75], [2.0, 0.25], [3.2, 0.55]], clear = (x, z) => stand.some(([a, b]) => Math.hypot(x - a, z - b) < 0.5);
     for (let n = 0; n < 420; n++) { const s = n & 1 ? 1 : -1, bed = n % 3, x = bed ? 0.15 + s * (1.02 + hash(n, 31) * 0.42) : (hash(n, 33) - 0.5) * 15, z = bed ? 1.0 + hash(n, 32) * 4.6 : -3 + hash(n, 32) * 8; if (way(x, z) || clear(x, z) || (Math.abs(x) < 3 && z < -2.6)) continue; const h = 0.07 + hash(n, 34) * (bed ? 0.13 : 0.06); F.box(x, 0, z, x + 0.03, h, z + 0.03, night ? "#476e50" : pick(["#5a9240", "#6aa44c"], n, 1)); F.box(x + 0.05, 0, z + 0.03, x + 0.08, h * 0.6, z + 0.06, night ? "#3d6246" : "#5a9240"); if (bed || n % 9 === 0) { const c = ["#ffffff", "#f2a0b4", "#ffd85e", "#e8604e", "#b48ae0"][md(Math.floor(z * 1.6) + (s > 0 ? 2 : 0), 5)]; F.box(x - 0.04, h, z - 0.04, x + 0.08, h + 0.04, z + 0.08, c); F.box(x, h + 0.04, z, x + 0.04, h + 0.08, z + 0.04, c === "#ffd85e" ? "#c87a2a" : "#ffd85e"); } }
     for (const [a, b] of [[-15, -3.6], [3.8, 15]]) for (let i = G.r(a); i < G.r(b); i++) for (let y = 0; y < 7; y++) for (let k = 0; k < 2; k++) G.set(i, y, G.r(-6.6) + k, y === 6 ? (night ? "#7a7a8c" : "#d4c8b0") : md(y, 3) === 0 || md(i + (y > 3 ? 3 : 0), 6) === 0 ? (night ? "#50505f" : "#9c907a") : pick(night ? ["#64647a", "#5c5c70"] : ["#bcae94", "#b2a488", "#c4b69c"], Math.floor(i / 6), y >> 1));
-    for (const [row, h0, c] of [[0, 2.2, night ? ["#26345a", "#233054"] : ["#8cbc84", "#84b47e"]], [1, 3.4, night ? ["#1f2a50", "#1d284c"] : ["#a4cca8", "#9ec6a4"]]]) for (let i = -60; i < 60; i++) { const x = i * 0.4, h = h0 * (0.7 + 0.22 * Math.sin(x * 0.28 + row * 2) + 0.1 * Math.sin(x * 0.9 + row)); for (let y = 0; y < h / 0.4; y++) L.set(i, y, -38 - row * 5, pick(c, i >> 1, y)); }
+    // two ranges with depth, folds and little trees (they were flat walls)
+    for (const [row, h0, c, tree] of [[0, 2.9, night ? ["#26345a", "#233054", "#2a3962"] : ["#8cbc84", "#84b47e", "#94c48a"], night ? ["#1f3050", "#1b2a48"] : ["#6ea268", "#649a60"]], [1, 4.9, night ? ["#1f2a50", "#1d284c", "#222e56"] : ["#a4cca8", "#9ec6a4", "#acd2ae"], null]]) {
+      const deep = 15, high = (i, j) => { const x = i * 0.4, u = j / deep; return Math.max(1, Math.round((h0 * (0.64 + 0.24 * Math.sin(x * 0.21 + row * 2) + 0.12 * Math.sin(x * 0.47 + row)) * (1 - 0.34 * Math.abs(Math.sin(x * 0.27 + row * 3 + u * 1.4)) * (1 - u)) * Math.sin(Math.min(1, u * 1.1 + 0.14) * Math.PI / 2)) / 0.4)); };
+      for (let i = -66; i < 66; i++) for (let j = 0; j <= deep; j++) { const h = high(i, j), low = Math.min(j ? high(i, j - 1) : 0, high(i - 1, j), high(i + 1, j), h - 1), z = -34 - row * 17 - j;
+        for (let y = low; y < h; y++) L.set(i, y, z, pick(c, i >> 2, y >> 1, j >> 1));
+        if (tree && j > 1 && hash(i, 61, j) < 0.045) for (const [p, q, r] of [[0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 0], [0, 0, 1], [1, 0, 1]]) L.set(i + p, h + q, z + r, tree[q]); }
+    }
     const lawn = G.mesh(THREE, { cast: false }), path = S.mesh(THREE, { cast: false }); lawn.position.y = 0.004; path.position.y = -0.012; scene.add(lawn, path, aside(F.mesh(THREE)), L.mesh(THREE, { cast: false, recv: false, mat: { fog: false } }));
     // his leafy trees, dimmed by the night's own light, cypresses behind the houses, and clouds that drift
     [[-4.5, -4.6, 0.082, 1], [5.0, -5.3, 0.09, 2], [-9.3, -3.4, 0.082, 3], [9.4, -3.0, 0.085, 4], [-12, -8, 0.095, 5], [12.2, -8.6, 0.095, 6]].forEach(([x, z, k, s]) => { const m = put(THREE, scene, treeVox(s, s % 2 ? "#f7c8d6" : "#ffffff"), k, x, 0, z, s * 1.3); if (night) m.material.color.set("#7a94a0"); });
