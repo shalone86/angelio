@@ -1018,7 +1018,7 @@
           const heading = Math.atan2(to.pos[0] - last[0], to.pos[2] - last[1]);
           if (k < 1) {
             walk = { phase: (t - c.t) * 6.5 };
-            if (way.length === 1) { face = heading; pos = [lerp(from[0], to.pos[0], k), 0, lerp(from[2], to.pos[2], k)]; }
+            if (way.length === 1) { face = heading; pos = [lerp(from[0], to.pos[0], k), a.spec.up ?? 0, lerp(from[2], to.pos[2], k)]; }   // `up: 0.8` on a cast entry: that high all the way (carried on somebody's back), or low (wading: -0.5)
             else { const w = walkAlong(from, way, k); face = w.heading; pos = w.pos; }
             if (a.ground) pos = [pos[0], a.ground(pos[0], pos[2]), pos[2]];   // up and down a hill, never into it (his note, Dec 22)
           }

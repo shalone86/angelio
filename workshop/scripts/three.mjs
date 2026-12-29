@@ -65,6 +65,8 @@ const SET_MODELS = {
   'easter-village': ['town-house-cottage', 'town-house-tall', 'town-house-corner', 'town-house-twin-chimney', 'lesson-fir-tree', 'lesson-fruit-tree', 'lesson-birch-tree'],
   'river-flood': ['church-byzantine', 'lesson-latin-parish', 'town-house-cottage', 'town-house-tall', 'town-house-corner', 'lesson-fir-tree', 'lesson-fruit-tree', 'lesson-birch-tree'],
   'life-road': ['town-house-cottage', 'town-house-long', 'lesson-domed-church', 'lesson-latin-parish', 'lesson-fir-tree', 'lesson-fruit-tree', 'lesson-birch-tree'],
+  'mountain-rescue': ['learn-helicopter'], airfield: ['learn-airplane'], 'snow-flight': ['learn-airplane', 'town-house-cottage', 'town-house-long'],
+  'broken-bridge': ['town-house-cottage', 'town-house-long', 'lesson-latin-parish', 'lesson-fir-tree', 'lesson-fruit-tree', 'lesson-birch-tree'],
   'mercy-street': ['town-house-cottage', 'town-house-twin-chimney', 'town-house-narrow-box', 'town-house-stacked-annex', 'town-house-corner'],
 };
 

@@ -21,6 +21,8 @@ const BODY = {
   monk: ["man", "monk-idle"], emonk: ["man-beard", "monk-orthodox-skufia-idle"], eabbot: ["man-beard", "monk-orthodox-klobuk-idle"], enun: ["woman", "east-nun-idle"],
   bishopday: ["man", "bishop-idle"], ebishopday: ["man-beard", "east-bishop-idle"], cardinal: ["man", "cardinal-idle"], pope: ["man", "pope-idle"], sicklady: ["woman", "old-woman-idle"], mother: ["woman", "mary-idle"], clare: ["woman", "saint-clare-idle"], macrina: ["woman", "saint-macrina-idle"], elizabeth: ["woman", "elizabeth-idle"], peter: ["man", "peter-fisherman-idle"], john: ["man", "john-fisherman-idle"], apostle: ["man-beard", "joseph-idle"],
 };
+/** The services' work uniforms: spots of color, the cap, its brim. */
+const UNIFORM = { army: [["#5f6b3a", "#4a5530", "#7d7a4c"], "#566134", "#434d28"], navy: [["#34466e", "#2a385a", "#465a86"], "#2c3a5e", "#1f2a46"], air: [["#76838d", "#5f6c76", "#929fa8"], "#4a6a94", "#36506f"], marines: [["#b8a272", "#94804f", "#cdb98a"], "#a8925f", "#837045"] };
 const GRAY = { oldman: "#d8d4cc", oldwoman: "#d8d4cc", sickman: "#d8d0c4", sicklady: "#d8d4cc" };
 /** Somebody for a scene: `who(kind, family, cloth, { mark, pose, … })`. */
 export function who(kind, fam, cloth, more = {}) {
@@ -76,6 +78,22 @@ export function dress(c, figs) {
   if (c.belly) for (const f of [out.cells, ...Object.values(poses)].flat()) {
     const at = (x, y, z) => f.some((q) => q[0] === x && q[1] === y && q[2] === z), B = f.filter((x) => String(x[3]).toLowerCase() === c.look.belt.toLowerCase()); if (!B.length) continue;
     const y = Math.min(...B.map((x) => x[1])), z = Math.max(...B.map((x) => x[2])); for (const x of new Set(B.filter((q) => q[2] === z).map((q) => q[0]))) for (const u of [y, y + 1]) if (!at(x, u, z + 1)) f.push([x, u, z + 1, c.look.dress]);
+  }
+  // `uniform: "army" | "navy" | "air" | "marines"`: his shirt or dress in that service's spots of color, `cap: true` a cap with a brim, `pin` the color of the rank on
+  // the chest. All of it is counted from the eyes, so it stays put in every pose.
+  if (c.uniform) {
+    const [spots, cap, brim] = UNIFORM[c.uniform], eyes = c.look.eyes.toLowerCase(), hair = c.look.hair.toLowerCase(), cloth = (c.look.shirt ?? c.look.dress).toLowerCase(), k3 = (x, y, z) => `${x},${y},${z}`, spot = (x, y, z) => spots[Math.abs(Math.floor(Math.sin(x * 12.9 + y * 78.2 + z * 37.7) * 4375.5)) % spots.length];
+    for (const f of new Set([out.cells, ...Object.values(poses)].flat())) {
+      const E = f.filter((v) => String(v[3]).toLowerCase() === eyes); if (!E.length) continue;
+      const ex = Math.min(...E.map((v) => v[0])), rx = Math.max(...E.map((v) => v[0])), ey = Math.max(...E.map((v) => v[1])), ez = Math.max(...E.map((v) => v[2])), has = new Set(f.map((v) => k3(v[0], v[1], v[2])));
+      const S = f.filter((v) => String(v[3]).toLowerCase() === cloth), top = Math.max(...S.map((v) => v[1])), front = Math.max(...S.filter((v) => v[1] === top).map((v) => v[2]));
+      for (const v of S) v[3] = c.pin && v[1] === top && v[2] === front && v[0] === rx ? c.pin : spot(v[0] - ex, v[1] - ey, v[2] - ez);
+      if (!c.cap) continue;
+      const crown = Math.max(...f.filter((v) => String(v[3]).toLowerCase() === hair).map((v) => v[1]));
+      for (const v of f) if (String(v[3]).toLowerCase() === hair && v[1] === crown) v[3] = cap;
+      for (let x = ex; x <= rx; x++) if (!has.has(k3(x, crown, ez))) f.push([x, crown, ez, cap]);
+      for (let x = ex; x <= rx; x++) if (!has.has(k3(x, crown, ez + 1))) f.push([x, crown, ez + 1, brim]);
+    }
   }
   if (Object.keys(poses).length) out.poseCells = poses;
   if (c.halo === "add") {                                                       // a saint in Heaven: the halo of his risen Jesus, behind the head, on every frame

@@ -58,7 +58,21 @@ const RANK = { priest: ["father", "efather"], bishop: ["bishopday", "ebishopday"
 const cleric = (L) => !girl(L) && (L.ordained === "priest" || L.given);
 const inBlack = (L, more = {}) => who(RANK[L.rank ?? "priest"][east(L) ? 1 : 0], L.fam, null, strip(more));
 const inVestments = (L, more = {}) => who(east(L) ? "epriest" : "priest", L.fam, "#f4f1e8", more);
-const working = (L, more = {}) => grown(L, { cloth: JOB[L.job]?.cloth, ...more });
+const working = (L, more = {}) => grown(L, { cloth: jobOf(L).cloth, ...(serving(L) && !habited(L) && !cleric(L) ? { uniform: L.branch ?? "army", pin: PIN(L) } : {}), ...more });
+// ───────── the military (his ask, Dec 29; docs/wip/which-way-military.md): `branch`, `officer` (college first), `mil` (0 new, 1 promoted, 2 at the top) ─────────
+const BRANCH = { army: { is: "a soldier", many: "Soldiers", cloth: "#5f6b3a" }, navy: { is: "a sailor", many: "Sailors", cloth: "#34466e" }, air: { is: "an airman", many: "Airmen", cloth: "#76838d" }, marines: { is: "a Marine", many: "Marines", cloth: "#b8a272" } };   // a life saved before there were four is a soldier's
+const serving = (L) => L.job === "soldier", branch = (L) => BRANCH[L.branch ?? "army"], jobOf = (L) => (serving(L) ? branch(L) : JOB[L.job] ?? JOB.teacher);
+const PIN = (L) => (!L.mil ? undefined : L.mil > 1 ? "#ffd23c" : L.officer ? "#eef2f6" : "#e8b43c");
+const RANKS = { army: ["a sergeant", "a captain", "a sergeant major", "a colonel", "a general"], navy: ["a petty officer", "a lieutenant", "a master chief", "a captain", "an admiral"], air: ["a sergeant", "a captain", "a chief master sergeant", "a colonel", "a general"], marines: ["a sergeant", "a captain", "a sergeant major", "a colonel", "a general"] };
+const rankOf = (L, top) => RANKS[L.branch ?? "army"][top ? (L.officer ? (L.roll % 4 ? 3 : 4) : 2) : L.officer ? 1 : 0];
+/** Somebody else in uniform: yours, or another service's. */
+const troop = (L, kind, fam, more = {}, b = L.branch ?? "army") => who(kind, fam, BRANCH[b].cloth, { uniform: b, cap: true, ...more });
+/** Where you work: soldiers and Marines on the field, sailors on the ship, airmen by the runway. */
+const post = (L) => ({ place: { navy: "ship-deck", air: "airfield" }[L.branch] ?? "training-field", shot: "wide" });
+const mates = (L) => ({ p1: troop(L, "woman", 0, { mark: "p1", pose: "hands-back" }), p2: troop(L, "man", 3, { mark: "p2", pose: "hands-back" }) });
+/** The story your service gives you: one of those people in your uniform could have. */
+const DUTIES = (L) => ["save", L.branch === "marines" ? "flood" : "medic", ...(L.officer ? ["pilot"] : []), "guard"], dutyOf = (L) => { const d = DUTIES(L); return d[(L.roll >> 3) % d.length]; };
+const homeJob = (L) => ["teacher", "carpenter", "nurse", "farmer"][(L.roll >> 2) % 4];
 const strip = ({ cloth: _c, ...more }) => more;
 const old = (L, more = {}) => habited(L) ? habit(L, { hair: "#d8d4cc", ...more }) : cleric(L) ? inBlack(L, { hair: "#d8d4cc", ...more }) : who(girl(L) ? "oldwoman" : "oldman", L.fam, L.cloth, more);
 const love = (L, more = {}) => who(girl(L) ? "man" : "woman", L.spouseFam, more.cloth ?? (girl(L) ? "#3a6a8a" : "#c0485a"), strip(more));
@@ -81,6 +95,7 @@ const kid = (L, i, more = {}) => who((kidsOf(L)[i] ?? childOf(L, i)).sex, kidLoo
 const second = (L, more, name = "k2") => (kidsOf(L).length > 1 ? { [name]: kid(L, 1, more) } : {});
 const COUNT = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"], children = (L) => { const n = kidsOf(L).length; return `${COUNT[n]} ${n === 1 ? "child" : "children"}`; };
 /** A year goes by with every child that comes, so the years after it move on too. */
+const served = (L) => (L.officer ? "23 years old" : "20 years old");
 const years = (L, n) => `${n + Math.max(0, (L.grew ?? 0) - 4)} years old`;
 /** The whole family on the green in front of the church: parents in the middle, the big ones beside them, the small ones in front, new babies in arms. */
 const portrait = (L, { arms = 0, older = 0 } = {}) => {
@@ -233,14 +248,14 @@ export const SCENES = {
     say: "It's snowing, and you bring hot soup and bread. Mm, warm! Jesus said: when you feed someone hungry, you feed me.", page: "You brought soup to hungry people.", to: "future",
   }),
 
-  // ═════════ grown up: college, a trade, or a soldier ═════════
+  // ═════════ grown up: college, a trade, or the military ═════════
   future: (L) => ({
     place: "church-green", props: CHURCHES, shot: "people", age: "18 years old", cast: { you: grown(L, { mark: "b3" }), ma: mom(L, { mark: "b2", hair: "#8a8078" }), pa: dad(L, { mark: "b4", pose: "hands-back", hair: "#8a8078" }) }, cues: [{ at: "What's", you: "think" }],
     say: "Look at you, all grown up! What's next?",
     choices: [
       { icon: "🎓", text: "Go to college", to: "college" },
       { icon: "🔨", text: "Learn a trade", to: "trade" },
-      { icon: "🪖", text: "Be a soldier", set: (l) => { l.job = "soldier"; }, to: "guard" },
+      { icon: "🪖", text: "Serve in the military", set: (l) => { l.job = "soldier"; }, to: "enlist" },
       { icon: "🎲", text: "Surprise me!", surprise: ["teacher", "doctor", "nurse", "music", "carpenter", "baker", "farmer", "soldier"] },
     ],
   }),
@@ -264,14 +279,84 @@ export const SCENES = {
       { icon: "🎲", text: "Surprise me!", surprise: ["carpenter", "baker", "farmer"] },
     ],
   }),
+  // ═════════ the military: how, where, training, one story, a new rank ═════════
+  enlist: (L) => ({
+    place: "training-field", shot: "wide", age: "18 years old", cast: { you: grown(L, { mark: "me" }), s: troop(L, "man", 2, { mark: "chief", pin: "#e8b43c" }, "army") }, cues: [{ at: 0, s: "wave" }, { at: "How", you: "think" }],
+    say: "You want to protect people. How do you start?",
+    choices: [
+      { icon: "🪖", text: "Sign up now", reply: "You raise your hand, and you promise to protect people, even when it's hard.", cues: [{ at: 0, you: "wave" }], set: (l) => { l.officer = false; }, to: "branch" },
+      { icon: "🎓", text: "College first, then lead", reply: "First you study, and then you learn to lead. The ones who lead are called officers.", cues: [{ at: 0, you: "hold-wide", s: "stand" }], set: (l) => { l.officer = true; }, to: "branch" },
+    ],
+  }),
+  branch: (L) => ({
+    place: "training-field", shot: "all", shots: { all: { pos: [0.05, 1.75, 5.3], look: [0.05, 1.0, -1.2] } }, age: L.officer ? "22 years old" : "18 years old", marks: { b1: [-2.3, -0.45, 0.5], b2: [-1.2, -0.6, 0.3], me: [0.02, 0.15, 0], b3: [1.25, -0.6, -0.3], b4: [2.35, -0.45, -0.5] },
+    cast: { a: troop(L, "man", 0, { mark: "b1" }, "army"), n: troop(L, "woman", 4, { mark: "b2" }, "navy"), you: grown(L, { mark: "me" }), f: troop(L, "man", 3, { mark: "b3" }, "air"), m: troop(L, "man", 7, { mark: "b4" }, "marines") }, cues: [{ at: 0, you: "think" }],
+    say: "Where will you serve?",
+    choices: [["🌲", "Army: a soldier", "army", "a", "A soldier! Soldiers protect people on the land."], ["⚓", "Navy: a sailor", "navy", "n", "A sailor! Sailors protect people on the sea."], ["✈️", "Air Force: an airman", "air", "f", "An airman! Airmen protect people from the sky."], ["🌊", "Marines: a Marine", "marines", "m", "A Marine! Marines go by sea and by land, and they get there fast."]].map(([icon, text, b, who, reply]) => ({ icon, text, reply, cues: [{ at: 0, [who]: "wave", you: "wave" }], set: (l) => { l.branch = b; }, to: "training" })),
+  }),
+  training: (L) => ({
+    place: "training-field", shot: "wide", age: L.officer ? "22 years old" : "18 years old", cast: { you: working(L, { mark: "start", cap: true }), top: working(L, { mark: "wall-top", cap: true, hidden: true, instant: true, pose: "wave", footing: false }), neat: working(L, { mark: "bunk", hidden: true, instant: true, pose: "hands-back" }), s: troop(L, "man", 2, { mark: "p1", pin: "#e8b43c" }) },
+    cues: [{ at: "You run", you: { walk: "run", speed: 4.6 } }, { at: "you climb", camera: "wall", show: "top", hide: "you" }, { at: "you make", camera: "bunk", ease: 0.01, show: "neat" }, { at: "a coin", light: "training.coin" }],
+    say: "Up before the sun! You run, you climb, and you make your bed so neat that a coin bounces on it.", page: `You trained hard, and you became ${branch(L).is}.`, to: dutyOf(L),
+  }),
+  save: (L) => ({
+    place: "mountain-rescue", shot: "wide", age: served(L), marks: { off: [0, 9, 0] }, props: { lamp: { kit: "field-lamp", mark: "off", hidden: true } },
+    cast: { you: working(L, { mark: "me", cap: true }), fr: troop(L, "man", L.friendFam, { mark: "friend", eyes: "sad", pose: "sit" }), you2: working(L, { mark: "back-1", cap: true, hidden: true, instant: true }), fr2: troop(L, "man", L.friendFam, { mark: "rider-1", hidden: true, instant: true, footing: false, up: 0.8 }), pi: troop(L, "man", 6, { mark: "pilot", hidden: true }) }, cues: [{ at: "It's dark", show: "lamp", holds: { lamp: "you" }, you: "hold-low" }, { at: "What", you: { head: "left" } }],
+    say: "Your friend didn't come back from a dangerous mission. It's dark, and it's snowing. What do you do?",
+    choices: [
+      { icon: "🙏", text: "Pray, then go and look", reply: "You pray: Lord, help me find him! And there he is, by the rocks. You say: I've got you. Let's go home.", cues: [{ at: 0, you: { pose: "pray-standing", head: "down" }, hide: "lamp" }, { at: "And there", camera: "near", show: "lamp", holds: { lamp: "you" }, you: { walk: "by-friend", speed: 1.5 } }, { at: "I've got you", fr: { pose: "sit-wave", eyes: "normal" } }], page: "Your friend was lost in the snow. You prayed, and you found him.", to: "promoted" },
+      { icon: "🚁", text: "Call the helicopter", reply: "Whup, whup, whup! Down it comes with its big light on. Your friend is going home!", cues: [{ at: 0, you: "wave", hide: "lamp", light: "rescue.heli" }, { at: "Your friend", show: "pi", fr: { pose: "sit-wave", eyes: "normal" }, pi: "wave" }], page: "Your friend was lost in the snow, and you called a helicopter to save him.", to: "promoted" },
+      { icon: "🎒", text: "Carry him home", reply: "Step by step, all night long, you carry him on your back. Jesus said: no one has greater love than this, to lay down your life for your friends.", cues: [{ at: 0, camera: "home", hide: ["you", "fr", "lamp"], show: ["you2", "fr2"], you2: { walk: "back-2", speed: 0.32 }, fr2: { walk: "rider-2", speed: 0.32, eyes: "normal" } }], page: "You carried your friend home through the snow.", to: "promoted" },
+    ],
+  }),
+  medic: (L) => ({
+    place: "field-hospital", shot: "wide", age: served(L), marks: { off: [0, 9, 0] }, props: { bag: { kit: "medic-bag", mark: "off", hidden: true } }, start: { holds: { bag: "you" }, show: "bag" },
+    cast: { you: working(L, { mark: "me", pose: "hold-low" }), h: who("lying", L.otherFam, branch(L).cloth, { mark: "bed", uniform: L.branch ?? "army", shoes: "#3a2a20", eyes: "sad", lie: true }), e: who("lying", L.friendFam, "#8a5a4a", { mark: "bed-2", shoes: "#3a2a20", eyes: "sad", lie: true }), d: troop(L, "woman", 1, { mark: "nurse", cap: false, pose: "hands-back" }) }, cues: [{ at: "What", you: { head: "left" } }],
+    say: `You're a ${L.branch === "navy" ? "corpsman, a sailor who heals people" : "medic"}! Somebody is hurt, and you run with your red-cross bag. What do you do first?`,
+    choices: [
+      { icon: "🩹", text: "Stop the bleeding", reply: "You press hard with a clean bandage, and it stops. He says: thank you. You were so fast!", cues: [{ at: 0, camera: "bedside", you: { walk: "by-bed", speed: 1.4 } }, { at: "He says", h: { eyes: "normal" } }], page: "Somebody was hurt, and you stopped the bleeding.", to: "promoted" },
+      { icon: "🤝", text: "Hold his hand", reply: "You say: I'm right here. Now he isn't so scared. Saint Camillus was a soldier, and then he took care of the sick, just like you.", cues: [{ at: 0, camera: "bedside", hide: "bag", you: { walk: "by-bed", speed: 1.4 } }, { at: "right here", you: "reach" }, { at: "Now", h: { eyes: "normal" } }], page: "Somebody was hurt, and you held his hand.", to: "promoted" },
+      { icon: "❤️", text: "Help the enemy, too", reply: "He was fighting on the other side, but he's hurt, too. Jesus said: love your enemies. So you take care of him.", cues: [{ at: 0, camera: "bedside-2", you: { walk: "by-bed-2", speed: 1.4 } }, { at: "So you", e: { eyes: "normal" } }], page: "You took care of a hurt enemy, because Jesus said: love your enemies.", to: "promoted" },
+    ],
+  }),
+  flood: (L) => ({
+    place: "broken-bridge", shot: "wide", age: served(L), marks: { off: [0, 9, 0] }, props: { crate: { kit: "food-crate", mark: "off", hidden: true }, crate2: { kit: "food-crate", mark: "off", hidden: true } },
+    cast: { you: working(L, { mark: "me", cap: true }), ...{ p1: { ...mates(L).p1, mark: "p1" }, p2: { ...mates(L).p2, mark: "p2" } }, v1: who("woman", L.otherFam, "#c0485a", { mark: "v1", eyes: "sad" }), v2: who("oldman", L.otherFam, "#5a6a9a", { mark: "v2", eyes: "sad" }), v3: who("boy", L.otherFam, "#f0b632", { mark: "v3", eyes: "sad" }),
+      there: working(L, { mark: "far", cap: true, hidden: true, instant: true, pose: HOLD(L) }), across: working(L, { mark: "mid", cap: true, hidden: true, instant: true, pose: "wave", footing: false }), wade: working(L, { mark: "wade-1", cap: true, hidden: true, instant: true, footing: false, up: -0.5 }), gm: who("oldwoman", L.otherFam, "#8a5a9a", { mark: "ride-1", hidden: true, instant: true, footing: false, up: 0.3 }), gm2: who("oldwoman", L.otherFam, "#4a8a7a", { mark: "dry-gm", hidden: true, instant: true }) }, cues: [{ at: "a village", v1: "wave", v3: "wave" }, { at: "What", you: "think" }],
+    say: "The water took the bridge, and a village has no food. What do you do?",
+    choices: [
+      { icon: "📦", text: "Carry the food", reply: "Crate after crate, boots in the water, all day long! Jesus said: I was hungry, and you gave me food.", cues: [{ at: 0, show: "crate", holds: { crate: "you" }, you: HOLD(L) }, { at: "all day", camera: "village", show: ["there", "crate2"], holds: { crate2: "there" }, hide: ["you", "crate"], v1: { pose: "hold-wide", eyes: "normal" }, v2: { eyes: "normal" }, v3: { pose: "wave", eyes: "normal" } }], page: "The water took the bridge, and you carried food to the village.", to: "promoted" },
+      { icon: "🔨", text: "Build a bridge", reply: "Plank by plank, bang, bang, bang! By supper, you can walk right across, and everybody cheers.", cues: [{ at: 0, you: { walk: "edge", speed: 1.6 }, light: "bridge.build" }, { at: "By supper", hide: "you", show: "across" }, { at: "everybody", v1: { pose: "wave", eyes: "normal" }, v2: { pose: "wave", eyes: "normal" }, v3: { pose: "wave", eyes: "normal" }, p1: "wave" }], page: "The water took the bridge, and you built a new one.", to: "promoted" },
+      { icon: "👵", text: "Carry the grandmas", reply: "One at a time, on your back! One grandma says: faster! She's having the best day.", cues: [{ at: 0, camera: "river", hide: ["you", "p1"], show: ["wade", "gm", "gm2"], wade: { walk: "wade-2", speed: 0.4 }, gm: { walk: "ride-2", speed: 0.4 }, gm2: "wave" }], page: "You carried the grandmas across the river, one at a time.", to: "promoted" },
+    ],
+  }),
+  pilot: (L) => ({
+    place: "snow-flight", shot: "sky", age: served(L), marks: { off: [0, 9, 0] }, props: { crate: { kit: "food-crate", mark: "off", hidden: true } },
+    cast: { you: working(L, { mark: "me", cap: true }), t1: who("woman", L.otherFam, "#c0485a", { mark: "t1" }), t2: who("oldman", 5, "#5a6a9a", { mark: "t2", pose: "hands-back" }), k1: who("girl", L.otherFam, "#e88aa8", { mark: "t3", hidden: true, instant: true, sick: true }), k2: who("boy", 5, "#3f8fd0", { mark: "t4", hidden: true, instant: true, sick: true }), doc: who("woman", L.friendFam, "#f4f6f8", { mark: "t4", hidden: true, instant: true }) }, cues: [],
+    say: "You're a pilot! You fly over the clouds. A town is cut off by snow. What do you bring?",
+    choices: [
+      { icon: "🍞", text: "Food and blankets", reply: "Down you come in the snow! There's bread, and soup, and a warm blanket for everybody.", cues: [{ at: 0, camera: "town", ease: 0.01, show: "crate", holds: { crate: "you" }, you: HOLD(L), t1: "wave" }, { at: "There's", t1: "hold-wide", t2: "wave" }], page: "You were a pilot, and you brought food to a town in the snow.", to: "promoted" },
+      { icon: "🩺", text: "A doctor", reply: "The doctor goes from house to house, all night long. By morning, everybody feels better.", cues: [{ at: 0, camera: "town", ease: 0.01, show: "doc", doc: "wave" }, { at: "By morning", t1: "wave", t2: "wave" }], page: "You were a pilot, and you brought a doctor through the snow.", to: "promoted" },
+      { icon: "🧒", text: "Bring the sick children out", reply: "You fly the sick children to a big, warm hospital. Pilots ask Our Lady of Loreto to pray for them, and so do you.", cues: [{ at: 0, camera: "town", ease: 0.01, show: ["k1", "k2"] }, { at: "Pilots", camera: "sky", ease: 0.01 }], page: "You were a pilot, and you flew sick children to a hospital.", to: "promoted" },
+    ],
+  }),
   guard: (L) => ({
-    place: "soldier-camp", shot: "wide", age: "20 years old", cast: { you: working(L, { mark: "guard" }), m: who("oldman", L.otherFam, "#8a7a6a", { mark: "cold", eyes: "sad" }), p1: who("man", 0, "#5f6b3a", { mark: "pal-1", pose: "hands-back" }), p2: who("man", 4, "#5f6b3a", { mark: "pal-2", pose: "pockets" }) },
+    place: "soldier-camp", shot: "wide", age: served(L), cast: { you: working(L, { mark: "guard", cap: true }), m: who("oldman", L.otherFam, "#8a7a6a", { mark: "cold", eyes: "sad" }), p1: troop(L, "man", 0, { mark: "pal-1", pose: "hands-back" }), p2: troop(L, "man", 3, { mark: "pal-2", pose: "pockets" }) },
     marks: { coat: [2.2, 9, 0], "guard-near": [0.63, 0.2, -0.9], near: [-0.66, 0.2, 0.9], "fire-r": [1.14, -0.35, -0.75] }, props: { coat: { kit: "coat-in-hand", mark: "coat", hidden: true } }, cues: [{ at: "a man", m: { walk: "near", speed: 0.7 } }],
     say: "You promised to protect people. It's a freezing night, you're on guard, and here comes a man with no coat. What do you do?",
     choices: [
-      { icon: "🧥", text: "Give him your coat", reply: "Now he's warm! Saint Martin was a soldier too, and he cut his cloak in half to share it.", cues: [{ at: 0, camera: "near", you: { walk: "guard-near", speed: 1 } }, { at: 0, after: 1.8, show: "coat", holds: { coat: "you" }, you: HOLD(L) }, { at: "Saint Martin", holds: { coat: "m" }, m: { pose: "hold-out", eyes: "normal" } }], page: "You were a soldier, and you gave away your coat.", to: "listen" },
-      { icon: "📣", text: "Wake your friends to help", reply: "Up they come! One brings socks, one brings soup, one brings a blanket. Soldiers look after people.", cues: [{ at: 0, you: "wave", p1: "wave", p2: "wave" }, { at: "Soldiers", m: { eyes: "normal", pose: "wave" } }], page: "You were a soldier, and your friends helped a man in the cold.", to: "listen" },
-      { icon: "🔥", text: "Bring him to the fire", reply: "You sit up with him all night, warm and safe. Saint Martin was a soldier too, and he shared his cloak in the snow.", cues: [{ at: 0, camera: "near", m: { walk: "fire-l", eyes: "normal" }, you: { walk: "fire-r" } }], page: "You were a soldier, and you kept a stranger warm.", to: "listen" },
+      { icon: "🧥", text: "Give him your coat", reply: "Now he's warm! Saint Martin was a soldier, and he cut his cloak in half to share it.", cues: [{ at: 0, camera: "near", you: { walk: "guard-near", speed: 1 } }, { at: 0, after: 1.8, show: "coat", holds: { coat: "you" }, you: HOLD(L) }, { at: "Saint Martin", holds: { coat: "m" }, m: { pose: "hold-out", eyes: "normal" } }], page: `You were ${branch(L).is}, and you gave away your coat.`, to: "promoted" },
+      { icon: "📣", text: "Wake your friends to help", reply: `Up they come! One brings socks, one brings soup, one brings a blanket. ${branch(L).many} look after people.`, cues: [{ at: 0, you: "wave", p1: "wave", p2: "wave" }, { at: branch(L).many, m: { eyes: "normal", pose: "wave" } }], page: `You were ${branch(L).is}, and your friends helped a man in the cold.`, to: "promoted" },
+      { icon: "🔥", text: "Bring him to the fire", reply: "You sit up with him all night, warm and safe. Saint Martin was a soldier, and he shared his cloak in the snow.", cues: [{ at: 0, camera: "near", m: { walk: "fire-l", eyes: "normal" }, you: { walk: "fire-r" } }], page: `You were ${branch(L).is}, and you kept a stranger warm.`, to: "promoted" },
+    ],
+  }),
+  promoted: (L) => ({
+    ...post(L), age: L.officer ? "24 years old" : "23 years old", cast: { you: working(L, { mark: "me", cap: true, pin: PIN({ ...L, mil: 1 }) }), ch: troop(L, "man", L.priestFam, { mark: "chief", pin: "#ffd23c", hair: "#c8c4bc" }), ...mates(L) }, cues: [{ at: 0, ch: "reach" }, { at: "now you're", ch: "stand", p1: "wave", p2: "wave" }, { at: "What", you: "think" }],
+    say: `They pin a new rank on your uniform: now you're ${rankOf(L)}! What makes a good leader?`, set: (l) => { l.mil = 1; },
+    choices: [
+      { icon: "🍽️", text: "Eat last", reply: "Everybody else gets their supper first. Jesus said: the greatest among you must be your servant.", cues: [{ at: 0, you: "hold-wide", p1: "wave", p2: "wave" }], page: `You became ${rankOf(L)}, and you always ate last.`, to: "listen" },
+      { icon: "📛", text: "Learn every name", reply: "You learn every name, and you pray for every one of them. They would follow you anywhere.", cues: [{ at: 0, you: "wave", p1: "wave", p2: "wave" }], page: `You became ${rankOf(L)}, and you knew every name.`, to: "listen" },
+      { icon: "💛", text: "Say sorry when you're wrong", reply: "You say: I was wrong, and I'm sorry. Now everybody else is brave enough to say it, too.", cues: [{ at: 0, you: { head: "down" } }, { at: "Now", p1: "wave" }], page: `You became ${rankOf(L)}, and you said sorry when you were wrong.`, to: "listen" },
     ],
   }),
   job: (L) => JOBS[L.job](L),
@@ -439,7 +524,11 @@ export const SCENES = {
       set: (l) => { l.kids ??= kidsOf(l); grow(l, two ? 2 : 1); l.came = two ? "twins" : "baby"; l.grew = (l.grew ?? 0) + 1; }, to: "more",
     };
   },
-  surprise1: (L) => surpriseOf(L, 0)(L, L.vow === "virgin" ? "goodWork" : sisterly(L) && L.vow ? "leadSisters" : L.vow ? "manyYears" : L.single ? "sunday" : "bigger", years(L, 36)),
+  veterans: (L) => ({
+    place: "living-room", marks: SOFA, shot: "wide", age: years(L, 37), cast: { a: who("oldman", 5, "#5a6a9a", { mark: "seat-l", pose: "sit" }), b: who("oldman", 0, "#6a7a5a", { mark: "seat-r", pose: "sit" }), you: working(L, { mark: "mom-near" }) }, cues: [{ at: "every week", a: "wave" }, { at: "They", b: "wave", a: { head: "right" } }],
+    say: "Now you have a new job. And every week, you visit the older veterans. They tell the best stories!", page: "You came home, and you visited the older veterans.", to: L.single ? "sunday" : "bigger",
+  }),
+  surprise1: (L) => serving(L) && !L.vow && !L.given ? staying(L, L.single ? "sunday" : "bigger") : surpriseOf(L, 0)(L, L.vow === "virgin" ? "goodWork" : sisterly(L) && L.vow ? "leadSisters" : L.vow ? "manyYears" : L.single ? "sunday" : "bigger", years(L, 36)),
   bigger: (L) => ({
     ...(kidsOf(L).length > 2 ? { ...portrait(L, { older: 0.14 }), cues: [{ at: L.asked ? "What" : "The children", k1: "wave", k3: "wave" }, { at: L.asked ? "help" : "The Church", you: "think" }] }
       : { place: "family", opts: { food: SUPPERS[L.roll % 4] }, shot: "wide", marks: TABLE, cast: { you: grown(L, { mark: "l" }), love: love(L, { mark: "r" }), k1: kid(L, 0, { mark: "kid" }), ...second(L, { mark: "sis" }) }, start: { light: "family.love" }, cues: [{ at: "The Church", you: "think" }] }), age: years(L, 40),
@@ -482,7 +571,7 @@ export const SCENES = {
   },
   deaconWork: (L) => ({
     place: east(L) ? "gospel-east" : "gospel-ambo", ...(east(L) ? {} : { marks: { reader: [2.03, -2.96, -0.12, 0.9] } }), shot: "read", age: years(L, 45), cast: { [girl(L) ? "love" : "you"]: who("deacon", girl(L) ? L.spouseFam : L.fam, null, { mark: "reader" }) }, ...(east(L) ? { start: { light: "church.candles" } } : {}),
-    say: girl(L) ? "On Sundays he reads the Gospel. On Mondays he goes back to his job. A deacon helps everybody, everywhere!" : `On Sundays you read the Gospel. On Mondays you go back to work, because you are still ${JOB[L.job].is}. A deacon helps everybody, everywhere!`, page: girl(L) ? "He was a deacon on Sunday, and at work on Monday." : "You were a deacon on Sunday, and at work on Monday.", to: "surprise2",
+    say: girl(L) ? "On Sundays he reads the Gospel. On Mondays he goes back to his job. A deacon helps everybody, everywhere!" : `On Sundays you read the Gospel. On Mondays you go back to work, because you are still ${jobOf(L).is}. A deacon helps everybody, everywhere!`, page: girl(L) ? "He was a deacon on Sunday, and at work on Monday." : "You were a deacon on Sunday, and at work on Monday.", to: "surprise2",
   }),
   priestJob: (L) => ({
     place: "living-room", shot: "wide", age: years(L, 46), marks: { ...SOFA, me: [0.54, -0.45, 0.2] }, cast: { you: who("efather", L.fam, null, { mark: "me" }), love: love(L, { mark: "mom" }), k1: kid(L, 0, { mark: "seat-l", pose: "sit" }), ...second(L, { mark: "seat-r", pose: "sit" }) }, cues: [{ at: "What", you: "think" }],
@@ -505,8 +594,8 @@ export const SCENES = {
 
   // ═════════ a life given to God ═════════
   give: (L) => ({
-    place: "life-road", age: "25 years old", opts: { church: L.rite }, cast: { you: working(L, { mark: "middle", size: 1.9 }) }, cues: [{ at: 0, you: "think" }],
-    say: "Some people don't marry. They give their whole lives to God, and he fills their hearts. How will you give your life?",
+    place: "life-road", age: "25 years old", opts: { church: L.rite }, cast: { you: grown(L, { mark: "middle", size: 1.9 }) }, cues: [{ at: 0, you: "think" }],
+    say: (serving(L) ? "First you finish serving, and you come home. " : "") + "Some people don't marry. They give their whole lives to God, and he fills their hearts. How will you give your life?",
     choices: girl(L) ? [
       { icon: "🕊️", text: "A nun or a sister", reply: "Off you go! Let's find out which.", cues: [{ at: 0, you: "wave" }], to: "nunOrSister" },
       { icon: "💐", text: "A consecrated virgin", reply: "Off you go! Do you know what that is? You'll see.", cues: [{ at: 0, you: "wave" }], to: "virgin" },
@@ -736,7 +825,7 @@ export const SCENES = {
     say: "It's a plain old Tuesday, and every minute of it belongs to Jesus. What comes first?",
     choices: [
       { icon: "🌅", text: "Morning prayer", reply: "You pray the Psalms, and the cat prays, too. Or maybe she's asleep. Saint Cecilia gave her heart to Jesus, just like you!", cues: [{ at: 0, you: { pose: "pray-standing", head: "down" } }], page: "Every morning, you prayed for everybody.", to: "surprise1" },
-      { icon: "💼", text: "My job", reply: `You're ${(JOB[L.job] ?? JOB.teacher).is}, and you do it with love. People ask why you're so happy, and you tell them!`, cues: [{ at: 0, you: "wave" }], page: `You were ${(JOB[L.job] ?? JOB.teacher).is}, and you did it with love.`, to: "surprise1" },
+      { icon: "💼", text: "My job", reply: `You're ${jobOf(L).is}, and you do it with love. People ask why you're so happy, and you tell them!`, cues: [{ at: 0, you: "wave" }], page: `You were ${jobOf(L).is}, and you did it with love.`, to: "surprise1" },
       { icon: "⛪", text: "Help at church", reply: "You teach a class, you sweep the floor, and you visit the lady who is always alone. Now she isn't!", cues: [{ at: 0, you: "wave" }], page: "You helped at church, and nobody was lonely.", to: "surprise1" },
     ],
   }),
@@ -818,7 +907,7 @@ export const SCENES = {
     say: "You run the parish school! You know every child's name, you fix the squeaky door, and on Fridays you play goalie. They always win.", page: "You were a priest, and you ran a school.", to: "priestSurprise",
   }),
   camp: (L) => ({
-    place: "soldier-camp", shot: "wide", age: "41 years old", cast: { you: grown(L, { mark: "fire-l" }), p1: who("man", 0, "#5f6b3a", { mark: "pal-1", pose: "hands-back" }), p2: who("man", 4, "#5f6b3a", { mark: "pal-2", pose: "pray-standing" }) }, cues: [{ at: "You pray", you: "bless" }],
+    place: "soldier-camp", shot: "wide", age: "41 years old", cast: { you: grown(L, { mark: "fire-l" }), p1: troop(L, "man", 0, { mark: "pal-1", pose: "hands-back" }), p2: troop(L, "man", 4, { mark: "pal-2", pose: "pray-standing", cap: false }) }, cues: [{ at: "You pray", you: "bless" }],
     say: "You live with the soldiers, far from home. You don't carry a weapon. You pray with them, you listen, and you write to their moms.", page: "You were a priest, and you took care of soldiers.", to: "priestSurprise",
   }),
   priestSurprise: (L) => surpriseOf(L, 0)(L, "letter", "44 years old"),
@@ -935,12 +1024,22 @@ const JOBS = {
   }),
 };
 /** Where you work, for the scenes after the first day: the same place, the same people. */
-const workplace = (L) => { const { place, opts, shot, shots, marks, props, cast, start } = L.job === "soldier" ? SCENES.guard(L) : (JOBS[L.job] ?? JOBS.teacher)(L); return Object.fromEntries(Object.entries({ place, opts, shot, shots, marks, props, cast, start }).filter(([, v]) => v)); };
+const workplace = (L) => { const { place, opts, shot, shots, marks, props, cast, start } = serving(L) ? { ...post(L), cast: { you: working(L, { mark: "me", cap: true }), ...mates(L) } } : (JOBS[L.job] ?? JOBS.teacher)(L); return Object.fromEntries(Object.entries({ place, opts, shot, shots, marks, props, cast, start }).filter(([, v]) => v)); };
 const musicChoices = () => [["🎵", "Something joyful", "Even the grandpas tap their toes!", [{ at: 0, x0: "wave" }], "You filled your church with music."], ["🕊️", "Something quiet", "The whole church goes still. You can almost hear people praying.", [{ at: 0, you: { head: "down" } }], "Your music helped people pray."], ["🌹", "A song for the Mother of Jesus", "Everyone knows it by heart. Even the babies hum.", [{ at: 0, x1: "wave" }], "You sang for the Mother of Jesus."]];
 const sickroom = (L, job) => workScene(L, {
   place: "sick-visit", shot: "wide", cast: { you: working(L, { mark: "visit" }), m: who("sickman", L.otherFam, "#6a7a8a", { mark: "bed", sick: true }) }, cues: [{ at: "What", you: "think" }],
   say: `You're a ${job} now! This grandpa has a terrible cough. What do you do first?`,
   choices: [["❤️", "Listen to his heart", "Thump, thump, thump. It's a good, strong heart!", [{ at: 0, camera: "bedside", you: "reach" }], `You were a ${job}, and you listened.`], ["💊", "Give him medicine", "Yuck, he says. Then: hey, I feel better!", [{ at: 0, camera: "bedside", you: "hold-out" }], `You were a ${job}, and you helped people get well.`], ["😄", "Make him laugh", "He laughs, and coughs, and laughs again. Laughing helps people get well, too.", [{ at: 0, you: "hold-wide" }], `You were a ${job}, and you made sick people laugh.`]],
+});
+
+// years later (married or single): stay in the military, or come home
+const staying = (L, to) => ({
+  ...post(L), age: years(L, 36), cast: { you: working(L, { mark: "me", cap: true }), ch: troop(L, "man", L.priestFam, { mark: "chief", pin: "#ffd23c", hair: "#c8c4bc" }), ...mates(L) }, cues: [{ at: "Will", you: "think" }],
+  say: `You've been ${branch(L).is} for many years. Will you stay, or come home?`,
+  choices: [
+    { icon: "🎖️", text: "Stay and lead", reply: `Now you're ${rankOf(L, true)}! A soldier once told Jesus: Lord, I am not worthy. ${east(L) ? "We pray like him before Holy Communion." : "We say his words at every Mass."}`, cues: [{ at: 0, ch: "wave", p1: "wave", p2: "wave" }, { at: "A soldier", you: { pose: "pray-standing", head: "down" } }], page: `You stayed, and you became ${rankOf(L, true)}.`, set: (l) => { l.mil = 2; }, to },
+    { icon: "🏠", text: "Come home", reply: "You shake every hand, and everybody waves. Thank you! Welcome home!", cues: [{ at: 0, you: "wave", ch: "wave", p1: "wave", p2: "wave" }], set: (l) => { l.job = homeJob(l); l.veteran = true; }, to: "veterans" },
+  ],
 });
 
 // ───────── surprises: any life gets two ─────────
@@ -1001,7 +1100,8 @@ export function goOn(L, scene, choice = null) {
   if (page && !choice?.stay) L.book.push({ at: L.at, page, c: choice ? scene.choices.findIndex((x) => x.text === choice.text) : -1 });
   if (choice?.stay) return L.at;
   let to = choice?.to ?? scene.to;
-  if (choice?.surprise) { L.job = choice.surprise[(L.roll + L.n) % choice.surprise.length]; to = L.job === "soldier" ? "guard" : "job"; }
+  if (choice?.surprise) { L.job = choice.surprise[(L.roll + L.n) % choice.surprise.length]; to = L.job === "soldier" ? "enlist" : "job"; }
+  if (serving(L) && (L.vow || L.given || L.ordained === "priest")) { L.job = homeJob(L); L.veteran = true; }   // whoever gives their life to God finished serving first
   L.at = to; L.n += 1;
   return to;
 }
