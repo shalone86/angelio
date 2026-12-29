@@ -125,7 +125,7 @@ One button in the sing-along steps through them and remembers the last:
 
 ## His own voice, cloned (his ask, Dec 27, 2026)
 
-**Status:** Amazing Grace and Were You There? are good enough (his verdict, Dec 29). Holy and the chant redone from the "Go Tell It" sample, plus five new hymns, sent to him Dec 29. **Next step:** his verdict on those seven; then ask before anything goes on the site.
+**Status:** all nine clips are good enough (his verdict, Dec 29: "This isn't to entertain people but to show them how the songs sounds"). Sent again with Bell Tower's bells on every note, at his ask (`bells.py`). **Next step:** his yes before anything goes on the site; then the other verses, in one take per hymn with the count-in the Songbook expects (`sung.js`).
 
 - **Tool:** SoulX-Singer (github.com/Soul-AILab/SoulX-Singer, Apache 2.0): notes + words + a few seconds of a voice; it makes its own English, so no
   accent carried over from CHiAKi or Lem. No graphics card needed: about 2.5 to 3 minutes per line, 11 a verse. Python 3.10, torch 2.2, `model.pt`
