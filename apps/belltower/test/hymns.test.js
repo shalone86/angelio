@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { HYMNS, WAITING, hymnById, inSeason, syllables, wordsOf, notesOf, versesOf, languagesOf, LANG_NAMES } from "../public/js/hymns.js";
-import { parseLine, parseNote, tokenOf, LOW, HIGH, staffPos, ledgers, bellsOf } from "../public/js/notes.js";
+import { parseLine, parseNote, tokenOf, LOW, HIGH, staffPos, ledgers, bellsOf, semisOfNote } from "../public/js/notes.js";
 
 test("notes read and write the same way", () => {
   for (let d = LOW; d <= HIGH; d++) assert.equal(parseNote(tokenOf(d)), d);
@@ -9,6 +9,8 @@ test("notes read and write the same way", () => {
   assert.equal(parseNote("do'"), 7);
   assert.equal(parseNote("bong"), null);
   assert.deepEqual(parseLine("do re:2 - mi:.5"), [{ d: 0, beats: 1 }, { d: 1, beats: 2 }, { d: null, beats: 1 }, { d: 2, beats: 0.5 }]);
+  assert.deepEqual(parseLine("fa# do#:2"), [{ d: 3, beats: 1, sharp: true }, { d: 0, beats: 2, sharp: true }], "a printed sharp");
+  assert.equal(semisOfNote(parseLine("fa#")[0]), 6);
   assert.throws(() => parseLine("do:0"));
   assert.throws(() => parseLine("doo"));
   assert.deepEqual(ledgers(0), [-2]); // do sits on a ledger line below the staff
@@ -37,6 +39,23 @@ test("every line parses, stays on the Carillon's bells and has words for the sin
       if (line.w) assert.equal(syllables(line).length, notes.length, `${where}: one syllable (or _) per note`);
     }
   }
+});
+
+test("a printed sharp is only in Songbook songs that never ring in the tower", () => {
+  const sharp = HYMNS.filter((h) => languagesOf(h).some((l) => versesOf(h, l).flat().some((x) => parseLine(x.n).some((n) => n.sharp))));
+  assert.deepEqual(sharp.map((h) => h.id), ["truly-proper"]);
+  for (const h of sharp) assert.ok(h.songbook && !h.seasons, h.id);
+});
+
+test("the Marian hymns he asked for (Dec 29, 2026): Salve Regina in Latin first, then English; It Is Truly Proper in both", () => {
+  const salve = hymnById("salve-regina"), proper = hymnById("truly-proper");
+  assert.deepEqual(languagesOf(salve), ["la", "en"]);
+  assert.equal(versesOf(salve, "la")[0].map((l) => wordsOf(l).map((w) => w.text).join(" ")).join(" "),
+    "Salve Regina, Mater misericordiae: Vita, dulcedo, et spes nostra, salve. Ad te clamamus, exsules, filii Hevae. Ad te suspiramus, gementes et flentes in hac lacrimarum valle. Eia ergo, Advocata nostra, illos tuos misericordes oculos ad nos converte. Et Jesum, benedictum fructum ventris tui, nobis post hoc exsilium ostende. O clemens, O pia, O dulcis Virgo Maria.");
+  assert.equal(versesOf(salve, "en")[0].map((l) => l.t).join(" "),
+    "Hail, holy Queen, Mother of mercy; our life, our sweetness, and our hope. To thee do we cry, poor banished children of Eve; to thee do we send up our sighs, mourning and weeping in this valley of tears. Turn, then, most gracious Advocate, thine eyes of mercy towards us; and after this our exile, show unto us the blessed fruit of thy womb, Jesus; O clement, O pious, O sweet Virgin Mary.");
+  assert.equal(versesOf(proper, "en")[0].map((l) => wordsOf(l).map((w) => w.text).join(" ")).join(" "),
+    "Meet is it in very truth to bless thee, O Birth-giver of God, ever-blessed and all-undefiled One, and the Mother of our God. More honourable than the Cherubim, and beyond compare more glorious than the Seraphim, thou who without corruption barest God the Word, true Birth-giver of God, we magnify thee.");
 });
 
 test("the Westminster changes are four notes each, on the clock's bells", () => {

@@ -82,3 +82,10 @@ export const findLessons = (tv, text, most = 30) => search({ ...tv, albums: [], 
 export const IDEAS = ["Jesus", "Virgin Mary", "Christmas", "Angels", "Mass", "Prayer", "Easter"];
 /** The letters on the screen, six to a line. */
 export const KEYS = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ", "Space", "⌫"];
+
+/** The film of a lesson, or null: the one of the lesson file it has now, else the last one made of it. A lesson sent again keeps playing smoothly on
+ *  the TV, as it was, until it is filmed again (his note, Dec 29, 2026: "all the videos are 3d except…"). films: media/tv/index.json. */
+export function filmOf(l, films) {
+  const now = String(l.lesson3d).split("/").pop().replace(/\.json$/, "");
+  return films?.films?.includes(now) ? now : films?.of?.[l.id] ?? null;
+}

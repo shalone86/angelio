@@ -6,7 +6,7 @@
 import { writeFileSync } from "node:fs";
 import { HYMNS, versesOf, wordsOf } from "../apps/belltower/public/js/hymns.js";
 import { buildTrack } from "../apps/belltower/public/js/songbook.js";
-import { semis } from "../apps/belltower/public/js/notes.js";
+import { semisOfNote } from "../apps/belltower/public/js/notes.js";
 
 /** Beats of count-in before the first note. tools/sung-add.mjs reads this for the recording's lead. */
 export const COUNT_IN = 4;
@@ -42,7 +42,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   };
   for (let b = 0; b < COUNT_IN; b++) tick(b * beat, 0.5, b === 0 ? 2000 : 1500);
   if (click) for (let t = lead; t < lead + track.totalSec; t += beat) tick(t, 0.1);
-  for (const e of track.events) if (e.d != null) tone(lead + e.t0, (e.t1 - e.t0) * 0.95, tonic + semis(e.d), 0.22);
+  for (const e of track.events) if (e.d != null) tone(lead + e.t0, (e.t1 - e.t0) * 0.95, tonic + semisOfNote(e), 0.22);
 
   const buf = Buffer.alloc(44 + pcm.length * 2);
   buf.write("RIFF", 0); buf.writeUInt32LE(36 + pcm.length * 2, 4); buf.write("WAVEfmt ", 8);

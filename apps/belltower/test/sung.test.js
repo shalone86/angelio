@@ -17,6 +17,7 @@ test("the real voice comes first when a hymn has one, and only in the language i
   assert.deepEqual(voicesFor({ id: "holy" }, "en", all), ["sung", "bells", "choir"]);
   assert.deepEqual(voicesFor({ id: "holy" }, "cu", all), ["bells", "choir"]);
   assert.deepEqual(voicesFor({ id: "other", eastern: true }, "en", all), ["choir", "bells"]);
+  assert.deepEqual(voicesFor({ id: "other", chant: true }, "la", all), ["choir", "bells"], "a Latin chant");
   assert.equal(sungFor("nope", "en", all), null);
   for (const v of ["sung", "choir", "bells"]) assert.ok(VOICE_LABELS[v]);
 });
