@@ -79,8 +79,8 @@ stage:
         baby:   { body: child, figure: baby-lying-idle, mark: baby, size: 0.55, glow: "#ffe7a8", look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e8b890" } }
       props:
         manger: { kit: manger, mark: manger, baby: false }
-        ox:     { kit: ox, mark: ox }
-        donkey: { kit: donkey, mark: donkey }
+        ox:     { kit: ox, size: 1.18, calm: true, mark: ox-big }   # the big calm ox, as in Who Is the Virgin Mary (his note, Dec 28)
+        donkey: { kit: donkey, size: 0.042, mark: donkey-big }
         star:   { kit: bethlehem-star, mark: star }
     easter:
       set: easter-morning
