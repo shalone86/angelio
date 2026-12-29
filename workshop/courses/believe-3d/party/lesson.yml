@@ -12,7 +12,7 @@ kits: [believe, places-bible, places-world, christmas, after-christmas, east, la
 kicker: What We Believe
 voice:
   speaker: "qwen:own-f"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
-  cast: { happy: { speaker: "qwen:own-h" } }   # his excited voice
+  cast: { happy: { speaker: "qwen:own-h", host: true } }   # his excited voice
 # "Praise to the Lord, the Almighty", five times: everybody, then the music box leads the children's line, then the whole band, then a salsa for Dad and Mama, then quietly without the drums.
 # The welcome is spoken over the end of the quiet part, so the party starts on the first beat of the song.
 music:

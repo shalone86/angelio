@@ -113,6 +113,7 @@ export function speaksOf(sec, words, cast = {}) {
     let end = i; while (end < W.length - 1 && !/[.!?]["'”’)]*$/.test(words[end][2])) end++;
     for (let j = i; j <= end; j++) {
       const hit = keys.find(([k]) => k.every((x, n) => (n < k.length - 1 ? W[j + n] === x : W[j + n]?.startsWith(x))));
+      if (hit && cast?.[hit[1]]?.host) break;   // the host himself in his excited voice (`cast: { happy: { speaker, host: true } }`): no bubble, his own mouth
       if (hit) { out.push([words[j][0], words[end][1], hit[1], cast?.[hit[1]]?.on_stage ?? hit[1]]); break; }
     }
     i = end + 1;
