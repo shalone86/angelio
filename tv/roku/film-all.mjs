@@ -5,6 +5,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawn } from "node:child_process";
 import { check } from "./check.mjs";
+/** Lessons with a dark moment that is meant, each looked at: Who Is God? is dark at "Before anything else existed", until the light comes. */
+const DARK = ["who-is-god"];
 const HERE = import.meta.dirname, CLIPS = path.join(HERE, "clips/tv"), SITE = "https://angelio.org/watch/", flag = (n, d) => { const a = process.argv.find((x) => x === `--${n}` || x.startsWith(`--${n}=`)); return a ? a.split("=")[1] ?? true : d; };
 const get = async (u) => { const r = await fetch(`${SITE}${u}?at=${Date.now()}`); if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); }, ids = (n) => (flag(n) ? String(flag(n)).split(",") : null);
 const [lib, online] = await Promise.all([get("data/library.json"), get("media/tv/index.json")]), only = ids("only"), skip = ids("skip") ?? [], name = (l) => path.basename(l.lesson3d, ".json"), here = (l) => fs.existsSync(path.join(CLIPS, name(l), "film.json"));
@@ -16,7 +18,7 @@ const run = (...a) => new Promise((ok, no) => { const p = spawn(process.execPath
 let up = Promise.resolve(), done = 0; const failed = [], jobs = [...todo];
 await Promise.all(Array.from({ length: +flag("at-once", 3) }, async () => { for (let l; (l = jobs.shift());) try {
   if (!here(l)) await run(path.join(HERE, "film.mjs"), l.id, "--pages=2");
-  const bad = await check(name(l)); if (bad.length) throw new Error(bad.join("; "));             // not put online: look at it first
+  const bad = (await check(name(l))).filter((b) => !(DARK.includes(l.id) && b.startsWith("black "))); if (bad.length) throw new Error(bad.join("; "));             // not put online: look at it first
   if (!flag("keep-here")) await (up = up.catch(() => {}).then(() => run(path.join(HERE, "upload.mjs"), name(l))));   // one after another: each one writes the list
   for (const f of fs.readdirSync(path.join(CLIPS, name(l)))) if (/^(clip|still)-\d+\.(mp4|jpg)$/.test(f)) fs.rmSync(path.join(CLIPS, name(l), f));   // joined into film.mp4: not needed twice
   console.log(`${++done}/${todo.length} ${l.id} (${min()})`);
