@@ -93,11 +93,11 @@ stage:
     heaven:
       set: martyrs-heaven
       cast:
-        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
-        maloyan-h: { body: man-beard, figure: saint-maloyan-idle, mark: martyr, halo: add, look: { hair: "#2a1c14", eyes: "#2a1a10", skin: "#d8a878" } }
-        angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
-        angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
-        mary-h: { body: woman, figure: mary-idle, mark: h3, pose: pray-standing, halo: add, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#d8a878" } }
+        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus-by, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        maloyan-h: { body: man-beard, figure: saint-maloyan-idle, mark: martyr-by, halo: add, look: { hair: "#2a1c14", eyes: "#2a1a10", skin: "#d8a878" } }
+        angel-h1: { body: man, figure: angel-halo-pray, mark: angel-l, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-h2: { body: man, figure: angel-halo-pray, mark: angel-r, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
+        mary-h: { body: woman, figure: mary-idle, recolor: { "#2a4f8f": "#4a8bdb", "#203d70": "#4a8bdb", "#7b2333": "#a8324c" }, mark: mary-by, pose: pray-standing, halo: add, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#d8a878" } }
     today:
       set: armenian-today
       cast:
@@ -257,7 +257,7 @@ sections:
     say: >-
       Now Ignatius is with Jesus in heaven, with all the people he took care of. He is a martyr. That means, he died because he would not stop loving Jesus. And in the year 2025, Pope Leo the Fourteenth named him a saint!
     cues:
-      - { at: 0, go: heaven, camera: wide, maloyan-h: pray-standing }
+      - { at: 0, go: heaven, camera: beside, maloyan-h: pray-standing }
 
   - id: hill-q
     say: "Where was Ignatius born? In a city on a hill, on a pirate ship, or in a submarine?"

@@ -116,6 +116,8 @@
     stones(SR) { const a = make(SR, 3.4), r = dice(127); for (const t of [0.12, 0.92, 1.68, 2.5]) { hiss(a, SR, t - 0.12, 0.13, 480 + r() * 200, 1, 0.5, hill, r); const f = 150 + r() * 40;
       tone(a, SR, t, f, 1.5, 0.3, { f2: f * 0.55 }); tone(a, SR, t, f * 2.3, 0.5, 0.09, { f2: f * 2 }); tone(a, SR, t, 640 + r() * 160, 0.22, 0.05); hiss(a, SR, t, 0.07, 700, 0.9, 1, fall(6), r); tone(a, SR, t + 0.07, f * 0.9, 0.5, 0.16, { f2: f * 0.55 }); } return finish(room(heavy(a, SR, 4.3), SR, 0.3), SR, 0.5); },
     // down the snow on skis
+    // skis on snow: it starts at once (his note, Dec 28, 2026), glides, and ends as she stops
+    ski(SR) { const a = make(SR, 3), r = dice(137), up = (u) => Math.min(1, u * 14) * Math.min(1, (1 - u) * 3.5); hiss(a, SR, 0, 2.9, (u) => 1500 + 900 * hill(u), 0.9, 0.7, (u) => up(u) * (0.75 + 0.25 * Math.sin(u * 34)), r); hiss(a, SR, 0, 2.9, () => 420, 0.8, 0.45, up, r); return finish(a, SR, 0.28); },
     whoosh(SR) { const a = make(SR, 2), r = dice(131); hiss(a, SR, 0, 1.9, (u) => 600 + 2300 * hill(u ** 0.8), 1.1, 0.8, (u) => hill(u) ** 1.6, r); return finish(a, SR, 0.28); },
   };
   const made = {};
