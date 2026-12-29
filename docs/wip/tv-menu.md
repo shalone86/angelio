@@ -15,7 +15,7 @@ their films no longer fitted. His word: "we can move forward with making videos 
 **Now (`claude/tv-films`, Dec 29):** (1) a lesson sent again keeps its last film until it is filmed again; (2) one command films everything new or
 changed, looks it over and puts it online; (3) "Which way game is slow": each new place takes about half as long to build (see below).
 **All 128 films are online** (Dec 29, 15 GB; all checked). (1) and (3) are **live since Dec 29 (his yes, v254)**, checked on the live site.
-**Found, not fixed:** in Which Way, OK with nothing picked lands on ← (first in the list, `js/which-way/main.js`, the keydown handler), even with ➜ showing; a second OK leaves the game. It should land on an answer or ➜, never ←. **Next step:** that with his yes. A lesson new or changed later (`node tv/roku/film-all.mjs` does whatever is left).
+**OK in Which Way (v261, his yes):** with nothing picked it lands on an answer or ➜, never ← (it used to: two early presses closed the game). Up, or Back, still leaves. **Later:** a lesson new or changed later (`node tv/roku/film-all.mjs` does whatever is left).
 
 | Measured on a processor slowed 6 times | The site in the app | This menu |
 |---|---|---|
