@@ -22,7 +22,7 @@ export function join(dir) {
     fs.writeFileSync(at("list.txt"), list.join("\n")); fs.writeFileSync(at("sound.pcm"), Buffer.concat(sound));
     ff("-f", "concat", "-safe", "0", "-i", at("list.txt"), "-f", "s16le", "-ar", String(RATE), "-ac", "2", "-i", at("sound.pcm"), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", path.join(dir, "film.mp4"));
     const made = Number(probe(path.join(dir, "film.mp4")).nb_read_packets); if (made !== frames) throw new Error(`film.mp4 has ${made} pictures, not ${frames}`);
-    fs.writeFileSync(path.join(dir, "film.json"), JSON.stringify({ v: 2, title: l.title, kicker: l.kicker, video: "film.mp4", seconds: frames / FPS, still: STILL / FPS, quiz: l.quiz, clips, asks: l.asks }));
+    fs.writeFileSync(path.join(dir, "film.json"), JSON.stringify({ v: 2, id: l.id ?? undefined, title: l.title, kicker: l.kicker, video: "film.mp4", seconds: frames / FPS, still: STILL / FPS, quiz: l.quiz, clips, asks: l.asks }));
     return { frames, mb: fs.statSync(path.join(dir, "film.mp4")).size / 1e6 };
   } finally { fs.rmSync(work, { recursive: true, force: true }); }
 }

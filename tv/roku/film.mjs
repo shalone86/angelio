@@ -17,7 +17,7 @@ const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT || "p
 const flags = Object.fromEntries(process.argv.slice(2).filter((a) => a.startsWith("--")).map((a) => a.slice(2).split("=")));
 const [arg, outArg] = process.argv.slice(2).filter((a) => !a.startsWith("--"));
 const FPS = 30, W = 1920, H = 1080, LIVE = "https://angelio.org/watch/", WATCH = path.resolve(import.meta.dirname, "../../apps/watch/public");
-let html = "", page = "/", dir, out;
+let html = "", page = "/", dir, out, id = null;
 if (arg.includes("/")) {                                             // the workshop's own page, as the studio's "Save the click-along page"
   dir = lessonDir(arg); out = path.resolve(outArg || path.join(import.meta.dirname, "clips", path.relative(path.join(ROOT, "courses"), dir)));
   const three = makeThree({ lessonPath: () => dir, distDir: () => path.join(out, ".work"), httpError: (_, m) => new Error(m),
@@ -25,7 +25,7 @@ if (arg.includes("/")) {                                             // the work
   await three.get({}, { writeHead() {}, end(h) { html = h; } }, new URL(`http://x/three?download=1&id=${encodeURIComponent(path.relative(path.join(ROOT, "courses"), dir))}`));
 } else {                                                              // the lesson page of this repo, with the lesson file that is live. A new lesson file gets a new name, so its clips do too
   const l = (await (await fetch(`${LIVE}data/library.json`)).json()).lessons.find((x) => x.id === arg); if (!l?.lesson3d) throw new Error(`${arg} isn't an interactive lesson on Watch & Sing`);
-  out = path.resolve(outArg || path.join(import.meta.dirname, "clips/tv", path.basename(l.lesson3d, ".json"))); page = `/lesson3d.html?src=${encodeURIComponent(l.lesson3d)}`;
+  id = l.id; out = path.resolve(outArg || path.join(import.meta.dirname, "clips/tv", path.basename(l.lesson3d, ".json"))); page = `/lesson3d.html?src=${encodeURIComponent(l.lesson3d)}`;
 }
 fs.mkdirSync(out, { recursive: true });
 /** A file of the lesson page: the repo's own, or what is only on the site (the lesson, its voice). */
@@ -161,7 +161,7 @@ try {
   };
   const pages = Math.min(+(flags.pages || 3), jobs.length);
   await Promise.all(Array.from({ length: pages }, async (_, i) => work(i ? await open() : first)));
-  fs.writeFileSync(path.join(out, "lesson.json"), JSON.stringify({ v: 1, title: plan.title, kicker: plan.kicker, quiz: plan.quiz, clips: plan.clips.map((c, i) => ({ video: `clip-${i}.mp4`, still: `still-${i}.jpg`, seconds: c.seconds })), asks: plan.asks }, null, 1));
+  fs.writeFileSync(path.join(out, "lesson.json"), JSON.stringify({ v: 1, id, title: plan.title, kicker: plan.kicker, quiz: plan.quiz, clips: plan.clips.map((c, i) => ({ video: `clip-${i}.mp4`, still: `still-${i}.jpg`, seconds: c.seconds })), asks: plan.asks }, null, 1));
   if (!flags.only) { const f = join(out); console.log(`one video: ${f.mb.toFixed(1)} MB`); }
 } catch (e) { failed = true; console.error(e.message); }
 await b.close(); server.close(); if (!process.env.KEEP_SOUND) fs.rmSync(wav, { force: true }); fs.rmSync(path.join(out, ".work"), { recursive: true, force: true });

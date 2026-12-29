@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { SERIES, KEYS, IDEAS, tvLibrary, courseRows, partyAt, seasonNow, lessonAfter, topCards, popsUp, findLessons, seriesOf } from "../public/js/tv/menu.js";
+import { SERIES, KEYS, IDEAS, tvLibrary, courseRows, partyAt, seasonNow, lessonAfter, topCards, popsUp, findLessons, seriesOf, filmOf } from "../public/js/tv/menu.js";
 import { PARTIES } from "../public/js/party.js";
 
 const lib = JSON.parse(fs.readFileSync(new URL("../public/data/library.json", import.meta.url)));
@@ -51,4 +51,11 @@ test("the search finds lessons only, and every idea finds some", () => {
   assert.equal(findLessons(tv, "virgin mary")[0].id, "who-is-mary"); assert.deepEqual(findLessons(tv, "zzz"), []); assert.deepEqual(findLessons(tv, " "), []);
   for (const w of IDEAS) assert.ok(findLessons(tv, w).length, w);
   assert.equal(KEYS.length, 28);
+});
+
+test("a lesson sent again keeps its last film until it is filmed again", () => {
+  const l = { id: "a", lesson3d: "media/studio/2026/12/click-along-new.json" };
+  assert.equal(filmOf(l, { films: ["click-along-new", "click-along-old"], of: { a: "click-along-old" } }), "click-along-new");
+  assert.equal(filmOf(l, { films: ["click-along-old"], of: { a: "click-along-old" } }), "click-along-old");
+  assert.equal(filmOf(l, { films: ["click-along-old"] }), null); assert.equal(filmOf(l, {}), null);
 });

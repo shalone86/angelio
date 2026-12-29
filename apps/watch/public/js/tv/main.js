@@ -6,7 +6,7 @@ import { speak, stop } from "../kit/tts.js";
 import { esc } from "../kit/ui.js";
 import { quietWhenHidden, remoteButton } from "../kit/gamepad.js";
 import { sawIt } from "../party.js";
-import { SERIES, tvLibrary, courseRows, partyAt, seasonNow, lessonAfter, topCards, popsUp, findLessons, IDEAS, KEYS } from "./menu.js";
+import { SERIES, tvLibrary, courseRows, partyAt, seasonNow, lessonAfter, topCards, popsUp, findLessons, filmOf, IDEAS, KEYS } from "./menu.js";
 import { playClips } from "./clips.js";
 
 const $ = (id) => document.getElementById(id), saved = (k) => { try { return localStorage.getItem(k) ?? ""; } catch { return ""; } }, save = (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } };
@@ -16,7 +16,7 @@ const params = new URLSearchParams(location.search), day = /^\d{4}-\d\d-\d\d$/.t
 const at = (name = "") => history.replaceState(null, "", `${new URL("./", document.baseURI).pathname}?tv=1${params.get("date") ? `&date=${day}` : ""}${name ? `#/${name}` : ""}`);
 const watched = (id) => !!S.settings().watched?.[id];
 
-let tv, season, rows = [], bar = [], r = 1, cols = [], view = "home", list = [], pick = 0, across = 1, typed = "", onPick = null, quiet = 0, close = null, player = null, filmed = new Set();
+let tv, season, rows = [], bar = [], r = 1, cols = [], view = "home", list = [], pick = 0, across = 1, typed = "", onPick = null, quiet = 0, close = null, player = null, filmed = {};
 let justWatch = saved("tv:watch") === "1"; const setWatch = (on) => { justWatch = on; save("tv:watch", on ? "1" : "0"); };
 
 // ───────── the home rows ─────────
@@ -151,20 +151,18 @@ function openParty(p) {
   close.wait((w, d) => { if (!w.LessonPlayer) return false; startIt(d); return true; });
   close.heard = (e) => { if (e.source === frame.contentWindow && e.origin === location.origin && e.data?.three === "back") close?.(); }; addEventListener("message", close.heard);
 }
-/** The lesson as one filmed video, for TVs that can't draw the 3D fast enough (tv/roku/film.mjs). They are kept by the lesson file's own name, so a
- *  lesson sent again from the workshop plays in 3D until it is filmed again. */
-const clipsOf = (l) => String(l.lesson3d).split("/").pop().replace(/\.json$/, "");
-function openClips(l) {
+/** The lesson as one filmed video, for TVs that can't draw the 3D fast enough (tv/roku/film.mjs). */
+function openClips(l, film) {
   stop(); clearTimeout(quiet); const from = view; view = "clips"; list = []; at("play"); $("stage").hidden = false; $("home").hidden = true; $("search").hidden = true;
   close = () => { player?.stop(); player = null; $("stage").innerHTML = ""; $("stage").hidden = true; close = null; view = from; if (from === "search") { $("search").hidden = false; at("search"); find(); toHits(); } else { $("home").hidden = false; drawHome(); } };
-  player = playClips($("stage"), `media/tv/${clipsOf(l)}/`, { poster: l.poster, watch: justWatch, onWatch: setWatch, onLeave: () => close?.(), onEnd: (d) => {
+  player = playClips($("stage"), `media/tv/${film}/`, { poster: l.poster, watch: justWatch, onWatch: setWatch, onLeave: () => close?.(), onEnd: (d) => {
     if (sawIt(d.seen)) S.setSetting("watched", { ...S.settings().watched, [l.id]: Date.now() });
     ended(l, d, () => { $("stage").querySelector(".end")?.remove(); view = "clips"; d.quiz(); });
   } });
 }
 function openLesson(l) {
   save("tv:last", l.id); if (close) close();
-  if (filmed.has(clipsOf(l))) return openClips(l);
+  const film = filmOf(l, filmed); if (film) return openClips(l, film);
   const frame = openStage(`lesson3d.html?src=${encodeURIComponent(l.lesson3d)}`, l.title); at("play");
   close.wait((w, d) => { if (!w.LessonPlayer) return false; startIt(d); return true; });
   close.heard = (e) => {
@@ -217,11 +215,11 @@ function open(t) {
 }
 async function start() {
   let kept = null; try { kept = JSON.parse(saved("tv:list")); } catch { /* none yet */ }
-  if (kept?.lessons?.length && !tv) { filmed = new Set(kept.films); open(kept); }
+  if (kept?.lessons?.length && !tv) { filmed = kept.filmed ?? { films: kept.films }; open(kept); }
   try {                                                                // (?at=: files in media/ are kept for a year, and this list changes)
     const [lib, clips] = await Promise.all([get("data/library.json"), get(`media/tv/index.json?at=${Math.floor(Date.now() / 6e5)}`).catch(() => null)]);
     const fresh = slim(tvLibrary(lib)); if (!fresh.lessons.length) throw new Error("none");
-    if (clips) filmed = new Set(clips.films); const text = JSON.stringify({ ...fresh, films: [...filmed] });
+    if (clips) filmed = { films: clips.films ?? [], of: clips.of ?? {} }; const text = JSON.stringify({ ...fresh, filmed });
     if (text !== saved("tv:list")) { save("tv:list", text); if (!tv) open(fresh); else { tv = fresh; season = seasonNow(tv, day, Math.floor(Date.now() / 864e5)); if (view === "home") drawHome(); } }   // (what is open is never pulled away)
     else if (!tv) open(fresh);
   } catch { if (tv) return; $("note").textContent = "The lessons couldn't load. Trying again…"; $("note").hidden = false; setTimeout(start, 4000); }
