@@ -36,6 +36,13 @@
     .words p { margin: 0; padding: 5px 10px; border-radius: 8px; font: 600 20px/1.35 var(--sans); }
     .words p.now { background: var(--ink); color: var(--bg); }
     .words p.done { color: var(--muted); }
+    .words small { display: block; font: 600 15px/1.35 var(--sans); color: var(--muted); }
+    .words p.now small { color: inherit; }
+    .words.nosay small { display: none; }
+    .sounds { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px 12px; font: 600 15px/1.35 var(--sans); margin: 8px 0; }
+    .sounds span { color: var(--rec); }
+    .sounds i { font: 500 13px var(--sans); color: var(--muted); }
+    #say summary { min-height: 44px; display: flex; align-items: center; font: 700 15px var(--sans); cursor: pointer; }
     .status { font: 600 14px var(--sans); color: var(--muted); min-height: 20px; }
     .status.bad { color: var(--rec); }
     .meter { height: 10px; border-radius: 99px; background: var(--rule); overflow: hidden; }
@@ -73,6 +80,12 @@
           <span class="count" id="count" aria-live="polite"></span>
         </div>
         <div class="meter" id="meterBox" hidden><i id="meter"></i></div>
+        <details id="say" hidden>
+          <summary>🗣️ How to say the Slavonic ▾</summary>
+          <label class="pillb"><input type="checkbox" id="optSay" checked> Sound out every line</label>
+          <div class="sounds" id="sounds"></div>
+          <p class="note">CAPITALS: the strong syllable. If your parish says a word another way, sing it that way.</p>
+        </details>
         <div class="words" id="words"></div>
 
         <div class="card" id="review" hidden>

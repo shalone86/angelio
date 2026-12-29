@@ -162,6 +162,9 @@ One button in the sing-along steps through them and remembers the last:
   one with a wrong word waits for him. Goofy vowels are fine; a word that sounds like another word is not. The Our Father stays up while a better one is tried.
 - **Order:** the carols, then emmanuel, old, queen, ghost, forty, expected, stars, sacred, stabat, king, worship, sabaoth, praise, name, blessed (names in
   `verses.py`; about 3 hours of singing), then the chants whose words aren't split by syllable (christ-risen-1906, trisagion, lord-have-mercy).
+- **Slavonic cheat sheet (his ask, Dec 29):** the Studio's Hymns page sounds out every Slavonic line under it, strong syllable in capitals, with a sound key
+  (`hub/public/studio/hymns/slavonic.js`). Sounds and most accents: the Byzantine Catholic Hymnal (Metropolitan Cantor Institute, 2007) and its Rusyn alphabet
+  sheet. Accents not marked there are in `ALSO`, from the usual Church Slavonic: he should check those. Left hooks off as printed: Prijsol, Cest, lud.
 - **His voice stays out of the repo** and off outside services unless he says so.
 
 ## Stand-in until he records: the tune on "la" or "doo" (his idea, Dec 21): no
