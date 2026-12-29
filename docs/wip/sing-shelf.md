@@ -128,7 +128,7 @@ One button in the sing-along steps through them and remembers the last:
 
 ## His own voice, cloned (his ask, Dec 27, 2026)
 
-**Status:** all nine hymns are finished, every verse, timed to the Songbook (`verses.py`), and he said put them live (Dec 29). He was sent nine WAVs, each with 4 beats of quiet first. **Next step:** he brings them in on angelio.org/studio/hymns/ (needs his key; tested on a local copy, all nine save and the Songbook opens on 🎤 Voice); his voice doesn't go through the repo, which is public. Then check https://angelio.org/api/hymns/sung lists nine. Weak spot: "Hallowed" sounds like "hello it" to speech-to-text after six tries.
+**Status:** all nine hymns are LIVE in the Songbook as 🎤 Voice, every verse (Dec 29, his yes). Checked on angelio.org: all nine list, download and play. Uploaded at his ask straight to R2 with the environment's `CLOUDFLARE_API_TOKEN` (no Studio key needed): run each `verses.py` file through the Studio page's own cut (lead 0.6), PUT to `content/hymns/audio/<id>-en.wav`, then add it to `content/hymns/sung.json` (last; keep what is in it). His voice doesn't go through the repo, which is public. **Next step:** Mom's samples. Weak spot: "Hallowed" in the Our Father sounds like "hello it" to speech-to-text after six tries.
 **Mom's voice (his ask, Dec 29):** recorder page claude.ai/artifact/45cjdRFcTTnkwEiPb45Eby (slug 18f069dc-0b6f-418f-b1a2-3b942e3076d0, code in `sing-tryout/clone/recorder-mom/`), private to him, so she sings on his phone. Collect like his: `takes/<m-mountain|m-sounds|m-grace|m-silent>/parts`. Nothing recorded yet.
 
 - **Tool:** SoulX-Singer (github.com/Soul-AILab/SoulX-Singer, Apache 2.0): notes + words + a few seconds of a voice; it makes its own English, so no
