@@ -134,6 +134,9 @@ One button in the sing-along steps through them and remembers the last:
 - **Measured:** notes within a half step 47 of 48 (A, whole words) and 46 of 48 (B, split by syllable). Speech-to-text heard every word but one in each:
   A "persons" as "burns"; B "and mighty" as "Almighty".
 - **Scripts:** `sing-tryout/clone/` (`make.py` notes and sample, `run.py` sings, `chk.py` checks). Paths inside are that session's.
+- **Recorder page (his ask, Dec 29):** claude.ai/artifact/EkRvpNGRJ4Esg4FxjQCYKS, private to him; code in `sing-tryout/clone/recorder/`. Four songs
+  to sing and tick off (two needed, two extra), from his phone's browser or a Voice Memo. To collect: `db_list` on `takes`, then on
+  `takes/<song>/parts` with `as_file`, then `clone/unpack.py <file> out.wav` (44.1 kHz).
 - **His voice stays out of the repo** and off outside services unless he says so.
 
 ## Stand-in until he records: the tune on "la" or "doo" (his idea, Dec 21): no
