@@ -31,6 +31,7 @@ thumb:
     - { figure: child-girl-idle, size: 1.25, pos: [1.38, 0, 0.1], face: -0.35, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#7a4a2c", dress: "#e0a83a", shoes: "#5a3b26" } }
 stage:
   set: seton-parlor
+  mouths: true               # small block mouths (his yes, Dec 28)
   cast:
     seton-v: { body: woman, figure: woman-idle, mark: liz, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a", dress: "#7a4a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
     seton-p: { body: woman, figure: woman-idle, mark: piano, hidden: true, instant: true, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a", dress: "#7a4a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }

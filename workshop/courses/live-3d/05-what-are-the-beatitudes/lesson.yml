@@ -29,6 +29,7 @@ thumb:
     - { figure: manna-girl-idle, size: 1.0, pos: [1.25, 0, 0.3], face: -0.25, look: { hair: "#141014", eyes: "#2a1a10", skin: "#d8b080" } }
 stage:
   set: cloister-class
+  mouths: true               # small block mouths (his yes, Dec 28)
   cast:
     monk: { body: man, figure: monk-brown-idle, mark: host, poses: { sheet: monk-poses }, recolor: { "#ff9966": "#4a3122", "#ff9999": "#8f6a3a", "#d8c7a0": "#8f6a3a" }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
     # the class is a mix of children (his note, Dec 21)
@@ -167,7 +168,7 @@ sections:
     cues:
       - { at: 0, monk: hands-back }
       - { at: Look, go: yard, camera: talk, monk: stand, mia: arms-crossed }
-      - { at: He brings, mia: { pose: hold-wide }, holds: { truck: mia } }
+      - { at: He brings, mia: { mouth: straight, pose: hold-wide }, holds: { truck: mia } }
       - { at: And Mia says, sam: { pose: stand, eyes: normal } }
       - { at: And if someone, go: home, camera: wide, monk: hands-back, kid: stand }
 

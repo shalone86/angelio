@@ -31,6 +31,7 @@ thumb:
     - { figure: jesus-risen-idle, size: 1.1, pos: [-1.35, 0, -0.1], face: 0.35, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
 stage:
   set: thomas-road
+  mouths: true               # small block mouths (his yes, Dec 28)
   cast:
     jesus: { body: man-beard, figure: jesus-idle, mark: r1, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
     thomas: { body: man, figure: man-idle, mark: r2, look: { hair: "#141014", eyes: "#2a1a10", skin: "#a8703e", shirt: "#6b3fa0", belt: "#4a3020", shoes: "#5a4030" } }

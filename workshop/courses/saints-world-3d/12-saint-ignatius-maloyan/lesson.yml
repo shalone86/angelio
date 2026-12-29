@@ -33,6 +33,7 @@ thumb:
     - { figure: child-girl-idle, size: 1.25, pos: [1.38, 0, 0.1], face: -0.35, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#c89060", dress: "#e0a83a", shoes: "#5a3b26" } }
 stage:
   set: mardin-terrace
+  mouths: true               # small block mouths (his yes, Dec 28)
   cast:
     maloyan-v: { body: child, figure: child-idle, mark: boy, recolor: { "#3399cc": "#d8a878" }, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#d8a878", shirt: "#3f7ab8", shoes: "#5a3b26" } }
     mom-v: { body: woman, figure: woman-veil-idle, mark: mom, recolor: { "#f4efe6": "#c8603a" }, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#d8a878", dress: "#3f7a6a", belt: "#3a2a20", shoes: "#3a2a20" } }
@@ -191,7 +192,7 @@ sections:
       - { at: 0, go: road, camera: wide, maloyan-r: { pose: hands-back, eyes: sad }, r-1: { pose: stand, eyes: sad }, r-2: { pose: stand, eyes: sad }, q-1: { pose: stand, eyes: sad }, q-2: { pose: stand, eyes: sad }, soldier-1: { pose: stand, eyes: angry }, soldier-2: { pose: stand, eyes: angry } }
       - { at: Ignatius stopped and, maloyan-r: { pose: pray-standing, eyes: normal }, r-1: pray-standing, r-2: pray-standing, q-1: pray-standing, q-2: pray-standing, q-3: pray-standing, q-4: pray-standing, q-5: pray-standing, q-6: pray-standing }
       - { at: He took a, camera: near, holds: { bread: maloyan-r }, maloyan-r: hold-out }
-      - { at: The priests gave, camera: wide, holds: { bread: none }, maloyan-r: hold-wide, r-1: hold-out, r-2: hold-out }
+      - { at: The priests gave, camera: wide, holds: { bread: none }, maloyan-r: { pose: hold-wide, mouth: straight }, r-1: hold-out, r-2: hold-out }
 
   - id: cloud-tap
     say: >-
@@ -214,7 +215,7 @@ sections:
     say: >-
       The cloud came down over all the people! One of the soldiers saw it. And he said,
     cues:
-      - { at: 0, camera: cloud, maloyan-r: hands-up, q-1: { pose: pray-standing, eyes: normal }, q-2: { pose: pray-standing, eyes: normal }, r-1: { pose: pray-standing, eyes: normal }, r-2: { pose: pray-standing, eyes: normal } }
+      - { at: 0, camera: cloud, maloyan-r: { pose: hands-up, mouth: auto }, q-1: { pose: pray-standing, eyes: normal }, q-2: { pose: pray-standing, eyes: normal }, r-1: { pose: pray-standing, eyes: normal }, r-2: { pose: pray-standing, eyes: normal } }
       - { at: One of the, soldier-1: { pose: stand, eyes: wide }, soldier-2: { pose: stand, eyes: wide } }
 
   - id: quote-1

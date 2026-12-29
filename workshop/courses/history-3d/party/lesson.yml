@@ -22,6 +22,7 @@ music:
 
 stage:
   set: harbor-party
+  mouths: smile              # small block mouths (his yes, Dec 28)
   # `party:` is [beat, what, …] in beats of the song: 64 to the round, 192 in all, four to the bar (the words are in kits/party-pray.js and kits/party.js).
   # `stars: 2` or `stars: 3`: who comes only when the child has that many stars on every lesson. No saints here: these are the people round them.
   cast:

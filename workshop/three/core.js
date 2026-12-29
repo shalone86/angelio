@@ -756,8 +756,9 @@
     return f < 0.22 ? 1 : f < 0.62 ? 2 : f < 0.88 ? 1 : 0;
   }
   /** Which mouth he has: the cue's or his cast entry's `mouth:`, else what his eyes, his health and his pose say. Most people: a straight face or a smile. */
-  function mouthOf(a, s, sings) {
+  function mouthOf(a, s, sings, all) {
     if (s.mouth) return s.mouth;
+    if (all === "smile") return "smile";   // `mouths: smile`: a party, everybody is happy
     if (s.sick && s.sick[1] > 0.3) return "worried";
     if (s.eyes === "angry" || s.eyes === "sad") return s.eyes;
     if (s.eyes === "wide") return s.pose === "hands-up" ? "excited" : "surprised";
@@ -1153,7 +1154,7 @@
         if (a.eyes) a.eyes(s.eyes, idle);
         if (a.redden) a.redden(s.red);
         const ill = s.sick && a.sick ? a.sick(s.sick[1], s.sick[0], idle) : null;   // his face shows that he is sick; a shiver moves all of him a little
-        if (lesson.stage.mouths && a.mouth && a.group.visible) { const sings = choir ? choir.includes(name) : singing && !s.walk && s.pose !== "hands-back"; a.mouth(mouthOf(a, s, sings), name === talker ? talk : sings ? 1 + (Math.sin(idle * 5 + id) > 0) : 0); }
+        if (lesson.stage.mouths && a.mouth && a.group.visible) { const sings = choir ? choir.includes(name) : singing && !s.walk && s.pose !== "hands-back"; a.mouth(mouthOf(a, s, sings, lesson.stage.mouths), name === talker ? talk : sings ? 1 + (Math.sin(idle * 5 + id) > 0) : 0); }
         if (ill?.shiver) a.group.position.x += ill.shiver;
         if (a.blink) { const every = 3.2 + (a.group.id % 7) * 0.3, p = (idle + a.group.id * 1.37) % every; a.blink(still || s.eyes === "closed" ? 0 : Math.max(ill?.lids ?? 0, p < 0.09 ? p / 0.09 : p < 0.2 ? 1 : p < 0.3 ? 1 - (p - 0.2) / 0.1 : 0)); }
         if (s.healAt != null || a.healing) (a.healing ??= healing(THREE, a, glow)).tick(s.healAt == null ? -1 : t - s.healAt);

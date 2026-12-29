@@ -33,6 +33,7 @@ thumb:
     - { figure: child-idle, size: 1.25, pos: [1.38, 0, 0.1], face: -0.35, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#b87a4c", shirt: "#3f8ac0", shoes: "#5a3b26" } }
 stage:
   set: kerala-home
+  mouths: true               # small block mouths (his yes, Dec 28)
   cast:
     anna-v: { body: child-girl, figure: child-girl-idle, mark: girl, recolor: { "#3399cc": "#a86a40" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#a86a40", dress: "#e8a03a", shoes: "#5a3b26" } }
     gran-v: { body: woman, figure: woman-veil-idle, mark: gran, recolor: { "#f4efe6": "#fbf6ea" }, look: { hair: "#d8d4cc", eyes: "#2a1a10", skin: "#a86a40", dress: "#f4ecdc", belt: "#3a2a20", shoes: "#3a2a20" } }
@@ -98,14 +99,14 @@ sections:
     cues:
       - { at: 0, camera: wide, card: none, anna-v: stand, gran-v: hands-back, dad-v: hands-back, bro-v: stand }
       - { at: Her family called, camera: near, anna-v: wave }
-      - { at: Her mother died, anna-v: { pose: stand, eyes: sad }, gran-v: hold-wide }
+      - { at: Her mother died, anna-v: { pose: stand, eyes: sad }, gran-v: { pose: hold-wide, mouth: sad } }
       - { at: So she lived, camera: wide, anna-v: { pose: stand, eyes: normal } }
 
   - id: explain-1
     say: >-
       Her grandmother loved God very much, and she taught Anna how to pray. And when Anna was only five years old, she led the evening prayer for the whole family! It is almost time to pray.
     cues:
-      - { at: 0, camera: near, gran-v: hold-wide }
+      - { at: 0, camera: near, gran-v: { pose: hold-wide, mouth: auto } }
       - { at: And when Anna, camera: wide, anna-v: hold-wide, gran-v: hands-back }
       - { at: It is almost, anna-v: stand }
 
@@ -182,7 +183,7 @@ sections:
     cues:
       - { at: 0, camera: near, anna-c: hands-up, fr-1: hands-up, fr-2: wave, fr-3: wave }
       - { at: When she got, go: home, camera: wide, hide: [gran-v, dad-v, bro-v], show: aunt-v, aunt-v: arms-crossed, anna-v: stand }
-      - { at: Her aunt was, aunt-v: hold-wide }
+      - { at: Her aunt was, aunt-v: { pose: hold-wide, mouth: straight } }
       - { at: But Anna wanted, camera: near, anna-v: pray-standing }
 
   - id: explain-3

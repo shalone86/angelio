@@ -22,7 +22,7 @@ music:
 
 stage:
   set: nations-party
-  mouths: true
+  mouths: smile
   # `party:` is [beat, what, …] in beats of the song, 64 to the round, 192 in all (the words: kits/party-pray.js and kits/party.js)
   # `stars: 2` or `stars: 3`: who comes only when the child has that many stars on every lesson
   cast:

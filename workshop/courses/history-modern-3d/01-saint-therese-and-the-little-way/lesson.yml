@@ -33,6 +33,7 @@ thumb:
 
 stage:
   set: grandpas-study
+  mouths: true               # small block mouths (his yes, Dec 28)
   cast:
     grandpa: { body: old-man, figure: old-man-idle, mark: host, hidden: true, poses: { sheet: old-man-poses }, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#8a5638", shirt: "#8c3b46", belt: "#3a2820", shoes: "#3a2a20" } }
     kid: { body: child, figure: child-idle, mark: kid, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#c89060", shirt: "#d8703a", shoes: "#3a2a20" } }
@@ -183,9 +184,9 @@ sections:
       - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
       - { at: In her, go: wash, camera: wide, ther-w: hold-out, sis-w: hold-out }
       - { at: One day, camera: near, ease: 3 }
-      - { at: splashed her, light: wash.splash, sis-w: hands-up }
+      - { at: splashed her, light: wash.splash, sis-w: { pose: hands-up, mouth: straight } }
       - { at: wanted to frown, ther-w: { eyes: sad, head: down } }
-      - { at: But she stayed, ther-w: { eyes: normal, head: ahead, pose: pray-standing }, sis-w: stand }
+      - { at: But she stayed, ther-w: { eyes: normal, head: ahead, pose: pray-standing }, sis-w: { pose: stand, mouth: auto } }
       - { at: And heaven, go: stair, camera: wide, jesus-s: hold-out }
       - { at: She felt, ther-s: { head: down } }
       - { at: splashed her, sfx: splash }
