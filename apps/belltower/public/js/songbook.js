@@ -117,7 +117,7 @@ export function noteWords(line) {
   return syl.map((s, i) => {
     if (s.syl === null) return HOLD;
     const more = syl.slice(i + 1).some((o) => o.word === s.word && o.syl !== null);
-    return more ? `${s.syl}-` : s.syl;
+    return more && !s.syl.endsWith("-") ? `${s.syl}-` : s.syl;
   });
 }
 
@@ -159,6 +159,7 @@ export function buildTrack(hymn, speed = 0.78, lang = "en") {
     events.push({
       idx: i,
       d: n.d,
+      ...(n.sharp ? { sharp: true } : {}),
       beats: n.beats,
       t0: t,
       t1: t + dur,
@@ -172,7 +173,7 @@ export function buildTrack(hymn, speed = 0.78, lang = "en") {
       syl: n.d == null ? "" : under[n.line][n.at] ?? "",
       pitchPos: n.d == null ? null : staffPos(n.d),
       color: n.d == null ? null : colorOf(n.d),
-      name: n.d == null ? "" : nameOf(n.d),
+      name: n.d == null ? "" : nameOf(n.d) + (n.sharp ? "♯" : ""),
     });
     t += dur;
   }
@@ -417,7 +418,7 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
         dot.classList.toggle("open", shape.open);
         dot.classList.toggle("nostem", !shape.stem);
         dot.classList.toggle("down", ev.pitchPos + up >= 4);
-        dot.innerHTML = `<span>${esc(ev.name)}</span>${shape.dot ? '<u class="dot"></u>' : ""}${shape.flag ? '<u class="flag"></u>' : ""}`; // the name shows only with "do re mi" on (CSS)
+        dot.innerHTML = `<span>${esc(ev.name)}</span>${shape.dot ? '<u class="dot"></u>' : ""}${shape.flag ? '<u class="flag"></u>' : ""}${ev.sharp ? '<u class="sharp">♯</u>' : ""}`; // the name shows only with "do re mi" on (CSS)
         for (const q of ledgersAt(ev.pitchPos + up)) {
           const line = document.createElement("i");
           line.className = "sing-ledger";
@@ -506,7 +507,8 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
       if (loopLine >= 0 && ev.line !== loopLine) continue;
       const at = audioZero + ev.t0;
       const base = 261.63 / (ev.turn === "call" ? 2 : 1); // the leader's call sounds an octave lower than the kids' echo
-      const tonic = moved() || ev.turn === "call" ? base * 2 ** ((moved()?.semis ?? 0) / 12) : undefined;
+      const up = (moved()?.semis ?? 0) + (ev.sharp ? 1 : 0);
+      const tonic = up || moved() || ev.turn === "call" ? base * 2 ** (up / 12) : undefined;
       if (voice === "choir") A.sing(ev.d, { at, dur: Math.max(0.18, (ev.t1 - ev.t0) * 0.92), vol: 0.78, tonic });
       else A.ring(ev.d, { at, vol: 0.58, tonic });
     }

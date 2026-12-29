@@ -289,6 +289,8 @@
   // ───────── the lake of Galilee, for the saints ─────────
   SETS["saints-shore"] = function (THREE, scene, opts) {
     const before = new Set(scene.children), base = SETS["galilee-day"](THREE, scene, opts);
+    // `crowd: true`: ten more places around the loaves, so many people sit there; the camera steps back
+    if (opts?.crowd) { base.marks = { ...base.marks }; [[-0.72, -2.75], [-0.95, -1.95], [-1.1, -1.05], [-1.0, -0.1], [5.15, -2.75], [5.4, -1.95], [5.55, -1.05], [5.45, -0.1], [0.95, 0.85], [3.45, 0.85]].forEach(([x, z], i) => { base.marks[`sit-${i + 9}`] = { pos: [x, 0, z], face: Math.atan2(2.2 - x, -2.3 - z) }; }); base.shots = { ...base.shots, feed: { pos: [2.2, 3.1, 5.0], look: [2.2, 0.5, -1.5] } }; }
     const spots = Object.entries(base.marks).filter(([k]) => k !== "boat").map(([, m]) => [m.pos[0], m.pos[2], 0.4]);
     const { tall } = shoreGround(THREE, scene, before, { key: "shore", pad: [-6.6, -2.7, 0.9, 0.6, 0.3, 0.9], tall: 1.9, beach: -4.75, flat: spots,
       path: [[-9, 1.9], [-6.2, 1.3], [-3.4, 1.45], [-0.6, 1.75], [2.4, 1.6], [5.2, 2.1], [9, 1.7]],
@@ -354,7 +356,7 @@
     return { ...base, ground: tall,
       ...without(base, -3.2, -2.7),
       marks: onGround({ ...base.marks, church: { pos: [...[K[0], 0, K[1]]], face: 0.42 }, land: { pos: [1.7, 0, -3.9], face: 0.1 }, ...marks }, tall),
-      shots: { ...base.shots, wide: { pos: [0.6, 2.3, 5.4], look: [-0.5, 1.65, -2.8] }, story: { pos: [0.3, 1.8, 3.4], look: [0.0, 0.75, -1.5] }, gold: { pos: [-0.7, 1.45, 2.2], look: [-0.5, 0.65, -1.4] }, church: { pos: [-1.2, 2.2, 4.6], look: [-3.5, 2.1, -2.9] }, ask: { pos: [0.7, 2.1, 4.8], look: [0.7, 0.15, -1.7] } } };
+      shots: { ...base.shots, wide: { pos: [0.6, 2.3, 5.4], look: [-0.5, 1.65, -2.8] }, story: { pos: [0.3, 1.8, 3.4], look: [0.0, 0.75, -1.5] }, gold: { pos: [-0.7, 1.45, 2.2], look: [-0.5, 0.65, -1.4] }, church: { pos: [-0.35, 2.4, 7.3], look: [-1.3, 1.7, -2.6] }, ask: { pos: [0.7, 2.1, 4.8], look: [0.7, 0.15, -1.7] } } };
   };
   // ───────── the mountain of the Transfiguration ─────────
   SETS.tabor = function (THREE, scene, opts) {

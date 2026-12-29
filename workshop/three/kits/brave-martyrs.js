@@ -177,7 +177,7 @@
     for (const [x, z, r] of [[3.75, -3.7, 0.3], [0.55, -3.75, 0.24], [4.4, -3.0, 0.22]]) F.ball(x, r * 0.3, z, r, r * 0.75, r * 0.85, (a, b, c) => pick(["#a8a49a", "#9a968c", "#b6b2a8"], a >> 1, b >> 1, c >> 1), 0.12); scene.add(aside(F.mesh(THREE)));
     const D = [2.05, -2.35], beast = dragon(THREE); beast.group.position.set(D[0], 0, D[1]); beast.group.rotation.y = -0.72; scene.add(beast.group);
     return { ...base, ground: undefined, solids: [...(base.solids || []).filter((q) => q[0] < -1 || q[0] > 5), [D[0], D[1], 1.3, 1.5, 1.6]], solidNames: [...(base.solids || []).map((q, i) => [q, (base.solidNames || [])[i]]).filter(([q]) => q[0] < -1 || q[0] > 5).map(([, n]) => n), "the dragon"],
-      marks: { ...base.marks, "george-in": at(-3.3, 0.6, 1.3), george: at(-0.62, -0.4, 0.75), pony: at(-1.55, -2.0, 0.85), princess: at(3.15, -0.45, -0.55), "princess-lead": at(0.42, -0.6, 0.5), dragon: at(...D, -0.72) },
+      marks: { ...base.marks, "george-in": at(-3.3, 0.6, 1.3), george: at(-0.62, -0.4, 0.75), pony: at(-1.55, -2.0, 0.85), princess: at(3.15, -0.45, -0.55), "princess-lead": at(2.75, -0.15, -0.6), dragon: at(...D, -0.72) },
       parts: { ...base.parts, "dragon.calm": { fade: 1.6, set(k) { calm = k; } }, "dragon.away": { fade: 0.8, set(k) { away = k; } } },
       shots: { ...base.shots, wide: { pos: [0.9, 1.9, 5.0], look: [0.85, 1.2, -1.9] }, dragon: { pos: [0.75, 1.6, 3.7], look: [0.85, 0.9, -1.5] }, ask: { pos: [0.9, 2.1, 5.3], look: [0.85, 0.35, -1.5] } },
       tick(t, idle) { base.tick?.(t, idle); beast.tick(idle, soft(calm)); beast.group.visible = away < 0.99; beast.group.scale.setScalar(Math.max(0.01, 1 - soft(away))); } };

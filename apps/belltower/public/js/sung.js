@@ -44,7 +44,7 @@ export const clipTime = (sung, t, k = 1) => (sung?.lead ?? 0) + Math.max(0, t) *
 
 /** The ways a hymn can sound, first one first: the real voice when there is one, then the coded choir and the bells. */
 export const voicesFor = (hymn, lang = "en", all = live) => {
-  const coded = hymn?.eastern ? ["choir", "bells"] : ["bells", "choir"];
+  const coded = hymn?.eastern || hymn?.chant ? ["choir", "bells"] : ["bells", "choir"];
   return sungFor(hymn?.id, lang, all) ? ["sung", ...coded] : coded;
 };
 export const VOICE_LABELS = { sung: "🎤 Voice", choir: "🎶 Choir", bells: "🔔 Bells" };
