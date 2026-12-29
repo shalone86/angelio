@@ -272,7 +272,7 @@
       S.set(i, 0, k, ST[Math.floor(hash(Math.floor((i + (Math.floor(k / 4) % 2 ? 3 : 0)) / 6), Math.floor(k / 4), 5) * 4)]);
     }
     for (let i = 0; i < 520; i++) {                                                                      // tall grass and small flowers, thick beside the path and by the sand
-      const x = -1.2 + hash(i, 1, 8) * 6.6, z = -4.75 + hash(i, 2, 8) * 5.0; if (Math.abs(z - way(x)) < 0.66 || feet(x, z) || (x > 1.6 && z < -4.1)) continue;
+      const x = -1.2 + hash(i, 1, 8) * 6.6, z = -4.75 + hash(i, 2, 8) * 5.0; if (Math.abs(z - way(x)) < 0.66 || feet(x, z) || (x > 1.6 && z < -4.1) || (opts.keep || []).some(([a, b, q]) => Math.hypot(x - a, z - b) < q)) continue;   // `keep`: as in the set above
       const h = 0.06 + hash(i, 3, 8) * (z < -3.5 ? 0.22 : 0.1), c = GR[i % 4]; F.box(x, 0, z, x + 0.03, h, z + 0.03, c); F.box(x + 0.05, 0, z + 0.03, x + 0.08, h * 0.7, z + 0.06, c);
       if (i % 5 === 0) F.box(x, h, z, x + 0.05, h + 0.05, z + 0.05, ["#f6f0e2", "#f0c040", "#e8574a", "#b07ad0"][(i / 5) % 4]);
     }

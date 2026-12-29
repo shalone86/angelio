@@ -61,7 +61,7 @@ stage:
         ill-2: { body: man-beard, figure: joseph-asleep, eyes: normal, mark: on-mat, sick: true, recolor: { "#b8863b": "#a86a3a", "#3f6b4a": "#e8d8b0" }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
         o1: { body: woman, figure: woman-veil-idle, mark: near-3, pose: pray-standing, recolor: { "#f4efe6": "#c8a878" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878", dress: "#7a4a3a", belt: "#4a3020", shoes: "#5a4030" } }
         o2: { body: child-girl, figure: manna-girl-idle, mark: near-4, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
-        o3: { body: man-beard, figure: joseph-idle, mark: near-1, recolor: { "#b8863b": "#4a7a7a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#d8b080" } }
+        o3: { body: man-beard, figure: joseph-idle, mark: near-2, recolor: { "#b8863b": "#4a7a7a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#d8b080" } }
         o4: { body: child, figure: samuel-idle, mark: near-6, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8b080" } }
     room:
       set: anointing-room
