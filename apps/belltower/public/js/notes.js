@@ -1,6 +1,7 @@
 // Bell Tower's notes: one number per bell, counted in steps of the major scale from do (0).
 // Below do: ti, = -1, la, = -2, sol, = -3. Above: do' = 7 … sol' = 11. The Carillon hangs all 15 (-3 … 11).
 // Melodies are written as text: "do do mi:2 sol,:1.5 la:.5 - re'" (a number after ":" is how many beats; "-" is a rest).
+// "fa#" is fa sung a half step up, where a printed chant asks for it: only the Songbook sings it (the tower has no such bell).
 // Pure: no DOM, used by the game and by test/hymns.test.js.
 
 export const NAMES = ["do", "re", "mi", "fa", "sol", "la", "ti"];
@@ -14,6 +15,8 @@ export const nameOf = (d) => NAMES[mod(d, 7)];
 export const tokenOf = (d) => nameOf(d) + (octaveOf(d) < 0 ? ",".repeat(-octaveOf(d)) : "'".repeat(octaveOf(d)));
 /** Semitones above do. */
 export const semis = (d) => octaveOf(d) * 12 + STEPS[mod(d, 7)];
+/** Semitones above do of a parsed note, with its sharp. */
+export const semisOfNote = (n) => semis(n.d) + (n.sharp ? 1 : 0);
 /** The bell's pitch in Hz. do is middle C unless the tower is tuned elsewhere. */
 export const freqOf = (d, tonic = 261.63) => tonic * 2 ** (semis(d) / 12);
 
@@ -26,16 +29,16 @@ export function parseNote(tok) {
   return NAMES.indexOf(m[1]) + oct * 7;
 }
 
-/** Parse a melody line into [{ d, beats }] (d is null for a rest). Throws on anything it can't read. */
+/** Parse a melody line into [{ d, beats }] (d is null for a rest; `sharp: true` on a note written "fa#"). Throws on anything it can't read. */
 export function parseLine(text) {
   return String(text).trim().split(/\s+/).filter(Boolean).map((tok) => {
     const [n, b = "1"] = tok.split(":");
     const beats = Number(b);
     if (!(beats > 0)) throw new Error(`Bad length in "${tok}"`);
     if (n === "-") return { d: null, beats };
-    const d = parseNote(n);
+    const sharp = n.endsWith("#"), d = parseNote(sharp ? n.slice(0, -1) : n);
     if (d === null) throw new Error(`Not a note: "${tok}"`);
-    return { d, beats };
+    return sharp ? { d, beats, sharp } : { d, beats };
   });
 }
 

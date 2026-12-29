@@ -11,7 +11,10 @@
 // Two verses at most, for kids (his rule, Dec 14, 2026): the first and the last as printed. The tests check it.
 // A verse line can bring its own notes ({ n, w } or { n, t }) when a chanted verse has more or fewer words.
 // langs: the hymn in another language, { cu: { verses: [...] } } with every verse written out the same way.
-// lang: the language of lines and verses when it isn't English ("cu" for a song sung only in its own language).
+// lang: the language of lines and verses when it isn't English ("cu", or "la" for Latin). It can still have English in langs.
+// "--" at the end of a syllable keeps the word's own hyphen ("all-- un-" shows as "all-un…").
+// "fa#" is a half step up, where the book prints a sharp the key doesn't have (songbook: true only; the tower has no such bell).
+// chant: a Latin chant: the choir hums it first, not the bells (Eastern songs do this by themselves).
 // carol: a Christmas carol (an Eastern one shows as a carol in the Songbook, not as chant).
 // spiritual: an African American spiritual (its own tag in the Songbook).
 // catechism: one of his Catechism songs, sung call and echo (his words and tune, not public domain; made with turns() below).
@@ -746,6 +749,39 @@ export const HYMNS = [
     },
   },
   {
+    // Dostojno jest', read note for note from Bokšay & Malinič, Cerkovnoje Prostopinije (Uzhhorod, 1906), page 177 (G major, so do
+    // is G), with its Church Slavonic words one per note. The book raises two notes a half step (a C sharp and a G sharp): written
+    // fa# and do# here, which only the Songbook sings. English: Hapgood's Service Book (1906), page 63, as printed, fitted by
+    // singing the repeated (reciting) note more or fewer times.
+    id: "truly-proper", key: "G", title: "It Is Truly Proper", tune: "Dostojno jesť (Prostopinije)",
+    credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906. English: Isabel F. Hapgood, Service Book, 1906.",
+    bpm: 108, seasons: null, eastern: true, songbook: true,
+    lines: [
+      { n: "ti, do re mi re re do mi mi re:2", w: "Meet is it in ver- y truth to bless thee," },
+      { n: "mi fa sol la sol:2 sol fa mi:2", w: "O Birth-- _ giv- _ er of God," },
+      { n: "la:2 sol sol sol sol sol sol fa# sol la sol fa mi:2", w: "ev- er-- bless- ed and all-- un- de- filed _ _ One, _" },
+      { n: "fa fa fa:2 sol sol fa mi re:2", w: "and _ the Moth- er of our God." },
+      { n: "sol la:2 sol sol sol sol sol fa mi re:2", w: "More hon- our- a- ble than the Cher- u- bim," },
+      { n: "sol sol la:2 sol sol sol sol sol sol sol sol fa mi re:2", w: "and be- yond com- pare more glo- ri- ous than the Ser- a- phim," },
+      { n: "re mi mi fa:2 fa fa mi fa fa mi re do#", w: "thou who with- out cor- rup- tion bar- est God the Word," },
+      { n: "re:2 re mi fa:2 fa mi fa sol la sol la", w: "true Birth-- _ giv- er _ of _ God, _ _" },
+      { n: "mi:2 fa sol fa:2 mi:2 re:2", w: "we mag- ni- fy _ thee." },
+    ],
+    langs: {
+      cu: { verses: [[
+        "Do- stoj- no jesť ja- ko vo- i- stin- nu",
+        { n: "mi fa sol sol sol la sol:2 sol fa mi:2", w: "bla- ži- ti Tja Bo- ho- ro- di- _ cu," },
+        { n: "la:2 sol sol sol sol sol sol sol fa# sol la sol fa mi:2", w: "pri- sno- bla- žen- nu- ju, i pre- ne- po- _ roč- nu- ju," },
+        { n: "fa fa:2 sol sol sol fa mi re:2", w: "i Ma- ter Bo- ha na- še- ho." },
+        { n: "sol la:2 sol sol fa mi re:2", w: "Čest- nij- šu- ju Che- ru- vim," },
+        { n: "sol sol la:2 sol sol sol sol sol sol sol fa mi re:2", w: "i slav- nij- šu- ju bez srav- ne- ni- ja Se- ra- fim," },
+        { n: "re mi fa:2 fa mi fa mi re do#", w: "bez ist- li- ni- ja Bo- ha Slo- va" },
+        "rožd- šu- ju, su- šču- ju Bo- ho- ro- di- cu",
+        "Tja ve- li- ča- _ jem.",
+      ]] },
+    },
+  },
+  {
     // Budi imja Hospodne, sung three times at the end of the Liturgy: the third melody in Cerkovnoje Prostopinije (1906), page 183,
     // note for note (G major, so do is G): the first line twice, then the last. English: Hapgood (1906), fitted to those notes.
     id: "blessed-be-the-name", key: "G", title: "Blessed Be the Name of the Lord", tune: "Budi imja Hospodne (Prostopinije)",
@@ -839,6 +875,61 @@ export const HYMNS = [
         "sal- _ ve Re- gi- na!",
       ],
     ],
+  },
+  {
+    // The Salve Regina's simple tone, read note for note from The St. Gregory Hymnal (1920), no. 280, pages 525-526 ("Fifth Mode,
+    // Solesmes"; written there with no sharps or flats, so do is C): an eighth is half a beat here, a quarter one beat, and its
+    // rests are kept. The Latin sits one syllable per note as printed. English: the prayer as printed in
+    // A Manual of Prayers (1888), pages 79-80, archive.org, which lights up a line at a time.
+    id: "salve-regina", key: "C", title: "Salve Regina", tune: "Salve Regina, simple tone",
+    credit: "Chant: Salve Regina, simple tone (Solesmes), as in The St. Gregory Hymnal, 1920. English: A Manual of Prayers, 1888.",
+    bpm: 72, seasons: null, songbook: true, chant: true, lang: "la",
+    lines: [
+      { n: "do:.5 mi:.5 sol:.5 la:.5 sol", w: "Sal- ve Re- gi- na," },
+      { n: "la:.5 do':.5 ti:.5 la:.5 sol:.5 la:.5 sol:.5 sol", w: "Ma- ter mi- se- ri- cor- di- ae:" },
+      { n: "do':.5 sol:.5 la:.5 fa:.5 fa:.5 re", w: "Vi- ta, dul- ce- _ do," },
+      { n: "mi:.5 fa:.5 sol:.5 mi:.5 mi:.5 re:.5 do -:.5", w: "et spes nos- tra, sal- _ ve. _" },
+      { n: "sol:.5 la:.5 ti:.5 do':.5 sol", w: "Ad te cla- ma- mus," },
+      { n: "la:.5 ti:.5 do':.5 ti:.5 la:.5 sol:.5 la:.5 sol -:.5", w: "ex- su- les, fi- li- i He- vae. _" },
+      { n: "do':.5 sol:.5 la:.5 fa:.5 re:.5 mi", w: "Ad te su- spi- ra- mus," },
+      { n: "mi:.5 sol:.5 la:.5 do':.5 la:.5 sol", w: "ge- men- tes et flen- tes" },
+      { n: "la:.5 sol:.5 fa:.5 mi:.5 re:.5 mi:.5 re:.5 do -:.5", w: "in hac lac- ri- ma- rum val- le. _" },
+      { n: "sol:.5 la:.5 ti:.5 do'", w: "E- ia er- go," },
+      { n: "sol:.5 la:.5 do':.5 ti:.5 la:.5 sol", w: "Ad- vo- ca- ta nos- tra," },
+      { n: "do':.5 sol:.5 la:.5 fa re:.5 mi:.5 fa:.5 sol:.5 fa:.5", w: "il- los tu- os mi- se- ri- cor- des" },
+      { n: "la:.5 sol:.5 sol fa:.5 mi:.5 re:.5 mi:.5 re:.5 do -:.5", w: "o- cu- los ad nos con- ver- _ te. _" },
+      { n: "sol:.5 la:.5 ti:.5 do':.5 do':.5 ti:.5 sol:.5 la:.5 sol:.5 sol:.5 la:.5 do':.5 ti:.5 la:.5 sol", w: "Et Je- _ sum, _ be- ne- di- ctum fru- ctum ven- tris tu- i," },
+      { n: "do:.5 sol la:.5 do':.5 ti:.5 la:.5 sol:.5 mi", w: "no- bis post hoc ex- si- li- um" },
+      { n: "fa:.5 mi:.5 re:.5 do -:.5", w: "o- sten- _ de. _" },
+      { n: "mi:.5 fa:.5 sol:.5 mi:.5 mi:.5 do -:.5", w: "O _ _ cle- _ mens, _" },
+      { n: "sol:.5 la:.5 ti:.5 do':.5 ti:.5 la:.5 sol:.5 sol -:.5", w: "O _ _ _ _ pi- _ a, _" },
+      { n: "do':.5 do':.5 do':.5 sol:.5 la:.5 fa re:.5 mi:.5 fa:.5 sol", w: "O _ _ _ _ _ _ dul- _ cis" },
+      { n: "do:.5 fa:.5 mi:.5 re:.5 do:.5 do", w: "Vir- go Ma- ri- _ a." },
+    ],
+    langs: {
+      en: { verses: [[
+        { t: "Hail, holy Queen," },
+        { t: "Mother of mercy;" },
+        { t: "our life, our sweetness," },
+        { t: "and our hope." },
+        { t: "To thee do we cry," },
+        { t: "poor banished children of Eve;" },
+        { t: "to thee do we send up our sighs," },
+        { t: "mourning and weeping" },
+        { t: "in this valley of tears." },
+        { t: "Turn, then," },
+        { t: "most gracious Advocate," },
+        { t: "thine eyes of mercy" },
+        { t: "towards us;" },
+        { t: "and after this our exile," },
+        { t: "show unto us" },
+        { t: "the blessed fruit of thy womb, Jesus;" },
+        { t: "O clement," },
+        { t: "O pious," },
+        { t: "O sweet" },
+        { t: "Virgin Mary." },
+      ]] },
+    },
   },
   {
     // ST. CATHERINE read note for note from the Open Hymnal's public-domain score (openhymnal.org; G major, so do is G), which
@@ -1058,7 +1149,7 @@ export const WAITING = [
 export const hymnById = (id) => HYMNS.find((h) => h.id === id) ?? null;
 
 /** Names of the languages a hymn can be sung in, as the Songbook shows them. */
-export const LANG_NAMES = { en: "English", cu: "Slavonic" };
+export const LANG_NAMES = { en: "English", la: "Latin", cu: "Slavonic" };
 /** The languages a hymn comes in: its lines' language (English unless `lang` says) first, then any in `langs`. */
 export const languagesOf = (h) => [h?.lang ?? "en", ...Object.keys(h?.langs ?? {})];
 
@@ -1070,7 +1161,7 @@ export function versesOf(h, lang = "en") {
     if (typeof v === "string") return { n, w: v };
     return v?.w ? { n, w: v.w } : { n, t: v?.t ?? "" };
   });
-  if (lang !== "en" && h?.langs?.[lang]) return h.langs[lang].verses.map(fill);
+  if (h?.langs?.[lang]) return h.langs[lang].verses.map(fill);
   return [h.lines.map((l) => ({ ...l })), ...(h.verses ?? []).map(fill)];
 }
 /** In season: a hymn with no `seasons` rings all year; `tags` is one season name or a list (church.js seasonTags). */

@@ -1,5 +1,8 @@
 # Bell Tower Songbook: 24 songs (WIP)
 
+**Dec 29, 2026:** he asked for two Marian hymns: Salve Regina (simple tone, St. Gregory Hymnal 1920, no. 280, pages 525-526) and It Is
+Truly Proper (Dostojno jest', Prostopinije 1906, page 177; English Hapgood page 63). The second needs two half steps, so a tune line can
+now say `fa#`: only the Songbook sings it, the tower has no such bell. Waiting for him to hear them before they go live.
 **Status (Dec 14, 3:45 PM):** parts 1 and 2 merged (PRs 48, 49; live). Songbook: 21 songs + Westminster = 22 of 24; two spots stay
 empty on his word (Jesus Christ Is Risen Today, All You Who Have Been Baptized). Now a draft PR on `claude/project-thread-027w2w`:
 - **Two verses at most (his rule, Dec 14: "only 2 verses max, since this is for kids"):** every hymn keeps its first and last verse
