@@ -10,8 +10,11 @@ each question and carries on (v234, live with his yes; three lessons). His TV: *
 **Open:** "some snippets of audio are silent, not even when questions appear, just randomly" (his TV, Dec 27). Ruled out: every recorded word is in all
 three films at the right loudness, no holes in the sound track, sound and picture well packed, and played to the end from the live site
 (also with a processor slowed 6 times) nothing is lost. To find out on his TV: does the same spot go silent again after ◀ (10 seconds back), and does the music go too?
-**Next step:** he tries it; then film and send the others (his yes first). Some What We Believe lessons are being made again in his voice
-(`claude/how-we-celebrate`): film those once they are sent, or they'd have to be filmed twice.
+He tried again on Dec 29: Is Christmas Really Jesus' Birthday? "is good, no issues". The other two played in 3D: all three had been sent again, so
+their films no longer fitted. His word: "we can move forward with making videos that way for fire tv".
+**Now (`claude/tv-films`, Dec 29):** (1) a lesson sent again keeps its last film until it is filmed again; (2) one command films everything new or
+changed, looks it over and puts it online; (3) "Which way game is slow": each new place takes about half as long to build (see below).
+(1) and (3) go live with his yes. **Next step:** film the 27 lessons the What We Believe chat is still fixing (`node tv/roku/film-all.mjs` does whatever is left).
 
 | Measured on a processor slowed 6 times | The site in the app | This menu |
 |---|---|---|
@@ -41,12 +44,14 @@ series that is easy to get around, a search, seasonal pop-ups; every party open 
 
 | | |
 |---|---|
-| Film a published lesson, just as it is on Watch & Sing | `node tv/roku/film.mjs what-is-the-trinity` (85 s for two side by side, about 72 MB each) |
-| All of them | 128 lessons, 9.7 hours: about 2 hours of the Mac's time, 10 to 14 GB |
+| **Film all that is new or changed**, check it, put it online | `node tv/roku/film-all.mjs` (`--list`: only say which; `--skip=id,id`; about a minute a lesson, 75 MB each) |
+| Film one published lesson, just as it is on Watch & Sing | `node tv/roku/film.mjs what-is-the-trinity` |
+| Look a film over: length, sound, black pictures, silences | `node tv/roku/check.mjs click-along-7e36f1` |
 | Join clips into one video | `node tv/roku/join.mjs tv/roku/clips/tv/click-along-7e36f1` (filming does it by itself) |
 | Put them online | `node tv/roku/upload.mjs`: checks every file there, then lists the lesson |
-| Where they go | `media/tv/<lesson file's name>/` (`film.mp4`, `film.json`), and `media/tv/index.json` lists them: `{"films": ["click-along-7e36f1", …]}` |
-| A lesson not filmed, or sent again since | plays in 3D, as before (choppy on his TV) until it is filmed |
+| Where they go | `media/tv/<lesson file's name>/` (`film.mp4`, `film.json`), and `media/tv/index.json` lists them: `{"films": ["click-along-7e36f1", …], "of": {"what-is-christmas-3d": "click-along-7e36f1", …}}` (`of`: the newest film of each lesson) |
+| A lesson sent again | keeps its last film until it is filmed again |
+| A lesson never filmed | plays in 3D (choppy on his TV) |
 | The player | `apps/watch/public/js/tv/clips.js`, tests `apps/watch/test/tv-clips.test.js` |
 
 **Still 3D on the TV:** Which Way, Lord? plays smoothly on his Fire TV ("no glitches at all"), but takes long to load the first time (73 small files).
@@ -57,6 +62,16 @@ So it stays 3D. The parties aren't tried yet. Why the game is fine and a 3D less
 | Processor busy | 4% | 31% |
 | Separate things drawn | 1,300 | 5,700 |
 | Words painted over the picture | none | 113, on a second picture |
+
+**The wait between places in the game** (Dec 29, processor slowed 4 times): almost all of it was turning small blocks into one skin (`fineLayer().mesh` in
+`workshop/three/core.js`). It now counts in plain grids of bytes. The shapes are the same to the last number (177 scenes compared). Playing itself costs the same as before.
+
+| Seconds to build | Before | Now |
+|---|---|---|
+| Building a hermit's hut in the forest | 2.2 | 1.3 |
+| The school yard | 1.2 | 0.7 |
+| Visiting the sick, Eastern church | 0.8 | 0.6 |
+| Confession | 0.35 | 0.2 |
 
 | Where | |
 |---|---|
