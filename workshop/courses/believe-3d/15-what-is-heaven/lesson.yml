@@ -153,14 +153,14 @@ sections:
       - { at: 0, camera: wide }
 
   - id: what-is
-    say: "What is heaven? A very big toy store, being with God, or a long nap on a cloud?"
+    say: "What is heaven? A very big toy store? Being with God? Or a long nap on a cloud?"
     ask:
       choose:
         - { text: "A very big toy store", say: "A very big toy store" }
         - { text: "Being with God", say: "being with God" }
         - { text: "A long nap on a cloud", say: "a long nap on a cloud" }
       answer: 2
-      recap: { say: "What is heaven? A very big toy store, being with God, or a long nap on a cloud?", q: "What is heaven?", cues: [{ at: 0, dad: think, kid: think }, { at: being with, s1: hands-back }] }
+      recap: { say: "What is heaven? A very big toy store? Being with God? Or a long nap on a cloud?", q: "What is heaven?", cues: [{ at: 0, dad: think, kid: think }, { at: being with, s1: hands-back }] }
     cues:
       - { at: 0, camera: ask }
 
@@ -189,14 +189,14 @@ sections:
       - { at: And you can, go: saints, camera: pair, hide: [kateri-s, bakhita-s, carlo-s, macrina-s, chrysostom-s, therese-s, francis-s, olga-s, vladimir-s, perpetua-s, patrick-s, augustine-s, paraskevi-s, andrew-s, teresa-calcutta-s] }
 
   - id: saints-q
-    say: "What do the saints in heaven do for us? They pray for us, they clean our rooms, or they forget about us?"
+    say: "What do the saints in heaven do for us? They pray for us? They clean our rooms? Or they forget about us?"
     ask:
       choose:
         - { text: "They pray for us", say: "They pray for us" }
         - { text: "They clean our rooms", say: "they clean our rooms" }
         - { text: "They forget about us", say: "they forget about us" }
       answer: 1
-      recap: { say: "What do the saints in heaven do for us? They pray for us, they clean our rooms, or they forget about us?", q: "What do the saints in heaven do for us?", cues: [{ at: 0, dad: pockets, kid: arms-crossed }, { at: they clean, s2: think }] }
+      recap: { say: "What do the saints in heaven do for us? They pray for us? They clean our rooms? Or they forget about us?", q: "What do the saints in heaven do for us?", cues: [{ at: 0, dad: pockets, kid: arms-crossed }, { at: they clean, s2: think }] }
     cues:
       - { at: 0, camera: ask, show: [kateri-s, bakhita-s, carlo-s, macrina-s, chrysostom-s, therese-s, francis-s, olga-s, vladimir-s, perpetua-s, patrick-s, augustine-s, paraskevi-s, andrew-s, teresa-calcutta-s] }
 
@@ -228,14 +228,14 @@ sections:
       - { at: God loves them, ma: { eyes: normal, head: ahead }, gran: { eyes: normal } }
 
   - id: opened
-    say: "Who opened heaven for us? A king with a big key, a clever explorer, or Jesus?"
+    say: "Who opened heaven for us? A king with a big key? A clever explorer? Or Jesus?"
     ask:
       choose:
         - { text: "A king with a big key", say: "A king with a big key" }
         - { text: "A clever explorer", say: "a clever explorer" }
         - { text: "Jesus", say: "Jesus" }
       answer: 3
-      recap: { say: "Who opened heaven for us? A king with a big key, a clever explorer, or Jesus?", q: "Who opened heaven for us?", cues: [{ at: 0, dad: stand, kid: hands-back }, { at: a clever, s1: think }] }
+      recap: { say: "Who opened heaven for us? A king with a big key? A clever explorer? Or Jesus?", q: "Who opened heaven for us?", cues: [{ at: 0, dad: stand, kid: hands-back }, { at: a clever, s1: think }] }
     cues:
       - { at: 0, go: gates, camera: quote }
 
@@ -263,14 +263,14 @@ sections:
       - { at: and shining, go: garden, camera: wide, light: garden.glory }
 
   - id: new-q
-    say: "What will Jesus do when he comes again? Take a long trip, make everything new, or play hide and seek?"
+    say: "What will Jesus do when he comes again? Take a long trip? Make everything new? Or play hide and seek?"
     ask:
       choose:
         - { text: "Take a long trip", say: "Take a long trip" }
         - { text: "Make everything new", say: "make everything new" }
         - { text: "Play hide and seek", say: "play hide and seek" }
       answer: 2
-      recap: { say: "What will Jesus do when he comes again? Take a long trip, make everything new, or play hide and seek?", q: "What will Jesus do when he comes again?", cues: [{ at: 0, dad: hands-back, kid: think }, { at: make everything, s2: arms-crossed }] }
+      recap: { say: "What will Jesus do when he comes again? Take a long trip? Make everything new? Or play hide and seek?", q: "What will Jesus do when he comes again?", cues: [{ at: 0, dad: hands-back, kid: think }, { at: make everything, s2: arms-crossed }] }
     cues:
       - { at: 0, camera: ask }
 

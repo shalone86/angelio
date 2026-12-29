@@ -111,9 +111,9 @@
         // the rock: a step forward, back in place, and then the other way; who leads goes forward when the other goes back
         const rock = fig === "basic" ? (bit(0, 0.8) - bit(1, 2.6)) - (bit(4, 4.8) - bit(5, 6.6)) : 0, aside2 = fig === "side" ? (bit(0, 0.8) - bit(1, 2.6)) - (bit(4, 4.8) - bit(5, 6.6)) : 0;
         pos[0] = C[0] + ux * (me * r + rock * 0.15) * 1 + aside2 * 0.17; pos[2] = C[2] + uz * (me * r + rock * 0.15);
-        const to = Math.atan2(-ux * me, -uz * me), front = P.marks[g.arg].face || 0, open = fig === "side" ? bit(0, 1) * (1 - bit(6.6, 8)) : fig === "end" ? bit(3.6, 5) : 0;   // they turn to us, side by side
+        const to = Math.atan2(-ux * me, -uz * me), front = P.marks[g.arg].face || 0, open = fig === "side" ? bit(0, 1) * (1 - bit(6.6, 8)) : fig === "end" ? bit(3.6, 5) : 0;   // they turn to us, side by side (and a little always, but not with their back to us: there it would flip)
         const spin = (fig === "turn" && !him) || (fig === "both" && !him) ? -bit(0.2, 6.4) : fig === "both" && him ? bit(3.4, 7.4) : fig === "end" && !him ? -bit(0, 3.4) : 0;
-        face = turnTo(turnTo(was.f, turnTo(to, front, 0.2), smooth(x / 1.2)), front, open) + spin * Math.PI * 2; face = turnTo(face, g.f, smooth(1 - left / 1.2));
+        face = turnTo(turnTo(was.f, turnTo(to, front, 0.2 * smooth((1 + Math.cos(to - front)) / 0.6)), smooth(x / 1.2)), front, open) + spin * Math.PI * 2; face = turnTo(face, g.f, smooth(1 - left / 1.2));
         const part = fig === "turn" || fig === "both" || (fig === "end" && k < 3.6), up = part && k > 0.3 && k < 6.8; if (fig === "end" && open > 0.5 && left > 1) s.pose = can("hands-up") ? "hands-up" : "wave"; else if (up) s.pose = him && !spin ? "wave" : can("hold-low") ? "hold-low" : "stand"; else if (open > 0.4) s.pose = "stand"; else if (x > 0.8 && left > 1) s.pose = can("hold-out") ? "hold-out" : "stand";
         const q3 = k % 4, foot = Math.floor(k / 4) * 3 + Math.min(3, Math.floor(q3) + smooth((q3 % 1) / 0.85) * (q3 < 3 ? 1 : 0)); if (q3 < 2.85 && on > 0.2 && s.pose !== "wave" && s.pose !== "hands-up") s.walk = { phase: foot * Math.PI + (him ? 0 : Math.PI) + 0.001 };
         const hip = Math.sin((k / 2) * Math.PI) * on; s.roll = hip * 0.075; pos[1] += Math.abs(Math.sin((k / 2) * Math.PI)) * 0.018 * on; s.head = [0, -hip * 0.12]; break; }
@@ -124,7 +124,10 @@
         const way = Math.atan2(-Math.sin(A) * Math.sign(turn), -Math.cos(A) * Math.sign(turn)); face = turnTo(turnTo(was.f, way, smooth(x / 1.4)), g.f, smooth(1 - left / 1.4)); if (go > 0 && go < 1) s.walk = { phase: b * Math.PI }; break; }
       case "go": {
         const T = (g.len / g.speed) / sec, k = clamp((x - 1.1) / T); if (x < 1.1 || k >= 1) { if (g.len > 0.01) { const A = walkAlong(g.p0, g.way, 0.001).heading, last = g.way.length > 1 ? g.way[g.way.length - 2] : [g.p0[0], g.p0[2]], Z = Math.atan2(g.p1[0] - last[0], g.p1[2] - last[1]); face = k >= 1 ? turnTo(Z, g.f, smooth((x - 1.1 - T) / 1.4)) : turnTo(was.f, A, smooth(x / 1.1)); } if (k >= 1) { pos[0] = g.p1[0]; pos[2] = g.p1[2]; if (x - T > 2.6) sway(0.7 * smooth((x - T - 2.6) / 2)); } break; }
-        const w = walkAlong(g.p0, g.way, k), n = walkAlong(g.p0, g.way, Math.min(1, k + 0.22 / g.len)), p = walkAlong(g.p0, g.way, Math.max(0, k - 0.22 / g.len)); pos[0] = w.pos[0]; pos[2] = w.pos[2]; face = Math.atan2(n.pos[0] - p.pos[0], n.pos[2] - p.pos[2]); s.walk = { phase: b * Math.PI }; break; }
+        const w = walkAlong(g.p0, g.way, k), n = walkAlong(g.p0, g.way, Math.min(1, k + 0.22 / g.len)), p = walkAlong(g.p0, g.way, Math.max(0, k - 0.22 / g.len)); pos[0] = w.pos[0]; pos[2] = w.pos[2]; face = Math.atan2(n.pos[0] - p.pos[0], n.pos[2] - p.pos[2]);
+        { let d = -k * g.len, from = [g.p0[0], g.p0[2]]; for (let i = 0; i < g.way.length - 1; i++) { const at = g.way[i], next = g.way[i + 1], l0 = Math.hypot(at[0] - from[0], at[1] - from[1]), l1 = Math.hypot(next[0] - at[0], next[1] - at[1]), W = Math.min(0.45, l0 / 2, l1 / 2); d += l0;   // a sharp corner: turn round it bit by bit, not in one snap
+          const H0 = Math.atan2(at[0] - from[0], at[1] - from[1]), H1 = Math.atan2(next[0] - at[0], next[1] - at[1]); if (Math.cos(H1 - H0) < 0.4 && Math.abs(d) < W) face = turnTo(H0, H1, smooth((W - d) / (2 * W))); from = at; } }
+        s.walk = { phase: b * Math.PI }; break; }
       case "play": {
         const h = mod(b, 1); sway(0.6); s.head = [0.06, Math.sin(b * Math.PI / 8) * 0.12]; s.clock = b * 0.6;
         s.pose = c.plays === "drum" || c.taps ? (h < 0.45 ? "hold-low" : "hold-out") : c.hold || (c.plays === "bandura" ? "hold-close" : "hold-one"); break; }
