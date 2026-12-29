@@ -7,7 +7,7 @@
 // takes the word's next syllable, "+~" on a held note.
 import { writeFileSync } from "node:fs";
 import { HYMNS, syllables, wordsOf } from "../apps/belltower/public/js/hymns.js";
-import { parseLine, semis } from "../apps/belltower/public/js/notes.js";
+import { parseLine, semisOfNote } from "../apps/belltower/public/js/notes.js";
 
 const [id, out = `${id}.mid`, ...flags] = process.argv.slice(2);
 const hold = (flags.find((f) => f.startsWith("--hold=")) ?? "--hold=-").slice(7);
@@ -43,15 +43,16 @@ for (const line of hymn.lines) {
   const syl = line.w.trim().split(/\s+/);
   const parts = syllables(line), whole = wordsOf(line);
   let i = 0;
-  for (const { d, beats } of notes) {
+  for (const note of notes) {
+    const { d, beats } = note;
     const len = Math.round(beats * TICKS);
-    if (d === null) { wait += len; continue; }
+    if (d === null) { wait += len; i++; continue; } // a rest has its own "_" in the words
     const raw = syl[i] ?? "", part = parts[i];
     i++;
     const word = openutau
       ? (raw === "_" ? "+~" : part?.start ? clean(whole[part.word].text) : "+")
       : raw === "_" ? hold : clean(raw);
-    const pitch = tonic + semis(d);
+    const pitch = tonic + semisOfNote(note);
     track.push(...vlq(wait), ...meta(0x05, text(word)), 0, 0x90, pitch, 90, ...vlq(len), 0x80, pitch, 0);
     wait = 0;
     words.push(word);

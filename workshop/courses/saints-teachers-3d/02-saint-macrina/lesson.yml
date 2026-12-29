@@ -41,7 +41,7 @@ stage:
     kid-c: { body: child-girl, figure: child-girl-idle, mark: c3, recolor: { "#3399cc": "#a8703e" }, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#a8703e", dress: "#8a5a9a", shoes: "#5a3b26" } }
     kid-d: { body: child, figure: child-idle, mark: c4, recolor: { "#3399cc": "#b98050" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b98050", shirt: "#c8a050", shoes: "#5a3b26" } }
     kid-e: { body: child-girl, figure: child-girl-idle, mark: c6, recolor: { "#3399cc": "#c89060" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#4a8a8a", shoes: "#5a3b26" } }
-    peter: { body: child, figure: child-idle, mark: peter, hidden: true, recolor: { "#3399cc": "#b98050" }, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#b98050", shirt: "#c8503a", shoes: "#5a3b26" } }
+    peter: { body: child, figure: child-idle, mark: peter, hidden: true, recolor: { "#3399cc": "#b98050" }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#b98050", shirt: "#c8503a", shoes: "#5a3b26" } }
     basil: { body: man-beard, figure: joseph-idle, mark: basil-in, recolor: { "#b8863b": "#e8dcc0", "#3f6b4a": "#8a2f3a" }, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#b98050" } }
   away:
     monastery:
@@ -51,7 +51,7 @@ stage:
         mother-m: { body: woman, figure: woman-veil-idle, mark: mother, recolor: { "#f4efe6": "#2a2a30" }, look: { hair: "#8a8078", eyes: "#2a1a10", skin: "#b98050", dress: "#4a4038", belt: "#3a2a20", shoes: "#3a2a20" } }
         sis-1: { body: woman, figure: woman-veil-idle, mark: s1, recolor: { "#f4efe6": "#2a2a30" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#a8703e", dress: "#3a3438", belt: "#3a2a20", shoes: "#3a2a20" } }
         sis-2: { body: woman, figure: woman-veil-idle, mark: s2, recolor: { "#f4efe6": "#2a2a30" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878", dress: "#4a4038", belt: "#3a2a20", shoes: "#3a2a20" } }
-        peter-m: { body: man-beard, figure: man-beard-idle, mark: peter, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#b98050", shirt: "#6a5a4a", belt: "#4a3020", shoes: "#5a4030" } }
+        peter-m: { body: man-beard, figure: man-beard-idle, mark: peter, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#b98050", shirt: "#6a5a4a", belt: "#4a3020", shoes: "#5a4030" } }
         boy-m: { body: child, figure: child-idle, mark: in-1, recolor: { "#3399cc": "#8a5a3a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#8a7a5a", shoes: "#5a3b26" } }
         old-m: { body: old-man, figure: old-man-idle, mark: in-2, look: { eyes: "#2a1a10", skin: "#c89060", shirt: "#7a6a5a", belt: "#4a3020", shoes: "#5a4030" } }
         mum-m: { body: woman, figure: woman-veil-idle, mark: in-3, recolor: { "#f4efe6": "#a87a5a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e", dress: "#6a7a5a", belt: "#3a2a20", shoes: "#3a2a20" } }
@@ -74,7 +74,7 @@ stage:
         angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
         basil-h: { body: man-beard, figure: early-bishop-idle, mark: b1, halo: add, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#b98050", chasuble: "#d8b04a" } }
         gregory-h: { body: man-beard, figure: early-bishop-idle, mark: b2, halo: add, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c08a58", chasuble: "#8a6a3a" } }
-        peter-h: { body: man-beard, figure: early-bishop-idle, mark: b3, halo: add, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c08a58", chasuble: "#4a7a9a" } }
+        peter-h: { body: man-beard, figure: early-bishop-idle, mark: b3, halo: add, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#c08a58", chasuble: "#4a7a9a" } }
     church:
       set: icon-corner
       feast: icon-saint-macrina
