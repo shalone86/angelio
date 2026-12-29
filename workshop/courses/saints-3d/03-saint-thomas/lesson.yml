@@ -157,8 +157,8 @@ sections:
     voices: { "Peace be": jesus, "Do not be": jesus }
     cues:
       - { at: 0, go: again, camera: wide, john-b: hands-back, peter-b: arms-crossed, matthew-b: think }
-      - { at: And Jesus came, show: jesus-b, thomas-b: { head: right } }
-      - { at: He showed, camera: meet, thomas-b: { walk: thomas-near, head: ahead }, jesus-b: hold-out, john-b: stand, peter-b: stand }
+      - { at: And Jesus came, show: jesus-b, jesus-b: { mouth: smile }, thomas-b: { head: right } }
+      - { at: He showed, camera: meet, thomas-b: { walk: thomas-near, head: ahead }, jesus-b: { pose: hold-out, mouth: auto }, john-b: stand, peter-b: stand }
       - { at: And Thomas said, thomas-b: { walk: thomas-kneel, pose: kneel } }
 
   - id: quote-2
@@ -176,7 +176,7 @@ sections:
     voices: { "Blessed are": jesus }
     cues:
       - { at: 0, thomas-b: pray }
-      - { at: Blessed are, jesus-b: pray }
+      - { at: Blessed are, jesus-b: { pose: pray, mouth: smile } }
       - { at: We can't, camera: wide }
 
   - id: lord-q

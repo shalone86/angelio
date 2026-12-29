@@ -165,6 +165,7 @@ sections:
       we remember how much Jesus loves us.
     cues:
       - { at: And on the, camera: risen, show: [jesus-r, mary-r, w-r], light: tomb.stone }
+      - { at: we remember how, jesus-r: { mouth: smile } }
 
   - id: shows
     say: "What does the cross help us remember? how much Jesus loves us, what day it is, or how tall we are?"

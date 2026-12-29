@@ -180,6 +180,7 @@ sections:
       - { at: the breath of life, camera: near, ease: 5, e-adam: { head: up } }
       - { at: Our life, e-adam: { head: up-left, pose: hold-out } }
       - { at: One day, go: risen, camera: wide, light: icon.light, r-solomon: { head: right }, r-isaiah: { head: left } }
+      - { at: Jesus promises, jesus-i: { mouth: smile }, r-eve: { mouth: smile } }
 
   - id: life
     say: "Who gave us the gift of life? God, a robot, or the wind?"

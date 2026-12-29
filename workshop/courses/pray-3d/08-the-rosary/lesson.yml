@@ -216,7 +216,7 @@ sections:
       - { at: In a joyful, go: bethlehem, camera: born }
       - { at: In a luminous, go: jordan, camera: mystery, light: [jordan.open, jordan.dove] }
       - { at: In a sorrowful, go: cross, camera: mystery }
-      - { at: And in, go: easter, camera: mystery, light: tomb.stone }
+      - { at: And in, go: easter, camera: mystery, light: tomb.stone, jesus-e: { mouth: smile } }
 
   - id: mystery-q
     say: "What are the mysteries? secret codes, moments with Jesus and the Virgin Mary, or magic tricks?"

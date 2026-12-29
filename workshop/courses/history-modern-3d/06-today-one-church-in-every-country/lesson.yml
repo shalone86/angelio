@@ -268,7 +268,7 @@ sections:
       - { at: 0, camera: wide, ease: 4, pope-b: hands-up }
       - { at: Who comes, go: home, camera: talk, grandpa: think, kid: stand }
       - { at: You do, grandpa: point, kid: hands-up }
-      - { at: "And you're never", go: hill, camera: wide, jesus-m: bless }
+      - { at: "And you're never", go: hill, camera: wide, jesus-m: { pose: bless, mouth: smile } }
 
   - id: quote-4
     say: "behold, I am with you always, until the end of the age"
