@@ -31,6 +31,7 @@ thumb:
     - { figure: child-girl-idle, size: 1.25, pos: [1.38, 0, 0.1], face: -0.35, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#c89060", dress: "#c84a5a", shoes: "#5a3b26" } }
 stage:
   set: rafqa-village
+  mouths: true               # small block mouths (his yes, Dec 28)
   cast:
     rafqa-v: { body: child-girl, figure: child-girl-idle, mark: girl, recolor: { "#3399cc": "#dcae84" }, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#dcae84", dress: "#c84a5a", shoes: "#5a3b26" } }
     mom-v: { body: woman, figure: woman-veil-idle, mark: mom, recolor: { "#f4efe6": "#f4efe6" }, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#dcae84", dress: "#3f8a7a", belt: "#3a2a20", shoes: "#3a2a20" } }
@@ -84,11 +85,11 @@ stage:
     heaven:
       set: martyrs-heaven
       cast:
-        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
-        rafqa-h: { body: woman, figure: saint-rafqa-idle, mark: martyr, halo: add, look: { eyes: "#2a1a10", skin: "#dcae84" } }
-        angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
-        angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
-        mary-h: { body: woman, figure: mary-idle, mark: h3, pose: pray-standing, halo: add, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#d8a878" } }
+        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus-by, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        rafqa-h: { body: woman, figure: saint-rafqa-idle, mark: martyr-by, halo: add, look: { eyes: "#2a1a10", skin: "#dcae84" } }
+        angel-h1: { body: man, figure: angel-halo-pray, mark: angel-l, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-h2: { body: man, figure: angel-halo-pray, mark: angel-r, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
+        mary-h: { body: woman, figure: mary-idle, recolor: { "#2a4f8f": "#4a8bdb", "#203d70": "#4a8bdb", "#7b2333": "#a8324c" }, mark: mary-by, pose: pray-standing, halo: add, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#d8a878" } }
     today:
       set: bzommar-yard
       cast:
@@ -154,10 +155,10 @@ sections:
 
   - id: explain-2
     say: >-
-      Quick! Rafqa hid the boy under her long robe. Shhh. She stood very still. The men looked, and looked. And then they went away. Rafqa was so brave! She saved the boy.
+      Quick! Rafqa hid the boy under her long robe. She stood very still, and very quiet. The men looked, and looked. And then they went away. Rafqa was so brave! She saved the boy.
     cues:
       - { at: 0, camera: near, rafqa-s: hold-wide, boy-s: { walk: boy, speed: 1.4 } }
-      - { at: Shhh, rafqa-s: { pose: hands-back, eyes: normal }, hide: boy-s }
+      - { at: She stood, rafqa-s: { pose: hands-back, eyes: normal }, hide: boy-s }
       - { at: The men looked, camera: wide }
       - { at: And then they, fig-1: { walk: off, speed: 2.2 }, fig-2: { walk: off, speed: 2.2 } }
       - { at: Rafqa was so, camera: near, hide: [fig-1, fig-2], show: boy-s, boy-s: { walk: boy-by, speed: 1.0, eyes: normal }, rafqa-s: hold-wide, w-1: { pose: hands-up, eyes: normal }, w-2: { pose: hands-up, eyes: normal } }
@@ -244,14 +245,14 @@ sections:
       - { at: 0, camera: wide, rafqa-r: { pose: hold-out, eyes: closed } }
       - { at: Then came a, go: feast, camera: wide, nun-1: pray-standing, nun-2: pray-standing, nun-3: pray-standing, nun-4: pray-standing }
       - { at: And she crawled, show: rafqa-f, rafqa-f: { pose: kneel, eyes: closed } }
-      - { at: Everyone was so, nun-1: hands-up, nun-2: { pose: hold-wide, eyes: wide }, nun-3: hands-up, nun-4: { pose: hold-wide, eyes: wide } }
+      - { at: Everyone was so, nun-1: { pose: hands-up, mouth: surprised }, nun-2: { pose: hold-wide, eyes: wide }, nun-3: { pose: hands-up, mouth: surprised }, nun-4: { pose: hold-wide, eyes: wide } }
 
   # 5. Heaven, and today
   - id: heaven
     say: >-
       In the year 1914, when Rafqa had gotten old, she died, and she went to be with Jesus. Now she can see him! And in the year 2001, the pope named her a saint.
     cues:
-      - { at: 0, go: heaven, camera: wide, rafqa-h: pray-standing }
+      - { at: 0, go: heaven, camera: beside, rafqa-h: pray-standing }
 
   - id: land-q
     say: "Where was Rafqa from? The North Pole, lebanon, or the moon?"

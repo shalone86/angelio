@@ -35,6 +35,7 @@ thumb:
 
 stage:
   set: grandpas-study
+  mouths: true               # small block mouths (his yes, Dec 28)
   cast:
     grandpa: { body: old-man, figure: old-man-idle, mark: host, hidden: true, poses: { sheet: old-man-poses }, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#8a5638", shirt: "#8c3b46", belt: "#3a2820", shoes: "#3a2a20" } }
     kid: { body: child, figure: child-idle, mark: kid, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36", shirt: "#4f8ab8", shoes: "#3a2a20" } }
@@ -172,6 +173,7 @@ sections:
     cues:
       - { at: 0, camera: wide, ease: 4, thomas-s: { head: ahead }, stu-1: hands-back }
       - { at: And he was, thomas-s: stand, stu-2: hands-up }
+      - { at: an ox makes, sfx: ox }
 
   - id: ox-q
     say: "What animal did the students call Thomas? A lion, a mouse, or an ox?"

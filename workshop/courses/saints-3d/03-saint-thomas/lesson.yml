@@ -31,6 +31,7 @@ thumb:
     - { figure: jesus-risen-idle, size: 1.1, pos: [-1.35, 0, -0.1], face: 0.35, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
 stage:
   set: thomas-road
+  mouths: true               # small block mouths (his yes, Dec 28)
   cast:
     jesus: { body: man-beard, figure: jesus-idle, mark: r1, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
     thomas: { body: man, figure: man-idle, mark: r2, look: { hair: "#141014", eyes: "#2a1a10", skin: "#a8703e", shirt: "#6b3fa0", belt: "#4a3020", shoes: "#5a4030" } }
@@ -156,8 +157,8 @@ sections:
     voices: { "Peace be": jesus, "Do not be": jesus }
     cues:
       - { at: 0, go: again, camera: wide, john-b: hands-back, peter-b: arms-crossed, matthew-b: think }
-      - { at: And Jesus came, show: jesus-b, thomas-b: { head: right } }
-      - { at: He showed, camera: meet, thomas-b: { walk: thomas-near, head: ahead }, jesus-b: hold-out, john-b: stand, peter-b: stand }
+      - { at: And Jesus came, show: jesus-b, jesus-b: { mouth: smile }, thomas-b: { head: right } }
+      - { at: He showed, camera: meet, thomas-b: { walk: thomas-near, head: ahead }, jesus-b: { pose: hold-out, mouth: auto }, john-b: stand, peter-b: stand }
       - { at: And Thomas said, thomas-b: { walk: thomas-kneel, pose: kneel } }
 
   - id: quote-2
@@ -175,7 +176,7 @@ sections:
     voices: { "Blessed are": jesus }
     cues:
       - { at: 0, thomas-b: pray }
-      - { at: Blessed are, jesus-b: pray }
+      - { at: Blessed are, jesus-b: { pose: pray, mouth: smile } }
       - { at: We can't, camera: wide }
 
   - id: lord-q

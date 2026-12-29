@@ -99,7 +99,7 @@ test("the 3D kits don't take each other's rooms or props", () => {
   const owner = {};
   for (const k of KITS) {
     const C = loadCore([k]);
-    for (const name of [...Object.keys(C.SETS), ...Object.keys(C.PROPS)].filter((n) => !base.has(n))) {
+    for (const name of new Set([...Object.keys(C.SETS), ...Object.keys(C.PROPS)].filter((n) => !base.has(n)))) {   // (one kit may use a name for a room and for a prop: `found-cross`)
       assert.ok(!owner[name], `"${name}" is in both kits/${owner[name]}.js and kits/${k}.js`);
       owner[name] = k;
     }
@@ -353,7 +353,7 @@ test("every teaching lesson has a host whose mouth moves as the lesson is told (
 
 test("gray spots in the hosts' hair and beard go with the head (his note, Dec 26, 2026)", needsYaml, async () => {
   const { figureCells } = await import("../scripts/three.mjs"), { splitHead } = loadCore(), look = { hair: "#0e0c0d", eyes: "#120d0b", skin: "#94694e" };
-  const gray = (c) => ["#75716f", "#4e4b4a", "#8f8b8c", "#5f5b5d"].includes(String(c[3]).toLowerCase());
+  const gray = (c) => ["#75716f", "#4e4b4a", "#8f8b8c", "#5f5b5d", "#2c292b"].includes(String(c[3]).toLowerCase());
   for (const who of ["host-dad-idle", "host-mom-idle"]) for (const f of figureCells(who, look)) {
     const { head, body } = splitHead(f, look.eyes, 1, look.hair);
     assert.ok(head.some(gray), who); assert.equal(body.filter(gray).length, 0, `${who}: a gray spot stays on the clothes`);
@@ -383,4 +383,10 @@ test("a TV's picture gets as sharp as it can keep up with, and no sharper", () =
   assert.deepEqual(run((h) => (h > 800 ? 60 : 20)), [720, 2, true], "tries sharper once, comes back, and stays");
   assert.equal(run((h) => (h * h) / 4000)[0], 432, "a weak one goes all the way down");
   assert.equal(run(() => 90)[0], 720, "slow whatever the picture: it stays as sharp as it began");
+});
+
+test("a halo's hidden shape stays behind its light, or every halo is gone (Dec 27)", () => {
+  const src = fs.readFileSync(new URL("../three/core.js", import.meta.url), "utf8"), f = src.slice(src.indexOf("function haloLight("), src.indexOf("function haloLight(") + 3500);
+  const [shape, light] = [...f.matchAll(/polygonOffsetUnits: (\d+)/g)].map((m) => +m[1]);
+  assert.ok(shape > light, `shape ${shape}, light ${light}`);
 });

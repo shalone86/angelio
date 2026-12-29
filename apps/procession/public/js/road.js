@@ -399,7 +399,7 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
       const v = pickVariant(kind);
       if (!v) return null;
       const body = buildAnimalGroup(THREE, v, { box, mat, basicMat: (c) => new THREE.MeshBasicMaterial({ color: c }) });
-      body.scale.setScalar(roadScale(kind, body.userData.bounds));
+      body.scale.setScalar(roadScale(kind, body.userData.bounds, v.id));
       body.rotation.y = Math.PI / 2; // the animals face +z, the road's animals face +x
       const wrap = new THREE.Group();
       wrap.add(body);

@@ -45,7 +45,7 @@ export const STAGES = [
     kinds: ["pothole", "person", "wanderer", "dog", "cat", "puddle", "car", "truck", "geese"], gap: [2.7, 0.95], speedStart: 11.0,
     windEvery: 28, bridgeEvery: 28, bossEvery: 85,
     blurb: "Endless Feast route! Every minute speeds up & shifts towns — face all four boss waves.",
-    rule: "Keep the candles burning! Every 60s shifts the route and boss waves test your crew.",
+    rule: "Keep the candles burning! Every 60 seconds shifts the route and boss waves test your crew.",
   },
 ];
 

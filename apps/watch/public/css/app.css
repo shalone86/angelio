@@ -45,6 +45,7 @@ html.click-along-full, html.click-along-full body { overflow: hidden; }
 .watch-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 .up-next { display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; padding: 10px; border-radius: 14px;
   background: var(--yellow-soft); font-weight: 700; }
+.reviewed { max-width: 60ch; margin: 14px auto 0; text-align: center; font-size: .9rem; line-height: 1.45; opacity: .8; text-wrap: balance; }
 .words h3 { margin: 14px 0 4px; font-size: 1.1rem; }
 .words p { margin: 6px 0; line-height: 1.55; }
 .words .refs { margin-left: 4px; font-size: .75em; font-weight: 800; line-height: 0; opacity: .75; }

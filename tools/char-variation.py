@@ -2322,6 +2322,12 @@ def jesus_risen_orans():
     return h, k, p, put_hat(his_pray(f, "out", bob=True), "halo")
 
 
+def jesus_risen_bless():
+    """The risen Jesus blessing with his right hand, as he went up to heaven (his note, Dec 27, 2026)."""
+    h, k, p, f = clergy([WHITE] * 4, "#e6dfcc", beard=True)
+    return h, k, p, put_hat(arms(f, "bless"), "halo")
+
+
 def king_david_staff():
     """King David holding a staff in his hand (his ask, Dec 21, 2026): his own one-hand hold on each idle frame, the
     sleeve in the robe's purple, and a wooden staff with a gold top that goes up and down with the hand."""
@@ -2453,7 +2459,7 @@ MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old
           "bishop-mass-bless": lambda: with_hat(lambda: (lambda m: (*m[:3], arms(m[3], "offer")))(recolor_top("priest-mass-idle", lambda *a: a[3])), "mitre-west"),   # the bishop at Mass, his right hand held out to anoint (Confirmation)
           "child-asleep": lambda: lying(lambda: read("child-idle")), "child-girl-asleep": lambda: lying(lambda: read("child-girl-idle")),   # his sleeper rule, for a bedroom
           "joseph-asleep": lambda: lying(joseph_idle), "mary-asleep": lambda: lying(mary_idle),
-          "jesus-risen-idle": jesus_risen_idle, "jesus-risen-orans": jesus_risen_orans, "king-david-staff-idle": king_david_staff, "jesus-crucified": lambda: crucified("man-beard-idle", blood=True, halo=True),
+          "jesus-risen-idle": jesus_risen_idle, "jesus-risen-orans": jesus_risen_orans, "jesus-risen-bless": jesus_risen_bless, "king-david-staff-idle": king_david_staff, "jesus-crucified": lambda: crucified("man-beard-idle", blood=True, halo=True),
           **{f"{b}-kneel-{p}": (lambda b=b, p=p: kneel_pray(b, p)) for b in ("man", "man-beard", "woman", "child") for p in HIS_PRAYER},
           # the girl: no arms raised, her side hair covers it (his note, Dec 20)
           "child-girl-kneel-forward": lambda: kneel_pray("child-girl", "forward"), "child-girl-kneel-up-front": lambda: kneel_pray("child-girl", "up-front"), "child-girl-kneel-out": lambda: kneel_pray("child-girl", "out"),
@@ -4101,19 +4107,23 @@ MAKERS.update({"lady-of-lourdes-idle": lambda: lady_in_white("lourdes"), "lady-o
 
 def host_dad(pose="idle"):
     """The dad host in black (his picks, Dec 26, 2026): the plain man with a beard, a few gray spots in the beard, a black hoodie with the hood
-    down and gray strings, black trousers. Hair and skin are the usual markers; the clothes are a cooler, lighter black than the hair."""
+    down and black strings, black trousers (all black: his note, Dec 27, 2026). Hair and skin are the usual markers; the clothes are black, a touch cooler than the hair, so the arms and the hood still show."""
     h, k, p, fs = man_beard_poses() if pose == "poses" else read(f"man-beard-{pose}")
     out = []
     for f in fs:
         v = {(x, y, z): c for x, y, z, c in f if c != INSIDE}; e = max(z for (_, _, z), c in v.items() if c == "#0066ff")
         for q, c in v.items():
-            if c not in (HAIR, SKIN, "#0066ff", "#00ff00"): v[q] = "#15161a" if q[2] == 0 else "#23252b" if q[2] == 1 else "#2b2d34"
+            if c not in (HAIR, SKIN, "#0066ff", "#00ff00"): v[q] = "#08080a" if q[2] == 0 else "#0d0d10" if q[2] == 1 else "#121215"
+        for q in ((1, 2, e - 1), (1, 3, e - 1), (5, 2, e - 1), (5, 3, e - 1), (2, 2, e - 2), (3, 2, e - 2), (4, 2, e - 2)):
+            if v.get(q) == HAIR: v[q] = "#2c292b"                    # the beard, a little lighter than the hoodie (his note, Dec 27)
         for x, y, z, c in ((2, 2, e - 2, "#75716f"), (5, 2, e - 1, "#4e4b4a"), (5, 3, e - 1, "#75716f"), (1, 3, e, "#4e4b4a")):
-            if v.get((x, y, z)) == HAIR: v[(x, y, z)] = c
-        for x in (2, 3, 4): v.setdefault((x, 6, e - 2), "#23252b")   # the hood on his back
-        if (3, 5, e - 3) not in v and e > 4: v[(3, 5, e - 3)] = "#23252b"
+            if v.get((x, y, z)) in (HAIR, "#2c292b"): v[(x, y, z)] = c
+        if e > 4:                                                    # the hood, lying right against his back in every frame (his note, Dec 28: from the side it stood a block away from him)
+            for x, z in ((2, e - 2), (3, e - 2), (4, e - 2), (3, e - 3)):
+                ys = [y for a, y, b in v if a == x and b == z]
+                if ys: v.setdefault((x, max(ys) + 1, z), "#1a1a1e")
         if e > 4:                                                    # (his crouched frame hides the chest)
-            for x in (2, 4): v[(x, min(y for a, y, z in v if a == x and z == e - 3), e - 3)] = "#565a65"
+            for x in (2, 4): v[(x, min(y for a, y, z in v if a == x and z == e - 3), e - 3)] = "#08080a"
         out.append([(*q, c) for q, c in v.items()])
     return h, k, p, out
 
@@ -4125,7 +4135,7 @@ def host_mom(pose="idle"):
     for f in fs:
         v = {(x, y, z): c for x, y, z, c in f if c != INSIDE}; e = max(z for (_, _, z), c in v.items() if c == "#0066ff")
         for q, c in v.items():
-            if c not in (HAIR, SKIN, "#0066ff"): v[q] = "#1f5a3c" if q[2] == 0 else "#2f8a58"
+            if c not in (HAIR, SKIN, "#0066ff", "#00ff00"): v[q] = "#1f5a3c" if q[2] == 0 else "#2f8a58"
         for z in range(e + 2, e - 3, -1):
             for y in (2, 3):
                 if v.get((5, y, z)) == HAIR: v[(5, y, z)] = "#8f8b8c" if (z - e) % 2 else "#5f5b5d"
@@ -4157,6 +4167,7 @@ for _p in ("idle", "walk"):
     MAKERS[f"host-dad-{_p}"] = lambda _p=_p: host_dad(_p)
     MAKERS[f"host-mom-{_p}"] = lambda _p=_p: host_mom(_p)
 MAKERS["host-dad-poses"] = lambda: host_dad("poses")                # he dances at the party
+MAKERS["host-mom-poses"] = lambda: host_mom("poses")                # and she dances with him (Dec 28, 2026)
 
 
 def john_xxiii(pose="idle"):

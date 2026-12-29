@@ -103,9 +103,7 @@
       const ripple = Math.sin(z * 5.2 + Math.sin(x * 0.8) * 1.6) > 0.72;
       for (let y = Math.max(-1, Math.min(low, h - 1)); y <= h - 1; y++) land.set(ix, y, iz, h > 0 ? (y < h - 1 ? "#453d5c" : pick(["#57507a", "#514a72", "#5d5680"], ix, iz)) : bank ? pick(["#40504e", "#3a4a4a", "#475652"], ix, iz) : road ? (Math.abs(r - 0.42) < 0.11 ? "#625670" : pick(["#74687a", "#6e6276", "#7a6e80"], ix, iz)) : ripple ? "#524862" : pick(["#5a5068", "#5e546c", "#584e66"], ix, iz));
     }
-    const landM = land.mesh(THREE, G, { shadow: false }); landM.receiveShadow = true; scene.add(landM); scene.add(water.mesh(THREE, G, { shadow: false }));
-    const glintM = new THREE.MeshBasicMaterial({ color: "#c8d2ff" }), glints = [];                 // the moon on the water
-    for (let i = 0; i < 26; i++) { const x = -5.4 + (hash(i, 61) - 0.5) * 2.6 * (0.5 + i / 26), z = -6.3 - i * 0.09; const m = new THREE.Mesh(new THREE.BoxGeometry(0.18 + hash(i, 62) * 0.3, 0.012, 0.035), glintM); m.position.set(x, -0.188, z); scene.add(m); glints.push(m); }
+    const landM = land.mesh(THREE, G, { shadow: false }); landM.receiveShadow = true; scene.add(landM); scene.add(root.LessonCore.voxels.liveWater(THREE, water.mesh(THREE, G, { shadow: false }), { deep: "#1c2a5c", light: "#3a4c8c", sky: "#6a7ab8", sun: "#dfe6ff", flow: [0.18, 0] }));
     const reeds = new Vox();                                                                        // papyrus along both banks
     for (let i = 0; i < 230; i++) { const x = -9.5 + hash(i, 41) * 22, far = hash(i, 42) < 0.35, z = (far ? bankF(x) : bankN(x)) + (hash(i, 43) - 0.5) * 0.5, a = Math.round(x / 0.05), c = Math.round(z / 0.05), h = 9 + Math.floor(hash(i, 44) * 11);
       for (let y = -3; y < h; y++) reeds.set(a, y, c, y % 5 ? "#3c5a48" : "#35503f"); for (const [p, q] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) reeds.set(a + p, h, c + q, "#5a7a52"); reeds.set(a, h, c, "#6a8a5a"); }
@@ -143,8 +141,8 @@
     box(1.35, 0.03, 0.66, "#8a6a4a", -1.3, 0.016, 0.5, { cast: false }); box(1.25, 0.032, 0.08, "#5a7a6a", -1.3, 0.017, 0.5, { cast: false });   // Joseph's own mat, by the fire
     // a small fire, burned low
     for (let i = 0; i < 7; i++) { const a = i / 7 * Math.PI * 2; box(0.1, 0.07, 0.1, "#6a6470", 0.1 + Math.cos(a) * 0.22, 0.035, 1.5 + Math.sin(a) * 0.22); }
-    const ember = box(0.16, 0.06, 0.16, "#e8541a", 0.1, 0.05, 1.5, { cast: false, emissive: new THREE.Color("#ff6a1a") });
-    const flame = box(0.07, 0.12, 0.07, "#ffb347", 0.1, 0.13, 1.5, { cast: false, emissive: new THREE.Color("#ff9a2a") });
+    for (const [ry, y] of [[0.5, 0.05], [2.2, 0.08]]) { const m = box(0.34, 0.07, 0.07, "#4a2e1c", 0.1, y, 1.5); m.rotation.y = ry; }
+    const burn = root.LessonCore.livingFire(THREE, scene, 0.1, 0.1, 1.5, 0.4);
     const fire = new THREE.PointLight("#ff9a4a", 1.1, 6, 1.5); fire.position.set(0.1, 0.5, 1.5); scene.add(fire);
     const fill = new THREE.PointLight("#c8d4ff", 0.6, 9, 1.3); fill.position.set(-1.0, 2.2, 2.2); scene.add(fill);     // on their faces
     scene.add(new THREE.HemisphereLight("#a8b4e8", "#4a4458", 0.72));
@@ -167,8 +165,7 @@
       },
       tick(t, idle) {
         const f = 1 + Math.sin(idle * 11) * 0.14 + Math.sin(idle * 17.3) * 0.08;
-        flame.scale.y = f; fire.intensity = 1.1 * f; ember.material.emissiveIntensity = 0.8 + Math.sin(idle * 5) * 0.2;
-        glints.forEach((g, i) => { g.scale.x = 0.7 + Math.sin(idle * 1.6 + i * 1.7) * 0.3; });
+        burn(idle); fire.intensity = 1.1 * f;
         stars.forEach((s, i) => { if (i % 5 === 0) s.visible = Math.sin(idle * 1.3 + i) > -0.85; });
       },
     };
@@ -204,24 +201,32 @@
       const d = 0.22 + hash(i, 61 + side) * 0.3, h = 0.14 + hash(i, 62 + side) * 0.16, out = 0.02 + hash(i, 65) * 0.03;
       box(0.1, h, d, STONES[(i + 2) % 5], side * (HX - 0.04 - out), 0.1 + hash(i, 64 + side) * (H - 0.25), -1.7 + hash(i, 63 + side) * 3.2, { cast: false, recv: false });
     }
+    box(2 * HX + 0.6, 0.17, 0.28, "#8a7654", 0, H + 0.08, WZ, { cast: false, recv: false }); for (const x of [-1, 1]) box(0.28, 0.17, 3.7, "#7e6b4c", x * (HX + 0.15), H + 0.08, -0.1, { cast: false, recv: false });   // mud up to the reeds: a strip of sky showed
     // the roof: crooked poles, and reeds laid over them
     box(4.9, 0.08, 4.0, "#8a7a4a", 0, H + 0.2, -0.1, { cast: false, recv: false });
     for (let i = 0; i < 6; i++) box(4.8, 0.1 + hash(i, 71) * 0.05, 0.11 + hash(i, 72) * 0.05, i % 2 ? WOOD : DWOOD, 0, H + 0.08, -1.75 + i * 0.66 + hash(i, 73) * 0.1, { cast: false, recv: false, ry: (hash(i, 74) - 0.5) * 0.05 });
     for (let i = 0; i < 14; i++) box(0.05, 0.14 + hash(i, 76) * 0.12, 0.05, "#a8985a", -2.0 + hash(i, 75) * 4.0, H + 0.04, 1.72, { cast: false, recv: false });   // reed ends hanging at the front
     // a cloth pulled aside at the doorway; outside: a fig tree, a stone well, far hills
     box(0.22, DT - 0.1, 0.05, "#8a5a4a", l + 0.11, (DT - 0.1) / 2 + 0.05, WZ + 0.19, { cast: false, recv: false });
-    box(0.22, 1.0, 0.22, "#6a5438", 1.9, 0.5, -4.6); for (const [dx, dy, sz] of [[0, 1.4, 1.1], [-0.4, 1.2, 0.7], [0.4, 1.25, 0.8]]) box(sz, sz * 0.6, sz, "#5a8a4a", 1.9 + dx, dy, -4.6);
-    box(0.7, 0.45, 0.7, "#b8a888", 0.8, 0.225, -4.0); box(0.5, 0.02, 0.5, "#3a5a7a", 0.8, 0.46, -4.0, { cast: false });
-    for (let i = 0; i < 5; i++) box(5, 1.2 + hash(i, 31) * 1.4, 1, i % 2 ? "#a8b888" : "#98a878", -8 + i * 4, 0.5, -10 - hash(i, 32), { cast: false, recv: false });
+    {   // through the door (it was one flat green slab): a well, a fig tree to the side, a path, and Nazareth's little white houses climbing the hill behind
+      const v = root.LessonCore.voxels, F = v.fineLayer(0.05), h = v.hash, P = (q, a, b) => q[Math.floor(h(a, b, 9) * q.length)], X0 = 1.9;
+      for (let x = -60; x <= 60; x++) for (let k = 0; k < 5; k++) { const top = Math.round(14 + k * 7 + Math.sin(x * 0.07 + k * 1.7) * 3 + (k === 4 ? Math.sin(x * 0.05) * 5 : 0)); for (let y = 0; y <= top; y++) F.set(x, y, -k * 14, y >= top - 1 ? P(["#a9b878", "#9cae6c", "#b6c284"], x >> 1, k) : P(k > 2 ? ["#b9bd8c", "#aeb584"] : ["#c4ae7c", "#b8a270", "#ccb888"], x >> 2, y >> 1)); }
+      for (const [hx, k, w, t] of [[-20, 1, 14, 10], [2, 1, 12, 12], [22, 1, 14, 9], [-8, 2, 12, 11], [13, 2, 11, 10], [-30, 2, 13, 10], [32, 2, 12, 12], [0, 3, 10, 9], [-19, 3, 10, 10], [22, 3, 11, 9]]) { const y0 = 13 + k * 7, z0 = -k * 14 + 1; for (let x = 0; x < w; x++) for (let y = 0; y < t; y++) for (let z = 0; z < 8; z++) F.set(hx + x, y0 + y, z0 + z, y === t - 1 ? "#cdb68e" : z === 7 && x > w / 2 && x < w / 2 + 4 && y < 6 ? "#6a4a2e" : z === 7 && x > 1 && x < 4 && y > 4 && y < 8 ? "#4a3a30" : P(["#efe4cc", "#e6d8bc", "#f4ecd8"], (x + hx) >> 2, y >> 1)); for (let x = 0; x < w; x += 1) F.set(hx + x, y0 + t, z0 + 7, "#d8c49c"); }
+      for (const [x, k, r] of [[-3, 1, 5], [17, 1, 5], [8, 2, 4], [-14, 2, 4], [14, 3, 4], [-33, 1, 6]]) F.ball(x * 0.05, (15 + k * 7) * 0.05 + r * 0.03, -k * 0.7 + 0.35, r * 0.05, r * 0.05, r * 0.045, (a, b, c) => P(["#6f9458", "#5f8449", "#7da266"], a, b + c), 0.25);
+      const far = F.mesh(THREE, { cast: false, recv: false }); far.position.set(X0, -0.1, -7.2); scene.add(far);
+      const T = v.fineLayer(0.05), tx = 2.75, tz = -4.6; T.box(tx - 0.1, 0, tz - 0.1, tx + 0.1, 1.05, tz + 0.1, (x, y, z) => P(["#6a5438", "#7a6244", "#5e4a30"], x + z, y >> 2)); for (const [dx, dy, dz, r] of [[0, 1.45, 0, 0.6], [-0.45, 1.25, 0.1, 0.42], [0.45, 1.3, 0, 0.45]]) T.ball(tx + dx, dy, tz + dz, r, r * 0.8, r * 0.85, (a, b, c) => (h(a, b, c) > 0.97 ? "#7a4a78" : P(["#5a8a4a", "#6a9a56", "#4c7a40"], a + c, b)), 0.25);
+      const wx = 1.15, wz = -4.0; for (let x = -8; x <= 8; x++) for (let z = -8; z <= 8; z++) { const d = Math.hypot(x, z); if (d > 8.2) continue; for (let y = 0; y < 9; y++) if (d > 5.6) T.set(T.r(wx) + x, y, T.r(wz) + z, P(["#b8a888", "#c6b898", "#a89876"], Math.round(Math.atan2(z, x) * 4 + (y >> 1)), y >> 1)); else if (y === 6) T.set(T.r(wx) + x, y, T.r(wz) + z, h(x >> 1, z >> 1) > 0.8 ? "#8fc4dc" : "#3f7f9f"); }
+      scene.add(T.mesh(THREE));
+    }
     // a niche in the wall with a clay lamp
     box(0.5, 0.4, 0.06, "#8a7654", -0.2, 1.55, WZ + 0.17, { cast: false, recv: false }); box(0.14, 0.05, 0.1, "#a8623a", -0.2, 1.4, WZ + 0.22, { cast: false });
     const nl = box(0.03, 0.06, 0.03, "#ffb347", -0.14, 1.455, WZ + 0.22, { cast: false, emissive: new THREE.Color("#ff9a2a") });
-    // Joseph's bench: a thick plank on two stumps; a board, a mallet, an adze; shavings; poles in the corner; tools on pegs
+    // Joseph's bench: a thick plank on two stumps; a board, a mallet, an adze; shavings; lumber by the wall; tools on pegs
     box(1.3, 0.1, 0.5, WOOD, -1.3, 0.62, -1.45, { ry: 0.03 }); box(0.32, 0.57, 0.32, DWOOD, -1.8, 0.285, -1.45, { ry: 0.3 }); box(0.3, 0.57, 0.3, "#5a3e20", -0.8, 0.285, -1.45, { ry: 0.6 });
     box(0.8, 0.05, 0.18, "#c8a878", -1.4, 0.695, -1.4, { ry: 0.14 });
     box(0.05, 0.05, 0.28, DWOOD, -0.85, 0.695, -1.4, { ry: 0.5 }); box(0.13, 0.09, 0.09, "#7a6a5a", -0.8, 0.7, -1.3, { ry: 0.5 });
     for (let i = 0; i < 10; i++) box(0.06, 0.02, 0.05, "#e0c898", -1.9 + hash(i, 41) * 1.3, 0.012 + (i % 3) * 0.004, -1.0 + hash(i, 42) * 0.45, { cast: false, ry: hash(i, 43) * 3 });
-    for (let i = 0; i < 3; i++) { const m = box(0.09, 1.7, 0.09, i % 2 ? "#7a5a34" : "#6a4a2a", -2.0 + 0.012 * i, 0.85, -0.3 + i * 0.2); m.rotation.z = -0.13; }
+    for (const [y, x, z, c] of [[0.04, -2.06, -0.42, "#8a6438"], [0.04, -1.93, -0.4, "#7a5a34"], [0.125, -2.05, -0.44, "#96703f"], [0.125, -1.94, -0.41, "#84603a"], [0.21, -2.0, -0.4, "#a07a48"]]) box(0.12, 0.08, 1.0, c, x, y, z);   // his lumber, stacked flat along the wall (poles that leaned there looked like a crooked beam: his note, Dec 28)
     for (const [x, w, h, c] of [[-1.75, 0.34, 0.1, "#7a7a80"], [-1.3, 0.06, 0.34, DWOOD], [-0.95, 0.2, 0.2, "#8a6a3a"]]) { box(0.04, 0.04, 0.12, DWOOD, x, 1.5, WZ + 0.2, { recv: false }); box(w, h, 0.03, c, x, 1.47 - h / 2, WZ + 0.22, { cast: false, recv: false }); }
     // the clay oven in the corner, with bread on a flat stone; a hand mill; water jars; a basket
     for (let k = 0; k < 4; k++) box(0.62 - k * 0.11, 0.14, 0.62 - k * 0.11, k % 2 ? "#a8704a" : "#9a6442", 1.72, 0.07 + k * 0.14, 1.0);

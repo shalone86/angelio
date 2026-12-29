@@ -33,6 +33,7 @@ thumb:
 
 stage:
   set: grandpas-study
+  mouths: true               # small block mouths (his yes, Dec 28)
   cast:
     grandpa: { body: old-man, figure: old-man-idle, mark: host, hidden: true, poses: { sheet: old-man-poses }, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#8a5638", shirt: "#8c3b46", belt: "#3a2820", shoes: "#3a2a20" } }
     kid: { body: child, figure: child-idle, mark: kid, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#e07a3a", shoes: "#3a2a20" } }
@@ -180,6 +181,7 @@ sections:
       - { at: They came, go: lake, camera: wide, rider: { walk: rider, speed: 1.1 }, one: { walk: one, speed: 0.9 }, two: { walk: two, speed: 0.7 }, three: { walk: three, speed: 0.8 }, q-e1: { walk: e1, speed: 0.6 }, q-e2: { walk: e2, speed: 0.6 } }
       - { at: About three, one: hands-back, nicholas: { head: right } }
       - { at: An Eastern, camera: card, ease: 5, nicholas: { head: ahead } }
+      - { at: They came, sfx: hooves }
 
   - id: quote-2
     say: the sign of unity of Christians in faith

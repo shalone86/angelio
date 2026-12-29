@@ -96,11 +96,12 @@ sections:
   # 1. We come together
   - id: lead-1
     say: >-
-      Ding dong! Do you hear the church bells? It's Sunday, and people are coming to church. Roman Catholics call it the Mass. Byzantine Catholics call it the Divine Liturgy. So what happens first? The Catechism says
+      Do you hear the church bells? It's Sunday, and people are coming to church. Roman Catholics call it the Mass. Byzantine Catholics call it the Divine Liturgy. So what happens first? The Catechism says
     cues:
       - { at: 0, camera: dad, card: none, dad: wave, kid: { head: up-left } }
       - { at: It's Sunday, go: mass, camera: people }
       - { at: Byzantine, go: east, camera: carry }
+      - { at: -1.6, toll: 1 }
 
   - id: quote-1
     say: All gather together.

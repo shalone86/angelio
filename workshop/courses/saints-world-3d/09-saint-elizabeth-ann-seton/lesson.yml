@@ -31,6 +31,7 @@ thumb:
     - { figure: child-girl-idle, size: 1.25, pos: [1.38, 0, 0.1], face: -0.35, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#7a4a2c", dress: "#e0a83a", shoes: "#5a3b26" } }
 stage:
   set: seton-parlor
+  mouths: true               # small block mouths (his yes, Dec 28)
   cast:
     seton-v: { body: woman, figure: woman-idle, mark: liz, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a", dress: "#7a4a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
     seton-p: { body: woman, figure: woman-idle, mark: piano, hidden: true, instant: true, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a", dress: "#7a4a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
@@ -86,11 +87,11 @@ stage:
     heaven:
       set: martyrs-heaven
       cast:
-        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
-        seton-h: { body: woman, figure: saint-seton-idle, mark: martyr, halo: add, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
-        angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
-        angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
-        mary-h: { body: woman, figure: mary-idle, mark: h3, pose: pray-standing, halo: add, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#d8a878" } }
+        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus-by, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        seton-h: { body: woman, figure: saint-seton-idle, mark: martyr-by, halo: add, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-h1: { body: man, figure: angel-halo-pray, mark: angel-l, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-h2: { body: man, figure: angel-halo-pray, mark: angel-r, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
+        mary-h: { body: woman, figure: mary-idle, recolor: { "#2a4f8f": "#4a8bdb", "#203d70": "#4a8bdb", "#7b2333": "#a8324c" }, mark: mary-by, pose: pray-standing, halo: add, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#d8a878" } }
     today:
       set: catholic-school
       cast:
@@ -203,6 +204,7 @@ sections:
       Tap the bell, to call the girls to school!
     ask:
       tap: bell.rope
+      sound: ring
       q: Tap the bell, to call the girls to school!
       hint: 4
       then: { light: bell.ring }
@@ -258,7 +260,7 @@ sections:
     say: >-
       Now Mother Seton is with Jesus in heaven. And in the year 1975, she became the very first saint who was born in the United States! Her sisters started many more schools, and they helped the sick, and the poor, and children who had no mom or dad.
     cues:
-      - { at: 0, go: heaven, camera: wide, seton-h: pray-standing }
+      - { at: 0, go: heaven, camera: beside, seton-h: pray-standing }
 
   - id: name-q
     say: "What did everybody call Elizabeth? Mother Seton, captain Betty, or queen of New York?"

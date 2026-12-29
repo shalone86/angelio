@@ -85,7 +85,7 @@
 
     // ── two stars: Carlo's dogs; small animals go by
     const live = stars > 1 && !still ? [LC.beastFree?.(THREE, scene, "dog-b", 6.2, 4.5, -0.7, 0.85, 0, null, [5.4, 5.1]), LC.beastFree?.(THREE, scene, "dog-b", -6.6, 4.4, 0.7, 0.75, 0, { "#d89a5a": "#e8e0d2" }, [-5.9, 5.1])].filter(Boolean) : [];
-    const ROUND = 103, walkers = stars > 1 && critters?.(THREE, scene, [{ is: "rabbit-a", from: [-7.8, 0, 6.0], to: [7.8, 0, 6.0], first: 9, every: 2 * ROUND, across: true }, { is: "cat-b", from: [7.8, 0, 6.0], to: [-7.8, 0, 6.0], first: ROUND + 8, every: 2 * ROUND, speed: 0.75, across: true }, { is: "bird-b", from: [-14, 2.6, 0.4], to: [14, 3.0, 0], first: 6, every: ROUND, across: true }]);
+    const ROUND = 103, walkers = stars > 1 && critters?.(THREE, scene, [{ is: "rabbit-a", from: [-7.8, 0, 6.0], to: [7.8, 0, 6.0], first: 9, every: 2 * ROUND, across: true }, { is: "cat-fluffy-ginger", from: [7.8, 0, 6.0], to: [-7.8, 0, 6.0], first: ROUND + 8, every: 2 * ROUND, speed: 0.75, across: true }, { is: "bird-b", from: [-14, 2.6, 0.4], to: [14, 3.0, 0], first: 6, every: ROUND, across: true }]);
 
     // ── three stars: the fruits light up, the rainbow, the doves, the animals of the whole world
     const LIGHT = 92, BOW = 104, COME = 108; let bow = null, walk = null; const doves = [];

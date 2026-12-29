@@ -409,6 +409,9 @@ const KG_CSS = `.keep-going{display:flex;align-items:center;justify-content:cent
 .keep-going .kg-go{flex:0 1 auto;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-width:0;max-width:100%;min-height:56px;padding:6px 28px;text-decoration:none;font-size:1.15rem;line-height:1.2}
 .keep-going .kg-go small{font-weight:600;font-size:.8rem;opacity:.9;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .keep-going .kg-hear{min-width:48px;min-height:48px;padding:0;font-size:1.15rem}`;
+const SOUNDED = /(?:^|[^\p{L}\d'’])(?:[b-z]|sh|tch|dge|ch|th|wh|ph|gh|ck|ng|kn|wr|mb|qu|oo|ee|ea|ei|ie|ai|ay|oa|ow|igh|ew|ue|au|aw|ar|er|ir|ur|oi|oy|ou|ff|ll|ss|zz|ing|es|ves)(?![\p{L}'’])|\b[Ss]hort a\b|(?:^|\s)-\p{L}|\b(?:rupt|ject)\b/u;
+/** What the Keep going button says. A title made of letter sounds ("sh, ch, th") or word endings ("-tion, -ture") is only shown: those are said by the family's own recordings, never by a made voice. */
+export const keepGoingLines = (t) => (SOUNDED.test(t) ? ["Let's keep going!"] : [`Keep going with ${t}!`, `Next up: ${t}!`, `Let's keep going. ${t}!`]);
 /** Put the big "▶ Keep going" button at the top of an app's home (root = the app's #app element). One line in each app. */
 export function mountKeepGoing(root, appId, mod, remembered, opts = {}) {
   const doc = root?.ownerDocument;
@@ -427,7 +430,7 @@ export function mountKeepGoing(root, appId, mod, remembered, opts = {}) {
     <button type="button" class="btn kg-hear" aria-label="Hear: keep going with ${esc(t)}">🔊</button>`;
   root.prepend(box);
   root.querySelector?.(".play-btn")?.remove(); // one button to start, not two for the same lesson (his pick, Dec 19)
-  const lines = [`Keep going with ${t}!`, `Next up: ${t}!`, `Let's keep going. ${t}!`];
+  const lines = keepGoingLines(t);
   let said = false;
   const talk = (now) => Promise.all([import("./tts.js"), import("./vary.js"), import("./speech.js")]).then(async ([m, v, sp]) => {
     if (!box.isConnected) return;

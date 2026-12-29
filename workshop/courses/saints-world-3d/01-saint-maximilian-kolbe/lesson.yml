@@ -80,11 +80,11 @@ stage:
     heaven:
       set: kolbe-heaven
       cast:
-        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
-        max-h: { body: man, figure: saint-kolbe-idle, mark: martyr, halo: add, look: { hair: "#5a3a22", eyes: "#2a1a10", skin: "#f0c69a" } }
-        angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
-        angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
-        mary-h: { body: woman, figure: mary-idle, mark: h3, pose: pray-standing, halo: add, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#d8a878" } }
+        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus-by, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        max-h: { body: man, figure: saint-kolbe-idle, mark: martyr-by, halo: add, look: { hair: "#5a3a22", eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-h1: { body: man, figure: angel-halo-pray, mark: angel-l, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-h2: { body: man, figure: angel-halo-pray, mark: angel-r, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
+        mary-h: { body: woman, figure: mary-idle, recolor: { "#2a4f8f": "#4a8bdb", "#203d70": "#4a8bdb", "#7b2333": "#a8324c" }, mark: mary-by, pose: pray-standing, halo: add, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#d8a878" } }
       props:
         crowns-h: { kit: two-crowns, mark: crowns }
     today:
@@ -155,6 +155,7 @@ sections:
       Tap the printing press to make it go!
     ask:
       tap: machine.press
+      sound: press
       q: Tap the printing press to make it go!
       hint: 4
       then: { light: machine.run }
@@ -224,7 +225,7 @@ sections:
       - { at: and he sang, max-j: hold-wide, sing: true }
       - { at: After two weeks, camera: wide, max-j: { pose: pray-standing, eyes: closed } }
       - { at: After two, sing: none }
-      - { at: And he went, go: heaven, camera: wide, max-h: pray }
+      - { at: And he went, go: heaven, camera: beside, max-h: pray }
 
   - id: place-q
     say: "What did Father Maximilian do for the father? Took his place, gave him a horse, or taught him to swim?"
@@ -259,7 +260,7 @@ sections:
     cues:
       - { at: 0, go: rome, camera: wide, pope-j: hold-wide, dad-r: pray-standing, w-r: pray-standing, p-r: hands-back, q-r: pray-standing }
       - { at: when he was, camera: near }
-      - { at: Now Saint Maximilian, go: heaven, camera: wide, max-h: pray }
+      - { at: Now Saint Maximilian, go: heaven, camera: beside, max-h: pray }
       - { at: And he has, light: crowns-h.shine, max-h: hold-wide }
 
   - id: rome-q

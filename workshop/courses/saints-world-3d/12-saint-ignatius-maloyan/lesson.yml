@@ -33,6 +33,7 @@ thumb:
     - { figure: child-girl-idle, size: 1.25, pos: [1.38, 0, 0.1], face: -0.35, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#c89060", dress: "#e0a83a", shoes: "#5a3b26" } }
 stage:
   set: mardin-terrace
+  mouths: true               # small block mouths (his yes, Dec 28)
   cast:
     maloyan-v: { body: child, figure: child-idle, mark: boy, recolor: { "#3399cc": "#d8a878" }, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#d8a878", shirt: "#3f7ab8", shoes: "#5a3b26" } }
     mom-v: { body: woman, figure: woman-veil-idle, mark: mom, recolor: { "#f4efe6": "#c8603a" }, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#d8a878", dress: "#3f7a6a", belt: "#3a2a20", shoes: "#3a2a20" } }
@@ -93,11 +94,11 @@ stage:
     heaven:
       set: martyrs-heaven
       cast:
-        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
-        maloyan-h: { body: man-beard, figure: saint-maloyan-idle, mark: martyr, halo: add, look: { hair: "#2a1c14", eyes: "#2a1a10", skin: "#d8a878" } }
-        angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
-        angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
-        mary-h: { body: woman, figure: mary-idle, mark: h3, pose: pray-standing, halo: add, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#d8a878" } }
+        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus-by, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        maloyan-h: { body: man-beard, figure: saint-maloyan-idle, mark: martyr-by, halo: add, look: { hair: "#2a1c14", eyes: "#2a1a10", skin: "#d8a878" } }
+        angel-h1: { body: man, figure: angel-halo-pray, mark: angel-l, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-h2: { body: man, figure: angel-halo-pray, mark: angel-r, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
+        mary-h: { body: woman, figure: mary-idle, recolor: { "#2a4f8f": "#4a8bdb", "#203d70": "#4a8bdb", "#7b2333": "#a8324c" }, mark: mary-by, pose: pray-standing, halo: add, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#d8a878" } }
     today:
       set: armenian-today
       cast:
@@ -191,7 +192,7 @@ sections:
       - { at: 0, go: road, camera: wide, maloyan-r: { pose: hands-back, eyes: sad }, r-1: { pose: stand, eyes: sad }, r-2: { pose: stand, eyes: sad }, q-1: { pose: stand, eyes: sad }, q-2: { pose: stand, eyes: sad }, soldier-1: { pose: stand, eyes: angry }, soldier-2: { pose: stand, eyes: angry } }
       - { at: Ignatius stopped and, maloyan-r: { pose: pray-standing, eyes: normal }, r-1: pray-standing, r-2: pray-standing, q-1: pray-standing, q-2: pray-standing, q-3: pray-standing, q-4: pray-standing, q-5: pray-standing, q-6: pray-standing }
       - { at: He took a, camera: near, holds: { bread: maloyan-r }, maloyan-r: hold-out }
-      - { at: The priests gave, camera: wide, holds: { bread: none }, maloyan-r: hold-wide, r-1: hold-out, r-2: hold-out }
+      - { at: The priests gave, camera: wide, holds: { bread: none }, maloyan-r: { pose: hold-wide, mouth: straight }, r-1: hold-out, r-2: hold-out }
 
   - id: cloud-tap
     say: >-
@@ -214,7 +215,7 @@ sections:
     say: >-
       The cloud came down over all the people! One of the soldiers saw it. And he said,
     cues:
-      - { at: 0, camera: cloud, maloyan-r: hands-up, q-1: { pose: pray-standing, eyes: normal }, q-2: { pose: pray-standing, eyes: normal }, r-1: { pose: pray-standing, eyes: normal }, r-2: { pose: pray-standing, eyes: normal } }
+      - { at: 0, camera: cloud, maloyan-r: { pose: hands-up, mouth: auto }, q-1: { pose: pray-standing, eyes: normal }, q-2: { pose: pray-standing, eyes: normal }, r-1: { pose: pray-standing, eyes: normal }, r-2: { pose: pray-standing, eyes: normal } }
       - { at: One of the, soldier-1: { pose: stand, eyes: wide }, soldier-2: { pose: stand, eyes: wide } }
 
   - id: quote-1
@@ -257,7 +258,7 @@ sections:
     say: >-
       Now Ignatius is with Jesus in heaven, with all the people he took care of. He is a martyr. That means, he died because he would not stop loving Jesus. And in the year 2025, Pope Leo the Fourteenth named him a saint!
     cues:
-      - { at: 0, go: heaven, camera: wide, maloyan-h: pray-standing }
+      - { at: 0, go: heaven, camera: beside, maloyan-h: pray-standing }
 
   - id: hill-q
     say: "Where was Ignatius born? In a city on a hill, on a pirate ship, or in a submarine?"

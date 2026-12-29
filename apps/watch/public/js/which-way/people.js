@@ -67,6 +67,9 @@ export function dress(c, figs) {
     const eyes = (c.look?.eyes ?? "").toLowerCase(), at = (f) => { const x = f.filter((v) => String(v[3]).toLowerCase() === eyes); return x.length ? [Math.min(...x.map((v) => v[0])), Math.max(...x.map((v) => v[1])), Math.max(...x.map((v) => v[2]))] : null; };
     const plain = hand(paint(get(c.hat)))[0], mine = out.cells[0], a = at(mine), b = at(plain), k3 = (v) => v.slice(0, 3).join(), had = new Map(plain.map((v) => [[v[0] - b[0], v[1] - b[1], v[2] - b[2]].join(), v[3]]));
     const extra = mine.map((v) => [v[0] - a[0], v[1] - a[1], v[2] - a[2], v[3]]).filter((v) => v[1] >= -5 && had.get(k3(v)) !== v[3]);
+    // the hat takes the place of the crown of hair: the locks beside it go, or the hat looks sunk into the hair (his note, Dec 27)
+    const crown = Math.max(...plain.map((v) => v[1])), kept = new Set(mine.map((v) => [v[0] - a[0], v[1] - a[1], v[2] - a[2]].join())), locks = new Set(plain.filter((v) => v[1] === crown).map((v) => [v[0] - b[0], v[1] - b[1], v[2] - b[2]].join()).filter((k) => !kept.has(k)));
+    poses.sheet = poses.sheet.map((f) => { const e = at(f); return e ? f.filter((v) => !locks.has([v[0] - e[0], v[1] - e[1], v[2] - e[2]].join())) : f; });
     for (const f of poses.sheet) { const e = at(f); if (!e) continue; const now = new Map(f.map((v, i) => [k3(v), i])); for (const v of extra) { const n = [v[0] + e[0], v[1] + e[1], v[2] + e[2], v[3]], i = now.get(k3(n)); if (i == null) f.push(n); else f[i] = n; } }
   }
   // `belly: true`: a mother with a baby on the way, a round belly under her dress, in every pose where her belt shows

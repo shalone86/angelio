@@ -47,8 +47,8 @@ stage:
         manger: { kit: manger, mark: manger, baby: false }
         gifts: { kit: magi-gifts, mark: magi-gifts, start: empty }
         star: { kit: bethlehem-star, mark: star }
-        ox: { kit: ox, mark: ox }
-        donkey: { kit: donkey, mark: donkey }
+        ox: { kit: ox, size: 1.18, calm: true, mark: ox-big }   # the big calm ox (his yes, Dec 29)
+        donkey: { kit: donkey, size: 0.042, mark: donkey-big }
     prophet:
       set: hills
       cast:

@@ -57,8 +57,8 @@ stage:
         glory:  { kit: angel-glory, mark: glory, hidden: true }
         fire:   { kit: campfire, mark: fire }
         flock:  { kit: flock, mark: flock }
-        ox:     { kit: ox, mark: ox }
-        donkey: { kit: donkey, mark: donkey }
+        ox:     { kit: ox, size: 1.18, calm: true, mark: ox-big }   # the big calm ox (his yes, Dec 29)
+        donkey: { kit: donkey, size: 0.042, mark: donkey-big }
     eve:
       set: holy-eve
       table: 2.4   # his note, Dec 19: a big family, different in every video. Here: Mom, Dad, four kids (two of them teens)
@@ -123,6 +123,7 @@ sections:
       - { at: That shows us, shepherd: { walk: shepherd-path } }
       - { at: and the poor, shepherd: { walk: shepherd-visit } }
       - { at: came for everyone, shepherd: kneel }
+      - { at: where animals lived, sfx: ox }
 
   # quiz (his question): pick a card
   - id: shepherds

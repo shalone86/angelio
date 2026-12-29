@@ -32,6 +32,7 @@ thumb:
     - { figure: child-girl-idle, size: 1.25, pos: [1.2, 0, 0.1], face: -0.35, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e8c0a0", dress: "#4f9a6a", shoes: "#5a3b26" } }
 stage:
   set: ignatius-ephesus
+  mouths: true               # small block mouths (his yes, Dec 28)
   cast:
     john-e: { body: grandfather, figure: saint-john-old-idle, mark: john, look: { hair: "#b8b4ac", eyes: "#2a1a10", skin: "#d8a878" } }
     young-e: { body: man-beard, figure: man-beard-idle, mark: young, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c08a58", shirt: "#a8342e", belt: "#4a3020", shoes: "#5a4030" } }

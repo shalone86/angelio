@@ -146,6 +146,7 @@ sections:
       - { at: the three kings come, camera: parade, magi-1: { walk: k1, speed: 0.6 }, magi-2: { walk: k2, speed: 0.6 }, magi-3: { walk: k3, speed: 0.6 } }
       - { at: The children cheer, camera: crowd, c1: wave, c3: wave }
       - { at: throw sweets, camera: wide, light: sweets.toss, magi-1: wave, magi-2: wave, magi-3: wave }
+      - { at: The children cheer, sfx: cheer }
 
   - id: sweets-q
     say: True or false? In the parade, the kings throw snowballs at the children.

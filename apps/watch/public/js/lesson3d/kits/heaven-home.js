@@ -281,7 +281,7 @@
     const hm = H.mesh(THREE); hm.position.set(0, 0, -3.75); scene.add(hm);
     const F = layer(0.04); for (const [x0, x1, , z1, y] of steps) for (let x = x0 + 0.06; x < x1 - 0.06; x += 0.12) { const i = Math.round(x * 25), b = y === Y1 ? 0 : Y1; F.box(x, b, z1 + 0.02, x + 0.08, b + 0.1 + hash(i, 1) * 0.06, z1 + 0.09, LEAF[((i % 4) + 4) % 4]); F.box(x, b + 0.12 + hash(i, 1) * 0.06, z1 + 0.02, x + 0.09, b + 0.18 + hash(i, 1) * 0.06, z1 + 0.1, BLOOM[Math.floor(hash(i, 2, b ? 1 : 2) * 7)]); }
     const fm = F.mesh(THREE); fm.position.set(0.004, 0.003, 0.005); scene.add(fm);
-    const at = (x, y, z) => ({ pos: [x, y, z], face: -x * 0.07 }), marks = { jesus: { pos: [-0.62, Y1, -1.1], face: 0.04 }, mary: { pos: [0.72, Y1, -1.1], face: -0.04 } };
+    const at = (x, y, z) => ({ pos: [x, y, z], face: -x * 0.07 }), marks = { jesus: { pos: [0.72, Y1, -1.1], face: -0.04 }, mary: { pos: [-0.62, Y1, -1.1], face: 0.04 } };   // she stands at his right hand, the viewer's left (his note, Dec 28, 2026)
     [-3.5, -2.35, -1.2, 1.3, 2.45, 3.6].forEach((x, i) => (marks[`f${i + 1}`] = at(x, 0, 0.12 + (i % 2) * 0.1)));
     [-3.0, -1.82, 1.95, 3.1].forEach((x, i) => (marks[`m${i + 1}`] = at(x, Y1, -1.1)));
     [-3.7, -2.42, -1.24, 0.05, 1.32, 2.52, 3.75].forEach((x, i) => (marks[`k${i + 1}`] = at(x, Y2, -2.55)));
@@ -304,7 +304,7 @@
     const bed = roseBush(THREE, 0.95, 1.22, 0.7); bed.position.set(0, 0, -6.0); scene.add(bed);   // a round rose bush where the path divides, seen through the open gate
     let open = 0; const at = (x, z) => ({ pos: [x, 0, z], face: toward(x, z, 0, 0.9) * 0.62 });
     return {
-      marks: { jesus: { pos: [0, 0, -1.35], face: 0 }, l1: at(-1.75, -0.55), l2: at(-2.95, -0.75), l3: at(-3.95, -1.35), r1: at(1.75, -0.55), r2: at(2.95, -0.75), r3: at(3.95, -1.35) },
+      marks: { jesus: { pos: [0, 0, -1.35], face: 0 }, "jesus-2": { pos: [0.56, 0, -1.2], face: -0.04 }, "mary-2": { pos: [-0.62, 0, -1.1], face: 0.12 } /* side by side, she at his right hand */, l1: at(-1.75, -0.55), l2: at(-2.95, -0.75), l3: at(-3.95, -1.35), r1: at(1.75, -0.55), r2: at(2.95, -0.75), r3: at(3.95, -1.35) },
       solids: [[-5.2, Z + 0.15, 6.0, 0.9, 2.8], [5.2, Z + 0.15, 6.0, 0.9, 2.8]], solidNames: ["the wall of heaven", "the wall of heaven"],
       shots: { wide: { pos: [0.2, 2.2, 6.4], look: [0, 1.45, -2.4] }, quote: { pos: [0.2, 2.1, 8.6], look: [0, 2.55, -2.6] } },
       parts: { "gates.open": { fade: 3.2, set(k) { open = k; g.part.set(k); } } },

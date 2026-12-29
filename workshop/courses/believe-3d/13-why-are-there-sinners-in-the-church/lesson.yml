@@ -10,10 +10,10 @@ number: 13
 excerpt: >-
   We all do wrong things sometimes, and Jesus came for people like us. Meet Matthew and Peter, and see how Jesus forgives us and makes sinners into saints. For kids.
 watch_id: why-are-there-sinners-in-the-church
-kits: [believe, christmas, after-christmas, jesse-tree, places-bible, places-world, east, latin, places, the-cross, life-of-jesus, ascension, pentecost, town, risen, the-church, how-we-live, mercy]
+kits: [believe, christmas, after-christmas, jesse-tree, places-bible, places-world, east, latin, places, the-cross, life-of-jesus, ascension, pentecost, town, risen, the-church, how-we-live, mercy, advent, heaven-home, fine-places]
 kicker: What We Believe · Lesson 13
 voice:
-  speaker: "qwen:own-b"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
+  speaker: "qwen:own-f"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
 music:
   song: holy-god
   volume: 0.08
@@ -113,17 +113,15 @@ stage:
         priest-w: { body: man, figure: priest-idle, mark: confessor, pose: sit, look: { hair: "#5a5a5a", skin: "#e2b085", eyes: "#2a1a10" } }
         pen-w: { body: woman, figure: woman-idle, mark: penitent, pose: kneel, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#2f6a5a", belt: "#3a2820", shoes: "#3a2a20" } }
     heaven:
-      set: saints-heaven
+      set: heaven-gates   # the detailed one from lesson 15
       cast:
-        jesus-g: { body: man-beard, figure: jesus-risen-orans, mark: center, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
-        peter-g: { body: man, figure: peter-fisherman-idle, mark: saint-l2, pose: pray-standing, halo: add, look: { hair: "#5a3a1e", skin: "#c89060", eyes: "#2a1a10" } }
-        matthew-g: { body: man-beard, figure: joseph-idle, mark: saint-r2, pose: pray-standing, halo: add, recolor: { "#b8863b": "#8a6a2a", "#3f6b4a": "#6a3a2a" }, look: { hair: "#33200f", skin: "#c89060", eyes: "#2a1a10" } }
-        augustine-g: { body: man-beard, figure: saint-augustine-idle, mark: saint-r3, pose: pray-standing, halo: add, look: { hair: "#33200f", skin: "#a8703e", eyes: "#2a1a10" } }
-        olga-g: { body: woman, figure: saint-olga-idle, mark: saint-l4, pose: pray-standing, halo: add, look: { hair: "#5a3a1e", skin: "#f0c69a", eyes: "#2a1a10" } }
-        bakhita-g: { body: woman, figure: saint-bakhita-idle, mark: saint-l3, pose: pray-standing, halo: add, look: { hair: "#141014", skin: "#6f4329", eyes: "#2a1a10" } }
-        kateri-g: { body: woman, figure: saint-kateri-idle, mark: saint-r4, pose: pray-standing, halo: add, look: { hair: "#1a171c", skin: "#c08050", eyes: "#2a1a10" } }
-        ang-l: { body: woman, figure: angel-halo-pray, mark: angel-l, look: { hair: "#e8c060", skin: "#f0c69a", eyes: "#2a1a10" } }
-        ang-r: { body: woman, figure: angel-halo-pray, mark: angel-r, look: { hair: "#3a2414", skin: "#8a5a3a", eyes: "#2a1a10" } }
+        jesus-g: { body: man-beard, figure: jesus-risen-orans, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        peter-g: { body: man, figure: peter-fisherman-idle, mark: l1, pose: pray-standing, halo: add, look: { hair: "#5a3a1e", skin: "#c89060", eyes: "#2a1a10" } }
+        matthew-g: { body: man-beard, figure: joseph-idle, mark: r1, pose: pray-standing, halo: add, recolor: { "#b8863b": "#8a6a2a", "#3f6b4a": "#6a3a2a" }, look: { hair: "#33200f", skin: "#c89060", eyes: "#2a1a10" } }
+        augustine-g: { body: man-beard, figure: saint-augustine-idle, mark: r2, pose: pray-standing, halo: add, look: { hair: "#33200f", skin: "#a8703e", eyes: "#2a1a10" } }
+        olga-g: { body: woman, figure: saint-olga-idle, mark: l3, pose: pray-standing, halo: add, look: { hair: "#5a3a1e", skin: "#f0c69a", eyes: "#2a1a10" } }
+        bakhita-g: { body: woman, figure: saint-bakhita-idle, mark: l2, pose: pray-standing, halo: add, look: { hair: "#141014", skin: "#6f4329", eyes: "#2a1a10" } }
+        kateri-g: { body: woman, figure: saint-kateri-idle, mark: r3, pose: pray-standing, halo: add, look: { hair: "#1a171c", skin: "#c08050", eyes: "#2a1a10" } }
 
 sections:
   - id: title
@@ -186,7 +184,7 @@ sections:
 
   - id: explain-2
     say: >-
-      We are sinners, but the Church is holy, because Jesus is holy, and he never sins! Like a good mother, the Church holds us close and helps us to love. Priests need forgiveness, too, but Jesus still works through them.
+      We are sinners, but the Church is holy, because Jesus is holy, and he never sins! Like a good mother, the Church holds us close and helps us to love. Priests need forgiveness too, but Jesus still works through them.
     cues:
       - { at: 0, camera: people, g5: stand, g9: { head: left } }
       - { at: Like a good, g3: hands-back, g11: wave, g8: stand }
@@ -194,14 +192,14 @@ sections:
       - { at: but Jesus still, camera: wide, g12: stand, g10: stand }
 
   - id: holy-q
-    say: "Why is the Church holy? Because Jesus is holy, nobody ever sins, or it has a big door?"
+    say: "Why is the Church holy? Because Jesus is holy? Because nobody ever sins? Or because it has a big door?"
     ask:
       choose:
         - { text: "Jesus is holy", say: "Jesus is holy" }
         - { text: "Nobody ever sins", say: "nobody ever sins" }
         - { text: "It has a big door", say: "it has a big door" }
       answer: 1
-      recap: { say: "Why is the Church holy? Because Jesus is holy, nobody ever sins, or it has a big door?", q: "Why is the Church holy?", cues: [{ at: 0, dad: pockets, kid: arms-crossed }, { at: nobody ever, s2: think }] }
+      recap: { say: "Why is the Church holy? Because Jesus is holy? Because nobody ever sins? Or because it has a big door?", q: "Why is the Church holy?", cues: [{ at: 0, dad: pockets, kid: arms-crossed }, { at: nobody ever, s2: think }] }
     cues:
       - { at: 0, camera: ask }
 
@@ -231,6 +229,7 @@ sections:
       - { at: Three times, john-l: { head: right }, james-l: { head: left } }
       - { at: Yes, peter-l: { pose: pray-standing } }
       - { at: Jesus forgave, thomas-l: stand }
+      - { at: "Jesus forgave", jesus-l: { mouth: smile } }   # the risen Jesus: calm, a smile at the warm moments (he picked these ideas, Dec 28)
 
   - id: peter-q
     say: "What did Jesus ask Peter? Are you hungry, do you love me, or can you swim?"
@@ -256,7 +255,7 @@ sections:
     say: The greatest miracle that takes place in the Holy Church is the transfiguration of a sinner into a saint.
     quote: { cite: Christ – Our Pascha 289, highlight: a sinner into a saint }
     cues:
-      - { at: 0, go: heaven, camera: wide, card: quote, light: heaven.glory }
+      - { at: 0, go: heaven, camera: wide, card: quote, light: gates.open }
       - { at: end, card: none }
 
   - id: explain-4
@@ -284,7 +283,7 @@ sections:
   - id: teach
     say: >-
       Now you're the teacher! Why are there sinners in the Church? Which sentence goes on the board?
-      The Church is for perfect people. Jesus came to help sinners. Or, God does not see us.
+      The Church is for perfect people. Jesus came to help sinners. Or God does not see us.
     ask:
       choose:
         - { text: The Church is for perfect people., say: The Church is for perfect people }

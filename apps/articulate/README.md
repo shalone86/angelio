@@ -45,7 +45,7 @@ npx wrangler secret put APP_PASSCODE
 If you set a passcode, enter it once under **Settings → Speech checker** on each device.
 
 - Speech-to-text: `@cf/openai/whisper-large-v3-turbo`
-- Voice: `@cf/deepgram/aura-2-en` (40 natural voices, default Helena; cached at the edge). Each device can switch to its built-in voice in Settings.
+- Voice: `@cf/deepgram/aura-2-en` (40 natural voices, default Helena; cached at the edge). Settings picks Ashley (a woman’s voice) or Shalone (a man’s voice); this voice only reads the lines neither of them recorded.
 - Local dev: `npx wrangler dev` (the AI binding calls your Cloudflare account).
 
 ### Option B: Your own server (Docker) — my pick

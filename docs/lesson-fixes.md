@@ -95,7 +95,7 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - A night scene keeps the sky open and the ground light enough to see faces; a tall mountain hides the stars (Dec 20).
 - Two people who share a scene but not a moment (David and Isaiah) stand well apart, never on marks made for an embrace or anointing (Dec 20).
 - Ground patches each get their own height (`0.004 + i * 0.002`); patches on shared heights flickered in the Abraham scene (Dec 21).
-- A draft page carries the notes panel (`tools/lesson-notes-panel.html`, put before `</body>`; the artifact declares `db`): he types notes there and they are read from the `notes` collection; he does not use artifact comments (Dec 21).
+- A draft page carries the notes panel (`tools/lesson-notes-panel.html`, put before `</body>`; the artifact declares `db`): he types notes there and they are read from the `notes` collection; he does not use artifact comments (Dec 21). Each note has a "Jump to" button and, while hopping, a small bar with the note, back, again and next (his ask, Dec 27); every new draft page gets it.
 - Questions are spaced evenly: one after every point, so no long stretch of video without one, most of all in long lessons (he called the Story of Salvation's pacing the best; old lessons stay as they are) (Dec 21).
 - The class and the presenters are a mix: Black, Asian, Hispanic and white children and grown-ups, not all white (Dec 21).
 - A person shorter than what they look at looks up at it: the kid at the board gets `head: up` (Dec 21).
@@ -386,6 +386,7 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - **It has to run on a TV** (his Fire TV, Dec 26): "pressing play takes so long to start and the fps is real slow". People build only the poses they take, the voice is made a section at a time, a TV gets a lighter picture (`LessonCore.pace`), as sharp as it can keep smooth ("really low poly" was 540 lines). Left and right step from answer to answer.
 - **A crowd is his own characters, never simple stand-ins** (Lourdes and Fátima, Dec 26): "they're simple stand-ins". `SET_CROWDS` and `C.council.crowdOf`; the Council, the square at night, the balcony and World Youth Day were changed with it.
 - **Our Lady's clothes shimmer like her halo when she appears** (Lourdes and Fátima, Dec 26): cloth of light, `LIGHT_CLOTH` in `core.js`; the veil too.
+- **The risen Jesus wears the Easter sunrise robe** (his pick, Dec 27): any `jesus-risen-*` figure gets it by itself (`risenRobe` in `core.js`). Never recolor the robe to make it special.
 - **Folds of cloth never share a plane** (Martyrs Under Communism, Dec 26): the window flickered; each strip of the curtain has its own depth, and it hangs in front of the sill and the flower pot.
 - **What stands up or tips has an underside** (Dec 26): "half of the basement door is transparent". `skin(THREE, v, size, { under: true })`.
 - **Nothing on a table covers a face** (Dec 26): the prison table is lower and the glasses lie folded on it.
@@ -401,3 +402,45 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - **The host's mouth moves too** (Today, Dec 26): "the narrator mouth isn't moving while he talks". Whoever stands on the mark `host` talks with every word that isn't somebody else's, in questions as well (`storyteller` in `core.js`; `stage: { host: name }` for another).
 - **"You do!" is a command** (Dec 26): respell it `YOU DO`, so it is loud and falls. Coptic: `Koptik` (two words, `Cop tick`, sounded strange).
 - **Each course has its own thumbnail color** (Dec 26): "the early church and the middle ages have the same bg color". Early Church is gold (`#6a4410`, `#c8922e`, `#ffe9b0`, his pick), Middle Ages teal, Missions blue, Modern purple. Check the other courses before choosing one.
+- **How he says the hard words** (Dec 27): Assisi uh-SEE-zee (plain spelling), Laetare lay-TAH-ray (`Laytahray`), iconostasis eye-kuh-NAH-stuh-sis (plain spelling), Byzantine BIZ-uhn-teen, catechumen kat-uh-KYOO-muhn (plain spelling), Raphael rah-fah-EL (`Rahfaell` or `Rahfahel`; with dashes, `Rah-fah-el`, he heard it "separated by syllables"). Listen to a word in a whole sentence as well: one that is right by itself can sound strange there.
+- **The question is always on screen** (Dec 27): "the question text isn't there for someone who missed the audio but can read". Every question, tap and build shows its words, the first time as well as in the review (`player.js`). "Which sentence goes on the board?" brings the sentence before it along (`boardLine` in `core.js`). A question must make sense when only read.
+- **No plain boxes in the background** (Dec 27): "non-detailed backgrounds". An old place gets small blocks by its name in `LessonCore.DRESS` (`core.js`): stone, plaster, planks, paving, rock, round trees, woven rugs. Something to see through every window and door.
+- **All water is living water** (Dec 27): "all water should be new water as well". `liveWater`, or `drain` when the water shares a layer with the land; never flat blue boxes.
+- **All fire is living fire** (Dec 27): torches too (`livingFire`, held a little to the side so the pole is not across a face).
+- **A thing in somebody's hands is in the hands** (Rafqa's knitting, Dec 27): not beside them.
+- **Written once.** While a question or "Tap the…" is written on its card, the captions do not say the same words (Dec 27; player.js does it by itself).
+- **One hand is enough for a torch or a pole** (Dec 27): `hold-side` (his right arm) or `hold-side-left`, with `holds:`. The thing is beside his face and the other arm stays down.
+- **Hills far off have slopes, ridges and a lit side** (Dec 27: "the mountains in the back are 2d"). `meadow` in core.js makes them so; never a flat row of blocks.
+- **Holy Communion in an Eastern lesson is a plain loaf**, with no tray and no marks that read as candles (Dec 27).
+- **A knock on a door you can hear:** `knock: true` at any words (three knocks; `knock: 4` for four), soft enough to sit under the voice (his note on Jesus Is Risen, Dec 27).
+- **Two sentences that run together in every take:** `apart: ["He said, Jesus"]` in the lesson's `voice:` starts that sentence on a fresh breath. `wait: { "Mary!": 0.6 }` adds that much silence before a sentence, for emphasis (his notes, Dec 27).
+- **The robbers beside Jesus have their heads down and stressed faces; Jesus bows his head and closes his eyes at "he gave his life"** (his note, Dec 27). Check every lesson with a cross scene.
+- Far hills and mountains have depth (rows of steps with folds), never one flat wall. `fine-places.js`, `how-we-live.js` and `ascension.js` have examples; for new ones use `LessonCore.voxels.farRange`.
+- Animals at the manger stand beside the family where the camera sees them, not behind the people.
+- After choosing takes, check the pitch of each short sentence: a take can jump an octave higher than the sentences around it.
+- **A still picture never shows flicker** (his note, Dec 27: "Some flickering was missed. I couldn't see that from screenshots"). After any change to a set, the kit or the engine, run `tools/lesson-flicker-look.cjs` (surfaces that tie) AND `tools/lesson-flicker-time.cjs` (what blinks from frame to frame; `TV=1` for a TV) on the lessons that use it, all of them for the engine. About 6 seconds a lesson.
+- A painted wall, a new layer or a skin stands at least 1 cm clear of the wall behind it: the Byzantine church's side walls flickered all over (Nicaea, East and West).
+- Changing how much `untie` nudges a piece (`ahead` in core.js) means running the look check on ALL lessons: a flat -8 brought a far hill through a real 1 cm gap (Guadalupe), -3 left an edge-on wall flickering (Jesus Is Risen).
+- The flicker checks are happy when something is GONE (moving a halo's light behind its own hidden shape hid every halo, Dec 27). After an engine change also compare whole pictures, before and after, over all lessons: `tools/lesson-compare.cjs`.
+- Floorboards with gaps need plain dark boards under them: the bright grass outside blinked through the cracks when the camera moved (prayer corner, classroom, family bedroom).
+- Far hills and mountains are never one flat wall or a smooth dome (his question, Dec 28: "did we ensure all 2d mountains became detailed?"). Use `farRange` or `farHill`, and look at the far background of every new set.
+- A sea or lake runs past BOTH sides of the picture and back to a far shore ("it looks like a small river", Dec 28), also while it stands open: one wide sheet of `liveWater`, not a strip.
+- Every animal gets a few idles of its own kind, never only a tail or a breath ("like the donkey in the nativity scene", Dec 28). Make it with `beastFree`, `donkeyIn`, `horseIn` or `llamaAlive`, never a plain `animal()` or `asProp`. Then look where it stands: idles behind somebody's back are not seen (the ox and donkey now look over the manger).
+- An animal that eats keeps its four feet on the grass ("many animals rise up off the ground when doing eat animation", Dec 28), and no animal is made of a few big boxes: about as many blocks as the horse.
+- Cats and dogs differ from place to place (his picks, Dec 28: three cats in eight coats, three dogs), and the games have the same ones as the lessons.
+- **One Baby Jesus for every lesson, with a halo; sometimes swaddled, sometimes not** (his note, Dec 28): the prop `baby-jesus` (`swaddled: false` for the other kind, `lie: 1.3` in someone's arms). New lessons use it. Other people's babies stay `swaddled-baby` or `little-baby`, and have no halo.
+- **An ox stands a good deal taller than a grown-up** (his note, Dec 28): `{ kit: ox, size: 1.6, calm: true }` behind the family, `calm` so its big head never dips into someone. A donkey fits a rider: `size: 0.045`.
+- Our Lady in heaven stands beside Jesus, in clothes that shimmer (his note, Dec 28): `recolor` her dress to `#4a8bdb` and her veil to `#a8324c`.
+- The answers in a question are read as separate short questions, with a stop after each ("This list sounds rushed", Dec 28): "Because Jesus is holy? Because nobody ever sins? Or because it has a big door?"
+- Nothing leans against a wall without a reason: poles beside Nazareth's wall looked like a crooked beam (Dec 28).
+- Ribbons, streamers and flags carried in a line fly beside the line, never into the hair of the child behind (Dec 28).
+- In a party, check that nobody walks through anybody for the whole round, not only in the pictures.
+- A big animal behind people (the ox in the cave) moves slowly and very little: `size` with `calm: true` (his note, Dec 28).
+- Parts of the clothes, like a hood, must touch the body. Look at every new character from the side, too (the dad's hood stood a block behind his back; his note, Dec 28).
+- The choices of a question are short questions of their own, "A very big toy store? Being with God? Or a long nap on a cloud?", so the list is never rushed (his note, Dec 28).
+- A real sound on its moment, never a voice reading "ding dong" or "boom" (Dec 28): `sfx: <name>` at the words, `knock: true`, `toll: 1`. It starts when the thing starts and ends when it ends ("the ski sound should start as soon as she starts skiing"). Stones and falling wood need weight a phone can play (150 to 500 Hz).
+- In heaven the Virgin Mary shines and stands right beside Jesus, at his right hand, the viewer's left ("she should always be right next to Jesus", Dec 28): recolor `{ "#2a4f8f": "#4a8bdb", "#203d70": "#4a8bdb", "#7b2333": "#a8324c" }`; in `martyrs-heaven` use the marks `mary-by`, `jesus-by`, `martyr-by`, `angel-l`, `angel-r` and the shot `beside`.
+- **Mouths are on everywhere** (his yes, Dec 28): every new lesson gets `stage: { mouths: true }`, a party `mouths: smile` (everybody smiles, also while dancing). A `hold-wide` or `hands-up` pose smiles by itself: at a sad or serious moment give the cue `mouth: straight` or `sad`, then `mouth: auto`.
+- **Nobody stands in the slope of `beatitude-hill`** (his note, Dec 28): right of x -0.3 the grass is flat; left of it, take the height from the hill.
+- **The risen Jesus is calm, with a smile at warm moments** (his picks, Dec 28): cue `mouth: smile` when he says "Mary!", "Peace be with you", "I am with you always", or rises; `mouth: auto` or straight for the marks in his hands and serious words. Never a smile all the time.
+- **Animal sounds stay soft** (his note, Dec 28): the sheep was too loud, now 0.4.

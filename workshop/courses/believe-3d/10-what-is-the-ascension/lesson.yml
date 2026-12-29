@@ -9,10 +9,10 @@ number: 10
 excerpt: >-
   Forty days after Easter, Jesus blessed his friends and went up into heaven. He is getting a place ready for us, and he is still with us! For kids.
 watch_id: what-is-the-ascension
-kits: [believe, places-bible, places-world, east, latin, the-cross, ascension]
+kits: [believe, christmas, places-bible, places-world, east, latin, town, advent, places, the-cross, risen, ascension, pentecost, after-christmas, life-of-jesus, how-we-live, heaven-home, fine-places, sacraments]
 kicker: What We Believe · Lesson 10
 voice:
-  speaker: "qwen:own-b"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
+  speaker: "qwen:own-f"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
 music:
   song: holy-god
   volume: 0.08
@@ -40,7 +40,7 @@ stage:
     globe: { kit: globe, mark: table }
   away:
     room:
-      set: forty-days
+      set: forty-days-fine
       cast:
         jesus: { body: man-beard, mark: mary, figure: jesus-risen-orans, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
         peter: { body: man, figure: peter-fisherman-idle, mark: s9, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
@@ -57,7 +57,7 @@ stage:
     olives:
       set: mount-of-olives
       cast:
-        jesus-h: { body: man-beard, mark: jesus, figure: jesus-bless, recolor: { "#2f5fae": "#f2efe4", "#9a2a2a": "#e6dfcc", "#c9a640": "#e6dfcc" }, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        jesus-h: { body: man-beard, mark: jesus, figure: jesus-risen-orans, poses: { bless: jesus-risen-bless }, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
         mary-h: { body: woman, figure: mary-idle, mark: r3, poses: { kneel: mary-pray }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
         peter-h: { body: man, figure: peter-fisherman-idle, mark: l1, pose: pray-standing, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
         john-h: { body: man, figure: john-fisherman-idle, mark: r1, pose: pray-standing, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
@@ -73,17 +73,15 @@ stage:
         angel-1: { body: woman, figure: angel-halo-pray, mark: angel-1, hidden: true, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
         angel-2: { body: woman, figure: angel-halo-pray, mark: angel-2, hidden: true, look: { hair: "#4a2c1a", eyes: "#2a1a10", skin: "#c68c5a" } }
     heaven:
-      set: heaven
+      set: heaven-gates   # the detailed one from lesson 15
       cast:
-        jesus-g: { body: man-beard, mark: center, figure: jesus-risen-idle, pose: pray-standing, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
-        lucy: { body: woman, figure: saint-lucy-idle, halo: add, mark: saint-l4, pose: pray-standing, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0" } }
-        bakhita: { body: woman, figure: saint-bakhita-idle, halo: add, mark: saint-l3, pose: pray-standing, look: { hair: "#141014", eyes: "#2a1a10", skin: "#6f4329" } }
-        abraham: { body: man-beard, figure: abraham-idle, halo: add, mark: saint-l2, pose: pray-standing, look: { hair: "#d8d8d8", eyes: "#2a1a10", skin: "#b07a4a" } }
-        kateri: { body: woman, figure: saint-kateri-idle, halo: add, mark: saint-r2, pose: pray-standing, look: { hair: "#1a171c", eyes: "#2a1a10", skin: "#c08050" } }
-        carlo: { body: man, figure: saint-carlo-idle, halo: add, mark: saint-r3, pose: pray-standing, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
-        cecilia: { body: woman, figure: saint-cecilia-idle, halo: add, mark: saint-r4, pose: pray-standing, look: { hair: "#a0482a", eyes: "#2a1a10", skin: "#e8c0a0" } }
-        seraph-l: { body: woman, figure: angel-halo-pray, mark: angel-l, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
-        seraph-r: { body: woman, figure: angel-halo-pray, mark: angel-r, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#8a5a3a" } }
+        jesus-g: { body: man-beard, mark: jesus, figure: jesus-risen-idle, pose: pray-standing, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        lucy: { body: woman, figure: saint-lucy-idle, halo: add, mark: l3, pose: pray-standing, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0" } }
+        bakhita: { body: woman, figure: saint-bakhita-idle, halo: add, mark: l2, pose: pray-standing, look: { hair: "#141014", eyes: "#2a1a10", skin: "#6f4329" } }
+        abraham: { body: man-beard, figure: abraham-idle, halo: add, mark: l1, pose: pray-standing, look: { hair: "#d8d8d8", eyes: "#2a1a10", skin: "#b07a4a" } }
+        kateri: { body: woman, figure: saint-kateri-idle, halo: add, mark: r1, pose: pray-standing, look: { hair: "#1a171c", eyes: "#2a1a10", skin: "#c08050" } }
+        carlo: { body: man, figure: saint-carlo-idle, halo: add, mark: r2, pose: pray-standing, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
+        cecilia: { body: woman, figure: saint-cecilia-idle, halo: add, mark: r3, pose: pray-standing, look: { hair: "#a0482a", eyes: "#2a1a10", skin: "#e8c0a0" } }
     east:
       set: byzantine-church
       cast:
@@ -95,6 +93,15 @@ stage:
         girl-e: { body: child-girl, figure: child-girl-idle, mark: row2-d, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#f0b632", shoes: "#2a2020" } }
         boy-e: { body: child, figure: child-idle, mark: row2-c, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#e8574a", shoes: "#3a2a20" } }
         woman-e: { body: woman, figure: woman-idle, mark: row2-a, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#a83a4a", belt: "#2a2020", shoes: "#2a2020" } }
+    communion:   # Holy Communion, from lesson 15 of How We Celebrate
+      set: communion-east
+      cast:
+        priest-c: { body: man-beard, figure: east-priest-phelonion-idle, recolor: { "#000011": "#4a3020", "#ffff33": "#d4a436" }, mark: priest-c, pose: hold-close, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060", chasuble: "#4f9a48" } }
+        ma-c: { body: woman, figure: woman-idle, mark: receiver, pose: hold-out, recolor: { "#3399cc": "#c89060" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        c1: { body: child-girl, figure: child-girl-idle, mark: next-1, pose: arms-crossed, recolor: { "#3399cc": "#c89060" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#f0b632", shoes: "#3a2a20" } }
+        c2: { body: man, figure: old-man-idle, mark: next-2, pose: arms-crossed, recolor: { "#3399cc": "#c89060" }, look: { eyes: "#2a1a10", skin: "#c89060", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        c3: { body: man-beard, figure: man-beard-idle, mark: next-3, pose: arms-crossed, recolor: { "#3399cc": "#7a4a2a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        c4: { body: woman, figure: old-woman-idle, mark: next-4, recolor: { "#3399cc": "#e2b888" }, look: { eyes: "#2a1a10", skin: "#e2b888", dress: "#5a4a7a", belt: "#3a2a4a", shoes: "#3a2a20" } }
 
 sections:
   - id: title
@@ -120,7 +127,7 @@ sections:
   - id: explain-1
     say: >-
       Disciples are friends who learn from Jesus. He came to see them again and again. He ate with them, and he gave them a
-      big job. Go and tell everyone the good news, and baptize them! That is our job, too.
+      big job. Go and tell everyone the good news, and baptize them! That is our job now!
     cues:
       - { at: He came, peter: hands-back, john: { head: left }, philip: { head: right }, thomas: { head: left } }
       - { at: Go and tell, camera: group, andrew: { head: right }, bart: hands-back }
@@ -158,10 +165,12 @@ sections:
       he is God.
     cues:
       - { at: 0, camera: bless, mary-h: pray }
+      - { at: and blessed his, jesus-h: bless }
       - { at: he went up, camera: up, light: ascend.rise, peter-h: { pose: pray-standing, head: up }, john-h: { pose: pray-standing, head: up }, andrew-h: { pose: pray-standing, head: up }, james-h: { pose: pray-standing, head: up }, philip-h: { pose: pray-standing, head: up }, bart-h: { pose: pray-standing, head: up }, matthew-h: { pose: pray-standing, head: up }, thomas-h: { pose: pray-standing, head: up }, james-2-h: { pose: pray-standing, head: up }, jude-h: { pose: pray-standing, head: up }, simon-h: { pose: pray-standing, head: up }, mary-h: { pose: pray, head: up } }
       - { at: until a cloud, light: ascend.cloud }
       - { at: We call this, hide: jesus-h, light: ascend.glory }
       - { at: Ascension means, camera: wide }
+      - { at: "and blessed his", jesus-h: { mouth: smile } }   # the risen Jesus: calm, a smile at the warm moments (he picked these ideas, Dec 28)
 
   - id: doing
     say: "What was Jesus doing when he went up to heaven? Hiding from his friends, sleeping, or blessing his friends?"
@@ -220,17 +229,18 @@ sections:
     say: we ... may live in the hope of one day being with him for ever.
     quote: { cite: Catechism 666, highlight: being with him for ever }
     cues:
-      - { at: 0, go: heaven, camera: wide, card: quote, light: heaven.glory }
+      - { at: 0, go: heaven, camera: wide, card: quote, light: gates.open }
       - { at: end, card: none }
 
   - id: explain-4
     say: >-
-      Jesus is getting a place ready for us in heaven. He is praying for you, too, and he knows your name. And he is not far
+      Jesus is getting a place ready for us in heaven. He is praying for you, and he knows your name. And he is not far
       away! He promised, I am with you always. He is with us when we pray. And at Mass and the Divine Liturgy, he gives
       himself to us in Holy Communion.
     cues:
       - { at: And he is not, go: east, camera: liturgy, light: church.candles }
-      - { at: And at Mass, camera: tetrapod }
+      - { at: And at Mass, go: communion, camera: communion-ask, holds: { chalice: priest-c, baby: ma-c } }
+      - { at: "he knows your", jesus-g: { mouth: smile } }   # the risen Jesus: calm, a smile at the warm moments (he picked these ideas, Dec 28)
 
   - id: why
     say: "What is Jesus doing for us in heaven? Nothing at all, getting a place ready for us, or forgetting about us?"
@@ -246,7 +256,7 @@ sections:
   - id: teach
     say: >-
       Now you're the teacher! What is the Ascension? Which sentence goes on the board?
-      Jesus went up into heaven. Jesus took a long trip in a boat. Or, Jesus was born in Bethlehem?
+      Jesus went up into heaven. Jesus took a long trip in a boat. Or Jesus was born in Bethlehem?
     ask:
       choose:
         - { text: Jesus went up into heaven., say: Jesus went up into heaven }
@@ -281,7 +291,7 @@ sections:
       - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, dad: stand }
 
   - id: goodbye
-    say: Great remembering! The next time you look up at the clouds, remember that Jesus is in heaven, and he is with you, too. See you next time.
+    say: Great remembering! The next time you look up at the clouds, remember that Jesus is in heaven, and he is with you right now. See you next time.
     cues:
       - { at: 0, camera: end, dad: stand, kid: stand, s1: stand }
       - { at: The next time, dad: point, kid: hands-back }

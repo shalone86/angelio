@@ -184,8 +184,10 @@
   };
   SETS["martyrs-heaven"] = function (THREE, scene, opts) {
     const base = SETS["heaven-saints"](THREE, scene, opts), M = base.marks;
-    return { ...base, marks: { ...M, martyr: { ...M.mary, face: -0.35 }, jesus: { ...M.jesus, face: 0.3 }, h1: M.f2, h2: M.m2, h3: M.f5, h4: M.m3, h5: M.k2, h6: M.k6, h7: M.f6, h8: M.f1 },
-      shots: { ...base.shots, wide: { pos: [0.1, 2.3, 6.6], look: [0.05, 1.35, -1.2] }, card: { pos: [0.1, 2.0, 5.4], look: [0.05, 1.3, -0.9] }, ask: { pos: [0.1, 2.4, 7.2], look: [0.05, 0.75, -1.2] } } };
+    return { ...base, marks: { ...M, martyr: { ...M.jesus, face: -0.35 }, jesus: { ...M.mary, face: 0.3 }, h1: M.f2, h2: M.m2, h3: M.f5, h4: M.m3, h5: M.k2, h6: M.k6, h7: M.f6, h8: M.f1,
+      // with Our Lady there: she is always right beside Jesus, at his right hand (his note, Dec 28, 2026), and the saint is on his other side
+      "mary-by": { ...M.mary, pos: [-1.24, M.mary.pos[1], M.mary.pos[2]], face: 0.12 }, "jesus-by": { ...M.jesus, pos: [0.02, M.jesus.pos[1], M.jesus.pos[2]], face: 0.02 }, "martyr-by": { ...M.mary, pos: [1.34, M.mary.pos[1], M.mary.pos[2]], face: -0.22 }, "angel-l": { ...M.m1, pos: [-2.62, M.m1.pos[1], M.m1.pos[2]] }, "angel-r": { ...M.m4, pos: [2.72, M.m4.pos[1], M.m4.pos[2]] }, "front-r": { ...M.f6, pos: [3.3, M.f6.pos[1], 0] } },
+      shots: { ...base.shots, beside: { pos: [0.08, 1.95, 4.6], look: [0.05, 1.45, -1.1] }, wide: { pos: [0.1, 2.3, 6.6], look: [0.05, 1.35, -1.2] }, card: { pos: [0.1, 2.0, 5.4], look: [0.05, 1.3, -0.9] }, ask: { pos: [0.1, 2.4, 7.2], look: [0.05, 0.75, -1.2] } } };
   };
 
   // ───────── Lucy: the harbor of Syracuse, Agatha's tomb, a December morning ─────────
@@ -203,7 +205,7 @@
     // Mount Etna, wide and high, snow at the top and ridges of dark lava; green hills and orchards at its foot
     const E = [13, -40], tall = (x, z) => { const d = Math.hypot((x - E[0]) / 25, (z - E[1]) / 13); return d >= 1 ? -1 : 11.6 * Math.pow(1 - d, 1.35) + 0.5 * Math.sin(x * 0.9 + z) * (1 - d) + 0.35 * Math.sin(x * 2.3) * (1 - d); };
     for (let i = -66; i < 92; i++) for (let k = -100; k < -66; k++) { const x = (i + 0.5) * 0.4, z = (k + 0.5) * 0.4, h = Math.round(Math.min(10.3, tall(x, z)) / 0.4), f = Math.round(Math.min(10.3, tall(x, z + 0.4)) / 0.4); if (h < 0) continue; for (let y = Math.max(0, Math.min(f, h - 1)); y < h; y++) { const e = y * 0.4 + Math.sin(x * 1.3) * 0.7 + hash(i >> 1, k >> 1) * 0.7; far.set(i, y - 1, k, e > 7.4 ? pick(["#ffffff", "#f2f6fa", "#e8eef6"], i >> 1, y, k) : e > 4.4 ? pick(["#8c8698", "#827c90", "#9690a2"], i >> 1, y >> 1, k) : pick(["#8caa80", "#82a076", "#98b48a"], i >> 1, y >> 1, k)); } }
-    for (const [x, z, w, h, c] of [[-20, -30, 13, 3.6, "#9cb884"], [-3, -28, 12, 2.4, "#a8c288"], [16, -28, 14, 2.9, "#9cba7e"]]) far.ball(x, -0.6, z, w, h, 4, (a, y, b) => mix(c, 0.06)(a >> 1, y, b >> 1), 0.05);
+    for (const [x, z, w, h, c] of [[-20, -30, 13, 3.6, "#9cb884"], [-3, -28, 12, 2.4, "#a8c288"], [16, -28, 14, 2.9, "#9cba7e"]]) root.LessonCore.voxels.farHill(far, x, -0.6, z, w, h, 4, (a, y, b) => mix(c, 0.06)(a >> 1, y, b >> 1));
     const smoke = [0, 1, 2, 3].map((i) => { const L = fineLayer(0.4); for (const [a, b, r] of [[0, 0, 1], [1, 0.2, 0.8], [-0.8, 0.1, 0.7]]) L.ball(a, b, 0, r * 1.1, r * 0.7, r * 0.7, "#ffffff"); const m = L.mesh(THREE, { cast: false, recv: false, mat: { transparent: true, opacity: 0.8, fog: false, emissive: new THREE.Color("#8a8e98") } }); m.userData.ignoreBounds = true; scene.add(m); return m; });
     // small white houses of Catania among the hills
     for (let i = 0; i < 13; i++) { const x = -15 + i * 2.5 + hash(i, 5), z = -21 - hash(i, 6) * 3, w = 1.1 + hash(i, 7) * 0.7, h = 0.9 + hash(i, 8) * 0.7; P.box(x, -0.2, z, x + w, h, z + 0.9, mix(["#fbf6ea", "#f4e6cc", "#f6ddb8"][i % 3], 0.03)); for (let k = 0; k < 4; k++) P.box(x - 0.1, h + k * 0.1, z - 0.1 + k * 0.1, x + w + 0.1, h + 0.1 + k * 0.1, z + 1.1 - k * 0.15, (a, b, c) => pick(["#c0603c", "#b45634", "#cc6e48"], a, b, c)); P.box(x + 0.3, h - 0.5, z + 0.9, x + 0.5, h - 0.2, z + 0.95, "#5a6a78"); }

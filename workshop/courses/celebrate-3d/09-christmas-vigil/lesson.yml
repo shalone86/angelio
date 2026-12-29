@@ -45,8 +45,8 @@ stage:
         baby:   { body: child, figure: baby-lying-idle, mark: baby, size: 0.55, glow: "#ffe7a8", look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e8b890" } }
       props:
         manger: { kit: manger, mark: manger, baby: false }
-        ox:     { kit: ox, mark: ox }
-        donkey: { kit: donkey, mark: donkey }
+        ox:     { kit: ox, size: 1.18, calm: true, mark: ox-big }   # the big calm ox (his yes, Dec 29)
+        donkey: { kit: donkey, size: 0.042, mark: donkey-big }
     eve:
       set: holy-eve
       table: 2.4   # a big family, different in every video (his note). Here: Dad, Mom, both grandparents, two kids
@@ -163,6 +163,7 @@ sections:
       - { at: 0, go: church, camera: liturgy }
       - { at: Exactly at midnight, camera: wide }
       - { at: A prayer called, camera: icon }
+      - { at: all the bells, toll: 0.55 }
 
   - id: light
     say: Now you try! Tap the icon of Jesus' birth to light the candles.

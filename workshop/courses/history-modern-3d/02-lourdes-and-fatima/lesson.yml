@@ -34,6 +34,7 @@ thumb:
 
 stage:
   set: grandpas-study
+  mouths: true               # small block mouths (his yes, Dec 28)
   cast:
     grandpa: { body: old-man, figure: old-man-idle, mark: host, hidden: true, poses: { sheet: old-man-poses }, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#8a5638", shirt: "#8c3b46", belt: "#3a2820", shoes: "#3a2a20" } }
     kid: { body: child-girl, figure: child-girl-idle, mark: kid, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a", dress: "#3f8a7a", shoes: "#3a2a20" } }
@@ -149,6 +150,7 @@ sections:
       What did she find? Tap the mud to help her dig!
     ask:
       tap: spring.mud
+      sound: pour
       then: { light: spring.flow }
       q: Tap the mud to help her dig!
       hint: 4
@@ -234,6 +236,8 @@ sections:
       - { at: Then the, camera: sky, ease: 4, light: sunday.sun }
       - { at: the sun, cr-1: hands-up, cr-2: hands-up, cr-3: point, lucia-s: point, jacin-s: hands-up }
       - { at: Not long, go: heaven, camera: friends }
+      - { at: So on, sfx: rain }
+      - { at: Then the, sfx: none }
 
   - id: quote-4
     say: "Do whatever he tells you."

@@ -1,2860 +1,2892 @@
 {
- "speaker": "qwen:storyteller",
+ "speaker": "qwen:own-f",
  "lines": {
   "lead-1": {
    "text": "Have you ever grabbed a toy, or said something unkind? A sin is when we choose to do what is wrong. We all sin sometimes, but God never stops loving us. The Catechism says",
-   "key": "qwen:storyteller|0.9|Have you ever grabbed a toy, or said something unkind? A sin is when we choose to do what is wrong. We all sin sometimes, but God never stops loving us. The Catechism says",
+   "key": "qwen:own-f|1.0|Have you ever grabbed a toy, or said something unkind? A sin is when we choose to do what is wrong. We all sin sometimes, but God never stops loving us. The Catechism says",
    "words": [
     [
-     0.287,
-     0.503,
+     0.477,
+     0.71,
      "Have"
     ],
     [
-     0.517,
-     0.673,
+     0.724,
+     0.893,
      "you"
     ],
     [
-     0.683,
-     0.899,
+     0.903,
+     1.136,
      "ever"
     ],
     [
-     0.913,
-     1.249,
+     1.151,
+     1.513,
      "grabbed"
     ],
     [
-     1.27,
-     1.426,
+     1.536,
+     1.704,
      "a"
     ],
     [
-     1.436,
-     1.652,
+     1.715,
+     1.948,
      "toy,"
     ],
     [
-     2.34,
-     2.494,
+     1.963,
+     2.131,
      "or"
     ],
     [
-     2.503,
-     2.716,
+     2.141,
+     2.374,
      "said"
     ],
     [
-     2.729,
-     3.118,
+     2.389,
+     2.816,
      "something"
     ],
     [
-     3.143,
-     3.592,
+     2.843,
+     3.334,
      "unkind?"
     ],
     [
-     4.891,
-     5.056,
+     4.003,
+     4.171,
      "A"
     ],
     [
-     5.066,
-     5.294,
+     4.182,
+     4.414,
      "sin"
     ],
     [
-     5.309,
-     5.473,
+     4.429,
+     4.597,
      "is"
     ],
     [
-     5.484,
-     5.712,
+     4.608,
+     4.84,
      "when"
     ],
     [
-     5.726,
-     5.891,
+     4.855,
+     5.023,
      "we"
     ],
     [
-     5.901,
-     6.192,
+     5.033,
+     5.33,
      "choose"
     ],
     [
-     6.211,
-     6.375,
+     5.349,
+     5.517,
      "to"
     ],
     [
-     6.386,
-     6.551,
+     5.528,
+     5.696,
      "do"
     ],
     [
-     6.561,
-     6.789,
+     5.707,
+     5.939,
      "what"
     ],
     [
-     6.803,
-     6.968,
+     5.954,
+     6.122,
      "is"
     ],
     [
-     6.979,
-     7.206,
+     6.132,
+     6.365,
      "wrong."
     ],
     [
-     8.459,
-     8.665,
+     7.037,
+     7.226,
      "We"
     ],
     [
-     8.678,
-     8.883,
+     7.238,
+     7.426,
      "all"
     ],
     [
-     8.896,
-     9.181,
+     7.438,
+     7.699,
      "sin"
     ],
     [
-     9.199,
-     9.879,
+     7.716,
+     8.34,
      "sometimes,"
     ],
     [
-     10.559,
-     10.802,
+     8.51,
+     8.694,
      "but"
     ],
     [
-     10.817,
-     11.06,
+     8.706,
+     8.889,
      "God"
     ],
     [
-     11.076,
-     11.386,
+     8.901,
+     9.136,
      "never"
     ],
     [
-     11.406,
-     11.784,
+     9.151,
+     9.436,
      "stops"
     ],
     [
-     11.808,
-     12.186,
+     9.455,
+     9.74,
      "loving"
     ],
     [
-     12.21,
-     12.385,
+     9.758,
+     9.891,
      "us."
     ],
     [
-     13.489,
-     13.652,
+     10.593,
+     10.749,
      "The"
     ],
     [
-     13.662,
-     14.325,
+     10.759,
+     11.397,
      "Catechism"
     ],
     [
-     14.368,
-     14.593,
+     11.437,
+     11.654,
      "says"
     ]
    ],
-   "dur": 14.977
+   "dur": 12.09
   },
   "quote-1": {
    "text": "Jesus invites sinners to the table of the kingdom",
-   "key": "qwen:storyteller|0.81|Jesus invites sinners to the table of the kingdom",
+   "key": "qwen:own-f|0.9|Jesus invites sinners to the table of the kingdom",
    "words": [
     [
-     0.981,
-     1.389,
+     0.297,
+     0.712,
      "Jesus"
     ],
     [
-     1.415,
-     1.885,
+     0.738,
+     1.216,
      "invites"
     ],
     [
-     1.915,
-     2.261,
+     1.246,
+     1.598,
      "sinners"
     ],
     [
-     2.283,
-     2.444,
+     1.62,
+     1.784,
      "to"
     ],
     [
-     2.454,
-     2.615,
+     1.794,
+     1.957,
      "the"
     ],
     [
-     2.625,
-     3.033,
+     1.968,
+     2.382,
      "table"
     ],
     [
-     3.059,
-     3.22,
+     2.409,
+     2.572,
      "of"
     ],
     [
-     3.23,
-     3.391,
+     2.583,
+     2.746,
      "the"
     ],
     [
-     3.401,
-     3.81,
+     2.756,
+     3.171,
      "kingdom"
     ]
    ],
-   "dur": 4.002
+   "dur": 3.677
   },
   "explain-1": {
    "text": "Matthew was a tax collector, and people called him a sinner. But Jesus told him, follow me! Then Jesus ate at Matthew's house, with many other sinners. Some people grumbled. So Jesus said, sick people need a doctor. He came to help sinners like us!",
-   "key": "qwen:storyteller|0.9|Matthew was a tax collector, and people called him a sinner. But Jesus told him, follow me! Then Jesus ate at Matthew's house, with many other sinners. Some people grumbled. So Jesus said, sick people need a doctor. He came to help sinners like us!",
+   "key": "qwen:own-f|1.0|Matthew was a tax collector, and people called him a sinner. But Jesus told him, follow me! Then Jesus ate at Matthew's house, with many other sinners. Some people grumbled. So Jesus said, sick people need a doctor. He came to help sinners like us!",
    "words": [
     [
-     0.823,
-     1.161,
+     0.376,
+     0.651,
      "Matthew"
     ],
     [
-     1.182,
-     1.399,
+     0.669,
+     0.845,
      "was"
     ],
     [
-     1.413,
-     1.57,
+     0.856,
+     0.984,
      "a"
     ],
     [
-     1.58,
-     1.857,
+     0.992,
+     1.218,
      "tax"
     ],
     [
-     1.875,
-     2.333,
+     1.232,
+     1.605,
      "collector,"
     ],
     [
-     2.657,
-     2.835,
+     1.744,
+     2.004,
      "and"
     ],
     [
-     2.846,
-     3.121,
+     2.021,
+     2.425,
      "people"
     ],
     [
-     3.139,
-     3.365,
+     2.451,
+     2.784,
      "called"
     ],
     [
-     3.379,
-     3.556,
+     2.805,
+     3.065,
      "him"
     ],
     [
-     3.568,
-     3.695,
+     3.081,
+     3.269,
      "a"
     ],
     [
-     3.704,
-     3.93,
+     3.281,
+     3.614,
      "sinner."
     ],
     [
-     4.982,
-     5.185,
+     4.264,
+     4.46,
      "But"
     ],
     [
-     5.198,
-     5.569,
+     4.473,
+     4.834,
      "Jesus"
     ],
     [
-     5.593,
-     5.908,
+     4.857,
+     5.163,
      "told"
     ],
     [
-     5.928,
-     6.13,
+     5.182,
+     5.379,
      "him,"
     ],
     [
-     6.722,
-     7.068,
+     5.847,
+     6.254,
      "follow"
     ],
     [
-     7.09,
-     7.251,
+     6.28,
+     6.469,
      "me!"
     ],
     [
-     8.388,
-     8.627,
+     7.052,
+     7.152,
      "Then"
     ],
     [
-     8.642,
-     9.079,
+     7.159,
+     7.342,
      "Jesus"
     ],
     [
-     9.107,
-     9.345,
+     7.354,
+     7.454,
      "ate"
     ],
     [
-     9.36,
-     9.533,
+     7.46,
+     7.532,
      "at"
     ],
     [
-     9.544,
-     9.981,
+     7.537,
+     7.72,
      "Matthew's"
     ],
     [
-     10.009,
-     10.313,
+     7.732,
+     7.86,
      "house,"
     ],
     [
-     10.724,
-     10.959,
+     7.991,
+     8.464,
      "with"
     ],
     [
-     10.974,
-     11.274,
+     8.494,
+     9.099,
      "many"
     ],
     [
-     11.293,
-     11.529,
+     9.137,
+     9.61,
      "other"
     ],
     [
-     11.544,
-     11.909,
+     9.64,
+     10.376,
      "sinners."
     ],
     [
-     12.924,
-     13.101,
+     11.309,
+     11.49,
      "Some"
     ],
     [
-     13.113,
-     13.388,
+     11.501,
+     11.782,
      "people"
     ],
     [
-     13.406,
-     13.829,
+     11.8,
+     12.232,
      "grumbled."
     ],
     [
-     14.362,
-     14.615,
+     12.844,
+     13.054,
      "So"
     ],
     [
-     14.632,
-     15.096,
+     13.067,
+     13.451,
      "Jesus"
     ],
     [
-     15.126,
-     15.379,
+     13.476,
+     13.685,
      "said,"
     ],
     [
-     15.767,
-     15.992,
+     14.039,
+     14.285,
      "sick"
     ],
     [
-     16.006,
-     16.355,
+     14.3,
+     14.682,
      "people"
     ],
     [
-     16.377,
-     16.601,
+     14.707,
+     14.952,
      "need"
     ],
     [
-     16.616,
-     16.778,
+     14.968,
+     15.145,
      "a"
     ],
     [
-     16.788,
-     17.137,
+     15.157,
+     15.539,
      "doctor."
     ],
     [
-     18.11,
-     18.26,
+     16.477,
+     16.643,
      "He"
     ],
     [
-     18.27,
-     18.535,
+     16.653,
+     16.946,
      "came"
     ],
     [
-     18.552,
-     18.702,
+     16.965,
+     17.131,
      "to"
     ],
     [
-     18.712,
-     18.977,
+     17.141,
+     17.434,
      "help"
-    ],
-    [
-     18.994,
-     19.317,
-     "sinners"
-    ],
-    [
-     19.338,
-     19.603,
-     "like"
-    ],
-    [
-     19.62,
-     19.77,
-     "us!"
-    ]
-   ],
-   "dur": 19.883
-  },
-  "supper-q": {
-   "text": "Why did Jesus eat with sinners? For their money, by mistake, or to help them?",
-   "key": "qwen:storyteller|0.9|Why did Jesus eat with sinners? For their money, by mistake, or to help them?",
-   "words": [
-    [
-     0.878,
-     1.135,
-     "Why"
-    ],
-    [
-     1.152,
-     1.409,
-     "did"
-    ],
-    [
-     1.426,
-     1.898,
-     "Jesus"
-    ],
-    [
-     1.928,
-     2.114,
-     "eat"
-    ],
-    [
-     2.126,
-     2.383,
-     "with"
-    ],
-    [
-     2.4,
-     2.8,
-     "sinners?"
-    ],
-    [
-     3.445,
-     3.683,
-     "For"
-    ],
-    [
-     3.699,
-     3.937,
-     "their"
-    ],
-    [
-     3.952,
-     4.257,
-     "money,"
-    ],
-    [
-     4.277,
-     4.515,
-     "by"
-    ],
-    [
-     4.531,
-     5.034,
-     "mistake,"
-    ],
-    [
-     5.066,
-     5.239,
-     "or"
-    ],
-    [
-     5.25,
-     5.422,
-     "to"
-    ],
-    [
-     5.433,
-     5.738,
-     "help"
-    ],
-    [
-     5.757,
-     5.996,
-     "them?"
-    ]
-   ],
-   "dur": 6.159
-  },
-  "supper-q-recap": {
-   "text": "Why did Jesus eat with sinners? For their money, by mistake, or to help them?",
-   "key": "qwen:storyteller|0.9|Why did Jesus eat with sinners? For their money, by mistake, or to help them?",
-   "words": [
-    [
-     0.878,
-     1.135,
-     "Why"
-    ],
-    [
-     1.152,
-     1.409,
-     "did"
-    ],
-    [
-     1.426,
-     1.898,
-     "Jesus"
-    ],
-    [
-     1.928,
-     2.114,
-     "eat"
-    ],
-    [
-     2.126,
-     2.383,
-     "with"
-    ],
-    [
-     2.4,
-     2.8,
-     "sinners?"
-    ],
-    [
-     3.445,
-     3.683,
-     "For"
-    ],
-    [
-     3.699,
-     3.937,
-     "their"
-    ],
-    [
-     3.952,
-     4.257,
-     "money,"
-    ],
-    [
-     4.277,
-     4.515,
-     "by"
-    ],
-    [
-     4.531,
-     5.034,
-     "mistake,"
-    ],
-    [
-     5.066,
-     5.239,
-     "or"
-    ],
-    [
-     5.25,
-     5.422,
-     "to"
-    ],
-    [
-     5.433,
-     5.738,
-     "help"
-    ],
-    [
-     5.757,
-     5.996,
-     "them?"
-    ]
-   ],
-   "dur": 6.159
-  },
-  "lead-2": {
-   "text": "To help them! But if we all sin, how can the Church be holy? The Catechism says",
-   "key": "qwen:storyteller|0.9|To help them! But if we all sin, how can the Church be holy? The Catechism says",
-   "words": [
-    [
-     0.769,
-     0.901,
-     "To"
-    ],
-    [
-     0.909,
-     1.141,
-     "help"
-    ],
-    [
-     1.156,
-     1.337,
-     "them!"
-    ],
-    [
-     2.225,
-     2.46,
-     "But"
-    ],
-    [
-     2.475,
-     2.646,
-     "if"
-    ],
-    [
-     2.657,
-     2.827,
-     "we"
-    ],
-    [
-     2.838,
-     3.008,
-     "all"
-    ],
-    [
-     3.019,
-     3.254,
-     "sin,"
-    ],
-    [
-     3.586,
-     3.763,
-     "how"
-    ],
-    [
-     3.774,
-     3.951,
-     "can"
-    ],
-    [
-     3.962,
-     4.09,
-     "the"
-    ],
-    [
-     4.098,
-     4.373,
-     "Church"
-    ],
-    [
-     4.391,
-     4.519,
-     "be"
-    ],
-    [
-     4.527,
-     4.802,
-     "holy?"
-    ],
-    [
-     6.058,
-     6.22,
-     "The"
-    ],
-    [
-     6.231,
-     6.894,
-     "Catechism"
-    ],
-    [
-     6.936,
-     7.162,
-     "says"
-    ]
-   ],
-   "dur": 7.546
-  },
-  "quote-2": {
-   "text": "The Church is therefore holy, though having sinners in her midst",
-   "key": "qwen:storyteller|0.81|The Church is therefore holy, though having sinners in her midst",
-   "words": [
-    [
-     0.8,
-     1.007,
-     "The"
-    ],
-    [
-     1.02,
-     1.468,
-     "Church"
-    ],
-    [
-     1.496,
-     1.704,
-     "is"
-    ],
-    [
-     1.717,
-     2.244,
-     "therefore"
-    ],
-    [
-     2.278,
-     2.725,
-     "holy,"
-    ],
-    [
-     3.525,
-     3.769,
-     "though"
-    ],
-    [
-     3.784,
-     4.164,
-     "having"
-    ],
-    [
-     4.188,
-     4.568,
-     "sinners"
-    ],
-    [
-     4.592,
-     4.768,
-     "in"
-    ],
-    [
-     4.779,
-     4.956,
-     "her"
-    ],
-    [
-     4.967,
-     5.346,
-     "midst"
-    ]
-   ],
-   "dur": 5.385
-  },
-  "explain-2": {
-   "text": "We are sinners, but the Church is holy, because Jesus is holy, and he never sins! Like a good mother, the Church holds us close and helps us to love. Priests need forgiveness, too, but Jesus still works through them.",
-   "key": "qwen:storyteller|0.9|We are sinners, but the Church is holy, because Jesus is holy, and he never sins! Like a good mother, the Church holds us close and helps us to love. Priests need forgiveness, too, but Jesus still works through them.",
-   "words": [
-    [
-     0.833,
-     1.048,
-     "We"
-    ],
-    [
-     1.061,
-     1.276,
-     "are"
-    ],
-    [
-     1.29,
-     1.753,
-     "sinners,"
-    ],
-    [
-     2.31,
-     2.495,
-     "but"
-    ],
-    [
-     2.506,
-     2.64,
-     "the"
-    ],
-    [
-     2.648,
-     2.935,
-     "Church"
-    ],
-    [
-     2.953,
-     3.087,
-     "is"
-    ],
-    [
-     3.095,
-     3.382,
-     "holy,"
-    ],
-    [
-     3.943,
-     4.316,
-     "because"
-    ],
-    [
-     4.34,
-     4.78,
-     "Jesus"
-    ],
-    [
-     4.808,
-     4.981,
-     "is"
-    ],
-    [
-     4.992,
-     5.365,
-     "holy,"
-    ],
-    [
-     5.832,
-     6.056,
-     "and"
-    ],
-    [
-     6.07,
-     6.231,
-     "he"
-    ],
-    [
-     6.241,
-     6.526,
-     "never"
-    ],
-    [
-     6.544,
-     6.829,
-     "sins!"
-    ],
-    [
-     7.736,
-     7.971,
-     "Like"
-    ],
-    [
-     7.986,
-     8.119,
-     "a"
-    ],
-    [
-     8.127,
-     8.311,
-     "good"
-    ],
-    [
-     8.323,
-     8.559,
-     "mother,"
-    ],
-    [
-     8.574,
-     8.707,
-     "the"
-    ],
-    [
-     8.715,
-     9.001,
-     "Church"
-    ],
-    [
-     9.02,
-     9.357,
-     "holds"
-    ],
-    [
-     9.379,
-     9.512,
-     "us"
-    ],
-    [
-     9.52,
-     9.807,
-     "close"
-    ],
-    [
-     9.825,
-     10.009,
-     "and"
-    ],
-    [
-     10.021,
-     10.307,
-     "helps"
-    ],
-    [
-     10.326,
-     10.459,
-     "us"
-    ],
-    [
-     10.467,
-     10.6,
-     "to"
-    ],
-    [
-     10.609,
-     10.793,
-     "love."
-    ],
-    [
-     12.247,
-     12.72,
-     "Priests"
-    ],
-    [
-     12.75,
-     13.008,
-     "need"
-    ],
-    [
-     13.024,
-     13.641,
-     "forgiveness,"
-    ],
-    [
-     13.68,
-     13.866,
-     "too,"
-    ],
-    [
-     13.878,
-     14.136,
-     "but"
-    ],
-    [
-     14.152,
-     14.625,
-     "Jesus"
-    ],
-    [
-     14.656,
-     14.985,
-     "still"
-    ],
-    [
-     15.006,
-     15.336,
-     "works"
-    ],
-    [
-     15.357,
-     15.615,
-     "through"
-    ],
-    [
-     15.631,
-     15.889,
-     "them."
-    ]
-   ],
-   "dur": 16.079
-  },
-  "holy-q": {
-   "text": "Why is the Church holy? Because Jesus is holy, nobody ever sins, or it has a big door?",
-   "key": "qwen:storyteller|0.9|Why is the Church holy? Because Jesus is holy, nobody ever sins, or it has a big door?",
-   "words": [
-    [
-     0.869,
-     1.087,
-     "Why"
-    ],
-    [
-     1.101,
-     1.259,
-     "is"
-    ],
-    [
-     1.269,
-     1.427,
-     "the"
-    ],
-    [
-     1.437,
-     1.777,
-     "Church"
-    ],
-    [
-     1.799,
-     2.139,
-     "holy?"
-    ],
-    [
-     3.146,
-     3.51,
-     "Because"
-    ],
-    [
-     3.533,
-     3.963,
-     "Jesus"
-    ],
-    [
-     3.99,
-     4.159,
-     "is"
-    ],
-    [
-     4.17,
-     4.534,
-     "holy,"
-    ],
-    [
-     4.558,
-     5.052,
-     "nobody"
-    ],
-    [
-     5.084,
-     5.318,
-     "ever"
-    ],
-    [
-     5.333,
-     5.632,
-     "sins,"
-    ],
-    [
-     5.651,
-     5.82,
-     "or"
-    ],
-    [
-     5.831,
-     6.0,
-     "it"
-    ],
-    [
-     6.011,
-     6.245,
-     "has"
-    ],
-    [
-     6.26,
-     6.429,
-     "a"
-    ],
-    [
-     6.44,
-     6.674,
-     "big"
-    ],
-    [
-     6.689,
-     6.923,
-     "door?"
-    ]
-   ],
-   "dur": 7.048
-  },
-  "holy-q-recap": {
-   "text": "Why is the Church holy? Because Jesus is holy, nobody ever sins, or it has a big door?",
-   "key": "qwen:storyteller|0.9|Why is the Church holy? Because Jesus is holy, nobody ever sins, or it has a big door?",
-   "words": [
-    [
-     0.869,
-     1.087,
-     "Why"
-    ],
-    [
-     1.101,
-     1.259,
-     "is"
-    ],
-    [
-     1.269,
-     1.427,
-     "the"
-    ],
-    [
-     1.437,
-     1.777,
-     "Church"
-    ],
-    [
-     1.799,
-     2.139,
-     "holy?"
-    ],
-    [
-     3.146,
-     3.51,
-     "Because"
-    ],
-    [
-     3.533,
-     3.963,
-     "Jesus"
-    ],
-    [
-     3.99,
-     4.159,
-     "is"
-    ],
-    [
-     4.17,
-     4.534,
-     "holy,"
-    ],
-    [
-     4.558,
-     5.052,
-     "nobody"
-    ],
-    [
-     5.084,
-     5.318,
-     "ever"
-    ],
-    [
-     5.333,
-     5.632,
-     "sins,"
-    ],
-    [
-     5.651,
-     5.82,
-     "or"
-    ],
-    [
-     5.831,
-     6.0,
-     "it"
-    ],
-    [
-     6.011,
-     6.245,
-     "has"
-    ],
-    [
-     6.26,
-     6.429,
-     "a"
-    ],
-    [
-     6.44,
-     6.674,
-     "big"
-    ],
-    [
-     6.689,
-     6.923,
-     "door?"
-    ]
-   ],
-   "dur": 7.048
-  },
-  "lead-3": {
-   "text": "Jesus is holy! Even Peter, the leader of the apostles, sinned. One night, some men took Jesus away, and Peter was afraid. Three times he said, I don't know Jesus! The Catechism says",
-   "key": "qwen:storyteller|0.9|Jesus is holy! Even Peter, the leader of the apostles, sinned. One night, some men took Jesus away, and Peter was afraid. Three times he said, I don't know Jesus! The Catechism says",
-   "words": [
-    [
-     0.536,
-     0.972,
-     "Jesus"
-    ],
-    [
-     1.0,
-     1.172,
-     "is"
-    ],
-    [
-     1.182,
-     1.552,
-     "holy!"
-    ],
-    [
-     2.757,
-     3.121,
-     "Even"
-    ],
-    [
-     3.144,
-     3.508,
-     "Peter,"
-    ],
-    [
-     4.095,
-     4.266,
-     "the"
-    ],
-    [
-     4.277,
-     4.58,
-     "leader"
-    ],
-    [
-     4.599,
-     4.77,
-     "of"
-    ],
-    [
-     4.781,
-     4.952,
-     "the"
-    ],
-    [
-     4.963,
-     5.463,
-     "apostles,"
-    ],
-    [
-     5.846,
-     6.254,
-     "sinned."
-    ],
-    [
-     7.654,
-     7.913,
-     "One"
-    ],
-    [
-     7.929,
-     8.26,
-     "night,"
-    ],
-    [
-     8.923,
-     9.173,
-     "some"
-    ],
-    [
-     9.189,
-     9.438,
-     "men"
-    ],
-    [
-     9.454,
-     9.704,
-     "took"
-    ],
-    [
-     9.72,
-     10.178,
-     "Jesus"
-    ],
-    [
-     10.207,
-     10.526,
-     "away,"
-    ],
-    [
-     11.17,
-     11.379,
-     "and"
-    ],
-    [
-     11.392,
-     11.659,
-     "Peter"
-    ],
-    [
-     11.676,
-     11.884,
-     "was"
-    ],
-    [
-     11.898,
-     12.28,
-     "afraid."
-    ],
-    [
-     13.533,
-     13.762,
-     "Three"
-    ],
-    [
-     13.776,
-     14.133,
-     "times"
-    ],
-    [
-     14.155,
-     14.321,
-     "he"
-    ],
-    [
-     14.331,
-     14.56,
-     "said,"
-    ],
-    [
-     15.348,
-     15.487,
-     "I"
-    ],
-    [
-     15.496,
-     15.795,
-     "don't"
-    ],
-    [
-     15.814,
-     16.007,
-     "know"
-    ],
-    [
-     16.019,
-     16.372,
-     "Jesus!"
     ],
     [
      17.453,
-     17.616,
-     "The"
-    ],
-    [
-     17.626,
-     18.29,
-     "Catechism"
-    ],
-    [
-     18.332,
-     18.557,
-     "says"
-    ]
-   ],
-   "dur": 18.941
-  },
-  "quote-3": {
-   "text": "Jesus' look of infinite mercy drew tears of repentance from Peter",
-   "key": "qwen:storyteller|0.81|Jesus' look of infinite mercy drew tears of repentance from Peter",
-   "words": [
-    [
-     1.041,
-     1.511,
-     "Jesus'"
-    ],
-    [
-     1.541,
-     1.797,
-     "look"
-    ],
-    [
-     1.813,
-     1.998,
-     "of"
-    ],
-    [
-     2.01,
-     2.551,
-     "infinite"
-    ],
-    [
-     2.585,
-     2.913,
-     "mercy"
-    ],
-    [
-     2.934,
-     3.19,
-     "drew"
-    ],
-    [
-     3.206,
-     3.534,
-     "tears"
-    ],
-    [
-     3.554,
-     3.739,
-     "of"
-    ],
-    [
-     3.751,
-     4.434,
-     "repentance"
-    ],
-    [
-     4.478,
-     4.805,
-     "from"
-    ],
-    [
-     4.826,
-     5.154,
-     "Peter"
-    ]
-   ],
-   "dur": 5.385
-  },
-  "peter-q": {
-   "text": "What did Jesus ask Peter? Are you hungry, do you love me, or can you swim?",
-   "key": "qwen:storyteller|0.9|What did Jesus ask Peter? Are you hungry, do you love me, or can you swim?",
-   "words": [
-    [
-     0.657,
-     0.897,
-     "What"
-    ],
-    [
-     0.912,
-     1.152,
-     "did"
-    ],
-    [
-     1.167,
-     1.607,
-     "Jesus"
-    ],
-    [
-     1.635,
-     1.875,
-     "ask"
-    ],
-    [
-     1.89,
-     2.197,
-     "Peter?"
-    ],
-    [
-     3.277,
-     3.465,
-     "Are"
-    ],
-    [
-     3.477,
-     3.665,
-     "you"
-    ],
-    [
-     3.677,
-     4.153,
-     "hungry,"
-    ],
-    [
-     4.184,
-     4.372,
-     "do"
-    ],
-    [
-     4.384,
-     4.571,
-     "you"
-    ],
-    [
-     4.583,
-     4.843,
-     "love"
-    ],
-    [
-     4.86,
-     5.048,
-     "me,"
-    ],
-    [
-     5.06,
-     5.247,
-     "or"
-    ],
-    [
-     5.259,
-     5.519,
-     "can"
-    ],
-    [
-     5.536,
-     5.724,
-     "you"
-    ],
-    [
-     5.735,
-     6.068,
-     "swim?"
-    ]
-   ],
-   "dur": 6.248
-  },
-  "peter-q-recap": {
-   "text": "What did Jesus ask Peter? Are you hungry, do you love me, or can you swim?",
-   "key": "qwen:storyteller|0.9|What did Jesus ask Peter? Are you hungry, do you love me, or can you swim?",
-   "words": [
-    [
-     0.657,
-     0.897,
-     "What"
-    ],
-    [
-     0.912,
-     1.152,
-     "did"
-    ],
-    [
-     1.167,
-     1.607,
-     "Jesus"
-    ],
-    [
-     1.635,
-     1.875,
-     "ask"
-    ],
-    [
-     1.89,
-     2.197,
-     "Peter?"
-    ],
-    [
-     3.277,
-     3.465,
-     "Are"
-    ],
-    [
-     3.477,
-     3.665,
-     "you"
-    ],
-    [
-     3.677,
-     4.153,
-     "hungry,"
-    ],
-    [
-     4.184,
-     4.372,
-     "do"
-    ],
-    [
-     4.384,
-     4.571,
-     "you"
-    ],
-    [
-     4.583,
-     4.843,
-     "love"
-    ],
-    [
-     4.86,
-     5.048,
-     "me,"
-    ],
-    [
-     5.06,
-     5.247,
-     "or"
-    ],
-    [
-     5.259,
-     5.519,
-     "can"
-    ],
-    [
-     5.536,
-     5.724,
-     "you"
-    ],
-    [
-     5.735,
-     6.068,
-     "swim?"
-    ]
-   ],
-   "dur": 6.248
-  },
-  "lead-4": {
-   "text": "Do you love me! Jesus forgives us, too. An Eastern Catholic catechism says",
-   "key": "qwen:storyteller|0.9|Do you love me! Jesus forgives us, too. An Eastern Catholic catechism says",
-   "words": [
-    [
-     0.719,
-     0.885,
-     "Do"
-    ],
-    [
-     0.895,
-     1.061,
-     "you"
-    ],
-    [
-     1.071,
-     1.3,
-     "love"
-    ],
-    [
-     1.315,
-     1.48,
-     "me!"
-    ],
-    [
-     3.04,
-     3.518,
-     "Jesus"
-    ],
-    [
-     3.548,
-     4.025,
-     "forgives"
-    ],
-    [
-     4.056,
-     4.244,
-     "us,"
-    ],
-    [
-     4.256,
-     4.444,
-     "too."
-    ],
-    [
-     5.24,
-     5.418,
-     "An"
-    ],
-    [
-     5.429,
-     5.812,
-     "Eastern"
-    ],
-    [
-     5.837,
-     6.288,
-     "Catholic"
-    ],
-    [
-     6.317,
-     7.042,
-     "catechism"
-    ],
-    [
-     7.089,
-     7.335,
-     "says"
-    ]
-   ],
-   "dur": 7.457
-  },
-  "quote-4": {
-   "text": "The greatest miracle that takes place in the Holy Church is the transfiguration of a sinner into a saint.",
-   "key": "qwen:storyteller|0.81|The greatest miracle that takes place in the Holy Church is the transfiguration of a sinner into a saint.",
-   "words": [
-    [
-     0.973,
-     1.139,
-     "The"
-    ],
-    [
-     1.149,
-     1.697,
-     "greatest"
-    ],
-    [
-     1.732,
-     2.216,
-     "miracle"
-    ],
-    [
-     2.247,
-     2.476,
-     "that"
-    ],
-    [
-     2.491,
-     2.847,
-     "takes"
-    ],
-    [
-     2.87,
-     3.227,
-     "place"
-    ],
-    [
-     3.25,
-     3.415,
-     "in"
-    ],
-    [
-     3.426,
-     3.591,
-     "the"
-    ],
-    [
-     3.602,
-     3.958,
-     "Holy"
-    ],
-    [
-     3.981,
-     4.338,
-     "Church"
-    ],
-    [
-     4.361,
-     4.526,
-     "is"
-    ],
-    [
-     4.537,
-     4.702,
-     "the"
-    ],
-    [
-     4.713,
-     5.77,
-     "transfiguration"
-    ],
-    [
-     5.838,
-     6.003,
-     "of"
-    ],
-    [
-     6.014,
-     6.179,
-     "a"
-    ],
-    [
-     6.19,
-     6.483,
-     "sinner"
-    ],
-    [
-     6.502,
-     6.795,
-     "into"
-    ],
-    [
-     6.813,
-     6.979,
-     "a"
-    ],
-    [
-     6.989,
-     7.346,
-     "saint."
-    ]
-   ],
-   "dur": 7.656
-  },
-  "explain-4": {
-   "text": "God can change a sinner into a saint! When we are sorry, we tell our sins to the priest in Confession, and Jesus forgives us. Byzantine Catholics often stand before the icon of Jesus. Roman Catholics often kneel. Then we try to make things right. And if someone hurts you, always tell a grown-up you trust.",
-   "key": "qwen:storyteller|0.9|God can change a sinner into a saint! When we are sorry, we tell our sins to the priest in Confession, and Jesus forgives us. Byzantine Catholics often stand before the icon of Jesus. Roman Catholics often kneel. Then we try to make things right. And if someone hurts you, always tell a grown-up you trust.",
-   "words": [
-    [
-     0.305,
-     0.516,
-     "God"
-    ],
-    [
-     0.529,
-     0.739,
-     "can"
-    ],
-    [
-     0.753,
-     1.197,
-     "change"
-    ],
-    [
-     1.225,
-     1.377,
-     "a"
-    ],
-    [
-     1.387,
-     1.655,
-     "sinner"
-    ],
-    [
-     1.672,
-     1.941,
-     "into"
-    ],
-    [
-     1.958,
-     2.11,
-     "a"
-    ],
-    [
-     2.12,
-     2.447,
-     "saint!"
-    ],
-    [
-     3.566,
-     3.81,
-     "When"
-    ],
-    [
-     3.826,
-     4.002,
-     "we"
-    ],
-    [
-     4.014,
-     4.19,
-     "are"
-    ],
-    [
-     4.201,
-     4.513,
-     "sorry,"
-    ],
-    [
-     4.894,
-     5.043,
-     "we"
-    ],
-    [
-     5.053,
-     5.259,
-     "tell"
-    ],
-    [
-     5.272,
-     5.479,
-     "our"
-    ],
-    [
-     5.492,
-     5.756,
-     "sins"
-    ],
-    [
-     5.772,
-     5.921,
-     "to"
-    ],
-    [
-     5.931,
-     6.08,
-     "the"
-    ],
-    [
-     6.09,
-     6.411,
-     "priest"
-    ],
-    [
-     6.431,
-     6.58,
-     "in"
-    ],
-    [
-     6.59,
-     7.083,
-     "Confession,"
-    ],
-    [
-     7.561,
-     7.791,
-     "and"
-    ],
-    [
-     7.806,
-     8.228,
-     "Jesus"
-    ],
-    [
-     8.254,
-     8.676,
-     "forgives"
-    ],
-    [
-     8.703,
-     8.869,
-     "us."
-    ],
-    [
-     10.202,
-     10.855,
-     "Byzantine"
-    ],
-    [
-     10.896,
-     11.473,
-     "Catholics"
-    ],
-    [
-     11.51,
-     11.86,
-     "often"
-    ],
-    [
-     11.882,
-     12.307,
-     "stand"
-    ],
-    [
-     12.334,
-     12.759,
-     "before"
-    ],
-    [
-     12.786,
-     12.984,
-     "the"
-    ],
-    [
-     12.997,
-     13.422,
-     "icon"
-    ],
-    [
-     13.449,
-     13.646,
-     "of"
-    ],
-    [
-     13.659,
-     14.16,
-     "Jesus."
-    ],
-    [
-     15.229,
-     15.702,
-     "Roman"
-    ],
-    [
-     15.732,
-     16.277,
-     "Catholics"
-    ],
-    [
-     16.312,
-     16.642,
-     "often"
-    ],
-    [
-     16.663,
-     16.921,
-     "kneel."
-    ],
-    [
-     18.165,
-     18.339,
-     "Then"
-    ],
-    [
-     18.35,
-     18.476,
-     "we"
-    ],
-    [
-     18.484,
-     18.707,
-     "try"
-    ],
-    [
-     18.721,
-     18.846,
-     "to"
-    ],
-    [
-     18.855,
-     19.077,
-     "make"
-    ],
-    [
-     19.091,
-     19.314,
-     "things"
-    ],
-    [
-     19.328,
-     19.55,
-     "right."
-    ],
-    [
-     20.699,
-     20.898,
-     "And"
-    ],
-    [
-     20.911,
-     21.054,
-     "if"
-    ],
-    [
-     21.063,
-     21.428,
-     "someone"
-    ],
-    [
-     21.451,
-     21.705,
-     "hurts"
-    ],
-    [
-     21.721,
-     21.865,
-     "you,"
-    ],
-    [
-     22.422,
-     22.805,
-     "always"
-    ],
-    [
-     22.829,
-     23.038,
-     "tell"
-    ],
-    [
-     23.051,
-     23.202,
-     "a"
-    ],
-    [
-     23.212,
-     23.652,
-     "grown-up"
-    ],
-    [
-     23.68,
-     23.831,
-     "you"
-    ],
-    [
-     23.84,
-     24.165,
-     "trust."
-    ]
-   ],
-   "dur": 24.417
-  },
-  "confess-q": {
-   "text": "What happens in Confession? We win a prize, take a test, or Jesus forgives us?",
-   "key": "qwen:storyteller|0.9|What happens in Confession? We win a prize, take a test, or Jesus forgives us?",
-   "words": [
-    [
-     0.505,
-     0.721,
-     "What"
-    ],
-    [
-     0.734,
-     1.13,
-     "happens"
-    ],
-    [
-     1.155,
-     1.311,
-     "in"
-    ],
-    [
-     1.321,
-     1.836,
-     "Confession?"
-    ],
-    [
-     2.894,
-     3.068,
-     "We"
-    ],
-    [
-     3.08,
-     3.321,
-     "win"
-    ],
-    [
-     3.336,
-     3.511,
-     "a"
-    ],
-    [
-     3.522,
-     3.897,
-     "prize,"
-    ],
-    [
-     4.438,
-     4.713,
-     "take"
-    ],
-    [
-     4.731,
-     4.886,
-     "a"
-    ],
-    [
-     4.896,
-     5.171,
-     "test,"
-    ],
-    [
-     5.642,
-     5.811,
-     "or"
-    ],
-    [
-     5.822,
-     6.251,
-     "Jesus"
-    ],
-    [
-     6.279,
-     6.708,
-     "forgives"
-    ],
-    [
-     6.736,
-     6.905,
-     "us?"
-    ]
-   ],
-   "dur": 6.959
-  },
-  "confess-q-recap": {
-   "text": "What happens in Confession? We win a prize, take a test, or Jesus forgives us?",
-   "key": "qwen:storyteller|0.9|What happens in Confession? We win a prize, take a test, or Jesus forgives us?",
-   "words": [
-    [
-     0.505,
-     0.721,
-     "What"
-    ],
-    [
-     0.734,
-     1.13,
-     "happens"
-    ],
-    [
-     1.155,
-     1.311,
-     "in"
-    ],
-    [
-     1.321,
-     1.836,
-     "Confession?"
-    ],
-    [
-     2.894,
-     3.068,
-     "We"
-    ],
-    [
-     3.08,
-     3.321,
-     "win"
-    ],
-    [
-     3.336,
-     3.511,
-     "a"
-    ],
-    [
-     3.522,
-     3.897,
-     "prize,"
-    ],
-    [
-     4.438,
-     4.713,
-     "take"
-    ],
-    [
-     4.731,
-     4.886,
-     "a"
-    ],
-    [
-     4.896,
-     5.171,
-     "test,"
-    ],
-    [
-     5.642,
-     5.811,
-     "or"
-    ],
-    [
-     5.822,
-     6.251,
-     "Jesus"
-    ],
-    [
-     6.279,
-     6.708,
-     "forgives"
-    ],
-    [
-     6.736,
-     6.905,
-     "us?"
-    ]
-   ],
-   "dur": 6.959
-  },
-  "teach": {
-   "text": "Now you're the teacher! Why are there sinners in the Church? Which sentence goes on the board? The Church is for perfect people. Jesus came to help sinners. Or, God does not see us.",
-   "key": "qwen:storyteller|0.9|Now you're the teacher! Why are there sinners in the Church? Which sentence goes on the board? The Church is for perfect people. Jesus came to help sinners. Or, God does not see us.",
-   "words": [
-    [
-     0.614,
-     0.857,
-     "Now"
-    ],
-    [
-     0.873,
-     1.116,
-     "you're"
-    ],
-    [
-     1.132,
-     1.307,
-     "the"
-    ],
-    [
-     1.319,
-     1.697,
-     "teacher!"
-    ],
-    [
-     2.913,
-     3.138,
-     "Why"
-    ],
-    [
-     3.152,
-     3.314,
-     "are"
-    ],
-    [
-     3.325,
-     3.549,
-     "there"
-    ],
-    [
-     3.564,
-     3.913,
+     17.81,
      "sinners"
     ],
     [
-     3.935,
-     4.097,
-     "in"
+     17.833,
+     18.126,
+     "like"
     ],
     [
-     4.108,
-     4.27,
-     "the"
+     18.144,
+     18.31,
+     "us!"
+    ]
+   ],
+   "dur": 18.64
+  },
+  "supper-q": {
+   "text": "Why did Jesus eat with sinners? For their money, by mistake, or to help them?",
+   "key": "qwen:own-f|1.0|Why did Jesus eat with sinners? For their money, by mistake, or to help them?",
+   "words": [
+    [
+     0.374,
+     0.593,
+     "Why"
     ],
     [
-     4.28,
-     4.629,
-     "Church?"
+     0.607,
+     0.826,
+     "did"
     ],
     [
-     5.809,
-     6.06,
-     "Which"
-    ],
-    [
-     6.076,
-     6.489,
-     "sentence"
-    ],
-    [
-     6.516,
-     6.766,
-     "goes"
-    ],
-    [
-     6.782,
-     6.924,
-     "on"
-    ],
-    [
-     6.933,
-     7.074,
-     "the"
-    ],
-    [
-     7.083,
-     7.333,
-     "board?"
-    ],
-    [
-     8.202,
-     8.365,
-     "The"
-    ],
-    [
-     8.376,
-     8.729,
-     "Church"
-    ],
-    [
-     8.751,
-     8.915,
-     "is"
-    ],
-    [
-     8.925,
-     9.152,
-     "for"
-    ],
-    [
-     9.167,
-     9.583,
-     "perfect"
-    ],
-    [
-     9.609,
-     9.962,
-     "people."
-    ],
-    [
-     10.84,
-     11.167,
+     0.84,
+     1.241,
      "Jesus"
     ],
     [
-     11.187,
-     11.415,
-     "came"
+     1.267,
+     1.425,
+     "eat"
     ],
     [
-     11.43,
-     11.558,
-     "to"
-    ],
-    [
-     11.567,
-     11.794,
-     "help"
-    ],
-    [
-     11.809,
-     12.086,
-     "sinners."
-    ],
-    [
-     13.219,
-     13.421,
-     "Or,"
-    ],
-    [
-     13.434,
-     13.714,
-     "God"
-    ],
-    [
-     13.732,
-     14.011,
-     "does"
-    ],
-    [
-     14.029,
-     14.309,
-     "not"
-    ],
-    [
-     14.326,
-     14.528,
-     "see"
-    ],
-    [
-     14.541,
-     14.743,
-     "us."
-    ]
-   ],
-   "dur": 14.817
-  },
-  "teach-recap": {
-   "text": "True or false? God stops loving us when we sin.",
-   "key": "qwen:storyteller|0.9|True or false? God stops loving us when we sin.",
-   "words": [
-    [
-     0.302,
-     0.561,
-     "True"
-    ],
-    [
-     0.578,
-     0.765,
-     "or"
-    ],
-    [
-     0.777,
-     1.107,
-     "false?"
-    ],
-    [
-     2.064,
-     2.299,
-     "God"
-    ],
-    [
-     2.314,
-     2.678,
-     "stops"
-    ],
-    [
-     2.701,
-     3.066,
-     "loving"
-    ],
-    [
-     3.089,
-     3.258,
-     "us"
-    ],
-    [
-     3.269,
-     3.504,
-     "when"
-    ],
-    [
-     3.519,
-     3.688,
-     "we"
-    ],
-    [
-     3.699,
-     3.933,
-     "sin."
-    ]
-   ],
-   "dur": 4.114
-  },
-  "taught": {
-   "text": "Your class learned it! You're a great teacher.",
-   "key": "qwen:storyteller|0.9|Your class learned it! You're a great teacher.",
-   "words": [
-    [
-     0.682,
-     0.878,
-     "Your"
-    ],
-    [
-     0.891,
-     1.141,
-     "class"
-    ],
-    [
-     1.157,
-     1.407,
-     "learned"
-    ],
-    [
-     1.423,
-     1.565,
-     "it!"
-    ],
-    [
-     2.47,
-     2.666,
-     "You're"
-    ],
-    [
-     2.679,
-     2.82,
-     "a"
-    ],
-    [
-     2.829,
-     3.134,
-     "great"
-    ],
-    [
-     3.154,
-     3.459,
-     "teacher."
-    ]
-   ],
-   "dur": 3.581
-  },
-  "remember": {
-   "text": "Let's remember! Five quick questions.",
-   "key": "qwen:storyteller|0.9|Let's remember! Five quick questions.",
-   "words": [
-    [
-     0.74,
-     1.056,
-     "Let's"
-    ],
-    [
-     1.076,
-     1.598,
-     "remember!"
-    ],
-    [
-     2.806,
-     3.061,
-     "Five"
-    ],
-    [
-     3.077,
-     3.332,
-     "quick"
-    ],
-    [
-     3.348,
-     3.88,
-     "questions."
-    ]
-   ],
-   "dur": 4.026
-  },
-  "goodbye": {
-   "text": "Great remembering! When you do wrong, tell Jesus you are sorry. He loves you! See you next time.",
-   "key": "qwen:storyteller|0.9|Great remembering! When you do wrong, tell Jesus you are sorry. He loves you! See you next time.",
-   "words": [
-    [
-     0.478,
-     0.741,
-     "Great"
-    ],
-    [
-     0.758,
-     1.256,
-     "remembering!"
-    ],
-    [
-     2.237,
-     2.475,
-     "When"
-    ],
-    [
-     2.49,
-     2.663,
-     "you"
-    ],
-    [
-     2.674,
-     2.846,
-     "do"
-    ],
-    [
-     2.857,
-     3.095,
-     "wrong,"
-    ],
-    [
-     3.697,
-     3.927,
-     "tell"
-    ],
-    [
-     3.942,
-     4.364,
-     "Jesus"
-    ],
-    [
-     4.391,
-     4.557,
-     "you"
-    ],
-    [
-     4.568,
-     4.734,
-     "are"
-    ],
-    [
-     4.745,
-     5.039,
-     "sorry."
-    ],
-    [
-     6.229,
-     6.425,
-     "He"
-    ],
-    [
-     6.437,
-     6.783,
-     "loves"
-    ],
-    [
-     6.806,
-     7.001,
-     "you!"
-    ],
-    [
-     8.093,
-     8.228,
-     "See"
-    ],
-    [
-     8.236,
-     8.371,
-     "you"
-    ],
-    [
-     8.38,
-     8.67,
-     "next"
-    ],
-    [
-     8.688,
-     8.926,
-     "time."
-    ]
-   ],
-   "dur": 9.11
-  },
-  "explain-3": {
-   "text": "Jesus looked at Peter with so much love, and Peter was sorry. After Jesus rose, he made breakfast by the lake. Three times he asked, do you love me? Yes, Lord, said Peter! Jesus forgave him, and trusted him to take care of the Church.",
-   "key": "qwen:storyteller|0.9|Jesus looked at Peter with so much love, and Peter was sorry. After Jesus rose, he made breakfast by the lake. Three times he asked, do you love me? Yes, Lord, said Peter! Jesus forgave him, and trusted him to take care of the Church.",
-   "words": [
-    [
-     0.847,
-     1.26,
-     "Jesus"
-    ],
-    [
-     1.286,
-     1.573,
-     "looked"
-    ],
-    [
-     1.592,
-     1.754,
-     "at"
-    ],
-    [
-     1.765,
-     2.052,
-     "Peter"
-    ],
-    [
-     2.07,
-     2.296,
+     1.435,
+     1.654,
      "with"
     ],
     [
-     2.31,
-     2.535,
-     "so"
+     1.668,
+     2.008,
+     "sinners?"
     ],
     [
-     2.549,
-     2.837,
-     "much"
+     2.704,
+     2.909,
+     "For"
     ],
     [
-     2.855,
-     3.08,
-     "love,"
+     2.923,
+     3.128,
+     "their"
     ],
     [
-     3.671,
-     3.872,
-     "and"
+     3.141,
+     3.403,
+     "money,"
     ],
     [
-     3.885,
-     4.143,
-     "Peter"
-    ],
-    [
-     4.159,
-     4.36,
-     "was"
-    ],
-    [
-     4.373,
-     4.63,
-     "sorry."
-    ],
-    [
-     5.81,
-     6.123,
-     "After"
-    ],
-    [
-     6.143,
-     6.593,
-     "Jesus"
-    ],
-    [
-     6.622,
-     6.935,
-     "rose,"
-    ],
-    [
-     7.253,
-     7.388,
-     "he"
-    ],
-    [
-     7.397,
-     7.637,
-     "made"
-    ],
-    [
-     7.652,
-     8.1,
-     "breakfast"
-    ],
-    [
-     8.128,
-     8.316,
+     3.42,
+     3.625,
      "by"
     ],
     [
-     8.328,
-     8.463,
-     "the"
+     3.638,
+     4.071,
+     "mistake,"
     ],
     [
-     8.472,
-     8.712,
-     "lake."
+     4.099,
+     4.247,
+     "or"
     ],
     [
-     10.167,
-     10.422,
-     "Three"
-    ],
-    [
-     10.439,
-     10.836,
-     "times"
-    ],
-    [
-     10.861,
-     11.046,
-     "he"
-    ],
-    [
-     11.057,
-     11.383,
-     "asked,"
-    ],
-    [
-     12.0,
-     12.148,
-     "do"
-    ],
-    [
-     12.158,
-     12.306,
-     "you"
-    ],
-    [
-     12.316,
-     12.522,
-     "love"
-    ],
-    [
-     12.535,
-     12.683,
-     "me?"
-    ],
-    [
-     13.742,
-     14.084,
-     "Yes,"
-    ],
-    [
-     14.105,
-     14.542,
-     "Lord,"
-    ],
-    [
-     14.57,
-     14.912,
-     "said"
-    ],
-    [
-     14.934,
-     15.371,
-     "Peter!"
-    ],
-    [
-     16.447,
-     16.858,
-     "Jesus"
-    ],
-    [
-     16.884,
-     17.295,
-     "forgave"
-    ],
-    [
-     17.321,
-     17.545,
-     "him,"
-    ],
-    [
-     17.972,
-     18.161,
-     "and"
-    ],
-    [
-     18.173,
-     18.571,
-     "trusted"
-    ],
-    [
-     18.596,
-     18.785,
-     "him"
-    ],
-    [
-     18.797,
-     18.933,
+     4.257,
+     4.405,
      "to"
     ],
     [
-     18.941,
-     19.182,
-     "take"
+     4.414,
+     4.676,
+     "help"
     ],
     [
-     19.197,
-     19.386,
-     "care"
+     4.693,
+     4.898,
+     "them?"
+    ]
+   ],
+   "dur": 5.45
+  },
+  "supper-q-recap": {
+   "text": "Why did Jesus eat with sinners? For their money, by mistake, or to help them?",
+   "key": "qwen:own-f|1.0|Why did Jesus eat with sinners? For their money, by mistake, or to help them?",
+   "words": [
+    [
+     0.374,
+     0.593,
+     "Why"
     ],
     [
-     19.398,
-     19.534,
-     "of"
+     0.607,
+     0.826,
+     "did"
     ],
     [
-     19.543,
-     19.679,
+     0.84,
+     1.241,
+     "Jesus"
+    ],
+    [
+     1.267,
+     1.425,
+     "eat"
+    ],
+    [
+     1.435,
+     1.654,
+     "with"
+    ],
+    [
+     1.668,
+     2.008,
+     "sinners?"
+    ],
+    [
+     2.704,
+     2.909,
+     "For"
+    ],
+    [
+     2.923,
+     3.128,
+     "their"
+    ],
+    [
+     3.141,
+     3.403,
+     "money,"
+    ],
+    [
+     3.42,
+     3.625,
+     "by"
+    ],
+    [
+     3.638,
+     4.071,
+     "mistake,"
+    ],
+    [
+     4.099,
+     4.247,
+     "or"
+    ],
+    [
+     4.257,
+     4.405,
+     "to"
+    ],
+    [
+     4.414,
+     4.676,
+     "help"
+    ],
+    [
+     4.693,
+     4.898,
+     "them?"
+    ]
+   ],
+   "dur": 5.45
+  },
+  "lead-2": {
+   "text": "To help them! But if we all sin, how can the Church be holy? The Catechism says",
+   "key": "qwen:own-f|1.0|To help them! But if we all sin, how can the Church be holy? The Catechism says",
+   "words": [
+    [
+     0.404,
+     0.569,
+     "To"
+    ],
+    [
+     0.58,
+     0.871,
+     "help"
+    ],
+    [
+     0.89,
+     1.118,
+     "them!"
+    ],
+    [
+     1.618,
+     1.845,
+     "But"
+    ],
+    [
+     1.86,
+     2.024,
+     "if"
+    ],
+    [
+     2.034,
+     2.199,
+     "we"
+    ],
+    [
+     2.209,
+     2.373,
+     "all"
+    ],
+    [
+     2.384,
+     2.611,
+     "sin,"
+    ],
+    [
+     2.625,
+     2.853,
+     "how"
+    ],
+    [
+     2.867,
+     3.094,
+     "can"
+    ],
+    [
+     3.109,
+     3.273,
      "the"
     ],
     [
-     19.688,
-     19.981,
+     3.283,
+     3.637,
+     "Church"
+    ],
+    [
+     3.659,
+     3.824,
+     "be"
+    ],
+    [
+     3.834,
+     4.187,
+     "holy?"
+    ],
+    [
+     4.948,
+     5.1,
+     "The"
+    ],
+    [
+     5.11,
+     5.732,
+     "Catechism"
+    ],
+    [
+     5.771,
+     5.982,
+     "says"
+    ]
+   ],
+   "dur": 6.334
+  },
+  "quote-2": {
+   "text": "The Church is therefore holy, though having sinners in her midst",
+   "key": "qwen:own-f|0.9|The Church is therefore holy, though having sinners in her midst",
+   "words": [
+    [
+     0.418,
+     0.622,
+     "The"
+    ],
+    [
+     0.636,
+     1.076,
+     "Church"
+    ],
+    [
+     1.104,
+     1.309,
+     "is"
+    ],
+    [
+     1.322,
+     1.841,
+     "therefore"
+    ],
+    [
+     1.874,
+     2.315,
+     "holy,"
+    ],
+    [
+     2.728,
+     2.942,
+     "though"
+    ],
+    [
+     2.956,
+     3.289,
+     "having"
+    ],
+    [
+     3.31,
+     3.643,
+     "sinners"
+    ],
+    [
+     3.664,
+     3.819,
+     "in"
+    ],
+    [
+     3.829,
+     3.983,
+     "her"
+    ],
+    [
+     3.993,
+     4.326,
+     "midst"
+    ]
+   ],
+   "dur": 4.921
+  },
+  "explain-2": {
+   "text": "We are sinners, but the Church is holy, because Jesus is holy, and he never sins! Like a good mother, the Church holds us close and helps us to love. Priests need forgiveness too, but Jesus still works through them.",
+   "key": "qwen:own-f|1.0|We are sinners, but the Church is holy, because Jesus is holy, and he never sins! Like a good mother, the Church holds us close and helps us to love. Priests need forgiveness too, but Jesus still works through them.",
+   "words": [
+    [
+     0.429,
+     0.617,
+     "We"
+    ],
+    [
+     0.629,
+     0.816,
+     "are"
+    ],
+    [
+     0.828,
+     1.233,
+     "sinners,"
+    ],
+    [
+     1.258,
+     1.518,
+     "but"
+    ],
+    [
+     1.535,
+     1.722,
+     "the"
+    ],
+    [
+     1.734,
+     2.139,
+     "Church"
+    ],
+    [
+     2.164,
+     2.352,
+     "is"
+    ],
+    [
+     2.364,
+     2.768,
+     "holy,"
+    ],
+    [
+     2.794,
+     3.198,
+     "because"
+    ],
+    [
+     3.224,
+     3.7,
+     "Jesus"
+    ],
+    [
+     3.731,
+     3.918,
+     "is"
+    ],
+    [
+     3.93,
+     4.335,
+     "holy,"
+    ],
+    [
+     4.36,
+     4.62,
+     "and"
+    ],
+    [
+     4.637,
+     4.824,
+     "he"
+    ],
+    [
+     4.836,
+     5.168,
+     "never"
+    ],
+    [
+     5.19,
+     5.522,
+     "sins!"
+    ],
+    [
+     6.064,
+     6.306,
+     "Like"
+    ],
+    [
+     6.321,
+     6.458,
+     "a"
+    ],
+    [
+     6.466,
+     6.655,
+     "good"
+    ],
+    [
+     6.667,
+     6.909,
+     "mother,"
+    ],
+    [
+     7.265,
+     7.412,
+     "the"
+    ],
+    [
+     7.421,
+     7.737,
+     "Church"
+    ],
+    [
+     7.757,
+     8.129,
+     "holds"
+    ],
+    [
+     8.153,
+     8.299,
+     "us"
+    ],
+    [
+     8.309,
+     8.624,
+     "close"
+    ],
+    [
+     8.644,
+     8.847,
+     "and"
+    ],
+    [
+     8.86,
+     9.176,
+     "helps"
+    ],
+    [
+     9.196,
+     9.343,
+     "us"
+    ],
+    [
+     9.352,
+     9.498,
+     "to"
+    ],
+    [
+     9.508,
+     9.711,
+     "love."
+    ],
+    [
+     10.581,
+     11.037,
+     "Priests"
+    ],
+    [
+     11.066,
+     11.315,
+     "need"
+    ],
+    [
+     11.331,
+     11.925,
+     "forgiveness"
+    ],
+    [
+     11.962,
+     12.142,
+     "too,"
+    ],
+    [
+     12.398,
+     12.58,
+     "but"
+    ],
+    [
+     12.592,
+     12.926,
+     "Jesus"
+    ],
+    [
+     12.947,
+     13.18,
+     "still"
+    ],
+    [
+     13.194,
+     13.427,
+     "works"
+    ],
+    [
+     13.442,
+     13.624,
+     "through"
+    ],
+    [
+     13.635,
+     13.817,
+     "them."
+    ]
+   ],
+   "dur": 14.32
+  },
+  "holy-q": {
+   "text": "Why is the Church holy? Because Jesus is holy? Because nobody ever sins? Or because it has a big door?",
+   "key": "qwen:own-f|1.0|Why is the Church holy? Because Jesus is holy? Because nobody ever sins? Or because it has a big door?",
+   "words": [
+    [
+     0.325,
+     0.521,
+     "Why"
+    ],
+    [
+     0.533,
+     0.675,
+     "is"
+    ],
+    [
+     0.684,
+     0.825,
+     "the"
+    ],
+    [
+     0.835,
+     1.139,
+     "Church"
+    ],
+    [
+     1.159,
+     1.464,
+     "holy?"
+    ],
+    [
+     2.14,
+     2.473,
+     "Because"
+    ],
+    [
+     2.494,
+     2.887,
+     "Jesus"
+    ],
+    [
+     2.912,
+     3.067,
+     "is"
+    ],
+    [
+     3.077,
+     3.41,
+     "holy?"
+    ],
+    [
+     3.969,
+     4.303,
+     "Because"
+    ],
+    [
+     4.324,
+     4.777,
+     "nobody"
+    ],
+    [
+     4.806,
+     5.02,
+     "ever"
+    ],
+    [
+     5.034,
+     5.308,
+     "sins?"
+    ],
+    [
+     5.964,
+     6.126,
+     "Or"
+    ],
+    [
+     6.136,
+     6.484,
+     "because"
+    ],
+    [
+     6.506,
+     6.667,
+     "it"
+    ],
+    [
+     6.678,
+     6.901,
+     "has"
+    ],
+    [
+     6.915,
+     7.077,
+     "a"
+    ],
+    [
+     7.087,
+     7.31,
+     "big"
+    ],
+    [
+     7.325,
+     7.548,
+     "door?"
+    ]
+   ],
+   "dur": 8.134
+  },
+  "holy-q-recap": {
+   "text": "Why is the Church holy? Because Jesus is holy? Because nobody ever sins? Or because it has a big door?",
+   "key": "qwen:own-f|1.0|Why is the Church holy? Because Jesus is holy? Because nobody ever sins? Or because it has a big door?",
+   "words": [
+    [
+     0.325,
+     0.521,
+     "Why"
+    ],
+    [
+     0.533,
+     0.675,
+     "is"
+    ],
+    [
+     0.684,
+     0.825,
+     "the"
+    ],
+    [
+     0.835,
+     1.139,
+     "Church"
+    ],
+    [
+     1.159,
+     1.464,
+     "holy?"
+    ],
+    [
+     2.14,
+     2.473,
+     "Because"
+    ],
+    [
+     2.494,
+     2.887,
+     "Jesus"
+    ],
+    [
+     2.912,
+     3.067,
+     "is"
+    ],
+    [
+     3.077,
+     3.41,
+     "holy?"
+    ],
+    [
+     3.969,
+     4.303,
+     "Because"
+    ],
+    [
+     4.324,
+     4.777,
+     "nobody"
+    ],
+    [
+     4.806,
+     5.02,
+     "ever"
+    ],
+    [
+     5.034,
+     5.308,
+     "sins?"
+    ],
+    [
+     5.964,
+     6.126,
+     "Or"
+    ],
+    [
+     6.136,
+     6.484,
+     "because"
+    ],
+    [
+     6.506,
+     6.667,
+     "it"
+    ],
+    [
+     6.678,
+     6.901,
+     "has"
+    ],
+    [
+     6.915,
+     7.077,
+     "a"
+    ],
+    [
+     7.087,
+     7.31,
+     "big"
+    ],
+    [
+     7.325,
+     7.548,
+     "door?"
+    ]
+   ],
+   "dur": 8.134
+  },
+  "lead-3": {
+   "text": "Jesus is holy! Even Peter, the leader of the apostles, sinned. One night, some men took Jesus away, and Peter was afraid. Three times he said, I don't know Jesus! The Catechism says",
+   "key": "qwen:own-f|1.0|Jesus is holy! Even Peter, the leader of the apostles, sinned. One night, some men took Jesus away, and Peter was afraid. Three times he said, I don't know Jesus! The Catechism says",
+   "words": [
+    [
+     0.309,
+     0.795,
+     "Jesus"
+    ],
+    [
+     0.826,
+     1.052,
+     "is"
+    ],
+    [
+     1.066,
+     1.466,
+     "holy!"
+    ],
+    [
+     2.107,
+     2.433,
+     "Even"
+    ],
+    [
+     2.453,
+     2.779,
+     "Peter,"
+    ],
+    [
+     3.157,
+     3.367,
+     "the"
+    ],
+    [
+     3.38,
+     3.751,
+     "leader"
+    ],
+    [
+     3.775,
+     3.985,
+     "of"
+    ],
+    [
+     3.998,
+     4.208,
+     "the"
+    ],
+    [
+     4.221,
+     4.835,
+     "apostles,"
+    ],
+    [
+     4.98,
+     5.237,
+     "sinned."
+    ],
+    [
+     6.221,
+     6.8,
+     "One"
+    ],
+    [
+     6.836,
+     7.575,
+     "night,"
+    ],
+    [
+     7.783,
+     7.896,
+     "some"
+    ],
+    [
+     7.903,
+     8.016,
+     "men"
+    ],
+    [
+     8.023,
+     8.136,
+     "took"
+    ],
+    [
+     8.144,
+     8.351,
+     "Jesus"
+    ],
+    [
+     8.364,
+     8.509,
+     "away,"
+    ],
+    [
+     8.866,
+     9.083,
+     "and"
+    ],
+    [
+     9.096,
+     9.373,
+     "Peter"
+    ],
+    [
+     9.39,
+     9.607,
+     "was"
+    ],
+    [
+     9.62,
+     10.017,
+     "afraid."
+    ],
+    [
+     10.745,
+     10.955,
+     "Three"
+    ],
+    [
+     10.968,
+     11.296,
+     "times"
+    ],
+    [
+     11.316,
+     11.468,
+     "he"
+    ],
+    [
+     11.478,
+     11.688,
+     "said,"
+    ],
+    [
+     12.069,
+     12.18,
+     "I"
+    ],
+    [
+     12.187,
+     12.427,
+     "don't"
+    ],
+    [
+     12.443,
+     12.597,
+     "know"
+    ],
+    [
+     12.607,
+     12.89,
+     "Jesus!"
+    ],
+    [
+     13.431,
+     13.569,
+     "The"
+    ],
+    [
+     13.577,
+     14.137,
+     "Catechism"
+    ],
+    [
+     14.173,
+     14.363,
+     "says"
+    ]
+   ],
+   "dur": 14.795,
+   "excited": [
+    "Jesus is holy!"
+   ]
+  },
+  "quote-3": {
+   "text": "Jesus' look of infinite mercy drew tears of repentance from Peter",
+   "key": "qwen:own-f|0.9|Jesus' look of infinite mercy drew tears of repentance from Peter",
+   "words": [
+    [
+     0.465,
+     1.021,
+     "Jesus'"
+    ],
+    [
+     1.057,
+     1.36,
+     "look"
+    ],
+    [
+     1.38,
+     1.599,
+     "of"
+    ],
+    [
+     1.613,
+     2.254,
+     "infinite"
+    ],
+    [
+     2.295,
+     2.683,
+     "mercy"
+    ],
+    [
+     2.707,
+     3.011,
+     "drew"
+    ],
+    [
+     3.03,
+     3.418,
+     "tears"
+    ],
+    [
+     3.443,
+     3.662,
+     "of"
+    ],
+    [
+     3.676,
+     4.485,
+     "repentance"
+    ],
+    [
+     4.537,
+     4.925,
+     "from"
+    ],
+    [
+     4.95,
+     5.337,
+     "Peter"
+    ]
+   ],
+   "dur": 5.721
+  },
+  "explain-3": {
+   "text": "Jesus looked at Peter with so much love, and Peter was sorry. After Jesus rose, he made breakfast by the lake. Three times he asked, do you love me? Yes, Lord, said Peter! Jesus forgave him, and trusted him to take care of the Church.",
+   "key": "qwen:own-f|1.0|Jesus looked at Peter with so much love, and Peter was sorry. After Jesus rose, he made breakfast by the lake. Three times he asked, do you love me? Yes, Lord, said Peter! Jesus forgave him, and trusted him to take care of the Church.",
+   "words": [
+    [
+     0.317,
+     0.73,
+     "Jesus"
+    ],
+    [
+     0.757,
+     1.044,
+     "looked"
+    ],
+    [
+     1.063,
+     1.225,
+     "at"
+    ],
+    [
+     1.236,
+     1.523,
+     "Peter"
+    ],
+    [
+     1.542,
+     1.767,
+     "with"
+    ],
+    [
+     1.781,
+     2.007,
+     "so"
+    ],
+    [
+     2.021,
+     2.309,
+     "much"
+    ],
+    [
+     2.327,
+     2.552,
+     "love,"
+    ],
+    [
+     2.856,
+     3.045,
+     "and"
+    ],
+    [
+     3.057,
+     3.299,
+     "Peter"
+    ],
+    [
+     3.314,
+     3.504,
+     "was"
+    ],
+    [
+     3.516,
+     3.758,
+     "sorry."
+    ],
+    [
+     4.505,
+     4.798,
+     "After"
+    ],
+    [
+     4.817,
+     5.238,
+     "Jesus"
+    ],
+    [
+     5.265,
+     5.559,
+     "rose,"
+    ],
+    [
+     5.777,
+     5.887,
+     "he"
+    ],
+    [
+     5.894,
+     6.089,
+     "made"
+    ],
+    [
+     6.102,
+     6.467,
+     "breakfast"
+    ],
+    [
+     6.49,
+     6.643,
+     "by"
+    ],
+    [
+     6.653,
+     6.763,
+     "the"
+    ],
+    [
+     6.77,
+     6.965,
+     "lake."
+    ],
+    [
+     7.671,
+     7.853,
+     "Three"
+    ],
+    [
+     7.864,
+     8.147,
+     "times"
+    ],
+    [
+     8.165,
+     8.296,
+     "he"
+    ],
+    [
+     8.304,
+     8.536,
+     "asked,"
+    ],
+    [
+     9.111,
+     9.25,
+     "do"
+    ],
+    [
+     9.259,
+     9.399,
+     "you"
+    ],
+    [
+     9.407,
+     9.6,
+     "love"
+    ],
+    [
+     9.613,
+     9.752,
+     "me?"
+    ],
+    [
+     10.516,
+     10.756,
+     "Yes,"
+    ],
+    [
+     10.772,
+     11.079,
+     "Lord,"
+    ],
+    [
+     11.098,
+     11.339,
+     "said"
+    ],
+    [
+     11.354,
+     11.662,
+     "Peter!"
+    ],
+    [
+     12.206,
+     12.544,
+     "Jesus"
+    ],
+    [
+     12.566,
+     12.904,
+     "forgave"
+    ],
+    [
+     12.925,
+     13.11,
+     "him,"
+    ],
+    [
+     13.121,
+     13.306,
+     "and"
+    ],
+    [
+     13.318,
+     13.707,
+     "trusted"
+    ],
+    [
+     13.732,
+     13.916,
+     "him"
+    ],
+    [
+     13.928,
+     14.061,
+     "to"
+    ],
+    [
+     14.069,
+     14.305,
+     "take"
+    ],
+    [
+     14.32,
+     14.504,
+     "care"
+    ],
+    [
+     14.516,
+     14.649,
+     "of"
+    ],
+    [
+     14.658,
+     14.791,
+     "the"
+    ],
+    [
+     14.799,
+     15.086,
      "Church."
     ]
    ],
-   "dur": 20.219
+   "dur": 15.78
+  },
+  "peter-q": {
+   "text": "What did Jesus ask Peter? Are you hungry, do you love me, or can you swim?",
+   "key": "qwen:own-f|1.0|What did Jesus ask Peter? Are you hungry, do you love me, or can you swim?",
+   "words": [
+    [
+     0.364,
+     0.564,
+     "What"
+    ],
+    [
+     0.577,
+     0.778,
+     "did"
+    ],
+    [
+     0.791,
+     1.158,
+     "Jesus"
+    ],
+    [
+     1.182,
+     1.382,
+     "ask"
+    ],
+    [
+     1.395,
+     1.652,
+     "Peter?"
+    ],
+    [
+     2.332,
+     2.481,
+     "Are"
+    ],
+    [
+     2.491,
+     2.64,
+     "you"
+    ],
+    [
+     2.649,
+     3.027,
+     "hungry,"
+    ],
+    [
+     3.391,
+     3.542,
+     "do"
+    ],
+    [
+     3.552,
+     3.703,
+     "you"
+    ],
+    [
+     3.713,
+     3.922,
+     "love"
+    ],
+    [
+     3.935,
+     4.086,
+     "me,"
+    ],
+    [
+     4.206,
+     4.347,
+     "or"
+    ],
+    [
+     4.356,
+     4.55,
+     "can"
+    ],
+    [
+     4.562,
+     4.703,
+     "you"
+    ],
+    [
+     4.712,
+     4.96,
+     "swim?"
+    ]
+   ],
+   "dur": 5.39
+  },
+  "peter-q-recap": {
+   "text": "What did Jesus ask Peter? Are you hungry, do you love me, or can you swim?",
+   "key": "qwen:own-f|1.0|What did Jesus ask Peter? Are you hungry, do you love me, or can you swim?",
+   "words": [
+    [
+     0.364,
+     0.564,
+     "What"
+    ],
+    [
+     0.577,
+     0.778,
+     "did"
+    ],
+    [
+     0.791,
+     1.158,
+     "Jesus"
+    ],
+    [
+     1.182,
+     1.382,
+     "ask"
+    ],
+    [
+     1.395,
+     1.652,
+     "Peter?"
+    ],
+    [
+     2.332,
+     2.481,
+     "Are"
+    ],
+    [
+     2.491,
+     2.64,
+     "you"
+    ],
+    [
+     2.649,
+     3.027,
+     "hungry,"
+    ],
+    [
+     3.391,
+     3.542,
+     "do"
+    ],
+    [
+     3.552,
+     3.703,
+     "you"
+    ],
+    [
+     3.713,
+     3.922,
+     "love"
+    ],
+    [
+     3.935,
+     4.086,
+     "me,"
+    ],
+    [
+     4.206,
+     4.347,
+     "or"
+    ],
+    [
+     4.356,
+     4.55,
+     "can"
+    ],
+    [
+     4.562,
+     4.703,
+     "you"
+    ],
+    [
+     4.712,
+     4.96,
+     "swim?"
+    ]
+   ],
+   "dur": 5.39
+  },
+  "lead-4": {
+   "text": "Do you love me! Jesus forgives us, too. An Eastern Catholic catechism says",
+   "key": "qwen:own-f|1.0|Do you love me! Jesus forgives us, too. An Eastern Catholic catechism says",
+   "words": [
+    [
+     0.427,
+     0.559,
+     "Do"
+    ],
+    [
+     0.568,
+     0.7,
+     "you"
+    ],
+    [
+     0.708,
+     0.891,
+     "love"
+    ],
+    [
+     0.903,
+     1.035,
+     "me!"
+    ],
+    [
+     1.578,
+     2.022,
+     "Jesus"
+    ],
+    [
+     2.051,
+     2.495,
+     "forgives"
+    ],
+    [
+     2.524,
+     2.699,
+     "us,"
+    ],
+    [
+     2.71,
+     2.885,
+     "too."
+    ],
+    [
+     3.473,
+     3.643,
+     "An"
+    ],
+    [
+     3.654,
+     4.019,
+     "Eastern"
+    ],
+    [
+     4.042,
+     4.473,
+     "Catholic"
+    ],
+    [
+     4.5,
+     5.192,
+     "catechism"
+    ],
+    [
+     5.236,
+     5.471,
+     "says"
+    ]
+   ],
+   "dur": 5.92
+  },
+  "quote-4": {
+   "text": "The greatest miracle that takes place in the Holy Church is the transfiguration of a sinner into a saint.",
+   "key": "qwen:own-f|0.9|The greatest miracle that takes place in the Holy Church is the transfiguration of a sinner into a saint.",
+   "words": [
+    [
+     0.404,
+     0.575,
+     "The"
+    ],
+    [
+     0.585,
+     1.148,
+     "greatest"
+    ],
+    [
+     1.184,
+     1.681,
+     "miracle"
+    ],
+    [
+     1.713,
+     1.949,
+     "that"
+    ],
+    [
+     1.964,
+     2.33,
+     "takes"
+    ],
+    [
+     2.354,
+     2.72,
+     "place"
+    ],
+    [
+     2.743,
+     2.914,
+     "in"
+    ],
+    [
+     2.924,
+     3.095,
+     "the"
+    ],
+    [
+     3.105,
+     3.472,
+     "Holy"
+    ],
+    [
+     3.495,
+     3.862,
+     "Church"
+    ],
+    [
+     3.885,
+     4.055,
+     "is"
+    ],
+    [
+     4.066,
+     4.236,
+     "the"
+    ],
+    [
+     4.247,
+     5.333,
+     "transfiguration"
+    ],
+    [
+     5.403,
+     5.573,
+     "of"
+    ],
+    [
+     5.584,
+     5.754,
+     "a"
+    ],
+    [
+     5.765,
+     6.066,
+     "sinner"
+    ],
+    [
+     6.085,
+     6.386,
+     "into"
+    ],
+    [
+     6.405,
+     6.575,
+     "a"
+    ],
+    [
+     6.586,
+     6.952,
+     "saint."
+    ]
+   ],
+   "dur": 7.71
+  },
+  "explain-4": {
+   "text": "God can change a sinner into a saint! When we are sorry, we tell our sins to the priest in Confession, and Jesus forgives us. Byzantine Catholics often stand before the icon of Jesus. Roman Catholics often kneel. Then we try to make things right. And if someone hurts you, always tell a grown-up you trust.",
+   "key": "qwen:own-f|1.0|God can change a sinner into a saint! When we are sorry, we tell our sins to the priest in Confession, and Jesus forgives us. Byzantine Catholics often stand before the icon of Jesus. Roman Catholics often kneel. Then we try to make things right. And if someone hurts you, always tell a grown-up you trust.",
+   "words": [
+    [
+     0.555,
+     0.791,
+     "God"
+    ],
+    [
+     0.806,
+     1.043,
+     "can"
+    ],
+    [
+     1.058,
+     1.492,
+     "change"
+    ],
+    [
+     1.52,
+     1.625,
+     "a"
+    ],
+    [
+     1.632,
+     2.066,
+     "sinner"
+    ],
+    [
+     2.093,
+     2.396,
+     "into"
+    ],
+    [
+     2.415,
+     2.52,
+     "a"
+    ],
+    [
+     2.527,
+     2.895,
+     "saint!"
+    ],
+    [
+     3.588,
+     3.835,
+     "When"
+    ],
+    [
+     3.851,
+     4.03,
+     "we"
+    ],
+    [
+     4.041,
+     4.22,
+     "are"
+    ],
+    [
+     4.232,
+     4.548,
+     "sorry,"
+    ],
+    [
+     4.898,
+     5.059,
+     "we"
+    ],
+    [
+     5.069,
+     5.292,
+     "tell"
+    ],
+    [
+     5.306,
+     5.529,
+     "our"
+    ],
+    [
+     5.543,
+     5.827,
+     "sins"
+    ],
+    [
+     5.846,
+     6.006,
+     "to"
+    ],
+    [
+     6.017,
+     6.177,
+     "the"
+    ],
+    [
+     6.188,
+     6.534,
+     "priest"
+    ],
+    [
+     6.556,
+     6.717,
+     "in"
+    ],
+    [
+     6.727,
+     7.259,
+     "Confession,"
+    ],
+    [
+     7.618,
+     7.792,
+     "and"
+    ],
+    [
+     7.803,
+     8.121,
+     "Jesus"
+    ],
+    [
+     8.141,
+     8.459,
+     "forgives"
+    ],
+    [
+     8.48,
+     8.605,
+     "us."
+    ],
+    [
+     9.406,
+     9.976,
+     "Byzantine"
+    ],
+    [
+     10.012,
+     10.516,
+     "Catholics"
+    ],
+    [
+     10.548,
+     10.853,
+     "often"
+    ],
+    [
+     10.873,
+     11.244,
+     "stand"
+    ],
+    [
+     11.268,
+     11.639,
+     "before"
+    ],
+    [
+     11.662,
+     11.835,
+     "the"
+    ],
+    [
+     11.846,
+     12.217,
+     "icon"
+    ],
+    [
+     12.241,
+     12.413,
+     "of"
+    ],
+    [
+     12.424,
+     12.861,
+     "Jesus."
+    ],
+    [
+     13.468,
+     14.084,
+     "Roman"
+    ],
+    [
+     14.123,
+     14.833,
+     "Catholics"
+    ],
+    [
+     14.878,
+     15.308,
+     "often"
+    ],
+    [
+     15.335,
+     15.672,
+     "kneel."
+    ],
+    [
+     16.162,
+     16.371,
+     "Then"
+    ],
+    [
+     16.384,
+     16.535,
+     "we"
+    ],
+    [
+     16.544,
+     16.811,
+     "try"
+    ],
+    [
+     16.828,
+     16.979,
+     "to"
+    ],
+    [
+     16.989,
+     17.255,
+     "make"
+    ],
+    [
+     17.273,
+     17.539,
+     "things"
+    ],
+    [
+     17.556,
+     17.823,
+     "right."
+    ],
+    [
+     18.404,
+     18.602,
+     "And"
+    ],
+    [
+     18.614,
+     18.757,
+     "if"
+    ],
+    [
+     18.766,
+     19.128,
+     "someone"
+    ],
+    [
+     19.151,
+     19.403,
+     "hurts"
+    ],
+    [
+     19.419,
+     19.562,
+     "you,"
+    ],
+    [
+     19.571,
+     19.933,
+     "always"
+    ],
+    [
+     19.956,
+     20.154,
+     "tell"
+    ],
+    [
+     20.166,
+     20.309,
+     "a"
+    ],
+    [
+     20.318,
+     20.735,
+     "grown-up"
+    ],
+    [
+     20.761,
+     20.904,
+     "you"
+    ],
+    [
+     20.913,
+     21.22,
+     "trust."
+    ]
+   ],
+   "dur": 22.023,
+   "excited": [
+    "God can change a sinner into a saint!"
+   ]
+  },
+  "confess-q": {
+   "text": "What happens in Confession? We win a prize, take a test, or Jesus forgives us?",
+   "key": "qwen:own-f|1.0|What happens in Confession? We win a prize, take a test, or Jesus forgives us?",
+   "words": [
+    [
+     0.359,
+     0.57,
+     "What"
+    ],
+    [
+     0.584,
+     0.971,
+     "happens"
+    ],
+    [
+     0.996,
+     1.148,
+     "in"
+    ],
+    [
+     1.158,
+     1.663,
+     "Confession?"
+    ],
+    [
+     2.448,
+     2.604,
+     "We"
+    ],
+    [
+     2.614,
+     2.83,
+     "win"
+    ],
+    [
+     2.844,
+     3.0,
+     "a"
+    ],
+    [
+     3.01,
+     3.347,
+     "prize,"
+    ],
+    [
+     3.528,
+     3.735,
+     "take"
+    ],
+    [
+     3.748,
+     3.865,
+     "a"
+    ],
+    [
+     3.873,
+     4.08,
+     "test,"
+    ],
+    [
+     4.251,
+     4.381,
+     "or"
+    ],
+    [
+     4.389,
+     4.719,
+     "Jesus"
+    ],
+    [
+     4.74,
+     5.069,
+     "forgives"
+    ],
+    [
+     5.09,
+     5.22,
+     "us?"
+    ]
+   ],
+   "dur": 5.88
+  },
+  "confess-q-recap": {
+   "text": "What happens in Confession? We win a prize, take a test, or Jesus forgives us?",
+   "key": "qwen:own-f|1.0|What happens in Confession? We win a prize, take a test, or Jesus forgives us?",
+   "words": [
+    [
+     0.359,
+     0.57,
+     "What"
+    ],
+    [
+     0.584,
+     0.971,
+     "happens"
+    ],
+    [
+     0.996,
+     1.148,
+     "in"
+    ],
+    [
+     1.158,
+     1.663,
+     "Confession?"
+    ],
+    [
+     2.448,
+     2.604,
+     "We"
+    ],
+    [
+     2.614,
+     2.83,
+     "win"
+    ],
+    [
+     2.844,
+     3.0,
+     "a"
+    ],
+    [
+     3.01,
+     3.347,
+     "prize,"
+    ],
+    [
+     3.528,
+     3.735,
+     "take"
+    ],
+    [
+     3.748,
+     3.865,
+     "a"
+    ],
+    [
+     3.873,
+     4.08,
+     "test,"
+    ],
+    [
+     4.251,
+     4.381,
+     "or"
+    ],
+    [
+     4.389,
+     4.719,
+     "Jesus"
+    ],
+    [
+     4.74,
+     5.069,
+     "forgives"
+    ],
+    [
+     5.09,
+     5.22,
+     "us?"
+    ]
+   ],
+   "dur": 5.88
+  },
+  "teach": {
+   "text": "Now you're the teacher! Why are there sinners in the Church? Which sentence goes on the board? The Church is for perfect people. Jesus came to help sinners. Or God does not see us.",
+   "key": "qwen:own-f|1.0|Now you're the teacher! Why are there sinners in the Church? Which sentence goes on the board? The Church is for perfect people. Jesus came to help sinners. Or God does not see us.",
+   "words": [
+    [
+     0.5,
+     0.789,
+     "Now"
+    ],
+    [
+     0.808,
+     1.097,
+     "you're"
+    ],
+    [
+     1.115,
+     1.324,
+     "the"
+    ],
+    [
+     1.337,
+     1.787,
+     "teacher!"
+    ],
+    [
+     2.69,
+     2.895,
+     "Why"
+    ],
+    [
+     2.909,
+     3.057,
+     "are"
+    ],
+    [
+     3.066,
+     3.272,
+     "there"
+    ],
+    [
+     3.285,
+     3.605,
+     "sinners"
+    ],
+    [
+     3.625,
+     3.774,
+     "in"
+    ],
+    [
+     3.783,
+     3.931,
+     "the"
+    ],
+    [
+     3.941,
+     4.261,
+     "Church?"
+    ],
+    [
+     5.055,
+     5.298,
+     "Which"
+    ],
+    [
+     5.313,
+     5.714,
+     "sentence"
+    ],
+    [
+     5.739,
+     5.982,
+     "goes"
+    ],
+    [
+     5.997,
+     6.135,
+     "on"
+    ],
+    [
+     6.143,
+     6.28,
+     "the"
+    ],
+    [
+     6.289,
+     6.532,
+     "board?"
+    ],
+    [
+     7.291,
+     7.436,
+     "The"
+    ],
+    [
+     7.445,
+     7.757,
+     "Church"
+    ],
+    [
+     7.777,
+     7.922,
+     "is"
+    ],
+    [
+     7.931,
+     8.132,
+     "for"
+    ],
+    [
+     8.144,
+     8.512,
+     "perfect"
+    ],
+    [
+     8.536,
+     8.848,
+     "people."
+    ],
+    [
+     9.71,
+     10.039,
+     "Jesus"
+    ],
+    [
+     10.06,
+     10.289,
+     "came"
+    ],
+    [
+     10.304,
+     10.433,
+     "to"
+    ],
+    [
+     10.441,
+     10.671,
+     "help"
+    ],
+    [
+     10.685,
+     10.964,
+     "sinners."
+    ],
+    [
+     11.782,
+     11.936,
+     "Or"
+    ],
+    [
+     11.946,
+     12.158,
+     "God"
+    ],
+    [
+     12.172,
+     12.384,
+     "does"
+    ],
+    [
+     12.398,
+     12.611,
+     "not"
+    ],
+    [
+     12.624,
+     12.778,
+     "see"
+    ],
+    [
+     12.788,
+     12.941,
+     "us."
+    ]
+   ],
+   "dur": 13.639
+  },
+  "teach-recap": {
+   "text": "True or false? God stops loving us when we sin.",
+   "key": "qwen:own-f|1.0|True or false? God stops loving us when we sin.",
+   "words": [
+    [
+     0.319,
+     0.511,
+     "True"
+    ],
+    [
+     0.523,
+     0.661,
+     "or"
+    ],
+    [
+     0.67,
+     0.915,
+     "false?"
+    ],
+    [
+     2.061,
+     2.313,
+     "God"
+    ],
+    [
+     2.329,
+     2.721,
+     "stops"
+    ],
+    [
+     2.746,
+     3.138,
+     "loving"
+    ],
+    [
+     3.163,
+     3.345,
+     "us"
+    ],
+    [
+     3.357,
+     3.608,
+     "when"
+    ],
+    [
+     3.625,
+     3.807,
+     "we"
+    ],
+    [
+     3.818,
+     4.07,
+     "sin."
+    ]
+   ],
+   "dur": 4.749
+  },
+  "taught": {
+   "text": "Your class learned it! You're a great teacher.",
+   "key": "qwen:own-f|1.0|Your class learned it! You're a great teacher.",
+   "words": [
+    [
+     0.262,
+     0.457,
+     "Your"
+    ],
+    [
+     0.469,
+     0.707,
+     "class"
+    ],
+    [
+     0.722,
+     1.045,
+     "learned"
+    ],
+    [
+     1.065,
+     1.176,
+     "it!"
+    ],
+    [
+     1.784,
+     1.979,
+     "You're"
+    ],
+    [
+     1.992,
+     2.133,
+     "a"
+    ],
+    [
+     2.142,
+     2.447,
+     "great"
+    ],
+    [
+     2.466,
+     2.771,
+     "teacher."
+    ]
+   ],
+   "dur": 3.035,
+   "excited": [
+    "Your class learned it!"
+   ]
+  },
+  "remember": {
+   "text": "Let's remember! Five quick questions.",
+   "key": "qwen:own-f|1.0|Let's remember! Five quick questions.",
+   "words": [
+    [
+     0.305,
+     0.53,
+     "Let's"
+    ],
+    [
+     0.545,
+     0.917,
+     "remember!"
+    ],
+    [
+     1.657,
+     1.854,
+     "Five"
+    ],
+    [
+     1.867,
+     2.065,
+     "quick"
+    ],
+    [
+     2.077,
+     2.49,
+     "questions."
+    ]
+   ],
+   "dur": 3.59
+  },
+  "goodbye": {
+   "text": "Great remembering! When you do wrong, tell Jesus you are sorry. He loves you! See you next time.",
+   "key": "qwen:own-f|1.0|Great remembering! When you do wrong, tell Jesus you are sorry. He loves you! See you next time.",
+   "words": [
+    [
+     0.516,
+     0.815,
+     "Great"
+    ],
+    [
+     0.834,
+     1.452,
+     "remembering!"
+    ],
+    [
+     2.257,
+     2.705,
+     "When"
+    ],
+    [
+     2.734,
+     3.057,
+     "you"
+    ],
+    [
+     3.078,
+     3.402,
+     "do"
+    ],
+    [
+     3.422,
+     3.87,
+     "wrong,"
+    ],
+    [
+     4.028,
+     4.13,
+     "tell"
+    ],
+    [
+     4.137,
+     4.325,
+     "Jesus"
+    ],
+    [
+     4.337,
+     4.412,
+     "you"
+    ],
+    [
+     4.416,
+     4.491,
+     "are"
+    ],
+    [
+     4.495,
+     4.627,
+     "sorry."
+    ],
+    [
+     5.266,
+     5.429,
+     "He"
+    ],
+    [
+     5.439,
+     5.727,
+     "loves"
+    ],
+    [
+     5.745,
+     5.908,
+     "you!"
+    ],
+    [
+     7.188,
+     7.298,
+     "See"
+    ],
+    [
+     7.305,
+     7.414,
+     "you"
+    ],
+    [
+     7.421,
+     7.658,
+     "next"
+    ],
+    [
+     7.673,
+     7.867,
+     "time."
+    ]
+   ],
+   "dur": 8.543,
+   "excited": [
+    "Great remembering!"
+   ]
   }
  }
 }

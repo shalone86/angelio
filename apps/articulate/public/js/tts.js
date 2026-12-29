@@ -1,4 +1,4 @@
-// Text-to-speech: server voice (Workers AI / Deepgram Aura or Piper) when available,
+// Text-to-speech: Ashley's or Shalone's recordings (said.js), whichever is picked in Settings, when they have the words, then the server voice (Workers AI / Deepgram Aura or Piper) when available,
 // otherwise the browser's built-in speechSynthesis.
 //
 // Reliability notes (these caused "tap to hear does nothing until I refresh"):
@@ -14,38 +14,45 @@
 
 import { settings } from "./store.js";
 import { health, serverTts } from "./api.js";
+import { saidUrls } from "./said.js";
 
 const cache = new Map(); // `${voice}|${text}` → Promise<object URL>
 const player = typeof Audio !== "undefined" ? new Audio() : null;
 let playId = 0;
 let utterance; // keep a reference: Chrome drops events for GC'd utterances
 
-export function browserVoices() {
+function browserVoices() {
   if (!("speechSynthesis" in window)) return [];
   return speechSynthesis.getVoices().filter((v) => v.lang?.toLowerCase().startsWith("en"));
 }
 
 function pickVoice() {
   const voices = browserVoices();
-  const chosen = voices.find((v) => v.name === settings().voice);
-  if (chosen) return chosen;
   const us = voices.filter((v) => /en[-_]US/i.test(v.lang));
   const pool = us.length ? us : voices;
-  // Prefer the higher-quality voices most platforms ship.
-  return pool.find((v) => /natural|neural|enhanced|premium|google us|samantha|aria|jenny/i.test(v.name)) ?? pool[0];
+  // A man's voice when Shalone is picked, then the higher-quality voices most platforms ship.
+  return (reader() === "m" && pool.find((v) => /\b(aaron|alex|andrew|brian|christopher|daniel|david|evan|guy|mark|nathan|reed|roger|tom)\b/i.test(v.name))) || (pool.find((v) => /natural|neural|enhanced|premium|google us|samantha|aria|jenny/i.test(v.name)) ?? pool[0]);
 }
 
+/** The two people who read, for Settings. live: the server voice for the few lines neither of them recorded. */
+export const READERS = { f: { name: "Ashley", blurb: "A woman’s voice", live: "helena" }, m: { name: "Shalone", blurb: "A man’s voice", live: "orion" } };
+/** Whose voice reads: the pick in Settings; before that, the one on angelio.org's home page; else Ashley. */
+export function reader() {
+  let who = settings().reader;
+  if (!READERS[who]) try { who = localStorage.getItem("angelio:voice"); } catch { /* storage blocked */ }
+  return READERS[who] ? who : "f";
+}
+/** The reader's recordings of this text (the other's when theirs is missing), or null. */
+const recorded = (text) => saidUrls(text, reader());
+
 async function useServer() {
-  const src = settings().ttsSource;
-  if (src === "browser") return false;
-  if (src === "server") return true;
   return !!(await health()).tts;
 }
 
 function serverUrl(text) {
-  const key = `${settings().serverVoice}|${text}`;
+  const voice = READERS[reader()].live, key = `${voice}|${text}`;
   if (!cache.has(key)) {
-    const p = serverTts(text, settings().serverVoice).then((blob) => URL.createObjectURL(blob));
+    const p = serverTts(text, voice).then((blob) => URL.createObjectURL(blob));
     p.catch(() => cache.delete(key)); // let a later tap retry
     cache.set(key, p);
   }
@@ -55,8 +62,9 @@ function serverUrl(text) {
 /** Warm the cache for words the learner is likely to tap next. Never throws. */
 export async function prefetch(texts) {
   try {
-    if (!(await useServer())) return;
-    for (const t of texts) serverUrl(t).catch(() => {});
+    const live = texts.filter((t) => { const have = recorded(t); have?.forEach((u) => fetch(u).catch(() => {})); return !have; });
+    if (!live.length || !(await useServer())) return;
+    for (const t of live) serverUrl(t).catch(() => {});
   } catch { /* offline — the browser voice will be used */ }
 }
 
@@ -113,7 +121,7 @@ async function speakBrowser(text, rate, id) {
   if (id !== playId) return;
   synth.cancel();
   await sleep(150);
-  if (!(await attempt())) throw new Error("The device voice didn’t respond. Try again, or pick another voice in Settings.");
+  if (!(await attempt())) throw new Error("The device voice didn’t respond. Try again.");
 }
 
 /**
@@ -124,6 +132,16 @@ export async function speak(text, { slow = false } = {}) {
   stop();
   const id = playId;
   const rate = (settings().rate || 1) * (slow ? 0.65 : 1);
+  const have = player && recorded(text);
+  if (have) {
+    try {
+      for (const url of have) { await playThrough(url, rate, id); if (id !== playId) return; }
+      return;
+    } catch (e) {
+      console.warn("Recording failed, using the server voice", e);
+      if (id !== playId) return;
+    }
+  }
   if (player && (await useServer())) {
     try {
       const url = await serverUrl(text);

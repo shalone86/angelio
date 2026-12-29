@@ -21,6 +21,9 @@ const KEEP = [
   ["the other is Mary, the Mother of God, holding", "his own recording (Inside a Byzantine Church): change it when he records it again"],
   ["Mary always shows us the way to her Son", "his own recording (Inside a Byzantine Church): change it when he records it again"],
   ['voices: { "Mary": jesus }', "Jesus says her name to Mary Magdalene"],
+  ['apart: ["Mary!", "Some women"]', "Jesus says her name to Mary Magdalene"],
+  ['wait: { "Mary!": 0.6 }', "the quiet before he says it"],
+  ['{ at: "Mary! And", jesus-g', "the cue for his smile, as he says Mary Magdalene's name"],
   ['fixed: "Mary\'s" }', "St. Mary's Church, one word a tile"],
   ['"a pew", "Mary\'s statue"', "a name only our own checks print"],
 ];

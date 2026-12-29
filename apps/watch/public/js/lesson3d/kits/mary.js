@@ -157,22 +157,22 @@
 
   // ───────── the cave at Bethlehem (christmas.js): Mary holds her Child ─────────
   SETS["mary-bethlehem"] = function (THREE, scene, opts) {
-    const base = SETS["bethlehem-cave"](THREE, scene, opts), AT = [-0.72, -0.1], TURN = 0.22;
+    const base = SETS["bethlehem-cave"](THREE, scene, opts), AT = [-0.42, 0.05], TURN = 0.22;
     // her Child, her two sleeves and her two hands under him, in one piece against her body (her pose is `arms-crossed`, so her
     // own arms come round behind him). Only her head dips (core.js, show()), so it stays where it is.
-    const arms = new THREE.Group(), put = boxer(THREE, arms), m = PROPS["swaddled-baby"].vox().mesh(THREE, 0.0185, { mat: { emissive: new THREE.Color("#3a352c") } });
-    m.rotation.z = -0.12; m.position.set(-0.075, 0.45, 0.335); arms.add(m);
+    const arms = new THREE.Group(), put = boxer(THREE, arms), m = PROPS["baby-jesus"](THREE, { spec: { v: 0.06, lie: 1.32 } }).group;
+    m.position.set(-0.03, 0.4, 0.5); arms.add(m);
     for (const s of [-1, 1]) { put(0.13, 0.14, 0.2, "#ffd75e", s * 0.275, 0.335, 0.255); put(0.15, 0.1, 0.14, "#d8a878", s * 0.165, 0.292, 0.375); put(0.15, 0.06, 0.05, "#d8a878", s * 0.165, 0.345, 0.465); }
     arms.position.set(AT[0], 0, AT[1]); arms.rotation.y = TURN; scene.add(arms);
     const soft = new THREE.PointLight("#ffdcae", 0.55, 5, 1.2); soft.position.set(0.1, 1.5, 2.0); scene.add(soft);   // so their faces are easy to see
-    return { ...base, marks: { ...base.marks, mother: { pos: [AT[0], 0, AT[1]], face: TURN }, father: { pos: [0.68, 0, -0.25], face: -0.5 } },
+    return { ...base, marks: { ...base.marks, mother: { pos: [AT[0], 0, AT[1]], face: TURN }, father: { pos: [0.66, 0, -0.1], face: -0.45 }, ox: { pos: [-1.52, 0, -2.0], face: -1.2 }, donkey: { pos: [1.82, 0, -1.45], face: -1.95 } },   // beside them, not hidden behind them
       shots: { ...base.shots, cave: { pos: [0.1, 1.5, 5.6], look: [0, 1.15, -0.9] }, mother: { pos: [0.05, 1.3, 3.6], look: [0, 0.56, -0.4] } },
       tick(t, idle, since) { base.tick?.(t, idle, since); } };
   };
 
   // ───────── Good Friday (the-cross.js), seen so that everyone stands above the words ─────────
   SETS["mary-cross"] = function (THREE, scene, opts) {
-    const base = SETS["good-friday"](THREE, scene, opts);
+    const base = (SETS["good-friday-fine"] || SETS["good-friday"])(THREE, scene, opts);   // with fine-places.js: the detailed hill
     return { ...base, shots: { ...base.shots, wide: { pos: [-1.9, 1.9, 7.6], look: [-2.25, 1.55, -2.8] }, foot: { pos: [-2.3, 1.45, 5.0], look: [-2.35, 0.75, 0.0] } } };
   };
 

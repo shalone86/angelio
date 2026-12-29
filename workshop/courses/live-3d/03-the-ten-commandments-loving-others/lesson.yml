@@ -31,6 +31,7 @@ thumb:
     - { kit: heart, whole: true, scale: 1.5, pos: [0, 1.55, -0.2] }
 stage:
   set: cloister-class
+  mouths: true               # small block mouths (his yes, Dec 28)
   cast:
     monk: { body: man, figure: monk-brown-idle, mark: host, poses: { sheet: monk-poses }, recolor: { "#ff9966": "#4a3122", "#ff9999": "#8f6a3a", "#d8c7a0": "#8f6a3a" }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
     # the class is a mix of children (his note, Dec 21)
@@ -176,10 +177,10 @@ sections:
     cues:
       - { at: 0, camera: host, monk: arms-crossed }
       - { at: Look, go: yard, camera: wide, monk: stand, ben: { walk: talk-r, speed: 1.3 } }
-      - { at: It is not, camera: talk, ben: { pose: hold-wide }, holds: { truck: ben } }
+      - { at: It is not, camera: talk, ben: { mouth: straight, pose: hold-wide }, holds: { truck: ben } }
       - { at: Should he, ben: { head: ahead }, ann: { walk: talk-l, speed: 1.3 } }
       - { at: He gives, ann: { pose: hold-wide }, holds: { truck: ann } }
-      - { at: and he tells, ben: hands-back }
+      - { at: and he tells, ben: { pose: hands-back, mouth: auto } }
 
   - id: give-back
     say: "You find a toy that is not yours. What should you do? keep it, hide it, or give it back?"

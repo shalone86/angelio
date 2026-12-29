@@ -71,6 +71,7 @@ A boy's extra line: "And some roads are only for women. A man can't be a mother,
 | 17 | "It's your wedding day! You promise to love each other your whole lives." | West: **put on the rings** · East: **put on the crowns** | `wedding-west`, `crowning-day` |
 | 18 | "You pray for children. Knock, knock! Who's here?" (a surprise, not a pick) | a baby · twins · a boy and a girl who need a family, and you adopt them | `family` |
 | 19 | "The baby is crying, supper is burnt, and you're both tired." | **say sorry and laugh** · **pray together** · **call Grandma** | `family-corner` |
+| 19b | "Look at your family! You have (one, two … twelve) children. What do you pray for now?" (his ask, Dec 27: large families) | **another baby** → expecting, then born (sometimes twins), and back here · **adopt a child** → back here · **thank God for our family** → on (1 life in 3: once, a surprise baby first) | `church-green`, `living-room` |
 | 20 | "The children are bigger now. The Church asks for your help!" | anyone: **teach catechism** · **feed the hungry** — man: **become a deacon** → 21 — man, East: **become a priest** → 21 | `classroom`, `mercy-street` |
 | 21 | **The wife's yes.** "The bishop will not ordain a married man unless his wife says yes." Husband: "You ask her." Wife: "Your husband asks you." | wife: **yes, I'll help you** → he's ordained, she's in the front row · **not now** → "That's all right." Back to 20 — husband: **ask her** → "Yes!" · **pray together first** → "Yes!" | `family-corner`, `ordination-west`, `ordination-east` |
 

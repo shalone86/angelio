@@ -139,21 +139,18 @@
   SETS["church-green"] = function (THREE, scene, opts = {}) {
     scene.background = new THREE.Color("#9fd0f4"); scene.fog = new THREE.Fog("#c4e2f6", 26, 60);
     const beasts = critters ? critters(THREE, scene, [{ is: "bird-c", from: [9, 6.6, -12], to: [-9, 7.1, -11.6], first: 6, every: 23 }]) : () => {};
-    const box = boxer(THREE, scene), G = ["#6aa04c", "#629646", "#74aa56"], X = 3.55, CZ = -9, FRONT = CZ + 1.75;
-    box(60, 0.1, 40, G[0], 0, -0.05, -8, { cast: false });
-    for (let i = 0; i < 120; i++) box(0.5 + hash(i, 1) * 0.9, 0.012, 0.4 + hash(i, 2) * 0.7, G[1 + (i & 1)], (hash(i, 3) - 0.5) * 22, 0.002 + i * 0.0003, -10.6 + hash(i, 4) * 17, { cast: false });
+    const box = boxer(THREE, scene), X = 3.55, CZ = -9, FRONT = CZ + 1.75;
     // a path from each door; they meet in the middle and go on as one
     const S = ["#c2b498", "#b4a688", "#ccbfa4"]; let n = 0;
     const slab = (x, z, ry) => box(0.42, 0.03, 0.4, S[Math.floor(hash(n, 20) * 3)], x, 0.032 + (n++ % 90) * 0.00025, z, { cast: false, ry });
     for (const s of [-1, 1]) for (let k = 0; k <= 24; k++) { const u = k / 24, x = s * (X - 0.45) * (1 - u) ** 1.25, z = FRONT + 0.1 + u * 7.7; for (let i = 0; i < 3; i++) slab(x + (i - 1) * 0.43 + (hash(k, i) - 0.5) * 0.05, z, 0); }
     for (let k = 0; k < 9; k++) for (let i = 0; i < 4; i++) slab((i - 1.5) * 0.44, FRONT + 8.1 + k * 0.42, 0);
-    // trees, round bushes and flower beds, always the same number on both sides
-    const tree = (x, z, s) => { box(0.26 * s, 1.4 * s, 0.26 * s, "#5a4030", x, 0.7 * s, z); [[0, 1.7, 0, 1.4], [-0.5, 1.5, 0.2, 0.9], [0.5, 1.6, -0.1, 1.0], [0.1, 2.3, 0.04, 0.9]].forEach(([dx, y, dz, k], i) => box(k * s, k * 0.7 * s, k * s, y > 2 ? "#6cae54" : i ? "#62a24c" : "#5c9c48", x + dx * s, y * s, z + dz * s)); };
-    tree(-8.2, -9.2, 1.35); tree(8.2, -9.2, 1.3); tree(-7.2, -12.4, 1.2); tree(7.4, -12.6, 1.3); tree(0.1, -12.2, 1.5); tree(-10.8, -6.6, 1.2); tree(10.8, -6.8, 1.2);
-    for (const s of [-1, 1]) for (let i = 0; i < 9; i++) { const x = s * (1.0 + i * 0.62), z = FRONT + 0.22; if (Math.abs(x - s * (X - 0.4)) < 0.95) continue; box(0.07, 0.15, 0.07, "#4f8a45", x, 0.075, z, { cast: false }); box(0.14, 0.1, 0.14, ["#ffffff", "#f2a0b4", "#ffe07a", "#e8604e"][i % 4], x, 0.19, z, { cast: false }); }
-    // hills far off
-    const far = new Vox(); for (let x = -70; x <= 70; x++) { const h = Math.round(5 + Math.sin(x * 0.09) * 2.4 + Math.sin(x * 0.23 + 1) * 1.4); for (let y = 0; y <= h; y++) far.set(x, y, 0, y > h - 2 ? "#a4c890" : "#98bc86"); }
-    const fm = far.mesh(THREE, 0.42, { shadow: false }); fm.position.set(0, -0.6, -22); scene.add(fm);
+    // grass, flowers, round bushes and trees, always the same number on both sides
+    { const onPath = (x, z) => { const u = Math.max(0, Math.min(1, (z - FRONT - 0.1) / 7.7)); return Math.abs(Math.abs(x) - (X - 0.45) * (1 - u) ** 1.25) < 0.8 || (z > FRONT + 7.6 && Math.abs(x) < 1.05); }, B = root.LessonCore.voxels.BLOOM, two = (l) => l.flatMap(([x, z, ...r]) => [[x, z, ...r], [-x, z, ...r]]);
+      root.LessonCore.voxels.meadow(THREE, scene, { x: [-14, 14], z: [-15, 7], high: (x, z) => (Math.abs(x) > 6.8 ? Math.min(0.5, (Math.abs(x) - 6.8) * 0.18) : 0), tufts: 620,
+        clear: (x, z) => onPath(x, z) || (Math.abs(x) < 5.4 && z > -3.2 && z < 2.9) || (Math.abs(Math.abs(x) - X) < 2.8 && z < FRONT + 0.1 && z > CZ - 1.8),
+        drifts: two([[1.2, FRONT + 0.7, B[4]], [5.7, FRONT + 0.9, B[1]], [6.2, -3.4, B[0]], [6.0, -1.0, B[2]], [6.4, 1.6, B[3]], [2.4, 4.0, B[1]], [4.4, 3.8, B[4]], [0.7, -4.4, B[2]]]), bushes: two([[0.62, FRONT - 0.5, 0.3, "#fbf6ee"], [6.5, FRONT + 0.2, 0.36, "#f0a0b8"], [7.2, -2.2, 0.36]]),
+        trees: [...two([[8.2, -9.2, 0.11, 1], [7.3, -12.5, 0.105, 2, "tree", "#f7b8cc"], [10.8, -6.7, 0.1, 3], [11.6, -11.0, 0.12, 5], [7.9, -4.9, 0.075, 4, "tree", "#f7b8cc"]]), [0.1, -12.4, 0.12, 6], [-1.6, -13.6, 0.085, 2, "cypress"], [1.8, -13.6, 0.085, 5, "cypress"]] }); }
     const drift = clouds(THREE, scene, [[-9, 8.4, 1.1], [0.4, 9.4, 1.0], [9.5, 8.0, 1.0], [-15, 7, 0.9], [16, 7.2, 0.9]]);
     sunlight(THREE, scene, { span: 12 });    // a wide, low stone step where the back row stands, so every face is seen
     const UP = opts.table ? 0 : 0.3; if (UP) { box(10.2, UP - 0.06, 1.0, "#b8b2a6", 0, (UP - 0.06) / 2, -2.42); box(10.3, 0.06, 1.1, "#cfc9bc", 0, UP - 0.03, -2.42); for (let i = 0; i < 11; i++) box(0.02, UP - 0.07, 0.02, "#98928a", -4.9 + i * 0.98, (UP - 0.07) / 2, -1.915, { cast: false }); }
@@ -210,12 +207,10 @@
     }
     const cm = cliff.mesh(THREE, 0.2); cm.position.set(0, 0, -5.9); scene.add(cm);
     // the spring and its stream, running off to the right in the grass
-    const wat = new THREE.MeshLambertMaterial({ color: "#4a90c0", emissive: new THREE.Color("#0c2434"), transparent: true, opacity: 0.86 });
-    const glints = [];
-    for (let k = 0; k < 13; k++) { const u = k / 12, x = 2.7 + u * 2.6 + Math.sin(u * 5) * 0.25, z = -5.9 + u * 5.4; const w = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.02, 0.62), wat); w.position.set(x, 0.012 + k * 0.0012, z); w.receiveShadow = true; scene.add(w); if (k % 2) glints.push([box(0.3, 0.008, 0.05, "#e8f6ff", x, 0.036, z, { cast: false, emissive: new THREE.Color("#8ab8d8") }), x, z]); for (const s of [-1, 1]) if (hash(k, s + 4) < 0.6) box(0.2 + hash(k, 5) * 0.14, 0.14, 0.2, ["#a8a08e", "#989080"][k & 1], x + s * 0.56, 0.06, z + (hash(k, 6) - 0.5) * 0.3, { ry: k }); }
+    const wat = root.LessonCore.voxels.waterMat(THREE, { fine: 1.7, flow: [0.12, 0.28] });
+    for (let k = 0; k < 13; k++) { const u = k / 12, x = 2.7 + u * 2.6 + Math.sin(u * 5) * 0.25, z = -5.9 + u * 5.4; const w = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.02, 0.62), wat); w.position.set(x, 0.012 + k * 0.0012, z); w.receiveShadow = true; scene.add(w); for (const s of [-1, 1]) if (hash(k, s + 4) < 0.6) box(0.2 + hash(k, 5) * 0.14, 0.14, 0.2, ["#a8a08e", "#989080"][k & 1], x + s * 0.56, 0.06, z + (hash(k, 6) - 0.5) * 0.3, { ry: k }); }
     // the snowy mountain far behind, trees and flowers
-    const mt = new Vox(); for (let x = -46; x <= 46; x++) for (let z = -5; z <= 5; z++) { const h = Math.round(31 - Math.abs(x) * 0.66 - Math.abs(z) * 1.5 + Math.sin(x * 0.5 + z) * 1.8 + Math.sin(x * 0.17) * 2); for (let y = Math.max(0, h - 5); y <= h; y++) mt.set(x, y, z, y > 19 + Math.sin(x * 0.7) * 2.5 ? (hash(x, y, z) < 0.5 ? "#ffffff" : "#eef4fc") : hash(x, y, z) < 0.5 ? "#8fa4b8" : "#859ab0"); }
-    const mm = mt.mesh(THREE, 0.48, { shadow: false }); mm.position.set(-5, -1.5, -34); scene.add(mm);
+    const mt = root.LessonCore.voxels.fineLayer(0.4); root.LessonCore.voxels.farRange(mt, [{ z: -35.2, lo: -1.4, d: 20, x0: -28, x1: 18, C: ["#8fa4b8", "#859ab0", "#97abbe"], snow: (x, y) => y > 7.6 + Math.sin(x * 1.5) * 1.1, top: (x) => { const u = (x + 5) / 0.48; return (31 - Math.abs(u) * 0.66 + Math.sin(u * 0.5) * 1.8 + Math.sin(u * 0.17) * 2) * 0.48 - 1.5; } }, { z: -31, lo: -1.4, d: 9, x0: -30, x1: 30, C: ["#9cb890", "#92ae86", "#a6c29a"], woods: 0.06, top: (x) => 2.6 + Math.sin(x * 0.31 + 1) * 1.1 + Math.sin(x * 0.7) * 0.5 }]); scene.add(mt.mesh(THREE, { cast: false, recv: false }));
     const tree = (x, z, s) => { const y0 = Math.max(0, lift(Math.round(x / G), Math.round(z / G))) * G; box(0.2 * s, 1.2 * s, 0.2 * s, "#6a4a30", x, y0 + 0.6 * s, z); for (let k = 0; k < 5; k++) box((0.9 - k * 0.03) * s, (0.5 - k * 0.02) * s, (0.9 - k * 0.04) * s, k % 2 ? "#5c8a48" : "#527e40", x + Math.sin(k * 2.1) * 0.36 * s, y0 + (1.35 + (k % 3) * 0.24 + k * 0.011) * s, z + Math.cos(k * 2.1) * 0.36 * s); };
     tree(-6.2, -4.0, 1.2); tree(-6.9, -1.2, 1.1); tree(6.6, -3.4, 1.2); tree(-4.9, -5.3, 0.9);
     for (let i = 0; i < 60; i++) { const x = (hash(i, 11) - 0.5) * 13, z = -4.8 + hash(i, 12) * 8; if ((x / 4.1) ** 2 + ((z + 1.5) / 2.9) ** 2 < 1 || (x > 1.9 && x < 6.2 && Math.abs(z - (-5.9 + (x - 2.7) / 2.6 * 5.4)) < 1.6)) continue; const y = Math.max(0, lift(Math.round(x / G), Math.round(z / G))) * G; box(0.05, 0.12, 0.05, "#4f8a45", x, y + 0.06, z, { cast: false }); box(0.1, 0.07, 0.1, ["#ffffff", "#f6d860", "#e8574a", "#c09ae0"][i % 4], x, y + 0.14, z, { cast: false }); }
@@ -236,7 +231,7 @@
       marks: { jesus: { pos: [-0.62, 0, 0.1], face: 0.55 }, peter: { pos: [0.66, 0, 0.1], face: -0.5 }, ...Object.fromEntries(rows.map(([x, z, y = 0], i) => [`p${i + 1}`, { pos: [x, y, z], face: Math.max(-0.7, Math.min(0.7, toward(x, z, 0, 0.6) * 0.8)) }])) },
       solids: [[4.1, -3.3, 1.2, 4, 0.05]], solidNames: ["the stream"],
       shots: { wide: { pos: [0.2, 2.3, 5.9], look: [0, 1.3, -1.4] }, keys: { pos: [0.0, 1.65, 4.4], look: [-0.2, 0.88, -0.2] }, gift: { pos: [0.05, 1.8, 5.0], look: [0.02, 1.42, -0.2] } },
-      tick(t, idle) { beasts(idle); drift(idle); restAll(held); glints.forEach(([m, x, z], i) => { const k = (idle * 0.25 + i * 0.37) % 1; m.position.z = z + (k - 0.5) * 0.7; m.scale.x = Math.sin(k * Math.PI); }); },
+      tick(t, idle) { beasts(idle); drift(idle); restAll(held); },
     };
   };
 

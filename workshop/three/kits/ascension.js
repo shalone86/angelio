@@ -107,14 +107,28 @@
     for (const [x, z, s, r] of [[-4.6, 1.3, 0.07, 0.4], [4.9, 1.0, 0.06, 1.7], [2.2, -4.6, 0.05, 2.6]]) { const k = rock.mesh(THREE, s); k.position.set(x, 0, z); k.rotation.y = r; scene.add(k); }
     // the city, pale with distance, and far hills
     const city = cityVox().mesh(THREE, 0.13, { shadow: false }); city.position.set(-1.0, -2.0, -20); scene.add(city);
-    const far = new Vox(); for (let x = -70; x <= 70; x++) { const h = Math.round(7 + Math.sin(x * 0.09) * 3 + Math.sin(x * 0.23 + 1) * 1.6); for (let y = 0; y <= h; y++) far.set(x, y, 0, y > h - 2 ? "#a8bc94" : "#9cb08a"); }
-    const fm = far.mesh(THREE, 0.5, { shadow: false }); fm.position.set(0, -2.6, -31); scene.add(fm);
+    // Judean hills with real depth (his note, Dec 27: "mountains look 2d"; it was one flat wall): two ranges, one behind the other, with
+    // folds, stone terraces and small olive trees on their slopes
+    const hills = (z0, cell, deep, tall, seed, GRN, WALL, trees) => {
+      const v = new Vox(), n = Math.round(44 / cell), H = (i, j) => {
+        const x = i * cell, u = j / deep, ridge = 0.6 + 0.24 * Math.sin(x * 0.17 + seed) + 0.13 * Math.sin(x * 0.39 + seed * 2.3), fold = 1 - 0.3 * Math.abs(Math.sin(x * 0.24 + seed + u * 1.3)) * (1 - u);
+        return Math.max(1, Math.round((tall * ridge * fold * Math.sin(Math.min(1, u * 1.15 + 0.12) * Math.PI / 2)) / cell));
+      };
+      for (let i = -n; i <= n; i++) for (let j = 0; j <= deep; j++) {
+        const h = H(i, j), low = Math.min(j ? H(i, j - 1) : 0, H(i - 1, j), H(i + 1, j), h - 1);
+        for (let y = Math.max(0, low); y < h; y++) v.set(i, y, -j, y < h - 1 && y % 4 === 2 ? WALL : GRN[Math.floor(hash(i >> 2, y >> 1, j >> 1) * GRN.length)]);
+        if (trees && j > 1 && hash(i, 61, j) < 0.035) for (const [a, b, c] of [[0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 0], [0, 0, 1], [1, 0, 1]]) v.set(i + a, h + b, -j + c, b ? "#6f8a58" : "#5f7a4c");
+      }
+      const m = v.mesh(THREE, cell, { shadow: false }); m.position.set(0, -2.6, z0); m.receiveShadow = false; scene.add(m);
+    };
+    hills(-25.5, 0.3, 24, 7.6, 2.1, ["#8fb06e", "#86a766", "#98b878"], "#c2b48c", true);
+    hills(-33.5, 0.45, 18, 12.6, 5.2, ["#83a07c", "#7a9874", "#8ca886"], "#a8a68c", false);
 
     // small clouds that drift, and the bright ones that gather and hide him
     const drift = Array.from({ length: 7 }, (_, i) => { const m = cloudMesh(THREE, i, 0.1 + hash(i, 41) * 0.06, 14 + (i % 3) * 3); const home = [-15 + i * 5 + hash(i, 42) * 2, 6.2 + hash(i, 43) * 3.4, -17 - hash(i, 44) * 6]; m.position.set(...home); scene.add(m); return [m, home]; });
     const TOP = 2.75;                                                                          // how far up he goes
     const CY = RISE + TOP + 0.72;                                                              // the middle of him, up there
-    const gather = [[-0.75, -0.35, 0.95, -4.6], [0.8, -0.3, 0.9, 4.8], [0, 0.0, 1.2, 3.4], [0, 0.5, 1.0, -4.4], [-0.35, 0.95, 0.8, -3.6], [0.55, 0.9, 0.75, 4.2], [-1.35, 0.25, -0.5, -5.2], [1.4, 0.3, -0.55, 5.4], [0, 1.2, -0.7, -4.0]]
+    const gather = [[-0.75, -0.35, 0.95, -4.6], [0.8, -0.3, 0.9, 4.8], [0, 0.0, 1.2, 3.4], [0, 0.5, 1.0, -4.4], [-0.35, 0.95, 0.8, -3.6], [0.55, 0.9, 0.75, 4.2], [-1.35, 0.25, -0.5, -5.2], [1.4, 0.3, -0.55, 5.4], [0, 1.2, -0.7, -4.0], [0, -0.62, 1.0, 4.4]]
       .map(([x, y, z, from], i) => { const m = cloudMesh(THREE, 20 + i, 0.075, 13); m.position.set(from, CY + y, JZ + z); scene.add(m); return [m, x, y, z, from]; });
     const rayMat = new THREE.ShaderMaterial({ uniforms: { amt: { value: 0 } }, transparent: true, depthWrite: false, side: THREE.DoubleSide,
       vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",

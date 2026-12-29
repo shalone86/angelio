@@ -132,6 +132,42 @@
     scene.add(m);
   };
 
+  // ───────── the painted walls: a hanging cloth painted along the foot, plaster, and above it saints under arches on a blue sky with gold
+  // stars; behind the altar the same, and carved panels on the back of the icon screen (his wish, Dec 27: no bare walls) ─────────
+  const paintWalls = (THREE, scene, H) => {
+    const { fineLayer, pick, mix } = root.LessonCore.voxels, D = 0.05, top = Math.round((H - 0.02) / D), md = (a, b) => ((a % b) + b) % b;
+    const SKY = ["#2c4a7c", "#294676", "#305082"], GOLD = "#d2a23c", RED = "#8e2f2c", PLASTER = ["#dcc7a0", "#d6c098", "#e1cda8"];
+    const ROBES = [["#a8463a", "#d8b45a"], ["#4c7a5a", "#e6d8b8"], ["#e4dcc6", "#9a3a34"], ["#6a4a7e", "#d8b45a"], ["#b8803a", "#3c5a86"], ["#3f6f8a", "#e2cfa0"]], SKIN = ["#c89468", "#a87048", "#d8a878", "#8a5a3c", "#b9825a"], HAIR = ["#4a2e1c", "#d8d0c4", "#2e1e16", "#7a4a2a", "#8f8a84"];
+    // one saint on the wall, 20 blocks wide and 44 high: arch, halo, face, robe, a cross or a book in the hand
+    const saint = (n, a, b) => {
+      const [robe, over] = ROBES[n % 6], hx = a + 0.5, hy = b - 32.5, halo = Math.hypot(hx, hy), w = b < 24 ? 5.5 + (24 - b) * 0.05 : 4.6 - (b - 24) * 0.5;
+      if (Math.abs(hx) < 3 && Math.abs(hy) < 4) { if ((a === -2 || a === 1) && b === 32) return "#241812"; if (hy > 2.4 || (Math.abs(hx) > 2 && hy > -2)) return HAIR[n % 5]; if (n % 3 !== 1 && hy < -1.4) return HAIR[n % 5]; return SKIN[n % 5]; }
+      if (halo < 6.2) return halo > 5.3 ? "#a8782a" : "#e2b64c";
+      if (b >= 2 && b < 30 && Math.abs(hx) < w) { if (n % 2 && a > 1 && a < 6 && b > 15 && b < 22) return a === 2 || b === 16 ? "#7a2a24" : GOLD; if (!(n % 2) && ((a === 3 && b > 13 && b < 26) || (b === 22 && a > 0 && a < 6))) return GOLD; if (b > 12 && b < 15 && Math.abs(hx) < 4) return SKIN[n % 5]; return Math.abs(hx) < 1.6 && b < 12 ? over : a < -2 || (a > 3 && b < 20) ? over : md(a + (b >> 3), 4) === 0 ? mix(robe, 0.0)(0, 0, 0) : robe; }
+      if (b < 3) return "#5f7a48"; return null;
+    };
+    const wall = (u0, u1, k0, step) => {
+      const L = fineLayer(D);
+      for (let u = u0; u < u1; u++) for (let y = 0; y < top; y++) {
+        let c; const q = md(u, 12);
+        if (y < 17) c = y < 2 ? "#6a4a36" : y === 16 ? GOLD : y > 13 ? RED : y < 14 - Math.round(Math.sin((q / 12) * 3.14) * 3) + 0 && y > 2 ? (q === 0 || q === 11 ? "#c9b48c" : q === 1 || q === 10 ? "#dccba6" : (q === 5 || q === 6) && y > 5 && y < 11 ? RED : y === 8 && q > 3 && q < 8 ? RED : "#ece0c4") : "#d9c7a0";   // the painted cloth, hung from a red band
+        else if (y < 57) c = pick(PLASTER, Math.floor((u + (Math.floor(y / 9) % 2) * 8) / 16), Math.floor(y / 9));
+        else if (y < 61) c = y === 57 || y === 60 ? GOLD : md(u, 6) < 3 ? RED : "#e4d2a8";
+        else if (y < 110) {
+          const m = Math.floor((u - k0) / step), a = Math.floor(u - k0 - m * step - step / 2), b = y - 61, R = step / 2 - 2, r = b > 34 ? Math.hypot(a + 0.5, b - 34) : Math.abs(a + 0.5);
+          c = r > R + 1 ? (r < R + 2 ? GOLD : pick(["#d9c49c", "#cfb98f"], u >> 2, y >> 2)) : r > R ? RED : saint(md(m * 5 + (u0 < 0 ? 2 : 0), 30), a, b) ?? (md(a * 3 + b * 5, 23) === 0 && b > 22 ? "#e6c868" : pick(SKY, u >> 3, y >> 3));
+        } else c = y === 110 || y > 121 ? GOLD : md(u + y, 8) < 4 ? RED : "#d8b45a";
+        L.set(u, y, 0, c);
+      }
+      return L.mesh(THREE, { cast: false });
+    };
+    const S = 0.012, put = (m, x, z, ry) => { const g = new THREE.Group(); m.position.z = S - D; g.add(m); g.position.set(x, 0.001, z); g.rotation.y = ry; scene.add(g); };   // only a hair of the paint stands out of the wall
+    put(wall(-116, 116, -116, 29), -3.9, -0.1, Math.PI / 2); put(wall(-116, 116, -116, 29), 3.9, -0.1, -Math.PI / 2); put(wall(-78, 78, -78, 26), 0, -5.9, 0);
+    const B = fineLayer(0.03), OAK = ["#7a4e2e", "#704628", "#835634"];                                       // the back of the screen: carved panels between the posts, a small gold cross in each
+    for (const [x0, x1] of [[-3.6, -2.45], [-2.25, -1.1], [1.1, 2.25], [2.45, 3.6]]) for (const [y0, y1] of [[0.14, 0.98], [1.04, 1.94]]) { const a0 = B.r(x0), a1 = B.r(x1), b0 = B.r(y0), b1 = B.r(y1), mx = (a0 + a1) >> 1, my = (b0 + b1) >> 1; for (let a = a0; a < a1; a++) for (let b = b0; b < b1; b++) { const e = Math.min(a - a0, a1 - 1 - a, b - b0, b1 - 1 - b), cr = (Math.abs(a - mx) < 1 && Math.abs(b - my) < 8) || (b === my + 2 && Math.abs(a - mx) < 5); B.set(a, b, 0, cr ? GOLD : e < 2 ? "#5e3a20" : pick(OAK, a >> 3, b >> 4)); if (cr || e < 2 || e === 4) B.set(a, b, -1, cr ? GOLD : e === 4 ? "#94643c" : "#6a4426"); } }
+    const back = B.mesh(THREE, { cast: false }); back.position.z = -3.05; scene.add(back);
+  };
+
   SETS["byzantine-church"] = function (THREE, scene, opts = {}) {
     scene.background = new THREE.Color("#1a1018");
     const box = boxer(THREE, scene);
@@ -154,6 +190,7 @@
     }
     box(DW + 0.3, 0.18, 0.28, "#c9a640", 0, DH + 0.09, dz, { cast: false });
     for (const sx of [-1, 1]) box(0.14, DH, 0.28, "#c9a640", sx * (DW / 2 + 0.063), DH / 2, dz, { cast: false });
+    paintWalls(THREE, scene, H);
     // Exterior step, path, lawn, gabled roof & sunlit dome drum + cupola (looks complete from outside too)
     box(DW + 1.2, 0.12, 0.8, "#c8bca4", 0, 0.06, dz + 0.45, { cast: false });
     box(DW + 0.4, 0.03, 4.5, "#b8ab92", 0, -0.035, dz + 3.0, { cast: false });
@@ -276,15 +313,18 @@
       const tl = new THREE.PointLight("#ffc27a", 0.45, 2.2, 1.6); tl.position.set(0, 1.1, 0.25); tg.add(tl);
     }
     // a candle stand (a brass tray on a stand) with thin candles, before the icon of Christ
-    box(0.08, 0.8, 0.08, "#b8902a", 1.65, 0.4, -1.9); box(0.7, 0.06, 0.45, "#c9a640", 1.65, 0.82, -1.9);
+    // a round brass stand with a tray of sand, low enough that the icon behind it shows (it was one bare yellow slab across Christ's icon)
+    { const L = root.LessonCore.voxels.fineLayer(0.025), BR = ["#8a6a26", "#9a7830", "#7c5e20"]; for (let x = -15; x <= 15; x++) for (let z = -10; z <= 10; z++) { const d = Math.hypot(x / 15, z / 10); if (d > 1) continue; L.set(x, 20, z, BR[(x + z + 60) % 3]); if (d > 0.88) { L.set(x, 21, z, "#a8843a"); L.set(x, 22, z, (x + z) & 1 ? "#c09a48" : "#a8843a"); } else L.set(x, 21, z, ["#c8b088", "#b89e74", "#d2bc96"][(x * 7 + z * 3 + 210) % 3]); }
+      for (let y = 0; y < 20; y++) { const r = y < 2 ? 6 - y : y === 9 || y === 10 ? 2.6 : y > 17 ? y - 15 : 1.5; for (let x = -6; x <= 6; x++) for (let z = -6; z <= 6; z++) if (Math.hypot(x, z) <= r) L.set(x, y, z, BR[(y + (x > 0 ? 1 : 0)) % 3]); }
+      const m = L.mesh(THREE); m.position.set(1.65, 0, -1.9); scene.add(m); }
     const tapers = [];
     for (let i = 0; i < 12; i++) {
       const x = 1.4 + (i % 6) * 0.1, z = -2.02 + Math.floor(i / 6) * 0.22;
-      const c = box(0.025, 0.22, 0.025, "#f2e2b0", x, 0.96, z, { cast: false });
-      const f = box(0.022, 0.05, 0.022, "#ffb347", x, 1.1, z, { cast: false, emissive: new THREE.Color("#ff9a2a") });
+      const c = box(0.025, 0.22, 0.025, "#f2e2b0", x, 0.65, z, { cast: false });
+      const f = box(0.022, 0.05, 0.022, "#ffb347", x, 0.79, z, { cast: false, emissive: new THREE.Color("#ff9a2a") });
       tapers.push([c, f]);
     }
-    const standL = new THREE.PointLight("#ffb060", 0, 3); standL.position.set(1.65, 1.2, -1.8); scene.add(standL);
+    const standL = new THREE.PointLight("#ffb060", 0, 3); standL.position.set(1.65, 0.95, -1.8); scene.add(standL);
     // the horos: a ring chandelier suspended from the Byzantine dome
     const horos = new THREE.Mesh(new THREE.TorusGeometry(0.75, 0.035, 6, 24), new THREE.MeshLambertMaterial({ color: "#c9a640" }));
     horos.rotation.x = Math.PI / 2; horos.position.set(0, 2.7, -0.6); scene.add(horos);

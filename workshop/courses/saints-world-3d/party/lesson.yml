@@ -22,7 +22,7 @@ music:
 
 stage:
   set: nations-party
-  mouths: true
+  mouths: smile
   # `party:` is [beat, what, …] in beats of the song, 64 to the round, 192 in all (the words: kits/party-pray.js and kits/party.js)
   # `stars: 2` or `stars: 3`: who comes only when the child has that many stars on every lesson
   cast:
@@ -54,7 +54,7 @@ stage:
       party: [[0, clap], [20, sway], [70, clap], [92, look], [112, sway], [140, clap], [170, sway]] }
     # on the first step, under the tree: Jesus and his mother
     jesus: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" }, party: [[0, sway], [40, clap], [64, sway], [150, clap], [174, sway]] }
-    mary: { body: woman, figure: mary-idle, halo: add, mark: mary, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" }, party: [[0, sway], [52, clap], [76, sway], [92, look], [120, sway], [158, clap], [180, sway]] }
+    mary: { body: woman, figure: mary-idle, recolor: { "#2a4f8f": "#4a8bdb", "#203d70": "#4a8bdb", "#7b2333": "#a8324c" }, halo: add, mark: mary, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" }, party: [[0, sway], [52, clap], [76, sway], [92, look], [120, sway], [158, clap], [180, sway]] }
     # with 2 stars: more martyrs of Libya, Juan Diego of Mexico, Kateri, two angels
     martyr-2: { stars: 2, tattoo: true, body: man, figure: martyr-libya-idle, mark: side-l, halo: add, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#dcb088", shoes: "#4a3020" }, party: [[0, sway], [24, clap], [50, sway], [92, look], [112, sway], [150, clap], [176, sway]] }
     martyr-3: { stars: 2, tattoo: true, body: man, figure: martyr-libya-short-idle, mark: side-r, halo: add, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#5a3820", shoes: "#4a3020" }, party: [[0, sway], [30, clap], [56, sway], [92, look], [112, sway], [140, clap], [176, sway]] }

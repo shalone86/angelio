@@ -127,7 +127,7 @@
     const tree = (vox, size, x, z, ry = 0) => { const L = fineLayer(size); for (const [a, b, c, k] of vox.m.values()) L.set(a, b, c, k); const m = L.mesh(THREE); m.position.set(x, high(x, z) * 0.1 - 0.03, z); m.rotation.y = ry; scene.add(m); };
     tree(acaciaVox(), 0.07, 7.9, -5.6, 0.4); tree(treeVox(5, "#f7b8cc"), 0.07, 3.55, -9.9, 1); tree(treeVox(2), 0.07, -3.2, -9.4, 2); tree(treeVox(3, "#f0a030"), 0.065, -8.2, -5.0, 0.6); tree(cypressVox(3), 0.07, 0.1, -14.6); tree(cypressVox(5), 0.06, -6.3, -14.2); tree(cypressVox(6), 0.06, 6.7, -14.2); tree(treeVox(7), 0.075, -9.4, -11.5, 3); tree(treeVox(8), 0.075, 9.8, -11.5, 4);
     // hills and mountains far off, soft clouds
-    const far = fineLayer(0.4); for (let x = -70; x <= 70; x++) for (const [z, b, a, c] of [[-56, 11, 5, ["#b4cfd8", "#aec9d2"]], [-49, 6, 3, ["#a6cc98", "#9ec490", "#aed4a0"]]]) { const h = Math.round(b + Math.sin(x * 0.11 + z) * a * 0.6 + Math.sin(x * 0.27 + z) * a * 0.35); for (let y = 0; y <= h; y++) if (y > h - 9) far.set(x, y, z, pick(c, x >> 1, y >> 1)); }
+    const far = fineLayer(0.4); root.LessonCore.voxels.farRange(far, [[-56, 11, 5, ["#b4cfd8", "#aec9d2"]], [-49, 6, 3, ["#a6cc98", "#9ec490", "#aed4a0"]]].map(([z, b, a, C], n) => ({ z: z * 0.4, C, d: n ? 9 : 12, x0: -28, x1: 28.4, woods: n ? 0.06 : 0, top: (x) => (b + Math.sin(x * 2.5 * 0.11 + z) * a * 0.6 + Math.sin(x * 2.5 * 0.27 + z) * a * 0.35) * 0.4 })));
     const fm = far.mesh(THREE, { cast: false, recv: false }); scene.add(fm);
     const puffs = [[-11, 9.6, 1.2], [-2.6, 10.6, 0.9], [7.4, 9.4, 1.25], [15, 10.4, 1]].map(([x, y, s], n) => { const L = fineLayer(0.14); for (const [d, e, r] of [[0, 0, 1], [1.0, -0.12, 0.72], [-1.05, -0.15, 0.66], [0.4, 0.34, 0.7]]) L.ball(d * s, e * s, 0, r * s * 0.95, r * s * 0.5, r * s * 0.5, "#ffffff"); const m = L.mesh(THREE, { cast: false, recv: false, mat: { emissive: new THREE.Color("#8a8a8a"), fog: false } }); m.position.set(x, y, -19.5); scene.add(m); return [m, x, n]; });
     // the evening sun behind the hill: only light, low between the two churches
@@ -181,7 +181,7 @@
   SETS["our-father-hill"] = function (THREE, scene, opts) {
     const base = SETS["beatitude-hill"](THREE, scene, opts);
     return { ...base,
-      marks: { ...base.marks, h1: at(-0.35, -2.75, -0.95), h2: at(1.0, -2.95, -1.0), h3: at(2.75, -3.2, -0.95), h4: at(1.62, -1.55, -0.95), h5: at(3.05, -1.55, -0.95), k1: at(-0.75, -1.35, -0.95), k2: at(0.42, -1.25, -0.95), k3: at(-0.05, 0.0, -1.0), k4: at(1.35, 0.0, -0.95) },
-      shots: { ...base.shots, wide: { pos: [-0.2, 2.35, 5.6], look: [-0.55, 1.1, -2.4] }, card: { pos: [-0.2, 2.6, 6.2], look: [-0.4, 1.5, -2.4] } } };
+      marks: { ...base.marks, h1: at(0.12, -2.75, -0.95), h2: at(1.4, -2.95, -1.0), h3: at(3.0, -3.2, -0.95), h4: at(2.02, -1.55, -0.95), h5: at(3.4, -1.55, -0.95), k1: at(-0.2, -1.2, -0.95), k2: at(0.86, -1.25, -0.95), k3: at(0.35, 0.0, -1.0), k4: at(1.75, 0.0, -0.95) },
+      shots: { ...base.shots, wide: { pos: [0.0, 2.35, 5.75], look: [-0.35, 1.1, -2.4] }, card: { pos: [-0.2, 2.6, 6.2], look: [-0.4, 1.5, -2.4] } } };
   };
 })(typeof window !== "undefined" ? window : globalThis);

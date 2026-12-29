@@ -299,6 +299,17 @@
       c.globalAlpha = 1;
     }
     const a = st.ask;
+    // ── tap and build: what to do, in words at the top (or lower down when the thing to tap is up there), for a child who missed the sound
+    if (a && !a.recapOf && (a.kind === "tap" || a.kind === "build") && a.q) {
+      const k = smooth((t - (a.qAt ?? a.waitAt - 0.6)) / 0.4) * (1 - smooth((t - a.autoAt) / 0.4));
+      if (k > 0) {
+        const fs = W < 900 ? 22 : 26, lh = Math.round(fs * 1.18), pad = 16; c.font = `800 ${fs}px ${FONT_D}`;
+        const lines = wrapText(c, a.q, W < 900 ? W - 300 : Math.min(W * 0.6, 720)), w = Math.max(...lines.map((l) => c.measureText(l).width)) + pad * 2, h = lines.length * lh + pad * 1.25;
+        const p = a.kind === "tap" ? project(cam, o.stageRef.anchor(tapOf(a, a.steps[0])), W, H) : null, y = p && p.ok && p.y < h + 70 && Math.abs(p.x - W / 2) < w / 2 + 50 ? H - 150 - h : 16;
+        c.globalAlpha = k; c.fillStyle = "rgba(38,24,46,0.86)"; rr(c, (W - w) / 2, y, w, h, 16); c.fill(); c.fillStyle = "#fff4e0"; c.textAlign = "center";
+        lines.forEach((l, i) => c.fillText(l, W / 2, y + pad * 0.62 + fs * 0.88 + i * lh)); c.textAlign = "left"; c.globalAlpha = 1;
+      }
+    }
     // ── tap: a ring where to tap, the tap itself, sparkles after
     if (a && a.kind === "tap") {
       // (several taps, `tap: [a, b, b]`: the one that is waiting now, else the last one done)
@@ -317,24 +328,41 @@
       const ord = (o.order && o.order(a, a.choices.length)) || a.choices.map((_, i) => i);   // shuffled when a child plays
       const placed = layoutCards(c, ord.map((i) => a.choices[i]), W, H, a.recapOf ? "right" : a.write ? "low" : "auto");
       const rects = a.choices.map((_, i) => placed[ord.indexOf(i)]), spot = (i) => ord.indexOf(i) + 1;
-      const tf = a.choices.length === 2 && a.choices.every((ch) => /^(true|false)$/i.test(String(ch.text ?? ch).trim()));
       const qfs = W < 900 ? 23 : 28, qlh = Math.round(qfs * 1.15);       // the question's words: smaller on a phone
       if (a.recapOf) {                                                  // a long recap question: its cards move down so it is never cut off at the top
         c.font = `800 ${qfs}px ${FONT_D}`;
         const need = 18 + (wrapText(c, a.q, placed[0].w).length - 1) * qlh + qfs + 34, top = Math.min(...placed.map((r) => r.y));
         if (top < need) placed.forEach((r) => { r.y += need - top; });
       }
+      // the first time a question is asked, its words stand over its cards too, on a dark card of their own: for a child who
+      // missed the sound but can read (his note, Dec 27). Before, only the review questions and true or false showed them.
+      const row = !a.recapOf && placed.length > 1 && placed[0].y === placed[1].y; let ask = null;
+      if (!a.recapOf) {
+        c.font = `800 ${qfs}px ${FONT_D}`;
+        const pad = 16, one = c.measureText(a.q).width + pad * 2, wide = row ? Math.min(W - 300, 760) : one <= placed[0].w ? placed[0].w : Math.max(placed[0].w, W * 0.62);
+        const lines = wrapText(c, a.q, wide - pad * 2), h = lines.length * qlh + pad * 1.25, w = Math.max(...lines.map((l) => c.measureText(l).width)) + pad * 2;
+        if (!row) { const top = placed[0].y, low = placed[placed.length - 1], room = H - 92 - (low.y + low.h), down = Math.min(Math.max(0, h + 22 - top), Math.max(0, room)); placed.forEach((r) => { r.y += down; }); }
+        // answers in a row: the question stays at the top, clear of the faces in the middle
+        ask = { lines, w: row ? w : Math.max(w, placed[0].w), h, x: row ? (W - w) / 2 : placed[0].x, y: row ? 14 : Math.max(8, placed[0].y - h - 12), pad };
+      }
       const base = a.recapOf ? a.t0 + 0.35 : s.waitAt - 0.6;
       const end = a.kind === "teach" ? s.autoAt + 0.5 : a.t1 - 0.45;
       const out = 1 - smooth((t - end) / 0.45);
       const wrongs = (o.wrongs && o.wrongs.get(s.id)) || new Map();
-      if (a.recapOf || tf) {                                            // the question, over its cards (true/false: always)
-        const r0 = placed[0], x0 = Math.min(...placed.map((r) => r.x)), x1 = Math.max(...placed.map((r) => r.x + r.w));
-        const top = Math.min(...placed.map((r) => r.y)), qw = a.recapOf ? r0.w : x1 - x0, qx = a.recapOf ? r0.x : x0, qy = a.recapOf ? r0.y : top;
+      if (a.recapOf) {                                                  // the question, over its cards
+        const r0 = placed[0];
         c.globalAlpha = smooth((t - a.t0) / 0.4) * out; c.fillStyle = "#fff4e0"; c.font = `800 ${qfs}px ${FONT_D}`;
         c.save(); c.shadowColor = "rgba(0,0,0,0.75)"; c.shadowBlur = 8;
-        wrapText(c, a.q, qw).forEach((l, i, arr) => c.fillText(l, qx, qy - 18 - (arr.length - 1 - i) * qlh));
+        wrapText(c, a.q, r0.w).forEach((l, i, arr) => c.fillText(l, r0.x, r0.y - 18 - (arr.length - 1 - i) * qlh));
         c.restore();
+        c.globalAlpha = 1;
+      } else {
+        c.globalAlpha = smooth((t - (a.qAt ?? s.waitAt - 0.6)) / 0.4) * out;
+        if (c.globalAlpha > 0) {
+          c.fillStyle = "rgba(38,24,46,0.86)"; rr(c, ask.x, ask.y, ask.w, ask.h, 16); c.fill();
+          c.fillStyle = "#fff4e0"; c.font = `800 ${qfs}px ${FONT_D}`; c.textAlign = row ? "center" : "left";
+          ask.lines.forEach((l, i) => c.fillText(l, row ? W / 2 : ask.x + ask.pad, ask.y + ask.pad * 0.62 + qfs * 0.88 + i * qlh)); c.textAlign = "left";
+        }
         c.globalAlpha = 1;
       }
       a.choices.forEach((ch, i) => {
@@ -477,8 +505,10 @@
     }
     // captions, word by word (not during the quote card: it is the text)
     if (o.cc && kq < 0.3 && !(a && a.recapOf)) {                        // (nor during a recap question: it is on screen with its cards)
-      const ch = chunks.find((x) => t >= x.a - 0.15 && t < x.until);
-      if (ch) {
+      const ch = chunks.find((x) => t >= x.a - 0.15 && t < x.until), bare = (x) => String(x).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+      // while a question is written on its card, the same words are not also down here (his note, Dec 27: "it should only be once")
+      const twice = ch && a && a.q && !a.recapOf && t >= (a.qAt ?? a.waitAt - 0.6) - 0.15 && ` ${bare(a.q)} `.includes(` ${bare(ch.words.map((w) => w[2]).join(" "))} `);
+      if (ch && !twice) {
         c.font = `800 24px ${FONT_T}`;                                    // a fifth smaller than at first (his note, Dec 19): they covered the scene
         const { lines, sp } = wrap(c, ch.words.map((w) => w[2]), W - 160), lh = 32;
         const widths = lines.map((l) => l.reduce((s, x) => s + x.ww, 0) + sp * (l.length - 1));
@@ -512,10 +542,16 @@
   // Dec 26, 2026), and played live: they stop at a question and start again after it. The music plays live on its own (musicLoop),
   // straight through the questions, so it never stutters. soundBuf: everything mixed, for the video (which never waits).
   let soundBuf = null, musicLoop = null;
+  /** When a sound effect is over: a short one after its own length, a long one at `sfx: none` or where its section ends. */
+  const sfxEnd = (c) => {
+    if (!window.LessonSounds) return c.t; const s = TL.sections.find((x) => c.t >= x.t0 && c.t < x.t1), own = c.t + LessonSounds.seconds(c.sfx), off = TL.cues.find((o) => o.sfx === "none" && o.t > c.t && s && o.t < s.t1);
+    return LessonSounds.long(c.sfx) ? (off ? off.t + 0.4 : s ? s.t1 : own) : off ? Math.min(own, off.t + 0.4) : own;
+  };
   /** The sound of the sections from..to (all of them: the video's), starting at the first one's t0. What still rings after the last one is in it too. */
   async function makeVoice(from = 0, to = TL.sections.length - 1) {
     const mine = TL.sections.slice(from, to + 1), z = from ? mine[0].t0 : 0, z1 = to === TL.sections.length - 1 ? Infinity : TL.sections[to + 1].t0;
     const cues = TL.cues.filter((c) => c.t >= z && c.t < z1), dec = new OfflineAudioContext(1, 1, SR);
+    if (window.LessonSounds) await LessonSounds.load(cues.map((c) => c.sfx), dec);   // the real recordings
     const files = await Promise.all(mine.map(async (s) => {
       if (!s.audio || !s.words.length) return null;
       try {
@@ -527,7 +563,7 @@
     let end = Math.min(z1, TL.duration + 0.5);
     if (z1 !== Infinity) {
       mine.forEach((s, i) => { if (files[i]) end = Math.max(end, s.t0 + files[i].duration); });
-      for (const c of cues) end = Math.max(end, c.t + (c.toll ? 6.6 : c.ring ? (c.ring === true ? 3 : c.ring) * 0.38 + 1 : c.chime ? 1.9 : c.write ? c.text.length / 22 + 0.4 : 0));
+      for (const c of cues) end = Math.max(end, c.t + (c.toll ? 6.6 : c.heartbeat ? 4.2 : c.knock ? 1.6 : c.sfx ? Math.min(sfxEnd(c) - c.t, 9) : c.ring ? (c.ring === true ? 3 : c.ring) * 0.38 + 1 : c.chime ? 1.9 : c.write ? c.text.length / 22 + 0.4 : 0));
     }
     const off = new OfflineAudioContext(1, Math.ceil((Math.min(end, TL.duration + 0.5) - z) * SR), SR);
     const out = off.createGain(); out.gain.value = 0.95; out.connect(off.destination);
@@ -562,7 +598,8 @@
       }
       // a church bell (`sound: bell` on a tap; his note, Dec 24): the strike, then its own notes dying away one after another, the low hum last
       if (cue.toll) for (const [m, v, d] of [[0.5, 0.1, 5], [1, 0.15, 4], [1.19, 0.1, 3.2], [1.5, 0.06, 2.4], [2, 0.12, 2.2], [2.52, 0.05, 1.3], [2.67, 0.05, 1.1], [3.01, 0.06, 0.9], [4.1, 0.05, 0.5], [5.4, 0.03, 0.25]]) for (const beat of [0, 1.4]) {
-        const o = off.createOscillator(), g = off.createGain(), t0 = cue.t - z + beat, l = v * (beat ? 0.55 : 1);
+        const o = off.createOscillator(), g = off.createGain(), t0 = cue.t - z + beat, l = v * (beat ? 0.55 : 1) * cue.toll;   // `toll: 0.6`: softer, under the words
+       
         o.type = "sine"; o.frequency.value = 392 * m * (beat ? 1.001 : 1);
         g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(l, t0 + 0.004); g.gain.exponentialRampToValueAtTime(0.0003, t0 + d);
         o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + d + 0.05);
@@ -570,10 +607,35 @@
       // a heartbeat (`sound: heartbeat` on a tap, or `heartbeat: true` at any words; his note on Gianna, Dec 26): lub-dub, four times, from 1 s after.
       // Each thump falls in pitch like a real one; the soft overtone lets a phone's small speaker carry it.
       if (cue.heartbeat) for (let n = 0; n < 4; n++) for (const [at, f, v, d] of [[0, 120, 0.5, 0.2], [0.3, 160, 0.34, 0.15]]) for (const [m, w] of [[1, 1], [2, 0.4], [3, 0.12]]) {
-        const o = off.createOscillator(), g = off.createGain(), t0 = cue.t + 1 + n * 0.87 + at;
+        const o = off.createOscillator(), g = off.createGain(), t0 = cue.t - z + 1 + n * 0.87 + at;
         o.type = "sine"; o.frequency.setValueAtTime(f * m, t0); o.frequency.exponentialRampToValueAtTime(f * m * 0.45, t0 + d);
         g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(v * w, t0 + 0.012); g.gain.exponentialRampToValueAtTime(0.0004, t0 + d);
         o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + d + 0.03);
+      }
+      // knocks on a big wooden door (`knock: true` at any words, or `knock: 4` for how many; his note on Jesus Is Risen, Dec 27): a dull thud that
+      // falls in pitch, the boards ringing a moment, and the tap of the knuckles or the cross
+      if (cue.knock) for (let n = 0; n < (cue.knock === true ? 3 : cue.knock); n++) {
+        const t0 = Math.max(0, cue.t - z + n * 0.34), hard = [0.6, 0.52, 0.65][n % 3];   // soft enough to sit under the words
+        for (const [f, v, d] of [[132, 0.62, 0.2], [218, 0.3, 0.13], [365, 0.17, 0.08], [610, 0.07, 0.045]]) {
+          const o = off.createOscillator(), g = off.createGain();
+          o.type = "sine"; o.frequency.setValueAtTime(f * 1.25, t0); o.frequency.exponentialRampToValueAtTime(f * 0.86, t0 + d);
+          g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(v * hard, t0 + 0.003); g.gain.exponentialRampToValueAtTime(0.0004, t0 + d);
+          o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + d + 0.03);
+        }
+        const tap = off.createBuffer(1, Math.round(SR * 0.03), SR), td = tap.getChannelData(0); for (let i = 0; i < td.length; i++) td[i] = (hashStr("k" + n + i) * 2 - 1) * Math.exp(-i / (SR * 0.005));
+        const b = off.createBufferSource(), bp = off.createBiquadFilter(), g = off.createGain(); b.buffer = tap; bp.type = "bandpass"; bp.frequency.value = 1500; bp.Q.value = 0.9; g.gain.value = 0.34 * hard;
+        b.connect(bp); bp.connect(g); g.connect(out); b.start(t0);
+      }
+      // a sound effect (`sfx: splash` at any words, or `sound: organ` on a tap; three/sounds.js, his ask, Dec 28). The long ones (wind, rain, a storm,
+      // a fire, a train) go on until `sfx: none` or the end of the section.
+      const fx = cue.sfx && cue.sfx !== "none" && window.LessonSounds ? LessonSounds.make(cue.sfx, SR) : null;
+      if (fx) {
+        const b = off.createBuffer(1, fx.length, SR), len = fx.length / SR, stop = sfxEnd(cue) - z, t0 = cue.t - z; b.copyToChannel(fx, 0);
+        for (let at = t0; at < stop - 0.2; at += len - Math.min(0.9, len / 4)) {
+          const n = off.createBufferSource(), g = off.createGain(); n.buffer = b; n.connect(g); g.connect(out);
+          g.gain.setValueAtTime(1, at); if (at + len > stop) { g.gain.setValueAtTime(1, Math.max(at, stop - 0.5)); g.gain.linearRampToValueAtTime(0, stop); }
+          n.start(at); n.stop(Math.min(at + len, stop)); if (!LessonSounds.long(cue.sfx)) break;
+        }
       }
       if (cue.write) {                                                  // chalk on the board, a scratch per few letters
         const dur = cue.text.length / 22, noise = off.createBuffer(1, SR * 0.08, SR), d = noise.getChannelData(0);
@@ -596,13 +658,13 @@
     return pieces_.get(i);
   }
   // A party (core.js `loop`): the last section goes round and round, and its song with it. `music.takes`: the song played several ways, one after
-  // another ([{}, { solo: accent, take: 1 }, { beat: false }]), as one long loop that starts where the party starts.
+  // another ([{}, { solo: accent, take: 1 }, { song: praise-salsa }, { beat: false }]; `song`: another song of the same length), as one long loop that starts where the party starts.
   const LOOP = TL.loop;
   if (LOOP) document.body.classList.add("party");
   const intoMusic = () => { const d = musicLoop.duration; return (((t - (LOOP ? LOOP.t0 : 0)) % d) + d) % d; };
   async function renderMusic(o) {
     if (!MUSIC.takes) return window.LessonMusic.render(MUSIC.song, o);
-    const parts = []; for (const k of MUSIC.takes) parts.push(await window.LessonMusic.render(MUSIC.song, { ...o, ...k }));
+    const parts = []; for (const k of MUSIC.takes) parts.push(await window.LessonMusic.render(k.song || MUSIC.song, { ...o, ...k }));
     const duration = parts.reduce((n, p) => n + p.duration, 0), at = [0]; for (const p of parts) at.push(at[at.length - 1] + p.duration);
     const channels = [0, 1].map((ch) => { const out = new Float32Array(Math.round(duration * o.sampleRate)); parts.forEach((p, i) => out.set(p.channels[ch].subarray(0, Math.min(p.channels[ch].length, out.length - Math.round(at[i] * o.sampleRate))), Math.round(at[i] * o.sampleRate))); return out; });
     return { sampleRate: o.sampleRate, channels, duration };

@@ -2,7 +2,7 @@
 # garden with the river and trees of life (Revelation 21 and 22), the family of the saints on a hill there, the Byzantine church,
 # the gates of heaven, a schoolyard, a family praying for someone who died, and the sky at the second coming. God is not drawn:
 # he is light. Nobody is said to turn into an angel, and no one's own dead are promised to be in heaven already: we pray and hope.
-# No intro or outro. Computer voice. All characters are his.
+# No intro or outro. The owner's own voice. All characters are his.
 title: What Is Heaven?
 slug: what-is-heaven
 status: reviewed
@@ -14,7 +14,8 @@ watch_id: what-is-heaven
 kits: [believe, places-bible, places-world, christmas, east, town, advent, how-we-live, heaven-home]
 kicker: What We Believe · Lesson 15
 voice:
-  speaker: "qwen:own-b"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
+  speaker: "qwen:own-f"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
+  apart: ["And, you can", "Saint Nicholas", "Saint Lucy"]   # each prayer is a breath of its own: cut out of a longer take, the name stuck to the sentence before (his note, Dec 28)
 music:
   song: holy-god
   volume: 0.08
@@ -53,17 +54,17 @@ stage:
         p8: { body: man, figure: man-idle, mark: b-l2, pose: pray-standing, halo: add, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#c84a44", belt: "#e8d8b0", shoes: "#6a4a30" } }
         p9: { body: man, figure: old-man-idle, mark: b-r1, pose: pray-standing, halo: add, look: { eyes: "#2a1a10", skin: "#b07a4a", shirt: "#5a9a5a", belt: "#e8d8b0", shoes: "#6a4a30" } }
         p10: { body: woman, figure: woman-idle, mark: b-r2, pose: pray-standing, halo: add, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#e8a83a", belt: "#e8d8b0", shoes: "#6a4a30" } }
-        mary-c: { body: woman, figure: mary-idle, mark: c-l1, poses: { kneel: mary-pray }, pose: pray, halo: add, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+        mary-c: { body: woman, figure: mary-idle, recolor: { "#2a4f8f": "#4a8bdb", "#203d70": "#4a8bdb", "#7b2333": "#a8324c" }, mark: angel-l, pose: pray-standing, halo: add, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
         francis-c: { body: man, figure: saint-francis-idle, tonsure: crown, mark: c-l2, pose: pray-standing, halo: add, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" } }
         joseph-c: { body: man-beard, figure: joseph-idle, mark: c-r1, pose: pray-standing, halo: add, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060" } }
         perpetua-c: { body: woman, figure: saint-perpetua-idle, mark: c-r2, pose: pray-standing, halo: add, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a" } }
-        ang-gl: { body: woman, figure: angel-halo-pray, mark: angel-l, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        ang-gl: { body: woman, figure: angel-halo-pray, mark: c-l1, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
         ang-gr: { body: woman, figure: angel-halo-pray, mark: angel-r, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#8a5a3a" } }
     saints:
       set: heaven-saints
       cast:
         jesus-s: { body: man-beard, figure: jesus-risen-orans, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
-        mary-s: { body: woman, figure: mary-idle, mark: mary, poses: { kneel: mary-pray }, pose: pray, halo: add, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+        mary-s: { body: woman, figure: mary-idle, recolor: { "#2a4f8f": "#4a8bdb", "#203d70": "#4a8bdb", "#7b2333": "#a8324c" }, mark: mary, poses: { kneel: mary-pray }, pose: pray, halo: add, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
         nicholas-s: { body: man-beard, figure: saint-nicholas-pray, mark: f3, halo: add, look: { hair: "#d8d8d8", eyes: "#2a1a10", skin: "#c89060" } }
         kateri-s: { body: woman, figure: saint-kateri-idle, mark: f1, pose: pray-standing, halo: add, look: { hair: "#1a171c", eyes: "#2a1a10", skin: "#c08050" } }
         bakhita-s: { body: woman, figure: saint-bakhita-idle, mark: f2, pose: pray-standing, halo: add, look: { hair: "#141014", eyes: "#2a1a10", skin: "#6f4329" } }
@@ -153,14 +154,14 @@ sections:
       - { at: 0, camera: wide }
 
   - id: what-is
-    say: "What is heaven? A very big toy store, being with God, or a long nap on a cloud?"
+    say: "What is heaven? A very big toy store? Being with God? Or a long nap on a cloud?"
     ask:
       choose:
         - { text: "A very big toy store", say: "A very big toy store" }
         - { text: "Being with God", say: "being with God" }
         - { text: "A long nap on a cloud", say: "a long nap on a cloud" }
       answer: 2
-      recap: { say: "What is heaven? A very big toy store, being with God, or a long nap on a cloud?", q: "What is heaven?", cues: [{ at: 0, dad: think, kid: think }, { at: being with, s1: hands-back }] }
+      recap: { say: "What is heaven? A very big toy store? Being with God? Or a long nap on a cloud?", q: "What is heaven?", cues: [{ at: 0, dad: think, kid: think }, { at: being with, s1: hands-back }] }
     cues:
       - { at: 0, camera: ask }
 
@@ -181,22 +182,22 @@ sections:
 
   - id: explain-2
     say: >-
-      The saints in heaven and all of us here are one family. We call this the communion of saints. When we pray in church, the saints pray with us! And you can ask
-      them to pray for you. Saint Nicholas, pray for us! Saint Lucy, pray for us!
+      The saints in heaven and all of us here are one family. We call this the communion of saints. When we pray in church, the saints pray with us! And, you can ask
+      them to pray for you! Saint Nicholas, pray for us! Saint Lucy, pray for us!
     cues:
       - { at: 0, camera: wide }
       - { at: When we pray, go: east, camera: liturgy, light: church.candles }
       - { at: And you can, go: saints, camera: pair, hide: [kateri-s, bakhita-s, carlo-s, macrina-s, chrysostom-s, therese-s, francis-s, olga-s, vladimir-s, perpetua-s, patrick-s, augustine-s, paraskevi-s, andrew-s, teresa-calcutta-s] }
 
   - id: saints-q
-    say: "What do the saints in heaven do for us? They pray for us, they clean our rooms, or they forget about us?"
+    say: "What do the saints in heaven do for us? They pray for us? They clean our rooms? Or they forget about us?"
     ask:
       choose:
         - { text: "They pray for us", say: "They pray for us" }
         - { text: "They clean our rooms", say: "they clean our rooms" }
         - { text: "They forget about us", say: "they forget about us" }
       answer: 1
-      recap: { say: "What do the saints in heaven do for us? They pray for us, they clean our rooms, or they forget about us?", q: "What do the saints in heaven do for us?", cues: [{ at: 0, dad: pockets, kid: arms-crossed }, { at: they clean, s2: think }] }
+      recap: { say: "What do the saints in heaven do for us? They pray for us? They clean our rooms? Or they forget about us?", q: "What do the saints in heaven do for us?", cues: [{ at: 0, dad: pockets, kid: arms-crossed }, { at: they clean, s2: think }] }
     cues:
       - { at: 0, camera: ask, show: [kateri-s, bakhita-s, carlo-s, macrina-s, chrysostom-s, therese-s, francis-s, olga-s, vladimir-s, perpetua-s, patrick-s, augustine-s, paraskevi-s, andrew-s, teresa-calcutta-s] }
 
@@ -228,14 +229,14 @@ sections:
       - { at: God loves them, ma: { eyes: normal, head: ahead }, gran: { eyes: normal } }
 
   - id: opened
-    say: "Who opened heaven for us? A king with a big key, a clever explorer, or Jesus?"
+    say: "Who opened heaven for us? A king with a big key? A clever explorer? Or Jesus?"
     ask:
       choose:
         - { text: "A king with a big key", say: "A king with a big key" }
         - { text: "A clever explorer", say: "a clever explorer" }
         - { text: "Jesus", say: "Jesus" }
       answer: 3
-      recap: { say: "Who opened heaven for us? A king with a big key, a clever explorer, or Jesus?", q: "Who opened heaven for us?", cues: [{ at: 0, dad: stand, kid: hands-back }, { at: a clever, s1: think }] }
+      recap: { say: "Who opened heaven for us? A king with a big key? A clever explorer? Or Jesus?", q: "Who opened heaven for us?", cues: [{ at: 0, dad: stand, kid: hands-back }, { at: a clever, s1: think }] }
     cues:
       - { at: 0, go: gates, camera: quote }
 
@@ -261,16 +262,17 @@ sections:
     cues:
       - { at: 0, camera: wide }
       - { at: and shining, go: garden, camera: wide, light: garden.glory }
+      - { at: "All who love", jesus-g: { mouth: smile } }   # the risen Jesus: calm, a smile at the warm moments (he picked these ideas, Dec 28)
 
   - id: new-q
-    say: "What will Jesus do when he comes again? Take a long trip, make everything new, or play hide and seek?"
+    say: "What will Jesus do when he comes again? Take a long trip? Make everything new? Or play hide and seek?"
     ask:
       choose:
         - { text: "Take a long trip", say: "Take a long trip" }
         - { text: "Make everything new", say: "make everything new" }
         - { text: "Play hide and seek", say: "play hide and seek" }
       answer: 2
-      recap: { say: "What will Jesus do when he comes again? Take a long trip, make everything new, or play hide and seek?", q: "What will Jesus do when he comes again?", cues: [{ at: 0, dad: hands-back, kid: think }, { at: make everything, s2: arms-crossed }] }
+      recap: { say: "What will Jesus do when he comes again? Take a long trip? Make everything new? Or play hide and seek?", q: "What will Jesus do when he comes again?", cues: [{ at: 0, dad: hands-back, kid: think }, { at: make everything, s2: arms-crossed }] }
     cues:
       - { at: 0, camera: ask }
 
