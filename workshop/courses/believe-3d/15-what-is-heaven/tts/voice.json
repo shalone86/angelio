@@ -746,8 +746,8 @@
    "dur": 3.757
   },
   "explain-2": {
-   "text": "The saints in heaven and all of us here are one family. We call this the communion of saints. When we pray in church, the saints pray with us! And you can ask them to pray for you. Saint Nicholas, pray for us! Saint Lucy, pray for us!",
-   "key": "qwen:own-f|1.0|The saints in heaven and all of us here are one family. We call this the communion of saints. When we pray in church, the saints pray with us! And you can ask them to pray for you. Saint Nicholas, pray for us! Saint Lucy, pray for us!",
+   "text": "The saints in heaven and all of us here are one family. We call this the communion of saints. When we pray in church, the saints pray with us! And, you can ask them to pray for you! Saint Nicholas, pray for us! Saint Lucy, pray for us!",
+   "key": "qwen:own-f|1.0|The saints in heaven and all of us here are one family. We call this the communion of saints. When we pray in church, the saints pray with us! And, you can ask them to pray for you! Saint Nicholas, pray for us! Saint Lucy, pray for us!",
    "words": [
     [
      0.437,
@@ -895,102 +895,102 @@
      "us!"
     ],
     [
-     10.762,
-     11.03,
-     "And"
+     10.903,
+     11.221,
+     "And,"
     ],
     [
-     11.047,
-     11.241,
+     11.537,
+     11.664,
      "you"
     ],
     [
-     11.253,
-     11.521,
+     11.672,
+     11.847,
      "can"
     ],
     [
-     11.539,
-     11.807,
+     11.858,
+     12.034,
      "ask"
     ],
     [
-     11.824,
-     12.092,
+     12.045,
+     12.221,
      "them"
     ],
     [
-     12.109,
-     12.303,
+     12.232,
+     12.359,
      "to"
     ],
     [
-     12.316,
-     12.658,
+     12.367,
+     12.591,
      "pray"
     ],
     [
-     12.68,
-     12.949,
+     12.605,
+     12.781,
      "for"
     ],
     [
-     12.966,
-     13.159,
-     "you."
+     12.792,
+     12.919,
+     "you!"
     ],
     [
-     13.805,
-     14.044,
+     13.922,
+     14.157,
      "Saint"
     ],
     [
-     14.059,
-     14.383,
+     14.172,
+     14.49,
      "Nicholas,"
     ],
     [
-     14.818,
-     15.067,
+     14.958,
+     15.151,
      "pray"
     ],
     [
-     15.083,
-     15.278,
+     15.163,
+     15.315,
      "for"
     ],
     [
-     15.291,
-     15.431,
+     15.324,
+     15.433,
      "us!"
     ],
     [
-     16.145,
-     16.458,
+     16.548,
+     16.894,
      "Saint"
     ],
     [
-     16.478,
-     16.735,
+     16.917,
+     17.201,
      "Lucy,"
     ],
     [
-     17.015,
-     17.277,
+     17.525,
+     17.73,
      "pray"
     ],
     [
-     17.294,
-     17.499,
+     17.743,
+     17.903,
      "for"
     ],
     [
-     17.512,
-     17.661,
+     17.913,
+     18.029,
      "us!"
     ]
    ],
-   "dur": 18.264
+   "dur": 18.756
   },
   "saints-q": {
    "text": "What do the saints in heaven do for us? They pray for us? They clean our rooms? Or they forget about us?",

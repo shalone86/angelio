@@ -15,6 +15,7 @@ kits: [believe, places-bible, places-world, christmas, east, town, advent, how-w
 kicker: What We Believe · Lesson 15
 voice:
   speaker: "qwen:own-f"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
+  apart: ["And, you can", "Saint Nicholas", "Saint Lucy"]   # each prayer is a breath of its own: cut out of a longer take, the name stuck to the sentence before (his note, Dec 28)
 music:
   song: holy-god
   volume: 0.08
@@ -181,8 +182,8 @@ sections:
 
   - id: explain-2
     say: >-
-      The saints in heaven and all of us here are one family. We call this the communion of saints. When we pray in church, the saints pray with us! And you can ask
-      them to pray for you. Saint Nicholas, pray for us! Saint Lucy, pray for us!
+      The saints in heaven and all of us here are one family. We call this the communion of saints. When we pray in church, the saints pray with us! And, you can ask
+      them to pray for you! Saint Nicholas, pray for us! Saint Lucy, pray for us!
     cues:
       - { at: 0, camera: wide }
       - { at: When we pray, go: east, camera: liturgy, light: church.candles }
