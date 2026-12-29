@@ -1,6 +1,6 @@
 {
  "source": "Angelio Studio",
- "built": "2026-12-27",
+ "built": "2026-12-29",
  "courses": [
   {
    "id": "intro-to-byzantine-rite",
@@ -2289,12 +2289,12 @@
    "id": "who-is-saint-michael-the-archangel",
    "title": "Michael, Gabriel and Raphael",
    "about": null,
-   "poster": "media/studio/2026/12/poster-6a8a70.jpg",
+   "poster": "media/studio/2026/12/poster-3bce6c.jpg",
    "tags": [
     "angels",
     "catholic-kids-video-lessons"
    ],
-   "date": "2026-12-27",
+   "date": "2026-12-29",
    "quiz": [
     {
      "type": "choice",
@@ -2363,7 +2363,7 @@
     "Great remembering! Saint Michael, Saint Gabriel, and Saint Raphael, pray for us!"
    ],
    "quizDraft": true,
-   "lesson3d": "media/studio/2026/12/click-along-23ebc1.json",
+   "lesson3d": "media/studio/2026/12/click-along-6c332e.json",
    "sources": [
     {
      "label": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
@@ -2497,12 +2497,12 @@
    "id": "what-are-angels",
    "title": "What Are Angels?",
    "about": null,
-   "poster": "media/studio/2026/12/poster-95929e.jpg",
+   "poster": "media/studio/2026/12/poster-cb9072.jpg",
    "tags": [
     "angels",
     "catholic-kids-video-lessons"
    ],
-   "date": "2026-12-27",
+   "date": "2026-12-29",
    "quiz": [
     {
      "type": "choice",
@@ -2573,7 +2573,7 @@
     "Great remembering! Angels serve God, and they watch over you. Say hello to your guardian angel today!"
    ],
    "quizDraft": true,
-   "lesson3d": "media/studio/2026/12/click-along-287282.json",
+   "lesson3d": "media/studio/2026/12/click-along-976995.json",
    "sources": [
     {
      "label": "Catechism of the Catholic Church",
@@ -4574,8 +4574,8 @@
   {
    "id": "who-is-god",
    "title": "Who Is God?",
-   "lesson3d": "media/studio/2026/12/click-along-015b65.json",
-   "poster": "media/studio/2026/12/poster-a26945.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-e916aa.json",
+   "poster": "media/studio/2026/12/poster-6ffc3a.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -4651,7 +4651,7 @@
      "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
     }
    ],
-   "date": "2026-12-27",
+   "date": "2026-12-29",
    "refs": [
     [
      0
@@ -4703,8 +4703,8 @@
   {
    "id": "what-is-the-trinity",
    "title": "What Is the Trinity?",
-   "lesson3d": "media/studio/2026/12/click-along-cf7486.json",
-   "poster": "media/studio/2026/12/poster-bbe1ca.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-4d13be.json",
+   "poster": "media/studio/2026/12/poster-b129bb.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -4785,7 +4785,7 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P16.HTM"
     }
    ],
-   "date": "2026-12-27",
+   "date": "2026-12-29",
    "refs": [
     [
      0
@@ -4837,8 +4837,8 @@
   {
    "id": "what-is-christmas-3d",
    "title": "What Is Christmas?",
-   "lesson3d": "media/studio/2026/12/click-along-7e36f1.json",
-   "poster": "media/studio/2026/12/poster-5d4ac3.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-3350c4.json",
+   "poster": "media/studio/2026/12/poster-580daf.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -4925,7 +4925,7 @@
      "url": "https://archpitt.org/?p=7357"
     }
    ],
-   "date": "2026-12-27",
+   "date": "2026-12-29",
    "refs": [
     [
      0,
@@ -5696,8 +5696,8 @@
   {
    "id": "what-is-theophany-3d",
    "title": "What Is Theophany?",
-   "lesson3d": "media/studio/2026/12/click-along-c9e5b4.json",
-   "poster": "media/studio/2026/12/poster-0510b9.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-061266.json",
+   "poster": "media/studio/2026/12/poster-c45cbb.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -5795,7 +5795,7 @@
      "url": "https://stmichaelsbyzantine.com/our-traditions/theophany/"
     }
    ],
-   "date": "2026-12-27",
+   "date": "2026-12-29",
    "refs": [
     [
      0
@@ -5969,8 +5969,8 @@
   {
    "id": "what-is-the-christmas-vigil-3d",
    "title": "What Is the Christmas Vigil?",
-   "lesson3d": "media/studio/2026/12/click-along-5db822.json",
-   "poster": "media/studio/2026/12/poster-34090f.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-275006.json",
+   "poster": "media/studio/2026/12/poster-7f6829.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -6046,7 +6046,7 @@
      "url": "https://bible.usccb.org/bible/luke/2"
     }
    ],
-   "date": "2026-12-27",
+   "date": "2026-12-29",
    "refs": [
     [
      0,
@@ -6086,8 +6086,8 @@
   {
    "id": "who-is-saint-nicholas-3d",
    "title": "Who Is Saint Nicholas?",
-   "lesson3d": "media/studio/2026/12/click-along-16e3d0.json",
-   "poster": "media/studio/2026/12/poster-780312.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-7ca839.json",
+   "poster": "media/studio/2026/12/poster-4de25d.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -6167,7 +6167,7 @@
      "url": "https://bible.usccb.org/bible/matthew/6"
     }
    ],
-   "date": "2026-12-27",
+   "date": "2026-12-29",
    "refs": [
     [
      0,
@@ -6390,8 +6390,8 @@
   {
    "id": "the-story-of-salvation",
    "title": "The Story of Salvation, from Adam to Jesus",
-   "lesson3d": "media/studio/2026/12/click-along-62d209.json",
-   "poster": "media/studio/2026/12/poster-0da48f.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-f18afa.json",
+   "poster": "media/studio/2026/12/poster-780c57.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -6479,7 +6479,7 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P1E.HTM"
     }
    ],
-   "date": "2026-12-27",
+   "date": "2026-12-29",
    "refs": [
     [
      0,
@@ -6548,8 +6548,8 @@
   {
    "id": "how-we-celebrate-three-kings-day-3d",
    "title": "How We Celebrate Three Kings Day",
-   "lesson3d": "media/studio/2026/12/click-along-41868f.json",
-   "poster": "media/studio/2026/12/poster-bc6110.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-af2eb5.json",
+   "poster": "media/studio/2026/12/poster-f845ca.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -6657,7 +6657,7 @@
      "url": "https://www.ewtnnews.com/world/europe/tens-of-thousands-of-star-singers-continue-the-tradition-of-bringing-christ-s-blessings-for-the-new-year"
     }
    ],
-   "date": "2026-12-27",
+   "date": "2026-12-29",
    "refs": [
     [
      0,
@@ -6717,8 +6717,8 @@
   {
    "id": "why-did-god-become-man",
    "title": "Why Did God Become Man?",
-   "lesson3d": "media/studio/2026/12/click-along-c38e5d.json",
-   "poster": "media/studio/2026/12/poster-51ea4d.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-9addc4.json",
+   "poster": "media/studio/2026/12/poster-48fa33.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -6798,7 +6798,7 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P1J.HTM"
     }
    ],
-   "date": "2026-12-27",
+   "date": "2026-12-29",
    "refs": [
     [
      0,
@@ -6864,8 +6864,8 @@
   {
    "id": "the-life-of-jesus",
    "title": "Jesus' Life and Miracles",
-   "lesson3d": "media/studio/2026/12/click-along-8da42d.json",
-   "poster": "media/studio/2026/12/poster-47432c.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-812280.json",
+   "poster": "media/studio/2026/12/poster-a1e718.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -6947,7 +6947,7 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P4K.HTM"
     }
    ],
-   "date": "2026-12-27",
+   "date": "2026-12-29",
    "refs": [
     [
      0
@@ -7008,8 +7008,8 @@
   {
    "id": "why-did-jesus-die-on-the-cross",
    "title": "Why Did Jesus Die on the Cross?",
-   "lesson3d": "media/studio/2026/12/click-along-af2f15.json",
-   "poster": "media/studio/2026/12/poster-1f108c.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-a3be7b.json",
+   "poster": "media/studio/2026/12/poster-5e14b1.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -7046,7 +7046,7 @@
     },
     {
      "type": "choice",
-     "q": "True or false? Jesus died and rose again for you, too.",
+     "q": "True or false? Jesus died and rose again for you and me.",
      "choices": [
       "True",
       "False"
@@ -7072,7 +7072,7 @@
     "Victory means he won! When Jesus died, his friends were very sad, and they laid him in a tomb. But on the third day, he rose from the dead! That is why we put crosses in our churches and our homes. In Eastern churches, people bow all the way down in front of the cross, and kiss it.",
     "What does the cross show us? That Jesus lost, that Jesus won, or that Jesus went away?",
     "That Jesus won! And his gift is still here for us. At every Mass and every Divine Liturgy, the priest says the words Jesus said at supper, and Jesus gives himself to us in Holy Communion.",
-    "Now you're the teacher! Your class asks, why did Jesus die on the cross? Which sentence goes on the board? Jesus died because he was not strong. Jesus died only for good people. Or, Jesus died to save us because he loves us?",
+    "Now you're the teacher! Your class asks, why did Jesus die on the cross? Which sentence goes on the board? Jesus died because he was not strong. Jesus died only for good people. Or Jesus died to save us because he loves us?",
     "Your class learned it! Jesus died to save us because he loves us. You're a great teacher.",
     "Let's remember! Four quick questions.",
     "Great remembering! When you see a cross, remember how much Jesus loves you. Thank you, Jesus! See you next time."
@@ -7091,7 +7091,7 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P41.HTM"
     }
    ],
-   "date": "2026-12-24",
+   "date": "2026-12-29",
    "refs": [
     [
      0
@@ -7144,8 +7144,8 @@
   {
    "id": "what-is-the-ascension",
    "title": "What Is the Ascension?",
-   "lesson3d": "media/studio/2026/12/click-along-d6f67a.json",
-   "poster": "media/studio/2026/12/poster-ca4933.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-f3ad66.json",
+   "poster": "media/studio/2026/12/poster-e4b8bb.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -7205,7 +7205,7 @@
    "transcript": [
     "Have you ever had to say goodbye to someone you love? After Jesus rose from the dead, he stayed with his friends for a while. An Eastern Catholic catechism says",
     "“During the forty days after his Resurrection, Christ appeared to his disciples” (Christ – Our Pascha 236)",
-    "Disciples are friends who learn from Jesus. He came to see them again and again. He ate with them, and he gave them a big job. Go and tell everyone the good news, and baptize them! That is our job, too.",
+    "Disciples are friends who learn from Jesus. He came to see them again and again. He ate with them, and he gave them a big job. Go and tell everyone the good news, and baptize them! That is our job now!",
     "How long did Jesus stay with his friends after he rose? One hour, forty days, or a hundred years?",
     "Forty days! Then Jesus walked with his friends to a hill near Jerusalem, the Mount of Olives. The Catechism says",
     "“the Lord Jesus, after he had spoken to them, was taken up into heaven” (Catechism 659)",
@@ -7217,12 +7217,12 @@
     "What did the angels promise? Jesus will come again, it will rain tomorrow, or the angels will stay for supper?",
     "Jesus will come again! But why did he go up to heaven? He went first, to show us the way. The Catechism says",
     "“we ... may live in the hope of one day being with him for ever.” (Catechism 666)",
-    "Jesus is getting a place ready for us in heaven. He is praying for you, too, and he knows your name. And he is not far away! He promised, I am with you always. He is with us when we pray. And at Mass and the Divine Liturgy, he gives himself to us in Holy Communion.",
+    "Jesus is getting a place ready for us in heaven. He is praying for you, and he knows your name. And he is not far away! He promised, I am with you always. He is with us when we pray. And at Mass and the Divine Liturgy, he gives himself to us in Holy Communion.",
     "What is Jesus doing for us in heaven? Nothing at all, getting a place ready for us, or forgetting about us?",
-    "Now you're the teacher! What is the Ascension? Which sentence goes on the board? Jesus went up into heaven. Jesus took a long trip in a boat. Or, Jesus was born in Bethlehem?",
+    "Now you're the teacher! What is the Ascension? Which sentence goes on the board? Jesus went up into heaven. Jesus took a long trip in a boat. Or Jesus was born in Bethlehem?",
     "Your class learned it! You're a great teacher.",
     "Let's remember! Five quick questions.",
-    "Great remembering! The next time you look up at the clouds, remember that Jesus is in heaven, and he is with you, too. See you next time."
+    "Great remembering! The next time you look up at the clouds, remember that Jesus is in heaven, and he is with you right now. See you next time."
    ],
    "sources": [
     {
@@ -7238,7 +7238,7 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P1U.HTM"
     }
    ],
-   "date": "2026-12-24",
+   "date": "2026-12-29",
    "refs": [
     [
      0,
@@ -7301,8 +7301,8 @@
   {
    "id": "jesus-is-risen",
    "title": "Jesus Is Risen!",
-   "lesson3d": "media/studio/2026/12/click-along-ab45d5.json",
-   "poster": "media/studio/2026/12/poster-01e49b.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-046db6.json",
+   "poster": "media/studio/2026/12/poster-6b5a75.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -7368,15 +7368,15 @@
     "“The mystery of Christ's resurrection is a real event” (Catechism 639)",
     "Real means it truly happened. That night, the apostles were behind locked doors. And Jesus came and stood with them! They thought he was a ghost. So he asked for something to eat. They gave him a piece of fish, and he ate it! A ghost can't do that.",
     "How did Jesus show he was not a ghost? He hid, he ate some fish, or he fell asleep?",
-    "He ate some fish! And Jesus rose for you and me, too! The Catechism says",
+    "He ate some fish! And Jesus rose for you and me! The Catechism says",
     "“by his Resurrection, he opens for us the way to a new life.” (Catechism 654)",
-    "This is how Eastern icons show it. Jesus breaks down the doors of death! He takes Adam and Eve by the hand, and pulls them up out of their graves. One day he will raise us up, too, body and soul. So when someone we love dies, we are sad, but we have hope. We can be together again.",
+    "This is how Eastern icons show it. Jesus breaks down the doors of death! He takes Adam and Eve by the hand, and pulls them up out of their graves. One day he will raise us up, body and soul. So when someone we love dies, we are sad, but we have hope. We can be together again.",
     "What will Jesus do for us one day? Raise us up, forget about us, or turn us into angels?",
     "Raise us up! So when do we celebrate? An Eastern Catholic catechism says",
     "“On Sunday ... the Church celebrates the Resurrection of Christ” (Christ – Our Pascha 233)",
     "That is why we go to church on Sunday. And once a year comes the biggest feast of all, Easter! Many Eastern Christians call it Pascha. In the dark of night, they walk around the church with candles. The priest knocks on the doors with his cross, and the doors open wide! And they tell each other, Christ is risen! Indeed, he is risen!",
     "When do we celebrate that Jesus is risen? Only one time, when it snows, or every Sunday?",
-    "Every Sunday! Now you're the teacher! Which sentence goes on the board? Jesus was only asleep. Jesus rose from the dead. Or, Jesus' friends had a dream?",
+    "Every Sunday! Now you're the teacher! Which sentence goes on the board? Jesus was only asleep. Jesus rose from the dead. Or, his friends had a dream?",
     "Your class learned it! Jesus is alive!",
     "Let's remember! Five quick questions.",
     "Great remembering! And when somebody tells you, Christ is risen, you can answer, indeed, he is risen! See you next time."
@@ -7391,7 +7391,7 @@
      "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
     }
    ],
-   "date": "2026-12-24",
+   "date": "2026-12-29",
    "refs": [
     [
      0,
@@ -7450,8 +7450,8 @@
   {
    "id": "who-is-the-holy-spirit",
    "title": "Who Is the Holy Spirit?",
-   "lesson3d": "media/studio/2026/12/click-along-7153cc.json",
-   "poster": "media/studio/2026/12/poster-ee1295.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-e8e6f6.json",
+   "poster": "media/studio/2026/12/poster-27ca3c.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -7556,7 +7556,7 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P24.HTM"
     }
    ],
-   "date": "2026-12-27",
+   "date": "2026-12-29",
    "refs": [
     [
      0,
@@ -7626,8 +7626,8 @@
   {
    "id": "what-is-the-church",
    "title": "What Is the Church?",
-   "lesson3d": "media/studio/2026/12/click-along-1b47c3.json",
-   "poster": "media/studio/2026/12/poster-8432f1.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-07a835.json",
+   "poster": "media/studio/2026/12/poster-9e38cf.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -7689,7 +7689,7 @@
     "“The Church is the People that God gathers in the whole world.” (Catechism 752)",
     "People! The Church is God's family. We become part of it when we are baptized. Children and grandparents, priests and sisters, from every country, follow Jesus together. We are the Church!",
     "How do we become part of the Church? By winning a race, by being baptized, or by buying a ticket?",
-    "By being baptized! And who started the Church? Jesus did! He chose twelve apostles, and he gave one of them, Peter, something special. The Catechism says",
+    "By being baptized! And who started the Church? Jesus did! He chose twelve apostles, and he gave Peter something special. The Catechism says",
     "“He gave him the keys of his Church” (Catechism 881)",
     "They are the keys of the kingdom of heaven. Jesus chose Peter to lead the Church. Today, the Pope in Rome follows Peter, and the bishops, East and West, follow the apostles. The Pope is not God, and Jesus is always the head of the Church. The Pope serves God's family.",
     "What did Jesus give to Peter? A new boat, a gold crown, or the keys of the kingdom of heaven?",
@@ -7699,9 +7699,9 @@
     "What do Catholics in the East and the West share? The same faith, the same shoes, or the same birthday?",
     "The same faith! Is the work of the Church only for priests? The Catechism says",
     "“All members of the Church share in this mission” (Catechism 863)",
-    "A mission is a big job, and you can help! We are the Church at home, when we pray, and at school, when we are kind. When we share our food, help someone, or tell a friend about Jesus, we are the Church! The saints in heaven are in this family, too, and they pray for us.",
+    "A mission is a big job, and you can help! We are the Church at home, when we pray, and at school, when we are kind. When we share our food, help someone, or tell a friend about Jesus, we are the Church! The saints in heaven are in this family too, and they pray for us.",
     "What can you do in God's family? Keep Jesus a secret, help others, or do nothing at all?",
-    "Now you're the teacher! What is the Church? Which sentence goes on the board? The Church is a big ship. The Church is only for grown-ups. Or, the Church is God's family.",
+    "Now you're the teacher! What is the Church? Which sentence goes on the board? The Church is a big ship. The Church is only for grown-ups. Or the Church is God's family.",
     "Your class learned it! You're a great teacher.",
     "Let's remember! Five quick questions.",
     "Great remembering! When you go to church, look at all the people. They are your family in Jesus. See you next time."
@@ -7736,7 +7736,7 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P2B.HTM"
     }
    ],
-   "date": "2026-12-24",
+   "date": "2026-12-29",
    "refs": [
     [
      0,
@@ -7813,8 +7813,8 @@
   {
    "id": "the-two-great-commandments",
    "title": "The Two Great Commandments",
-   "lesson3d": "media/studio/2026/12/click-along-8a5939.json",
-   "poster": "media/studio/2026/12/poster-564492.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-00239b.json",
+   "poster": "media/studio/2026/12/poster-27251b.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -7912,7 +7912,7 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P6W.HTM"
     }
    ],
-   "date": "2026-12-26",
+   "date": "2026-12-29",
    "refs": [
     [
      0
@@ -7974,8 +7974,8 @@
   {
    "id": "the-ten-commandments-loving-god",
    "title": "The Ten Commandments: Loving God",
-   "lesson3d": "media/studio/2026/12/click-along-92acce.json",
-   "poster": "media/studio/2026/12/poster-1f5328.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-b57639.json",
+   "poster": "media/studio/2026/12/poster-344f61.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -8076,7 +8076,7 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P7O.HTM"
     }
    ],
-   "date": "2026-12-22",
+   "date": "2026-12-29",
    "refs": [
     [
      0
@@ -8136,8 +8136,8 @@
   {
    "id": "the-ten-commandments-loving-others",
    "title": "The Ten Commandments: Loving Others",
-   "lesson3d": "media/studio/2026/12/click-along-438f14.json",
-   "poster": "media/studio/2026/12/poster-534df5.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-90ca0a.json",
+   "poster": "media/studio/2026/12/poster-46d48c.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -8242,7 +8242,7 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P8U.HTM"
     }
    ],
-   "date": "2026-12-24",
+   "date": "2026-12-29",
    "refs": [
     [
      0,
@@ -8303,8 +8303,8 @@
   {
    "id": "why-we-go-to-mass-on-sunday",
    "title": "Why We Go to Mass on Sunday",
-   "lesson3d": "media/studio/2026/12/click-along-a02f50.json",
-   "poster": "media/studio/2026/12/poster-b5d063.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-397e6f.json",
+   "poster": "media/studio/2026/12/poster-b40363.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -8397,7 +8397,7 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P41.HTM"
     }
    ],
-   "date": "2026-12-26",
+   "date": "2026-12-29",
    "refs": [
     [
      0,
@@ -8454,8 +8454,8 @@
   {
    "id": "what-are-the-beatitudes",
    "title": "What Are the Beatitudes?",
-   "lesson3d": "media/studio/2026/12/click-along-2f343a.json",
-   "poster": "media/studio/2026/12/poster-a1a040.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-feb4f8.json",
+   "poster": "media/studio/2026/12/poster-4bb6f0.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -8552,7 +8552,7 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P8F.HTM"
     }
    ],
-   "date": "2026-12-22",
+   "date": "2026-12-29",
    "refs": [
     [
      0,
@@ -8612,8 +8612,8 @@
   {
    "id": "why-are-there-sinners-in-the-church",
    "title": "Why Are There Sinners in the Church?",
-   "lesson3d": "media/studio/2026/12/click-along-3e381c.json",
-   "poster": "media/studio/2026/12/poster-7e3aef.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-e253b0.json",
+   "poster": "media/studio/2026/12/poster-6ea16f.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -8628,7 +8628,7 @@
     },
     {
      "type": "choice",
-     "q": "Why is the Church holy? Because Jesus is holy, nobody ever sins, or it has a big door?",
+     "q": "Why is the Church holy? Because Jesus is holy? Because nobody ever sins? Or because it has a big door?",
      "choices": [
       "Jesus is holy",
       "Nobody ever sins",
@@ -8677,8 +8677,8 @@
     "Why did Jesus eat with sinners? For their money, by mistake, or to help them?",
     "To help them! But if we all sin, how can the Church be holy? The Catechism says",
     "“The Church is therefore holy, though having sinners in her midst” (Catechism 827)",
-    "We are sinners, but the Church is holy, because Jesus is holy, and he never sins! Like a good mother, the Church holds us close and helps us to love. Priests need forgiveness, too, but Jesus still works through them.",
-    "Why is the Church holy? Because Jesus is holy, nobody ever sins, or it has a big door?",
+    "We are sinners, but the Church is holy, because Jesus is holy, and he never sins! Like a good mother, the Church holds us close and helps us to love. Priests need forgiveness too, but Jesus still works through them.",
+    "Why is the Church holy? Because Jesus is holy? Because nobody ever sins? Or because it has a big door?",
     "Jesus is holy! Even Peter, the leader of the apostles, sinned. One night, some men took Jesus away, and Peter was afraid. Three times he said, I don't know Jesus! The Catechism says",
     "“Jesus' look of infinite mercy drew tears of repentance from Peter” (Catechism 1429)",
     "Jesus looked at Peter with so much love, and Peter was sorry. After Jesus rose, he made breakfast by the lake. Three times he asked, do you love me? Yes, Lord, said Peter! Jesus forgave him, and trusted him to take care of the Church.",
@@ -8687,7 +8687,7 @@
     "“The greatest miracle that takes place in the Holy Church is the transfiguration of a sinner into a saint.” (Christ – Our Pascha 289)",
     "God can change a sinner into a saint! When we are sorry, we tell our sins to the priest in Confession, and Jesus forgives us. Byzantine Catholics often stand before the icon of Jesus. Roman Catholics often kneel. Then we try to make things right. And if someone hurts you, always tell a grown-up you trust.",
     "What happens in Confession? We win a prize, take a test, or Jesus forgives us?",
-    "Now you're the teacher! Why are there sinners in the Church? Which sentence goes on the board? The Church is for perfect people. Jesus came to help sinners. Or, God does not see us.",
+    "Now you're the teacher! Why are there sinners in the Church? Which sentence goes on the board? The Church is for perfect people. Jesus came to help sinners. Or God does not see us.",
     "Your class learned it! You're a great teacher.",
     "Let's remember! Five quick questions.",
     "Great remembering! When you do wrong, tell Jesus you are sorry. He loves you! See you next time."
@@ -8714,7 +8714,7 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P4E.HTM"
     }
    ],
-   "date": "2026-12-24",
+   "date": "2026-12-29",
    "refs": [
     [
      0,
@@ -8780,12 +8780,12 @@
   {
    "id": "who-is-mary",
    "title": "Who Is the Virgin Mary?",
-   "lesson3d": "media/studio/2026/12/click-along-7ea2ba.json",
-   "poster": "media/studio/2026/12/poster-70fb25.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-0e2d80.json",
+   "poster": "media/studio/2026/12/poster-2b00bb.jpg",
    "quiz": [
     {
      "type": "choice",
-     "q": "What did the Virgin Mary say to God? No, yes, or maybe later?",
+     "q": "What did the Virgin Mary say to God? No? Yes? Or maybe later?",
      "choices": [
       "No",
       "Yes",
@@ -8842,20 +8842,20 @@
     "Who is the Virgin Mary? She is the mother of Jesus! Long ago, she lived in a little town called Nazareth. One day, God sent the angel Gabriel to her. The Catechism says",
     "“God chose the Virgin Mary to be the mother of his Son.” (Catechism 508)",
     "Gabriel told her, You will have a baby boy, and you will name him Jesus. He is the Son of God! The Virgin Mary loved God, and she trusted him. She said yes to God! And by the power of the Holy Spirit, baby Jesus began to grow inside her.",
-    "What did the Virgin Mary say to God? No, yes, or maybe later?",
+    "What did the Virgin Mary say to God? No? Yes? Or maybe later?",
     "She said yes to God! Then Jesus was born in Bethlehem. And who is Jesus? He is God! So the Catechism says",
     "“Mary is truly Mother of God” (Catechism 509)",
-    "God was always there! The Virgin Mary did not make him. But God the Son became a real baby, and she is his real mother. So we call her the Mother of God. Eastern Catholics also call her Theotokos. That is Greek for, the one who gave birth to God.",
+    "God was always there! The Virgin Mary did not make him. But God the Son became a real baby, and she is his real mother. So we call her the Mother of God. Eastern Catholics also call her Theotokos. In Greek, that means the one who gave birth to God.",
     "Why do we call the Virgin Mary the Mother of God? Because Jesus is God, because she made the stars, or because she lived in a castle?",
-    "Because Jesus is God! And the Virgin Mary is our mother, too! The Catechism says",
+    "Because Jesus is God! And the Virgin Mary is our mother! The Catechism says",
     "“Mary is Mother of God and our mother” (Catechism 2677)",
-    "When Jesus was on the cross, the Virgin Mary stood close to him. She was very sad, but she did not leave him. Jesus gave her to his friend John, to be his mother. And he gave her to all of us, too! After Jesus went up to heaven, she prayed with his friends, and the Holy Spirit came.",
+    "When Jesus was on the cross, the Virgin Mary stood close to him. She was very sad, but she did not leave him. Jesus gave her to his friend John, to be his mother. And he gave her to all of us! After Jesus went up to heaven, she prayed with his friends, and the Holy Spirit came.",
     "Who is the Virgin Mary for us? Only a statue, a stranger, or our mother?",
     "Our mother! And at the end of her life on earth, God took the Virgin Mary to heaven. An Eastern Catholic catechism says",
     "“In the Dormition, the Mother of God was bodily taken up to heaven.” (Christ – Our Pascha 576)",
-    "God took her to heaven, body and soul! Eastern Catholics call this feast the Dormition. That means falling asleep. Roman Catholics call it the Assumption. Now the Virgin Mary is with Jesus, and she prays for us. We worship only God. But we love the Virgin Mary, and we honor her with icons and with statues. And we ask her, Mother of Jesus, please pray for us!",
+    "God took her to heaven, body and soul! Eastern Catholics call this feast the Dormition. That means falling asleep. Roman Catholics call it the Assumption. Now, the Virgin Mary is with Jesus, and she prays for us. We worship only God. But we love the Virgin Mary, and we honor her with icons and with statues. And we ask her, Mother of Jesus, please pray for us!",
     "What do we ask the Virgin Mary to do? Pray for us, clean our room, or make it snow?",
-    "Now you're the teacher! Who is the Virgin Mary? Which sentence goes on the board? She is one of the angels. She is the Mother of God, and our mother. Or, she lived on the moon?",
+    "Now you're the teacher! Who is the Virgin Mary? Which sentence goes on the board? She is one of the angels. She is the Mother of God, and our mother. Or she lived on the moon.",
     "Your class learned it! You're a great teacher.",
     "Let's remember! Five quick questions.",
     "Great remembering! You can talk to the Virgin Mary every day. Holy Mary, Mother of God, pray for us! See you next time."
@@ -8878,7 +8878,7 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P2C.HTM"
     }
    ],
-   "date": "2026-12-24",
+   "date": "2026-12-29",
    "refs": [
     [
      0,
@@ -8946,12 +8946,12 @@
   {
    "id": "what-is-heaven",
    "title": "What Is Heaven?",
-   "lesson3d": "media/studio/2026/12/click-along-da8e9a.json",
-   "poster": "media/studio/2026/12/poster-acb64a.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-06aa2c.json",
+   "poster": "media/studio/2026/12/poster-518aa7.jpg",
    "quiz": [
     {
      "type": "choice",
-     "q": "What is heaven? A very big toy store, being with God, or a long nap on a cloud?",
+     "q": "What is heaven? A very big toy store? Being with God? Or a long nap on a cloud?",
      "choices": [
       "A very big toy store",
       "Being with God",
@@ -8962,7 +8962,7 @@
     },
     {
      "type": "choice",
-     "q": "What do the saints in heaven do for us? They pray for us, they clean our rooms, or they forget about us?",
+     "q": "What do the saints in heaven do for us? They pray for us? They clean our rooms? Or they forget about us?",
      "choices": [
       "They pray for us",
       "They clean our rooms",
@@ -8973,7 +8973,7 @@
     },
     {
      "type": "choice",
-     "q": "Who opened heaven for us? A king with a big key, a clever explorer, or Jesus?",
+     "q": "Who opened heaven for us? A king with a big key? A clever explorer? Or Jesus?",
      "choices": [
       "A king with a big key",
       "A clever explorer",
@@ -8984,7 +8984,7 @@
     },
     {
      "type": "choice",
-     "q": "What will Jesus do when he comes again? Take a long trip, make everything new, or play hide and seek?",
+     "q": "What will Jesus do when he comes again? Take a long trip? Make everything new? Or play hide and seek?",
      "choices": [
       "Take a long trip",
       "Make everything new",
@@ -9008,19 +9008,19 @@
     "What do you think heaven is like? Is it only clouds and harps? Oh, it is much better than that! The Catechism says",
     "“To live in heaven is to be with Christ.” (Catechism 1025)",
     "Heaven is being with God, the Father, the Son, and the Holy Spirit. It is full of love and joy! Nobody is sick there, and nobody is lonely. It is better than anyone can imagine!",
-    "What is heaven? A very big toy store, being with God, or a long nap on a cloud?",
+    "What is heaven? A very big toy store? Being with God? Or a long nap on a cloud?",
     "Being with God! And who is in heaven with Jesus? All the saints, the angels, and the Virgin Mary! They are still our family! The Catechism says",
     "“all of us … form one family in Christ” (Catechism 959)",
-    "The saints in heaven and all of us here are one family. We call this the communion of saints. When we pray in church, the saints pray with us! And you can ask them to pray for you. Saint Nicholas, pray for us! Saint Lucy, pray for us!",
-    "What do the saints in heaven do for us? They pray for us, they clean our rooms, or they forget about us?",
+    "The saints in heaven and all of us here are one family. We call this the communion of saints. When we pray in church, the saints pray with us! And, you can ask them to pray for you! Saint Nicholas, pray for us! Saint Lucy, pray for us!",
+    "What do the saints in heaven do for us? They pray for us? They clean our rooms? Or they forget about us?",
     "They pray for us! Now, can we buy a ticket to heaven? No! Heaven is a gift from God. The Catechism says",
     "“By his death and Resurrection, Jesus Christ has opened heaven to us.” (Catechism 1026)",
     "Jesus opened heaven for us, and he is getting a place ready! We say yes to his gift when we follow him, and love God and one another. When someone we love dies, we feel sad. So we pray for them. God loves them even more than we do, and we hope to be together with him in heaven.",
-    "Who opened heaven for us? A king with a big key, a clever explorer, or Jesus?",
+    "Who opened heaven for us? A king with a big key? A clever explorer? Or Jesus?",
     "Jesus did! And there is more good news. One day, Jesus will come again! An Eastern Catholic catechism says",
     "“In his glorious second coming, Christ will transfigure the whole world” (Christ – Our Pascha 252)",
     "That means he will make the whole world new, and shining with his glory! God will raise up the people who have died. Then there will be a new heaven and a new earth, together! All who love God will live there with him forever, body and soul. There will be no more tears, and no more pain.",
-    "What will Jesus do when he comes again? Take a long trip, make everything new, or play hide and seek?",
+    "What will Jesus do when he comes again? Take a long trip? Make everything new? Or play hide and seek?",
     "Now you're the teacher! What is heaven? Which sentence goes on the board? Heaven means being with God. Heaven is only a big cloud. Or, heaven is a prize for winning a race?",
     "Your class learned it! You're a great teacher.",
     "Let's remember! Five quick questions.",
@@ -9048,7 +9048,7 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P2R.HTM"
     }
    ],
-   "date": "2026-12-26",
+   "date": "2026-12-29",
    "refs": [
     [
      0,
@@ -9122,8 +9122,8 @@
   {
    "id": "what-are-the-works-of-mercy",
    "title": "What Are the Works of Mercy?",
-   "lesson3d": "media/studio/2026/12/click-along-f47329.json",
-   "poster": "media/studio/2026/12/poster-065e89.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-8f4331.json",
+   "poster": "media/studio/2026/12/poster-8e73b6.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -9216,7 +9216,7 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P1W.HTM"
     }
    ],
-   "date": "2026-12-26",
+   "date": "2026-12-29",
    "refs": [
     [
      0,
@@ -9270,8 +9270,8 @@
   {
    "id": "what-are-virtues",
    "title": "What Are Virtues?",
-   "lesson3d": "media/studio/2026/12/click-along-8bb504.json",
-   "poster": "media/studio/2026/12/poster-ef9080.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-05caa9.json",
+   "poster": "media/studio/2026/12/poster-a57cbf.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -9368,7 +9368,7 @@
      "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
     }
    ],
-   "date": "2026-12-22",
+   "date": "2026-12-29",
    "refs": [
     [
      0,
@@ -9425,8 +9425,8 @@
   {
    "id": "sin-sorrow-and-forgiveness",
    "title": "Sin, Sorrow and Forgiveness",
-   "lesson3d": "media/studio/2026/12/click-along-4842be.json",
-   "poster": "media/studio/2026/12/poster-530908.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-8dbb56.json",
+   "poster": "media/studio/2026/12/poster-538734.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -9523,7 +9523,7 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P2D.HTM"
     }
    ],
-   "date": "2026-12-22",
+   "date": "2026-12-29",
    "refs": [
     [
      0
@@ -9580,8 +9580,8 @@
   {
    "id": "what-is-prayer",
    "title": "What Is Prayer?",
-   "lesson3d": "media/studio/2026/12/click-along-08ad2d.json",
-   "poster": "media/studio/2026/12/poster-0061fc.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-715aa3.json",
+   "poster": "media/studio/2026/12/poster-485e7b.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -9686,7 +9686,7 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P9R.HTM"
     }
    ],
-   "date": "2026-12-22",
+   "date": "2026-12-29",
    "refs": [
     [
      0
@@ -9912,8 +9912,8 @@
   {
    "id": "how-we-make-the-sign-of-the-cross",
    "title": "The Sign of the Cross",
-   "lesson3d": "media/studio/2026/12/click-along-744570.json",
-   "poster": "media/studio/2026/12/poster-c2ecfc.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-31bd4b.json",
+   "poster": "media/studio/2026/12/poster-062c7b.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -10012,7 +10012,7 @@
      "url": "https://www.newadvent.org/fathers/310113.htm"
     }
    ],
-   "date": "2026-12-22",
+   "date": "2026-12-29",
    "refs": [
     [
      0,
@@ -10076,8 +10076,8 @@
   {
    "id": "what-is-baptism-3d",
    "title": "What Is Baptism?",
-   "lesson3d": "media/studio/2026/12/click-along-f59d17.json",
-   "poster": "media/studio/2026/12/poster-8500ee.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-cb2a84.json",
+   "poster": "media/studio/2026/12/poster-79a9a3.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -10182,7 +10182,7 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P3K.HTM"
     }
    ],
-   "date": "2026-12-22",
+   "date": "2026-12-29",
    "refs": [
     [
      0,
@@ -10251,8 +10251,8 @@
   {
    "id": "what-is-confirmation-3d",
    "title": "Confirmation and Chrismation",
-   "lesson3d": "media/studio/2026/12/click-along-1d193e.json",
-   "poster": "media/studio/2026/12/poster-3de006.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-c88e92.json",
+   "poster": "media/studio/2026/12/poster-1978fc.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -10349,7 +10349,7 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P3V.HTM"
     }
    ],
-   "date": "2026-12-24",
+   "date": "2026-12-29",
    "refs": [
     [
      0,
@@ -10409,8 +10409,8 @@
   {
    "id": "what-is-the-eucharist-3d",
    "title": "What Is the Eucharist?",
-   "lesson3d": "media/studio/2026/12/click-along-99c2d0.json",
-   "poster": "media/studio/2026/12/poster-244967.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-7e0e94.json",
+   "poster": "media/studio/2026/12/poster-6bb9bb.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -10511,7 +10511,7 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P42.HTM"
     }
    ],
-   "date": "2026-12-23",
+   "date": "2026-12-29",
    "refs": [
     [
      0,
@@ -10577,8 +10577,8 @@
   {
    "id": "the-our-father",
    "title": "The Our Father",
-   "lesson3d": "media/studio/2026/12/click-along-5bb2be.json",
-   "poster": "media/studio/2026/12/poster-a0dc06.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-b8c68d.json",
+   "poster": "media/studio/2026/12/poster-fb597c.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -10691,7 +10691,7 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P9Z.HTM"
     }
    ],
-   "date": "2026-12-23",
+   "date": "2026-12-29",
    "refs": [
     [
      0
@@ -10768,8 +10768,8 @@
   {
    "id": "the-hail-mary",
    "title": "The Hail Mary",
-   "lesson3d": "media/studio/2026/12/click-along-357f32.json",
-   "poster": "media/studio/2026/12/poster-9ee8d4.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-b636c5.json",
+   "poster": "media/studio/2026/12/poster-8662d7.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -10870,7 +10870,7 @@
      "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
     }
    ],
-   "date": "2026-12-24",
+   "date": "2026-12-29",
    "refs": [
     [
      0
@@ -10950,8 +10950,8 @@
   {
    "id": "the-glory-be",
    "title": "The Glory Be",
-   "lesson3d": "media/studio/2026/12/click-along-cc23b5.json",
-   "poster": "media/studio/2026/12/poster-8bec57.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-75bc94.json",
+   "poster": "media/studio/2026/12/poster-32f341.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -11060,7 +11060,7 @@
      "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
     }
    ],
-   "date": "2026-12-23",
+   "date": "2026-12-29",
    "refs": [
     [
      0
@@ -11322,8 +11322,8 @@
   {
    "id": "what-is-anointing-of-the-sick-3d",
    "title": "What Is the Anointing of the Sick?",
-   "lesson3d": "media/studio/2026/12/click-along-596de4.json",
-   "poster": "media/studio/2026/12/poster-c49b38.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-8d1e51.json",
+   "poster": "media/studio/2026/12/poster-307d7d.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -11428,7 +11428,7 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P4N.HTM"
     }
    ],
-   "date": "2026-12-26",
+   "date": "2026-12-29",
    "refs": [
     [
      0
@@ -11488,8 +11488,8 @@
   {
    "id": "what-is-marriage-3d",
    "title": "What Is Marriage?",
-   "lesson3d": "media/studio/2026/12/click-along-80359a.json",
-   "poster": "media/studio/2026/12/poster-c51bec.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-cd3865.json",
+   "poster": "media/studio/2026/12/poster-53daa0.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -11598,7 +11598,7 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P55.HTM"
     }
    ],
-   "date": "2026-12-24",
+   "date": "2026-12-29",
    "refs": [
     [
      0,
@@ -11673,8 +11673,8 @@
   {
    "id": "the-jesus-prayer",
    "title": "The Jesus Prayer",
-   "lesson3d": "media/studio/2026/12/click-along-fd9fee.json",
-   "poster": "media/studio/2026/12/poster-c09921.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-44b008.json",
+   "poster": "media/studio/2026/12/poster-ab4259.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -11777,7 +11777,7 @@
      "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
     }
    ],
-   "date": "2026-12-24",
+   "date": "2026-12-29",
    "refs": [
     [
      0,
@@ -11871,8 +11871,8 @@
   {
    "id": "the-rosary",
    "title": "The Rosary",
-   "lesson3d": "media/studio/2026/12/click-along-657f8b.json",
-   "poster": "media/studio/2026/12/poster-a60598.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-5de333.json",
+   "poster": "media/studio/2026/12/poster-195723.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -11977,7 +11977,7 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P9L.HTM"
     }
    ],
-   "date": "2026-12-27",
+   "date": "2026-12-29",
    "refs": [
     [
      0,
@@ -12061,8 +12061,8 @@
   {
    "id": "morning-and-night-prayers",
    "title": "Morning and Night Prayers",
-   "lesson3d": "media/studio/2026/12/click-along-090289.json",
-   "poster": "media/studio/2026/12/poster-2bdf49.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-18b4c5.json",
+   "poster": "media/studio/2026/12/poster-db2f30.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -12169,7 +12169,7 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P39.HTM"
     }
    ],
-   "date": "2026-12-23",
+   "date": "2026-12-29",
    "refs": [
     [
      0,
@@ -12269,8 +12269,8 @@
   {
    "id": "what-is-holy-orders-3d",
    "title": "Bishops, Priests and Deacons",
-   "lesson3d": "media/studio/2026/12/click-along-ba9732.json",
-   "poster": "media/studio/2026/12/poster-d40f71.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-6f4ca3.json",
+   "poster": "media/studio/2026/12/poster-0fa6c3.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -12375,7 +12375,7 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P4X.HTM"
     }
    ],
-   "date": "2026-12-23",
+   "date": "2026-12-29",
    "refs": [
     [
      0,
@@ -12438,8 +12438,8 @@
   {
    "id": "what-happens-at-mass-3d",
    "title": "What Happens at Mass and the Divine Liturgy?",
-   "lesson3d": "media/studio/2026/12/click-along-59e41a.json",
-   "poster": "media/studio/2026/12/poster-5d3f1e.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-59d9d2.json",
+   "poster": "media/studio/2026/12/poster-773d52.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -12497,7 +12497,7 @@
     }
    ],
    "transcript": [
-    "Ding dong! Do you hear the church bells? It's Sunday, and people are coming to church. Roman Catholics call it the Mass. Byzantine Catholics call it the Divine Liturgy. So what happens first? The Catechism says",
+    "Do you hear the church bells? It's Sunday, and people are coming to church. Roman Catholics call it the Mass. Byzantine Catholics call it the Divine Liturgy. So what happens first? The Catechism says",
     "“All gather together.” (Catechism 1348)",
     "We come together as one big family! We make the sign of the cross, and we sing. The priest leads our prayers. But somebody else is there too. It's Jesus! We can't see him, but he is the one who leads us all to God.",
     "Who is with us at church, even when we can't see him? A giant, a dragon, or Jesus?",
@@ -12536,7 +12536,7 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P3Y.HTM"
     }
    ],
-   "date": "2026-12-27",
+   "date": "2026-12-29",
    "refs": [
     [
      0
@@ -12596,8 +12596,8 @@
   {
    "id": "inside-a-church-3d",
    "title": "Inside a Church",
-   "lesson3d": "media/studio/2026/12/click-along-ace1ad.json",
-   "poster": "media/studio/2026/12/poster-a566d7.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-faeb64.json",
+   "poster": "media/studio/2026/12/poster-f25468.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -12694,7 +12694,7 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P7F.HTM"
     }
    ],
-   "date": "2026-12-23",
+   "date": "2026-12-29",
    "refs": [
     [
      0
@@ -12751,8 +12751,8 @@
   {
    "id": "saint-thomas-the-apostle",
    "title": "Saint Thomas, Who Believed",
-   "lesson3d": "media/studio/2026/12/click-along-c02663.json",
-   "poster": "media/studio/2026/12/poster-93a935.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-1902a7.json",
+   "poster": "media/studio/2026/12/poster-2cf46e.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -12849,7 +12849,7 @@
      "url": "https://www.franciscanmedia.org/saint-of-the-day/saint-thomas/"
     }
    ],
-   "date": "2026-12-24",
+   "date": "2026-12-29",
    "refs": [
     [
      0
@@ -12894,8 +12894,8 @@
   {
    "id": "the-stations-of-the-cross-3d",
    "title": "The Stations of the Cross",
-   "lesson3d": "media/studio/2026/12/click-along-5457b1.json",
-   "poster": "media/studio/2026/12/poster-f60150.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-610816.json",
+   "poster": "media/studio/2026/12/poster-cb6991.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -13005,7 +13005,7 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P1O.HTM"
     }
    ],
-   "date": "2026-12-24",
+   "date": "2026-12-29",
    "refs": [
     [
      0,
@@ -13086,8 +13086,8 @@
   {
    "id": "history-pentecost-3d",
    "title": "Pentecost: the Church Is Born",
-   "lesson3d": "media/studio/2026/12/click-along-fbb040.json",
-   "poster": "media/studio/2026/12/poster-2cc848.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-05d7d7.json",
+   "poster": "media/studio/2026/12/poster-cea0db.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -13196,7 +13196,7 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P29.HTM"
     }
    ],
-   "date": "2026-12-27",
+   "date": "2026-12-29",
    "refs": [
     [
      0
@@ -13255,8 +13255,8 @@
   {
    "id": "history-peter-and-paul-3d",
    "title": "Saints Peter and Paul in Rome",
-   "lesson3d": "media/studio/2026/12/click-along-66740d.json",
-   "poster": "media/studio/2026/12/poster-4db768.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-ad8f8c.json",
+   "poster": "media/studio/2026/12/poster-89aeb6.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -13370,7 +13370,7 @@
      "url": "https://www.newadvent.org/cathen/11567b.htm"
     }
    ],
-   "date": "2026-12-27",
+   "date": "2026-12-29",
    "refs": [
     [
      1
@@ -13435,8 +13435,8 @@
   {
    "id": "what-is-lent-3d",
    "title": "What Is Lent?",
-   "lesson3d": "media/studio/2026/12/click-along-2dafd0.json",
-   "poster": "media/studio/2026/12/poster-a4bd6a.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-1a84f3.json",
+   "poster": "media/studio/2026/12/poster-94360f.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -13545,7 +13545,7 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P4B.HTM"
     }
    ],
-   "date": "2026-12-27",
+   "date": "2026-12-29",
    "refs": [
     [],
     [
@@ -13600,8 +13600,8 @@
   {
    "id": "what-is-holy-week-3d",
    "title": "What Is Holy Week?",
-   "lesson3d": "media/studio/2026/12/click-along-bfb893.json",
-   "poster": "media/studio/2026/12/poster-4af49c.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-743b84.json",
+   "poster": "media/studio/2026/12/poster-ab8861.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -13673,7 +13673,7 @@
     "Why do we call it Good Friday? Jesus went on a trip, Jesus saved us, or there is no school?",
     "Jesus saved us! After that comes Holy Saturday. The Catechism shares some very old words about it.",
     "“Today a great silence reigns on earth” (Catechism 635)",
-    "Shhh! The stone is shut, and the whole Church is quiet. We wait with Jesus' friends. But when night comes, look! The priest lights a new fire, and a tall Easter candle. The light goes from one candle to the next. Something wonderful is coming!",
+    "Now everything is quiet. The stone is shut, and the whole Church waits. We wait with Jesus' friends. But when night comes, look! The priest lights a new fire, and a tall Easter candle. The light goes from one candle to the next. Something wonderful is coming!",
     "What do we do on Holy Saturday? We wait quietly, we play loud drums, or we forget about Jesus?",
     "We wait quietly! Now you're the teacher. Your class wants to know what Holy Week is. Which sentence goes on the board? A week with no church, a walk with Jesus to Easter, or a trip to the beach?",
     "Your class learned it! You're a great teacher.",
@@ -13710,7 +13710,7 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P1R.HTM"
     }
    ],
-   "date": "2026-12-27",
+   "date": "2026-12-29",
    "refs": [
     [],
     [
@@ -13769,8 +13769,8 @@
   {
    "id": "what-is-easter-3d",
    "title": "What Is Easter (Pascha)?",
-   "lesson3d": "media/studio/2026/12/click-along-14f6af.json",
-   "poster": "media/studio/2026/12/poster-7c9501.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-50f8c5.json",
+   "poster": "media/studio/2026/12/poster-0897e0.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -13842,7 +13842,7 @@
     "When someone says, Christ is risen, what do we answer? Good night, no, thank you, or indeed he is risen?",
     "Indeed he is risen! And one day is not enough for a feast this big. The Church keeps Easter for fifty days! The bishops say those days are celebrated",
     "“in joy and exultation as one feast day” (Universal Norms on the Liturgical Year 22)",
-    "Look at all the baskets! Many families bring their Easter food to church, and the priest blesses it. There is sweet bread, and butter, and bright red eggs. An egg looks quiet, like a tomb. But then, crack! Out comes new life! It reminds us that Jesus is alive.",
+    "Look at all the baskets! Many families bring their Easter food to church, and the priest blesses it. There is sweet bread, and butter, and bright red eggs. An egg looks quiet, like a tomb. But then it cracks open, and out comes new life! It reminds us that Jesus is alive.",
     "What does an Easter egg remind us of? A cold winter, a round ball, or new life in Jesus?",
     "New life in Jesus! Now you're the teacher. Your class wants to know what Easter is. Which sentence goes on the board? Jesus is risen from the dead, it is a day to sleep, or it is a contest?",
     "Your class learned it! You're a great teacher.",
@@ -13871,7 +13871,7 @@
      "url": "https://www.usccb.org/prayer-worship/liturgical-year/easter"
     }
    ],
-   "date": "2026-12-27",
+   "date": "2026-12-29",
    "refs": [
     [],
     [
@@ -13934,8 +13934,8 @@
   {
    "id": "is-halloween-pagan-3d",
    "title": "Is Halloween Pagan?",
-   "lesson3d": "media/studio/2026/12/click-along-fed5f3.json",
-   "poster": "media/studio/2026/12/poster-a0bb01.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-fb2e42.json",
+   "poster": "media/studio/2026/12/poster-cd501f.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -14032,7 +14032,7 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P2B.HTM"
     }
    ],
-   "date": "2026-12-26",
+   "date": "2026-12-29",
    "refs": [
     [],
     [
@@ -14084,8 +14084,8 @@
   {
    "id": "is-easter-pagan-3d",
    "title": "Is Easter Pagan?",
-   "lesson3d": "media/studio/2026/12/click-along-a7b68e.json",
-   "poster": "media/studio/2026/12/poster-1afc1b.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-128236.json",
+   "poster": "media/studio/2026/12/poster-369c63.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -14186,7 +14186,7 @@
      "url": "https://bible.usccb.org/bible/1corinthians/15"
     }
    ],
-   "date": "2026-12-26",
+   "date": "2026-12-29",
    "refs": [
     [
      0,
@@ -14548,8 +14548,8 @@
   {
    "id": "saint-andrew-the-apostle",
    "title": "Saint Andrew, the First-Called",
-   "lesson3d": "media/studio/2026/12/click-along-e8ffbc.json",
-   "poster": "media/studio/2026/12/poster-e321df.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-b6ebea.json",
+   "poster": "media/studio/2026/12/poster-ab63d8.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -14639,7 +14639,7 @@
      "url": "https://www.vatican.va/content/benedict-xvi/en/audiences/2006/documents/hf_ben-xvi_aud_20060614.html"
     }
    ],
-   "date": "2026-12-23",
+   "date": "2026-12-29",
    "refs": [
     [
      0
@@ -14682,8 +14682,8 @@
   {
    "id": "saint-john-the-apostle",
    "title": "Saint John, Jesus' Friend",
-   "lesson3d": "media/studio/2026/12/click-along-142f3c.json",
-   "poster": "media/studio/2026/12/poster-4f11c9.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-5a494d.json",
+   "poster": "media/studio/2026/12/poster-b6ecd3.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -14784,7 +14784,7 @@
      "url": "https://www.newadvent.org/cathen/08492a.htm"
     }
    ],
-   "date": "2026-12-23",
+   "date": "2026-12-29",
    "refs": [
     [
      0
@@ -14828,8 +14828,8 @@
   {
    "id": "saint-mary-magdalene",
    "title": "Saint Mary Magdalene, Who Told the Apostles",
-   "lesson3d": "media/studio/2026/12/click-along-51b7e2.json",
-   "poster": "media/studio/2026/12/poster-5d7863.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-857272.json",
+   "poster": "media/studio/2026/12/poster-727d30.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -14927,7 +14927,7 @@
      "url": "https://www.vaticannews.va/en/saints/07/22.html"
     }
    ],
-   "date": "2026-12-24",
+   "date": "2026-12-29",
    "refs": [
     [
      0
@@ -15114,8 +15114,8 @@
   {
    "id": "saint-martha-of-bethany",
    "title": "Saint Martha, Who Welcomed Jesus",
-   "lesson3d": "media/studio/2026/12/click-along-39e54f.json",
-   "poster": "media/studio/2026/12/poster-86b66e.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-506460.json",
+   "poster": "media/studio/2026/12/poster-36a962.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -15208,7 +15208,7 @@
      "url": "https://www.franciscanmedia.org/saint-of-the-day/saints-martha-mary-and-lazarus/"
     }
    ],
-   "date": "2026-12-23",
+   "date": "2026-12-29",
    "refs": [
     [
      0
@@ -15248,8 +15248,8 @@
   {
    "id": "what-is-ash-wednesday-3d",
    "title": "What Is Ash Wednesday?",
-   "lesson3d": "media/studio/2026/12/click-along-7ce8f0.json",
-   "poster": "media/studio/2026/12/poster-7dfed4.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-878c8b.json",
+   "poster": "media/studio/2026/12/poster-76038f.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -15353,7 +15353,7 @@
      "url": "https://mci.archpitt.org/liturgy/Great_Fast.html"
     }
    ],
-   "date": "2026-12-24",
+   "date": "2026-12-29",
    "refs": [
     [
      0,
@@ -15414,8 +15414,8 @@
   {
    "id": "what-is-the-easter-vigil-3d",
    "title": "What Is the Easter Vigil?",
-   "lesson3d": "media/studio/2026/12/click-along-68cd18.json",
-   "poster": "media/studio/2026/12/poster-d94286.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-a6703f.json",
+   "poster": "media/studio/2026/12/poster-bedd08.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -15523,7 +15523,7 @@
      "url": "https://mci.archpitt.org/liturgy/Pascha.html"
     }
    ],
-   "date": "2026-12-27",
+   "date": "2026-12-29",
    "refs": [
     [
      0,
@@ -15589,8 +15589,8 @@
   {
    "id": "clean-monday-and-great-lent-3d",
    "title": "Clean Monday and Great Lent",
-   "lesson3d": "media/studio/2026/12/click-along-19be79.json",
-   "poster": "media/studio/2026/12/poster-126d51.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-abe38c.json",
+   "poster": "media/studio/2026/12/poster-8038a3.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -15679,7 +15679,7 @@
      "url": "https://mci.archpitt.org/liturgy/Great_Fast.html"
     }
    ],
-   "date": "2026-12-24",
+   "date": "2026-12-29",
    "refs": [
     [
      0,
@@ -15899,8 +15899,8 @@
   {
    "id": "history-nicaea-3d",
    "title": "The Council of Nicaea and the Creed",
-   "lesson3d": "media/studio/2026/12/click-along-0132e1.json",
-   "poster": "media/studio/2026/12/poster-43c55f.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-52bcd9.json",
+   "poster": "media/studio/2026/12/poster-e4e124.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -15997,7 +15997,7 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P14.HTM"
     }
    ],
-   "date": "2026-12-27",
+   "date": "2026-12-29",
    "refs": [
     [
      0,
@@ -16063,8 +16063,8 @@
   {
    "id": "history-constantine-3d",
    "title": "Constantine: the Church Set Free",
-   "lesson3d": "media/studio/2026/12/click-along-8e66c2.json",
-   "poster": "media/studio/2026/12/poster-9f816c.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-3c8a42.json",
+   "poster": "media/studio/2026/12/poster-ca2c4c.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -16176,7 +16176,7 @@
      "url": "https://mci.archpitt.org/liturgy/May.html"
     }
    ],
-   "date": "2026-12-27",
+   "date": "2026-12-29",
    "refs": [
     [
      0,
@@ -16647,8 +16647,8 @@
   {
    "id": "saint-paraskevi-of-rome",
    "title": "Saint Paraskevi, Who Loved Her Enemy",
-   "lesson3d": "media/studio/2026/12/click-along-d736bb.json",
-   "poster": "media/studio/2026/12/poster-fe4c21.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-517c34.json",
+   "poster": "media/studio/2026/12/poster-073fb4.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -16739,7 +16739,7 @@
      "url": "https://www.vatican.va/archive/ENG0839/__PVE.HTM"
     }
    ],
-   "date": "2026-12-26",
+   "date": "2026-12-29",
    "refs": [
     [
      0,
@@ -16778,8 +16778,8 @@
   {
    "id": "saint-cecilia-of-rome",
    "title": "Saint Cecilia, Who Sang to God",
-   "lesson3d": "media/studio/2026/12/click-along-5d63c6.json",
-   "poster": "media/studio/2026/12/poster-2d022b.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-0c5ce1.json",
+   "poster": "media/studio/2026/12/poster-c79ee7.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -16870,7 +16870,7 @@
      "url": "https://www.oca.org/saints/lives/2021/11/22"
     }
    ],
-   "date": "2026-12-26",
+   "date": "2026-12-29",
    "refs": [
     [
      0
@@ -16909,8 +16909,8 @@
   {
    "id": "saint-ignatius-of-antioch",
    "title": "Saint Ignatius and the Seven Letters",
-   "lesson3d": "media/studio/2026/12/click-along-62730e.json",
-   "poster": "media/studio/2026/12/poster-241afa.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-6d2b9a.json",
+   "poster": "media/studio/2026/12/poster-11709d.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -17012,7 +17012,7 @@
      "url": "https://www.catholicculture.org/culture/liturgicalyear/calendar/day.cfm?date=2025-10-17"
     }
    ],
-   "date": "2026-12-26",
+   "date": "2026-12-29",
    "refs": [
     [
      0,
@@ -17314,8 +17314,8 @@
   {
    "id": "saint-martin-of-tours",
    "title": "Saint Martin and the Cloak",
-   "lesson3d": "media/studio/2026/12/click-along-0ad35d.json",
-   "poster": "media/studio/2026/12/poster-4e7aa0.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-89c8c5.json",
+   "poster": "media/studio/2026/12/poster-250999.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -17406,7 +17406,7 @@
      "url": "https://www.kaiserslauternamerican.com/lantern-processions-honor-st-martin-2/"
     }
    ],
-   "date": "2026-12-27",
+   "date": "2026-12-29",
    "refs": [
     [
      0
@@ -17444,8 +17444,8 @@
   {
    "id": "history-desert-fathers-3d",
    "title": "The Desert Fathers: Saint Anthony",
-   "lesson3d": "media/studio/2026/12/click-along-adfa21.json",
-   "poster": "media/studio/2026/12/poster-5ea488.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-6a799b.json",
+   "poster": "media/studio/2026/12/poster-688b5a.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -17542,7 +17542,7 @@
      "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
     }
    ],
-   "date": "2026-12-27",
+   "date": "2026-12-29",
    "refs": [
     [
      0,
@@ -17606,8 +17606,8 @@
   {
    "id": "history-augustine-3d",
    "title": "Saint Augustine",
-   "lesson3d": "media/studio/2026/12/click-along-32eda4.json",
-   "poster": "media/studio/2026/12/poster-a2eff8.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-73f6e5.json",
+   "poster": "media/studio/2026/12/poster-936325.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -17712,7 +17712,7 @@
      "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
     }
    ],
-   "date": "2026-12-27",
+   "date": "2026-12-29",
    "refs": [
     [
      0,
@@ -17779,8 +17779,8 @@
   {
    "id": "history-patrick-3d",
    "title": "Saint Patrick",
-   "lesson3d": "media/studio/2026/12/click-along-dd56a8.json",
-   "poster": "media/studio/2026/12/poster-f52c0b.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-9d6751.json",
+   "poster": "media/studio/2026/12/poster-b85d77.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -17881,7 +17881,7 @@
      "url": "https://www.vatican.va/content/francesco/en/homilies/2016/documents/papa-francesco_20161001_omelia-georgia.html"
     }
    ],
-   "date": "2026-12-27",
+   "date": "2026-12-29",
    "refs": [
     [
      0,
@@ -17953,8 +17953,8 @@
   {
    "id": "saint-john-chrysostom",
    "title": "Saint John of the Golden Mouth",
-   "lesson3d": "media/studio/2026/12/click-along-d76a47.json",
-   "poster": "media/studio/2026/12/poster-73bdcb.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-6b87b0.json",
+   "poster": "media/studio/2026/12/poster-48e2ce.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -18045,7 +18045,7 @@
      "url": "https://mci.archpitt.org/liturgy/Divine_Liturgy.html"
     }
    ],
-   "date": "2026-12-27",
+   "date": "2026-12-29",
    "refs": [
     [
      0
@@ -18083,8 +18083,8 @@
   {
    "id": "saint-dunstan",
    "title": "Saint Dunstan, Who Made the Bells",
-   "lesson3d": "media/studio/2026/12/click-along-a940a5.json",
-   "poster": "media/studio/2026/12/poster-90fcc0.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-4407d2.json",
+   "poster": "media/studio/2026/12/poster-57cbe5.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -18170,7 +18170,7 @@
      "url": "https://www.vatican.va/archive/ENG0839/__P10M.HTM"
     }
    ],
-   "date": "2026-12-27",
+   "date": "2026-12-29",
    "refs": [
     [
      0,
@@ -18204,8 +18204,8 @@
   {
    "id": "saint-olga-of-kyiv",
    "title": "Saint Olga, the Princess Who Prayed",
-   "lesson3d": "media/studio/2026/12/click-along-25b650.json",
-   "poster": "media/studio/2026/12/poster-537b21.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-5f7d6f.json",
+   "poster": "media/studio/2026/12/poster-7473e1.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -18296,7 +18296,7 @@
      "url": "https://mci.archpitt.org/menaion/07-11.html"
     }
    ],
-   "date": "2026-12-26",
+   "date": "2026-12-29",
    "refs": [
     [
      0
@@ -18332,8 +18332,8 @@
   {
    "id": "history-benedict-3d",
    "title": "Saint Benedict and the Monks",
-   "lesson3d": "media/studio/2026/12/click-along-5d4298.json",
-   "poster": "media/studio/2026/12/poster-9870dd.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-3053f6.json",
+   "poster": "media/studio/2026/12/poster-647a49.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -18403,7 +18403,7 @@
     "“it is especially in them that Christ is received” (The Rule of Saint Benedict, 53)",
     "When we welcome somebody, we welcome Jesus!",
     "When a visitor came, who did the monks welcome? A king, a clown, or Jesus?",
-    "Benedict's sister was Saint Scholastica, and she loved Jesus too. Once a year they met, and talked about God all day. One evening, she said, Please stay! Let's talk about heaven until the morning. But Benedict said, I have to go home. So Scholastica folded her hands, bowed her head, and prayed. The sky was clear. Not one cloud! And suddenly, boom! Thunder and rain! So much rain that Benedict couldn't go home! And they talked about God until the sun came up. The Bible says,",
+    "Benedict's sister was Saint Scholastica, and she loved Jesus too. Once a year they met, and talked about God all day. One evening, she said, Please stay! Let's talk about heaven until the morning. But Benedict said, I have to go home. So Scholastica folded her hands, bowed her head, and prayed. The sky was clear. Not one cloud! And suddenly, thunder and rain! So much rain that Benedict couldn't go home! And they talked about God until the sun came up. The Bible says,",
     "“God is love.” (1 John 4:8)",
     "God heard her loving prayer! Today there are Benedictine monks and nuns all over the world. And in the East, many learn from Saint Basil. They all pray and work.",
     "True or false? Scholastica prayed, and then the rain came down.",
@@ -18434,7 +18434,7 @@
      "url": "https://bible.usccb.org/bible/1john/4"
     }
    ],
-   "date": "2026-12-26",
+   "date": "2026-12-29",
    "refs": [
     [
      1,
@@ -18665,8 +18665,8 @@
   {
    "id": "history-gregory-3d",
    "title": "Pope Saint Gregory the Great",
-   "lesson3d": "media/studio/2026/12/click-along-e21c7f.json",
-   "poster": "media/studio/2026/12/poster-efeecc.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-f0a104.json",
+   "poster": "media/studio/2026/12/poster-287ff8.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -18775,7 +18775,7 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P29.HTM"
     }
    ],
-   "date": "2026-12-26",
+   "date": "2026-12-29",
    "refs": [
     [
      1,
@@ -18839,8 +18839,8 @@
   {
    "id": "saint-clare-of-assisi",
    "title": "Saint Clare and the Light in the Window",
-   "lesson3d": "media/studio/2026/12/click-along-95a9d7.json",
-   "poster": "media/studio/2026/12/poster-22037d.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-fd3288.json",
+   "poster": "media/studio/2026/12/poster-37f6b0.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -18924,7 +18924,7 @@
      "url": "https://www.newadvent.org/cathen/04004a.htm"
     }
    ],
-   "date": "2026-12-27",
+   "date": "2026-12-29",
    "refs": [
     [
      0,
@@ -18965,8 +18965,8 @@
   {
    "id": "saint-theodosius-of-the-caves",
    "title": "Saint Theodosius and the Rude Driver",
-   "lesson3d": "media/studio/2026/12/click-along-1f2981.json",
-   "poster": "media/studio/2026/12/poster-023f97.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-2186d8.json",
+   "poster": "media/studio/2026/12/poster-0f2bb1.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -19054,7 +19054,7 @@
      "url": "https://www.vatican.va/archive/ENG0839/__PVY.HTM"
     }
    ],
-   "date": "2026-12-26",
+   "date": "2026-12-29",
    "refs": [
     [
      0
@@ -19333,8 +19333,8 @@
   {
    "id": "saint-sergius-of-radonezh",
    "title": "Saint Sergius and the Hungry Bear",
-   "lesson3d": "media/studio/2026/12/click-along-24b2b7.json",
-   "poster": "media/studio/2026/12/poster-69e5da.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-7d9fe7.json",
+   "poster": "media/studio/2026/12/poster-dde362.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -19410,7 +19410,7 @@
      "url": "https://catholicireland.net/?p=19876"
     }
    ],
-   "date": "2026-12-27",
+   "date": "2026-12-29",
    "refs": [
     [
      0
@@ -19451,8 +19451,8 @@
   {
    "id": "history-cyril-methodius-3d",
    "title": "Saints Cyril and Methodius",
-   "lesson3d": "media/studio/2026/12/click-along-f17ac8.json",
-   "poster": "media/studio/2026/12/poster-a37fab.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-e2a91b.json",
+   "poster": "media/studio/2026/12/poster-38ec0d.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -19549,7 +19549,7 @@
      "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
     }
    ],
-   "date": "2026-12-26",
+   "date": "2026-12-29",
    "refs": [
     [
      0,
@@ -19612,8 +19612,8 @@
   {
    "id": "history-vladimir-3d",
    "title": "Saint Vladimir and the Baptism of Kyiv",
-   "lesson3d": "media/studio/2026/12/click-along-d3cb2a.json",
-   "poster": "media/studio/2026/12/poster-f08f50.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-2a8ab1.json",
+   "poster": "media/studio/2026/12/poster-60aff4.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -19722,7 +19722,7 @@
      "url": "https://bible.usccb.org/bible/matthew/25"
     }
    ],
-   "date": "2026-12-26",
+   "date": "2026-12-29",
    "refs": [
     [
      0,
@@ -19795,8 +19795,8 @@
   {
    "id": "history-east-and-west-3d",
    "title": "East and West Grow Apart",
-   "lesson3d": "media/studio/2026/12/click-along-a2cdfd.json",
-   "poster": "media/studio/2026/12/poster-741d7d.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-676262.json",
+   "poster": "media/studio/2026/12/poster-e08c51.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -19905,7 +19905,7 @@
      "url": "https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_decree_19641121_orientalium-ecclesiarum_en.html"
     }
    ],
-   "date": "2026-12-26",
+   "date": "2026-12-29",
    "refs": [
     [
      1,
@@ -19977,8 +19977,8 @@
   {
    "id": "saint-joan-of-arc",
    "title": "Saint Joan of Arc and the Hidden King",
-   "lesson3d": "media/studio/2026/12/click-along-9efbf5.json",
-   "poster": "media/studio/2026/12/poster-32045f.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-a21aad.json",
+   "poster": "media/studio/2026/12/poster-471ef6.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -20065,7 +20065,7 @@
      "url": "https://www.vatican.va/content/benedict-xvi/en/audiences/2011/documents/hf_ben-xvi_aud_20110126.html"
     }
    ],
-   "date": "2026-12-27",
+   "date": "2026-12-29",
    "refs": [
     [
      0
@@ -20279,8 +20279,8 @@
   {
    "id": "saint-josephine-bakhita",
    "title": "Saint Bakhita and the Stars",
-   "lesson3d": "media/studio/2026/12/click-along-e3ad5c.json",
-   "poster": "media/studio/2026/12/poster-dbf94e.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-59cd02.json",
+   "poster": "media/studio/2026/12/poster-149cd4.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -20413,13 +20413,13 @@
      0
     ]
    ],
-   "date": "2026-12-27"
+   "date": "2026-12-29"
   },
   {
    "id": "saint-maximilian-kolbe",
    "title": "Saint Maximilian and the Two Crowns",
-   "lesson3d": "media/studio/2026/12/click-along-6157e6.json",
-   "poster": "media/studio/2026/12/poster-d316f2.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-c3ca63.json",
+   "poster": "media/studio/2026/12/poster-afdc9a.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -20568,13 +20568,13 @@
      1
     ]
    ],
-   "date": "2026-12-27"
+   "date": "2026-12-29"
   },
   {
    "id": "history-francis-dominic-3d",
    "title": "Saint Francis and Saint Dominic",
-   "lesson3d": "media/studio/2026/12/click-along-9f486a.json",
-   "poster": "media/studio/2026/12/poster-fe4ac7.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-4b3ef7.json",
+   "poster": "media/studio/2026/12/poster-a1d7cb.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -20732,13 +20732,13 @@
      4
     ]
    ],
-   "date": "2026-12-26"
+   "date": "2026-12-29"
   },
   {
    "id": "history-thomas-aquinas-3d",
    "title": "Saint Thomas Aquinas",
-   "lesson3d": "media/studio/2026/12/click-along-38fb54.json",
-   "poster": "media/studio/2026/12/poster-e8cc65.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-cc34eb.json",
+   "poster": "media/studio/2026/12/poster-ed5544.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -20892,13 +20892,13 @@
      3
     ]
    ],
-   "date": "2026-12-26"
+   "date": "2026-12-29"
   },
   {
    "id": "saint-mariam-baouardy",
    "title": "Saint Mariam and the Two Little Birds",
-   "lesson3d": "media/studio/2026/12/click-along-fd9c07.json",
-   "poster": "media/studio/2026/12/poster-a30a33.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-a88ba9.json",
+   "poster": "media/studio/2026/12/poster-5b350a.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -21041,13 +21041,13 @@
      1
     ]
    ],
-   "date": "2026-12-27"
+   "date": "2026-12-29"
   },
   {
    "id": "saint-charbel",
    "title": "Saint Charbel and the Lamp of Water",
-   "lesson3d": "media/studio/2026/12/click-along-87d56c.json",
-   "poster": "media/studio/2026/12/poster-a575a6.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-8d5ed6.json",
+   "poster": "media/studio/2026/12/poster-a5acd1.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -21209,13 +21209,13 @@
      0
     ]
    ],
-   "date": "2026-12-27"
+   "date": "2026-12-29"
   },
   {
    "id": "saint-carlo-acutis",
    "title": "Saint Carlo and the Highway to Heaven",
-   "lesson3d": "media/studio/2026/12/click-along-19afec.json",
-   "poster": "media/studio/2026/12/poster-e38d8d.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-641e7a.json",
+   "poster": "media/studio/2026/12/poster-6cad52.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -21351,13 +21351,13 @@
      0
     ]
    ],
-   "date": "2026-12-27"
+   "date": "2026-12-29"
   },
   {
    "id": "history-union-of-brest-3d",
    "title": "The Union of Brest",
-   "lesson3d": "media/studio/2026/12/click-along-9862e7.json",
-   "poster": "media/studio/2026/12/poster-531210.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-d69814.json",
+   "poster": "media/studio/2026/12/poster-5a1c5a.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -21511,13 +21511,13 @@
      1
     ]
    ],
-   "date": "2026-12-26"
+   "date": "2026-12-29"
   },
   {
    "id": "history-guadalupe-3d",
    "title": "Our Lady of Guadalupe",
-   "lesson3d": "media/studio/2026/12/click-along-b33963.json",
-   "poster": "media/studio/2026/12/poster-dcad51.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-25299d.json",
+   "poster": "media/studio/2026/12/poster-afe8e3.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -21676,13 +21676,13 @@
      2
     ]
    ],
-   "date": "2026-12-26"
+   "date": "2026-12-29"
   },
   {
    "id": "history-trent-and-missions-3d",
    "title": "The Council of Trent and the Missionaries",
-   "lesson3d": "media/studio/2026/12/click-along-513af1.json",
-   "poster": "media/studio/2026/12/poster-495c9f.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-e05e42.json",
+   "poster": "media/studio/2026/12/poster-c670b5.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -21846,7 +21846,7 @@
      5
     ]
    ],
-   "date": "2026-12-26"
+   "date": "2026-12-29"
   },
   {
    "id": "saint-charles-lwanga",
@@ -22004,8 +22004,8 @@
   {
    "id": "saint-alphonsa",
    "title": "Saint Alphonsa and the Sweet Words",
-   "lesson3d": "media/studio/2026/12/click-along-a1f176.json",
-   "poster": "media/studio/2026/12/poster-b9f2e2.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-7cdd14.json",
+   "poster": "media/studio/2026/12/poster-b656f1.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -22142,13 +22142,13 @@
      2
     ]
    ],
-   "date": "2026-12-26"
+   "date": "2026-12-29"
   },
   {
    "id": "saint-elizabeth-ann-seton",
    "title": "Saint Elizabeth Ann Seton and the School Bell",
-   "lesson3d": "media/studio/2026/12/click-along-d6211a.json",
-   "poster": "media/studio/2026/12/poster-1ffc35.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-276ef6.json",
+   "poster": "media/studio/2026/12/poster-4b1648.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -22295,13 +22295,13 @@
      2
     ]
    ],
-   "date": "2026-12-26"
+   "date": "2026-12-29"
   },
   {
    "id": "saint-rafqa",
    "title": "Saint Rafqa and the Little Socks",
-   "lesson3d": "media/studio/2026/12/click-along-cbfc55.json",
-   "poster": "media/studio/2026/12/poster-d6284e.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-4bf444.json",
+   "poster": "media/studio/2026/12/poster-b327cc.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -22364,7 +22364,7 @@
     "“You will become a nun.” (Family of Saint Sharbel)",
     "What did Rafqa become? A queen, a nun, or a sailor?",
     "A nun! Now she was Sister Rafqa. Then, in the year 1860, a war came to the mountains of Lebanon. Look! A little boy is running. Men with swords are coming to hurt him!",
-    "Quick! Rafqa hid the boy under her long robe. Shhh. She stood very still. The men looked, and looked. And then they went away. Rafqa was so brave! She saved the boy.",
+    "Quick! Rafqa hid the boy under her long robe. She stood very still, and very quiet. The men looked, and looked. And then they went away. Rafqa was so brave! She saved the boy.",
     "Where did Rafqa hide the boy? Under her robe, in a boat, or up in a tree?",
     "Under her robe! After that, Rafqa was a teacher. In a little village, she helped to start a school for girls. She taught them to read, and to write, and to pray.",
     "One day, in the year 1885, Rafqa was praying in church. She thought about how much Jesus hurt on the Cross. She loved him so much, that she asked to share his pain. And her head began to hurt, and her eyes. After some years, she could not see at all.",
@@ -22436,13 +22436,13 @@
      1
     ]
    ],
-   "date": "2026-12-26"
+   "date": "2026-12-29"
   },
   {
    "id": "saint-gianna-molla",
    "title": "Saint Gianna and the Baby",
-   "lesson3d": "media/studio/2026/12/click-along-e66b17.json",
-   "poster": "media/studio/2026/12/poster-567bf5.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-ed62b1.json",
+   "poster": "media/studio/2026/12/poster-1093a3.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -22500,7 +22500,7 @@
     }
    ],
    "transcript": [
-    "In the year 1922, a girl named Gianna was born in Italy. She loved to pray, and she loved to play outside. And in the winter, she went skiing in the snow. Wheee!",
+    "In the year 1922, a girl named Gianna was born in Italy. She loved to pray, and she loved to play outside. And in the winter, she went skiing in the snow, fast down the hill!",
     "Gianna went to school for a long time, and she became a doctor! She took care of mothers, and babies, and old people. If somebody was poor, she helped them, because she wanted to help the way Jesus did.",
     "Tap the baby, to hear the baby's heart!",
     "What a strong heart! Then Gianna met a man named Pietro. And before they got married, she wrote him a letter. She wrote,",
@@ -22586,13 +22586,13 @@
      0
     ]
    ],
-   "date": "2026-12-26"
+   "date": "2026-12-29"
   },
   {
    "id": "saint-ignatius-maloyan",
    "title": "Saint Ignatius Maloyan and the Bright Cloud",
-   "lesson3d": "media/studio/2026/12/click-along-7fc065.json",
-   "poster": "media/studio/2026/12/poster-9d1e69.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-4799a0.json",
+   "poster": "media/studio/2026/12/poster-b96f85.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -22734,13 +22734,13 @@
      3
     ]
    ],
-   "date": "2026-12-26"
+   "date": "2026-12-29"
   },
   {
    "id": "history-martin-and-rose-3d",
    "title": "Saint Martin de Porres and Saint Rose of Lima",
-   "lesson3d": "media/studio/2026/12/click-along-a4ed6e.json",
-   "poster": "media/studio/2026/12/poster-9cfbac.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-5c1698.json",
+   "poster": "media/studio/2026/12/poster-a0f0b5.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -22901,13 +22901,13 @@
      5
     ]
    ],
-   "date": "2026-12-26"
+   "date": "2026-12-29"
   },
   {
    "id": "history-kateri-3d",
    "title": "Saint Kateri Tekakwitha",
-   "lesson3d": "media/studio/2026/12/click-along-25cdd5.json",
-   "poster": "media/studio/2026/12/poster-f33bd3.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-6322cb.json",
+   "poster": "media/studio/2026/12/poster-7ef97f.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -23074,13 +23074,13 @@
      4
     ]
    ],
-   "date": "2026-12-26"
+   "date": "2026-12-29"
   },
   {
    "id": "martyrs-of-libya",
    "title": "The Twenty-One Martyrs of Libya",
-   "lesson3d": "media/studio/2026/12/click-along-0627a1.json",
-   "poster": "media/studio/2026/12/poster-556df6.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-60cd51.json",
+   "poster": "media/studio/2026/12/poster-e7258b.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -23254,13 +23254,13 @@
      2
     ]
    ],
-   "date": "2026-12-26"
+   "date": "2026-12-29"
   },
   {
    "id": "history-therese-3d",
    "title": "Saint Thérèse and the Little Way",
-   "lesson3d": "media/studio/2026/12/click-along-9522a2.json",
-   "poster": "media/studio/2026/12/poster-92afdc.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-c8ef45.json",
+   "poster": "media/studio/2026/12/poster-6c4abe.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -23413,13 +23413,13 @@
      2
     ]
    ],
-   "date": "2026-12-27"
+   "date": "2026-12-29"
   },
   {
    "id": "history-martyrs-communism-3d",
    "title": "Martyrs Under Communism",
-   "lesson3d": "media/studio/2026/12/click-along-7aed3b.json",
-   "poster": "media/studio/2026/12/poster-39ba85.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-77dd00.json",
+   "poster": "media/studio/2026/12/poster-3df78c.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -23559,13 +23559,13 @@
     [],
     []
    ],
-   "date": "2026-12-27"
+   "date": "2026-12-29"
   },
   {
    "id": "history-lourdes-and-fatima-3d",
    "title": "Lourdes and Fátima",
-   "lesson3d": "media/studio/2026/12/click-along-0d237e.json",
-   "poster": "media/studio/2026/12/poster-b8f07a.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-0bc197.json",
+   "poster": "media/studio/2026/12/poster-b50f99.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -23710,7 +23710,7 @@
      3
     ]
    ],
-   "date": "2026-12-27"
+   "date": "2026-12-29"
   },
   {
    "id": "history-vatican-ii-3d",
@@ -23862,8 +23862,8 @@
   {
    "id": "history-john-paul-and-teresa-3d",
    "title": "Saint John Paul the Second and Saint Teresa of Calcutta",
-   "lesson3d": "media/studio/2026/12/click-along-316b85.json",
-   "poster": "media/studio/2026/12/poster-688b08.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-cc0609.json",
+   "poster": "media/studio/2026/12/poster-4c96ab.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -24003,13 +24003,13 @@
     [],
     []
    ],
-   "date": "2026-12-27"
+   "date": "2026-12-29"
   },
   {
    "id": "history-today-3d",
    "title": "Today: One Church in Every Country",
-   "lesson3d": "media/studio/2026/12/click-along-9109c4.json",
-   "poster": "media/studio/2026/12/poster-482794.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-c13068.json",
+   "poster": "media/studio/2026/12/poster-f5f273.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -24138,7 +24138,7 @@
      1
     ]
    ],
-   "date": "2026-12-27"
+   "date": "2026-12-29"
   }
  ],
  "songs": [
