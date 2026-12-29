@@ -136,7 +136,7 @@ sections:
       - { at: Please help, beggar: { pose: hold-out, eyes: sad } }
       - { at: But everyone, man-g: { walk: w1-in } }
       - { at: Then Martin stopped, camera: near, martin-g: think }
-      - { at: So he took, martin-g: hold-out, holds: { sword: martin-g } }
+      - { at: So he took, martin-g: hold-side, holds: { sword: martin-g } }
       - { at: cut his cloak, hide: martin-g, show: martin-half, holds: { sword: none, cloak: martin-half }, martin-half: hold-low }
       - { at: He gave half, holds: { cloak: beggar } }
       - { at: and he kept, hide: beggar, show: beggar-warm, holds: { cloak: none }, martin-half: stand }

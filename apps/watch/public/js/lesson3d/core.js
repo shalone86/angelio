@@ -1018,7 +1018,7 @@
           const heading = Math.atan2(to.pos[0] - last[0], to.pos[2] - last[1]);
           if (k < 1) {
             walk = { phase: (t - c.t) * 6.5 };
-            if (way.length === 1) { face = heading; pos = [lerp(from[0], to.pos[0], k), 0, lerp(from[2], to.pos[2], k)]; }
+            if (way.length === 1) { face = heading; pos = [lerp(from[0], to.pos[0], k), a.spec.up ?? 0, lerp(from[2], to.pos[2], k)]; }   // `up: 0.8` on a cast entry: that high all the way (carried on somebody's back), or low (wading: -0.5)
             else { const w = walkAlong(from, way, k); face = w.heading; pos = w.pos; }
             if (a.ground) pos = [pos[0], a.ground(pos[0], pos[2]), pos[2]];   // up and down a hill, never into it (his note, Dec 22)
           }
@@ -3452,24 +3452,37 @@
       cut(x0, y0, z0, x1, y1, z1, when = () => true) { for (let x = r(x0); x < r(x1); x++) for (let y = r(y0); y < r(y1); y++) for (let z = r(z0); z < r(z1); z++) if (when((x + 0.5) * V, (y + 0.5) * V, (z + 0.5) * V)) L.del(x, y, z); },
       ball(cx, cy, cz, rx, ry, rz, c, rough = 0) { for (let x = r(cx - rx); x <= r(cx + rx); x++) for (let y = r(cy - ry); y <= r(cy + ry); y++) for (let z = r(cz - rz); z <= r(cz + rz); z++) { const d = ((x + 0.5) * V - cx) ** 2 / rx ** 2 + ((y + 0.5) * V - cy) ** 2 / ry ** 2 + ((z + 0.5) * V - cz) ** 2 / rz ** 2; if (d <= 1 - rough * hash(x, y, z)) L.set(x, y, z, c); } },
       mesh(THREE, o = {}) {
-        // only outside faces, and same-colored neighbors joined into one large face
-        const pos = [], nor = [], col = [], idx = [], C = new THREE.Color(), planes = new Map();
+        // only outside faces, and same-colored neighbors joined into one large face. Most of the wait for a new scene is here, so it counts in
+        // plain grids of bytes, not in maps of words (Dec 29, 2026: his Fire TV); the faces and their order are the same either way.
+        const pos = [], nor = [], col = [], idx = [], C = new THREE.Color(), planes = new Map(), shades = new Map();
         const F = [[1, 0, 0, 0, 1, 0, 0, 0, 1], [-1, 0, 0, 0, 0, 1, 0, 1, 0], [0, 1, 0, 0, 0, 1, 1, 0, 0], [0, -1, 0, 1, 0, 0, 0, 0, 1], [0, 0, 1, 1, 0, 0, 0, 1, 0], [0, 0, -1, 0, 1, 0, 1, 0, 0]];
-        for (const [x, y, z, c] of m.values()) F.forEach(([a, b, d, ux, uy, uz, wx, wy, wz], k) => {
-          if (m.has(K(x + a, y + b, z + d)) || (b < 0 && y <= 0 && !o.under)) return;   // nobody sees under what stands on a floor; `under: true` for what sits up, tips or is held
-          const at = Math.abs(a) * x + Math.abs(b) * y + Math.abs(d) * z, key = k + "|" + at + "|" + c;
-          let P = planes.get(key); if (!P) planes.set(key, (P = { k, at, c, s: new Set() }));
-          P.s.add((ux * x + uy * y + uz * z + 2048) * 4096 + (wx * x + wy * y + wz * z + 2048));
-        });
-        for (const { k, at, c, s } of planes.values()) {
-          const [a, b, d, ux, uy, uz, wx, wy, wz] = F[k]; C.set(c);
-          for (const q of [...s].sort((p, r2) => p - r2)) {
-            if (!s.has(q)) continue;
-            let w = 1, h = 1; while (s.has(q + w)) w++;
-            grow: for (;;) { for (let n = 0; n < w; n++) if (!s.has(q + h * 4096 + n)) break grow; h++; }
-            for (let e = 0; e < h; e++) for (let n = 0; n < w; n++) s.delete(q + e * 4096 + n);
-            const u0 = Math.floor(q / 4096) - 2048, w0 = (q % 4096) - 2048, side = at + (a + b + d > 0 ? 1 : 0), n0 = pos.length / 3;
-            for (const [U, W] of [[u0, w0], [u0 + h, w0], [u0 + h, w0 + w], [u0, w0 + w]]) { pos.push((Math.abs(a) * side + ux * U + wx * W) * V, (Math.abs(b) * side + uy * U + wy * W) * V, (Math.abs(d) * side + uz * U + wz * W) * V); nor.push(a, b, d); col.push(C.r, C.g, C.b); }
+        let x0 = Infinity, y0 = Infinity, z0 = Infinity, x1 = -Infinity, y1 = -Infinity, z1 = -Infinity;
+        for (const v of m.values()) { const x = v[0], y = v[1], z = v[2]; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; if (z < z0) z0 = z; if (z > z1) z1 = z; }
+        x0--; y0--; z0--; const nz = z1 - z0 + 2, ny = (y1 - y0 + 2) * nz, cells = m.size ? (x1 - x0 + 2) * ny : 0, full = cells <= 3e7 ? new Uint8Array(cells) : null;   // a rim of empty cells all around
+        if (full) for (const v of m.values()) full[(v[0] - x0) * ny + (v[1] - y0) * nz + v[2] - z0] = 1;
+        const step = F.map(([a, b, d]) => a * ny + b * nz + d);
+        for (const [x, y, z, c] of m.values()) {
+          const here = (x - x0) * ny + (y - y0) * nz + z - z0; let shade = shades.get(c); if (shade === undefined) shades.set(c, (shade = shades.size));
+          for (let k = 0; k < 6; k++) {
+            const D = F[k]; if ((full ? full[here + step[k]] : m.has(K(x + D[0], y + D[1], z + D[2]))) || (k === 3 && y <= 0 && !o.under)) continue;   // nobody sees under what stands on a floor; `under: true` for what sits up, tips or is held
+            const at = k < 2 ? x : k < 4 ? y : z, key = (shade * 4096 + at + 2048) * 6 + k, u = D[3] * x + D[4] * y + D[5] * z, w = D[6] * x + D[7] * y + D[8] * z;
+            let P = planes.get(key); if (!P) planes.set(key, (P = { k, at, c, u0: u, u1: u, w0: w, w1: w, s: [] }));
+            if (u < P.u0) P.u0 = u; else if (u > P.u1) P.u1 = u; if (w < P.w0) P.w0 = w; else if (w > P.w1) P.w1 = w; P.s.push(u, w);
+          }
+        }
+        let grid = new Uint8Array(4096);
+        for (const { k, at, c, u0, u1, w0, w1, s } of planes.values()) {
+          const [a, b, d, ux, uy, uz, wx, wy, wz] = F[k], nw = w1 - w0 + 2, nu = u1 - u0 + 1, size = nu * nw, side = at + (a + b + d > 0 ? 1 : 0); C.set(c);
+          if (grid.length < size) grid = new Uint8Array(size * 2);
+          const qs = new Int32Array(s.length / 2); for (let i = 0; i < qs.length; i++) grid[(qs[i] = (s[i * 2] - u0) * nw + s[i * 2 + 1] - w0)] = 1;
+          qs.sort();
+          for (let t = 0; t < qs.length; t++) {
+            const q = qs[t]; if (!grid[q]) continue;
+            const j = q % nw, i = (q - j) / nw; let w = 1, h = 1; while (grid[q + w]) w++;
+            grow: for (; i + h < nu; h++) for (let n = 0, e = q + h * nw; n < w; n++) if (!grid[e + n]) break grow;
+            for (let e = 0; e < h; e++) grid.fill(0, q + e * nw, q + e * nw + w);
+            const U0 = i + u0, W0 = j + w0, n0 = pos.length / 3;
+            for (let v = 0; v < 4; v++) { const U = v === 1 || v === 2 ? U0 + h : U0, W = v > 1 ? W0 + w : W0; pos.push((Math.abs(a) * side + ux * U + wx * W) * V, (Math.abs(b) * side + uy * U + wy * W) * V, (Math.abs(d) * side + uz * U + wz * W) * V); nor.push(a, b, d); col.push(C.r, C.g, C.b); }
             idx.push(n0, n0 + 1, n0 + 2, n0, n0 + 2, n0 + 3);
           }
         }

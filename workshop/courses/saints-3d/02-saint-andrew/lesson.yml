@@ -46,6 +46,7 @@ stage:
         peter-b: { body: man, figure: peter-fisherman-idle, mark: tell, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
     feed:
       set: saints-shore
+      crowd: true                # a huge crowd: ten more places, the camera steps back
       cast:
         jesus-f: { body: man-beard, figure: jesus-bless, mark: giver, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
         andrew-f: { body: man, figure: andrew-fisherman-idle, mark: helper, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
@@ -58,6 +59,16 @@ stage:
         f6: { body: man-beard, figure: man-beard-idle, mark: sit-6, pose: sit-cross, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8b080", shirt: "#7a8a4a", belt: "#4a3020", shoes: "#5a4030" } }
         f7: { body: woman, figure: woman-veil-idle, mark: sit-7, pose: sit, recolor: { "#f4efe6": "#4a6a8a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#b89a5a", belt: "#3a2a20", shoes: "#3a2a20" } }
         f8: { body: man-beard, figure: man-beard-idle, mark: sit-8, pose: sit-long, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b07a4a", shirt: "#9a5a4a", belt: "#4a3020", shoes: "#5a4030" } }
+        f9: { body: woman, figure: woman-veil-idle, mark: sit-9, pose: sit-long, recolor: { "#f4efe6": "#c8643a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#4a7a6a", belt: "#4a3020", shoes: "#5a4030" } }
+        f10: { body: man-beard, figure: man-beard-idle, mark: sit-10, pose: sit, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#c8a878", belt: "#4a3020", shoes: "#5a4030" } }
+        f11: { body: child, figure: child-idle, mark: sit-11, pose: sit-cross, recolor: { "#3399cc": "#d8a878" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878", shirt: "#5a8a5a", shoes: "#5a4030" } }
+        f12: { body: woman, figure: woman-veil-idle, mark: sit-12, pose: sit, recolor: { "#f4efe6": "#d8c8a0" }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#a8703e", dress: "#7a3a5a", belt: "#4a3020", shoes: "#5a4030" } }
+        f13: { body: man-beard, figure: man-beard-idle, mark: sit-13, pose: sit-long, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#d8b080", shirt: "#6a5a8a", belt: "#4a3020", shoes: "#5a4030" } }
+        f14: { body: child-girl, figure: child-girl-idle, mark: sit-14, pose: sit, recolor: { "#3399cc": "#c68c5a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a", dress: "#d8a03a", shoes: "#5a4030" } }
+        f15: { body: woman, figure: woman-veil-idle, mark: sit-15, pose: sit-cross, recolor: { "#f4efe6": "#7a8a5a" }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#d8b080", dress: "#a85a3a", belt: "#4a3020", shoes: "#5a4030" } }
+        f16: { body: man-beard, figure: man-beard-idle, mark: sit-16, pose: sit, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#a8703e", shirt: "#3f6a7a", belt: "#4a3020", shoes: "#5a4030" } }
+        f17: { body: woman, figure: woman-veil-idle, mark: sit-17, pose: sit-long, recolor: { "#f4efe6": "#5a5a8a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a", dress: "#c8a05a", belt: "#4a3020", shoes: "#5a4030" } }
+        f18: { body: man-beard, figure: man-beard-idle, mark: sit-18, pose: sit-cross, look: { hair: "#8a8278", eyes: "#2a1a10", skin: "#c89060", shirt: "#8a4a3a", belt: "#4a3020", shoes: "#5a4030" } }
       props:
         food: { kit: loaves-fish, mark: food }
     greece:

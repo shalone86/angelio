@@ -89,7 +89,7 @@ test("everybody is dressed just as the lessons dress them", () => {
   const seen = new Set(), none = { recording: () => null, ttsUrl: () => null, fileUrl: () => null };
   for (const { scene: s } of scenes) for (const [who, c] of Object.entries(s.cast ?? {})) {
     const k = c.figure + (c.halo ?? ""); if (seen.has(k)) continue; seen.add(k);
-    const mine = dress({ ...c, belly: false }, people), theirs = playerLesson({ title: "x", stage: { set: s.place, cast: { [who]: structuredClone(c) } }, sections: [{ id: "a", say: "Hi." }] }, null, none, { preview: false }).lesson.stage.cast[who];
+    const mine = dress({ ...c, belly: false, uniform: null }, people), theirs = playerLesson({ title: "x", stage: { set: s.place, cast: { [who]: structuredClone(c) } }, sections: [{ id: "a", say: "Hi." }] }, null, none, { preview: false }).lesson.stage.cast[who];
     const big = c.halo && /nun|monk/.test(c.figure);   // round a wide veil or hat the halo is bigger here
     if (big) assert.ok(mine.cells[0].filter((v) => v[3] === "#ffd75e").length > 40);
     const flat = (f) => (Array.isArray(f[0]?.[0]) ? f : [f]).map((x) => x.filter((v) => !big || v[3] !== "#ffd75e").map((v) => [...v.slice(0, 3), c.figure === "man-kneel-forward" && v[3] === "#00ff00" ? v[4] : v[3]].join()).sort());
@@ -176,4 +176,13 @@ test("an Eastern monk's hat stands on top of his hair in every pose, with no loc
       assert.ok(hat.length >= 9, `${kind} ${name} ${i}: a hat`); assert.ok(hat.every((v) => v[3].toLowerCase() !== "#b5532a"), `${kind} ${name} ${i}: hair beside the hat`);
     }
   }
+});
+
+test("no bells, stars or stickers: it is only for fun and exploring (his ask, Dec 29)", () => {
+  assert.doesNotMatch(read("js/which-way/main.js"), /awardBells|kit\/(stickers|unlocks|today)\.js|★|⭐/);
+});
+
+test("every sentence is on the recording list (node tools/host-voices/collect-which-way.mjs)", async () => {
+  const { whichWayLines } = await import("../../tools/host-voices/collect-which-way.mjs"), list = JSON.parse(fs.readFileSync(new URL("../../tools/host-voices/lines-which-way.json", import.meta.url), "utf8")).sentences;
+  assert.deepEqual([...whichWayLines(3000)].filter(([id]) => !list[id]).map(([, t]) => t), []);
 });

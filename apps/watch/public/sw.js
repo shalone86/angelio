@@ -1,7 +1,7 @@
 // Offline support: network first for the app (updates show right away), cache first for fonts
 // and voice clips. Bump VERSION when you change files, and list new files in ASSETS.
 
-const VERSION = "v253";
+const VERSION = "v260";
 // Cache names start with the app id: several apps can share one site (angelio.org/regroup/, /snap/…),
 // and each must only clean up its own caches.
 const APP = "watch";
@@ -26,7 +26,7 @@ const ASSETS = [
  "js/lesson3d/kits/whole-world-5.js",
   // Which Way, Lord? (which-way/, the vocation game; it plays in the lessons' places above)
   "which-way/", "which-way/icon.svg", "css/which-way.css", "js/which-way/main.js", "js/which-way/story.js", "js/which-way/people.js", "js/which-way/stage.js",
-  "data/which-way/people.json", "data/which-way/places.json", "js/lesson3d/kits/life-road.js", "js/kit/no-zoom.js",
+  "data/which-way/people.json", "data/which-way/places.json", "js/lesson3d/kits/life-road.js", "js/lesson3d/kits/life-military.js", "js/kit/no-zoom.js",
   // the menu on a TV (tv/, opened by the Fire TV app)
   "tv/", "tv/which-way.jpg", "css/tv.css", "js/tv/main.js", "js/tv/menu.js", "js/tv/clips.js",
   "js/kit/sw-offline.js",

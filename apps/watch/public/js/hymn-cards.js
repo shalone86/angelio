@@ -235,6 +235,15 @@ export const HYMN_CARDS = [
    ["#f08a24", 41.2, 15.6, 40.3],
    ["#f2c230", 58.8, 33.2, 33.3]]
  },
+ { "id": "truly-proper", "title": "It Is Truly Proper", "kind": "eastern", "shelf": "eastern", "seasons": [], "slavonic": true, "first": "Meet is it in very truth to bless thee,", "notes": [
+   ["#9b4fd1", 6, 10.6, 53],
+   ["#e5484d", 18.6, 10.6, 46],
+   ["#f08a24", 31.1, 10.6, 39],
+   ["#f2c230", 43.7, 10.6, 32],
+   ["#f08a24", 56.3, 10.6, 39],
+   ["#f08a24", 68.9, 10.6, 39],
+   ["#e5484d", 81.4, 10.6, 46]]
+ },
  { "id": "blessed-be-the-name", "title": "Blessed Be the Name of the Lord", "kind": "eastern", "shelf": "eastern", "seasons": [], "slavonic": true, "first": "Blessed be the Name of the Lord,", "notes": [
    ["#e5484d", 6, 17.6, 60],
    ["#f08a24", 25.6, 17.6, 53],
@@ -270,6 +279,13 @@ export const HYMN_CARDS = [
    ["#2a9fd6", 46.6, 11.5, 40],
    ["#4b5fd1", 60.2, 11.5, 33],
    ["#2a9fd6", 73.7, 18.3, 40]]
+ },
+ { "id": "salve-regina", "title": "Salve Regina", "kind": "hymn", "shelf": "hymns", "seasons": [], "slavonic": false, "first": "Salve Regina,", "notes": [
+   ["#e5484d", 6, 12.7, 63],
+   ["#f2c230", 20.7, 12.7, 49],
+   ["#2a9fd6", 35.3, 12.7, 35],
+   ["#4b5fd1", 50, 12.7, 28],
+   ["#2a9fd6", 64.7, 27.3, 35]]
  },
  { "id": "faith-of-our-fathers", "title": "Faith of Our Fathers", "kind": "hymn", "shelf": "hymns", "seasons": [], "slavonic": false, "first": "Faith of our fathers, living still,", "notes": [
    ["#f2c230", 6, 10.6, 31],

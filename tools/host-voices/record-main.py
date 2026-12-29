@@ -2,7 +2,7 @@
 (~/catechism-voices/refs-own: own-f calm, own-h excited: his picks on Dec 26, read again without the fan), never in the repo. Calm for home pages and directions, excited for praise and the games.
 Qwen's takes of one line differ a lot in pitch, so each line is made a few times (excited 6, calm 5) and the take that sounds most like him is kept: Qwen's own voice print of it, less what all voices share, beside his real readings'
 (~/catechism-voices/refs-own/own-likeness.npz: mean, calm, excited), with a little taken off for a pitch far from his.
-WHO=mom records his wife's voice (wife-e calm, wife-x excited) the same way. WATCH=1 records Watch & Sing's lines (lines-watch.json) instead, with record-watch.py's way of saying names and years. LIST=lines-articulate.json records Articulate's sentences.
+WHO=mom records his wife's voice (wife-e calm, wife-x excited) the same way. WATCH=1 records Watch & Sing's lines (lines-watch.json) instead, with record-watch.py's way of saying names and years. LIST=lines-articulate.json records Articulate's sentences, LIST=lines-which-way.json Which Way, Lord?. PART=0/2 and PART=1/2 share the work between two runs.
 Run: ~/catechism-voices/.venv/bin/python tools/host-voices/record-main.py <out folder> [calm|excited] [how many]. Safe to run again: only missing lines."""
 import json, os, re, sys, time
 HERE, HOME = os.path.dirname(os.path.abspath(__file__)), os.path.expanduser("~/catechism-voices"); SHOP = os.path.join(HERE, "../../workshop/three"); REFS = HOME + "/refs-own/"; sys.path[:0] = [HERE, SHOP]
@@ -46,7 +46,7 @@ def main():
     for m in ("calm", "excited"):
         if only and m != only: continue
         d = f"{out}/{m}"; os.makedirs(d, exist_ok=True); json.dump(want[m], open(d + "/lines.json", "w"), indent=0)
-        todo = [(i, x) for i, x in want[m].items() if not os.path.exists(f"{d}/{i}.wav")][:most]; print(m, len(want[m]), "lines,", len(todo), "to make", flush=True)
+        todo = [(i, x) for i, x in want[m].items() if not os.path.exists(f"{d}/{i}.wav")][:most]; part = [int(n) for n in os.environ.get("PART", "0/1").split("/")]; todo = todo[part[0]::part[1]]; print(m, len(want[m]), "lines,", len(todo), "to make", flush=True)
         if todo:
             import mlx.core as mx, numpy as np
             from mlx_audio.audio_io import write

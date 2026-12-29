@@ -185,7 +185,7 @@
   };
   SETS["macrina-evening"] = function (THREE, scene, opts) {
     const base = SETS["monk-cell"](THREE, scene, { ...opts, style: "east", night: true }), warm = new THREE.PointLight("#ffd8a0", 0.5, 5.5, 1.2); warm.position.set(-0.2, 1.6, 0.9); scene.add(warm);
-    return { ...base, marks: { ...base.marks, bed: at(-1.75, -0.62, 0, 0.52), gregory: at(-0.62, -0.75, -0.55), sister: at(0.42, -0.95, -0.55), "sister-2": at(1.02, 0.3, -0.95), lamp: at(0.0, 0.3, 0) },
+    return { ...base, marks: { ...base.marks, bed: at(-1.75, -0.62, 0, 0.52), gregory: at(-0.62, -0.75, -0.55), sister: at(0.42, -0.95, -0.55), "sister-2": at(1.08, 0.3, -0.95), lamp: at(-1.02, 0.12, 0) },
       shots: { ...base.shots, wide: { pos: [0.25, 1.75, 3.6], look: [-0.35, 0.88, -0.8] }, card: { pos: [0.1, 1.6, 3.5], look: [0, 1.15, -0.9] }, near: { pos: [-0.35, 1.7, 2.1], look: [-1.0, 0.72, -0.75] }, lamp: { pos: [-0.25, 1.35, 2.8], look: [-0.4, 0.7, -0.2] }, ask: { pos: [0.15, 1.95, 3.7], look: [-0.25, 0.35, -0.6] } } };
   };
 
@@ -213,7 +213,7 @@
     far.box(-34, -0.4, -34, 34, -0.05, 14, (x, y, z) => pick(SNOW, x >> 1, 2, z >> 1)); const land = far.mesh(THREE, { cast: false }); land.position.y = -0.07; scene.add(land, G.mesh(THREE));
     const flakes = Array.from({ length: 110 }, () => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.03, 0.03), new THREE.MeshBasicMaterial({ color: "#ffffff" })); m.userData.ignoreBounds = true; scene.add(m); return m; });
     scene.add(new THREE.HemisphereLight("#eef4ff", "#a8a8b4", 0.7)); sun(THREE, scene, "#ffe6c4", 0.5, [-4, 8, 6], [0, 0, -1.6], 8);
-    const held = { cloak: heldVox(THREE, scene, clothVox(), 0.0165) }, blade = PROPS["long-roman-sword"]?.vox?.(); if (blade) held.sword = heldVox(THREE, scene, blade, 0.0165);
+    const held = { cloak: heldVox(THREE, scene, clothVox(), 0.0165) }, blade = PROPS["long-roman-sword"]?.vox?.(); if (blade) { held.sword = heldVox(THREE, scene, blade, 0.0165); held.sword.userData.grip = [0, 0.08, 0]; }
     return { held, marks: { martin: at(...M, 0.55), "martin-in": at(-4.6, 1.5, 1.4), beggar: at(0.68, 0.28, -0.6), w1: at(-1.75, -0.65, 0.7), w2: at(1.95, -0.65, -0.7), w3: at(-2.75, -0.45, 0.7), w4: at(2.85, -0.1, -0.85), "w1-in": at(0.3, -7.6, 0.1), "w2-in": at(0.4, -4.6, 0.1) },
       shots: { wide: { pos: [0.0, 1.85, 5.6], look: [0.0, 1.35, -1.4] }, card: { pos: [0, 1.9, 6.0], look: [0, 1.7, -1.4] }, near: { pos: [0.15, 1.4, 3.3], look: [0.12, 0.75, 0.0] }, ask: { pos: [0.0, 2.05, 5.9], look: [0.0, 0.35, -0.7] } },
       solids: [[-2.3, GZ, 2.4, 1.6, 5], [2.3, GZ, 2.4, 1.6, 5], [-4.6, -1.35, 0.5, 0.5, 2.5], [4.75, -1.3, 0.5, 0.5, 2.5]], solidNames: ["a gate tower", "a gate tower", "a fir", "a fir"],
@@ -240,7 +240,7 @@
   };
   SETS["lantern-lane"] = function (THREE, scene, opts) {
     const base = SETS["souling-lane"](THREE, scene, opts), held = {}, glows = [];
-    HUES.forEach((_, i) => { const h = (held[`lantern-${i + 1}`] = heldVox(THREE, scene, poleLampVox(i), 0.0165)); h.userData.grip = [0.12, -0.02, 0.2]; h.traverse((o) => { if (o.material?.color) { o.material = o.material.clone(); o.material.emissive = new THREE.Color("#4a2a10"); } }); glows.push(glowDisc(THREE, h, 0.18, -0.06, 0.14, 0.42, 0.5)); });
+    HUES.forEach((_, i) => { const h = (held[`lantern-${i + 1}`] = heldVox(THREE, scene, poleLampVox(i), 0.0165)); h.userData.grip = [0.12, -0.16, 0.24]; h.traverse((o) => { if (o.material?.color) { o.material = o.material.clone(); o.material.emissive = new THREE.Color("#4a2a10"); } }); glows.push(glowDisc(THREE, h, 0.18, -0.06, 0.14, 0.42, 0.5)); });
     const L = new THREE.PointLight("#ffcf90", 0.7, 6, 1.2); L.position.set(-0.4, 1.4, 2.0); scene.add(L);
     return { ...base, held: { ...base.held, ...held }, marks: { ...base.marks, k1: at(-1.55, 0.55, 0.45), k2: at(-0.55, 0.75, 0.15), k3: at(0.5, 0.7, -0.15), k4: at(-2.55, -0.2, 0.6), mom: at(1.5, 0.2, -0.4), dad: at(2.5, 0.05, -0.5), "k1-in": at(-5.2, 0.9, 1.4), "k2-in": at(-4.2, 1.1, 1.4), "k3-in": at(-3.2, 1.0, 1.4), lantern: at(1.08, 0.95, 0) },
       shots: { ...base.shots, wide: { pos: [0.1, 1.85, 5.3], look: [0.05, 1.15, -1.2] }, lantern: { pos: [0.9, 1.15, 3.3], look: [0.75, 0.55, 0.6] }, ask: { pos: [0.1, 2.0, 5.6], look: [0.05, 0.35, -0.5] } },

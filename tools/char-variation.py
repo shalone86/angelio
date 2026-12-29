@@ -375,6 +375,7 @@ def shepherd_idle(pose="idle"):
             for y in (2, 3, 4): v[(x, y, top - 4)] = CLOTH  # over the shoulders
         for x in range(1, 6):
             for z in (top - 4, top - 3): v[(x, 5, z)] = CLOTH  # down the back
+        for x in (1, 5): v.setdefault((x, 4, top - 3), CLOTH)  # no hole behind his ear
         out.append([(*k, c) for k, c in v.items()])
     return head_b, kids, pal, out
 
@@ -3507,8 +3508,8 @@ def cloaked(maker, half=None, base=None):
             for z in range(0, sh + 1):
                 col = CLOAK_EDGE if z == 0 else CLOAK_RED
                 if 1 <= x <= 5: put[(x + dx, 5, z)] = col
-                elif z <= sh - (0 if half else 0):
-                    for y in (3, 4): put[(x + dx, y, z)] = col
+                else:                                     # behind his arms, so it falls in one piece with the back; over the shoulder at the top
+                    for y in ((3, 4, 5) if z == sh else (4, 5) if z == sh - 1 else (5,)): put[(x + dx, y, z)] = col
         for (x, y, z), c in put.items():
             if half == "left" and x - dx > 3 or half == "right" and x - dx < 3: continue
             if half and z == 0 and (x - dx) in (2, 3, 4): c = CLOAK_EDGE
