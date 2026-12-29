@@ -112,8 +112,8 @@ sections:
       - { at: It was the, sister: stand, sc-2: hands-back }
       - { at: Early one, go: hill, camera: wide, juan-a: { walk: juan, speed: 1.1 } }
       - { at: And there, light: hill.rays, show: [lady-a] }
-      - { at: shining like, juan-a: hands-up }
-      - { at: Who was, juan-a: pray-standing }
+      - { at: shining like, juan-a: { pose: hands-up, mouth: surprised } }
+      - { at: Who was, juan-a: { pose: pray-standing, mouth: auto } }
 
   - id: quote-1
     say: "the Mother of the true God"

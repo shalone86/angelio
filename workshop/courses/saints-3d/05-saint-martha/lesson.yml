@@ -133,8 +133,8 @@ sections:
     cues:
       - { at: 0, go: road, camera: wide, martha-r: { head: down, eyes: sad } }
       - { at: When she, martha-r: { walk: martha, head: ahead } }
-      - { at: Jesus said, camera: meet, jesus-r: hold-wide }
-      - { at: Martha answered, martha-r: { pose: pray-standing, eyes: normal }, jesus-r: stand }
+      - { at: Jesus said, camera: meet, jesus-r: { pose: hold-wide, mouth: straight } }
+      - { at: Martha answered, martha-r: { pose: pray-standing, eyes: normal }, jesus-r: { pose: stand, mouth: auto } }
 
   - id: quote-2
     say: >-
@@ -165,9 +165,9 @@ sections:
       - { at: 0, go: tomb, camera: wide, martha-l: { eyes: sad }, sister-l: { eyes: sad, head: down } }
       - { at: Take away, jesus-l: { pose: point } }
       - { at: He prayed, light: tomb.stone, jesus-l: { pose: pray-standing } }
-      - { at: Lazarus come, jesus-l: { pose: hold-wide, head: ahead }, show: lazarus }
+      - { at: Lazarus come, jesus-l: { mouth: straight, pose: hold-wide, head: ahead }, show: lazarus }
       - { at: And Lazarus, camera: close, lazarus: { walk: lazarus } }
-      - { at: He was, martha-l: { eyes: normal, pose: hold-wide }, sister-l: { eyes: normal, head: ahead, pose: pray-standing }, jesus-l: stand }
+      - { at: He was, martha-l: { eyes: normal, pose: hold-wide }, sister-l: { eyes: normal, head: ahead, pose: pray-standing }, jesus-l: { pose: stand, mouth: auto } }
 
   - id: lazarus-q
     say: "What did Jesus say to Lazarus? Go to sleep, come out, or catch some fish?"

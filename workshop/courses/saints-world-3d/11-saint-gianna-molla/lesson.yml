@@ -205,8 +205,8 @@ sections:
       - { at: 0, camera: wide, gianna-g: hold-wide }
       - { at: Then in the, go: clinic, camera: near, hide: [mom-c, k-1, k-2, gran-c, baby-c, heart], show: doc-c, doc-c: hands-back, gianna-c: hands-back }
       - { at: But Gianna got, gianna-c: { pose: hands-back, sick: true } }
-      - { at: The doctors wanted, doc-c: hold-wide }
-      - { at: And Gianna told, doc-c: hands-back, gianna-c: { pose: hold-out, eyes: normal } }
+      - { at: The doctors wanted, doc-c: { pose: hold-wide, mouth: straight } }
+      - { at: And Gianna told, doc-c: { pose: hands-back, mouth: auto }, gianna-c: { pose: hold-out, eyes: normal } }
       - { at: She loved her, gianna-c: pray-standing }
       - { at: When it was, go: hospital, camera: wide, doc-l: hands-back }
 

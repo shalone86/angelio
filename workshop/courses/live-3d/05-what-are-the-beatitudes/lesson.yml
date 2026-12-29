@@ -167,7 +167,7 @@ sections:
     cues:
       - { at: 0, monk: hands-back }
       - { at: Look, go: yard, camera: talk, monk: stand, mia: arms-crossed }
-      - { at: He brings, mia: { pose: hold-wide }, holds: { truck: mia } }
+      - { at: He brings, mia: { mouth: straight, pose: hold-wide }, holds: { truck: mia } }
       - { at: And Mia says, sam: { pose: stand, eyes: normal } }
       - { at: And if someone, go: home, camera: wide, monk: hands-back, kid: stand }
 

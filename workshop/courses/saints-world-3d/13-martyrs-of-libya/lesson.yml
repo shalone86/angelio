@@ -242,8 +242,8 @@ sections:
       - { at: 0, camera: wide, holds: { bible: none }, s-1: pray-standing, s-2: pray-standing, s-3: pray-standing, s-4: pray-standing, s-5: pray-standing, s-6: pray-standing, s-7: pray-standing }
       - { at: But then there, go: taken, camera: group, t-1: { pose: stand, eyes: sad }, t-2: { pose: stand, eyes: sad }, t-3: { pose: stand, eyes: sad }, t-4: { pose: stand, eyes: sad }, t-5: { pose: stand, eyes: sad }, t-6: { pose: stand, eyes: sad }, t-7: { pose: stand, eyes: sad }, t-8: { pose: stand, eyes: sad }, t-9: { pose: stand, eyes: sad }, matthew-t: { pose: stand, eyes: sad }, t-11: { pose: stand, eyes: sad }, t-12: { pose: stand, eyes: sad }, t-13: { pose: stand, eyes: sad }, t-14: { pose: stand, eyes: sad }, t-15: { pose: stand, eyes: sad }, t-16: { pose: stand, eyes: sad }, t-17: { pose: stand, eyes: sad }, t-18: { pose: stand, eyes: sad }, t-19: { pose: stand, eyes: sad }, t-20: { pose: stand, eyes: sad }, t-21: { pose: stand, eyes: sad } }
       - { at: men from a, g-1: { walk: g1, speed: 1.4, eyes: angry }, g-2: { walk: g2, speed: 1.4, eyes: angry } }
-      - { at: His name was, matthew-t: { pose: hands-up, eyes: normal } }
-      - { at: and he came, matthew-t: { pose: stand, eyes: normal } }
+      - { at: His name was, matthew-t: { mouth: straight, pose: hands-up, eyes: normal } }
+      - { at: and he came, matthew-t: { mouth: auto, pose: stand, eyes: normal } }
 
   - id: explain-3
     say: >-
@@ -259,8 +259,8 @@ sections:
     voices: { "Their God": matthew }
     quote: { cite: "Saint Matthew Ayariga", highlight: "my God" }
     cues:
-      - { at: 0, card: quote, matthew-t: hold-wide }
-      - { at: end, card: none, matthew-t: pray-standing }
+      - { at: 0, card: quote, matthew-t: { pose: hold-wide, mouth: straight } }
+      - { at: end, card: none, matthew-t: { pose: pray-standing, mouth: auto } }
 
   - id: many-q
     say: "Twenty Coptic men, and Matthew. How many is that? Three, one hundred, or twenty-one?"
@@ -329,8 +329,8 @@ sections:
     voices: { "Why shouldn": father, "The Lord forgives": father }
     quote: { cite: "Samir, the father of Saint Girgis", highlight: "The Lord forgives us" }
     cues:
-      - { at: 0, card: quote, father-h: hold-wide }
-      - { at: end, card: none, father-h: pray-standing }
+      - { at: 0, card: quote, father-h: { pose: hold-wide, mouth: straight } }
+      - { at: end, card: none, father-h: { pose: pray-standing, mouth: auto } }
 
   - id: forgive-q
     say: "What did the father do? He forgave them, he flew to the moon, or he built a robot?"

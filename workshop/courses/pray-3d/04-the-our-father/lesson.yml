@@ -208,8 +208,8 @@ sections:
     cues:
       - { at: 0, go: supper, camera: wide }
       - { at: It is also, go: mass, camera: altar }
-      - { at: Trespasses, go: yard, camera: toy, holds: { truck: leo }, ivy: { eyes: sad } }
-      - { at: God forgives, leo: stand, ivy: { pose: hold-wide, eyes: normal }, holds: { truck: ivy } }
+      - { at: Trespasses, go: yard, camera: toy, holds: { truck: leo }, ivy: { eyes: sad }, leo: { mouth: straight } }
+      - { at: God forgives, leo: { pose: stand, mouth: auto }, ivy: { pose: hold-wide, eyes: normal }, holds: { truck: ivy } }
       - { at: Then we, go: home, camera: talk, sister: stand, kid: hands-back }
       - { at: and to keep, sister: pray-standing, kid: pray-standing }
 

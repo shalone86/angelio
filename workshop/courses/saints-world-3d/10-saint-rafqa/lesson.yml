@@ -244,7 +244,7 @@ sections:
       - { at: 0, camera: wide, rafqa-r: { pose: hold-out, eyes: closed } }
       - { at: Then came a, go: feast, camera: wide, nun-1: pray-standing, nun-2: pray-standing, nun-3: pray-standing, nun-4: pray-standing }
       - { at: And she crawled, show: rafqa-f, rafqa-f: { pose: kneel, eyes: closed } }
-      - { at: Everyone was so, nun-1: hands-up, nun-2: { pose: hold-wide, eyes: wide }, nun-3: hands-up, nun-4: { pose: hold-wide, eyes: wide } }
+      - { at: Everyone was so, nun-1: { pose: hands-up, mouth: surprised }, nun-2: { pose: hold-wide, eyes: wide }, nun-3: { pose: hands-up, mouth: surprised }, nun-4: { pose: hold-wide, eyes: wide } }
 
   # 5. Heaven, and today
   - id: heaven
