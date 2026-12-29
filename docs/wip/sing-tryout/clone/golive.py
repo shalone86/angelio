@@ -19,7 +19,7 @@ for i in sys.argv[1:]:
     b=io.BytesIO(); sf.write(b,librosa.resample(y,orig_sr=sr,target_sr=32000).clip(-1,1),32000,format='WAV',subtype='PCM_16'); b=b.getvalue()
     if old: call(B+f"history/{i}-en-{old['saved'].replace(':','-')}.wav",call(B+f'audio/{i}-en.wav'),'audio/wav')
     call(B+f'audio/{i}-en.wav',b,'audio/wav'); s=now()
-    L=json.loads(call(B+'sung.json')); L.setdefault(i,{})['en']=dict(lead=.6,saved=s,bytes=len(b)); call(B+'sung.json',json.dumps(L,separators=(',',':')).encode(),'application/json')
+    L=json.loads(call(B+'sung.json')); L.setdefault(i,{})['en']=dict(lead=.6,saved=s,bytes=len(b),synthetic=True); call(B+'sung.json',json.dumps(L,separators=(',',':')).encode(),'application/json')
     mine[i]=s; json.dump(mine,open(M,'w')); done.append((i,s,b))
 time.sleep(22); L=json.loads(pub('https://angelio.org/api/hymns/sung'))
 for i,s,b in done: print(i,'listed' if L.get(i,{}).get('en',{}).get('saved')==s else 'NOT LISTED','same sound' if pub(f'https://angelio.org/api/hymns/audio?id={i}&lang=en&v={s}')==b else 'DIFFERENT')

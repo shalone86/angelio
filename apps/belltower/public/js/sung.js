@@ -12,7 +12,7 @@ export function fromStudio(doc) {
   for (const [id, langs] of Object.entries(doc && typeof doc === "object" ? doc : {})) {
     for (const [lang, v] of Object.entries(langs && typeof langs === "object" ? langs : {})) {
       if (!v || typeof v !== "object") continue;
-      (out[id] ??= {})[lang] = { src: `/api/hymns/audio?id=${encodeURIComponent(id)}&lang=${encodeURIComponent(lang)}&v=${encodeURIComponent(v.saved ?? "")}`, lead: Number(v.lead) || 0 };
+      (out[id] ??= {})[lang] = { src: `/api/hymns/audio?id=${encodeURIComponent(id)}&lang=${encodeURIComponent(lang)}&v=${encodeURIComponent(v.saved ?? "")}`, lead: Number(v.lead) || 0, ...(v.synthetic === true ? { synthetic: true } : {}) };
     }
   }
   return out;
@@ -47,4 +47,6 @@ export const voicesFor = (hymn, lang = "en", all = live) => {
   const coded = hymn?.eastern || hymn?.chant ? ["choir", "bells"] : ["bells", "choir"];
   return sungFor(hymn?.id, lang, all) ? ["sung", ...coded] : coded;
 };
+/** For grown-ups, under a hymn whose voice is a clone (his ask, Dec 29, 2026). A hymn he records himself doesn't show it. */
+export const SYNTHETIC_NOTE = "For grown-ups: the vocals on this hymn are synthetic and for reference only.";
 export const VOICE_LABELS = { sung: "🎤 Voice", choir: "🎶 Choir", bells: "🔔 Bells" };
