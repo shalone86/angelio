@@ -259,7 +259,7 @@
         "magi-road": { pos: [1.0, 2.0, 7.8], look: [-1.8, 0.8, 1.2] },          // the magi on their way in, under the star               // the holy family with room for visitors     // Mary, Joseph and the baby, from in front
         "manger-close": { pos: [0.05, 1.0, 0.1], look: [0.0, 0.5, -0.9] },
         baby: { pos: [0.0, 1.6, -0.05], look: [-0.04, 0.42, -0.85] },        // looking down at the Child in the straw
-        animals: { pos: [0.0, 1.45, 0.6], look: [0.0, 0.45, -1.75] },
+        animals: { pos: [0.0, 1.52, 0.788], look: [0.0, 0.57, -1.75] },
         field: { pos: [2.6, 1.5, 3.6], look: [3.9, 1.0, -0.8] },
         angel: { pos: [3.2, 2.0, 3.4], look: [4.6, 1.3, -2.6] },
         gifts: { pos: [0.1, 1.9, 5.6], look: [0.05, 1.75, -0.5] },

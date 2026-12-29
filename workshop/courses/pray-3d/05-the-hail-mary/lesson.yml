@@ -82,8 +82,8 @@ stage:
         joseph-b: { body: man-beard, figure: joseph-idle, mark: father, pose: pray-standing, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060" } }
       props:
         manger: { kit: manger, mark: manger, baby: false }
-        ox: { kit: ox, mark: ox }
-        donkey: { kit: donkey, mark: donkey }
+        ox: { kit: ox, mark: ox, size: 1.6, calm: true }   # the big calm ox (his yes, Dec 29)
+        donkey: { kit: donkey, mark: donkey, size: 0.045 }
         star: { kit: bethlehem-star, mark: star }
 
 sections:

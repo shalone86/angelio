@@ -54,8 +54,8 @@ stage:
         shep-2: { body: child, figure: samuel-idle, mark: shep-2, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e" } }
       props:
         manger: { kit: manger, mark: manger, baby: false }
-        ox: { kit: ox, mark: ox }
-        donkey: { kit: donkey, mark: donkey }
+        ox: { kit: ox, mark: ox, size: 1.6, calm: true }   # the big calm ox (his yes, Dec 29)
+        donkey: { kit: donkey, mark: donkey, size: 0.045 }
         star: { kit: bethlehem-star, mark: star }
     jordan:
       set: rosary-jordan
