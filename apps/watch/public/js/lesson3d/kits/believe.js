@@ -339,6 +339,9 @@
     const brush = new THREE.Group(), handle = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.3, 0.025), new THREE.MeshLambertMaterial({ color: "#c0262d" }));
     const tip = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.06, 0.035), new THREE.MeshLambertMaterial({ color: "#2a1a10" }));
     handle.position.y = 0.18; brush.add(handle, tip); brush.rotation.z = -0.5; brush.rotation.x = 0.4; easel.add(brush);
+    // an artist's room is never bare: finished pictures on the wall, a shelf, curtains, a plant, a rug
+    { const { furnish: f } = root.LessonCore, z = -2.33; f.photo(THREE, scene, -2.3, 1.95, z, { w: 0.62, h: 0.48, frame: "#8a5a32", seed: 2 }); f.photo(THREE, scene, -2.35, 1.28, z, { w: 0.46, h: 0.36, frame: "#c9a24a", seed: 7 }); f.photo(THREE, scene, -1.62, 2.12, z, { w: 0.42, h: 0.34, frame: "#6e4526", seed: 5 }); f.holyPicture(THREE, scene, 0.42, 2.05, z, { kind: "marian", w: 0.34 });
+      f.curtains(THREE, scene, wx, ww, wy, wy + wh, -2.26, { color: "#5a9a8a", rod: "#8a5a32" }); f.plant(THREE, scene, -1.35, -2.0, { kind: "snake" }); f.rug(THREE, scene, -0.1, 0.15, 2.6, 1.5, { colors: ["#c8643a", "#f0d8a0", "#3f7a8a"] }); }
     // a palette and paint pots on a stool
     box(0.5, 0.5, 0.5, "#a8743f", 1.15, 0.25, -0.7);
     const palette = box(0.5, 0.03, 0.36, "#d8b07a", 1.15, 0.52, -0.7); palette.rotation.y = 0.4;
