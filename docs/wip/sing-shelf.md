@@ -157,6 +157,11 @@ One button in the sing-along steps through them and remembers the last:
 - **Batch of Dec 29, all from the "Go Tell It" sample, tuned.** Speech-to-text heard every word right. Notes within 1/10 of a half step (within 1/4):
   Holy 42 of 48 (48), chant 25 of 45 (39), Lord I Want to Be a Christian 41 of 51 (49), Jacob's Ladder 24 of 29 (29), Faith of Our Fathers 30 of 54 (45),
   Holy God 43 of 54 (52), Joyful 38 of 62 (58). The chant and Faith of Our Fathers are the least exact. Accent and likeness: only he can judge.
+- **His plan and rule (Dec 29):** the clone sings most hymns; he records the few it can't (Slavonic, any we can't get right). "better goofy and
+  available to learn that just bells and a synth choir." **A new hymn goes straight on the site once the checker hears every word right**, and he is told which;
+  one with a wrong word waits for him. Goofy vowels are fine; a word that sounds like another word is not. The Our Father stays up while a better one is tried.
+- **Order:** the carols, then emmanuel, old, queen, ghost, forty, expected, stars, sacred, stabat, king, worship, sabaoth, praise, name, blessed (names in
+  `verses.py`; about 3 hours of singing), then the chants whose words aren't split by syllable (christ-risen-1906, trisagion, lord-have-mercy).
 - **His voice stays out of the repo** and off outside services unless he says so.
 
 ## Stand-in until he records: the tune on "la" or "doo" (his idea, Dec 21): no
