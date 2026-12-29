@@ -358,198 +358,198 @@
    "dur": 13.331
   },
   "what-is": {
-   "text": "What is heaven? A very big toy store, being with God, or a long nap on a cloud?",
-   "key": "qwen:own-f|1.0|What is heaven? A very big toy store, being with God, or a long nap on a cloud?",
+   "text": "What is heaven? A very big toy store? Being with God? Or a long nap on a cloud?",
+   "key": "qwen:own-f|1.0|What is heaven? A very big toy store? Being with God? Or a long nap on a cloud?",
    "words": [
     [
-     0.35,
-     0.545,
+     0.373,
+     0.866,
      "What"
     ],
     [
-     0.558,
-     0.698,
+     0.897,
+     1.253,
      "is"
     ],
     [
-     0.707,
-     1.011,
+     1.276,
+     2.043,
      "heaven?"
     ],
     [
-     1.744,
-     1.828,
+     2.957,
+     3.053,
      "A"
     ],
     [
-     1.833,
-     1.98,
+     3.059,
+     3.229,
      "very"
     ],
     [
-     1.99,
-     2.105,
+     3.24,
+     3.373,
      "big"
     ],
     [
-     2.113,
-     2.228,
+     3.381,
+     3.514,
      "toy"
     ],
     [
-     2.235,
-     2.383,
-     "store,"
+     3.523,
+     3.693,
+     "store?"
     ],
     [
-     2.507,
-     3.055,
-     "being"
+     4.394,
+     4.744,
+     "Being"
     ],
     [
-     3.09,
-     3.52,
+     4.767,
+     5.041,
      "with"
     ],
     [
-     3.547,
-     3.977,
-     "God,"
+     5.058,
+     5.333,
+     "God?"
     ],
     [
-     4.13,
-     4.279,
-     "or"
+     6.05,
+     6.196,
+     "Or"
     ],
     [
-     4.289,
-     4.439,
+     6.205,
+     6.351,
      "a"
     ],
     [
-     4.448,
-     4.656,
+     6.36,
+     6.562,
      "long"
     ],
     [
-     4.669,
-     4.876,
+     6.575,
+     6.777,
      "nap"
     ],
     [
-     4.89,
-     5.04,
+     6.789,
+     6.935,
      "on"
     ],
     [
-     5.049,
-     5.199,
+     6.944,
+     7.09,
      "a"
     ],
     [
-     5.208,
-     5.531,
+     7.099,
+     7.413,
      "cloud?"
     ]
    ],
-   "dur": 6.119
+   "dur": 7.968
   },
   "what-is-recap": {
-   "text": "What is heaven? A very big toy store, being with God, or a long nap on a cloud?",
-   "key": "qwen:own-f|1.0|What is heaven? A very big toy store, being with God, or a long nap on a cloud?",
+   "text": "What is heaven? A very big toy store? Being with God? Or a long nap on a cloud?",
+   "key": "qwen:own-f|1.0|What is heaven? A very big toy store? Being with God? Or a long nap on a cloud?",
    "words": [
     [
-     0.35,
-     0.545,
+     0.373,
+     0.866,
      "What"
     ],
     [
-     0.558,
-     0.698,
+     0.897,
+     1.253,
      "is"
     ],
     [
-     0.707,
-     1.011,
+     1.276,
+     2.043,
      "heaven?"
     ],
     [
-     1.744,
-     1.828,
+     2.957,
+     3.053,
      "A"
     ],
     [
-     1.833,
-     1.98,
+     3.059,
+     3.229,
      "very"
     ],
     [
-     1.99,
-     2.105,
+     3.24,
+     3.373,
      "big"
     ],
     [
-     2.113,
-     2.228,
+     3.381,
+     3.514,
      "toy"
     ],
     [
-     2.235,
-     2.383,
-     "store,"
+     3.523,
+     3.693,
+     "store?"
     ],
     [
-     2.507,
-     3.055,
-     "being"
+     4.394,
+     4.744,
+     "Being"
     ],
     [
-     3.09,
-     3.52,
+     4.767,
+     5.041,
      "with"
     ],
     [
-     3.547,
-     3.977,
-     "God,"
+     5.058,
+     5.333,
+     "God?"
     ],
     [
-     4.13,
-     4.279,
-     "or"
+     6.05,
+     6.196,
+     "Or"
     ],
     [
-     4.289,
-     4.439,
+     6.205,
+     6.351,
      "a"
     ],
     [
-     4.448,
-     4.656,
+     6.36,
+     6.562,
      "long"
     ],
     [
-     4.669,
-     4.876,
+     6.575,
+     6.777,
      "nap"
     ],
     [
-     4.89,
-     5.04,
+     6.789,
+     6.935,
      "on"
     ],
     [
-     5.049,
-     5.199,
+     6.944,
+     7.09,
      "a"
     ],
     [
-     5.208,
-     5.531,
+     7.099,
+     7.413,
      "cloud?"
     ]
    ],
-   "dur": 6.119
+   "dur": 7.968
   },
   "lead-2": {
    "text": "Being with God! And who is in heaven with Jesus? All the saints, the angels, and the Virgin Mary! They are still our family! The Catechism says",
@@ -750,481 +750,481 @@
    "key": "qwen:own-f|1.0|The saints in heaven and all of us here are one family. We call this the communion of saints. When we pray in church, the saints pray with us! And you can ask them to pray for you. Saint Nicholas, pray for us! Saint Lucy, pray for us!",
    "words": [
     [
-     0.432,
-     0.597,
+     0.437,
+     0.616,
      "The"
     ],
     [
-     0.607,
-     1.025,
+     0.627,
+     1.082,
      "saints"
     ],
     [
-     1.052,
-     1.217,
+     1.111,
+     1.29,
      "in"
     ],
     [
-     1.227,
-     1.582,
+     1.301,
+     1.686,
      "heaven"
     ],
     [
-     1.605,
-     1.833,
+     1.711,
+     1.959,
      "and"
     ],
     [
-     1.847,
-     2.012,
+     1.975,
+     2.154,
      "all"
     ],
     [
-     2.023,
-     2.188,
+     2.165,
+     2.344,
      "of"
     ],
     [
-     2.198,
-     2.363,
+     2.355,
+     2.534,
      "us"
     ],
     [
-     2.373,
-     2.601,
+     2.546,
+     2.794,
      "here"
     ],
     [
-     2.616,
-     2.781,
+     2.809,
+     2.988,
      "are"
     ],
     [
-     2.791,
-     3.019,
+     3.0,
+     3.248,
      "one"
     ],
     [
-     3.034,
-     3.452,
+     3.263,
+     3.718,
      "family."
     ],
     [
-     4.14,
-     4.281,
+     4.664,
+     4.815,
      "We"
     ],
     [
-     4.29,
-     4.484,
+     4.825,
+     5.034,
      "call"
     ],
     [
-     4.497,
-     4.691,
+     5.047,
+     5.256,
      "this"
     ],
     [
-     4.704,
-     4.844,
+     5.269,
+     5.42,
      "the"
     ],
     [
-     4.853,
-     5.372,
+     5.43,
+     5.987,
      "communion"
     ],
     [
-     5.405,
-     5.546,
+     6.023,
+     6.174,
      "of"
     ],
     [
-     5.555,
-     5.912,
+     6.183,
+     6.567,
      "saints."
     ],
     [
-     6.856,
-     7.053,
+     7.409,
+     7.623,
      "When"
     ],
     [
-     7.066,
-     7.208,
+     7.637,
+     7.791,
      "we"
     ],
     [
-     7.217,
-     7.469,
+     7.801,
+     8.074,
      "pray"
     ],
     [
-     7.485,
-     7.628,
+     8.091,
+     8.245,
      "in"
     ],
     [
-     7.637,
-     7.944,
+     8.255,
+     8.587,
      "church,"
     ],
     [
-     8.28,
-     8.403,
+     8.956,
+     9.093,
      "the"
     ],
     [
-     8.41,
-     8.721,
+     9.102,
+     9.449,
      "saints"
     ],
     [
-     8.741,
-     8.958,
+     9.471,
+     9.713,
      "pray"
     ],
     [
-     8.971,
-     9.141,
+     9.728,
+     9.918,
      "with"
     ],
     [
-     9.152,
-     9.274,
+     9.93,
+     10.067,
      "us!"
     ],
     [
-     10.034,
-     10.223,
+     10.762,
+     11.03,
      "And"
     ],
     [
-     10.235,
-     10.372,
+     11.047,
+     11.241,
      "you"
     ],
     [
-     10.381,
-     10.57,
+     11.253,
+     11.521,
      "can"
     ],
     [
-     10.582,
-     10.771,
+     11.539,
+     11.807,
      "ask"
     ],
     [
-     10.783,
-     10.972,
+     11.824,
+     12.092,
      "them"
     ],
     [
-     10.984,
-     11.121,
+     12.109,
+     12.303,
      "to"
     ],
     [
-     11.13,
-     11.372,
+     12.316,
+     12.658,
      "pray"
     ],
     [
-     11.387,
-     11.576,
+     12.68,
+     12.949,
      "for"
     ],
     [
-     11.588,
-     11.725,
+     12.966,
+     13.159,
      "you."
     ],
     [
-     12.907,
-     13.145,
+     13.805,
+     14.044,
      "Saint"
     ],
     [
-     13.161,
-     13.485,
+     14.059,
+     14.383,
      "Nicholas,"
     ],
     [
-     13.919,
-     14.168,
+     14.818,
+     15.067,
      "pray"
     ],
     [
-     14.184,
-     14.379,
+     15.083,
+     15.278,
      "for"
     ],
     [
-     14.392,
-     14.533,
+     15.291,
+     15.431,
      "us!"
     ],
     [
-     15.246,
-     15.559,
+     16.145,
+     16.458,
      "Saint"
     ],
     [
-     15.579,
-     15.836,
+     16.478,
+     16.735,
      "Lucy,"
     ],
     [
-     16.116,
-     16.378,
+     17.015,
+     17.277,
      "pray"
     ],
     [
-     16.395,
-     16.6,
+     17.294,
+     17.499,
      "for"
     ],
     [
-     16.614,
-     16.762,
+     17.512,
+     17.661,
      "us!"
     ]
    ],
-   "dur": 17.366
+   "dur": 18.264
   },
   "saints-q": {
-   "text": "What do the saints in heaven do for us? They pray for us, they clean our rooms, or they forget about us?",
-   "key": "qwen:own-f|1.0|What do the saints in heaven do for us? They pray for us, they clean our rooms, or they forget about us?",
+   "text": "What do the saints in heaven do for us? They pray for us? They clean our rooms? Or they forget about us?",
+   "key": "qwen:own-f|1.0|What do the saints in heaven do for us? They pray for us? They clean our rooms? Or they forget about us?",
    "words": [
     [
-     0.332,
-     0.559,
+     0.373,
+     0.552,
      "What"
     ],
     [
-     0.574,
-     0.737,
+     0.564,
+     0.693,
      "do"
     ],
     [
-     0.748,
-     0.912,
+     0.702,
+     0.831,
      "the"
     ],
     [
-     0.922,
-     1.338,
+     0.84,
+     1.169,
      "saints"
     ],
     [
-     1.364,
-     1.528,
+     1.19,
+     1.32,
      "in"
     ],
     [
-     1.538,
-     1.891,
+     1.328,
+     1.607,
      "heaven"
     ],
     [
-     1.913,
-     2.077,
+     1.625,
+     1.755,
      "do"
     ],
     [
-     2.088,
-     2.314,
+     1.763,
+     1.943,
      "for"
     ],
     [
-     2.329,
-     2.493,
+     1.954,
+     2.084,
      "us?"
     ],
     [
-     3.2,
-     3.402,
+     2.957,
+     3.132,
      "They"
     ],
     [
-     3.415,
-     3.673,
+     3.144,
+     3.368,
      "pray"
     ],
     [
-     3.689,
-     3.891,
+     3.382,
+     3.558,
      "for"
     ],
     [
-     3.904,
-     4.049,
-     "us,"
+     3.569,
+     3.696,
+     "us?"
     ],
     [
-     4.059,
-     4.26,
-     "they"
+     4.394,
+     4.591,
+     "They"
     ],
     [
-     4.273,
-     4.531,
+     4.604,
+     4.856,
      "clean"
     ],
     [
-     4.547,
-     4.749,
+     4.872,
+     5.069,
      "our"
     ],
     [
-     4.762,
-     5.02,
-     "rooms,"
+     5.082,
+     5.334,
+     "rooms?"
     ],
     [
-     5.036,
-     5.182,
-     "or"
+     6.05,
+     6.219,
+     "Or"
     ],
     [
-     5.191,
-     5.393,
+     6.23,
+     6.464,
      "they"
     ],
     [
-     5.406,
-     5.719,
+     6.479,
+     6.843,
      "forget"
     ],
     [
-     5.739,
-     6.053,
+     6.866,
+     7.23,
      "about"
     ],
     [
-     6.073,
-     6.219,
+     7.253,
+     7.422,
      "us?"
     ]
    ],
-   "dur": 6.81
+   "dur": 7.968
   },
   "saints-q-recap": {
-   "text": "What do the saints in heaven do for us? They pray for us, they clean our rooms, or they forget about us?",
-   "key": "qwen:own-f|1.0|What do the saints in heaven do for us? They pray for us, they clean our rooms, or they forget about us?",
+   "text": "What do the saints in heaven do for us? They pray for us? They clean our rooms? Or they forget about us?",
+   "key": "qwen:own-f|1.0|What do the saints in heaven do for us? They pray for us? They clean our rooms? Or they forget about us?",
    "words": [
     [
-     0.332,
-     0.559,
+     0.373,
+     0.552,
      "What"
     ],
     [
-     0.574,
-     0.737,
+     0.564,
+     0.693,
      "do"
     ],
     [
-     0.748,
-     0.912,
+     0.702,
+     0.831,
      "the"
     ],
     [
-     0.922,
-     1.338,
+     0.84,
+     1.169,
      "saints"
     ],
     [
-     1.364,
-     1.528,
+     1.19,
+     1.32,
      "in"
     ],
     [
-     1.538,
-     1.891,
+     1.328,
+     1.607,
      "heaven"
     ],
     [
-     1.913,
-     2.077,
+     1.625,
+     1.755,
      "do"
     ],
     [
-     2.088,
-     2.314,
+     1.763,
+     1.943,
      "for"
     ],
     [
-     2.329,
-     2.493,
+     1.954,
+     2.084,
      "us?"
     ],
     [
-     3.2,
-     3.402,
+     2.957,
+     3.132,
      "They"
     ],
     [
-     3.415,
-     3.673,
+     3.144,
+     3.368,
      "pray"
     ],
     [
-     3.689,
-     3.891,
+     3.382,
+     3.558,
      "for"
     ],
     [
-     3.904,
-     4.049,
-     "us,"
+     3.569,
+     3.696,
+     "us?"
     ],
     [
-     4.059,
-     4.26,
-     "they"
+     4.394,
+     4.591,
+     "They"
     ],
     [
-     4.273,
-     4.531,
+     4.604,
+     4.856,
      "clean"
     ],
     [
-     4.547,
-     4.749,
+     4.872,
+     5.069,
      "our"
     ],
     [
-     4.762,
-     5.02,
-     "rooms,"
+     5.082,
+     5.334,
+     "rooms?"
     ],
     [
-     5.036,
-     5.182,
-     "or"
+     6.05,
+     6.219,
+     "Or"
     ],
     [
-     5.191,
-     5.393,
+     6.23,
+     6.464,
      "they"
     ],
     [
-     5.406,
-     5.719,
+     6.479,
+     6.843,
      "forget"
     ],
     [
-     5.739,
-     6.053,
+     6.866,
+     7.23,
      "about"
     ],
     [
-     6.073,
-     6.219,
+     7.253,
+     7.422,
      "us?"
     ]
    ],
-   "dur": 6.81
+   "dur": 7.968
   },
   "lead-3": {
    "text": "They pray for us! Now, can we buy a ticket to heaven? No! Heaven is a gift from God. The Catechism says",
@@ -1713,178 +1713,178 @@
    "dur": 19.929
   },
   "opened": {
-   "text": "Who opened heaven for us? A king with a big key, a clever explorer, or Jesus?",
-   "key": "qwen:own-f|1.0|Who opened heaven for us? A king with a big key, a clever explorer, or Jesus?",
+   "text": "Who opened heaven for us? A king with a big key? A clever explorer? Or Jesus?",
+   "key": "qwen:own-f|1.0|Who opened heaven for us? A king with a big key? A clever explorer? Or Jesus?",
    "words": [
     [
-     0.34,
-     0.469,
+     0.258,
+     0.375,
      "Who"
     ],
     [
-     0.477,
-     0.805,
+     0.383,
+     0.68,
      "opened"
     ],
     [
-     0.826,
-     1.104,
+     0.699,
+     0.951,
      "heaven"
     ],
     [
-     1.122,
-     1.301,
+     0.967,
+     1.129,
      "for"
     ],
     [
-     1.312,
-     1.441,
+     1.14,
+     1.257,
      "us?"
     ],
     [
-     2.24,
-     2.358,
+     2.132,
+     2.293,
      "A"
     ],
     [
-     2.365,
-     2.528,
+     2.303,
+     2.527,
      "king"
     ],
     [
-     2.538,
-     2.701,
+     2.541,
+     2.764,
      "with"
     ],
     [
-     2.711,
-     2.829,
+     2.778,
+     2.94,
      "a"
     ],
     [
-     2.836,
-     2.999,
+     2.95,
+     3.173,
      "big"
     ],
     [
-     3.009,
-     3.126,
-     "key,"
+     3.187,
+     3.349,
+     "key?"
     ],
     [
-     3.334,
-     3.5,
-     "a"
+     3.954,
+     4.103,
+     "A"
     ],
     [
-     3.51,
-     3.868,
+     4.112,
+     4.434,
      "clever"
     ],
     [
-     3.891,
-     4.44,
-     "explorer,"
+     4.455,
+     4.949,
+     "explorer?"
     ],
     [
-     4.603,
-     4.875,
-     "or"
+     5.809,
+     5.912,
+     "Or"
     ],
     [
-     4.892,
-     5.583,
+     5.919,
+     6.181,
      "Jesus?"
     ]
    ],
-   "dur": 6.27
+   "dur": 6.664
   },
   "opened-recap": {
-   "text": "Who opened heaven for us? A king with a big key, a clever explorer, or Jesus?",
-   "key": "qwen:own-f|1.0|Who opened heaven for us? A king with a big key, a clever explorer, or Jesus?",
+   "text": "Who opened heaven for us? A king with a big key? A clever explorer? Or Jesus?",
+   "key": "qwen:own-f|1.0|Who opened heaven for us? A king with a big key? A clever explorer? Or Jesus?",
    "words": [
     [
-     0.34,
-     0.469,
+     0.258,
+     0.375,
      "Who"
     ],
     [
-     0.477,
-     0.805,
+     0.383,
+     0.68,
      "opened"
     ],
     [
-     0.826,
-     1.104,
+     0.699,
+     0.951,
      "heaven"
     ],
     [
-     1.122,
-     1.301,
+     0.967,
+     1.129,
      "for"
     ],
     [
-     1.312,
-     1.441,
+     1.14,
+     1.257,
      "us?"
     ],
     [
-     2.24,
-     2.358,
+     2.132,
+     2.293,
      "A"
     ],
     [
-     2.365,
-     2.528,
+     2.303,
+     2.527,
      "king"
     ],
     [
-     2.538,
-     2.701,
+     2.541,
+     2.764,
      "with"
     ],
     [
-     2.711,
-     2.829,
+     2.778,
+     2.94,
      "a"
     ],
     [
-     2.836,
-     2.999,
+     2.95,
+     3.173,
      "big"
     ],
     [
-     3.009,
-     3.126,
-     "key,"
+     3.187,
+     3.349,
+     "key?"
     ],
     [
-     3.334,
-     3.5,
-     "a"
+     3.954,
+     4.103,
+     "A"
     ],
     [
-     3.51,
-     3.868,
+     4.112,
+     4.434,
      "clever"
     ],
     [
-     3.891,
-     4.44,
-     "explorer,"
+     4.455,
+     4.949,
+     "explorer?"
     ],
     [
-     4.603,
-     4.875,
-     "or"
+     5.809,
+     5.912,
+     "Or"
     ],
     [
-     4.892,
-     5.583,
+     5.919,
+     6.181,
      "Jesus?"
     ]
    ],
-   "dur": 6.27
+   "dur": 6.664
   },
   "lead-4": {
    "text": "Jesus did! And there is more good news. One day, Jesus will come again! An Eastern Catholic catechism says",
@@ -2348,218 +2348,218 @@
    "dur": 18.459
   },
   "new-q": {
-   "text": "What will Jesus do when he comes again? Take a long trip, make everything new, or play hide and seek?",
-   "key": "qwen:own-f|1.0|What will Jesus do when he comes again? Take a long trip, make everything new, or play hide and seek?",
+   "text": "What will Jesus do when he comes again? Take a long trip? Make everything new? Or play hide and seek?",
+   "key": "qwen:own-f|1.0|What will Jesus do when he comes again? Take a long trip? Make everything new? Or play hide and seek?",
    "words": [
     [
-     0.376,
-     0.585,
+     0.471,
+     0.709,
      "What"
     ],
     [
-     0.598,
-     0.807,
+     0.724,
+     0.961,
      "will"
     ],
     [
-     0.821,
-     1.204,
+     0.976,
+     1.411,
      "Jesus"
     ],
     [
-     1.228,
-     1.379,
+     1.438,
+     1.61,
      "do"
     ],
     [
-     1.389,
-     1.598,
+     1.621,
+     1.858,
      "when"
     ],
     [
-     1.611,
-     1.762,
+     1.873,
+     2.044,
      "he"
     ],
     [
-     1.772,
-     2.039,
+     2.055,
+     2.358,
      "comes"
     ],
     [
-     2.056,
-     2.323,
+     2.377,
+     2.68,
      "again?"
     ],
     [
-     3.097,
-     3.38,
+     3.419,
+     3.624,
      "Take"
     ],
     [
-     3.398,
-     3.558,
+     3.638,
+     3.754,
      "a"
     ],
     [
-     3.568,
-     3.79,
+     3.761,
+     3.922,
      "long"
     ],
     [
-     3.804,
-     4.087,
-     "trip,"
+     3.932,
+     4.138,
+     "trip?"
     ],
     [
-     4.105,
-     4.388,
-     "make"
+     4.86,
+     5.214,
+     "Make"
     ],
     [
-     4.406,
-     4.874,
+     5.236,
+     5.82,
      "everything"
     ],
     [
-     4.904,
-     5.064,
-     "new,"
+     5.858,
+     6.058,
+     "new?"
     ],
     [
-     5.074,
-     5.234,
-     "or"
+     6.613,
+     6.746,
+     "Or"
     ],
     [
-     5.244,
-     5.528,
+     6.754,
+     6.988,
      "play"
     ],
     [
-     5.546,
-     5.829,
+     7.003,
+     7.237,
      "hide"
     ],
     [
-     5.847,
-     6.069,
+     7.252,
+     7.435,
      "and"
     ],
     [
-     6.083,
-     6.304,
+     7.446,
+     7.629,
      "seek?"
     ]
    ],
-   "dur": 6.861
+   "dur": 8.232
   },
   "new-q-recap": {
-   "text": "What will Jesus do when he comes again? Take a long trip, make everything new, or play hide and seek?",
-   "key": "qwen:own-f|1.0|What will Jesus do when he comes again? Take a long trip, make everything new, or play hide and seek?",
+   "text": "What will Jesus do when he comes again? Take a long trip? Make everything new? Or play hide and seek?",
+   "key": "qwen:own-f|1.0|What will Jesus do when he comes again? Take a long trip? Make everything new? Or play hide and seek?",
    "words": [
     [
-     0.376,
-     0.585,
+     0.471,
+     0.709,
      "What"
     ],
     [
-     0.598,
-     0.807,
+     0.724,
+     0.961,
      "will"
     ],
     [
-     0.821,
-     1.204,
+     0.976,
+     1.411,
      "Jesus"
     ],
     [
-     1.228,
-     1.379,
+     1.438,
+     1.61,
      "do"
     ],
     [
-     1.389,
-     1.598,
+     1.621,
+     1.858,
      "when"
     ],
     [
-     1.611,
-     1.762,
+     1.873,
+     2.044,
      "he"
     ],
     [
-     1.772,
-     2.039,
+     2.055,
+     2.358,
      "comes"
     ],
     [
-     2.056,
-     2.323,
+     2.377,
+     2.68,
      "again?"
     ],
     [
-     3.097,
-     3.38,
+     3.419,
+     3.624,
      "Take"
     ],
     [
-     3.398,
-     3.558,
+     3.638,
+     3.754,
      "a"
     ],
     [
-     3.568,
-     3.79,
+     3.761,
+     3.922,
      "long"
     ],
     [
-     3.804,
-     4.087,
-     "trip,"
+     3.932,
+     4.138,
+     "trip?"
     ],
     [
-     4.105,
-     4.388,
-     "make"
+     4.86,
+     5.214,
+     "Make"
     ],
     [
-     4.406,
-     4.874,
+     5.236,
+     5.82,
      "everything"
     ],
     [
-     4.904,
-     5.064,
-     "new,"
+     5.858,
+     6.058,
+     "new?"
     ],
     [
-     5.074,
-     5.234,
-     "or"
+     6.613,
+     6.746,
+     "Or"
     ],
     [
-     5.244,
-     5.528,
+     6.754,
+     6.988,
      "play"
     ],
     [
-     5.546,
-     5.829,
+     7.003,
+     7.237,
      "hide"
     ],
     [
-     5.847,
-     6.069,
+     7.252,
+     7.435,
      "and"
     ],
     [
-     6.083,
-     6.304,
+     7.446,
+     7.629,
      "seek?"
     ]
    ],
-   "dur": 6.861
+   "dur": 8.232
   },
   "teach": {
    "text": "Now you're the teacher! What is heaven? Which sentence goes on the board? Heaven means being with God. Heaven is only a big cloud. Or, heaven is a prize for winning a race?",

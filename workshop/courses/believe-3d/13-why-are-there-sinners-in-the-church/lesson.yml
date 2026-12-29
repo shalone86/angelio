@@ -192,14 +192,14 @@ sections:
       - { at: but Jesus still, camera: wide, g12: stand, g10: stand }
 
   - id: holy-q
-    say: "Why is the Church holy? Because Jesus is holy, nobody ever sins, or it has a big door?"
+    say: "Why is the Church holy? Because Jesus is holy? Because nobody ever sins? Or because it has a big door?"
     ask:
       choose:
         - { text: "Jesus is holy", say: "Jesus is holy" }
         - { text: "Nobody ever sins", say: "nobody ever sins" }
         - { text: "It has a big door", say: "it has a big door" }
       answer: 1
-      recap: { say: "Why is the Church holy? Because Jesus is holy, nobody ever sins, or it has a big door?", q: "Why is the Church holy?", cues: [{ at: 0, dad: pockets, kid: arms-crossed }, { at: nobody ever, s2: think }] }
+      recap: { say: "Why is the Church holy? Because Jesus is holy? Because nobody ever sins? Or because it has a big door?", q: "Why is the Church holy?", cues: [{ at: 0, dad: pockets, kid: arms-crossed }, { at: nobody ever, s2: think }] }
     cues:
       - { at: 0, camera: ask }
 

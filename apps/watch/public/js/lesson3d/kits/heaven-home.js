@@ -304,7 +304,7 @@
     const bed = roseBush(THREE, 0.95, 1.22, 0.7); bed.position.set(0, 0, -6.0); scene.add(bed);   // a round rose bush where the path divides, seen through the open gate
     let open = 0; const at = (x, z) => ({ pos: [x, 0, z], face: toward(x, z, 0, 0.9) * 0.62 });
     return {
-      marks: { jesus: { pos: [0, 0, -1.35], face: 0 }, l1: at(-1.75, -0.55), l2: at(-2.95, -0.75), l3: at(-3.95, -1.35), r1: at(1.75, -0.55), r2: at(2.95, -0.75), r3: at(3.95, -1.35) },
+      marks: { jesus: { pos: [0, 0, -1.35], face: 0 }, "jesus-2": { pos: [0.56, 0, -1.2], face: -0.04 }, "mary-2": { pos: [-0.62, 0, -1.1], face: 0.12 } /* side by side, she at his right hand */, l1: at(-1.75, -0.55), l2: at(-2.95, -0.75), l3: at(-3.95, -1.35), r1: at(1.75, -0.55), r2: at(2.95, -0.75), r3: at(3.95, -1.35) },
       solids: [[-5.2, Z + 0.15, 6.0, 0.9, 2.8], [5.2, Z + 0.15, 6.0, 0.9, 2.8]], solidNames: ["the wall of heaven", "the wall of heaven"],
       shots: { wide: { pos: [0.2, 2.2, 6.4], look: [0, 1.45, -2.4] }, quote: { pos: [0.2, 2.1, 8.6], look: [0, 2.55, -2.6] } },
       parts: { "gates.open": { fade: 3.2, set(k) { open = k; g.part.set(k); } } },

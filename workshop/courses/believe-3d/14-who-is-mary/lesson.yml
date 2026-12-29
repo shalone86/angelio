@@ -27,7 +27,7 @@ thumb:
   zoom: 1.2
   hero:
     - { figure: mary-idle, size: 1.55, pos: [0, 0, 0], face: 0, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
-    - { kit: swaddled-baby, v: 0.027, pos: [-0.1, 0.42, 0.42] }
+    - { kit: baby-jesus, v: 0.085, lie: 1.3, pos: [0.04, 0.46, 0.55] }
     - { kit: lavender, scale: 0.8, pos: [-1.6, 0, -0.1] }
     - { kit: lavender, scale: 0.8, pos: [0.75, 0, -0.1] }
 stage:
@@ -54,8 +54,8 @@ stage:
         joseph-b: { body: man-beard, figure: joseph-idle, mark: father, pose: pray-standing, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060" } }
       props:
         manger: { kit: manger, mark: manger, baby: false }
-        ox:     { kit: ox, mark: ox }
-        donkey: { kit: donkey, mark: donkey }
+        ox:     { kit: ox, mark: ox, size: 1.6, calm: true }
+        donkey: { kit: donkey, mark: donkey, size: 0.045 }
         star:   { kit: bethlehem-star, mark: star }
     honor:
       set: mary-east-west
@@ -95,12 +95,12 @@ stage:
     heaven:
       set: heaven-gates   # the detailed one from lesson 15
       cast:
-        jesus-g: { body: man-beard, figure: jesus-risen-orans, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
-        mary-g: { body: woman, figure: mary-idle, mark: r1, pose: pray-standing, halo: add, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+        jesus-g: { body: man-beard, figure: jesus-risen-orans, mark: jesus-2, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        mary-g: { body: woman, figure: mary-idle, mark: mary-2, pose: pray-standing, halo: add, recolor: { "#2a4f8f": "#4a8bdb", "#203d70": "#4a8bdb", "#7b2333": "#a8324c" }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
         nicholas-g: { body: man-beard, figure: saint-nicholas-idle, mark: l1, pose: pray-standing, halo: add, look: { hair: "#d8d8d8", skin: "#c89060", eyes: "#2a1a10" } }
         bakhita-g: { body: woman, figure: saint-bakhita-idle, mark: l2, pose: pray-standing, halo: add, look: { hair: "#141014", skin: "#6f4329", eyes: "#2a1a10" } }
-        carlo-g: { body: man, figure: saint-carlo-idle, mark: r2, pose: pray-standing, halo: add, look: { hair: "#2a1c14", skin: "#e2b085", eyes: "#2a1a10" } }
-        olga-g: { body: woman, figure: saint-olga-idle, mark: r3, pose: pray-standing, halo: add, look: { hair: "#5a3a1e", skin: "#f0c69a", eyes: "#2a1a10" } }
+        carlo-g: { body: man, figure: saint-carlo-idle, mark: r1, pose: pray-standing, halo: add, look: { hair: "#2a1c14", skin: "#e2b085", eyes: "#2a1a10" } }
+        olga-g: { body: woman, figure: saint-olga-idle, mark: r2, pose: pray-standing, halo: add, look: { hair: "#5a3a1e", skin: "#f0c69a", eyes: "#2a1a10" } }
         kateri-g: { body: woman, figure: saint-kateri-idle, mark: l3, pose: pray-standing, halo: add, look: { hair: "#1a171c", eyes: "#2a1a10", skin: "#c08050" } }
 
 sections:
@@ -135,14 +135,14 @@ sections:
       - { at: She said yes, mary-n: { pose: pray, head: ahead } }
 
   - id: yes-q
-    say: "What did the Virgin Mary say to God? No, yes, or maybe later?"
+    say: "What did the Virgin Mary say to God? No? Yes? Or maybe later?"
     ask:
       choose:
         - { text: "No", say: "No" }
-        - { text: "Yes", say: "yes" }
+        - { text: "Yes", say: "Yes" }
         - { text: "Maybe later", say: "maybe later" }
       answer: 2
-      recap: { say: "What did the Virgin Mary say to God? No, yes, or maybe later?", q: "What did the Virgin Mary say to God?", cues: [{ at: 0, dad: think, kid: think }, { at: maybe later, s1: hands-back }] }
+      recap: { say: "What did the Virgin Mary say to God? No? Yes? Or maybe later?", q: "What did the Virgin Mary say to God?", cues: [{ at: 0, dad: think, kid: think }, { at: maybe later, s1: hands-back }] }
     cues: [{ at: 0, camera: ask }]
 
   # 2. The Mother of God
@@ -232,7 +232,7 @@ sections:
   - id: explain-4
     say: >-
       God took her to heaven, body and soul! Eastern Catholics call this feast the Dormition. That means
-      falling asleep. Roman Catholics call it the Assumption. Now the Virgin Mary is with Jesus, and she prays for us. We worship only God. But we love the Virgin Mary, and we
+      falling asleep. Roman Catholics call it the Assumption. Now, the Virgin Mary is with Jesus, and she prays for us. We worship only God. But we love the Virgin Mary, and we
       honor her with icons and with statues. And we ask her, Mother of Jesus, please pray for us!
     cues:
       - { at: 0, camera: wide }
@@ -255,7 +255,7 @@ sections:
   - id: teach
     say: >-
       Now you're the teacher! Who is the Virgin Mary? Which sentence goes on the board?
-      She is one of the angels. She is the Mother of God, and our mother. Or, she lived on the moon?
+      She is one of the angels. She is the Mother of God, and our mother. Or she lived on the moon.
     ask:
       choose:
         - { text: She is one of the angels., say: She is one of the angels }

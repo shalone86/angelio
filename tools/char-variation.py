@@ -4118,8 +4118,10 @@ def host_dad(pose="idle"):
             if v.get(q) == HAIR: v[q] = "#2c292b"                    # the beard, a little lighter than the hoodie (his note, Dec 27)
         for x, y, z, c in ((2, 2, e - 2, "#75716f"), (5, 2, e - 1, "#4e4b4a"), (5, 3, e - 1, "#75716f"), (1, 3, e, "#4e4b4a")):
             if v.get((x, y, z)) in (HAIR, "#2c292b"): v[(x, y, z)] = c
-        for x in (2, 3, 4): v.setdefault((x, 6, e - 2), "#0d0d10")   # the hood on his back
-        if (3, 5, e - 3) not in v and e > 4: v[(3, 5, e - 3)] = "#0d0d10"
+        if e > 4:                                                    # the hood, lying right against his back in every frame (his note, Dec 28: from the side it stood a block away from him)
+            for x, z in ((2, e - 2), (3, e - 2), (4, e - 2), (3, e - 3)):
+                ys = [y for a, y, b in v if a == x and b == z]
+                if ys: v.setdefault((x, max(ys) + 1, z), "#1a1a1e")
         if e > 4:                                                    # (his crouched frame hides the chest)
             for x in (2, 4): v[(x, min(y for a, y, z in v if a == x and z == e - 3), e - 3)] = "#08080a"
         out.append([(*q, c) for q, c in v.items()])
@@ -4133,7 +4135,7 @@ def host_mom(pose="idle"):
     for f in fs:
         v = {(x, y, z): c for x, y, z, c in f if c != INSIDE}; e = max(z for (_, _, z), c in v.items() if c == "#0066ff")
         for q, c in v.items():
-            if c not in (HAIR, SKIN, "#0066ff"): v[q] = "#1f5a3c" if q[2] == 0 else "#2f8a58"
+            if c not in (HAIR, SKIN, "#0066ff", "#00ff00"): v[q] = "#1f5a3c" if q[2] == 0 else "#2f8a58"
         for z in range(e + 2, e - 3, -1):
             for y in (2, 3):
                 if v.get((5, y, z)) == HAIR: v[(5, y, z)] = "#8f8b8c" if (z - e) % 2 else "#5f5b5d"
@@ -4165,6 +4167,7 @@ for _p in ("idle", "walk"):
     MAKERS[f"host-dad-{_p}"] = lambda _p=_p: host_dad(_p)
     MAKERS[f"host-mom-{_p}"] = lambda _p=_p: host_mom(_p)
 MAKERS["host-dad-poses"] = lambda: host_dad("poses")                # he dances at the party
+MAKERS["host-mom-poses"] = lambda: host_mom("poses")                # and she dances with him (Dec 28, 2026)
 
 
 def john_xxiii(pose="idle"):

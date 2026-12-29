@@ -13,6 +13,8 @@ home, ref, out = sys.argv[1:4]; TAKES, GOOD = int(os.environ.get("TAKES", 9)), 2
 
 
 KEEP, PICK, USE = os.environ.get("KEEP_TAKES"), int(os.environ.get("PICK_TAKE", 0)), os.environ.get("USE_TAKES")           # KEEP_TAKES=<folder> saves every take; PICK_TAKE=n then uses that one
+MINE = os.path.basename(sys.argv[2]).rsplit(".", 1)[0] if len(sys.argv) > 2 else ""                       # two voices in one line: a folder inside for each (own-f, own-h), so their takes don't overwrite each other
+if KEEP and os.path.isdir(os.path.join(KEEP, MINE)): KEEP = os.path.join(KEEP, MINE)
 
 
 def loud(a, sr, ms=20):
@@ -98,7 +100,7 @@ def like(a):
 
 for n, sents in enumerate(json.load(sys.stdin)):              # (his Take 1 goes first)
     if USE:                                                    # USE_TAKES=<folder>:1,1,6/2 (a slash between passages): the clearest take of each sentence, all as loud as their middle
-        from_, ks = USE.rsplit(":", 1); W = [audio_read(os.path.join(from_, f"{n}-{k}-{i}.wav")) for i, k in enumerate(ks.split("/")[n].split(","))]; assert len(W) == len(sents)
+        from_, ks = USE.rsplit(":", 1); from_ = os.path.join(from_, MINE) if os.path.isdir(os.path.join(from_, MINE)) else from_; W = [audio_read(os.path.join(from_, f"{n}-{k}-{i}.wav")) for i, k in enumerate(ks.split("/")[n].split(","))]; assert len(W) == len(sents)
         W = [(np.asarray(w, np.float32).reshape(-1), r) for w, r in W]; db = [20 * np.log10(np.sqrt((w[np.abs(w) > 0.01] ** 2).mean())) for w, _ in W]; mid = float(np.median(db))
         for i, (w, r) in enumerate(W): audio_write(os.path.join(out, f"{n}-{i}.wav"), stop(w * 10 ** (np.clip(mid - db[i], -4, 4) / 20), r), r)
         print(f"  passage {n + 1}: sentences from takes {ks}", flush=True); continue
