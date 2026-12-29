@@ -2,7 +2,7 @@
 WHO=mom|dad <~/catechism-voices/.venv python> record-again.py make <rec folder>: takes to <rec folder>/again/<id>-<seed>.wav with their likeness.
 <~/voice/mlx/.venv python> record-again.py pick <rec folder>: Whisper hears each; the likest take with the right words goes to calm/; the rest are listed, and their old recording leaves calm/ (the live voice keeps them)."""
 import glob, importlib, json, os, re, sys
-HERE = os.path.dirname(os.path.abspath(__file__)); job, d = sys.argv[1], sys.argv[2]; A = json.load(open(f"{HERE}/articulate-again{'-dad' if d.rstrip('/').endswith('dad') else ''}.json")); L = json.load(open(HERE + "/lines-articulate.json"))["sentences"]
+HERE = os.path.dirname(os.path.abspath(__file__)); job, d = sys.argv[1], sys.argv[2]; A = json.load(open(os.environ.get("AGAIN") or f"{HERE}/articulate-again{'-dad' if d.rstrip('/').endswith('dad') else ''}.json")); L = json.load(open(f"{HERE}/{os.environ.get('LIST', 'lines-articulate.json')}"))["sentences"]  # AGAIN and LIST: another app's
 T = {i: (x, *A[x]) for i, x in L.items() if x in A and (not os.environ.get("ONLY") or re.search(os.environ["ONLY"], x))}; o = d + "/again"; os.makedirs(o, exist_ok=True); os.environ["PATH"] = "/opt/homebrew/bin:" + os.environ["PATH"]
 missing = [x for x in A if x not in L.values()]; assert not missing, missing
 if job == "make":

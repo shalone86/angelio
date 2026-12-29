@@ -510,7 +510,7 @@ export const SCENES = {
         ...(full ? [] : [{ icon: "👶", text: "Another baby", set: (l) => { l.sign = "asked"; }, to: "coming" },
           { icon: "🏡", text: "Adopt a child", reply: "Knock, knock! It's a child who needs a family. You open the door, and you open your arms. Welcome home, forever!", cues: [{ at: "Welcome", ...crowd }], set: (l) => { l.kids ??= kidsOf(l); grow(l, 1, true); l.came = "adopted"; l.grew = (l.grew ?? 0) + 1; }, to: "more" }]),
         wonder ? { icon: "💛", text: "Thank God for our family", reply: "Thank you, God, for every single one! And God smiles, because he has a surprise for you.", cues: [{ at: 0, ...crowd }], set: (l) => { l.wonder = true; l.sign = "surprise"; }, to: "coming" }
-          : { icon: "💛", text: "Thank God for our family", reply: n > 4 ? "Thank you, God, for every single one! Your house is loud, your table is long, and there's always somebody to hug." : "Thank you, God, for every single one! There's always somebody to hug.", cues: [{ at: 0, ...crowd }], page: `God gave you ${children(L)}, and you thanked him for every one.`, to: "surprise1" },
+          : { icon: "💛", text: "Thank God for our family", reply: n > 4 ? "Thank you, God, for every single one! Your house is loud, your table is long, and there's always somebody to hug." : n === 1 ? "Thank you, God, for our child! There's always somebody to hug." : "Thank you, God, for every single one! There's always somebody to hug.", cues: [{ at: 0, ...crowd }], page: `God gave you ${children(L)}, and you thanked him ${n === 1 ? "every day" : "for every one"}.`, to: "surprise1" },
       ],
     };
   },
