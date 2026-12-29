@@ -16,22 +16,23 @@ const pic = (k) => `<svg class="try-pic" viewBox="0 0 40 40" aria-hidden="true">
 let ideas; // asked for once a visit; tried again when it failed
 export const loadIdeas = (get = fetch) => (ideas ??= get("data/try-together.json").then((r) => (r.ok ? r.json() : Promise.reject(r.status))).catch(() => { ideas = undefined; return {}; }));
 
-export const tryHtml = (i, n = 0) => `
-  <div class="try-together">
-    <button class="btn big primary try-btn" aria-expanded="false" aria-controls="try-card-${n}">${pic("scatter")}<span>${TITLE}</span></button>
-    <div class="card try-card" id="try-card-${n}" hidden>
-      <p class="try-need"><b>${esc(i.kind)}</b> You need: ${esc(i.need)}</p>
-      <section class="try-step scatter"><h2>${pic("scatter")}Scatter</h2><p>${esc(i.scatter)}</p>${i.song ? `<a class="btn" href="/belltower/?from=watch#/songs/${esc(i.song)}">Open the song</a>` : ""}</section>
-      <section class="try-step focus"><h2>${pic("focus")}Focus</h2><p>${esc(i.focus)}</p></section>
-    </div>
+export const buttonHtml = (big, id) => `<button class="btn${big ? " big" : ""} try-btn" aria-expanded="false" aria-controls="${id}">${pic("scatter")} ${TITLE}</button>`;
+export const cardHtml = (i, id) => `
+  <div class="card try-card" id="${id}" hidden>
+    <p class="try-need"><b>${esc(i.kind)}</b> You need: ${esc(i.need)}</p>
+    <section class="try-step"><h2>${pic("scatter")}Scatter</h2><p>${esc(i.scatter)}</p>${i.song ? `<a class="btn" href="/belltower/?from=watch#/songs/${esc(i.song)}">Open the song</a>` : ""}</section>
+    <section class="try-step"><h2>${pic("focus")}Focus</h2><p>${esc(i.focus)}</p></section>
   </div>`;
 
-/** Put the button for this lesson right after `host`, when it has an idea. Opening it calls `onOpen` (the lesson stops playing). */
-export async function addTry(id, host, onOpen = () => {}) {
-  const idea = (await loadIdeas())[id];
-  if (!idea || !host?.isConnected || host.parentElement?.querySelector(".try-together")) return;
-  host.insertAdjacentHTML("afterend", tryHtml(idea));
-  const box = host.parentElement.querySelector(".try-together"), btn = box.querySelector(".try-btn"), card = box.querySelector(".try-card");
+/** Add the button to a row of buttons, one more like the others (his wish: it must not outshine the video), when this lesson
+ *  has an idea. Its card opens under the row, and opening it calls `onOpen` (the lesson stops playing). */
+export async function addTry(lessonId, row, { big = false, onOpen = () => {} } = {}) {
+  const idea = (await loadIdeas())[lessonId], id = big ? "try-card-end" : "try-card";
+  if (!idea || !row?.isConnected || row.querySelector(".try-btn")) return;
+  const words = row.querySelector("[data-words]");
+  if (words) words.insertAdjacentHTML("beforebegin", buttonHtml(big, id)); else row.insertAdjacentHTML("beforeend", buttonHtml(big, id));
+  row.insertAdjacentHTML("afterend", cardHtml(idea, id));
+  const btn = row.querySelector(".try-btn"), card = row.nextElementSibling;
   btn.onclick = () => {
     card.hidden = !card.hidden;
     btn.setAttribute("aria-expanded", String(!card.hidden));

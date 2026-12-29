@@ -667,7 +667,7 @@ function viewClickAlong(l, course, list, next, back) {
   atQuiz = "";
   const words = app.querySelector(".words"), wbtn = app.querySelector("[data-words]");
   if (wbtn) wbtn.onclick = () => { words.hidden = !words.hidden; wbtn.setAttribute("aria-expanded", String(!words.hidden)); };
-  if (!onTv()) addTry(l.id, frame.parentElement, () => frame.contentWindow?.LessonPlayer?.pause?.());
+  if (!onTv()) addTry(l.id, app.querySelector(".watch-actions"), { onOpen: () => frame.contentWindow?.LessonPlayer?.pause?.() });
   return framed(frame, (d) => {
     if (todayStep()) {                                                 // today's Catechism lesson: watched through, with its questions
       const left = whatsLeft(d, { quiz: frame.contentWindow?.LessonPlayer?.timeline?.recapAt != null, watched: watchedAll.has(l.id) });
@@ -685,7 +685,7 @@ function viewClickAlong(l, course, list, next, back) {
         : course ? courseEnd(course)
         : { href: "#/", label: "More videos ▶" },
     });
-    if (!onTv()) addTry(l.id, app.querySelector(".finish > .row.center"));
+    if (!onTv()) addTry(l.id, app.querySelector(".finish > .row.center"), { big: true });
     if (d.mode === "watch") {                                          // just watching: how to get the next star, on screen and out loud
       const line = JUST_WATCHED[lessonStars(d)], p = app.querySelector(".finish p.muted"), again = app.querySelector("[data-again]");
       if (p) p.textContent = line;

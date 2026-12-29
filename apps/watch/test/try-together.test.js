@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { loadIdeas, tryHtml } from "../public/js/try-together.js";
+import { loadIdeas, cardHtml } from "../public/js/try-together.js";
 
 const read = (p) => readFileSync(new URL(`../public/${p}`, import.meta.url), "utf8");
 const ideas = JSON.parse(read("data/try-together.json"));
@@ -28,7 +28,7 @@ test("a song an idea opens is in the Songbook", () => {
 });
 
 test("the words are escaped, and a failed load is tried again", async () => {
-  assert.ok(tryHtml({ kind: "Game", need: "<b>", scatter: "a & b", focus: "c" }).includes("a &amp; b"));
+  assert.ok(cardHtml({ kind: "Game", need: "<b>", scatter: "a & b", focus: "c" }, "x").includes("a &amp; b"));
   assert.deepEqual(await loadIdeas(async () => { throw new Error("offline"); }), {});
   assert.deepEqual(await loadIdeas(async () => ({ ok: true, json: async () => ({ x: 1 }) })), { x: 1 });
 });
