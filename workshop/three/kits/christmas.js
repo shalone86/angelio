@@ -220,7 +220,7 @@
         star: { pos: [0.15, 3.1, 1.15] },
         ox: { pos: [-0.36, 0, -2.0], face: -1.42 },
         donkey: { pos: [0.42, 0, -2.1], face: -1.75 },
-        "ox-big": { pos: [-0.78, 0, -2.35], face: -0.7 }, "donkey-big": { pos: [0.95, 0, -2.35], face: -2.1 },   // room for the big calm ox (his note, Dec 28, 2026)
+        "ox-big": { pos: [-0.98, 0, -2.35], face: -1.0 }, "donkey-big": { pos: [0.85, 0, -2.35], face: -2.05 },   // room for the big calm ox (his note, Dec 28, 2026)
         mary: { pos: [-0.6, 0, -0.95], face: 1.5 },
         joseph: { pos: [0.9, 0, -1.25], face: -1.2 },
         shepherd: { pos: [3.75, 0, 0.25], face: 0.35 },          // out in the field, clear of the cave rock

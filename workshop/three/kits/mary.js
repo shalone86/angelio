@@ -165,7 +165,7 @@
     for (const s of [-1, 1]) { put(0.13, 0.14, 0.2, "#ffd75e", s * 0.275, 0.335, 0.255); put(0.15, 0.1, 0.14, "#d8a878", s * 0.165, 0.292, 0.375); put(0.15, 0.06, 0.05, "#d8a878", s * 0.165, 0.345, 0.465); }
     arms.position.set(AT[0], 0, AT[1]); arms.rotation.y = TURN; scene.add(arms);
     const soft = new THREE.PointLight("#ffdcae", 0.55, 5, 1.2); soft.position.set(0.1, 1.5, 2.0); scene.add(soft);   // so their faces are easy to see
-    return { ...base, marks: { ...base.marks, mother: { pos: [AT[0], 0, AT[1]], face: TURN }, father: { pos: [0.66, 0, -0.1], face: -0.45 }, ox: { pos: [-1.32, 0, -1.4], face: -1.2 }, donkey: { pos: [1.62, 0, -0.9], face: -1.95 } },   // beside them, not hidden behind them
+    return { ...base, marks: { ...base.marks, mother: { pos: [AT[0], 0, AT[1]], face: TURN }, father: { pos: [0.66, 0, -0.1], face: -0.45 }, ox: { pos: [-1.52, 0, -2.0], face: -1.2 }, donkey: { pos: [1.82, 0, -1.45], face: -1.95 } },   // beside them, not hidden behind them
       shots: { ...base.shots, cave: { pos: [0.1, 1.5, 5.6], look: [0, 1.15, -0.9] }, mother: { pos: [0.05, 1.3, 3.6], look: [0, 0.56, -0.4] } },
       tick(t, idle, since) { base.tick?.(t, idle, since); } };
   };
