@@ -23,6 +23,7 @@ const KEEP = [
   ['voices: { "Mary": jesus }', "Jesus says her name to Mary Magdalene"],
   ['apart: ["Mary!", "Some women"]', "Jesus says her name to Mary Magdalene"],
   ['wait: { "Mary!": 0.6 }', "the quiet before he says it"],
+  ['{ at: "Mary! And", jesus-g', "the cue for his smile, as he says Mary Magdalene's name"],
   ['fixed: "Mary\'s" }', "St. Mary's Church, one word a tile"],
   ['"a pew", "Mary\'s statue"', "a name only our own checks print"],
 ];
