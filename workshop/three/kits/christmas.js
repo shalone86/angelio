@@ -213,6 +213,7 @@
     return {
       marks: {
         manger: { pos: [0, 0, -0.85] },
+        child: { pos: [-0.06, 0.6, -0.85] },                        // Baby Jesus in the straw (PROPS["baby-jesus"], `bed: true`)
         baby: { pos: [-0.04, 0.4, -0.85], face: Math.PI / 2 },        // lying in the straw (his baby at size 0.55 fits the manger)
         "mary-side": { pos: [-0.98, 0, -0.55], face: 1.15 },                  // Mary and Joseph turned half to the front
         "joseph-side": { pos: [1.0, 0, -0.6], face: -1.15 },               // his baby (lying) in the manger's straw
@@ -315,6 +316,36 @@
       tick(t, idle) { halo.material.uniforms.amt.value = 0.55 + Math.sin(idle * 1.3) * 0.08; light2.intensity = 1.1 + Math.sin(idle * 1.3) * 0.05; },
     };
   };
+
+  // ───────── Baby Jesus (his ask, Dec 28: one Baby Jesus for every lesson, with a halo; sometimes swaddled, sometimes not) ─────────
+  // The head is his own baby's (`baby-idle` in char-variation.py), block for block, brown hair and all. `swaddled: false` leaves the cloth off his head and
+  // shows his arms. One block is half of a grown-up's. Built upright, his face to +z and 0, 0, 0 at the back of his neck, so a kit can lay or lean him.
+  // Dec 29: he is in every lesson now. `bed: true` lies in the straw of the manger, his face turned up and toward us; `asleep: true` has his eyes closed;
+  // `held: true` is for the Virgin Mary's hands (`holds: { child: mary }`, her pose `hold-low`).
+  const JESUS_HEAD = { 2: [".hhhh", "hsssh", "seses", "hsssh"], 1: [".hhhh", "h...h", "hs.sh", "h...h"], 0: [".hhhh", "hhhhh", "hhhhh", ".hhh."], "-1": [".....", "hhhhh", "hhhhh", "....."] };
+  const babyJesusVox = (swaddled = true, asleep = false) => {
+    const v = new Vox(), C = { h: "#5a3a20", s: "#e0b48c", e: asleep ? "#a87850" : "#2a1a10" }, W = "#fdfbf5", B = "#e9ddbd";
+    for (const [z, rows] of Object.entries(JESUS_HEAD)) rows.forEach((r, j) => [...r].forEach((c, i) => c !== "." && v.set(i - 2, 3 - j, +z, C[c])));
+    if (swaddled) {
+      for (let x = -2; x <= 2; x++) for (let y = 0; y <= 4; y++) for (let z = -1; z <= 2; z++) if (((Math.abs(x) === 2 && y !== 1) || y === 4 || z === -1) && !(z === 2 && y < 4 && Math.abs(x) < 2) && !(y === 4 && Math.abs(x) === 2)) v.set(x, y, z, W);   // the cloth round his head; his hair shows under it
+      for (let y = -5; y <= -1; y++) for (let x = -1; x <= 1; x++) for (let z = -1; z <= 1; z++) v.set(x, y, z, y % 2 ? W : B);                                      // his body, the bands wound round
+    } else {
+      for (let y = -4; y <= -1; y++) for (let x = -1; x <= 1; x++) for (let z = -1; z <= 1; z++) v.set(x, y, z, y === -4 && z < 1 ? W : W);
+      for (const s of [-1, 1]) { v.set(s * 2, -1, 0, W); v.set(s * 2, -2, 0, W); v.set(s * 2, -2, 1, C.s); v.set(s, -5, 0, C.s); v.set(s, -5, 1, C.s); }              // sleeves, hands and feet
+    }
+    return v;
+  };
+  const JESUS_RING = []; for (let x = -4; x <= 4; x++) for (let y = -4; y <= 4; y++) if (Math.hypot(x, y) < 4.3) JESUS_RING.push([x, y + 2, -2, "#ffd75e"]);
+  PROPS["baby-jesus"] = function (THREE, { spec = {} } = {}) {
+    const V = spec.v ?? (spec.bed ? 0.07 : spec.held ? 0.056 : 0.075), group = new THREE.Group(), body = babyJesusVox(spec.swaddled !== false, !!spec.asleep).mesh(THREE, V, { mat: spec.bed && !spec.asleep ? { color: "#b8aea0" } : spec.held ? { color: "#dcd6cc" } : { emissive: new THREE.Color("#1c1a16") } }); body.position.setScalar(-V / 2); group.add(body);
+    const shine = new THREE.MeshBasicMaterial({ color: "#ffffff" }), a = spec.lie ?? (spec.bed ? 1.45 : spec.held ? 1.42 : 0);                                                                         // `lie`: how far he leans to our left, 0 upright, about 1.3 in someone's arms
+    if (!spec.asleep) for (const x of [-1, 1]) { const m = new THREE.Mesh(new THREE.BoxGeometry(V * 0.32, V * 0.32, V * 0.06), shine), up = [0.24 * Math.SQRT2 * Math.cos(Math.PI / 4 - a), 0.24 * Math.SQRT2 * Math.sin(Math.PI / 4 - a)]; m.position.set((x + up[0]) * V, (1 + up[1]) * V, 2.52 * V); m.rotation.z = -a; group.add(m); }
+    if (spec.halo !== false) group.add(root.LessonCore.haloLight(THREE, JESUS_RING, V));
+    group.rotation.z = a; const lean = new THREE.Group(), out = new THREE.Group(); lean.rotation.x = spec.tilt ?? (spec.bed ? -0.6 : spec.held ? -0.2 : 0); lean.add(group); out.add(lean);
+    if (spec.held) { out.userData.box = new THREE.Vector3(0.6, 0.3, 0.26); out.userData.grip = [0, -0.125, 0.02]; }
+    return { group: out };
+  };
+  PROPS["baby-jesus"].vox = babyJesusVox;
 
   // The gifts every creature brought (Christ – Our Pascha 195): the angels' song (golden notes in the air), the wise
   // men's treasure (gold in a chest, frankincense, myrrh), the shepherds' wonder (a glowing heart). Each is placed by

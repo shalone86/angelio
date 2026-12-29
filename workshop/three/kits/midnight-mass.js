@@ -78,6 +78,7 @@
         ...base.marks,
         crib: { pos: [cx, 0, cz], face: 0.5 },
         "crib-baby": { pos: [cx - 0.02, 0.4, cz], face: 0.5 + Math.PI / 2 },
+        "crib-child": { pos: [cx - 0.04, 0.6, cz], face: 0.5 },
         "tree-l": { pos: [-3.25, P, -3.65] }, "tree-r": { pos: [3.25, P, -3.65] },
         "server-l": { pos: [-0.95, P, -3.85], face: 0.3 }, "server-r": { pos: [1.2, P, -3.8], face: -0.3 },   // clear of the priest's open arms
       },
