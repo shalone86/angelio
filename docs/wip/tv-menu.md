@@ -14,7 +14,8 @@ He tried again on Dec 29: Is Christmas Really Jesus' Birthday? "is good, no issu
 their films no longer fitted. His word: "we can move forward with making videos that way for fire tv".
 **Now (`claude/tv-films`, Dec 29):** (1) a lesson sent again keeps its last film until it is filmed again; (2) one command films everything new or
 changed, looks it over and puts it online; (3) "Which way game is slow": each new place takes about half as long to build (see below).
-**101 films are online** (Dec 29, 12 GB; all checked). (1) and (3) go live with his yes (`npm test`: all 24 passed). **Next step:** film the 27 lessons the What We Believe chat is still fixing (`node tv/roku/film-all.mjs` does whatever is left).
+**All 128 films are online** (Dec 29, 15 GB; all checked). (1) and (3) are **live since Dec 29 (his yes, v254)**, checked on the live site.
+**OK in Which Way (v261, his yes):** with nothing picked it lands on an answer or ➜, never ← (it used to: two early presses closed the game). Up, or Back, still leaves. **Later:** a lesson new or changed later (`node tv/roku/film-all.mjs` does whatever is left).
 
 | Measured on a processor slowed 6 times | The site in the app | This menu |
 |---|---|---|
