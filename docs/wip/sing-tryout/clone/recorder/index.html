@@ -68,7 +68,7 @@ button:disabled{opacity:.55}[hidden]{display:none!important}
 </div></div>
 <script>
 {
-const $=i=>document.getElementById(i), RATE=44100, PART=160000, MAX=240;
+const $=i=>document.getElementById(i), RATE=44100, FADE=12, PART=160000, MAX=240;
 // do = the note "do" sits on (MIDI), beat = seconds
 const SONGS=[
  {id:"holy",name:"Holy, Holy, Holy",tag:"Needed",how:"Verse 1. Plain and steady, with clear words.",do:50,beat:60/84,
@@ -120,39 +120,50 @@ $("tune").onclick=()=>{if(tuneNodes.length){stopTune();return}const a=ctx();let 
 const idb=(mode,fn)=>new Promise(res=>{try{const r=indexedDB.open("samples",1);r.onupgradeneeded=()=>r.result.createObjectStore("t");r.onerror=()=>res();
   r.onsuccess=()=>{try{const q=fn(r.result.transaction("t",mode).objectStore("t"));q.onsuccess=()=>res(q.result);q.onerror=()=>res()}catch{res()}}}catch{res()}});
 
-// ---- recording
+// ---- recording. The first take from his phone faded in over its whole length (worklet, all mic processing off), so the phone's
+// own recorder (MediaRecorder) makes the take now, and a faded take switches to the phone's usual mic processing (mode 1).
+let mode=0;try{mode=+localStorage.micMode||0}catch{}
 $("rec").onclick=async()=>{
   if(live){finish();return}if(busy)return;busy=true;stopTune();$("keptAudio").pause();const a=ctx();let stream;
-  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1}})}
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:mode===1||{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
   catch(e){busy=false;say(e?.name==="NotFoundError"?"No microphone found.":"The mic isn't available here. If you just allowed it, tap Record again. In the Claude app, open this page in Safari or Chrome, or add a Voice Memo below.");return}
   try{
     await a.resume();const src=a.createMediaStreamSource(stream),mute=a.createGain();mute.gain.value=0;let node;const bits=[];let n=0;
-    const got=c=>{bits.push(c);n+=c.length;let p=0;for(const v of c)p=Math.max(p,Math.abs(v));if(live)live.peak=Math.max(p,live.peak*.96)};
+    let mr;const blobs=[];try{mr=new MediaRecorder(stream,{audioBitsPerSecond:256000});mr.ondataavailable=e=>e.data.size&&blobs.push(e.data);mr.start(1000)}catch{mr=null}
+    const got=c=>{n+=c.length;if(!mr)bits.push(c);let p=0;for(const v of c)p=Math.max(p,Math.abs(v));if(live)live.peak=Math.max(p,live.peak*.96)};
     try{await a.audioWorklet.addModule("rec-worklet.js");node=new AudioWorkletNode(a,"rec");node.port.onmessage=e=>got(e.data)}
     catch{node=a.createScriptProcessor(4096,1,1);node.onaudioprocess=e=>got(e.inputBuffer.getChannelData(0).slice(0))}
     let lock;try{lock=await navigator.wakeLock?.request("screen")}catch{}
-    live={bits,peak:0,stop(){src.disconnect();node.disconnect();mute.disconnect();stream.getTracks().forEach(t=>t.stop());lock?.release?.()}};
+    live={bits,mr,blobs,peak:0,stop(){src.disconnect();node.disconnect();mute.disconnect();stream.getTracks().forEach(t=>t.stop());lock?.release?.()}};
     src.connect(node);node.connect(mute).connect(a.destination);
     stream.getAudioTracks()[0].onended=()=>live&&finish();
     $("rec").textContent="Stop";$("rec").classList.add("on");$("tune").disabled=true;document.body.classList.add("sing");scrollTo(0,0);
     const tick=()=>{if(!live)return;const s=n/a.sampleRate;say("Recording "+mmss(s));$("meter").firstChild.style.width=Math.min(100,Math.sqrt(live.peak)*100)+"%";if(s>MAX)finish();else setTimeout(tick,80)};tick();
   }catch{live=null;stream.getTracks().forEach(t=>t.stop());say("Recording didn't start. Tap Record again.")}
   busy=false};
-async function finish(){const l=live;live=null;l.stop();$("rec").textContent="Record";$("rec").classList.remove("on");$("tune").disabled=false;document.body.classList.remove("sing");$("meter").firstChild.style.width=0;
+async function finish(){const l=live;live=null;
+  if(l.mr&&l.mr.state!=="inactive")await new Promise(r=>{l.mr.onstop=r;setTimeout(r,3000);l.mr.stop()});l.stop();$("rec").textContent="Record";$("rec").classList.remove("on");$("tune").disabled=false;document.body.classList.remove("sing");$("meter").firstChild.style.width=0;
+  if(l.mr){busy=true;say("One moment…");let buf;
+    try{buf=await ac.decodeAudioData(await new Blob(l.blobs,{type:l.mr.mimeType}).arrayBuffer())}catch{}
+    busy=false;if(!buf||buf.duration<1){say(buf?"That was very short. Tap Record and sing.":"That take didn't come through. Tap Record to try again, or use Voice Memos.");return}
+    await ready(buf,mode);return}
   const n=l.bits.reduce((s,b)=>s+b.length,0);if(n<ac.sampleRate){say("That was very short. Tap Record and sing.");return}
   const buf=ac.createBuffer(1,n,ac.sampleRate);let o=0;for(const b of l.bits){buf.getChannelData(0).set(b,o);o+=b.length}
-  await ready(buf)}
+  await ready(buf,mode)}
 $("file").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f||live||busy)return;if(take){say("Keep this take or try again first.");return}stopTune();say("Opening "+f.name+"…");
   try{const b=await ctx().decodeAudioData(await f.arrayBuffer());if(b.duration>MAX+60){say("That file is over 5 minutes. Add one song at a time.");return}await ready(b)}catch{say("I couldn't open that file. Try an M4A, MP3 or WAV.")}};
 
-async function ready(buf){
+async function ready(buf,from="file"){
   const off=new OfflineAudioContext(1,Math.ceil(buf.duration*RATE),RATE),s=off.createBufferSource();s.buffer=buf;s.connect(off.destination);s.start();
   const f=(await off.startRendering()).getChannelData(0);let peak=0,clip=0;const pcm=new Int16Array(f.length),rms=[];
   for(let i=0;i<f.length;i++){const v=Math.max(-1,Math.min(1,f[i])),a=Math.abs(v);if(a>peak)peak=a;if(a>.985)clip++;pcm[i]=v*32767}
   for(let i=0;i+2205<=f.length;i+=2205){let q=0;for(let j=i;j<i+2205;j++)q+=f[j]*f[j];rms.push(Math.sqrt(q/2205))}
+  // loud moments of the first and last quarter: a big step up or down is the phone, not the singer
+  const q=Math.floor(rms.length/4),top=a=>20*Math.log10(([...a].sort((x,y)=>y-x)[Math.floor(a.length*.15)]||0)+1e-6),fade=buf.duration>=5?top(rms.slice(-q))-top(rms.slice(0,q)):0;
+  const faded=Math.abs(fade)>FADE,other=faded&&from!=="file"&&mode===0;if(faded&&from!=="file"){mode=1;try{localStorage.micMode=1}catch{}}
   rms.sort((x,y)=>x-y);const at=p=>rms[Math.floor(p*(rms.length-1))]||0,gap=20*Math.log10((at(.9)+1e-6)/(at(.05)+1e-6));
-  const note=clip>20?"Too loud in spots. Hold the phone a bit farther away and try again.":peak<.06?"Very quiet. Move closer and try again.":gap<18?"There may be some background noise. Listen for a fan or hum.":"Sounds clear. Listen, then keep it.";
-  take={song:cur.id,pcm,seconds:pcm.length/RATE,note,peak,gap};idb("readwrite",o=>o.put(take,"take"));show()}
+  const note=faded?(other?"The phone faded the volume on this one. I've switched the mic setting: tap Try again.":"The volume fades on this one. Record it in Voice Memos and add it below."):clip>20?"Too loud in spots. Hold the phone a bit farther away and try again.":peak<.06?"Very quiet. Move closer and try again.":gap<18?"There may be some background noise. Listen for a fan or hum.":"Sounds clear. Listen, then keep it.";
+  take={song:cur.id,pcm,seconds:pcm.length/RATE,note,peak,gap,fade,from:String(from)};idb("readwrite",o=>o.put(take,"take"));show()}
 function wav(pcm){const h=new DataView(new ArrayBuffer(44)),w=(o,s)=>[...s].forEach((c,i)=>h.setUint8(o+i,c.charCodeAt(0)));
   w(0,"RIFF");h.setUint32(4,36+pcm.byteLength,true);w(8,"WAVEfmt ");h.setUint32(16,16,true);h.setUint16(20,1,true);h.setUint16(22,1,true);h.setUint32(24,RATE,true);h.setUint32(28,RATE*2,true);h.setUint16(32,2,true);h.setUint16(34,16,true);w(36,"data");h.setUint32(40,pcm.byteLength,true);
   return new Blob([h,pcm],{type:"audio/wav"})}
@@ -172,7 +183,7 @@ $("keep").onclick=async()=>{if(busy||!take)return;busy=true;$("keep").disabled=$
   try{if(!db)throw{code:"none"};
     const u=new Uint8Array(t.pcm.buffer,t.pcm.byteOffset,t.pcm.byteLength),tid="t"+Date.now().toString(36),parts=Math.ceil(u.length/PART),old=saved[t.song];
     for(let i=0;i<parts;i++){await tryIt(()=>db.doc(`takes/${t.song}/parts/${partId(tid,i)}`).set({b64:b64(u.subarray(i*PART,(i+1)*PART))}));say("Saving, "+Math.round((i+1)/parts*100)+"%. Keep this page open.")}
-    const k={tid,parts,rate:RATE,bytes:u.length,seconds:t.seconds,peak:t.peak,gap:t.gap,note:t.note,at:new Date().toISOString()};
+    const k={tid,parts,rate:RATE,bytes:u.length,seconds:t.seconds,peak:t.peak,gap:t.gap,fade:t.fade??0,from:t.from??"",phone:navigator.userAgent.slice(0,200),note:t.note,at:new Date().toISOString()};
     await tryIt(()=>db.doc("takes/"+t.song).set(k));saved[t.song]=k;clear();
     if(old)wipe(db,t.song,old).catch(()=>{});
     const next=SONGS.find(s=>!saved[s.id]);busy=false;if(next)pick(next);say(next?"Saved. Next: "+next.name:"All four saved.")}

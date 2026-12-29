@@ -137,6 +137,9 @@ One button in the sing-along steps through them and remembers the last:
 - **Recorder page (his ask, Dec 29):** claude.ai/artifact/EkRvpNGRJ4Esg4FxjQCYKS, private to him; code in `sing-tryout/clone/recorder/`. Four songs
   to sing and tick off (two needed, two extra), from his phone's browser or a Voice Memo. To collect: `db_list` on `takes`, then on
   `takes/<song>/parts` with `as_file`, then `clone/unpack.py <file> out.wav` (44.1 kHz).
+  First take (Holy, Dec 29): unusable, it fades in from silence over all 42 seconds (about 1.9 dB a second; cause on the phone not found). Its last
+  10 seconds are clean, so his mic, room and singing are fine. The page now records with the phone's own recorder and warns about a fade.
+  The Studio's Hymns page records the old way (`hub/public/studio/hymns/`): check it on his phone for the same fade.
 - **His voice stays out of the repo** and off outside services unless he says so.
 
 ## Stand-in until he records: the tune on "la" or "doo" (his idea, Dec 21): no
