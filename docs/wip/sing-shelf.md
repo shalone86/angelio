@@ -125,7 +125,7 @@ One button in the sing-along steps through them and remembers the last:
 
 ## His own voice, cloned (his ask, Dec 27, 2026)
 
-**Status:** two test takes of Holy, Holy, Holy verse 1 made. **His verdict, Dec 27: close; B (split by syllable) is better.** **Next step:** he records a clean sample (Holy, Holy, Holy verse 1 and the Who Are the Saints? chorus, no music), then the same verse again from it. Nothing on the site yet.
+**Status:** Amazing Grace and Were You There? are good enough (his verdict, Dec 29). Holy and the chant redone from the "Go Tell It" sample, plus five new hymns, sent to him Dec 29. **Next step:** his verdict on those seven; then ask before anything goes on the site.
 
 - **Tool:** SoulX-Singer (github.com/Soul-AILab/SoulX-Singer, Apache 2.0): notes + words + a few seconds of a voice; it makes its own English, so no
   accent carried over from CHiAKi or Lem. No graphics card needed: about 2.5 to 3 minutes per line, 11 a verse. Python 3.10, torch 2.2, `model.pt`
@@ -150,6 +150,9 @@ One button in the sing-along steps through them and remembers the last:
   accent. The Our Father chant is the worst: "a lot of accent", "too fast, not like chant at all".
   Now: Holy and the chant again from the "Go Tell It" sample (the cleanest one), the chant about half as fast, and a batch: Lord, I Want to Be a Christian;
   Jacob's Ladder; Faith of Our Fathers; Holy God, We Praise Thy Name; Joyful, Joyful. `clone/hymn.py` makes any English hymn (dictionary pronunciations).
+- **Batch of Dec 29, all from the "Go Tell It" sample, tuned.** Speech-to-text heard every word right. Notes within 1/10 of a half step (within 1/4):
+  Holy 42 of 48 (48), chant 25 of 45 (39), Lord I Want to Be a Christian 41 of 51 (49), Jacob's Ladder 24 of 29 (29), Faith of Our Fathers 30 of 54 (45),
+  Holy God 43 of 54 (52), Joyful 38 of 62 (58). The chant and Faith of Our Fathers are the least exact. Accent and likeness: only he can judge.
 - **His voice stays out of the repo** and off outside services unless he says so.
 
 ## Stand-in until he records: the tune on "la" or "doo" (his idea, Dec 21): no
