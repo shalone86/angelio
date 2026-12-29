@@ -12,7 +12,8 @@ export const SOUNDS = [
 
 // The strong syllable of each word. BOOK: as marked in that hymnal's liturgy. ALSO: not marked there, so from the usual
 // Church Slavonic accents (and Rusyn for the carol): the ones to check first if something sounds off.
-const BOOK = `allilúja amíň bezsmértnyj blahodarím blahoslovén blahoslovénno blahoslovím bláhaja bóhu bóže bóžij búdet búdi christé christós christú
+const BOOK = `dostójno voístinnu blažíti bohoródicu prisnoblažénnuju preneporóčnuju máter bóha čestníjšuju cheruvím slávnijšuju sravnénija serafím istlínija
+  slóva róždšuju súščuju veličájem allilúja amíň bezsmértnyj blahodarím blahoslovén blahoslovénno blahoslovím bláhaja bóhu bóže bóžij búdet búdi christé christós christú
   cárstvije darováv dolžnikóm dólhi dúcha hrjadýj hrobích hóspod hóspodi hóspodne iskušénije ispólň izbávi javísja jehó jehóže jesí jáko
   kripkíj lukávaho líta mnóhaja mértvych nasúščnyj nebesí nebesích nebés náša nášeho nášemu nébo nýni ostavľájem ostávi osánna pojém pojúščija
   poklonímsja pomíluj popráv pripadém sláva slávy smértiju spasí svjatáho svjatítsja svjatýj sýne sýnu tebé tebí tvojejá tvojá tvojé voskresýj
