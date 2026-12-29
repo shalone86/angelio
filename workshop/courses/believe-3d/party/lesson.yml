@@ -32,7 +32,7 @@ stage:
       party: [[0, clap], [18, sway], [30, step], [42, wave], [50, line, eight, 0], [98, go, dad-front, 0.6], [105, clap], [118, sway], [130, go, salsa-2, 0.6], [144, salsa, salsa, lead], [192, go, host, 0.7], [199, pray, cross], [203, cross, cross, west], [209, look], [222, sway]] }
     # his wife (her look is his pick, Dec 26, 2026): she claps with him, ends the children's line, and they dance a salsa together (his ask, Dec 28)
     mama: { body: woman, figure: host-mom-idle, mark: mama, walks: true, poses: { sheet: host-mom-poses }, look: { hair: "#1b1719", eyes: "#120d0b", skin: "#bd9068" },
-      party: [[0, step], [24, clap], [28, go, line-8, 0.85, [v-fl, v-fr]], [50, line, eight, 6.55], [98, clap], [128, go, salsa-1, 0.6], [144, salsa, salsa, follow], [192, go, mama, 0.7], [199, pray, cross], [204, cross, cross, west], [210, look], [224, sway]] }
+      party: [[0, step], [24, clap], [28, go, line-8, 0.85, [v-fl, v-fr]], [50, line, eight, 6.5], [98, clap], [128, go, salsa-1, 0.6], [144, salsa, salsa, follow], [192, go, mama, 0.7], [199, pray, cross], [204, cross, cross, west], [210, look], [224, sway]] }
     # the class: seven children, seven ribbons
     k1: { body: child, figure: child-idle, mark: home-4, walks: true, ribbon: 6, poses: { sheet: child-poses }, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#e8574a", shoes: "#3a2a20" },
       party: [[0, hop], [21, clap], [28, go, line-6, 0.95], [50, line, eight, 4.8], [98, clap], [116, go, watch-l, 0.65, [v-fl]], [136, sway], [144, clap], [162, step], [192, pray, cross], [199, cross, cross, west], [206, look], [222, go, home-4, 0.8, [watch-f, lane-m]]] }

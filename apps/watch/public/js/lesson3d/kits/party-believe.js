@@ -145,7 +145,7 @@
     mama: at(-1.0, 4.42, 0.08), salsa: at(0, 4.62), "salsa-1": at(-0.58, 4.62, 0.9), "salsa-2": at(0.58, 4.62, -0.9), "watch-l": at(-2.1, 4.45, 0.7), "watch-f": at(-1.6, 5.5),
     "lane-r": at(3.2, 5.4), "lane-m": at(0.1, 5.6), "lane-l": at(-2.75, 5.1, -0.5), treasures: at(3.85, 0.3), board: at(-1.24, 0.42, 0.1),
   };
-  const LINE_UP = [0, 0.9, 1.68, 2.46, 3.24, 4.02, 4.8, 5.58, 6.55];   // Dad, seven children, Mama: how far behind him (the way crosses itself after 7.95, so the last one must be over by then)
+  const LINE_UP = [0, 0.9, 1.68, 2.46, 3.24, 4.02, 4.8, 5.58, 6.5];   // Dad, seven children, Mama: how far behind him (the way crosses itself after 7.95, so the last one must be over by then)
   for (let i = 0; i < 9; i++) { const w = root.LessonCore.party?.along(EIGHT, -LINE_UP[i]); if (w) MARKS[`line-${i}`] = { pos: [w.pos[0], 0, w.pos[1]], face: w.heading }; }
 
   // a balloon with a shine on it, a knot and a curly string (its color: c, c in the shade, c in the light)
