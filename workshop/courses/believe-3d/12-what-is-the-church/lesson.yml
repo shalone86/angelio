@@ -278,7 +278,7 @@ sections:
   # 4. We are the Church
   - id: lead-4
     say: >-
-      The same faith! Is the work of the Church only for priests? The Catechism says
+      The same faith. Is the work of the Church only for priests? The Catechism says
     cues:
       - { at: 0, go: home, camera: wide, dad: stand, kid: pockets }
       - { at: Is the work, dad: think }
