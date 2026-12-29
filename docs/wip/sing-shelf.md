@@ -140,6 +140,9 @@ One button in the sing-along steps through them and remembers the last:
   First take (Holy, Dec 29): unusable, it fades in from silence over all 42 seconds (about 1.9 dB a second; cause on the phone not found). Its last
   10 seconds are clean, so his mic, room and singing are fine. The page now records with the phone's own recorder and warns about a fade.
   The Studio's Hymns page records the old way (`hub/public/studio/hymns/`): check it on his phone for the same fade.
+- **All four samples saved, Dec 29, all usable** (no fade; every word heard; the clipping is under 0.1 ms at a time). He sings Holy with do near G#2, lower than take B.
+  Being made from its line "Early in the morning…" (`clone/make2.py`): Holy in his key and in B's, and Amazing Grace, which he never recorded.
+  Next: his verdict, then a spiritual from the "Go Tell It" sample and a chant from the Our Father one.
 - **His voice stays out of the repo** and off outside services unless he says so.
 
 ## Stand-in until he records: the tune on "la" or "doo" (his idea, Dec 21): no

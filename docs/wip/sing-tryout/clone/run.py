@@ -8,7 +8,7 @@ torch.manual_seed(int(sys.argv[6]) if len(sys.argv)>6 else 1)
 c=load_config('soulxsinger/config/soulxsinger.yaml'); m=SoulXSinger(c)
 m.load_state_dict(torch.load('pretrained_models/SoulX-Singer/model.pt',weights_only=True,map_location='cpu',mmap=True)['state_dict']); m.eval()
 d=DataProcessor(c.audio.hop_size,c.audio.sample_rate,'soulxsinger/utils/phoneme/phone_set.json','cpu')
-p=d.process(json.load(open('../prompt.json'))[0],'../prompt.wav'); T=json.load(open(tgt)); w=[]
+p=d.process(json.load(open('../'+(sys.argv[7] if len(sys.argv)>7 else 'prompt')+'.json'))[0],'../'+(sys.argv[7] if len(sys.argv)>7 else 'prompt')+'.wav'); T=json.load(open(tgt)); w=[]
 for i in lines:
     t=time.time(); n=int((T[i]['time'][1]-T[i]['time'][0])/1000*24000)
     with torch.no_grad(): a=m.infer({'prompt':p,'target':d.process(T[i])},pitch_shift=shift,n_steps=steps,cfg=3,control='score').squeeze().numpy()
