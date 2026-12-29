@@ -29,7 +29,6 @@ export const PICTURE_APPS = ["fractions", "maps", "measure", "doubles", "grammar
 for (const a of PICTURE_APPS) EXTRA_COPIES.push(["kit/icons.js", `apps/${a}/public/js/icons.js`]);
 for (const a of HOST_APPS) EXTRA_COPIES.push(["kit/host-voice.js", `apps/${a}/public/js/host-voice.js`]);
 for (const a of [...HOST_APPS, "snap"]) EXTRA_COPIES.push(["kit/host-bob.js", `apps/${a}/public/js/host-bob.js`]);
-EXTRA_COPIES.push(["kit/front-look.js", "apps/articulate/public/js/front-look.js"]);
 if (process.argv[1]?.endsWith("kit-sync.mjs")) {
   let changed = 0;
   for (const d of KIT_APPS) {

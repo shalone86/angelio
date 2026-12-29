@@ -1,5 +1,5 @@
 // The learning apps' front pages (kit/front.js): every topic and lesson has its own picture, no picture is left over,
-// and the service worker keeps them all for offline.
+// and the service worker keeps them all for offline. Articulate keeps its own cream front page: the owner asked for it (Dec 28, 2026).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -21,7 +21,6 @@ const LESSONS = {
   read: async () => { const m = await load("read", "reading"); return [...topics(m.GRADES), ...ids(m.STAGES)]; },
   spell: async () => { const m = await load("spell", "spelling"); return [...topics(m.GRADES), ...ids(m.LEVELS)]; },
   write: async () => { const m = await load("write", "writing"); return [...topics(m.GRADES), ...ids(m.LEVELS)]; },
-  articulate: async () => ids((await load("articulate", "decks")).DECKS),
 };
 for (const [app, list] of Object.entries(LESSONS)) test(`${app}: a picture for every lesson, and no extras`, async () => {
   const dir = `../apps/${app}/public`, code = fs.readFileSync(`${dir}/js/app.js`, "utf8");
