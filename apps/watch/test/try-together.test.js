@@ -28,7 +28,7 @@ test("a song an idea opens is in the Songbook", () => {
 });
 
 test("the words are escaped, and a failed load is tried again", async () => {
-  assert.ok(cardHtml({ kind: "Game", need: "<b>", scatter: "a & b", focus: "c" }, "x").includes("a &amp; b"));
+  assert.ok(cardHtml({ kind: "Game", need: "<b>", scatter: "a & b", focus: "c" }).includes("a &amp; b"));
   assert.deepEqual(await loadIdeas(async () => { throw new Error("offline"); }), {});
   assert.deepEqual(await loadIdeas(async () => ({ ok: true, json: async () => ({ x: 1 }) })), { x: 1 });
 });

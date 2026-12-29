@@ -58,6 +58,10 @@ html.click-along-full, html.click-along-full body { overflow: hidden; }
 .try-step p { margin: 0; font-size: 1.1rem; line-height: 1.6; }
 .try-step .btn { margin-top: 12px; }
 .finish .try-card { margin-block: 14px; }
+.finish-more { margin-top: 14px; }
+/* both of a lesson's buttons on one line, also on a phone */
+.lesson-actions .btn, .finish-more .btn { white-space: nowrap; }
+@media (max-width: 430px) { .lesson-actions, .finish-more { gap: 8px; } .lesson-actions .btn, .finish-more .btn { padding-inline: 11px; font-size: .97rem; } }
 .words h3 { margin: 14px 0 4px; font-size: 1.1rem; }
 .words p { margin: 6px 0; line-height: 1.55; }
 .words .refs { margin-left: 4px; font-size: .75em; font-weight: 800; line-height: 0; opacity: .75; }
@@ -321,6 +325,10 @@ html.click-along-full, html.click-along-full body { overflow: hidden; }
   display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; border-radius: 999px; text-decoration: none;
   font: 800 1.05rem var(--font-display); color: var(--watch-ink); background: var(--watch-paper); box-shadow: 0 4px 0 var(--watch-edge);
 }
+.page-nav { position: sticky; top: calc(var(--topbar-h, 0px) + 8px); z-index: 6; display: flex; justify-content: space-between; gap: 10px; pointer-events: none; }
+.page-nav .back-pill { position: static; pointer-events: auto; min-width: 0; }
+.page-nav .back-pill:first-child { display: block; line-height: 48px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.page-nav .back-pill:last-child { flex: none; }
 .course-hero {
   position: relative; isolation: isolate; overflow: hidden; margin-top: -60px; min-height: 270px; padding: 64px 16px 20px;
   display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px; text-align: center;

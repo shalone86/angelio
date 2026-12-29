@@ -118,9 +118,10 @@ function threeSong(item) {
   return audio ? { player, audio } : null;
 }
 
-// The top of a lesson, song or person page: a sticky back pill, then a header card with the title and a small line under it.
-const pageHead = (back, titleHtml, sub) => `
-      <a class="back-pill" href="${esc(back.href)}">${esc(back.label)}</a>
+// The top of a lesson, song or person page: a sticky back pill (and across from it the next lesson, in a course), then a
+// header card with the title and a small line under it.
+const pageHead = (back, titleHtml, sub, next = "") => `
+      ${next ? `<nav class="page-nav"><a class="back-pill" href="${esc(back.href)}">${esc(back.label)}</a><a class="back-pill" href="${next}" data-next-lesson aria-label="Next lesson">Next ▶</a></nav>` : `<a class="back-pill" href="${esc(back.href)}">${esc(back.label)}</a>`}
       <header class="page-card"><h1 class="watch-title">${titleHtml}</h1><p class="page-sub">${sub}</p></header>`;
 
 function player(item, idle = false) {
@@ -653,10 +654,9 @@ function viewLesson(id, courseId) {
 function viewClickAlong(l, course, list, next, back) {
   app.innerHTML = `
     <section class="watch">
-      ${pageHead(back, esc(l.title), esc(course ? `Lesson ${list.indexOf(l.id) + 1} of ${list.length} · ${course.title}` : "Lesson"))}
+      ${pageHead(back, esc(l.title), esc(course ? `Lesson ${list.indexOf(l.id) + 1} of ${list.length} · ${course.title}` : "Lesson"), next ? `#/course/${course.id}/${next.id}` : "")}
       <div class="click-along"><iframe src="lesson3d.html?src=${encodeURIComponent(l.lesson3d)}" title="${esc(l.title)}" allow="autoplay; fullscreen"></iframe></div>
-      <div class="watch-actions">
-        ${next ? `<a class="btn" href="#/course/${course.id}/${next.id}" data-next-lesson>Next lesson ▶</a>` : ""}
+      <div class="watch-actions lesson-actions">
         ${l.transcript ? `<button class="btn" data-words aria-expanded="false">📖 Read the words</button>` : ""}
       </div>
       ${l.transcript ? `<div class="card words" hidden>${wordsHtml(l)}</div>` : ""}
@@ -667,7 +667,7 @@ function viewClickAlong(l, course, list, next, back) {
   atQuiz = "";
   const words = app.querySelector(".words"), wbtn = app.querySelector("[data-words]");
   if (wbtn) wbtn.onclick = () => { words.hidden = !words.hidden; wbtn.setAttribute("aria-expanded", String(!words.hidden)); };
-  if (!onTv()) addTry(l.id, app.querySelector(".watch-actions"), { onOpen: () => frame.contentWindow?.LessonPlayer?.pause?.() });
+  if (!onTv()) addTry(l.id, app.querySelector(".watch-actions"), () => frame.contentWindow?.LessonPlayer?.pause?.());
   return framed(frame, (d) => {
     if (todayStep()) {                                                 // today's Catechism lesson: watched through, with its questions
       const left = whatsLeft(d, { quiz: frame.contentWindow?.LessonPlayer?.timeline?.recapAt != null, watched: watchedAll.has(l.id) });
@@ -685,7 +685,7 @@ function viewClickAlong(l, course, list, next, back) {
         : course ? courseEnd(course)
         : { href: "#/", label: "More videos ▶" },
     });
-    if (!onTv()) addTry(l.id, app.querySelector(".finish > .row.center"), { big: true });
+    if (!onTv()) addTry(l.id, todayStep() ? app.querySelector(".finish > .row.center") : tidyFinish());
     if (d.mode === "watch") {                                          // just watching: how to get the next star, on screen and out loud
       const line = JUST_WATCHED[lessonStars(d)], p = app.querySelector(".finish p.muted"), again = app.querySelector("[data-again]");
       if (p) p.textContent = line;
@@ -693,6 +693,19 @@ function viewClickAlong(l, course, list, next, back) {
       if (!todayStep()) speak(line);
     }
   });
+}
+
+/** The end of a lesson with fewer buttons (his note: it felt cluttered): the main one by itself, the rest under it. Home and
+ *  All Angelio games are left out, since the bar at the top has both. Returns the row of smaller buttons. */
+function tidyFinish() {
+  const row = app.querySelector(".finish > .row.center"), main = row.querySelector(".primary"), more = document.createElement("div");
+  row.querySelector('[href="#/"]:not(.primary)')?.remove();
+  app.querySelector('.finish-links [href="https://angelio.org/"]')?.remove();
+  more.className = "row center finish-more";
+  more.append(...[...row.children].filter((b) => b !== main));
+  for (const b of more.children) b.classList.remove("big");
+  row.after(more);
+  return more;
 }
 
 const JUST_WATCHED = {
