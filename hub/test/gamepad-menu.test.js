@@ -284,3 +284,30 @@ test("B closes a picker with its ✕, and a pop-up with no ✕ by its backdrop",
   press(B.B);
   assert.equal(backdropClicks, 1);
 });
+
+test("a TV remote: only a TV turns it on, and its keys are the controller's arrows, A and B", async () => {
+  const { isTv, remoteButton } = await import("../public/js/gamepad.js");
+  assert.ok(isTv("Mozilla/5.0 (Linux; Android 9; AFTKA) AppleWebKit/537.36 Silk/120 like Chrome/120 Safari/537.36"));
+  for (const ua of ["Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X)", "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Chrome/120", "Mozilla/5.0 (Linux; Android 14; Pixel 8) Chrome/120", "Mozilla/5.0 (Linux; Android 11; KFTRWI) Silk/120"]) assert.ok(!isTv(ua), ua);
+  assert.ok(isTv("a computer", "?tv=1")); assert.ok(!isTv("AFTKA", "?tv=0"));
+  assert.deepEqual(["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Enter", "GoBack", "a"].map((key) => remoteButton({ key })), ["up", "down", "left", "right", "a", "b", null]);
+  assert.equal(remoteButton({ key: "Unidentified", keyCode: 4 }), "b"); assert.equal(remoteButton({ key: "", keyCode: 27 }), "b");
+});
+test("Silk on a TV asks for a computer's page: no touch screen gives it away, and the 3D goes by the same rule", async () => {
+  const { isTv } = await import("../public/js/gamepad.js"), silk = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Silk/130.4.1 like Chrome/130.0 Safari/537.36";
+  assert.equal(isTv(silk, "", 0), true); assert.equal(isTv(silk, "", 5), false, "a Fire tablet"); assert.equal(isTv(silk, "?tv=0", 0), false);
+  assert.equal(isTv(silk.replace("Silk/130.4.1 like ", ""), "", 0), false, "a computer");
+  const fs = await import("node:fs"), rule = (f) => /\/(\\bAFT.*?)\/\.test\(ua\) \|\| \(\/(.*?)\/\.test\(ua\)/.exec(fs.readFileSync(new URL(f, import.meta.url), "utf8"))?.slice(1).join(" ");
+  assert.ok(rule("../../kit/gamepad.js")); assert.equal(rule("../../workshop/three/core.js"), rule("../../kit/gamepad.js"));
+});
+
+
+test("the TV's Home button: voice and music stop, and the music comes back", async () => {
+  const { quietWhenHidden } = await import("../public/js/gamepad.js"), heard = []; let on;
+  class AudioContext { state = "running"; suspend() { this.state = "suspended"; } resume() { this.state = "running"; } }
+  class HTMLMediaElement { paused = true; play() { this.paused = false; heard.push("play"); } pause() { this.paused = true; } }
+  const win = { document: { hidden: false, addEventListener: (_, f) => { on = f; } }, AudioContext, HTMLMediaElement }; quietWhenHidden(win);
+  const music = new win.AudioContext(), voice = new HTMLMediaElement(); voice.play();
+  win.document.hidden = true; on(); assert.equal(music.state, "suspended"); assert.equal(voice.paused, true);
+  win.document.hidden = false; on(); assert.equal(music.state, "running"); assert.equal(voice.paused, true, "the voice isn't started again by itself"); assert.deepEqual(heard, ["play"]);
+});

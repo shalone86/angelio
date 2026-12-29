@@ -27,26 +27,27 @@ function mine(path) {
 
 const tile = (a) => {
   const m = a.path ? mine(a.path) : null;
+  const on = !!(a.path || a.href), id = esc(a.path || (a.href ? a.href.split("/").filter(Boolean).pop() : "soon"));   // `href`: a game that lives inside another app, one page, no stages
   const spoken = a.say ?? `${a.name}. ${a.blurb}`;
-  return `<article class="game-tile${a.path ? "" : " soon"}" data-game="${esc(a.path || "soon")}" data-gp-tile data-gp-id="game-${esc(a.path || "soon")}" data-gp-a-label="Play">
-    <a class="game-link" href="${a.path ? `/${a.path}/#/menu` : "#soon"}" data-gp-y data-gp-label="Stages" ${a.path ? "" : 'aria-disabled="true" tabindex="-1"'} aria-label="${esc(a.name)}: ${esc(a.blurb)}">
+  return `<article class="game-tile${on ? "" : " soon"}" data-game="${id}" data-gp-tile data-gp-id="game-${id}" data-gp-a-label="Play">
+    <a class="game-link" href="${a.path ? `/${a.path}/#/menu` : a.href ?? "#soon"}" ${a.href ? "" : 'data-gp-y data-gp-label="Stages"'} ${on ? "" : 'aria-disabled="true" tabindex="-1"'} aria-label="${esc(a.name)}: ${esc(a.blurb)}">
       <div class="game-cover">
-        ${a.path ? `<img src="/${a.path}/icon.svg" alt="" width="84" height="84">` : `<span class="big-emoji" aria-hidden="true">${a.emoji}</span>`}
-        ${!a.path ? `<span class="game-badge">Soon</span>` : ""}
+        ${a.path ? `<img src="/${a.path}/icon.svg" alt="" width="84" height="84">` : a.icon ? `<img src="${a.icon}" alt="" width="84" height="84">` : `<span class="big-emoji" aria-hidden="true">${a.emoji}</span>`}
+        ${!on ? `<span class="game-badge">Soon</span>` : ""}
       </div>
       <div class="game-meta">
         <b>${esc(a.name)}</b>
         <p>${esc(a.blurb)}</p>
         <div class="game-foot">
-          ${m ? `<span class="mine">${"★".repeat(m.stars)}${"☆".repeat(3 - m.stars)}${m.best ? ` · ${m.best}` : ""}</span>` : `<span class="game-cta">${a.path ? "☰ Stages" : "Coming soon"}</span>`}
+          ${m ? `<span class="mine">${"★".repeat(m.stars)}${"☆".repeat(3 - m.stars)}${m.best ? ` · ${m.best}` : ""}</span>` : `<span class="game-cta">${a.path ? "☰ Stages" : on ? "🛤️ Choose your road" : "Coming soon"}</span>`}
         </div>
       </div>
     </a>
-    ${a.path ? `<a class="game-play" href="/${a.path}/#/play" data-play="${esc(a.path)}" data-gp-a aria-label="Play ${esc(a.name)} now">▶ Play</a>` : ""}
+    ${a.path ? `<a class="game-play" href="/${a.path}/#/play" data-play="${esc(a.path)}" data-gp-a aria-label="Play ${esc(a.name)} now">▶ Play</a>` : on ? `<a class="game-play" href="${a.href}" data-gp-a aria-label="Play ${esc(a.name)} now">▶ Play</a>` : ""}
     <button type="button" class="tile-say" data-gp-x data-gp-label="Hear" data-say="${esc(spoken)}" aria-label="Hear about ${esc(a.name)}">🔊</button>
   </article>`;
 };
-document.getElementById("games").innerHTML = games.filter((a) => a.path).map(tile).join("");
+document.getElementById("games").innerHTML = games.filter((a) => a.path || a.href).map(tile).join("");
 document.querySelector("#games .game-tile")?.setAttribute("data-gp-autofocus", "");
 
 // With a game controller (kit/gamepad.js) the page works like a TV game launcher: each card is one big highlight,

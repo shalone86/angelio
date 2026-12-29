@@ -30,6 +30,7 @@ thumb:
     - { kit: heart, whole: true, scale: 1.25, pos: [0.02, 1.5, -0.2] }
 stage:
   set: cloister-class
+  mouths: true               # small block mouths (his yes, Dec 28)
   cast:
     monk: { body: man, figure: monk-brown-idle, mark: host, poses: { sheet: monk-poses }, recolor: { "#ff9966": "#4a3122", "#ff9999": "#8f6a3a", "#d8c7a0": "#8f6a3a" }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
     # the class is a mix of children (his note, Dec 21)
@@ -50,7 +51,7 @@ stage:
     sick:
       set: sick-visit
       cast:
-        gpa: { body: man, figure: old-man-lying, mark: bed, look: { eyes: "#2a1a10", skin: "#e2b085", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#6a7a8a" } }
+        gpa: { body: man, figure: old-man-lying, mark: bed, sick: true, look: { eyes: "#2a1a10", skin: "#e2b085", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#6a7a8a" } }
         mia: { body: child-girl, figure: child-girl-idle, mark: visit, pose: hold-one, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#f0b632", shoes: "#3a2a20" } }
         dad-v: { body: man-beard, figure: man-beard-idle, mark: visit-2, pose: hands-back, recolor: { "#3399cc": skin }, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4f7a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
     sofa:

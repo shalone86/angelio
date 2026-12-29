@@ -51,6 +51,9 @@ in `three/models/` (or point `KOKORO_MODELS` at them). Advent, Christmas, Epipha
 - **Several voices** (Dec 2026): `voice: { speaker: …, cast: { jesus: { speaker: "qwen:jesus", speed: 0.95 } } }`, then in a section
   `voices: { "Come, and you": jesus }`: from those words to the end of the sentence, Jesus says it. A speech bubble shows over the
   person on stage with that name (`jesus`, `jesus-b`…); if he goes by another name there, add `on_stage: mary`.
+- **The teacher's mouth**: with `stage: { mouths: true }`, whoever stands on the host's mark (`host` or `lectern-side`) in the lesson's own room moves his mouth with every word no `voices:` gives to somebody else (his note, Dec 26: "none of the hosts have their mouths moving").
+- **Echo** (his picks, Dec 26, 2026): `fx: soft` on an angel in `voice.cast`, a little room around the voice; `fx: sky` on God the Father, whose words repeat far away as they fade: `god: { speaker: "qwen:saint-john-old", speed: 0.9, fx: sky }`. "The Father's voice said" stays with the host. Made by `voice_fx.py` as the line is recorded.
+- **His own voice as host** (`speaker: "qwen:own-b"`, `figure: host-dad-idle`; the mom host is `host-mom-idle`): the readings stay on his Mac (`~/catechism-voices/refs-own`), never in the repo. `qwen_flow.py` says a line's sentences in one breath, because alone each came out flat, and keeps the take nearest the one he picked (`own-b.json` beside the reading) whose ending isn't cut.
 - Tests: `test/three.test.js` (every 3D lesson opens and plays, edits, voice timing).
 
 ## Every candle burns (Dec 23, 2026)
@@ -58,6 +61,12 @@ in `three/models/` (or point `KOKORO_MODELS` at them). Advent, Christmas, Epipha
 A small warm flame box, or a small flame made of voxels, becomes a living flame with a soft glow by itself (`lightCandles` in `core.js`):
 nothing to write in a kit. For a fire bowl or campfire, put `mesh.userData.flame = 0.42` on two or three flame boxes (how tall each burns,
 in meters) over a bed of coals. `mesh.userData.stayFlame = true` keeps a flame as it is drawn.
+
+## People sing (Dec 26, 2026)
+
+`{ at: and we sing, sing: true }`: small music notes float up over everybody in the picture there. `sing: dunstan` or
+`sing: [mom, dad]`: only over them. It ends by itself with the section or a `go:`; `sing: none` ends it sooner. **Use it every time
+the words say that people we see are singing**, never for "they kept their songs". No kit needed (`songNotes` in `core.js`).
 
 ## Somebody is healed (Dec 23, 2026)
 

@@ -131,7 +131,7 @@ if (window.ResizeObserver && parent !== window) new ResizeObserver(() => {
 // Made by tools/lesson3d-sync.mjs from workshop/three/page.html: don't edit here. Loads the lesson file (?src=), then
 // three.js, the engine, the lesson's kits and the player, all from this app (so a saved trip plays it offline).
 (async () => {
-  const KITS = ["advent","after-christmas","ascension","ash-wednesday","believe","brave-martyrs","christmas-date","christmas","church-life","church-walk","clean-monday","constantine-free","doing-good","early-martyrs","east","easter-vigil-night","epiphany","glory-be","hail-mary","healing-and-marriage","heaven-home","history-pentecost","history-saints","history","how-we-live","how-we-pray","icon-screen","is-it-pagan","jesse-tree","jesus-prayer","knights-friars-2","knights-friars","latin","lent-easter","life-of-jesus","mary","mercy","middle-benedict","middle-gregory","middle-slavs","middle-sophia","midnight-mass","morning-and-night","nicaea","nicholas","our-father","party-believe","party-celebrate","party-history","party-live","party-pray","party-saints","party","pentecost","peter-paul","philips-fast","places-bible","places-world","places","risen","sacraments","saints","sign-of-the-cross","soldiers","stations","teachers-monks-2","teachers-monks","the-church","the-cross","the-rosary","theophany","three-kings","town","ways-to-pray","what-is-prayer"];
+  const KITS = ["advent","after-christmas","ascension","ash-wednesday","believe","brave-martyrs","christmas-date","christmas","church-life","church-walk","clean-monday","constantine-free","doing-good","early-martyrs","east","easter-vigil-night","epiphany","fine-places","glory-be","hail-mary","healing-and-marriage","heaven-home","history-pentecost","history-saints","history","how-we-live","how-we-pray","icon-screen","is-it-pagan","jesse-tree","jesus-prayer","knights-friars-2","knights-friars","latin","lent-easter","life-of-jesus","life-road","mary","mercy","middle-benedict","middle-friars","middle-gregory","middle-slavs","middle-sophia","midnight-mass","missions-kateri","missions-lima","missions-mexico","missions-voyages","modern-carmel","modern-council","modern-grotto","modern-hidden","modern-mercy","modern-today","morning-and-night","nicaea","nicholas","our-father","party-believe","party-celebrate","party-history","party-knights","party-live","party-middle","party-missions","party-modern","party-pray","party-saints","party-world","party","pentecost","peter-paul","philips-fast","places-bible","places-world","places","risen","sacraments","saints","sign-of-the-cross","soldiers","stations","teachers-monks-2","teachers-monks","the-church","the-cross","the-rosary","theophany","three-kings","town","ways-to-pray","what-is-prayer","whole-world-2","whole-world-3","whole-world-4","whole-world-5","whole-world"];
   const src = new URLSearchParams(location.search).get("src") || "";
   const fail = (m) => { const d = document.getElementById("err"); d.hidden = false; d.textContent = m; try { parent.postMessage({ three: "error", message: m }, location.origin); } catch (e) {} };
   if (!/^(?:media\/[\w./-]+|party\/[\w-]+)\.json$/.test(src) || src.includes("..")) return fail("This lesson can't be found.");
@@ -139,17 +139,13 @@ if (window.ResizeObserver && parent !== window) new ResizeObserver(() => {
   try { const r = await fetch(src); if (!r.ok) throw new Error(r.status); b = await r.json(); }
   catch (e) { return fail(navigator.onLine ? "This lesson couldn't load. Try again in a minute." : "This lesson isn't saved on this device. Connect to the internet to play it."); }
   document.getElementById("lesson-data").textContent = JSON.stringify(b.lesson);
-  const load = (f) => new Promise((ok, no) => { const s = document.createElement("script"); s.src = f; s.onload = ok; s.onerror = () => no(new Error(f)); document.body.append(s); });
+  const load = (f) => new Promise((ok, no) => { const s = document.createElement("script"); s.src = f; s.async = false; s.onload = ok; s.onerror = () => no(new Error(f)); document.body.append(s); });
   try {
-    await load("vendor/three-r128.min.js");
-    await load("js/lesson3d/core.js");
-    await load("js/lesson3d/boba-synth.js");             // Boba Beats synth & drum engine
-    await load("js/lesson3d/vcsl-pack.js");              // the acoustic sample pack (VCSL, CC0) the lesson music plays
-    await load("js/lesson3d/music.js");                   // the lesson's music (LessonMusic), under the voice
+    // fetched side by side, run in this order. boba-synth: the Boba Beats synth & drums; vcsl-pack: the acoustic samples (VCSL, CC0); music: LessonMusic, under the voice
+    const files = ["vendor/three-r128.min.js", ...["core", "sounds", "boba-synth", "vcsl-pack", "music"].map((f) => `js/lesson3d/${f}.js`)];
     const kits = b.kits || [];
     if (!kits.includes("icon-screen") && (kits.includes("east") || kits.includes("mary"))) kits.unshift("icon-screen");   // lessons sent before the painted icons get them too
-    for (const k of kits.filter((k) => KITS.includes(k))) await load(`js/lesson3d/kits/${k}.js`);
-    await load("js/lesson3d/player.js");
+    await Promise.all([...files, ...kits.filter((k) => KITS.includes(k)).map((k) => `js/lesson3d/kits/${k}.js`), "js/lesson3d/player.js"].map(load));
   } catch (e) { fail("This lesson couldn't load. Try again in a minute."); }
 })();
 </script>

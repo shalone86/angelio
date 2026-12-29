@@ -3,6 +3,7 @@
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
+import { makePacks } from "./host-packs.mjs";
 const name = process.argv[2];
 const dir = name === "hub" ? "hub" : `apps/${name}`;
 if (!name || !fs.existsSync(`${dir}/wrangler.jsonc`)) {
@@ -11,4 +12,6 @@ if (!name || !fs.existsSync(`${dir}/wrangler.jsonc`)) {
 }
 const dirty = execFileSync("git", ["status", "--porcelain", "--", dir], { encoding: "utf8" }).trim();
 if (dirty) { console.error(`Not deploying: ${dir} has uncommitted changes. Commit them first:\n${dirty}`); process.exit(1); }
+// the hosts' recordings, packed for trips; without them a trip saves them one by one
+try { const n = await makePacks(name === "hub" ? "hub/public/voices" : `${dir}/public`); if (n) console.log(`${n} packs of the hosts' recordings`); } catch (e) { console.warn(`No packs: ${e.message}`); }
 execFileSync(process.execPath, [path.resolve("node_modules/wrangler/bin/wrangler.js"), "deploy", ...process.argv.slice(3)], { cwd: dir, stdio: "inherit" });

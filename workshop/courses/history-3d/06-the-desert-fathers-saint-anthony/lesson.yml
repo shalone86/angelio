@@ -14,13 +14,14 @@ kicker: The Early Church · Lesson 6
 voice:
   speaker: "qwen:history"
   speed: 0.9
+  respell: { "251": two fifty one }
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
     desertmother: { speaker: "qwen:saint-martha", speed: 0.88 }
 music:
   song: holy-god
   volume: 0.08
 thumb:
-  bg: ["#0f5a63", "#2f9c98", "#ffe2a0"]
+  bg: ["#6a4410", "#c8922e", "#ffe9b0"]
   lead: "The Desert Fathers"
   title: "Saint Anthony"
   cam: [0.0, 0.06, 1.0]
@@ -34,6 +35,7 @@ thumb:
 
 stage:
   set: grandpas-study
+  mouths: true               # small block mouths (his yes, Dec 28)
   cast:
     grandpa: { body: old-man, figure: old-man-idle, mark: host, hidden: true, poses: { sheet: old-man-poses }, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#8a5638", shirt: "#8c3b46", belt: "#3a2820", shoes: "#3a2a20" } }
     kid: { body: child-girl, figure: child-girl-idle, mark: kid, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#c85a8a", shoes: "#3a2a20" } }
@@ -93,7 +95,7 @@ sections:
 
   - id: lead-1
     say: >-
-      Welcome, dear friends! Long ago in Egypt, there lived a young man named Anthony. His parents had died, and he took care of his little sister. One day he went to church, and he heard the words of Jesus in the Gospel:
+      Welcome, dear friends! Long ago in Egypt, there lived a young man named Anthony. He was born around the year 251. His parents had died, and he took care of his little sister. One day he went to church, and he heard the words of Jesus in the Gospel:
     cues:
       - { at: 0, camera: wide, card: none, show: [grandpa, kid, board], grandpa: wave, kid: hands-back }
       - { at: Long ago, camera: talk, grandpa: stand, kid: stand }
@@ -281,6 +283,11 @@ sources:
     url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
 
 claims:
+  - says: "Anthony was born around the year 251."
+    in: [lead-1]
+    quotes:
+      - { from: ce, cite: "Catholic Encyclopedia", text: "St. Jerome places his death in 356-357" }
+    note: "He was 105 when he died in 356 (Saint Athanasius and Saint Jerome)."
   - says: "Anthony heard the Gospel in church, gave his land to his neighbors and his money to the poor, and his sister was cared for by holy women."
     in: [lead-1, quote-1, explain-1, give-q]
     quotes:

@@ -15,8 +15,9 @@ voice:
   speaker: "qwen:women-saints"
   speed: 0.95
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
-    elizabeth: { speaker: "qwen:mary-magdalene", speed: 0.95 }
+    eliz: { speaker: "qwen:mary-magdalene", speed: 0.95 }
     ludwig: { speaker: "qwen:saint-james", speed: 1.0 }
+  respell: { "1210": twelve ten, "1227": twelve twenty seven }
 music:
   song: holy-god
   volume: 0.08
@@ -31,6 +32,7 @@ thumb:
     - { figure: child-girl-idle, size: 1.25, pos: [-1.62, 0, 0.1], face: 0.35, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#e0a83a", shoes: "#5a3b26" } }
     - { figure: child-idle, size: 1.25, pos: [1.62, 0, 0.1], face: -0.35, look: { hair: "#c8904a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4a8a6a", shoes: "#5a3b26" } }
 stage:
+  mouths: true                # small block mouths (his yes, Dec 26)
   set: wartburg-road
   cast:
     eliz-c: { body: child-girl, figure: child-girl-idle, mark: girl, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#8a3f6a", shoes: "#5a3b26" } }
@@ -59,8 +61,8 @@ stage:
       set: elizabeth-hospital
       cast:
         eliz-h2: { body: woman, figure: woman-veil-idle, mark: elizabeth, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#8a8a92", belt: "#d8c7a0", shoes: "#5a5a60" } }
-        sick-1: { body: man, figure: old-man-lying, mark: bed-1, eyes: sad, look: { hair: "#d8d0c4", eyes: "#2a1a10", skin: "#d8a878", shirt: "#8a6a4a", belt: "#4a2c1a", shoes: "#8a6a4a" } }
-        sick-2: { body: child, figure: child-asleep, mark: bed-2, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#5a7a6a", shoes: "#5a7a6a" } }
+        sick-1: { body: man, figure: old-man-lying, mark: bed-1, sick: true, eyes: sad, look: { hair: "#d8d0c4", eyes: "#2a1a10", skin: "#d8a878", shirt: "#8a6a4a", belt: "#4a2c1a", shoes: "#8a6a4a" } }
+        sick-2: { body: child, figure: child-asleep, mark: bed-2, sick: true, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#5a7a6a", shoes: "#5a7a6a" } }
         helper-1: { body: woman, figure: woman-veil-idle, mark: n3, recolor: { "#f4efe6": "#e8e4da" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e0b48c", dress: "#8a8a92", belt: "#3a2a20", shoes: "#3a2a20" } }
         gran-1: { body: old-man, figure: old-man-idle, mark: n1, look: { eyes: "#2a1a10", skin: "#d8a878", shirt: "#6a5a4a", belt: "#4a3020", shoes: "#5a4030" } }
     heaven:
@@ -71,7 +73,7 @@ stage:
         angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
         angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
         clare-h: { body: woman, figure: nun-brown-idle, head: false, mark: h1, pose: pray-standing, halo: add, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
-        francis-h: { body: man, figure: saint-francis-idle, mark: h3, pose: pray-standing, halo: add, recolor: { "#3b82f6": none, "#60a5fa": none }, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#d8a878" } }
+        francis-h: { body: man, figure: saint-francis-idle, tonsure: crown, mark: h3, pose: pray-standing, halo: add, recolor: { "#3b82f6": none, "#60a5fa": none }, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#d8a878" } }
     today:
       set: elizabeth-today
       cast:
@@ -91,7 +93,7 @@ sections:
   # 1. The little princess
   - id: lead-1
     say: >-
-      Long ago, there was a little princess named Elizabeth. Her father was the king of Hungary. When she was only four years old, Elizabeth went on a long, long trip, with knights to keep her safe. She came to live in a great castle, far away from her home. One day, when she grew up, she would marry the prince who lived there. His name was Ludwig. And he became her very good friend.
+      Long ago, around the year 1210, there was a little princess named Elizabeth. Her father was the king of Hungary. When she was only four years old, Elizabeth went on a long, long trip, with knights to keep her safe. She came to live in a great castle, far away in another land. One day, when she grew up, she would marry the prince who lived there. His name was Ludwig. And he became her good friend.
     cues:
       - { at: 0, camera: wide, card: none, nurse: hands-back, knight-1: hands-back, knight-2: hands-back }
       - { at: When she was, camera: near, eliz-c: hold-wide }
@@ -125,7 +127,7 @@ sections:
   - id: quote-1
     say: >-
       when I see my King Jesus Christ crowned with thorns.
-    voices: { "when I": elizabeth }
+    voices: { "when I": eliz }
     quote: { cite: "Saint Elizabeth of Hungary", highlight: "crowned with thorns" }
     cues:
       - { at: 0, card: quote, camera: cross }
@@ -200,7 +202,7 @@ sections:
   # 4. The hospital
   - id: lead-4
     say: >-
-      Then a very sad thing happened. Ludwig went on a long journey, and he got sick, and he died. Elizabeth cried and cried. But she still trusted God. She put on a plain gray dress. And she built a hospital, for people who were sick and poor! She fed them, and she washed them. She even did the jobs that nobody else wanted to do. She did it all for Jesus.
+      Then a very sad thing happened. In the year 1227, Ludwig went on a long journey, and he got sick, and he died. Elizabeth cried and cried. But she still trusted God. She put on a plain gray dress. And she built a hospital, for people who were sick and poor! She fed them, and she washed them. She even did the jobs that nobody wanted. She did it all for Jesus.
     cues:
       - { at: 0, go: hospital, camera: wide, eliz-h2: { pose: hands-back, eyes: sad }, helper-1: hands-back, gran-1: hands-back }
       - { at: But she still, camera: near, eliz-h2: { pose: pray-standing, eyes: normal } }

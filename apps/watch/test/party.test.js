@@ -23,6 +23,12 @@ test("a party once opened stays open when the course gets a new lesson", () => {
   assert.equal(partyFor(more, { ...by("a", "b", "c"), been: true }).open, true);
 });
 
+test("a party whose last lesson isn't out yet waits for it", () => {
+  const n = PARTIES["middle-ages"].lessons, items = Array.from({ length: n }, (_, i) => `m${i}`);
+  assert.equal(partyFor({ id: "middle-ages", items: items.slice(1) }, { watched: () => true }), null);
+  assert.equal(partyFor({ id: "middle-ages", items }, { watched: () => true }).open, true);
+});
+
 test("the party grows with the stars on every lesson, and never gets smaller", () => {
   const all = by("a", "b", "c"), with_ = (s, best) => partyFor(course, { ...all, stars: (id) => s[id] ?? 0, best }).stars;
   assert.equal(with_({}), 1); assert.equal(with_({ a: 3, b: 3 }), 1); assert.equal(with_({ a: 3, b: 2, c: 2 }), 2); assert.equal(with_({ a: 3, b: 3, c: 3 }), 3);

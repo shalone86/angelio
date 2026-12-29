@@ -8,9 +8,10 @@ course: believe-3d
 number: 1
 excerpt: >-
   God made everything, like an artist making a masterpiece, out of love, and he is always with us. For kids.
-kits: [believe]
+kits: [believe, how-we-live]
 kicker: What We Believe · Lesson 1
-voice: { speaker: arcas }
+voice:
+  speaker: "qwen:own-f"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
 music:
   song: holy-god
   volume: 0.08
@@ -22,9 +23,10 @@ thumb:
     - { kit: heart, pos: [0.26, 0.03, 0.08], face: -0.22, scale: 1.25, light: [glow] }
 
 stage:
+  mouths: true                # small block mouths (his yes, Dec 26)
   set: classroom
   cast:
-    dad: { body: man-beard, figure: man-beard-idle, mark: host, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
+    dad: { body: man-beard, figure: host-dad-idle, mark: host, look: { hair: "#0e0c0d", eyes: "#120d0b", skin: "#94694e" } }
     kid: { body: child, figure: child-idle, mark: kid, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#e8574a", shoes: "#3a2a20" } }
     s1:  { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c68c5a", dress: "#f0b632", shoes: "#5a3a1e" } }
     s2:  { body: child, figure: child-idle, mark: class-b, hidden: true, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a48", shoes: "#3a2a20" } }
@@ -43,10 +45,13 @@ stage:
       set: day
       cast:
         kid-am: { body: child, figure: child-idle, mark: bedside, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#e8574a", shoes: "#3a2a20" } }
-        kid-pm: { body: child, figure: child-idle, mark: bed, lie: true, hidden: true, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#e8574a", shoes: "#3a2a20" } }
-        kid-school: { body: child, figure: child-idle, mark: school-a, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#e8574a", shoes: "#3a2a20" } }
-        pal-1: { body: child-girl, figure: child-girl-idle, mark: school-b, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c68c5a", dress: "#f0b632", shoes: "#5a3a1e" } }
-        pal-2: { body: child, figure: child-idle, mark: school-c, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a48", shoes: "#3a2a20" } }
+        kid-pm: { body: child, figure: child-asleep, mark: bed, hidden: true, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#e8574a", shoes: "#3a2a20" } }
+    school:                   # the brick school of the other lessons (his note, Dec 26: this one still had the old school)
+      set: schoolyard
+      cast:
+        kid-school: { body: child, figure: child-idle, mark: play-1, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#e8574a", shoes: "#3a2a20" } }
+        pal-1: { body: child-girl, figure: child-girl-idle, mark: play-2, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c68c5a", dress: "#f0b632", shoes: "#5a3a1e" } }
+        pal-2: { body: child, figure: child-idle, mark: play-3, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a48", shoes: "#3a2a20" } }
 
 images:
   creation: { file: images/creation.jpg, credit: "Jacopo Torriti, Creation of the World (13th century), Wikimedia Commons" }
@@ -62,7 +67,7 @@ sections:
     say: Who made the sun, the stars, the puppies, and you? The Bible begins with the answer, and the Catechism starts there too.
     cues:
       - { at: 0, camera: host, card: none, dad: wave }
-      - { at: the Bible, dad: point }
+      - { at: the Bible, dad: point, kid: think }
 
   - id: quote-1
     say: In the beginning God created the heavens and the earth.
@@ -107,7 +112,7 @@ sections:
     cues:
       - { at: 0, go: artist, camera: wide, light: artist.paint, kid: { walk: kid } }
       - { at: you look at it, camera: canvas }
-      - { at: An Eastern, go: home, camera: host, dad: point }
+      - { at: An Eastern, go: home, camera: host, dad: point, kid: hands-back }
 
   - id: quote-2
     say: Like an artist, God creates a masterpiece; he examines his creation with attention, and he delights in it.
@@ -125,11 +130,11 @@ sections:
       - { at: includes you, camera: wide, card: none }
 
   - id: masterpiece
-    say: Like an artist, God creates a what? A masterpiece, a mess, or a mistake?
+    say: Like an artist, God creates a what? A mess, a masterpiece, or a mistake?
     ask:
-      choose: [A masterpiece, A mess, A mistake]
-      answer: 1
-      recap: { say: "Like an artist, God creates a what? A masterpiece, a mess, or a mistake?", q: "Like an artist, God creates a what?" }
+      choose: [A mess, A masterpiece, A mistake]
+      answer: 2
+      recap: { say: "Like an artist, God creates a what? A mess, a masterpiece, or a mistake?", q: "Like an artist, God creates a what?" }
     cues:
       - { at: 0, camera: host }
 
@@ -137,7 +142,7 @@ sections:
   - id: lead-3
     say: A masterpiece! So why did God make the world? The Catechism gives a beautiful answer.
     cues:
-      - { at: 0, camera: host, dad: point }
+      - { at: 0, camera: host, dad: point, kid: think }
 
   - id: quote-3
     say: Creatures came into existence when the key of love opened his hand.
@@ -157,14 +162,14 @@ sections:
       - { at: You are here, go: home, camera: wide }
 
   - id: why-world
-    say: Why did God make the world? Because he loves, because he was bored, or because he needed help?
+    say: Why did God make the world? Because he was bored, because he needed help, or because he loves?
     ask:
       choose:
-        - { text: Because he loves, say: because he loves }
         - { text: Because he was bored, say: because he was bored }
         - { text: Because he needed help, say: because he needed help }
-      answer: 1
-      recap: { say: "Why did God make the world? Because he loves, because he was bored, or because he needed help?", q: "Why did God make the world?" }
+        - { text: Because he loves, say: because he loves }
+      answer: 3
+      recap: { say: "Why did God make the world? Because he was bored, because he needed help, or because he loves?", q: "Why did God make the world?" }
     cues:
       - { at: 0, camera: table-close }
 
@@ -172,7 +177,7 @@ sections:
   - id: lead-4
     say: Because he loves! And God didn't make the world and then leave. The same catechism tells us.
     cues:
-      - { at: 0, camera: host, dad: point }
+      - { at: 0, camera: host, dad: point, kid: hands-back }
 
   - id: quote-4
     say: God is the Creator. This means that God not only created the world, but that he is always present in his creation
@@ -188,8 +193,8 @@ sections:
     cues:
       - { at: 0, camera: window }
       - { at: He's with you, go: day, camera: morning }
-      - { at: at school, camera: school, ease: 0.01, hide: kid-am, show: kid-pm }
-      - { at: when you sleep, camera: night, ease: 0.01, light: day.night }
+      - { at: at school, go: school, camera: wide, kid-school: wave }
+      - { at: when you sleep, go: day, camera: night, hide: kid-am, show: kid-pm, light: day.night }
       - { at: You can talk, go: home, camera: host, dad: wave }
       - { at: That's called prayer, dad: pray }
 
@@ -219,18 +224,18 @@ sections:
   - id: taught
     say: Your class learned it! God is always with us. You're a great teacher.
     cues:
-      - { at: 0, camera: class }
+      - { at: 0, camera: class, dad: hold-wide, kid: hands-up }
 
   - id: remember
     say: Let's remember! Four quick questions.
     recap: all
     cues:
-      - { at: 0, camera: wide, kid: stand }
+      - { at: 0, camera: wide, kid: hands-back, dad: hands-back }
 
   - id: goodbye
     say: Great remembering! God made you out of love, and he is always with you. Next time, we learn about the Trinity!
     cues:
-      - { at: 0, camera: end, dad: wave }
+      - { at: 0, camera: end, dad: wave, kid: wave }
 
 sources:
   - { id: ccc, label: Catechism of the Catholic Church, url: "https://www.vatican.va/archive/ENG0015/__P19.HTM" }

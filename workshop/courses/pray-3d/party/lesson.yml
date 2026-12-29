@@ -23,6 +23,7 @@ music:
 
 stage:
   set: sisters-party
+  mouths: smile              # small block mouths (his yes, Dec 28)
   # Sister and her class. `party:` is [beat, what, …] in beats of the song, 192 to the round (the kit's header has the words)
   # `stars: 2` or `stars: 3`: who comes only when the child has that many stars on every lesson
   cast:

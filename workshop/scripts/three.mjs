@@ -10,6 +10,7 @@ import {readVox, toScene} from './vox.mjs';
 import {withLook} from '../video/voxel-draw.js';
 import {FOOD_CATALOG, buildFood} from '../../hub/public/js/food-voxels.js';
 import {pickSupper} from '../../hub/public/js/dinner-voxels.js';
+import {tonsure} from './tonsure.mjs';
 import {gardenVox} from '../../hub/public/games/diorama/garden-props.js';
 import {usherVox} from '../../hub/public/games/diorama/usher-props.js';
 import {belltowerVox} from '../../hub/public/games/diorama/belltower-props.js';
@@ -46,20 +47,41 @@ const SET_MODELS = {
     'lesson-lake-boat', 'lesson-peters-keys', 'lesson-loaves-fish', 'lesson-bread-basket'],
   'live-party': ['garden-mary-shrine', 'usher-rose-bushes', 'usher-flower-pots', 'garden-beehive', 'garden-bee', 'garden-butterfly', 'garden-songbird', 'garden-sunflower', 'belltower-ivy-wall',
     'supper-borscht', 'supper-tacos', 'supper-varenyky', 'supper-braided-bread', 'supper-fruit-bowl', 'supper-berry-pie', 'supper-spaghetti', 'supper-corn', 'supper-roast-chicken', 'dish-citrus-spritzer', 'lesson-milk-jug', 'lesson-flower-vase', 'lesson-bread-basket'],
+  'mission-party': ['supper-braided-bread', 'supper-fruit-bowl', 'supper-berry-pie', 'lesson-milk-jug', 'lesson-flower-vase', 'lesson-bread-basket'],
+  'world-party': ['lesson-wooden-church', 'lesson-round-hut', 'lesson-georgian-church', 'lesson-thomas-church', 'lesson-domed-church', 'lesson-rome-basilica', 'supper-strawberry-cake', 'supper-varenyky', 'supper-tacos', 'supper-braided-bread', 'supper-fruit-bowl', 'lesson-milk-jug'],
+  'cathedral-party': ['supper-braided-bread', 'supper-fruit-bowl', 'supper-berry-pie', 'supper-varenyky', 'lesson-milk-jug', 'lesson-flower-vase', 'lesson-bread-basket'],
   'harbor-party': ['supper-braided-bread', 'supper-fruit-bowl', 'supper-berry-pie', 'supper-varenyky', 'lesson-milk-jug', 'lesson-flower-vase', 'lesson-loaves-fish', 'lesson-bread-basket'],
+  'knights-party': ['supper-braided-bread', 'supper-roast-chicken', 'supper-fruit-bowl', 'supper-berry-pie', 'lesson-soul-cakes', 'lesson-milk-jug', 'lesson-flower-vase', 'dish-citrus-spritzer', 'lesson-bread-basket'],
+  'nations-party': ['learn-elephant', 'supper-varenyky', 'supper-tacos', 'supper-braided-bread', 'supper-fruit-bowl', 'supper-spaghetti', 'lesson-soul-cakes', 'lesson-milk-jug', 'lesson-flower-vase', 'dish-citrus-spritzer', 'lesson-bread-basket'],
   'saints-party': ['supper-braided-bread', 'supper-fruit-bowl', 'supper-berry-pie', 'lesson-loaves-fish', 'lesson-soul-cakes', 'lesson-milk-jug', 'lesson-flower-vase', 'dish-citrus-spritzer', 'lesson-bread-basket'],
   'celebrate-party': ['town-house-corner', 'diorama-nativity-mary', 'diorama-nativity-joseph', 'diorama-nativity-baby-jesus', 'diorama-nativity-shepherd', 'diorama-nativity-wise-man'],
   'celebrate-party:christmas': ['garden-snowman', 'garden-present', 'lesson-king-cake', 'supper-berry-pie', 'supper-braided-bread', 'lesson-soul-cakes'],   // more, for a yard in one season
   'celebrate-party:easter': ['lesson-blossom-cross', 'garden-chick', 'garden-butterfly', 'lesson-party-balloon'],
   'cloister-class': ['garden-mary-shrine', 'usher-rose-bushes', 'usher-flower-pots', 'garden-beehive', 'garden-bee', 'garden-butterfly', 'garden-songbird', 'garden-sunflower', 'belltower-ivy-wall'],
   'dunstan-school': ['garden-mary-shrine', 'usher-rose-bushes', 'usher-flower-pots', 'garden-beehive', 'garden-bee', 'garden-butterfly', 'garden-songbird', 'garden-sunflower', 'belltower-ivy-wall'],
+  'pau-cloister': ['garden-mary-shrine', 'usher-rose-bushes', 'usher-flower-pots', 'garden-beehive', 'garden-bee', 'garden-butterfly', 'garden-songbird', 'garden-sunflower', 'belltower-ivy-wall'],
   'spring-garden': ['garden-mary-shrine', 'usher-rose-bushes', 'usher-flower-pots', 'garden-beehive', 'garden-bee', 'garden-butterfly', 'garden-songbird', 'garden-sunflower', 'belltower-ivy-wall'],
+  'vilnius-shop': ['town-house-narrow-box', 'town-house-twin-chimney', 'town-house-cottage', 'town-house-tall', 'town-house-corner'],
+  'easter-village': ['town-house-cottage', 'town-house-tall', 'town-house-corner', 'town-house-twin-chimney', 'lesson-fir-tree', 'lesson-fruit-tree', 'lesson-birch-tree'],
+  'river-flood': ['church-byzantine', 'lesson-latin-parish', 'town-house-cottage', 'town-house-tall', 'town-house-corner', 'lesson-fir-tree', 'lesson-fruit-tree', 'lesson-birch-tree'],
+  'life-road': ['town-house-cottage', 'town-house-long', 'lesson-domed-church', 'lesson-latin-parish', 'lesson-fir-tree', 'lesson-fruit-tree', 'lesson-birch-tree'],
   'mercy-street': ['town-house-cottage', 'town-house-twin-chimney', 'town-house-narrow-box', 'town-house-stacked-annex', 'town-house-corner'],
 };
 
 // A very big crowd a set draws itself (`opts.crowd`): each kind of person, dressed; the set stands many copies of each.
 const VEIL = '#f4efe6', MAN = ['#b8863b', '#3f6b4a'], man = (hair, skin, a, b) => ({ figure: 'joseph-idle', look: { hair, eyes: '#2a1a10', skin }, recolor: { [MAN[0]]: a, [MAN[1]]: b } }), lady = (hair, skin, veil, dress) => ({ figure: 'woman-veil-idle', look: { hair, eyes: '#2a1a10', skin, dress, belt: '#3a2a20', shoes: '#3a2a20' }, recolor: { [VEIL]: veil } });
+const EYE = '#2a1a10', SKINC = '#3399cc';
+const guy = (hair, skin, shirt, shoes = '#3a2a20', o = {}) => ({ figure: 'man-idle', look: { hair, eyes: EYE, skin, shirt, belt: '#4a3626', shoes }, recolor: { [SKINC]: skin }, ...o }), beard = (...a) => ({ ...guy(...a), figure: 'man-beard-idle' }), gent = (...a) => ({ ...guy(...a), figure: 'old-man-idle' });
+const gal = (hair, skin, dress, o = {}) => ({ figure: 'woman-idle', look: { hair, eyes: EYE, skin, dress, belt: '#3a2820', shoes: '#2e2420' }, recolor: { [SKINC]: skin }, ...o }), nana = (...a) => ({ ...gal(...a), figure: 'old-woman-idle' }), boy = (hair, skin, shirt, o = {}) => ({ small: true, figure: 'child-idle', look: { hair, eyes: EYE, skin, shirt, shoes: '#3a2a20' }, recolor: { [SKINC]: skin }, ...o }), girl = (hair, skin, dress, o = {}) => ({ small: true, figure: 'child-girl-idle', look: { hair, eyes: EYE, skin, dress, shoes: '#3a2a20' }, recolor: { [SKINC]: skin }, ...o });
+const hatted = (hair, skin, dress, hat, band) => ({ ...gal(hair, skin, dress), figure: 'woman-hat-idle', hat: true, recolor: { [SKINC]: skin, '#efe5cc': hat, '#e6d8b5': hat, '#c85a72': band } }), clergy = (figure, hair, skin) => ({ figure, look: { hair, eyes: EYE, skin }, recolor: { '#ffff33': '#e0b44a', '#ffcc66': '#e0b44a' } }), up = { up: true };
 const SET_CROWDS = {
+  // Modern (history-modern-3d): his own people, never stand-ins (his note, Dec 26, 2026)
+  'cova-october': [lady('#33200f', '#c89060', '#3a3640', '#5a3a4a'), guy('#1a1210', '#d8a878', '#4a5264'), hatted('#33200f', '#e0b48c', '#4a5a4a', '#4a3a32', '#7a3a44'), beard('#33241a', '#c89060', '#6a4a3a'), nana('#8a8a8a', '#d8a878', '#3e3a48'), lady('#1a1410', '#e0b48c', '#c8b088', '#7a3a44'), gent('#b4b4b4', '#c89060', '#5a5a4a'), guy('#5a3018', '#f0c69a', '#7a5a3a'), gal('#1a1210', '#c89060', '#3a5a6a'), { small: true, figure: 'stocking-boy-idle', look: { hair: '#1a1210', eyes: EYE, skin: '#d8a878' } }, girl('#33200f', '#e0b48c', '#8a5a4a')],
+  // choir dress, as they sat at the Council: purple, cardinals in red, the bishops of the East in black; no mitres (his note, Dec 26)
+  'vatican-council': [clergy('bishop-choir-idle', '#8a8a8a', '#f0c69a'), clergy('bishop-choir-idle', '#1c1410', '#6f4329'), clergy('east-bishop-idle', '#5a4030', '#e0b48c'), clergy('bishop-choir-idle', '#33241a', '#c89060'), clergy('cardinal-choir-idle', '#b4b4b4', '#f0c69a'), clergy('bishop-choir-idle', '#1c1410', '#8a5a36'), clergy('bishop-choir-idle', '#c8c8c4', '#e0b48c'), clergy('east-bishop-idle', '#b4b4b0', '#a8703e'), clergy('bishop-choir-idle', '#1c1410', '#e0b080'), clergy('cardinal-choir-idle', '#33241a', '#d8a878'), clergy('bishop-choir-idle', '#5a3018', '#f0c69a')],
+  'moon-square': [guy('#33200f', '#e0b48c', '#4a5a7a'), gal('#1a1210', '#d8a878', '#7a4a5a'), gent('#b4b4b4', '#f0c69a', '#5a5a48'), lady('#33200f', '#e0b48c', '#5a5468', '#4a4458'), guy('#5a3018', '#f0c69a', '#7a4a3a'), gal('#c8903a', '#f0c69a', '#4a6a5a'), beard('#1a1210', '#c89060', '#5a4a6a'), nana('#a0a0a0', '#e0b48c', '#6a4a4a'), boy('#1a1210', '#8a5a36', '#8a6a3a'), girl('#5a3018', '#f0c69a', '#4a6a9a')],
+  'peters-loggia': [guy('#33200f', '#e0b48c', '#4a90d0'), gal('#c8903a', '#f0c69a', '#d8503e'), guy('#1a1210', '#8a5a36', '#f0c040', undefined, up), gal('#1a1210', '#d8a878', '#5aa860', up), gent('#b4b4b4', '#f0c69a', '#8a5aa8'), gal('#5a3018', '#e0b48c', '#e88a4a'), guy('#8a4a24', '#f0c69a', '#3a5a8a', undefined, up), nana('#a0a0a0', '#c89060', '#7a5a8a')],
+  'youth-field': [guy('#1a1210', '#6f4329', '#f0c040', undefined, up), gal('#c8903a', '#f0c69a', '#4a90d0'), guy('#33200f', '#e0b48c', '#d8503e'), gal('#1a1210', '#8a5a36', '#e88a4a', up), guy('#8a4a24', '#f0c69a', '#5aa860', undefined, up), gal('#1a1210', '#e8c090', '#d85a8a'), guy('#1a1210', '#c89060', '#f4f0e6'), gal('#5a3018', '#d8a878', '#8a5aa8', up), guy('#c8903a', '#f0c69a', '#3a6ac0', undefined, up), clergy('nun-idle', '#17171c', '#e0b48c'), gal('#33200f', '#f0c69a', '#3aa8a0')],
   'five-hundred': [man('#3a2414', '#b07a4a', '#7a5a3a', '#c8a878'), lady('#33200f', '#c89060', '#6a4a7a', '#8a6a9a'), man('#8a8a8a', '#c89060', '#4a7a7a', '#d8c8a0'), lady('#1a1410', '#8a5a3a', '#e0c890', '#7a4a3a'), man('#1a1210', '#7a4a2a', '#8a3a3a', '#e0d0a8'), lady('#6a3a1e', '#d8b080', '#6a7a9a', '#4a5a7a'),
     { small: true, figure: 'samuel-idle', look: { hair: '#3a2414', eyes: '#2a1a10', skin: '#c89060' } }, { small: true, figure: 'manna-girl-idle', look: { hair: '#33200f', eyes: '#2a1a10', skin: '#b07a4a' }, recolor: { '#3399cc': '#b07a4a' } }],
 };
@@ -91,6 +113,7 @@ export function speaksOf(sec, words, cast = {}) {
     let end = i; while (end < W.length - 1 && !/[.!?]["'”’)]*$/.test(words[end][2])) end++;
     for (let j = i; j <= end; j++) {
       const hit = keys.find(([k]) => k.every((x, n) => (n < k.length - 1 ? W[j + n] === x : W[j + n]?.startsWith(x))));
+      if (hit && cast?.[hit[1]]?.host) break;   // the host himself in his excited voice (`cast: { happy: { speaker, host: true } }`): no bubble, his own mouth
       if (hit) { out.push([words[j][0], words[end][1], hit[1], cast?.[hit[1]]?.on_stage ?? hit[1]]); break; }
     }
     i = end + 1;
@@ -269,6 +292,12 @@ export function playerLesson(lesson, tts, deps, {preview = true, checked = {}} =
       }
       poseCells.sheet = sc;
     }
+    // `tonsure: low`: a monk or friar of the West with the crown of his head shaved, in every pose (the styles are in tonsure.mjs)
+    if (c.tonsure && c.look) {
+      const cut = (cl) => (!cl ? cl : Array.isArray(cl[0]?.[0]) ? cl.map((f) => tonsure(f, c.tonsure, c.look)) : tonsure(cl, c.tonsure, c.look));
+      if (c.cells) c.cells = cut(c.cells);
+      for (const k of Object.keys(poseCells)) poseCells[k] = cut(poseCells[k]);
+    }
     if (Object.keys(poseCells).length) c.poseCells = poseCells;
     // `halo: add`: a saint whose file has no halo gets his own halo, block for block from his risen Jesus, behind the head
     // on every frame (his note on heaven, Dec 21)
@@ -326,7 +355,7 @@ export function playerLesson(lesson, tts, deps, {preview = true, checked = {}} =
   }
   for (const sp of [L.stage, ...Object.values(L.stage?.away ?? {})]) {
     if (!SET_CROWDS[sp?.set]) continue;
-    sp.crowd = SET_CROWDS[sp.set].map(({ figure, look, recolor = {}, small }) => ({ small, frames: ((deps.figure ?? figureCells)(figure, look) ?? []).map((f) => f.map(([x, y, z, c]) => [x, y, z, recolor[String(c).toLowerCase()] ?? c])) })).filter((c) => c.frames.length);
+    sp.crowd = SET_CROWDS[sp.set].map(({ figure, look, recolor = {}, small, up, hat }) => ({ small, up, hat, ...(lesson.stage?.mouths && { mouth: true }), eyes: look?.eyes, frames: ((deps.figure ?? figureCells)(figure, look) ?? []).map((f) => f.map(([x, y, z, c]) => [x, y, z, recolor[String(c).toLowerCase()] ?? c])) })).filter((c) => c.frames.length);
   }
   // the Latin church's statues by its doors: his Mary and Jesus (kits/latin.js; the looks his Advent lesson gives them)
   for (const sp of [L.stage, ...Object.values(L.stage?.away ?? {})]) {
@@ -344,6 +373,7 @@ export function playerLesson(lesson, tts, deps, {preview = true, checked = {}} =
       const to = Object.fromEntries(Object.entries(h.recolor).map(([k, v]) => [k.toLowerCase(), h.look?.[v] ?? v]));
       cells = cells.map(([x, y, z, col]) => [x, y, z, to[String(col).toLowerCase()] ?? col]);
     }
+    if (cells?.length && h.tonsure) cells = tonsure(cells, h.tonsure, h.look);
     if (cells?.length) h.cells = cells;
   }
   // A section with no voice ("hold:" only) keeps its cues at 0 or numbers; nothing to fix there.

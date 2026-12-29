@@ -92,7 +92,11 @@
       for (let y = 1; y <= H + 34; y++) for (const [a, b] of [[0, 0], [1, 0], [0, 1], [1, 1]]) v.set(-4 + a, y, b, y % 9 === 0 ? "#4a2c14" : "#6a4426");                    // the mast
       for (let x = -22; x <= 14; x++) { for (const [a, b] of [[0, 0], [0, 1], [1, 0], [1, 1]]) v.set(x, H + 29 + a, b, "#5e3a1e");                                             // the yard, the sail rolled up on it
         if (x > -21 && x < 13) for (let a = -2; a <= 1; a++) for (let b = -1; b <= 2; b++) if (!(a === -2 && (b === -1 || b === 2)) && !(a > -1 && b >= 0 && b <= 1)) v.set(x, H + 28 + a, b, (x + 40) % 6 === 0 ? "#8a6a3a" : tex("#ece0c4", 0.05)(x, a, b)); }
-      for (let k = 0; k <= 22; k++) { v.set(-4 - k, H + 28 - Math.round(k * 1.0), 0, "#b8a078"); v.set(-3 + k, H + 28 - Math.round(k * 0.82), 0, "#b8a078"); }                 // ropes to the bow and the stern
+      for (const [x0, s] of [[-4, -1], [-2, 1]]) {                                                                                                                              // ropes from the top of the mast, tied to the bow and the stern posts (his note, Dec 26: they stopped in the air)
+        const x1 = s * (L - 1), y0 = H + 33, y1 = H + 5, n = 2 * Math.abs(x1 - x0); let px = x0, py = y0;
+        for (let k = 0; k <= n; k++) { const x = Math.round(x0 + (x1 - x0) * k / n), y = Math.round(y0 + (y1 - y0) * k / n); if (x !== px && y !== py) v.set(px, y, 0, "#a89068"); v.set(x, y, 0, "#b8a078"); px = x; py = y; }
+        for (const y of [H + 2, H + 3, H + 4]) for (const [a, b] of [[-1, 0], [2, 0], [0, -1], [1, -1], [0, 1], [1, 1]]) v.set((s > 0 ? L - 1 : -L) + a, y, b, y === H + 3 ? "#a89068" : "#c8b088");   // wound round the post
+      }
       for (let k = 0; k < 16; k++) { const x = L - 6 + Math.round(k * 0.6), y = H + 2 - k, z = W - 5 + Math.round(k * 0.3); v.set(x, y, z, "#6a4426"); if (k > 10) { v.set(x, y, z + 1, "#6a4426"); v.set(x, y, z - 1, "#6a4426"); } }   // the steering oar
       for (const z of [-4, 5]) for (let x = -20; x <= 12; x++) { v.set(x, H - 2, z, "#b08a58"); if (x < -15) v.set(x, H - 2, z + 1, "#b08a58"); }                              // two oars laid on the benches
       disc(v, keel(20) + 2, 3, "#c8b088", 1, 20, 0); disc(v, keel(20) + 3, 3, "#b8a078", 1, 20, 0); disc(v, keel(20) + 2, 1, "#c8b088", 0, 20, 0);                             // a coil of rope
@@ -133,6 +137,13 @@
     for (let i = 0; i < 90; i++) { const w = 0.24 + hash(i, 51) * 0.3, h = 0.14 + hash(i, 52) * 0.14, x = -HX + 0.2 + hash(i, 53) * (2 * HX - 0.4), y = 0.1 + hash(i, 54) * (H - 0.3); if (wins.some((wx) => Math.abs(x - wx) < WW / 2 + 0.3 && y > S0 - 0.2 && y < S1 + 0.2)) continue; box(w, h, 0.06, STONES[i % 5], x, y, WZ + 0.16 + hash(i, 55) * 0.02, { cast: false, recv: false }); }
     for (let i = 0; i < 7; i++) box(2 * HX, 0.16, 0.18, i % 2 ? "#5e3a1e" : "#6a4a2a", 0, H - 0.08, -2.2 + i * 0.9, { cast: false, recv: false });   // roof beams
     box(2 * HX + 0.3, 0.1, 6.6, "#8a7a5a", 0, H + 0.05, 0.6, { cast: false, recv: false });
+    // Jerusalem outside the windows: flat roofs, domes, stairs, a palm; dark blue with lit windows by night (the windows showed one flat color)
+    { const L = root.LessonCore.voxels.fineLayer(0.1), P = (q, i) => q[Math.floor(hash(i, 7) * q.length)], CC = night ? ["#3c4270", "#353a64", "#444a7a", "#2f345c"] : ["#e0cca4", "#d4be94", "#e8d6b2", "#c9b288"];
+      for (let i = 0; i < 26; i++) { const x = -9.5 + i * 0.76, w = 0.7 + hash(i, 61) * 0.7, h = 1.5 + hash(i, 62) * 0.5 + (i % 6 === 4 ? 0.25 : 0), z = -7.4 - (i % 3) * 0.8, c = P(CC, i); L.box(x, 0.4, z, x + w, h, z + 0.6, (a, b, d) => (hash(a >> 2, (b >> 1) * 7 + d) > 0.8 ? CC[(i + 1) % 4] : c)); L.box(x - 0.1, h, z, x + w + 0.1, h + 0.1, z + 0.7, CC[(i + 2) % 4]);
+        if (i % 6 === 4) L.ball(x + w / 2, h + 0.1, z + 0.3, 0.4, 0.36, 0.3, night ? "#4a5080" : "#cfa86a"); L.box(x + w * 0.4, h - 0.5, z + 0.6, x + w * 0.4 + 0.2, h - 0.2, z + 0.7, night ? (i % 3 ? "#ffcf70" : "#23284a") : "#8a7048"); }
+      const m = L.mesh(THREE, { cast: false, recv: false }); m.material = new THREE.MeshBasicMaterial({ vertexColors: true }); m.userData.land = m.userData.ignoreBounds = true; scene.add(m);
+      if (night) for (let i = 0; i < 40; i++) box(0.05, 0.05, 0.05, "#fff6d0", -9 + hash(i, 63) * 18, 1.9 + hash(i, 64) * 2.6, -10.5, { cast: false, recv: false, emissive: new THREE.Color("#fff0b0") });
+      else for (const [x, y, k] of [[-5.6, 2.9, 1], [0.9, 3.05, 1.2], [5.2, 2.85, 0.9]]) { const C = root.LessonCore.voxels.fineLayer(0.1); C.ball(0, 0, 0, 0.8 * k, 0.24 * k, 0.2, "#ffffff"); C.ball(0.4 * k, 0.16, 0, 0.45 * k, 0.24 * k, 0.2, "#ffffff"); const q = C.mesh(THREE, { cast: false, recv: false, under: true, mat: { emissive: new THREE.Color("#8a94a0") } }); q.position.set(x, y, -10.5); q.userData.land = q.userData.ignoreBounds = true; scene.add(q); } }
     // hanging oil lamps, tall jars, a basin and towel by the door side, a bench along the wall
     const flames = [], lamps = [];
     for (const [x, z] of [[-2.6, -0.5], [2.6, -0.5], [0, -1.7]]) {
@@ -194,6 +205,47 @@
     };
   };
 
+  // ───────── the garden by Calvary in small blocks: rough rock, a stone path, grass, lilies, olive trees, Jerusalem far off ─────────
+  const { fineLayer, aside, pick, oliveVox } = root.LessonCore.voxels;
+  const gardenByTheHill = (THREE, scene, dawn, hx, hz, tx) => {
+    const mat = dawn ? {} : { color: new THREE.Color("#a894b0") };      // dusk on Good Friday
+    const V = 0.1, G = fineLayer(V), F = fineLayer(0.04), S = fineLayer(0.08), R = fineLayer(0.1), C = fineLayer(0.3), pickOf = (L, k) => L[Math.floor(k * L.length) % L.length];
+    const way = (z) => 0.35 + 2.65 * Math.pow(Math.max(0, Math.min(1, (3.4 - z) / 5.0)), 1.25), path = (x, z) => z > -1.75 && z < 5.6 && Math.abs(x - way(z)) < 0.62;
+    const hill = (x, z) => x < 0.75 && z < -0.35, rock = (x, z) => x > 0.7 && x < 5.3 && z < -1.6;
+    for (let i = -80; i < 95; i++) for (let k = -60; k < 60; k++) {                                       // the ground: grass that thins out toward the hill of the cross
+      const x = (i + 0.5) * V, z = (k + 0.5) * V, green = Math.min(1, Math.max(0, (x + 2.6) / 2.6)) * 0.9 + 0.1; if (hill(x, z)) continue;
+      G.set(i, -1, k, hash(i >> 1, k >> 1, 5) < green ? pickOf(["#8aa05a", "#7f9852", "#94a862", "#768e4c"], hash(i >> 2, k >> 2, 6)) : pickOf(["#b0a06e", "#a89866", "#b8a878"], hash(i >> 2, k >> 2, 7)));
+    }
+    for (let i = -20; i < 60; i++) for (let k = -22; k < 70; k++) {
+      const x = (i + 0.5) * 0.08, z = (k + 0.5) * 0.08; if (!path(x, z) || (Math.abs(x - way(z)) > 0.5 && hash(i >> 1, k >> 1, 4) < 0.5)) continue;
+      const o = Math.floor(i / 5) % 2 ? 3 : 0, u = ((i % 5) + 5) % 5, w = (((k + o) % 6) + 6) % 6; if (!u || !w) continue; S.set(i, 0, k, pickOf(["#b8a684", "#ac9a78", "#c2b08e", "#a29070"], hash(Math.floor(i / 5), Math.floor((k + o) / 6), 5)));
+    }
+    const feet = [[0, 1.1], [2.6, 1.2], [1.9, -0.3], [0.6, -0.6], [4.75, -1.25], [2.0, -0.95], [1.15, -0.1], [0.25, 0.7], [4.45, -0.75], [2.1, 0.35], [0.3, 0.1]], free = (x, z) => !path(x, z) && !hill(x, z) && !rock(x, z) && !feet.some(([p, q]) => Math.hypot(x - p, z - q) < 0.5);
+    for (let i = 0; i < 620; i++) { const x = -3.6 + hash(i, 1, 9) * 11, z = -1.6 + hash(i, 2, 9) * 6.2; if (!free(x, z) || (x < -1 && i % 3)) continue; const h = 0.07 + hash(i, 3, 9) * 0.12, c = ["#6a8c48", "#5c7e3e", "#789a52"][i % 3]; F.box(x, 0, z, x + 0.03, h, z + 0.03, c); F.box(x + 0.05, 0, z + 0.03, x + 0.08, h * 0.7, z + 0.06, c); }
+    [[4.3, 0.2, "#fbf8ee"], [5.6, 0.7, "#e8788a"], [3.6, 1.7, "#f4c84a"], [-1.7, 1.9, "#fbf8ee"], [4.9, 2.2, "#b98ad0"], [-2.7, 0.8, "#e8788a"], [2.7, 2.9, "#fbf8ee"], [-0.9, 3.0, "#f4c84a"], [6.4, -0.6, "#fbf8ee"]].forEach(([fx, fz, c], n) => {   // drifts of lilies and spring flowers
+      for (let i = 0; i < 13; i++) { const a = hash(i, n, 1) * 6.28, q = Math.sqrt(hash(i, n, 2)) * 0.7, x = fx + Math.cos(a) * q, z = fz + Math.sin(a) * q * 0.7, h = 0.14 + hash(i, n, 3) * 0.14; if (!free(x, z)) continue; F.box(x, 0, z, x + 0.03, h, z + 0.03, "#5c7e3e"); F.box(x - 0.04, h, z - 0.04, x + 0.08, h + 0.04, z + 0.08, c); F.box(x, h + 0.04, z, x + 0.04, h + 0.08, z + 0.04, "#f0c040"); }
+    });
+    const face = -2.2, RK = ["#9a8e7a", "#8f836f", "#a59984", "#877b67", "#ada18c"];               // rough rock on the face of the tomb, green in its cracks, bushes on top
+    for (let i = 8; i < 52; i++) for (let j = 0; j < 24; j++) { const x = (i + 0.5) * V, y = (j + 0.5) * V; if (Math.abs(x - tx) < 0.78 && y < 1.55) continue; const d = hash(i >> 2, j >> 1, 11) < 0.45 ? 0 : 1, c = hash(i >> 1, j, 12) < 0.05 ? "#7a9050" : pickOf(RK, hash(i >> 2, j >> 1, 13)); if (d) R.set(i, j, Math.round(face / V), c); }
+    for (const [x, y, z, q] of [[1.3, 2.4, -2.7, 0.3], [4.7, 2.4, -2.8, 0.34], [2.1, 2.85, -2.9, 0.24], [4.1, 2.85, -3.1, 0.26]]) R.ball(x, y + q * 0.4, z, q, q * 0.7, q, (p, r, s) => pickOf(["#7a9050", "#6c8446", "#88a05c"], hash(p, r, s)), 0.2);
+    for (let n = 0; n < 34; n++) { const x = -13 + n * 0.98 + hash(n, 1, 3) * 0.4, w = 0.6 + hash(n, 2, 3) * 0.9, h = 2.5 + hash(n, 3, 3) * 1.3 + (n % 9 === 4 ? 0.9 : 0), z = -14.5 - (n % 3) * 0.9, c = pickOf(["#dcc49c", "#d2b88e", "#e4cea8", "#c9ae86"], hash(n, 4, 3)); C.box(x, 0, z, x + w, h, z + 0.9, c); if (n % 9 === 4) C.ball(x + w / 2, h, z + 0.5, 0.6, 0.55, 0.5, "#cfa86a"); C.box(x + w * 0.3, h - 0.9, z + 0.9, x + w * 0.3 + 0.3, h - 0.6, z + 1.2, "#8a7258"); }   // the city behind the wall
+    const flat = G.mesh(THREE, { cast: false, mat }), stones = S.mesh(THREE, { cast: false, mat }); flat.position.y = 0.004; stones.position.y = -0.05; scene.add(flat, stones, aside(F.mesh(THREE, { mat })), aside(R.mesh(THREE, { mat }))); if (dawn) scene.add(C.mesh(THREE, { cast: false }));
+    [[5.7, -0.6, 5], [0.75, -4.7, 9], [6.6, -3.6, 13], [-5.9, -1.2, 17]].forEach(([x, z, s], i) => { const m = oliveVox(s).mesh(THREE, 0.075, { mat }); m.position.set(x, 0, z); m.rotation.y = i * 1.7; scene.add(m); });
+    // the hill: broken rock that rises in ledges, level on top where the crosses stand
+    const H = fineLayer(V), low = (x, z) => {
+      const cell = (s, n) => hash(Math.floor(x / s + n), Math.floor(z / (s * 0.8) + n * 2), 21 + n), u = Math.min((hz + 2.45 - z + (cell(0.9, 0) - 0.5) * 0.7) / 2.2, (3.15 - Math.abs(x - hx - 0.15) + (cell(0.7, 1) - 0.5) * 0.6) / 1.0, (z - hz + 2.7) / 1.3); if (u <= 0) return -1;
+      if (z < hz + 0.35 && z > hz - 1.4 && Math.abs(x - hx - 0.3) < 2.1) return 1.8;             // level round the crosses
+      return Math.min(1.8, Math.max(0.1, Math.ceil(Math.min(1, u) * 4 + (cell(0.5, 3) - 0.5) * 1.1) * 0.42 + Math.round((cell(0.3, 4) - 0.5) * 3) * 0.1)); };
+    for (let i = -62; i < 12; i++) for (let k = -66; k < -2; k++) { const x = (i + 0.5) * V, z = (k + 0.5) * V, y = Math.round(low(x, z) / V); if (y < 1) continue; for (let q = Math.max(0, y - 7); q < y; q++) H.set(i, q, k, y < 17 && q === y - 1 && hash(i, k, 24) < 0.07 ? "#8a9458" : pickOf(RK, hash(Math.floor((i + Math.floor(q / 3) * 2) / 5), Math.floor(q / 3), Math.floor(k / 4)))); }
+    for (let i = 0; i < 26; i++) { const x = hx - 3 + hash(i, 4, 25) * 6.2, z = hz + 2.35 + hash(i, 5, 25) * 0.65, s = 0.08 + hash(i, 2, 25) * 0.13; H.ball(x, s * 0.5, z, s * 1.3, s, s, (p, q, r) => pickOf(RK, hash(p >> 1, q, r >> 1)), 0.25); }
+    scene.add(aside(H.mesh(THREE, { mat }), -1));
+  };
+  /** The round stone before the tomb, lying flat: a wheel of rough rock with worn edges. */
+  const roundStone = (THREE, dawn) => {
+    const L = fineLayer(0.045); for (let x = -18; x < 18; x++) for (let z = -18; z < 18; z++) { const d = Math.hypot(x + 0.5, z + 0.5); if (d > 17.4) continue; for (let y = -3; y < 3; y++) if (d < 16.4 || Math.abs(y + 0.5) < 2) L.set(x, y, z, d > 15.5 ? pick(["#93876f", "#887c66"], x >> 1, z >> 1) : d > 6 && d < 7.2 ? "#94886f" : pick(["#b4a88e", "#aa9e84", "#bcb096", "#a2967e"], (x + (y > 0 ? 3 : 0)) >> 2, z >> 2, 3)); }
+    return L.mesh(THREE, { under: true, mat: dawn ? {} : { color: new THREE.Color("#a894b0") } });
+  };
+
   // ───────── Calvary and the garden tomb ─────────
   SETS.calvary = function (THREE, scene, opts = {}) {
     const dawn = opts.time === "dawn", crosses = opts.crosses !== false;
@@ -205,16 +257,10 @@
     box(18, 2.2, 0.6, dawn ? "#d8c49a" : "#6e6258", 6, 1.1, -12, { cast: false, recv: false }); for (let i = 0; i < 16; i++) box(0.5, 0.4, 0.62, dawn ? "#cbb588" : "#62564e", -2.4 + i * 1.1, 2.4, -12, { cast: false, recv: false });
     // the hill: a stepped mound of rock on the left, the crosses on top
     const hx = -2.6, hz = -3.2;
-    // its top is as wide as the three crosses: it was 1.6 wide, and the two side ones stood on air (his note, Dec 22)
-    for (let k = 0; k < 5; k++) box([5.8, 5.4, 5.0, 4.6, 4.2][k], 0.36, 4.4 - k * 0.8, ROCK[k % 4], hx + k * 0.075, 0.18 + k * 0.36, hz - k * 0.1);
-    for (let k = 0; k < 4; k++) for (let i = 0; i < 9; i++) {              // broken stones along each ledge, so it reads as rock, not stairs
-      const s = 0.12 + hash(i, k + 50) * 0.2, x = hx + k * 0.075 + (hash(i, k + 60) - 0.5) * ([5.8, 5.4, 5.0, 4.6][k] - 0.4);
-      box(s * 1.5, s, s, ROCK[(i + k + 1) % 4], x, 0.36 * (k + 1) + s / 2, hz - k * 0.1 + (4.4 - k * 0.8) / 2 - 0.16);
-    }
+    // (gardenByTheHill) its top is as wide as the three crosses: it was 1.6 wide, and the two side ones stood on air (his note, Dec 22)
     if (crosses) for (const dx of [-1.25, 0.3, 1.85]) for (let i = 0; i < 6; i++) {      // stones wedged round the foot of each cross
       const a = i / 6 * Math.PI * 2 + dx, s = 0.1 + hash(i, dx * 10 + 90) * 0.08; box(s * 1.3, s, s, ROCK[i % 4], hx + dx + Math.cos(a) * 0.17, 1.8 + s / 2, hz - 0.36 + Math.sin(a) * 0.16);
     }
-    for (let i = 0; i < 14; i++) box(0.3 + hash(i, 1) * 0.4, 0.2 + hash(i, 2) * 0.3, 0.3 + hash(i, 3) * 0.3, ROCK[i % 4], hx - 3 + hash(i, 4) * 6, 0.12, hz + 2.3 + hash(i, 5) * 0.6);
     const top = 1.8;
     if (crosses) for (const [dx, h, dz] of [[-1.25, 2.2, -0.1], [0.3, 2.7, 0], [1.85, 2.2, -0.1]]) {
       box(0.16, h + 0.45, 0.16, "#4a3420", hx + dx, top + (h + 0.45) / 2, hz - 0.3 + dz); box(1.5, 0.16, 0.16, "#4a3420", hx + dx, top + h - 0.85, hz - 0.3 + dz + 0.001);
@@ -227,11 +273,10 @@
     box(1.3, 0.14, 0.4, ROCK[3], tx, 1.37, tz + 0.36); for (const sx of [-1, 1]) box(0.16, 1.3, 0.4, ROCK[3], tx + sx * 0.58, 0.65, tz + 0.36);
     const glowM = box(0.96, 1.26, 0.02, "#fff4c8", tx, 0.65, tz + 0.46, { cast: false, recv: false, emissive: new THREE.Color("#ffe8a0"), emissiveIntensity: 1, transparent: true, opacity: 0 });
     const tl = new THREE.PointLight("#ffe8a0", 0, 7, 1.3); tl.position.set(tx, 0.9, tz + 1.0); scene.add(tl);
-    const stone = new THREE.Mesh(new THREE.CylinderGeometry(0.78, 0.78, 0.22, 16), new THREE.MeshLambertMaterial({ color: "#b0a48e" })); stone.rotation.x = Math.PI / 2; stone.castShadow = true; scene.add(stone);
+    const stone = roundStone(THREE, dawn); stone.rotation.x = Math.PI / 2; stone.castShadow = true; scene.add(stone);
     box(2.6, 0.08, 0.3, ROCK[1], tx + 0.6, 0.04, tz + 0.72);                                 // the groove it rolls in
-    olive(box, 5.6, -0.6, 1.1); olive(box, 0.9, -4.6, 0.9); olive(box, 6.4, -3.6, 1.0);
-    for (let i = 0; i < 26; i++) { const x = 0.6 + hash(i, 31) * 6, z = -1.6 + hash(i, 32) * 3.2; if (Math.abs(x - tx) < 1.4 && z < -1.2) continue; box(0.07, 0.12, 0.07, "#5a8a4a", x, 0.06, z, { cast: false }); if (i % 2) box(0.06, 0.06, 0.06, ["#ffffff", "#e8a0b0", "#f0d060"][i % 3], x, 0.15, z, { cast: false }); }
-    box(1.4, 0.012, 5.0, dawn ? "#b8a880" : "#787060", 1.2, 0.006, 0.6, { cast: false, ry: 0.5 });   // a path
+    const was = scene.children.length; gardenByTheHill(THREE, scene, dawn, hx, hz, tx);
+    for (const o of scene.children.slice(was)) o.userData.land = true;     // the finer Good Friday (fine-places.js) brings its own ground
     scene.add(new THREE.HemisphereLight(dawn ? "#fff0dc" : "#b8a8d0", dawn ? "#a89a6a" : "#5a5468", dawn ? 0.85 : 0.78));
     const fill = new THREE.PointLight(dawn ? "#ffe8c8" : "#c8c0e8", 0.5, 12, 1.2); fill.position.set(0.5, 2.6, 3.2); scene.add(fill);
     sun(THREE, scene, dawn ? "#fff0d0" : "#c8b8e0", dawn ? 0.5 : 0.36, [1.0, 9, 3], [0, 0, -1.5], 9);
@@ -267,9 +312,9 @@
     // the lake behind, and hills across it
     // (`lake: false`: a set that wraps this one brings its own water and far shore: life-of-jesus.js galilee-day)
     const own = opts.lake === false, water = own ? null : box(60, 0.06, 26, "#4a86c0", 0, -0.1, -19, { cast: false, emissive: new THREE.Color("#0c2038") });
-    const glints = Array.from({ length: own ? 0 : 30 }, (_, i) => box(0.5 + hash(i, 1) * 0.6, 0.012, 0.06, "#dff0ff", (hash(i, 2) - 0.5) * 34, -0.06, -8 - hash(i, 3) * 18, { cast: false, recv: false }));
     if (!own) for (let i = 0; i < 9; i++) box(7, 1.6 + hash(i, 5) * 2.2, 2, i % 2 ? "#8aa07a" : "#7a906a", -28 + i * 7, 0.6, -33 - hash(i, 6) * 2, { cast: false, recv: false });
     box(40, 0.1, 1.6, "#d8c89a", 0, -0.045, -5.6, { cast: false });                          // the beach
+    if (water) root.LessonCore.voxels.liveWater(THREE, water, { deep: "#2f74b0", light: "#5fb0dc", sky: "#bfe2f8" });
     // the hillside rises to the left in grassy terraces; a rock on the rise to sit or stand by
     for (let k = 0; k < 4; k++) box(7.5 - k * 1.5, 0.22, 5.4 - k * 0.9, G[(k + 1) % 4], -4.4 - k * 0.5, 0.11 + k * 0.22, -1.6 - k * 0.2);
     box(0.7, 0.4, 0.5, "#a8a08e", -3.75, 0.66 + 0.2, -2.8); box(0.4, 0.26, 0.4, "#989080", -3.4, 0.66 + 0.13, -3.15);   // on the third terrace (top 0.66): at 0.88 they and Jesus floated (his note, Dec 21)
@@ -305,7 +350,7 @@
         group: { pos: [1.9, 1.5, 1.9], look: [1.9, 0.6, -2.7] },               // the walker and three more round him                // on the two travelers at walk-1 and walk-2, the sea behind
         boat: { pos: [1.2, 1.9, -1.2], look: [3.2, 0.7, -5.2] },
       },
-      tick(t, idle) { glints.forEach((g, i) => { g.visible = Math.sin(idle * 1.4 + i * 2.1) > 0; g.position.x += Math.sin(idle * 0.5 + i) * 0.001; }); if (water) water.material.emissiveIntensity = 0.9 + Math.sin(idle * 0.8) * 0.1; },
+      tick(t, idle) {  },
     };
   };
 
@@ -369,29 +414,19 @@
   // ───────── Eden: the garden God planted (Genesis 2) ─────────
   // A green garden full of trees and flowers, a river through it, and the great fruit tree in the middle.
   // Marks: adam, eve (by the tree), walk-a, walk-b. Shots: wide, pair, tree.
+  const pick2 = (list, i, k) => list[Math.floor(hash(i, k, 5) * list.length)];
   SETS.eden = function (THREE, scene) {
     scene.background = new THREE.Color("#bfe6ff"); scene.fog = new THREE.Fog("#d8f0ff", 20, 48);
-    const box = boxer(THREE, scene), G = ["#6fb850", "#64ac48", "#7ac45a", "#5ea444"];
-    box(40, 0.1, 30, G[0], 0, -0.05, -4, { cast: false });
-    for (let i = 0; i < 30; i++) box(1.6 + hash(i, 1) * 2.4, 0.02, 1.2 + hash(i, 2) * 1.8, G[1 + (i % 3)], (hash(i, 3) - 0.5) * 22, -0.007 + i * 0.0012, -9 + hash(i, 4) * 12, { cast: false });   // every patch under the river, or the two flicker (his note, Dec 23)
-    // far hills, and the river winding across behind the tree
-    for (let i = 0; i < 9; i++) box(7, 1.8 + hash(i, 5) * 2.6, 2, i % 2 ? "#7fb86a" : "#6aa85a", -28 + i * 7, 0.8, -17 - hash(i, 6) * 2, { cast: false, recv: false });
-    for (let i = 0; i < 12; i++) box(2.6, 0.04, 1.1, "#4aa0e0", -13.5 + i * 2.4, 0.034 + (i % 2) * 0.003, -5.6 + Math.sin(i * 0.9) * 0.7, { cast: false, emissive: new THREE.Color("#0c2a48") });
-    // a leafy tree: a trunk and round clumps of leaves, with fruit when asked
-    const tree = (x, z, sc = 1, fruit = null, leaf = ["#3f9a3e", "#4aa848", "#358a36"]) => {
-      box(0.26 * sc, 1.2 * sc, 0.26 * sc, "#7a5632", x, 0.6 * sc, z);
-      const clumps = [[0, 1.75, 0, 1.3], [-0.55, 1.5, 0.1, 0.9], [0.55, 1.55, -0.1, 0.95], [0.05, 2.25, 0, 0.85], [0, 1.5, 0.5, 0.8], [0.1, 1.55, -0.5, 0.8]];
-      clumps.forEach(([dx, dy, dz, k], i) => box(k * sc, k * 0.62 * sc, k * sc, leaf[i % 3], x + dx * sc, dy * sc, z + dz * sc));
-      if (fruit) for (let i = 0; i < 12; i++) { const a = i * 2.4, r = (0.5 + hash(i, 31) * 0.35) * sc; box(0.1 * sc, 0.1 * sc, 0.1 * sc, fruit, x + Math.cos(a) * r, (1.3 + hash(i, 32) * 0.9) * sc, z + Math.sin(a) * r * 0.9 + 0.12, { cast: false, emissive: new THREE.Color(fruit), emissiveIntensity: 0.25 }); }
-    };
-    tree(0, -2.6, 1.7, "#e03a2e");                                                                // the tree in the middle of the garden
-    const spots = [[-4.2, -3.6, 1.2, "#f0b632"], [4.4, -3.2, 1.25, "#e8743a"], [-6.6, -1.2, 1.1, null], [6.8, -0.6, 1.15, "#f0b632"], [-2.9, -6.4, 1.3, null], [3.0, -6.8, 1.2, "#e03a2e"], [-8.2, -5.2, 1.4, null], [8.6, -5.6, 1.3, null], [-5.2, 1.6, 1.0, "#e8743a"], [5.6, 1.9, 1.0, null]];
-    for (const [x, z, sc, f] of spots) tree(x, z, sc, f);
-    for (const [x, z, sc] of [[-1.9, -4.6, 1.0], [2.1, -4.9, 1.1], [-7.6, 0.8, 0.9]]) olive(box, x, z, sc);
-    // bushes and flowers everywhere (never bare)
-    for (let i = 0; i < 16; i++) { const x = (hash(i, 41) - 0.5) * 17, z = -5 + hash(i, 42) * 7; if (Math.abs(x) < 2.2 && z > -3.4 && z < 1.6) continue; box(0.5 + hash(i, 43) * 0.4, 0.3 + hash(i, 44) * 0.2, 0.5, ["#3f9a3e", "#4aa848"][i % 2], x, 0.18, z); }
-    const FL = ["#f25a7a", "#ffd23f", "#ffffff", "#b06ae0", "#ff8a3a"];
-    for (let i = 0; i < 90; i++) { const x = (hash(i, 51) - 0.5) * 18, z = -5 + hash(i, 52) * 8.5 + (i % 7) * 0.0031; if (Math.abs(x) < 1.7 && z > -1.6 && z < 0.2) continue; box(0.05, 0.14 + hash(i, 53) * 0.1, 0.05, "#3f8a3a", x, 0.08, z, { cast: false }); box(0.11, 0.09, 0.11, FL[i % 5], x, 0.2 + hash(i, 53) * 0.1, z, { cast: false }); }
+    const { meadow, plantVox, treeVox, fineLayer, BLOOM } = root.LessonCore.voxels, river = (x) => -5.4 + Math.sin(x * 0.55) * 0.8, wet = (x, z) => Math.abs(z - river(x)) < 0.6;
+    const { liveWater } = root.LessonCore.voxels, RW = fineLayer(0.1); for (let i = -130; i < 130; i++) for (let k = -80; k < -30; k++) if (wet((i + 0.5) * 0.1, (k + 0.5) * 0.1)) RW.set(i, 0, k, "#4a9ec0");
+    { const w = liveWater(THREE, RW.mesh(THREE, { cast: false }), { deep: "#3a94c4", light: "#7accec", flow: [0.3, 0.02], fine: 1.5 }); w.position.y = -0.085; w.userData.ignoreBounds = true; scene.add(w); }
+    meadow(THREE, scene, { high: (x, z) => (z > -6.6 ? 0 : Math.min(1.4, (-6.6 - z) * 0.3) * (0.75 + 0.25 * Math.sin(x * 0.6))), clear: (x, z) => Math.abs(z - river(x)) < 0.85 || (Math.abs(x) < 1.7 && z > -1.6 && z < 0.1) || Math.hypot(Math.abs(x) - 2.6, z - 0.4) < 0.5,
+      grass: ["#74b84e", "#6aae46", "#7ec458", "#62a43e"], paint: (x, z, i, k) => (wet(x, z) ? pick2(["#58b0dc", "#64bae2", "#4ca4d2", "#bfe6f6"], i >> 2, k) : Math.abs(z - river(x)) < 0.8 ? pick2(["#c8b080", "#bca474"], i >> 1, k) : null),
+      drifts: [[-2.6, -0.7, BLOOM[0]], [2.7, -0.8, BLOOM[1]], [-1.4, 0.7, BLOOM[2]], [1.3, 0.8, BLOOM[4]], [-3.9, 0.6, BLOOM[3]], [4.0, 0.7, BLOOM[5]], [-1.3, -3.2, BLOOM[4]], [1.5, -3.3, BLOOM[2]], [-5.8, -1.0, BLOOM[1]], [6.0, -1.6, BLOOM[0]], [0.2, 1.9, BLOOM[1]], [-2.4, 2.0, BLOOM[5]], [2.6, 2.1, BLOOM[3]]],
+      bushes: [[-3.1, -2.2, 0.3, "#f0a0b8"], [3.2, -2.0, 0.32, "#fbf6ee"], [-5.6, -4.2, 0.36], [5.6, -4.0, 0.34, "#e8574a"], [-7.4, 0.2, 0.4], [7.4, 0.4, 0.38, "#f0a0b8"]],
+      trees: [[-4.2, -3.6, 0.09, 1, "tree", "#f0b632"], [4.4, -3.2, 0.092, 2, "tree", "#e8743a"], [-6.6, -1.2, 0.085, 3, "tree", "#f7b8cc"], [6.8, -0.8, 0.088, 4, "tree", "#f0b632"], [-2.9, -7.4, 0.1, 5, "tree", "#f7b8cc"], [3.0, -7.6, 0.1, 6, "tree", "#e03a2e"], [-8.2, -6.6, 0.11, 7], [8.6, -6.6, 0.11, 8], [0.4, -10.2, 0.11, 9], [-5.8, -9.8, 0.09, 2, "cypress"], [6.0, -10.4, 0.09, 5, "cypress"], [-5.4, 1.6, 0.075, 3, "tree", "#e8743a"], [5.7, 1.9, 0.075, 6]] });
+    plantVox(THREE, scene, "eden-tree", () => treeVox(12, "#e03a2e"), 0.125, 0, -2.6, 0.4).castShadow = true;           // the tree in the middle of the garden
+    { const R = fineLayer(0.05); for (let i = 0; i < 70; i++) { const x = -8 + hash(i, 81) * 16, e = i % 3 ? -0.72 : 0.72, z = river(x) + e, h = 0.2 + hash(i, 82) * 0.3; if (e > 0 && Math.abs(x) < 1.6) continue; R.box(x, 0, z, x + 0.05, h, z + 0.05, "#6a9a48"); if (i % 3 === 0) R.box(x, h, z, x + 0.05, h + 0.12, z + 0.05, "#7a4e2c"); } scene.add(R.mesh(THREE)); }
     scene.add(new THREE.HemisphereLight("#f4fbff", "#8ac870", 0.9));
     sun(THREE, scene, "#fff6dc", 0.62, [2, 10, 5], [0, 0, -1.5], 10);
     return {

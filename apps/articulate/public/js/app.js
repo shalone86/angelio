@@ -10,18 +10,17 @@ import { SENTENCE_SECTIONS, sectionSentences } from "./sentences.js";
 import { DECKS, deckById, cardById, ALL_CARDS, GRAPHEME_TYPES } from "./decks.js";
 import { Recorder, micSupported } from "./audio.js";
 import { scoreWord, scoreSentence, isSuccess, candidatesFor, refineWithScores, normalize } from "./score.js";
-import { speak, playUrl, stop as stopAudio, browserVoices, prefetch } from "./tts.js";
+import { speak, playUrl, stop as stopAudio, prefetch, READERS, reader } from "./tts.js";
 import { health, transcribe, familyCode, setFamilyCode, checkFamilyCode } from "./api.js";
 import { search, cardsForWord, patternsIn } from "./search.js";
 import { CHECKUP_SENTENCES, analyzeCheckup } from "./checkup.js";
 import { sentenceFor } from "./data/word-sentences.js";
 import * as store from "./store.js";
-import { TINTS, ICON, lessonHtml, grid, dress, undress, clouds } from "./front-look.js"; // the front page look the learning apps share (kit/front-look.js)
 import { jingleOnce } from "./jingle.js";
 import { sfx, installClickSounds } from "./sound.js";
 import { initGamepad } from "./gamepad.js";
 /** Split after . ! ? and the spaces that follow (written without a regex lookbehind: old Safari cannot parse one). */
-const splitSentences = (s) => { const out = []; let from = 0; for (const m of s.matchAll(/[.!?]\s+/g)) { out.push(s.slice(from, m.index + 1)); from = m.index + m[0].length; } out.push(s.slice(from)); return out; };
+import { splitSentences } from "./said.js";
 
 initGamepad();
 
@@ -104,7 +103,6 @@ function route() {
   stopAudio();
   const [path, qs = ""] = location.hash.replace(/^#\/?/, "").split("?");
   query = new URLSearchParams(qs);
-  if (path) undress(document); // the sky look is only for the front page
   for (const [re, fn] of routes) {
     const m = path.match(re);
     if (!m) continue;
@@ -205,34 +203,61 @@ async function viewHome() {
   const groups = [...new Set(DECKS.map((d) => d.group))];
   const ck = store.checkup();
   const isNew = !ck && !store.checkupSkipped() && !Object.keys(store.allCardProgress()).length;
-  const deck = (d) => {
-    const n = d.cards().length, pct = Math.round(deckProgress(d) * 100);
-    return { id: d.id, href: `#/deck/${d.id}`, title: d.name, sub: `${n} card${n === 1 ? "" : "s"}${pct ? ` · ${pct}%` : ""}` };
-  };
-  const section = (title, items, at) => `<h2>${esc(title)}</h2>${grid(items.map((x) => lessonHtml(x, TINTS[at % TINTS.length])))}`;
-  const start = isNew ? { href: "#/checkup", small: "New here? About 2 minutes", title: "Find my practice sounds", pic: "checkup" }
-    : lastCard ? { href: `#/card/${last.deck}/${lastCard.id}`, small: "Keep going", title: `${shortLabel(lastCard)} · ${deckById[last.deck]?.name ?? ""}`, pic: last.deck }
-    : { href: "#/deck/consonants", small: "Start here", title: "Consonant sounds", pic: "consonants" };
-  dress(document);
-  render(`<div class="fr"><header class="fr-hero"><h1>Articulation</h1><p>${store.currentLearner() === "Me" ? "" : `Hi, ${esc(store.currentLearner())}! `}Pick a card, say it, then hear how it should sound.</p>
-      <img src="pics/hero.webp" alt="" width="1140" height="510"></header>
-    <div class="fr-keep"><div class="keep-going"><a class="kg-go" href="${start.href}"><span class="kp"><img src="pics/${start.pic}.webp" alt="" width="480" height="320"></span>
-      <span class="kt">${esc(start.small)}<b>${esc(start.title)}</b></span><span class="kb">${ICON.play}</span></a></div></div>
-    ${isNew ? `<p class="fr-note"><button class="btn" id="skip-checkup">Maybe later</button></p>` : ""}
-    <form class="search-box" id="home-search" role="search">
-      <input name="q" type="search" placeholder="Find a word or sound: “thumb”, “igh”…" autocomplete="off" aria-label="Search words and sounds">
-    </form>
-    ${ck ? planHtml(ck) : !isNew ? `<p class="fr-note"><a class="checkup-link" href="#/checkup">Not sure where to start? Take the 2-minute sentence checkup</a></p>` : ""}
-    ${lang && !isNew ? l1Html(lang, ck) : ""}
-    ${groups.map((g, i) => section(g, DECKS.filter((d) => d.group === g).map(deck), i)).join("")}
-    ${section("More practice", [
-      { id: "pairs", href: "#/pairs", title: "Minimal pairs", sub: "ship · sheep" }, { id: "sentences", href: "#/sentences", title: "Sentences", sub: "Many per section" },
-      { id: "talk", href: "#/talk", title: "Conversations", sub: "Restaurant, store, church" }, { id: "learn", href: "#/learn", title: "Learn", sub: "How sounds work" },
-      { id: "chart", href: "#/chart", title: "Spelling chart" }, { id: "homophones", href: "#/homophones", title: "Homophones" }, { id: "progress", href: "#/progress", title: "Progress" },
-    ], groups.length)}
-    ${lang ? "" : `<p class="callout">Learning English as a new language? <a href="#/settings">Choose your first language</a> for tips made for you and a personal focus deck.</p>`}
-    <div id="backend" class="backend muted small">Checking speech checker…</div></div>`);
-  document.querySelector("#app .fr").before(clouds(document));
+  render(`
+    ${isNew ? `<section class="welcome" data-cat="rvowel">
+      <div class="welcome-art" aria-hidden="true">🎤📝</div>
+      <div>
+        <h1>Welcome! Let’s find your practice sounds.</h1>
+        <p>Read ${CHECKUP_SENTENCES.length} short sentences out loud (about 2 minutes). I’ll listen and suggest which sounds to start with.</p>
+        <div class="actions start">
+          <a class="btn primary big-btn" href="#/checkup">▶ Start the checkup</a>
+          <button class="btn" id="skip-checkup">Maybe later</button>
+        </div>
+      </div>
+    </section>` : ""}
+    <section class="hero">
+      <div class="hero-text">
+        <h1>${store.currentLearner() === "Me" ? "Hi!" : `Hi, ${esc(store.currentLearner())}!`} <span class="wave" aria-hidden="true">👋</span></h1>
+        <p>Pick a card. <b>🎤 Try it</b>, then <b>👂 listen</b> to how it should sound.</p>
+      </div>
+      <form class="search-box" id="home-search" role="search">
+        <span aria-hidden="true">🔎</span>
+        <input name="q" type="search" placeholder="Find a word or sound — “thumb”, “igh”, “schwa”…" autocomplete="off" aria-label="Search words and sounds">
+      </form>
+      ${lastCard ? `<a class="continue" data-cat="${lastCard.cat}" href="#/card/${last.deck}/${lastCard.id}">
+        <span class="mini-glyph">${esc(shortLabel(lastCard))}</span><span><small>Continue</small><b>${esc(deckById[last.deck]?.name ?? "")}</b></span><span aria-hidden="true">→</span></a>` : ""}
+      ${ck ? planHtml(ck) : !isNew ? `<a class="checkup-link" href="#/checkup">🩺 Not sure where to start? Take the 2-minute sentence checkup →</a>` : ""}
+      ${lang && !isNew ? l1Html(lang, ck) : ""}
+      <div id="backend" class="backend muted small">Checking speech checker…</div>
+    </section>
+    <section class="tiles">
+      <a class="tile" data-cat="plosive" href="#/deck/consonants"><span class="tile-icon">b</span><b>Consonants</b><small>24 sounds</small></a>
+      <a class="tile" data-cat="vowel" href="#/deck/vowels"><span class="tile-icon">a</span><b>Vowels</b><small>16 sounds</small></a>
+      <a class="tile" data-cat="spelling" href="#/deck/digraphs"><span class="tile-icon">sh</span><b>Spellings</b><small>digraphs & more</small></a>
+      <a class="tile" data-cat="liquid" href="#/pairs"><span class="tile-icon">⇄</span><b>Minimal pairs</b><small>ship · sheep</small></a>
+      <a class="tile" data-cat="nasal" href="#/sentences"><span class="tile-icon">💬</span><b>Sentences</b><small>many per section</small></a>
+      <a class="tile" data-cat="affricate" href="#/talk"><span class="tile-icon">🗣️</span><b>Conversations</b><small>restaurant · store · church</small></a>
+    </section>
+    <section class="tiles small-tiles">
+      <a class="tile" data-cat="nasal" href="#/learn"><span>📚</span><b>Learn</b></a>
+      <a class="tile" data-cat="affricate" href="#/chart"><span>🗺️</span><b>Spelling chart</b></a>
+      <a class="tile" data-cat="rvowel" href="#/homophones"><span>👯</span><b>Homophones</b></a>
+      <a class="tile" data-cat="fricative" href="#/progress"><span>⭐</span><b>Progress</b></a>
+    </section>
+    ${lang ? "" : `<p class="callout">🌍 Learning English as a new language? <a href="#/settings">Choose your first language</a> for tips made for you and a personal focus deck.</p>`}
+    ${groups.map((g) => `
+      <h2>${esc(g)}</h2>
+      <div class="deck-list">
+        ${DECKS.filter((d) => d.group === g).map((d) => {
+          const n = d.cards().length;
+          const pct = Math.round(deckProgress(d) * 100);
+          return `<a class="deck" data-cat="${d.cat}" href="#/deck/${d.id}">
+            <span class="emoji" aria-hidden="true">${d.emoji}</span><b>${esc(d.name)}</b>
+            <small>${n} card${n === 1 ? "" : "s"}${pct ? ` · ${pct}%` : ""}</small>
+            <span class="bar" style="--p:${pct}%" aria-hidden="true"></span></a>`;
+        }).join("")}
+      </div>`).join("")}
+  `);
   document.getElementById("skip-checkup")?.addEventListener("click", () => { store.skipCheckup(); viewHome(); });
   document.getElementById("home-search").addEventListener("submit", (e) => {
     e.preventDefault();
@@ -1420,15 +1445,13 @@ function viewProgress() {
 }
 
 // ───────────────────────── settings ─────────────────────────
+const VOICE_TEST = "The quick brown fox jumps over the lazy dog.";
 async function viewSettings() {
   const s = store.settings();
-  const voices = browserVoices();
-  const h = await health();
-  const serverVoices = h.voices?.length ? h.voices
-    : ["helena", "thalia", "asteria", "luna", "athena", "aurora", "iris", "cora", "apollo", "arcas", "orion", "zeus"];
   render(`
     <nav class="crumbs"><a href="#/">Home</a> › Settings</nav>
     <h1>⚙️ Settings</h1>
+    <p class="muted"><b>For all ages:</b> kids working on speech sounds, and anyone learning English. It covers every English sound and its spellings.</p>
     <form class="settings" onsubmit="return false">
       <fieldset><legend>Look</legend>
         <div class="look-picker" role="radiogroup">
@@ -1456,19 +1479,13 @@ async function viewSettings() {
         <label class="check"><input type="checkbox" id="autoSay" ${s.autoSay ? "checked" : ""}> Play the word right away in Pairs and Homophones</label>
       </fieldset>
       <fieldset><legend>Voice</legend>
-        <label>Voice source
-          <select id="ttsSource">
-            <option value="auto" ${s.ttsSource === "auto" ? "selected" : ""}>Automatic (server voice if available)</option>
-            <option value="server" ${s.ttsSource === "server" ? "selected" : ""}>Server voice</option>
-            <option value="browser" ${s.ttsSource === "browser" ? "selected" : ""}>This device’s built-in voice (works offline)</option>
-          </select></label>
-        <label>Server voice
-          <select id="serverVoice">${serverVoices
-            .map((v) => `<option ${v === s.serverVoice ? "selected" : ""}>${v}</option>`).join("")}</select></label>
-        <label>Device voice
-          <select id="voice"><option value="">Automatic</option>${voices.map((v) => `<option ${v.name === s.voice ? "selected" : ""} value="${esc(v.name)}">${esc(v.name)} (${esc(v.lang)})</option>`).join("")}</select></label>
+        <div class="look-picker" role="radiogroup" aria-label="Voice">
+          ${Object.entries(READERS).map(([id, r]) => `
+            <label class="look-option"><input type="radio" name="reader" value="${id}" ${reader() === id ? "checked" : ""}>
+              <span><b>${esc(r.name)}</b><small>${esc(r.blurb)}</small></span></label>`).join("")}
+        </div>
         <label>Speed <input type="range" id="rate" min="0.5" max="1.2" step="0.05" value="${s.rate}"> <output id="rate-out">${s.rate}</output></label>
-        <button class="btn" data-say="The quick brown fox jumps over the lazy dog.">🔊 Test voice</button>
+        <button class="btn" data-say="${VOICE_TEST}">🔊 Test voice</button>
       </fieldset>
       <fieldset><legend>Speech checker</legend>
         <p id="health" class="muted">Checking…</p>
@@ -1492,7 +1509,8 @@ async function viewSettings() {
   on("del-learner", "click", () => {
     if (confirm(`Remove ${store.currentLearner()} and their progress?`)) { store.removeLearner(store.currentLearner()); viewSettings(); }
   });
-  for (const id of ["language", "ttsSource", "serverVoice", "voice"]) on(id, "change", (e) => store.setSetting(id, e.target.value));
+  on("language", "change", (e) => store.setSetting("language", e.target.value));
+  document.querySelectorAll('input[name="reader"]').forEach((r) => r.addEventListener("change", () => { store.setSetting("reader", r.value); speak(VOICE_TEST).catch(() => {}); }));
   on("language", "change", (e) => {
     document.getElementById("l1-preview").innerHTML = e.target.value ? l1Html(e.target.value, store.checkup()) : "";
   });
@@ -1520,7 +1538,6 @@ async function viewSettings() {
     try { store.importData(await e.target.files[0].text()); toast("Progress restored."); viewSettings(); }
     catch (err) { toast(err.message); }
   });
-  if ("speechSynthesis" in window && !voices.length) speechSynthesis.onvoiceschanged = () => location.hash === "#/settings" && viewSettings();
   showHealth();
 }
 

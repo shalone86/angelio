@@ -5,7 +5,7 @@
 // Strategy: network first for the app (so updates show up right away),
 // falling back to the cache when offline; cache first for fonts and voice clips.
 
-const VERSION = "v47";
+const VERSION = "v54";
 // Cache names start with the app id: several apps can share one site (angelio.org/regroup/, /snap/…),
 // and each must only clean up its own caches.
 const APP = "articulate";
@@ -18,17 +18,11 @@ const ASSETS = [
   "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png",
   "css/app.css", "css/looks.css",
   "js/app.js", "js/kids.js", "js/emoji-fallback.js", "js/api.js", "js/audio.js", "js/checkup.js", "js/decks.js", "js/score.js", "js/search.js",
-  "js/sound.js", "js/store.js", "js/jingle.js", "js/gamepad.js", "js/tts.js", "js/wav.js", "js/sentences.js",
+  "js/sound.js", "js/store.js", "js/jingle.js", "js/gamepad.js", "js/tts.js", "js/said.js", "js/host-lines.js", "js/wav.js", "js/sentences.js",
   "js/data/phonemes.js", "js/data/graphemes.js", "js/data/lessons.js",
   "js/data/homophones.js", "js/data/word-sentences.js", "js/data/languages.js", "js/data/l1-focus.js",
   "js/data/dense-sentences.js", "js/data/conversations.js",
   "js/sw-offline.js",
-  "js/front-look.js",
-  "pics/affricate.webp", "pics/bossy-r.webp", "pics/chart.webp", "pics/checkup.webp", "pics/consonants.webp", "pics/digraphs.webp", "pics/focus.webp",
-  "pics/fricative.webp", "pics/hero.webp", "pics/homophones.webp", "pics/learn.webp", "pics/liquid.webp", "pics/magic-e.webp", "pics/nasal.webp",
-  "pics/pairs.webp", "pics/plosive.webp", "pics/progress.webp", "pics/r-vowels.webp", "pics/review.webp", "pics/sentences.webp", "pics/silent.webp",
-  "pics/talk.webp",
-  "pics/trigraphs.webp", "pics/voicing.webp", "pics/vowel-teams.webp", "pics/vowels.webp",
 ];
 
 self.addEventListener("install", (e) => {
@@ -72,6 +66,7 @@ self.addEventListener("fetch", (e) => {
   if (trip) return e.respondWith(trip);
   if (url.origin === location.origin && url.pathname.endsWith("/api/tts")) return e.respondWith(cacheFirst(req));
   if (url.origin === location.origin && url.pathname.includes("/api/")) return; // health etc.: live only
+  if (url.origin === location.origin && url.pathname.includes("/said/")) return e.respondWith(cacheFirst(req)); // a recording's address has its version
   if (/fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)) return e.respondWith(cacheFirst(req));
   if (url.origin === location.origin) e.respondWith(networkFirst(req));
 });

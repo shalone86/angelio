@@ -15,11 +15,12 @@ kicker: The Early Church · Lesson 2
 voice:
   speaker: "qwen:history"
   speed: 0.9
+  respell: { "64": sixty four }
 music:
   song: holy-god
   volume: 0.08
 thumb:
-  bg: ["#0f5a63", "#2f9c98", "#ffe2a0"]
+  bg: ["#6a4410", "#c8922e", "#ffe9b0"]
   title: "Saints Peter and Paul"
   cam: [0.0, 0.06, 1.0]
   zoom: 1.45
@@ -33,6 +34,7 @@ thumb:
 
 stage:
   set: grandpas-study
+  mouths: true               # small block mouths (his yes, Dec 28)
   cast:
     grandpa: { body: old-man, figure: old-man-idle, mark: host, hidden: true, poses: { sheet: old-man-poses }, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#8a5638", shirt: "#8c3b46", belt: "#3a2820", shoes: "#3a2a20" } }
     kid: { body: child-girl, figure: child-girl-idle, mark: kid, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#2f9a94", shoes: "#3a2a20" } }
@@ -232,7 +234,7 @@ sections:
   # 4. Rome
   - id: lead-4
     say: >-
-      In the Bible! In the end, both Peter and Paul came to the great city of Rome. The emperor Nero was cruel to Christians.
+      In the Bible! In the end, both Peter and Paul came to the great city of Rome. In the year 64, a great fire burned the city. The emperor Nero blamed the Christians, and he was very cruel to them.
       But Peter and Paul loved Jesus more than anything, and they gave their lives for him. Christians have told this since the earliest days. Now they are with Jesus in heaven!
     cues:
       - { at: 0, go: home, camera: talk, grandpa: stand, kid: hands-back }
@@ -315,6 +317,7 @@ sections:
       - { at: See you, grandpa: wave, s1: wave, kid: wave }
 
 sources:
+  - { id: nero, label: "Catholic Encyclopedia: Nero", url: "https://www.newadvent.org/cathen/10752c.htm" }
   - { id: pope, label: "Catechism of the Catholic Church (Peter and the Pope)", url: "https://www.vatican.va/archive/ENG0015/__P2A.HTM" }
   - { id: son, label: "Catechism of the Catholic Church (Jesus, the Son of God)", url: "https://www.vatican.va/archive/ENG0015/__P1G.HTM" }
   - { id: kingdom, label: "Catechism of the Catholic Church (the kingdom of God)", url: "https://www.vatican.va/archive/ENG0015/__P1L.HTM" }
@@ -327,6 +330,11 @@ sources:
     url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
 
 claims:
+  - says: "In the year 64 a great fire burned Rome, and the Christians were blamed for it."
+    in: [lead-4]
+    quotes:
+      - { from: nero, cite: "Catholic Encyclopedia, Nero", text: "declared that the Christians had set Rome on fire" }
+    note: "The encyclopedia dates the fire to A.D. 64."
   - says: Jesus called Peter the fisherman, named him the rock, and gave him the keys of the kingdom of heaven. Peter told great crowds about the risen Jesus.
     in: [lead-1, quote-1, explain-1, peter-q]
     quotes:

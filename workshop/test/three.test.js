@@ -15,8 +15,8 @@ const hasYaml = await import("yaml").then(() => true, () => false);
 const needsYaml = { skip: !hasYaml && "needs the workshop's packages (runs on the Mac)" };
 
 /** core.js and the named kits in a fresh page-like context; its LessonCore. */
-function loadCore(kits = []) {
-  const ctx = { console, Math, JSON, Object, Array, Map, Set, Number, String, Error, Symbol };
+function loadCore(kits = [], more = {}) {
+  const ctx = { console, Math, JSON, Object, Array, Map, Set, Number, String, Error, Symbol, ...more };
   ctx.globalThis = ctx;
   vm.createContext(ctx);
   for (const f of ["core.js", ...kits.map((k) => `kits/${k}.js`)]) vm.runInContext(fs.readFileSync(path.join(THREE, f), "utf8"), ctx, { filename: f });
@@ -99,7 +99,7 @@ test("the 3D kits don't take each other's rooms or props", () => {
   const owner = {};
   for (const k of KITS) {
     const C = loadCore([k]);
-    for (const name of [...Object.keys(C.SETS), ...Object.keys(C.PROPS)].filter((n) => !base.has(n))) {
+    for (const name of new Set([...Object.keys(C.SETS), ...Object.keys(C.PROPS)].filter((n) => !base.has(n)))) {   // (one kit may use a name for a room and for a prop: `found-cross`)
       assert.ok(!owner[name], `"${name}" is in both kits/${owner[name]}.js and kits/${k}.js`);
       owner[name] = k;
     }
@@ -118,10 +118,18 @@ test("metal shines only in its own colors, and every weapon can be carried", () 
     assert.ok(["weapon", "shield"].includes(p.gear.hand) && p.gear.grip >= 0 && p.gear.grip < top * 0.03, `${name}: held where it is`);
   }
   // no older character may use a metal color by accident: the shine is only for the soldiers made with it (the gold laurel wreath of Rome's rulers, and every crown: CROWNED in tools/char-variation.py)
-  const dir = path.join(ROOT, "../hub/public/studio/variations"), soldiers = /^martin-asleep|^(roman-(legionary|centurion|officer|ruler|emperor)|constantine-soldier|martin-(soldier|cloak(-half)?)|gothic-warrior|byzantine-soldier|rus-warrior|crusader-knight|sultan-guard|plate-knight|joan-armor|spanish-soldier|samurai|winged-hussar|swiss-guard|constantine-voxel|esther|king-david(-staff)?|king-riding|kitchen-chef-elizabeth|magi-(bearded|old|young)|persian-king|saint-helena(-free)?|saint-olga|saint-vladimir|solomon|justinian|king-ethelbert|queen-bertha|rastislav|princess-anna|gregory-prefect)-/;
+  const dir = path.join(ROOT, "../hub/public/studio/variations"), soldiers = /^martin-asleep|^(roman-(legionary|centurion|officer|ruler|emperor)|constantine-soldier|martin-(soldier|cloak(-half)?)|gothic-warrior|byzantine-soldier|rus-warrior|crusader-knight|aquino-knight(-blue)?|sultan-guard|plate-knight|joan-armor|spanish-soldier|samurai|winged-hussar|swiss-guard|constantine-voxel|esther|king-david(-staff)?|king-riding|kitchen-chef-elizabeth|magi-(bearded|old|young)|persian-king|saint-helena(-free)?|saint-olga|saint-vladimir|solomon|justinian|king-ethelbert|queen-bertha|rastislav|princess-anna|gregory-prefect)-/;
   for (const f of fs.readdirSync(dir).filter((n) => n.endsWith(".vox") && !soldiers.test(n))) {
     const b = fs.readFileSync(path.join(dir, f)), i = b.indexOf("RGBA");
     if (i > 0) for (let k = 0; k < 255; k++) assert.ok(!metal.has("#" + b.subarray(i + 12 + k * 4, i + 15 + k * 4).toString("hex")), f);
+  }
+});
+
+test("the gold hem of the Virgin Mary's veil turns with her head", needsYaml, async () => {
+  const { figureCells } = await import("../scripts/three.mjs"), { splitHead } = loadCore(), eyes = "#2a1a10", gold = (c) => String(c[3]).toLowerCase() === "#ffd75e";
+  for (const s of ["mary-idle", "mary-pray", "mary-kneel", "mary-walk"]) for (const f of figureCells(s, { eyes }) ?? []) {
+    const { head, neck } = splitHead(f, eyes, 1), locks = head.filter((c) => gold(c) && c[1] <= neck);
+    assert.equal(locks.length, 2, s);
   }
 });
 
@@ -146,7 +154,8 @@ test("every 3D lesson opens and plays: its words, cues, rooms, marks and props",
     return fs.statSync(d).isDirectory() ? fs.readdirSync(d).map((l) => path.join(d, l)).filter((l) => fs.existsSync(path.join(l, "lesson.yml"))) : [];
   });
   let n = 0;
-  for (const dir of dirs) {
+  const [part, of] = (process.env.LESSON_PART ?? "1/1").split("/").map(Number);   // LESSON_PART=2/8: only every 8th lesson, so eight runs side by side play them all
+  for (const dir of dirs.filter((_, i) => i % of === part - 1)) {
     const info = loadLesson(dir);
     if (!info.three) continue;
     n++;
@@ -317,4 +326,67 @@ test("every lesson of a course with shelves stands on one shelf, and each shelf 
     for (const d of fs.readdirSync(path.join(root, c))) { const y = path.join(root, c, d, "lesson.yml"), n = fs.existsSync(y) && fs.readFileSync(y, "utf8").match(/^number: *(\d+)/m)?.[1]; if (n) assert.ok(all.includes(Number(n)), `${c}/${d}: add ${n} to shelves in course.yml`); }
     for (const s of shelves) if (s.party) assert.match(fs.readFileSync(path.join(root, c, s.party, "lesson.yml"), "utf8"), /^kind: party$/m);
   }
+});
+
+test("people build only the poses they take (his TV, Dec 26, 2026: \"pressing play takes so long\")", () => {
+  const src = fs.readFileSync(path.join(THREE, "core.js"), "utf8");
+  assert.equal(src.split("uses: usesOf(name, c)").length - 1, 2, "the main scene's people and the away scenes'");
+  const keys = src.match(/const placeKey = (\(x, y, z\) => .*?);\n/)[1], K = new Function(`return ${keys}`)(), seen = new Set();
+  for (let x = -12; x <= 12; x += 0.5) for (let y = -3; y <= 40; y += 0.5) for (let z = -12; z <= 12; z += 0.5) seen.add(K(x, y, z));
+  assert.equal(seen.size, 49 * 87 * 49, "no two places share a number");
+});
+
+test("the voice comes a section at a time, and nothing waits for the whole lesson", () => {
+  const src = fs.readFileSync(path.join(THREE, "player.js"), "utf8");
+  assert.match(src, /makeVoice\(i, i\)/); assert.doesNotMatch(src, /await voiceReady/);
+});
+
+test("every teaching lesson has a host whose mouth moves as the lesson is told (his note, Dec 26, 2026)", needsYaml, async () => {
+  const { parse } = await import("yaml"), dir = path.join(ROOT, "courses"), core = fs.readFileSync(path.join(THREE, "core.js"), "utf8");
+  const marks = new RegExp(core.match(/const storyteller = .*?\/(\^\(host\|[^/]*\$)\/\.test/)[1]);
+  for (const c of ["believe-3d", "celebrate-3d", "pray-3d", "live-3d", "history-3d", "history-middle-3d", "history-missions-3d"]) for (const d of fs.readdirSync(path.join(dir, c))) {
+    const f = path.join(dir, c, d, "lesson.yml"); if (!fs.existsSync(f)) continue;
+    const cast = parse(fs.readFileSync(f, "utf8")).stage?.cast || {};
+    assert.ok(Object.values(cast).some((p) => marks.test(p.mark || "")), `${c}/${d}: nobody on the host's mark`);
+  }
+});
+
+test("gray spots in the hosts' hair and beard go with the head (his note, Dec 26, 2026)", needsYaml, async () => {
+  const { figureCells } = await import("../scripts/three.mjs"), { splitHead } = loadCore(), look = { hair: "#0e0c0d", eyes: "#120d0b", skin: "#94694e" };
+  const gray = (c) => ["#75716f", "#4e4b4a", "#8f8b8c", "#5f5b5d", "#2c292b"].includes(String(c[3]).toLowerCase());
+  for (const who of ["host-dad-idle", "host-mom-idle"]) for (const f of figureCells(who, look)) {
+    const { head, body } = splitHead(f, look.eyes, 1, look.hair);
+    assert.ok(head.some(gray), who); assert.equal(body.filter(gray).length, 0, `${who}: a gray spot stays on the clothes`);
+  }
+});
+
+test("whoever sings (`sing:`) and whoever speaks (`voices:`) is in the lesson", { skip: !hasYaml && "needs the workshop's packages" }, async () => {
+  const YAML = await import("yaml"), root = path.join(ROOT, "courses");
+  for (const c of fs.readdirSync(root).filter((x) => x.endsWith("-3d"))) for (const d of fs.readdirSync(path.join(root, c))) {
+    const f = path.join(root, c, d, "lesson.yml"); if (!fs.existsSync(f)) continue;
+    const L = YAML.parse(fs.readFileSync(f, "utf8")), people = new Set([L.stage, ...Object.values(L.stage?.away || {})].flatMap((s) => Object.keys(s?.cast || {})));
+    for (const s of L.sections || []) {
+      for (const q of s.cues || []) for (const n of [].concat(q.sing ?? [])) if (n !== true && n !== "none") assert.ok(people.has(n), `${c}/${d} ${s.id}: "sing" names ${n}`);
+      for (const n of Object.values(s.voices || {})) assert.ok(L.voice.cast?.[n], `${c}/${d} ${s.id}: no voice for ${n}`);
+    }
+  }
+});
+
+test("a TV's picture gets as sharp as it can keep up with, and no sharper", () => {
+  const { pace } = loadCore([], { devicePixelRatio: 2 }), room = { traverse() {} }, three = { BasicShadowMap: 0, PCFSoftShadowMap: 2 };
+  const run = (costOf) => {                                             // a TV of 60 beats a second whose picture takes costOf(lines) ms
+    let h = 0, changes = 0; const r = { shadowMap: {}, debug: {} }, p = pace(three, r, { tv: true, changed: () => { h = p.ratio(540, 2) * 540; changes++; } }); h = p.ratio(540, 2) * 540;
+    let now = 0; for (let i = 0; i < 12000; i++) { now += 1000 / 60; if (p.ready(now, room)) now += Math.max(0, Math.ceil(costOf(h) / (1000 / 60)) - 1) * (1000 / 60); }
+    return [h, changes, r.shadowMap.enabled];
+  };
+  assert.deepEqual(run(() => 9), [1080, 2, true], "a quick TV: full HD");
+  assert.deepEqual(run((h) => (h > 800 ? 60 : 20)), [720, 2, true], "tries sharper once, comes back, and stays");
+  assert.equal(run((h) => (h * h) / 4000)[0], 432, "a weak one goes all the way down");
+  assert.equal(run(() => 90)[0], 720, "slow whatever the picture: it stays as sharp as it began");
+});
+
+test("a halo's hidden shape stays behind its light, or every halo is gone (Dec 27)", () => {
+  const src = fs.readFileSync(new URL("../three/core.js", import.meta.url), "utf8"), f = src.slice(src.indexOf("function haloLight("), src.indexOf("function haloLight(") + 3500);
+  const [shape, light] = [...f.matchAll(/polygonOffsetUnits: (\d+)/g)].map((m) => +m[1]);
+  assert.ok(shape > light, `shape ${shape}, light ${light}`);
 });

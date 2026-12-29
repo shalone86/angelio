@@ -29,6 +29,7 @@ images:
   picture: { file: images/nativity.jpg, credit: "The Nativity, icon (15th century), Annunciation Cathedral, Moscow. Wikimedia Commons" }
 
 stage:
+  mouths: true                # small block mouths (his yes, Dec 26)
   set: vigil-corner
   cast:
     dad: { body: woman, figure: woman-idle, mark: lectern-side, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#3a2a20", shoes: "#3a2a20" } }   # Mom teaches the whole series (the cue name is dad)
@@ -165,7 +166,8 @@ sections:
       - { at: Look, pri-y: bless, ben-y: { head: right }, max-y: { head: left } }
       - { at: and lights, pri-y: hold-out, light: yard.great }
       - { at: They carry, go: dark, camera: enter, light: dark.spread, holds: { lumen: dea-d, light-5: jo-d, light-6: ben-d, light-7: mia-d, light-8: eva-d, light-9: gpa-d, light-10: ana-d, light-11: max-d, light-12: kim-d }, dea-d: { walk: carry-go, speed: 0.5 }, pri-d: { walk: behind-go, speed: 0.5 } }
-      - { at: One candle, camera: glow, ease: 5 }
+      - { at: and sing, sing: true }
+      - { at: One candle, camera: glow, ease: 5, sing: none }
 
   - id: watch
     say: "What does a vigil mean? Eating a big lunch, going on a trip, or staying awake to keep watch?"
@@ -202,7 +204,9 @@ sections:
       - { at: Then we hear, go: sea, camera: high, moses-r: { walk: go-1, speed: 0.75 }, r1: { walk: go-2, speed: 0.75 }, r2: { walk: go-3, speed: 0.75 }, r3: { walk: go-4, speed: 0.75 }, r4: { walk: go-5, speed: 0.75 }, r5: { walk: go-6, speed: 0.75 }, r6: { walk: go-7, speed: 0.75 } }
       - { at: Story after, camera: near, ease: 5 }
       - { at: Then the bells, go: gloria, camera: sing, light: vigil.lights, holds: { bell-1: sv1-g, bell-2: sv2-g } }
+      - { at: everyone sings, sing: true }
       - { at: And at last, camera: joy, ease: 5 }
+      - { at: Then the bells, ring: 3 }
 
   - id: first
     say: "Which story comes first at the Easter Vigil? How God made the world, a lost puppy, or a pirate ship?"
@@ -258,6 +262,9 @@ sections:
       - { at: The priest knocks, byz-w: hold-high }
       - { at: with his cross, byz-w: hold-close }
       - { at: and the doors, light: [church-p.doors, church-p.glow, round.flood], byz-w: { pose: hold-close, walk: priest-out, speed: 0.5 } }
+      - { at: They sing, sing: true }
+      - { at: knocks, knock: true }
+      - { at: and the doors, sfx: door }
 
   - id: quote-4
     say: "This is the day of Resurrection! Let us be illumined by the feast!"

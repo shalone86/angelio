@@ -1,3132 +1,3132 @@
 {
- "speaker": "qwen:storyteller",
+ "speaker": "qwen:own-f",
  "lines": {
   "lead-1": {
    "text": "Here is the most amazing thing that ever happened. God the Son, who made the whole world, became a tiny baby. An Eastern Catholic catechism says",
-   "key": "qwen:storyteller|0.9|Here is the most amazing thing that ever happened. God the Son, who made the whole world, became a tiny baby. An Eastern Catholic catechism says",
+   "key": "qwen:own-f|1.0|Here is the most amazing thing that ever happened. God the Son, who made the whole world, became a tiny baby. An Eastern Catholic catechism says",
    "words": [
     [
-     0.689,
-     0.889,
+     0.558,
+     0.751,
      "Here"
     ],
     [
-     0.902,
-     1.047,
+     0.764,
+     0.903,
      "is"
     ],
     [
-     1.056,
-     1.201,
+     0.912,
+     1.052,
      "the"
     ],
     [
-     1.21,
-     1.522,
+     1.061,
+     1.361,
      "most"
     ],
     [
-     1.541,
-     1.964,
+     1.38,
+     1.788,
      "amazing"
     ],
     [
-     1.991,
-     2.191,
+     1.814,
+     2.007,
      "thing"
     ],
     [
-     2.204,
-     2.404,
+     2.02,
+     2.213,
      "that"
     ],
     [
-     2.417,
-     2.618,
+     2.225,
+     2.419,
      "ever"
     ],
     [
-     2.63,
-     2.997,
+     2.431,
+     2.785,
      "happened."
     ],
     [
-     4.168,
-     4.453,
+     3.563,
+     3.984,
      "God"
     ],
     [
-     4.471,
-     4.677,
+     4.011,
+     4.315,
      "the"
     ],
     [
-     4.691,
-     4.976,
+     4.334,
+     4.755,
      "Son,"
     ],
     [
-     5.413,
-     5.57,
+     4.883,
+     4.968,
      "who"
     ],
     [
-     5.58,
-     5.857,
+     4.973,
+     5.122,
      "made"
     ],
     [
-     5.874,
-     6.031,
+     5.132,
+     5.216,
      "the"
     ],
     [
-     6.041,
-     6.318,
+     5.222,
+     5.371,
      "whole"
     ],
     [
-     6.336,
-     6.613,
+     5.381,
+     5.53,
      "world,"
     ],
     [
-     7.047,
-     7.4,
+     5.659,
+     6.088,
      "became"
     ],
     [
-     7.423,
-     7.562,
+     6.116,
+     6.285,
      "a"
     ],
     [
-     7.571,
-     7.87,
+     6.296,
+     6.66,
      "tiny"
     ],
     [
-     7.89,
-     8.189,
+     6.684,
+     7.048,
      "baby."
     ],
     [
-     8.77,
-     8.948,
+     7.934,
+     8.12,
      "An"
     ],
     [
-     8.959,
-     9.343,
+     8.132,
+     8.534,
      "Eastern"
     ],
     [
-     9.367,
-     9.818,
+     8.56,
+     9.033,
      "Catholic"
     ],
     [
-     9.847,
-     10.572,
+     9.064,
+     9.824,
      "catechism"
     ],
     [
-     10.619,
-     10.865,
+     9.873,
+     10.131,
      "says"
     ]
    ],
-   "dur": 10.962
+   "dur": 10.25
   },
   "quote-1": {
    "text": "The invisible one is seen ... the Son of God becomes the Son of Man.",
-   "key": "qwen:storyteller|0.81|The invisible one is seen ... the Son of God becomes the Son of Man.",
+   "key": "qwen:own-f|0.9|The invisible one is seen ... the Son of God becomes the Son of Man.",
    "words": [
     [
-     0.837,
-     1.003,
+     0.403,
+     0.568,
      "The"
     ],
     [
-     1.013,
-     1.627,
+     0.579,
+     1.189,
      "invisible"
     ],
     [
-     1.666,
-     1.896,
+     1.228,
+     1.457,
      "one"
     ],
     [
-     1.91,
-     2.077,
+     1.472,
+     1.637,
      "is"
     ],
     [
-     2.087,
-     2.317,
+     1.648,
+     1.877,
      "seen"
     ],
     [
-     2.332,
-     2.434,
+     1.891,
+     1.993,
      "..."
     ],
     [
-     3.647,
-     3.83,
+     2.567,
+     2.776,
      "the"
     ],
     [
-     3.842,
-     4.096,
+     2.789,
+     3.078,
      "Son"
     ],
     [
-     4.112,
-     4.295,
+     3.097,
+     3.305,
      "of"
     ],
     [
-     4.307,
-     4.561,
+     3.319,
+     3.607,
      "God"
     ],
     [
-     4.577,
-     5.042,
+     3.626,
+     4.155,
      "becomes"
     ],
     [
-     5.072,
-     5.255,
+     4.189,
+     4.398,
      "the"
     ],
     [
-     5.267,
-     5.52,
+     4.411,
+     4.7,
      "Son"
     ],
     [
-     5.537,
-     5.72,
+     4.718,
+     4.927,
      "of"
     ],
     [
-     5.731,
-     5.985,
+     4.94,
+     5.229,
      "Man."
     ]
    ],
-   "dur": 6.168
+   "dur": 5.831
   },
   "explain-1": {
    "text": "Nobody can see God. But on the first Christmas, people could see him, and hold him, and hear him coo! Jesus is truly God, and he became truly man, with a real body and a real family. He did not stop being God. We call this the Incarnation. But why did God do it? There are four big reasons.",
-   "key": "qwen:storyteller|0.9|Nobody can see God. But on the first Christmas, people could see him, and hold him, and hear him coo! Jesus is truly God, and he became truly man, with a real body and a real family. He did not stop being God. We call this the Incarnation. But why did God do it? There are four big reasons.",
+   "key": "qwen:own-f|1.0|Nobody can see God. But on the first Christmas, people could see him, and hold him, and hear him coo! Jesus is truly God, and he became truly man, with a real body and a real family. He did not stop being God. We call this the Incarnation. But why did God do it? There are four big reasons.",
    "words": [
     [
-     0.783,
-     1.324,
+     0.502,
+     0.984,
      "Nobody"
     ],
     [
-     1.358,
-     1.615,
+     1.015,
+     1.243,
      "can"
     ],
     [
-     1.631,
-     1.816,
+     1.258,
+     1.423,
      "see"
     ],
     [
-     1.828,
-     2.084,
+     1.433,
+     1.661,
      "God."
     ],
     [
-     2.797,
-     3.073,
+     2.391,
+     2.643,
      "But"
     ],
     [
-     3.09,
-     3.289,
+     2.659,
+     2.841,
      "on"
     ],
     [
-     3.302,
-     3.5,
+     2.852,
+     3.034,
      "the"
     ],
     [
-     3.513,
-     3.865,
+     3.046,
+     3.368,
      "first"
     ],
     [
-     3.887,
-     4.469,
+     3.388,
+     3.92,
      "Christmas,"
     ],
     [
-     4.506,
-     4.934,
+     3.954,
+     4.346,
      "people"
     ],
     [
-     4.961,
-     5.237,
+     4.371,
+     4.623,
      "could"
     ],
     [
-     5.254,
-     5.453,
+     4.639,
+     4.821,
      "see"
     ],
     [
-     5.466,
-     5.741,
+     4.832,
+     5.084,
      "him,"
     ],
     [
-     5.759,
-     6.034,
+     5.1,
+     5.352,
      "and"
     ],
     [
-     6.051,
-     6.48,
+     5.368,
+     5.76,
      "hold"
     ],
     [
-     6.507,
-     6.782,
+     5.785,
+     6.037,
      "him,"
     ],
     [
-     6.8,
-     7.075,
+     6.053,
+     6.305,
      "and"
     ],
     [
-     7.093,
-     7.368,
+     6.321,
+     6.573,
      "hear"
     ],
     [
-     7.386,
-     7.661,
+     6.589,
+     6.841,
      "him"
     ],
     [
-     7.679,
-     7.877,
+     6.857,
+     7.039,
      "coo!"
     ],
     [
-     9.151,
-     9.653,
+     7.679,
+     8.119,
      "Jesus"
     ],
     [
-     9.685,
-     9.882,
+     8.147,
+     8.321,
      "is"
     ],
     [
-     9.895,
-     10.32,
+     8.332,
+     8.706,
      "truly"
     ],
     [
-     10.347,
-     10.621,
+     8.729,
+     8.969,
      "God,"
     ],
     [
-     11.002,
-     11.222,
+     8.985,
+     9.225,
      "and"
     ],
     [
-     11.236,
-     11.395,
+     9.24,
+     9.414,
      "he"
     ],
     [
-     11.405,
-     11.809,
+     9.425,
+     9.865,
      "became"
     ],
     [
-     11.834,
-     12.177,
+     9.893,
+     10.267,
      "truly"
     ],
     [
-     12.199,
-     12.419,
+     10.29,
+     10.531,
      "man,"
     ],
     [
-     13.018,
-     13.214,
+     10.546,
+     10.786,
      "with"
     ],
     [
-     13.226,
-     13.368,
+     10.801,
+     10.975,
      "a"
     ],
     [
-     13.377,
-     13.628,
+     10.986,
+     11.293,
      "real"
     ],
     [
-     13.644,
-     13.894,
+     11.312,
+     11.619,
      "body"
     ],
     [
-     13.91,
-     14.107,
+     11.639,
+     11.879,
      "and"
     ],
     [
-     14.119,
-     14.261,
+     11.894,
+     12.068,
      "a"
     ],
     [
-     14.27,
-     14.52,
+     12.079,
+     12.385,
      "real"
     ],
     [
-     14.536,
-     14.896,
+     12.405,
+     12.845,
      "family."
     ],
     [
-     15.933,
-     16.093,
+     13.814,
+     13.954,
      "He"
     ],
     [
-     16.103,
-     16.324,
+     13.963,
+     14.156,
      "did"
     ],
     [
-     16.338,
-     16.56,
+     14.169,
+     14.362,
      "not"
     ],
     [
-     16.574,
-     16.856,
+     14.375,
+     14.622,
      "stop"
     ],
     [
-     16.874,
-     17.157,
+     14.638,
+     14.885,
      "being"
     ],
     [
-     17.175,
-     17.396,
+     14.901,
+     15.095,
      "God."
     ],
     [
-     18.398,
-     18.551,
+     15.777,
+     15.95,
      "We"
     ],
     [
-     18.561,
-     18.773,
+     15.961,
+     16.2,
      "call"
     ],
     [
-     18.786,
-     18.998,
+     16.215,
+     16.454,
      "this"
     ],
     [
-     19.011,
-     19.164,
+     16.469,
+     16.642,
      "the"
     ],
     [
-     19.174,
-     19.856,
+     16.653,
+     17.423,
      "Incarnation."
     ],
     [
-     20.582,
-     20.778,
+     18.128,
+     18.323,
      "But"
     ],
     [
-     20.791,
-     20.987,
+     18.335,
+     18.529,
      "why"
     ],
     [
-     20.999,
-     21.195,
+     18.542,
+     18.736,
      "did"
     ],
     [
-     21.208,
-     21.404,
+     18.748,
+     18.942,
      "God"
     ],
     [
-     21.416,
-     21.558,
+     18.955,
+     19.095,
      "do"
     ],
     [
-     21.567,
-     21.708,
+     19.104,
+     19.244,
      "it?"
     ],
     [
-     22.952,
-     23.208,
+     19.885,
+     20.073,
      "There"
     ],
     [
-     23.225,
-     23.41,
+     20.085,
+     20.221,
      "are"
     ],
     [
-     23.421,
-     23.677,
+     20.23,
+     20.419,
      "four"
     ],
     [
-     23.694,
-     23.95,
+     20.431,
+     20.619,
      "big"
     ],
     [
-     23.966,
-     24.435,
+     20.631,
+     20.977,
      "reasons."
     ]
    ],
-   "dur": 24.55
+   "dur": 21.65
   },
   "who": {
    "text": "Who is Jesus? Only a man, true God and true man, or an angel?",
-   "key": "qwen:storyteller|0.9|Who is Jesus? Only a man, true God and true man, or an angel?",
+   "key": "qwen:own-f|1.0|Who is Jesus? Only a man, true God and true man, or an angel?",
    "words": [
     [
-     0.756,
-     0.971,
+     0.309,
+     0.518,
      "Who"
     ],
     [
-     0.984,
-     1.2,
+     0.531,
+     0.74,
      "is"
     ],
     [
-     1.213,
-     1.759,
+     0.753,
+     1.283,
      "Jesus?"
     ],
     [
-     3.027,
-     3.439,
+     1.619,
+     1.997,
      "Only"
     ],
     [
-     3.466,
-     3.657,
+     2.021,
+     2.197,
      "a"
     ],
     [
-     3.669,
-     3.934,
+     2.208,
+     2.451,
      "man,"
     ],
     [
-     4.486,
-     4.763,
+     2.467,
+     2.71,
      "true"
     ],
     [
-     4.781,
-     5.058,
+     2.725,
+     2.968,
      "God"
     ],
     [
-     5.075,
-     5.353,
+     2.984,
+     3.227,
      "and"
     ],
     [
-     5.37,
-     5.647,
+     3.242,
+     3.485,
      "true"
     ],
     [
-     5.665,
-     5.942,
+     3.501,
+     3.744,
      "man,"
     ],
     [
-     6.649,
-     6.756,
+     3.759,
+     3.935,
      "or"
     ],
     [
-     6.762,
-     6.869,
+     3.946,
+     4.122,
      "an"
     ],
     [
-     6.876,
-     7.186,
+     4.133,
+     4.646,
      "angel?"
     ]
    ],
-   "dur": 7.367
+   "dur": 5.13
   },
   "who-recap": {
    "text": "Who is Jesus? Only a man, true God and true man, or an angel?",
-   "key": "qwen:storyteller|0.9|Who is Jesus? Only a man, true God and true man, or an angel?",
+   "key": "qwen:own-f|1.0|Who is Jesus? Only a man, true God and true man, or an angel?",
    "words": [
     [
-     0.756,
-     0.971,
+     0.309,
+     0.518,
      "Who"
     ],
     [
-     0.984,
-     1.2,
+     0.531,
+     0.74,
      "is"
     ],
     [
-     1.213,
-     1.759,
+     0.753,
+     1.283,
      "Jesus?"
     ],
     [
-     3.027,
-     3.439,
+     1.619,
+     1.997,
      "Only"
     ],
     [
-     3.466,
-     3.657,
+     2.021,
+     2.197,
      "a"
     ],
     [
-     3.669,
-     3.934,
+     2.208,
+     2.451,
      "man,"
     ],
     [
-     4.486,
-     4.763,
+     2.467,
+     2.71,
      "true"
     ],
     [
-     4.781,
-     5.058,
+     2.725,
+     2.968,
      "God"
     ],
     [
-     5.075,
-     5.353,
+     2.984,
+     3.227,
      "and"
     ],
     [
-     5.37,
-     5.647,
+     3.242,
+     3.485,
      "true"
     ],
     [
-     5.665,
-     5.942,
+     3.501,
+     3.744,
      "man,"
     ],
     [
-     6.649,
-     6.756,
+     3.759,
+     3.935,
      "or"
     ],
     [
-     6.762,
-     6.869,
+     3.946,
+     4.122,
      "an"
     ],
     [
-     6.876,
-     7.186,
+     4.133,
+     4.646,
      "angel?"
     ]
    ],
-   "dur": 7.367
+   "dur": 5.13
   },
   "lead-2": {
    "text": "True God and true man! Reason number one. The Catechism says",
-   "key": "qwen:storyteller|0.9|True God and true man! Reason number one. The Catechism says",
+   "key": "qwen:own-f|1.0|True God and true man! Reason number one. The Catechism says",
    "words": [
     [
-     0.649,
-     0.92,
+     0.41,
+     0.706,
      "True"
     ],
     [
-     0.937,
-     1.209,
+     0.725,
+     1.021,
      "God"
     ],
     [
-     1.226,
-     1.498,
+     1.039,
+     1.335,
      "and"
     ],
     [
-     1.515,
-     1.786,
+     1.354,
+     1.65,
      "true"
     ],
     [
-     1.804,
-     2.075,
+     1.669,
+     1.965,
      "man!"
     ],
     [
-     3.198,
-     3.554,
+     2.556,
+     2.859,
      "Reason"
     ],
     [
-     3.577,
-     3.933,
+     2.879,
+     3.182,
      "number"
     ],
     [
-     3.956,
-     4.185,
+     3.201,
+     3.396,
      "one."
     ],
     [
-     5.32,
-     5.483,
+     4.039,
+     4.21,
      "The"
     ],
     [
-     5.493,
-     6.156,
+     4.221,
+     4.919,
      "Catechism"
     ],
     [
-     6.199,
-     6.424,
+     4.963,
+     5.2,
      "says"
     ]
    ],
-   "dur": 6.782
+   "dur": 5.45
   },
   "quote-2": {
    "text": "The Word became flesh for us in order to save us by reconciling us with God.",
-   "key": "qwen:storyteller|0.81|The Word became flesh for us in order to save us by reconciling us with God.",
+   "key": "qwen:own-f|0.9|The Word became flesh for us in order to save us by reconciling us with God.",
    "words": [
     [
-     0.324,
-     0.501,
+     0.379,
+     0.57,
      "The"
     ],
     [
-     0.513,
-     0.759,
+     0.582,
+     0.847,
      "Word"
     ],
     [
-     0.774,
-     1.225,
-     "became"
-    ],
-    [
-     1.254,
-     1.568,
-     "flesh"
-    ],
-    [
-     1.588,
-     1.834,
-     "for"
-    ],
-    [
-     1.85,
-     2.028,
-     "us"
-    ],
-    [
-     2.039,
-     2.217,
-     "in"
-    ],
-    [
-     2.228,
-     2.542,
-     "order"
-    ],
-    [
-     2.562,
-     2.74,
-     "to"
-    ],
-    [
-     2.751,
-     3.065,
-     "save"
-    ],
-    [
-     3.085,
-     3.263,
-     "us"
-    ],
-    [
-     3.274,
-     3.52,
-     "by"
-    ],
-    [
-     3.536,
-     4.329,
-     "reconciling"
-    ],
-    [
-     4.379,
-     4.557,
-     "us"
-    ],
-    [
-     4.568,
-     4.814,
-     "with"
-    ],
-    [
-     4.83,
-     5.076,
-     "God."
-    ]
-   ],
-   "dur": 5.168
-  },
-  "explain-2": {
-   "text": "The Word is a name for God the Son. Became flesh means he became man. Sin had pulled people far away from God, and we could not fix it by ourselves. So Jesus died on the cross and rose again. Reconciling means making friends again. Jesus made us friends with God again.",
-   "key": "qwen:storyteller|0.9|The Word is a name for God the Son. Became flesh means he became man. Sin had pulled people far away from God, and we could not fix it by ourselves. So Jesus died on the cross and rose again. Reconciling means making friends again. Jesus made us friends with God again.",
-   "words": [
-    [
-     0.709,
-     0.875,
-     "The"
-    ],
-    [
-     0.886,
-     1.116,
-     "Word"
-    ],
-    [
-     1.13,
-     1.296,
-     "is"
-    ],
-    [
-     1.307,
-     1.473,
-     "a"
-    ],
-    [
-     1.484,
-     1.778,
-     "name"
-    ],
-    [
-     1.796,
-     2.026,
-     "for"
-    ],
-    [
-     2.041,
-     2.271,
-     "God"
-    ],
-    [
-     2.286,
-     2.452,
-     "the"
-    ],
-    [
-     2.462,
-     2.692,
-     "Son."
-    ],
-    [
-     3.966,
-     4.429,
-     "Became"
-    ],
-    [
-     4.458,
-     4.781,
-     "flesh"
-    ],
-    [
-     4.801,
-     5.123,
-     "means"
-    ],
-    [
-     5.144,
-     5.326,
-     "he"
-    ],
-    [
-     5.338,
-     5.8,
-     "became"
-    ],
-    [
-     5.83,
-     6.082,
-     "man."
-    ],
-    [
-     7.296,
-     7.526,
-     "Sin"
-    ],
-    [
-     7.541,
-     7.771,
-     "had"
-    ],
-    [
-     7.786,
-     8.08,
-     "pulled"
-    ],
-    [
-     8.099,
-     8.457,
-     "people"
-    ],
-    [
-     8.48,
-     8.71,
-     "far"
-    ],
-    [
-     8.725,
-     9.019,
-     "away"
-    ],
-    [
-     9.038,
-     9.332,
-     "from"
-    ],
-    [
-     9.351,
-     9.581,
-     "God,"
-    ],
-    [
-     9.946,
-     10.116,
-     "and"
-    ],
-    [
-     10.127,
-     10.249,
-     "we"
-    ],
-    [
-     10.257,
-     10.426,
-     "could"
-    ],
-    [
-     10.437,
-     10.607,
-     "not"
-    ],
-    [
-     10.618,
-     10.834,
-     "fix"
-    ],
-    [
-     10.848,
-     10.97,
-     "it"
-    ],
-    [
-     10.978,
-     11.148,
-     "by"
-    ],
-    [
-     11.159,
-     11.563,
-     "ourselves."
-    ],
-    [
-     12.963,
-     13.196,
-     "So"
-    ],
-    [
-     13.211,
-     13.638,
-     "Jesus"
-    ],
-    [
-     13.666,
-     13.964,
-     "died"
-    ],
-    [
-     13.983,
-     14.151,
-     "on"
-    ],
-    [
-     14.162,
-     14.33,
-     "the"
-    ],
-    [
-     14.341,
-     14.639,
-     "cross"
-    ],
-    [
-     14.658,
-     14.891,
-     "and"
-    ],
-    [
-     14.906,
-     15.203,
-     "rose"
-    ],
-    [
-     15.222,
-     15.52,
-     "again."
-    ],
-    [
-     16.6,
-     17.254,
-     "Reconciling"
-    ],
-    [
-     17.295,
-     17.555,
-     "means"
-    ],
-    [
-     17.571,
-     17.943,
-     "making"
-    ],
-    [
-     17.967,
-     18.339,
-     "friends"
-    ],
-    [
-     18.363,
-     18.622,
-     "again."
-    ],
-    [
-     19.974,
-     20.327,
-     "Jesus"
-    ],
-    [
-     20.349,
-     20.595,
-     "made"
-    ],
-    [
-     20.611,
-     20.75,
-     "us"
-    ],
-    [
-     20.759,
-     21.112,
-     "friends"
-    ],
-    [
-     21.134,
-     21.327,
-     "with"
-    ],
-    [
-     21.339,
-     21.532,
-     "God"
-    ],
-    [
-     21.544,
-     21.79,
-     "again."
-    ]
-   ],
-   "dur": 22.017
-  },
-  "lead-3": {
-   "text": "Reason number two. The Catechism says",
-   "key": "qwen:storyteller|0.9|Reason number two. The Catechism says",
-   "words": [
-    [
-     0.291,
-     0.633,
-     "Reason"
-    ],
-    [
-     0.654,
-     0.996,
-     "number"
-    ],
-    [
-     1.018,
-     1.176,
-     "two."
-    ],
-    [
-     2.36,
-     2.523,
-     "The"
-    ],
-    [
-     2.533,
-     3.196,
-     "Catechism"
-    ],
-    [
-     3.239,
-     3.464,
-     "says"
-    ]
-   ],
-   "dur": 3.848
-  },
-  "quote-3": {
-   "text": "The Word became flesh so that thus we might know God's love.",
-   "key": "qwen:storyteller|0.81|The Word became flesh so that thus we might know God's love.",
-   "words": [
-    [
-     0.976,
-     1.167,
-     "The"
-    ],
-    [
-     1.18,
-     1.444,
-     "Word"
-    ],
-    [
-     1.461,
-     1.947,
-     "became"
-    ],
-    [
-     1.978,
-     2.317,
-     "flesh"
-    ],
-    [
-     2.338,
-     2.603,
-     "so"
-    ],
-    [
-     2.62,
-     2.885,
-     "that"
-    ],
-    [
-     2.902,
-     3.167,
-     "thus"
-    ],
-    [
-     3.184,
-     3.375,
-     "we"
-    ],
-    [
-     3.387,
-     3.726,
-     "might"
-    ],
-    [
-     3.748,
-     4.012,
-     "know"
-    ],
-    [
-     4.029,
-     4.368,
-     "God's"
-    ],
-    [
-     4.39,
-     4.655,
-     "love."
-    ]
-   ],
-   "dur": 4.864
-  },
-  "explain-3": {
-   "text": "How do you know someone loves you? They come close to you. God came to live with us. Jesus hugged children and blessed them. When we look at Jesus, we see how much God loves us.",
-   "key": "qwen:storyteller|0.9|How do you know someone loves you? They come close to you. God came to live with us. Jesus hugged children and blessed them. When we look at Jesus, we see how much God loves us.",
-   "words": [
-    [
-     0.614,
-     0.795,
-     "How"
-    ],
-    [
-     0.807,
-     0.937,
-     "do"
-    ],
-    [
-     0.946,
-     1.077,
-     "you"
-    ],
-    [
-     1.085,
-     1.266,
-     "know"
-    ],
-    [
-     1.278,
-     1.61,
-     "someone"
-    ],
-    [
-     1.631,
-     1.862,
-     "loves"
-    ],
-    [
-     1.877,
-     2.008,
-     "you?"
-    ],
-    [
-     2.739,
-     2.936,
-     "They"
-    ],
-    [
-     2.949,
-     3.145,
-     "come"
-    ],
-    [
-     3.158,
-     3.464,
-     "close"
-    ],
-    [
-     3.483,
-     3.625,
-     "to"
-    ],
-    [
-     3.634,
-     3.776,
-     "you."
-    ],
-    [
-     4.859,
-     5.094,
-     "God"
-    ],
-    [
-     5.109,
-     5.409,
-     "came"
-    ],
-    [
-     5.428,
-     5.598,
-     "to"
-    ],
-    [
-     5.609,
-     5.909,
-     "live"
-    ],
-    [
-     5.928,
-     6.163,
-     "with"
-    ],
-    [
-     6.178,
-     6.348,
-     "us."
-    ],
-    [
-     7.562,
-     7.952,
-     "Jesus"
-    ],
-    [
-     7.976,
-     8.248,
-     "hugged"
-    ],
-    [
-     8.266,
-     8.774,
-     "children"
-    ],
-    [
-     8.806,
-     9.019,
-     "and"
-    ],
-    [
-     9.032,
-     9.363,
-     "blessed"
-    ],
-    [
-     9.384,
-     9.597,
-     "them."
-    ],
-    [
-     10.58,
-     10.776,
-     "When"
-    ],
-    [
-     10.789,
-     10.93,
-     "we"
-    ],
-    [
-     10.939,
-     11.136,
-     "look"
-    ],
-    [
-     11.148,
-     11.29,
-     "at"
-    ],
-    [
-     11.299,
-     11.659,
-     "Jesus,"
-    ],
-    [
-     12.129,
-     12.304,
-     "we"
-    ],
-    [
-     12.315,
-     12.49,
-     "see"
-    ],
-    [
-     12.501,
-     12.742,
-     "how"
-    ],
-    [
-     12.758,
-     13.067,
-     "much"
-    ],
-    [
-     13.086,
-     13.328,
-     "God"
-    ],
-    [
-     13.343,
-     13.652,
-     "loves"
-    ],
-    [
-     13.672,
-     13.846,
-     "us."
-    ]
-   ],
-   "dur": 13.963
-  },
-  "love": {
-   "text": "What do we see when we look at Jesus? How much God loves us, how far away God is, or nothing at all?",
-   "key": "qwen:storyteller|0.9|What do we see when we look at Jesus? How much God loves us, how far away God is, or nothing at all?",
-   "words": [
-    [
-     0.764,
-     1.03,
-     "What"
-    ],
-    [
-     1.047,
-     1.24,
-     "do"
-    ],
-    [
-     1.252,
-     1.444,
-     "we"
-    ],
-    [
-     1.457,
-     1.649,
-     "see"
-    ],
-    [
-     1.661,
-     1.928,
-     "when"
-    ],
-    [
-     1.945,
-     2.137,
-     "we"
-    ],
-    [
-     2.149,
-     2.416,
-     "look"
-    ],
-    [
-     2.433,
-     2.625,
-     "at"
-    ],
-    [
-     2.637,
-     3.125,
-     "Jesus?"
-    ],
-    [
-     4.075,
-     4.323,
-     "How"
-    ],
-    [
-     4.339,
-     4.656,
-     "much"
-    ],
-    [
-     4.677,
-     4.925,
-     "God"
-    ],
-    [
-     4.94,
-     5.258,
-     "loves"
-    ],
-    [
-     5.278,
-     5.457,
-     "us,"
-    ],
-    [
-     5.798,
-     6.054,
-     "how"
-    ],
-    [
-     6.07,
-     6.326,
-     "far"
-    ],
-    [
-     6.342,
-     6.669,
-     "away"
-    ],
-    [
-     6.69,
-     6.946,
-     "God"
-    ],
-    [
-     6.962,
-     7.147,
-     "is,"
-    ],
-    [
-     7.805,
-     7.964,
-     "or"
-    ],
-    [
-     7.974,
-     8.317,
-     "nothing"
-    ],
-    [
-     8.339,
-     8.498,
-     "at"
-    ],
-    [
-     8.508,
-     8.667,
-     "all?"
-    ]
-   ],
-   "dur": 8.887
-  },
-  "love-recap": {
-   "text": "What do we see when we look at Jesus? How much God loves us, how far away God is, or nothing at all?",
-   "key": "qwen:storyteller|0.9|What do we see when we look at Jesus? How much God loves us, how far away God is, or nothing at all?",
-   "words": [
-    [
-     0.764,
-     1.03,
-     "What"
-    ],
-    [
-     1.047,
-     1.24,
-     "do"
-    ],
-    [
-     1.252,
-     1.444,
-     "we"
-    ],
-    [
-     1.457,
-     1.649,
-     "see"
-    ],
-    [
-     1.661,
-     1.928,
-     "when"
-    ],
-    [
-     1.945,
-     2.137,
-     "we"
-    ],
-    [
-     2.149,
-     2.416,
-     "look"
-    ],
-    [
-     2.433,
-     2.625,
-     "at"
-    ],
-    [
-     2.637,
-     3.125,
-     "Jesus?"
-    ],
-    [
-     4.075,
-     4.323,
-     "How"
-    ],
-    [
-     4.339,
-     4.656,
-     "much"
-    ],
-    [
-     4.677,
-     4.925,
-     "God"
-    ],
-    [
-     4.94,
-     5.258,
-     "loves"
-    ],
-    [
-     5.278,
-     5.457,
-     "us,"
-    ],
-    [
-     5.798,
-     6.054,
-     "how"
-    ],
-    [
-     6.07,
-     6.326,
-     "far"
-    ],
-    [
-     6.342,
-     6.669,
-     "away"
-    ],
-    [
-     6.69,
-     6.946,
-     "God"
-    ],
-    [
-     6.962,
-     7.147,
-     "is,"
-    ],
-    [
-     7.805,
-     7.964,
-     "or"
-    ],
-    [
-     7.974,
-     8.317,
-     "nothing"
-    ],
-    [
-     8.339,
-     8.498,
-     "at"
-    ],
-    [
-     8.508,
-     8.667,
-     "all?"
-    ]
-   ],
-   "dur": 8.887
-  },
-  "lead-4": {
-   "text": "How much God loves us! Reason number three. The Catechism says",
-   "key": "qwen:storyteller|0.9|How much God loves us! Reason number three. The Catechism says",
-   "words": [
-    [
-     0.527,
-     0.78,
-     "How"
-    ],
-    [
-     0.796,
-     1.119,
-     "much"
-    ],
-    [
-     1.14,
-     1.393,
-     "God"
-    ],
-    [
-     1.409,
-     1.732,
-     "loves"
-    ],
-    [
-     1.753,
-     1.935,
-     "us!"
-    ],
-    [
-     2.485,
-     2.825,
-     "Reason"
-    ],
-    [
-     2.846,
-     3.186,
-     "number"
-    ],
-    [
-     3.208,
-     3.426,
-     "three."
-    ],
-    [
-     4.523,
-     4.686,
-     "The"
-    ],
-    [
-     4.696,
-     5.36,
-     "Catechism"
-    ],
-    [
-     5.402,
-     5.627,
-     "says"
-    ]
-   ],
-   "dur": 5.986
-  },
-  "quote-4": {
-   "text": "The Word became flesh to be our model of holiness.",
-   "key": "qwen:storyteller|0.81|The Word became flesh to be our model of holiness.",
-   "words": [
-    [
-     0.935,
-     1.126,
-     "The"
-    ],
-    [
-     1.139,
-     1.403,
-     "Word"
-    ],
-    [
-     1.42,
-     1.905,
-     "became"
-    ],
-    [
-     1.936,
-     2.274,
-     "flesh"
-    ],
-    [
-     2.295,
-     2.486,
-     "to"
-    ],
-    [
-     2.498,
-     2.689,
-     "be"
-    ],
-    [
-     2.701,
-     2.966,
-     "our"
-    ],
-    [
-     2.983,
-     3.394,
-     "model"
-    ],
-    [
-     3.42,
-     3.611,
-     "of"
-    ],
-    [
-     3.624,
-     4.255,
-     "holiness."
-    ]
-   ],
-   "dur": 4.467
-  },
-  "explain-4": {
-   "text": "A model is someone you copy. Jesus shows us how to live. He prayed to his Father. He was kind to everyone, even people nobody else liked. He forgave people who hurt him. And he told us, love one another as I have loved you.",
-   "key": "qwen:storyteller|0.9|A model is someone you copy. Jesus shows us how to live. He prayed to his Father. He was kind to everyone, even people nobody else liked. He forgave people who hurt him. And he told us, love one another as I have loved you.",
-   "words": [
-    [
-     0.905,
-     1.056,
-     "A"
-    ],
-    [
-     1.066,
-     1.391,
-     "model"
-    ],
-    [
-     1.412,
-     1.563,
-     "is"
-    ],
-    [
-     1.573,
-     1.956,
-     "someone"
-    ],
-    [
-     1.981,
-     2.132,
-     "you"
-    ],
-    [
-     2.141,
-     2.408,
-     "copy."
-    ],
-    [
-     3.475,
-     3.849,
-     "Jesus"
-    ],
-    [
-     3.873,
-     4.134,
-     "shows"
-    ],
-    [
-     4.151,
-     4.298,
-     "us"
-    ],
-    [
-     4.308,
-     4.512,
-     "how"
-    ],
-    [
-     4.525,
-     4.672,
-     "to"
-    ],
-    [
-     4.682,
-     4.943,
-     "live."
-    ],
-    [
-     6.048,
-     6.189,
-     "He"
-    ],
-    [
-     6.198,
-     6.503,
-     "prayed"
-    ],
-    [
-     6.522,
-     6.664,
-     "to"
-    ],
-    [
-     6.673,
-     6.869,
-     "his"
-    ],
-    [
-     6.882,
-     7.132,
-     "Father."
-    ],
-    [
-     7.728,
-     7.861,
-     "He"
-    ],
-    [
-     7.87,
-     8.055,
-     "was"
-    ],
-    [
-     8.066,
-     8.354,
-     "kind"
-    ],
-    [
-     8.372,
-     8.506,
-     "to"
-    ],
-    [
-     8.514,
-     8.905,
-     "everyone,"
-    ],
-    [
-     9.376,
-     9.619,
-     "even"
-    ],
-    [
-     9.634,
-     9.929,
-     "people"
-    ],
-    [
-     9.948,
-     10.349,
-     "nobody"
-    ],
-    [
-     10.374,
-     10.564,
-     "else"
-    ],
-    [
-     10.576,
-     10.872,
-     "liked."
-    ],
-    [
-     11.956,
-     12.121,
-     "He"
-    ],
-    [
-     12.132,
-     12.552,
-     "forgave"
-    ],
-    [
-     12.579,
-     12.935,
-     "people"
-    ],
-    [
-     12.958,
-     13.123,
-     "who"
-    ],
-    [
-     13.134,
-     13.363,
-     "hurt"
-    ],
-    [
-     13.378,
-     13.607,
-     "him."
-    ],
-    [
-     14.572,
-     14.763,
-     "And"
-    ],
-    [
-     14.775,
-     14.913,
-     "he"
-    ],
-    [
-     14.922,
-     15.219,
-     "told"
-    ],
-    [
-     15.238,
-     15.376,
-     "us,"
-    ],
-    [
-     15.718,
-     15.943,
-     "love"
-    ],
-    [
-     15.957,
-     16.182,
-     "one"
-    ],
-    [
-     16.196,
-     16.545,
-     "another"
-    ],
-    [
-     16.567,
-     16.73,
-     "as"
-    ],
-    [
-     16.74,
-     16.902,
-     "I"
-    ],
-    [
-     16.912,
-     17.137,
-     "have"
-    ],
-    [
-     17.151,
-     17.438,
-     "loved"
-    ],
-    [
-     17.456,
-     17.619,
-     "you."
-    ]
-   ],
-   "dur": 17.839
-  },
-  "model": {
-   "text": "What did Jesus tell us to do? Only love our friends, love one another, or love nobody?",
-   "key": "qwen:storyteller|0.9|What did Jesus tell us to do? Only love our friends, love one another, or love nobody?",
-   "words": [
-    [
-     0.703,
-     0.92,
-     "What"
-    ],
-    [
-     0.934,
-     1.151,
-     "did"
-    ],
-    [
-     1.164,
-     1.562,
-     "Jesus"
-    ],
-    [
-     1.587,
-     1.804,
-     "tell"
-    ],
-    [
-     1.818,
-     1.974,
-     "us"
-    ],
-    [
-     1.984,
-     2.141,
-     "to"
-    ],
-    [
-     2.151,
-     2.307,
-     "do?"
-    ],
-    [
-     2.882,
-     3.204,
-     "Only"
-    ],
-    [
-     3.225,
-     3.432,
-     "love"
-    ],
-    [
-     3.445,
-     3.652,
-     "our"
-    ],
-    [
-     3.665,
-     4.045,
-     "friends,"
-    ],
-    [
-     4.512,
-     4.756,
-     "love"
-    ],
-    [
-     4.771,
-     5.016,
-     "one"
-    ],
-    [
-     5.031,
-     5.411,
-     "another,"
-    ],
-    [
-     6.092,
-     6.22,
-     "or"
-    ],
-    [
-     6.228,
-     6.405,
-     "love"
-    ],
-    [
-     6.417,
-     6.791,
-     "nobody?"
-    ]
-   ],
-   "dur": 7.094
-  },
-  "model-recap": {
-   "text": "What did Jesus tell us to do? Only love our friends, love one another, or love nobody?",
-   "key": "qwen:storyteller|0.9|What did Jesus tell us to do? Only love our friends, love one another, or love nobody?",
-   "words": [
-    [
-     0.703,
-     0.92,
-     "What"
-    ],
-    [
-     0.934,
-     1.151,
-     "did"
-    ],
-    [
-     1.164,
-     1.562,
-     "Jesus"
-    ],
-    [
-     1.587,
-     1.804,
-     "tell"
-    ],
-    [
-     1.818,
-     1.974,
-     "us"
-    ],
-    [
-     1.984,
-     2.141,
-     "to"
-    ],
-    [
-     2.151,
-     2.307,
-     "do?"
-    ],
-    [
-     2.882,
-     3.204,
-     "Only"
-    ],
-    [
-     3.225,
-     3.432,
-     "love"
-    ],
-    [
-     3.445,
-     3.652,
-     "our"
-    ],
-    [
-     3.665,
-     4.045,
-     "friends,"
-    ],
-    [
-     4.512,
-     4.756,
-     "love"
-    ],
-    [
-     4.771,
-     5.016,
-     "one"
-    ],
-    [
-     5.031,
-     5.411,
-     "another,"
-    ],
-    [
-     6.092,
-     6.22,
-     "or"
-    ],
-    [
-     6.228,
-     6.405,
-     "love"
-    ],
-    [
-     6.417,
-     6.791,
-     "nobody?"
-    ]
-   ],
-   "dur": 7.094
-  },
-  "lead-5": {
-   "text": "Love one another! And reason number four is the biggest surprise of all. The Catechism says",
-   "key": "qwen:storyteller|0.9|Love one another! And reason number four is the biggest surprise of all. The Catechism says",
-   "words": [
-    [
-     0.649,
-     0.858,
-     "Love"
-    ],
-    [
-     0.872,
-     1.081,
-     "one"
-    ],
-    [
-     1.095,
-     1.421,
-     "another!"
-    ],
-    [
-     2.25,
-     2.464,
-     "And"
-    ],
-    [
-     2.478,
-     2.812,
-     "reason"
-    ],
-    [
-     2.833,
-     3.167,
-     "number"
-    ],
-    [
-     3.188,
-     3.402,
-     "four"
-    ],
-    [
-     3.416,
-     3.571,
-     "is"
-    ],
-    [
-     3.581,
-     3.735,
-     "the"
-    ],
-    [
-     3.745,
-     4.138,
-     "biggest"
-    ],
-    [
-     4.164,
-     4.616,
-     "surprise"
-    ],
-    [
-     4.645,
-     4.8,
-     "of"
-    ],
-    [
-     4.81,
-     4.965,
-     "all."
-    ],
-    [
-     6.147,
-     6.309,
-     "The"
-    ],
-    [
-     6.32,
-     6.983,
-     "Catechism"
-    ],
-    [
-     7.025,
-     7.251,
-     "says"
-    ]
-   ],
-   "dur": 7.634
-  },
-  "quote-5": {
-   "text": "The Word became flesh to make us partakers of the divine nature.",
-   "key": "qwen:storyteller|0.81|The Word became flesh to make us partakers of the divine nature.",
-   "words": [
-    [
-     0.468,
-     0.642,
-     "The"
-    ],
-    [
-     0.653,
-     0.893,
-     "Word"
-    ],
-    [
-     0.909,
+     0.864,
      1.35,
      "became"
     ],
     [
-     1.378,
-     1.685,
+     1.381,
+     1.719,
      "flesh"
     ],
     [
-     1.705,
-     1.879,
-     "to"
+     1.741,
+     2.005,
+     "for"
     ],
     [
-     1.89,
-     2.197,
-     "make"
-    ],
-    [
-     2.217,
-     2.39,
+     2.022,
+     2.214,
      "us"
     ],
     [
-     2.402,
-     3.043,
+     2.226,
+     2.417,
+     "in"
+    ],
+    [
+     2.429,
+     2.768,
+     "order"
+    ],
+    [
+     2.789,
+     2.98,
+     "to"
+    ],
+    [
+     2.993,
+     3.331,
+     "save"
+    ],
+    [
+     3.353,
+     3.544,
+     "us"
+    ],
+    [
+     3.556,
+     3.821,
+     "by"
+    ],
+    [
+     3.838,
+     4.691,
+     "reconciling"
+    ],
+    [
+     4.746,
+     4.937,
+     "us"
+    ],
+    [
+     4.949,
+     5.214,
+     "with"
+    ],
+    [
+     5.231,
+     5.496,
+     "God."
+    ]
+   ],
+   "dur": 5.988
+  },
+  "explain-2": {
+   "text": "The Word is a name for God the Son. Became flesh means he became man. Sin had pulled people far away from God, and we could not fix it by ourselves. So Jesus died on the cross and rose again. Reconciling means making friends again. Jesus made us friends with God again.",
+   "key": "qwen:own-f|1.0|The Word is a name for God the Son. Became flesh means he became man. Sin had pulled people far away from God, and we could not fix it by ourselves. So Jesus died on the cross and rose again. Reconciling means making friends again. Jesus made us friends with God again.",
+   "words": [
+    [
+     0.298,
+     0.477,
+     "The"
+    ],
+    [
+     0.489,
+     0.737,
+     "Word"
+    ],
+    [
+     0.753,
+     0.932,
+     "is"
+    ],
+    [
+     0.944,
+     1.123,
+     "a"
+    ],
+    [
+     1.135,
+     1.452,
+     "name"
+    ],
+    [
+     1.473,
+     1.721,
+     "for"
+    ],
+    [
+     1.737,
+     1.985,
+     "God"
+    ],
+    [
+     2.001,
+     2.181,
+     "the"
+    ],
+    [
+     2.192,
+     2.441,
+     "Son."
+    ],
+    [
+     2.9,
+     3.417,
+     "Became"
+    ],
+    [
+     3.45,
+     3.81,
+     "flesh"
+    ],
+    [
+     3.833,
+     4.193,
+     "means"
+    ],
+    [
+     4.216,
+     4.42,
+     "he"
+    ],
+    [
+     4.433,
+     4.95,
+     "became"
+    ],
+    [
+     4.983,
+     5.265,
+     "man."
+    ],
+    [
+     5.662,
+     5.919,
+     "Sin"
+    ],
+    [
+     5.936,
+     6.193,
+     "had"
+    ],
+    [
+     6.209,
+     6.538,
+     "pulled"
+    ],
+    [
+     6.559,
+     6.958,
+     "people"
+    ],
+    [
+     6.984,
+     7.241,
+     "far"
+    ],
+    [
+     7.257,
+     7.586,
+     "away"
+    ],
+    [
+     7.607,
+     7.935,
+     "from"
+    ],
+    [
+     7.956,
+     8.213,
+     "God,"
+    ],
+    [
+     8.568,
+     8.739,
+     "and"
+    ],
+    [
+     8.75,
+     8.873,
+     "we"
+    ],
+    [
+     8.881,
+     9.052,
+     "could"
+    ],
+    [
+     9.063,
+     9.233,
+     "not"
+    ],
+    [
+     9.244,
+     9.462,
+     "fix"
+    ],
+    [
+     9.476,
+     9.6,
+     "it"
+    ],
+    [
+     9.608,
+     9.778,
+     "by"
+    ],
+    [
+     9.789,
+     10.197,
+     "ourselves."
+    ],
+    [
+     10.956,
+     11.165,
+     "So"
+    ],
+    [
+     11.179,
+     11.563,
+     "Jesus"
+    ],
+    [
+     11.587,
+     11.855,
+     "died"
+    ],
+    [
+     11.872,
+     12.023,
+     "on"
+    ],
+    [
+     12.033,
+     12.184,
+     "the"
+    ],
+    [
+     12.194,
+     12.462,
+     "cross"
+    ],
+    [
+     12.479,
+     12.688,
+     "and"
+    ],
+    [
+     12.702,
+     12.969,
+     "rose"
+    ],
+    [
+     12.986,
+     13.254,
+     "again."
+    ],
+    [
+     13.755,
+     14.398,
+     "Reconciling"
+    ],
+    [
+     14.439,
+     14.694,
+     "means"
+    ],
+    [
+     14.71,
+     15.076,
+     "making"
+    ],
+    [
+     15.1,
+     15.466,
+     "friends"
+    ],
+    [
+     15.489,
+     15.744,
+     "again."
+    ],
+    [
+     16.339,
+     16.776,
+     "Jesus"
+    ],
+    [
+     16.804,
+     17.108,
+     "made"
+    ],
+    [
+     17.127,
+     17.3,
+     "us"
+    ],
+    [
+     17.311,
+     17.747,
+     "friends"
+    ],
+    [
+     17.775,
+     18.013,
+     "with"
+    ],
+    [
+     18.029,
+     18.267,
+     "God"
+    ],
+    [
+     18.282,
+     18.586,
+     "again."
+    ]
+   ],
+   "dur": 18.89
+  },
+  "lead-3": {
+   "text": "Reason number two. The Catechism says",
+   "key": "qwen:own-f|1.0|Reason number two. The Catechism says",
+   "words": [
+    [
+     0.541,
+     0.9,
+     "Reason"
+    ],
+    [
+     0.923,
+     1.282,
+     "number"
+    ],
+    [
+     1.305,
+     1.471,
+     "two."
+    ],
+    [
+     2.039,
+     2.224,
+     "The"
+    ],
+    [
+     2.236,
+     2.988,
+     "Catechism"
+    ],
+    [
+     3.036,
+     3.292,
+     "says"
+    ]
+   ],
+   "dur": 3.65
+  },
+  "quote-3": {
+   "text": "The Word became flesh so that thus we might know God's love.",
+   "key": "qwen:own-f|0.9|The Word became flesh so that thus we might know God's love.",
+   "words": [
+    [
+     0.405,
+     0.616,
+     "The"
+    ],
+    [
+     0.629,
+     0.922,
+     "Word"
+    ],
+    [
+     0.94,
+     1.476,
+     "became"
+    ],
+    [
+     1.51,
+     1.883,
+     "flesh"
+    ],
+    [
+     1.907,
+     2.199,
+     "so"
+    ],
+    [
+     2.218,
+     2.51,
+     "that"
+    ],
+    [
+     2.528,
+     2.82,
+     "thus"
+    ],
+    [
+     2.839,
+     3.05,
+     "we"
+    ],
+    [
+     3.063,
+     3.437,
+     "might"
+    ],
+    [
+     3.46,
+     3.752,
+     "know"
+    ],
+    [
+     3.771,
+     4.144,
+     "God's"
+    ],
+    [
+     4.168,
+     4.46,
+     "love."
+    ]
+   ],
+   "dur": 4.91
+  },
+  "explain-3": {
+   "text": "How do you know someone loves you? They come close to you. God came to live with us. Jesus hugged children and blessed them. When we look at Jesus, we see how much God loves us.",
+   "key": "qwen:own-f|1.0|How do you know someone loves you? They come close to you. God came to live with us. Jesus hugged children and blessed them. When we look at Jesus, we see how much God loves us.",
+   "words": [
+    [
+     0.448,
+     0.611,
+     "How"
+    ],
+    [
+     0.621,
+     0.738,
+     "do"
+    ],
+    [
+     0.746,
+     0.863,
+     "you"
+    ],
+    [
+     0.871,
+     1.033,
+     "know"
+    ],
+    [
+     1.044,
+     1.341,
+     "someone"
+    ],
+    [
+     1.36,
+     1.568,
+     "loves"
+    ],
+    [
+     1.581,
+     1.699,
+     "you?"
+    ],
+    [
+     2.281,
+     2.515,
+     "They"
+    ],
+    [
+     2.53,
+     2.763,
+     "come"
+    ],
+    [
+     2.778,
+     3.141,
+     "close"
+    ],
+    [
+     3.164,
+     3.332,
+     "to"
+    ],
+    [
+     3.343,
+     3.512,
+     "you."
+    ],
+    [
+     3.778,
+     3.988,
+     "God"
+    ],
+    [
+     4.002,
+     4.271,
+     "came"
+    ],
+    [
+     4.288,
+     4.44,
+     "to"
+    ],
+    [
+     4.45,
+     4.719,
+     "live"
+    ],
+    [
+     4.736,
+     4.947,
+     "with"
+    ],
+    [
+     4.96,
+     5.112,
+     "us."
+    ],
+    [
+     6.054,
+     6.469,
+     "Jesus"
+    ],
+    [
+     6.496,
+     6.786,
+     "hugged"
+    ],
+    [
+     6.804,
+     7.346,
+     "children"
+    ],
+    [
+     7.38,
+     7.607,
+     "and"
+    ],
+    [
+     7.621,
+     7.974,
+     "blessed"
+    ],
+    [
+     7.997,
+     8.223,
+     "them."
+    ],
+    [
+     9.021,
+     9.213,
+     "When"
+    ],
+    [
+     9.225,
+     9.364,
+     "we"
+    ],
+    [
+     9.372,
+     9.564,
+     "look"
+    ],
+    [
+     9.576,
+     9.714,
+     "at"
+    ],
+    [
+     9.723,
+     10.074,
+     "Jesus,"
+    ],
+    [
+     10.097,
+     10.235,
+     "we"
+    ],
+    [
+     10.244,
+     10.382,
+     "see"
+    ],
+    [
+     10.391,
+     10.583,
+     "how"
+    ],
+    [
+     10.595,
+     10.84,
+     "much"
+    ],
+    [
+     10.855,
+     11.047,
+     "God"
+    ],
+    [
+     11.059,
+     11.304,
+     "loves"
+    ],
+    [
+     11.319,
+     11.458,
+     "us."
+    ]
+   ],
+   "dur": 11.71
+  },
+  "love": {
+   "text": "What do we see when we look at Jesus? How much God loves us, how far away God is, or nothing at all?",
+   "key": "qwen:own-f|1.0|What do we see when we look at Jesus? How much God loves us, how far away God is, or nothing at all?",
+   "words": [
+    [
+     0.46,
+     0.675,
+     "What"
+    ],
+    [
+     0.688,
+     0.843,
+     "do"
+    ],
+    [
+     0.853,
+     1.008,
+     "we"
+    ],
+    [
+     1.018,
+     1.173,
+     "see"
+    ],
+    [
+     1.183,
+     1.398,
+     "when"
+    ],
+    [
+     1.412,
+     1.567,
+     "we"
+    ],
+    [
+     1.576,
+     1.791,
+     "look"
+    ],
+    [
+     1.805,
+     1.96,
+     "at"
+    ],
+    [
+     1.97,
+     2.363,
+     "Jesus?"
+    ],
+    [
+     3.169,
+     3.401,
+     "How"
+    ],
+    [
+     3.416,
+     3.712,
+     "much"
+    ],
+    [
+     3.73,
+     3.962,
+     "God"
+    ],
+    [
+     3.977,
+     4.273,
+     "loves"
+    ],
+    [
+     4.292,
+     4.459,
+     "us,"
+    ],
+    [
+     4.974,
+     5.326,
+     "how"
+    ],
+    [
+     5.349,
+     5.701,
+     "far"
+    ],
+    [
+     5.723,
+     6.173,
+     "away"
+    ],
+    [
+     6.202,
+     6.554,
+     "God"
+    ],
+    [
+     6.577,
+     6.831,
+     "is,"
+    ],
+    [
+     7.038,
+     7.163,
+     "or"
+    ],
+    [
+     7.171,
+     7.441,
+     "nothing"
+    ],
+    [
+     7.459,
+     7.584,
+     "at"
+    ],
+    [
+     7.592,
+     7.718,
+     "all?"
+    ]
+   ],
+   "dur": 8.28
+  },
+  "love-recap": {
+   "text": "What do we see when we look at Jesus? How much God loves us, how far away God is, or nothing at all?",
+   "key": "qwen:own-f|1.0|What do we see when we look at Jesus? How much God loves us, how far away God is, or nothing at all?",
+   "words": [
+    [
+     0.46,
+     0.675,
+     "What"
+    ],
+    [
+     0.688,
+     0.843,
+     "do"
+    ],
+    [
+     0.853,
+     1.008,
+     "we"
+    ],
+    [
+     1.018,
+     1.173,
+     "see"
+    ],
+    [
+     1.183,
+     1.398,
+     "when"
+    ],
+    [
+     1.412,
+     1.567,
+     "we"
+    ],
+    [
+     1.576,
+     1.791,
+     "look"
+    ],
+    [
+     1.805,
+     1.96,
+     "at"
+    ],
+    [
+     1.97,
+     2.363,
+     "Jesus?"
+    ],
+    [
+     3.169,
+     3.401,
+     "How"
+    ],
+    [
+     3.416,
+     3.712,
+     "much"
+    ],
+    [
+     3.73,
+     3.962,
+     "God"
+    ],
+    [
+     3.977,
+     4.273,
+     "loves"
+    ],
+    [
+     4.292,
+     4.459,
+     "us,"
+    ],
+    [
+     4.974,
+     5.326,
+     "how"
+    ],
+    [
+     5.349,
+     5.701,
+     "far"
+    ],
+    [
+     5.723,
+     6.173,
+     "away"
+    ],
+    [
+     6.202,
+     6.554,
+     "God"
+    ],
+    [
+     6.577,
+     6.831,
+     "is,"
+    ],
+    [
+     7.038,
+     7.163,
+     "or"
+    ],
+    [
+     7.171,
+     7.441,
+     "nothing"
+    ],
+    [
+     7.459,
+     7.584,
+     "at"
+    ],
+    [
+     7.592,
+     7.718,
+     "all?"
+    ]
+   ],
+   "dur": 8.28
+  },
+  "lead-4": {
+   "text": "How much God loves us! Reason number three. The Catechism says",
+   "key": "qwen:own-f|1.0|How much God loves us! Reason number three. The Catechism says",
+   "words": [
+    [
+     0.243,
+     0.463,
+     "How"
+    ],
+    [
+     0.477,
+     0.758,
+     "much"
+    ],
+    [
+     0.776,
+     0.995,
+     "God"
+    ],
+    [
+     1.009,
+     1.29,
+     "loves"
+    ],
+    [
+     1.308,
+     1.467,
+     "us!"
+    ],
+    [
+     2.261,
+     2.572,
+     "Reason"
+    ],
+    [
+     2.591,
+     2.902,
+     "number"
+    ],
+    [
+     2.922,
+     3.122,
+     "three."
+    ],
+    [
+     3.745,
+     3.924,
+     "The"
+    ],
+    [
+     3.935,
+     4.664,
+     "Catechism"
+    ],
+    [
+     4.711,
+     4.958,
+     "says"
+    ]
+   ],
+   "dur": 5.29
+  },
+  "quote-4": {
+   "text": "The Word became flesh to be our model of holiness.",
+   "key": "qwen:own-f|0.9|The Word became flesh to be our model of holiness.",
+   "words": [
+    [
+     0.433,
+     0.636,
+     "The"
+    ],
+    [
+     0.649,
+     0.93,
+     "Word"
+    ],
+    [
+     0.948,
+     1.463,
+     "became"
+    ],
+    [
+     1.496,
+     1.855,
+     "flesh"
+    ],
+    [
+     1.878,
+     2.081,
+     "to"
+    ],
+    [
+     2.094,
+     2.297,
+     "be"
+    ],
+    [
+     2.31,
+     2.591,
+     "our"
+    ],
+    [
+     2.609,
+     3.046,
+     "model"
+    ],
+    [
+     3.074,
+     3.277,
+     "of"
+    ],
+    [
+     3.29,
+     3.962,
+     "holiness."
+    ]
+   ],
+   "dur": 4.199
+  },
+  "explain-4": {
+   "text": "A model is someone you copy. Jesus shows us how to live. He prayed to his Father. He was kind to everyone, even people nobody else liked. He forgave people who hurt him. And he told us, love one another as I have loved you.",
+   "key": "qwen:own-f|1.0|A model is someone you copy. Jesus shows us how to live. He prayed to his Father. He was kind to everyone, even people nobody else liked. He forgave people who hurt him. And he told us, love one another as I have loved you.",
+   "words": [
+    [
+     0.367,
+     0.567,
+     "A"
+    ],
+    [
+     0.58,
+     1.01,
+     "model"
+    ],
+    [
+     1.037,
+     1.237,
+     "is"
+    ],
+    [
+     1.25,
+     1.757,
+     "someone"
+    ],
+    [
+     1.79,
+     1.989,
+     "you"
+    ],
+    [
+     2.002,
+     2.356,
+     "copy."
+    ],
+    [
+     2.568,
+     2.95,
+     "Jesus"
+    ],
+    [
+     2.975,
+     3.241,
+     "shows"
+    ],
+    [
+     3.258,
+     3.408,
+     "us"
+    ],
+    [
+     3.418,
+     3.626,
+     "how"
+    ],
+    [
+     3.64,
+     3.79,
+     "to"
+    ],
+    [
+     3.8,
+     4.066,
+     "live."
+    ],
+    [
+     4.781,
+     4.926,
+     "He"
+    ],
+    [
+     4.936,
+     5.249,
+     "prayed"
+    ],
+    [
+     5.269,
+     5.415,
+     "to"
+    ],
+    [
+     5.424,
+     5.625,
+     "his"
+    ],
+    [
+     5.638,
+     5.896,
+     "Father."
+    ],
+    [
+     6.297,
+     6.453,
+     "He"
+    ],
+    [
+     6.462,
+     6.677,
+     "was"
+    ],
+    [
+     6.691,
+     7.025,
+     "kind"
+    ],
+    [
+     7.047,
+     7.202,
+     "to"
+    ],
+    [
+     7.212,
+     7.665,
+     "everyone,"
+    ],
+    [
+     8.065,
+     8.355,
+     "even"
+    ],
+    [
+     8.374,
+     8.727,
+     "people"
+    ],
+    [
+     8.75,
+     9.23,
+     "nobody"
+    ],
+    [
+     9.261,
+     9.488,
+     "else"
+    ],
+    [
+     9.503,
+     9.856,
+     "liked."
+    ],
+    [
+     10.5,
+     10.66,
+     "He"
+    ],
+    [
+     10.67,
+     11.074,
+     "forgave"
+    ],
+    [
+     11.1,
+     11.443,
+     "people"
+    ],
+    [
+     11.465,
+     11.624,
+     "who"
+    ],
+    [
+     11.634,
+     11.855,
+     "hurt"
+    ],
+    [
+     11.869,
+     12.09,
+     "him."
+    ],
+    [
+     12.769,
+     12.955,
+     "And"
+    ],
+    [
+     12.967,
+     13.101,
+     "he"
+    ],
+    [
+     13.109,
+     13.398,
+     "told"
+    ],
+    [
+     13.417,
+     13.551,
+     "us,"
+    ],
+    [
+     13.991,
+     14.263,
+     "love"
+    ],
+    [
+     14.28,
+     14.552,
+     "one"
+    ],
+    [
+     14.569,
+     14.992,
+     "another"
+    ],
+    [
+     15.019,
+     15.215,
+     "as"
+    ],
+    [
+     15.227,
+     15.424,
+     "I"
+    ],
+    [
+     15.436,
+     15.708,
+     "have"
+    ],
+    [
+     15.725,
+     16.072,
+     "loved"
+    ],
+    [
+     16.094,
+     16.291,
+     "you."
+    ]
+   ],
+   "dur": 16.69
+  },
+  "model": {
+   "text": "What did Jesus tell us to do? Only love our friends, love one another, or love nobody?",
+   "key": "qwen:own-f|1.0|What did Jesus tell us to do? Only love our friends, love one another, or love nobody?",
+   "words": [
+    [
+     0.423,
+     0.651,
+     "What"
+    ],
+    [
+     0.665,
+     0.893,
+     "did"
+    ],
+    [
+     0.907,
+     1.324,
+     "Jesus"
+    ],
+    [
+     1.35,
+     1.578,
+     "tell"
+    ],
+    [
+     1.592,
+     1.757,
+     "us"
+    ],
+    [
+     1.767,
+     1.931,
+     "to"
+    ],
+    [
+     1.942,
+     2.106,
+     "do?"
+    ],
+    [
+     2.675,
+     2.859,
+     "Only"
+    ],
+    [
+     2.871,
+     2.989,
+     "love"
+    ],
+    [
+     2.997,
+     3.116,
+     "our"
+    ],
+    [
+     3.123,
+     3.341,
+     "friends,"
+    ],
+    [
+     3.486,
+     3.575,
+     "love"
+    ],
+    [
+     3.581,
+     3.669,
+     "one"
+    ],
+    [
+     3.675,
+     3.812,
+     "another,"
+    ],
+    [
+     3.999,
+     4.288,
+     "or"
+    ],
+    [
+     4.307,
+     4.707,
+     "love"
+    ],
+    [
+     4.732,
+     5.577,
+     "nobody?"
+    ]
+   ],
+   "dur": 6.31
+  },
+  "model-recap": {
+   "text": "What did Jesus tell us to do? Only love our friends, love one another, or love nobody?",
+   "key": "qwen:own-f|1.0|What did Jesus tell us to do? Only love our friends, love one another, or love nobody?",
+   "words": [
+    [
+     0.423,
+     0.651,
+     "What"
+    ],
+    [
+     0.665,
+     0.893,
+     "did"
+    ],
+    [
+     0.907,
+     1.324,
+     "Jesus"
+    ],
+    [
+     1.35,
+     1.578,
+     "tell"
+    ],
+    [
+     1.592,
+     1.757,
+     "us"
+    ],
+    [
+     1.767,
+     1.931,
+     "to"
+    ],
+    [
+     1.942,
+     2.106,
+     "do?"
+    ],
+    [
+     2.675,
+     2.859,
+     "Only"
+    ],
+    [
+     2.871,
+     2.989,
+     "love"
+    ],
+    [
+     2.997,
+     3.116,
+     "our"
+    ],
+    [
+     3.123,
+     3.341,
+     "friends,"
+    ],
+    [
+     3.486,
+     3.575,
+     "love"
+    ],
+    [
+     3.581,
+     3.669,
+     "one"
+    ],
+    [
+     3.675,
+     3.812,
+     "another,"
+    ],
+    [
+     3.999,
+     4.288,
+     "or"
+    ],
+    [
+     4.307,
+     4.707,
+     "love"
+    ],
+    [
+     4.732,
+     5.577,
+     "nobody?"
+    ]
+   ],
+   "dur": 6.31
+  },
+  "lead-5": {
+   "text": "Love one another! And reason number four is the biggest surprise of all. The Catechism says",
+   "key": "qwen:own-f|1.0|Love one another! And reason number four is the biggest surprise of all. The Catechism says",
+   "words": [
+    [
+     0.325,
+     0.572,
+     "Love"
+    ],
+    [
+     0.588,
+     0.834,
+     "one"
+    ],
+    [
+     0.85,
+     1.233,
+     "another!"
+    ],
+    [
+     1.938,
+     2.159,
+     "And"
+    ],
+    [
+     2.173,
+     2.516,
+     "reason"
+    ],
+    [
+     2.538,
+     2.882,
+     "number"
+    ],
+    [
+     2.904,
+     3.124,
+     "four"
+    ],
+    [
+     3.138,
+     3.298,
+     "is"
+    ],
+    [
+     3.308,
+     3.467,
+     "the"
+    ],
+    [
+     3.478,
+     3.882,
+     "biggest"
+    ],
+    [
+     3.908,
+     4.374,
+     "surprise"
+    ],
+    [
+     4.404,
+     4.563,
+     "of"
+    ],
+    [
+     4.573,
+     4.733,
+     "all."
+    ],
+    [
+     5.465,
+     5.626,
+     "The"
+    ],
+    [
+     5.637,
+     6.295,
+     "Catechism"
+    ],
+    [
+     6.337,
+     6.56,
+     "says"
+    ]
+   ],
+   "dur": 6.89
+  },
+  "quote-5": {
+   "text": "The Word became flesh to make us partakers of the divine nature.",
+   "key": "qwen:own-f|0.9|The Word became flesh to make us partakers of the divine nature.",
+   "words": [
+    [
+     0.357,
+     0.538,
+     "The"
+    ],
+    [
+     0.549,
+     0.799,
+     "Word"
+    ],
+    [
+     0.815,
+     1.274,
+     "became"
+    ],
+    [
+     1.303,
+     1.623,
+     "flesh"
+    ],
+    [
+     1.643,
+     1.824,
+     "to"
+    ],
+    [
+     1.835,
+     2.155,
+     "make"
+    ],
+    [
+     2.175,
+     2.356,
+     "us"
+    ],
+    [
+     2.367,
+     3.034,
      "partakers"
     ],
     [
-     3.084,
+     3.077,
      3.258,
      "of"
     ],
     [
      3.269,
-     3.443,
+     3.45,
      "the"
     ],
     [
-     3.454,
-     3.895,
+     3.461,
+     3.92,
      "divine"
     ],
     [
-     3.923,
-     4.364,
+     3.949,
+     4.408,
      "nature."
     ]
    ],
-   "dur": 4.488
-  },
-  "teach": {
-   "text": "Now you're the teacher! Your class asks, why did God become man? Which sentence goes on the board? God became man because he was bored. God never became man. Or, God became man to save us and make us his children?",
-   "key": "qwen:storyteller|0.9|Now you're the teacher! Your class asks, why did God become man? Which sentence goes on the board? God became man because he was bored. God never became man. Or, God became man to save us and make us his children?",
-   "words": [
-    [
-     0.614,
-     0.857,
-     "Now"
-    ],
-    [
-     0.873,
-     1.116,
-     "you're"
-    ],
-    [
-     1.132,
-     1.307,
-     "the"
-    ],
-    [
-     1.319,
-     1.697,
-     "teacher!"
-    ],
-    [
-     2.347,
-     2.676,
-     "Your"
-    ],
-    [
-     2.697,
-     3.116,
-     "class"
-    ],
-    [
-     3.143,
-     3.563,
-     "asks,"
-    ],
-    [
-     4.041,
-     4.297,
-     "why"
-    ],
-    [
-     4.313,
-     4.569,
-     "did"
-    ],
-    [
-     4.586,
-     4.842,
-     "God"
-    ],
-    [
-     4.858,
-     5.257,
-     "become"
-    ],
-    [
-     5.282,
-     5.539,
-     "man?"
-    ],
-    [
-     6.677,
-     6.927,
-     "Which"
-    ],
-    [
-     6.943,
-     7.357,
-     "sentence"
-    ],
-    [
-     7.383,
-     7.634,
-     "goes"
-    ],
-    [
-     7.65,
-     7.791,
-     "on"
-    ],
-    [
-     7.8,
-     7.942,
-     "the"
-    ],
-    [
-     7.951,
-     8.201,
-     "board?"
-    ],
-    [
-     9.386,
-     9.606,
-     "God"
-    ],
-    [
-     9.62,
-     10.024,
-     "became"
-    ],
-    [
-     10.05,
-     10.27,
-     "man"
-    ],
-    [
-     10.284,
-     10.627,
-     "because"
-    ],
-    [
-     10.649,
-     10.808,
-     "he"
-    ],
-    [
-     10.818,
-     11.038,
-     "was"
-    ],
-    [
-     11.052,
-     11.334,
-     "bored."
-    ],
-    [
-     11.964,
-     12.191,
-     "God"
-    ],
-    [
-     12.206,
-     12.496,
-     "never"
-    ],
-    [
-     12.515,
-     12.932,
-     "became"
-    ],
-    [
-     12.958,
-     13.186,
-     "man."
-    ],
-    [
-     14.338,
-     14.632,
-     "Or,"
-    ],
-    [
-     15.134,
-     15.348,
-     "God"
-    ],
-    [
-     15.362,
-     15.754,
-     "became"
-    ],
-    [
-     15.779,
-     15.993,
-     "man"
-    ],
-    [
-     16.007,
-     16.162,
-     "to"
-    ],
-    [
-     16.171,
-     16.445,
-     "save"
-    ],
-    [
-     16.462,
-     16.617,
-     "us"
-    ],
-    [
-     16.627,
-     16.841,
-     "and"
-    ],
-    [
-     16.855,
-     17.128,
-     "make"
-    ],
-    [
-     17.146,
-     17.3,
-     "us"
-    ],
-    [
-     17.31,
-     17.524,
-     "his"
-    ],
-    [
-     17.538,
-     18.049,
-     "children?"
-    ]
-   ],
-   "dur": 18.178
-  },
-  "teach-recap": {
-   "text": "True or false? When God the Son became man, he stopped being God.",
-   "key": "qwen:storyteller|0.9|True or false? When God the Son became man, he stopped being God.",
-   "words": [
-    [
-     0.302,
-     0.561,
-     "True"
-    ],
-    [
-     0.578,
-     0.765,
-     "or"
-    ],
-    [
-     0.777,
-     1.107,
-     "false?"
-    ],
-    [
-     2.389,
-     2.647,
-     "When"
-    ],
-    [
-     2.663,
-     2.921,
-     "God"
-    ],
-    [
-     2.937,
-     3.123,
-     "the"
-    ],
-    [
-     3.135,
-     3.392,
-     "Son"
-    ],
-    [
-     3.409,
-     3.881,
-     "became"
-    ],
-    [
-     3.911,
-     4.169,
-     "man,"
-    ],
-    [
-     4.607,
-     4.773,
-     "he"
-    ],
-    [
-     4.783,
-     5.141,
-     "stopped"
-    ],
-    [
-     5.164,
-     5.457,
-     "being"
-    ],
-    [
-     5.476,
-     5.706,
-     "God."
-    ]
-   ],
-   "dur": 6.042
-  },
-  "taught": {
-   "text": "Your class learned it! God became man to save us and make us his children. You're a great teacher.",
-   "key": "qwen:storyteller|0.9|Your class learned it! God became man to save us and make us his children. You're a great teacher.",
-   "words": [
-    [
-     0.682,
-     0.878,
-     "Your"
-    ],
-    [
-     0.891,
-     1.141,
-     "class"
-    ],
-    [
-     1.157,
-     1.407,
-     "learned"
-    ],
-    [
-     1.423,
-     1.565,
-     "it!"
-    ],
-    [
-     2.816,
-     3.025,
-     "God"
-    ],
-    [
-     3.039,
-     3.422,
-     "became"
-    ],
-    [
-     3.447,
-     3.656,
-     "man"
-    ],
-    [
-     3.669,
-     3.82,
-     "to"
-    ],
-    [
-     3.83,
-     4.097,
-     "save"
-    ],
-    [
-     4.114,
-     4.265,
-     "us"
-    ],
-    [
-     4.275,
-     4.484,
-     "and"
-    ],
-    [
-     4.497,
-     4.765,
-     "make"
-    ],
-    [
-     4.782,
-     4.933,
-     "us"
-    ],
-    [
-     4.942,
-     5.151,
-     "his"
-    ],
-    [
-     5.165,
-     5.664,
-     "children."
-    ],
-    [
-     6.593,
-     6.789,
-     "You're"
-    ],
-    [
-     6.802,
-     6.944,
-     "a"
-    ],
-    [
-     6.953,
-     7.258,
-     "great"
-    ],
-    [
-     7.277,
-     7.582,
-     "teacher."
-    ]
-   ],
-   "dur": 7.692
-  },
-  "remember": {
-   "text": "Let's remember! Four quick questions.",
-   "key": "qwen:storyteller|0.9|Let's remember! Four quick questions.",
-   "words": [
-    [
-     0.74,
-     1.056,
-     "Let's"
-    ],
-    [
-     1.076,
-     1.598,
-     "remember!"
-    ],
-    [
-     2.418,
-     2.592,
-     "Four"
-    ],
-    [
-     2.603,
-     2.825,
-     "quick"
-    ],
-    [
-     2.839,
-     3.303,
-     "questions."
-    ]
-   ],
-   "dur": 3.937
-  },
-  "goodbye": {
-   "text": "Great remembering! Jesus is God with us. Thank you, Jesus, for coming to us! See you next time.",
-   "key": "qwen:storyteller|0.9|Great remembering! Jesus is God with us. Thank you, Jesus, for coming to us! See you next time.",
-   "words": [
-    [
-     0.478,
-     0.741,
-     "Great"
-    ],
-    [
-     0.758,
-     1.256,
-     "remembering!"
-    ],
-    [
-     2.296,
-     2.86,
-     "Jesus"
-    ],
-    [
-     2.896,
-     3.119,
-     "is"
-    ],
-    [
-     3.133,
-     3.441,
-     "God"
-    ],
-    [
-     3.46,
-     3.768,
-     "with"
-    ],
-    [
-     3.788,
-     4.01,
-     "us."
-    ],
-    [
-     4.756,
-     5.022,
-     "Thank"
-    ],
-    [
-     5.039,
-     5.19,
-     "you,"
-    ],
-    [
-     5.2,
-     5.582,
-     "Jesus,"
-    ],
-    [
-     5.606,
-     5.815,
-     "for"
-    ],
-    [
-     5.828,
-     6.153,
-     "coming"
-    ],
-    [
-     6.174,
-     6.324,
-     "to"
-    ],
-    [
-     6.334,
-     6.485,
-     "us!"
-    ],
-    [
-     7.471,
-     7.605,
-     "See"
-    ],
-    [
-     7.614,
-     7.749,
-     "you"
-    ],
-    [
-     7.757,
-     8.047,
-     "next"
-    ],
-    [
-     8.066,
-     8.304,
-     "time."
-    ]
-   ],
-   "dur": 8.488
+   "dur": 4.977
   },
   "explain-5": {
    "text": "Partakers means people who share. God the Son shared our life, so that we could share his life! He became a child of the Virgin Mary, so that we could become children of God. That starts at our baptism, and it grows every time we pray and receive Holy Communion. God wants us to live with him forever.",
-   "key": "qwen:storyteller|0.9|Partakers means people who share. God the Son shared our life, so that we could share his life! He became a child of the Virgin Mary, so that we could become children of God. That starts at our baptism, and it grows every time we pray and receive Holy Communion. God wants us to live with him forever.",
+   "key": "qwen:own-f|1.0|Partakers means people who share. God the Son shared our life, so that we could share his life! He became a child of the Virgin Mary, so that we could become children of God. That starts at our baptism, and it grows every time we pray and receive Holy Communion. God wants us to live with him forever.",
    "words": [
     [
-     0.977,
-     1.587,
+     0.348,
+     1.018,
      "Partakers"
     ],
     [
-     1.625,
-     1.918,
+     1.061,
+     1.381,
      "means"
     ],
     [
-     1.936,
-     2.292,
+     1.402,
+     1.793,
      "people"
     ],
     [
-     2.314,
-     2.48,
+     1.818,
+     1.999,
      "who"
     ],
     [
-     2.49,
-     2.719,
+     2.01,
+     2.262,
      "share."
     ],
     [
-     4.011,
-     4.226,
+     2.875,
+     3.121,
      "God"
     ],
     [
-     4.24,
-     4.396,
+     3.137,
+     3.315,
      "the"
     ],
     [
-     4.406,
-     4.622,
+     3.326,
+     3.572,
      "Son"
     ],
     [
-     4.635,
-     4.911,
+     3.588,
+     3.902,
      "shared"
     ],
     [
-     4.929,
-     5.144,
+     3.922,
+     4.169,
      "our"
     ],
     [
-     5.158,
-     5.434,
+     4.184,
+     4.499,
      "life,"
     ],
     [
-     5.451,
-     5.667,
+     4.996,
+     5.173,
      "so"
     ],
     [
-     5.681,
-     5.897,
+     5.185,
+     5.362,
      "that"
     ],
     [
-     5.91,
-     6.066,
+     5.373,
+     5.501,
      "we"
     ],
     [
-     6.076,
-     6.292,
+     5.509,
+     5.687,
      "could"
     ],
     [
-     6.306,
-     6.521,
+     5.698,
+     5.875,
      "share"
     ],
     [
-     6.535,
-     6.751,
+     5.887,
+     6.064,
      "his"
     ],
     [
-     6.765,
-     7.04,
+     6.075,
+     6.302,
      "life!"
     ],
     [
-     8.486,
-     8.624,
+     6.626,
+     6.754,
      "He"
     ],
     [
-     8.633,
-     8.983,
+     6.762,
+     7.088,
      "became"
     ],
     [
-     9.006,
-     9.144,
+     7.109,
+     7.237,
      "a"
     ],
     [
-     9.153,
-     9.503,
+     7.246,
+     7.571,
      "child"
     ],
     [
-     9.526,
-     9.664,
+     7.592,
+     7.721,
      "of"
     ],
     [
-     9.673,
-     9.811,
+     7.729,
+     7.857,
      "the"
     ],
     [
-     9.819,
-     10.17,
+     7.865,
+     8.191,
      "Virgin"
     ],
     [
-     10.192,
-     10.437,
+     8.212,
+     8.439,
      "Mary,"
     ],
     [
-     10.813,
-     11.021,
+     8.852,
+     9.079,
      "so"
     ],
     [
-     11.034,
-     11.242,
+     9.094,
+     9.32,
      "that"
     ],
     [
-     11.255,
-     11.406,
+     9.335,
+     9.499,
      "we"
     ],
     [
-     11.415,
-     11.623,
+     9.509,
+     9.736,
      "could"
     ],
     [
-     11.637,
-     11.96,
+     9.751,
+     10.103,
      "become"
     ],
     [
-     11.981,
-     12.478,
+     10.126,
+     10.668,
      "children"
     ],
     [
-     12.51,
-     12.66,
+     10.702,
+     10.866,
      "of"
     ],
     [
-     12.67,
-     12.878,
+     10.877,
+     11.104,
      "God."
     ],
     [
-     14.236,
-     14.445,
+     11.835,
+     12.042,
      "That"
     ],
     [
-     14.459,
-     14.842,
+     12.055,
+     12.434,
      "starts"
     ],
     [
-     14.866,
-     15.017,
+     12.458,
+     12.607,
      "at"
     ],
     [
-     15.027,
-     15.236,
+     12.616,
+     12.823,
      "our"
     ],
     [
-     15.249,
-     15.749,
+     12.836,
+     13.33,
      "baptism,"
     ],
     [
-     16.101,
-     16.29,
+     13.671,
+     13.859,
      "and"
     ],
     [
-     16.302,
-     16.438,
+     13.871,
+     14.006,
      "it"
     ],
     [
-     16.446,
-     16.739,
+     14.015,
+     14.307,
      "grows"
     ],
     [
-     16.758,
-     16.998,
+     14.326,
+     14.565,
      "every"
     ],
     [
-     17.014,
-     17.254,
+     14.581,
+     14.82,
      "time"
     ],
     [
-     17.27,
-     17.406,
+     14.836,
+     14.971,
      "we"
     ],
     [
-     17.414,
-     17.655,
+     14.98,
+     15.22,
      "pray"
     ],
     [
-     17.67,
-     17.858,
+     15.235,
+     15.422,
      "and"
     ],
     [
-     17.87,
-     18.163,
+     15.434,
+     15.726,
      "receive"
     ],
     [
-     18.182,
-     18.475,
+     15.745,
+     16.037,
      "Holy"
     ],
     [
-     18.493,
-     18.995,
+     16.055,
+     16.556,
      "Communion."
     ],
     [
-     20.32,
-     20.53,
+     17.357,
+     17.553,
      "God"
     ],
     [
-     20.543,
-     20.868,
+     17.566,
+     17.871,
      "wants"
     ],
     [
-     20.889,
-     21.04,
+     17.891,
+     18.033,
      "us"
     ],
     [
-     21.05,
-     21.201,
+     18.042,
+     18.184,
      "to"
     ],
     [
-     21.21,
-     21.478,
+     18.193,
+     18.444,
      "live"
     ],
     [
-     21.495,
-     21.704,
+     18.46,
+     18.656,
      "with"
     ],
     [
-     21.717,
-     21.926,
+     18.669,
+     18.865,
      "him"
     ],
     [
-     21.94,
-     22.323,
+     18.878,
+     19.238,
      "forever."
     ]
    ],
-   "dur": 22.708
+   "dur": 19.39
+  },
+  "teach": {
+   "text": "Now you're the teacher! Your class asks, why did God become man? Which sentence goes on the board? God became man because he was bored. God never became man. Or, God became man to save us and make us his children?",
+   "key": "qwen:own-f|1.0|Now you're the teacher! Your class asks, why did God become man? Which sentence goes on the board? God became man because he was bored. God never became man. Or, God became man to save us and make us his children?",
+   "words": [
+    [
+     0.388,
+     0.681,
+     "Now"
+    ],
+    [
+     0.699,
+     0.992,
+     "you're"
+    ],
+    [
+     1.011,
+     1.222,
+     "the"
+    ],
+    [
+     1.236,
+     1.691,
+     "teacher!"
+    ],
+    [
+     2.382,
+     2.628,
+     "Your"
+    ],
+    [
+     2.643,
+     2.957,
+     "class"
+    ],
+    [
+     2.977,
+     3.29,
+     "asks,"
+    ],
+    [
+     3.776,
+     4.061,
+     "why"
+    ],
+    [
+     4.079,
+     4.364,
+     "did"
+    ],
+    [
+     4.383,
+     4.668,
+     "God"
+    ],
+    [
+     4.686,
+     5.13,
+     "become"
+    ],
+    [
+     5.158,
+     5.443,
+     "man?"
+    ],
+    [
+     5.956,
+     6.229,
+     "Which"
+    ],
+    [
+     6.246,
+     6.697,
+     "sentence"
+    ],
+    [
+     6.726,
+     6.999,
+     "goes"
+    ],
+    [
+     7.016,
+     7.17,
+     "on"
+    ],
+    [
+     7.18,
+     7.334,
+     "the"
+    ],
+    [
+     7.344,
+     7.617,
+     "board?"
+    ],
+    [
+     8.267,
+     8.494,
+     "God"
+    ],
+    [
+     8.509,
+     8.925,
+     "became"
+    ],
+    [
+     8.952,
+     9.179,
+     "man"
+    ],
+    [
+     9.193,
+     9.547,
+     "because"
+    ],
+    [
+     9.569,
+     9.733,
+     "he"
+    ],
+    [
+     9.744,
+     9.971,
+     "was"
+    ],
+    [
+     9.985,
+     10.275,
+     "bored."
+    ],
+    [
+     11.086,
+     11.401,
+     "God"
+    ],
+    [
+     11.422,
+     11.825,
+     "never"
+    ],
+    [
+     11.851,
+     12.43,
+     "became"
+    ],
+    [
+     12.466,
+     12.782,
+     "man."
+    ],
+    [
+     13.22,
+     13.552,
+     "Or,"
+    ],
+    [
+     13.912,
+     14.115,
+     "God"
+    ],
+    [
+     14.128,
+     14.501,
+     "became"
+    ],
+    [
+     14.525,
+     14.728,
+     "man"
+    ],
+    [
+     14.741,
+     14.888,
+     "to"
+    ],
+    [
+     14.898,
+     15.158,
+     "save"
+    ],
+    [
+     15.174,
+     15.321,
+     "us"
+    ],
+    [
+     15.331,
+     15.534,
+     "and"
+    ],
+    [
+     15.547,
+     15.807,
+     "make"
+    ],
+    [
+     15.823,
+     15.97,
+     "us"
+    ],
+    [
+     15.98,
+     16.183,
+     "his"
+    ],
+    [
+     16.196,
+     16.682,
+     "children?"
+    ]
+   ],
+   "dur": 17.25
+  },
+  "teach-recap": {
+   "text": "True or false? When God the Son became man, he stopped being God.",
+   "key": "qwen:own-f|1.0|True or false? When God the Son became man, he stopped being God.",
+   "words": [
+    [
+     0.281,
+     0.518,
+     "True"
+    ],
+    [
+     0.534,
+     0.705,
+     "or"
+    ],
+    [
+     0.716,
+     1.02,
+     "false?"
+    ],
+    [
+     1.783,
+     2.04,
+     "When"
+    ],
+    [
+     2.056,
+     2.312,
+     "God"
+    ],
+    [
+     2.329,
+     2.514,
+     "the"
+    ],
+    [
+     2.526,
+     2.782,
+     "Son"
+    ],
+    [
+     2.799,
+     3.269,
+     "became"
+    ],
+    [
+     3.299,
+     3.555,
+     "man,"
+    ],
+    [
+     3.91,
+     4.069,
+     "he"
+    ],
+    [
+     4.079,
+     4.42,
+     "stopped"
+    ],
+    [
+     4.442,
+     4.722,
+     "being"
+    ],
+    [
+     4.739,
+     4.959,
+     "God."
+    ]
+   ],
+   "dur": 5.4
+  },
+  "taught": {
+   "text": "Your class learned it! God became man to save us and make us his children. You're a great teacher.",
+   "key": "qwen:own-f|1.0|Your class learned it! God became man to save us and make us his children. You're a great teacher.",
+   "words": [
+    [
+     0.245,
+     0.451,
+     "Your"
+    ],
+    [
+     0.464,
+     0.727,
+     "class"
+    ],
+    [
+     0.744,
+     1.007,
+     "learned"
+    ],
+    [
+     1.024,
+     1.173,
+     "it!"
+    ],
+    [
+     1.7,
+     1.909,
+     "God"
+    ],
+    [
+     1.923,
+     2.306,
+     "became"
+    ],
+    [
+     2.331,
+     2.54,
+     "man"
+    ],
+    [
+     2.553,
+     2.704,
+     "to"
+    ],
+    [
+     2.714,
+     2.981,
+     "save"
+    ],
+    [
+     2.998,
+     3.15,
+     "us"
+    ],
+    [
+     3.159,
+     3.368,
+     "and"
+    ],
+    [
+     3.382,
+     3.649,
+     "make"
+    ],
+    [
+     3.666,
+     3.817,
+     "us"
+    ],
+    [
+     3.827,
+     4.036,
+     "his"
+    ],
+    [
+     4.049,
+     4.549,
+     "children."
+    ],
+    [
+     5.042,
+     5.206,
+     "You're"
+    ],
+    [
+     5.216,
+     5.335,
+     "a"
+    ],
+    [
+     5.342,
+     5.597,
+     "great"
+    ],
+    [
+     5.613,
+     5.868,
+     "teacher."
+    ]
+   ],
+   "dur": 6.49
+  },
+  "remember": {
+   "text": "Let's remember! Four quick questions.",
+   "key": "qwen:own-f|1.0|Let's remember! Four quick questions.",
+   "words": [
+    [
+     0.365,
+     0.635,
+     "Let's"
+    ],
+    [
+     0.652,
+     1.097,
+     "remember!"
+    ],
+    [
+     1.381,
+     1.588,
+     "Four"
+    ],
+    [
+     1.602,
+     1.867,
+     "quick"
+    ],
+    [
+     1.884,
+     2.439,
+     "questions."
+    ]
+   ],
+   "dur": 2.92
+  },
+  "goodbye": {
+   "text": "Great remembering! Jesus is God with us. Thank you, Jesus, for coming to us! See you next time.",
+   "key": "qwen:own-f|1.0|Great remembering! Jesus is God with us. Thank you, Jesus, for coming to us! See you next time.",
+   "words": [
+    [
+     0.398,
+     0.722,
+     "Great"
+    ],
+    [
+     0.743,
+     1.356,
+     "remembering!"
+    ],
+    [
+     1.819,
+     2.359,
+     "Jesus"
+    ],
+    [
+     2.393,
+     2.606,
+     "is"
+    ],
+    [
+     2.62,
+     2.914,
+     "God"
+    ],
+    [
+     2.933,
+     3.228,
+     "with"
+    ],
+    [
+     3.246,
+     3.459,
+     "us."
+    ],
+    [
+     4.215,
+     4.494,
+     "Thank"
+    ],
+    [
+     4.512,
+     4.67,
+     "you,"
+    ],
+    [
+     4.68,
+     5.081,
+     "Jesus,"
+    ],
+    [
+     5.106,
+     5.325,
+     "for"
+    ],
+    [
+     5.339,
+     5.679,
+     "coming"
+    ],
+    [
+     5.7,
+     5.858,
+     "to"
+    ],
+    [
+     5.868,
+     6.026,
+     "us!"
+    ],
+    [
+     6.669,
+     6.773,
+     "See"
+    ],
+    [
+     6.78,
+     6.884,
+     "you"
+    ],
+    [
+     6.891,
+     7.115,
+     "next"
+    ],
+    [
+     7.129,
+     7.314,
+     "time."
+    ]
+   ],
+   "dur": 7.58
   }
  }
 }

@@ -58,7 +58,7 @@
     return Y;
   }
   /** Far hills, one behind the other: [x, z, half width, half depth, height, color]. */
-  const ridges = (L, list, low) => { for (const [cx, cz, hw, hd, hh, c] of list) L.ball(cx, low, cz, hw, hh, hd, (x, y, z) => mix(c, 0.05)(x >> 1, y, z >> 1)); };
+  const ridges = (L, list, low) => { for (const [cx, cz, hw, hd, hh, c] of list) root.LessonCore.voxels.farHill(L, cx, low, cz, hw, hh, hd, c); };
 
   // ───────── a flat-roofed town of old Bethlehem on its hill (also a small one for a picture) ─────────
   function oldTown(V2, lamps, houses, dim = 1) {

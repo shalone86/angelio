@@ -13,13 +13,14 @@ kicker: The Early Church · Lesson 7
 voice:
   speaker: "qwen:history"
   speed: 0.9
+  respell: { "354": three fifty four, "387": three eighty seven }
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
     child: { speaker: "qwen:mary-magdalene", speed: 0.95 }
 music:
   song: holy-god
   volume: 0.08
 thumb:
-  bg: ["#0f5a63", "#2f9c98", "#ffe2a0"]
+  bg: ["#6a4410", "#c8922e", "#ffe9b0"]
   title: "Saint Augustine"
   cam: [0.0, 0.06, 1.0]
   zoom: 1.45
@@ -32,6 +33,7 @@ thumb:
 
 stage:
   set: grandpas-study
+  mouths: true               # small block mouths (his yes, Dec 28)
   cast:
     grandpa: { body: old-man, figure: old-man-idle, mark: host, hidden: true, poses: { sheet: old-man-poses }, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#8a5638", shirt: "#8c3b46", belt: "#3a2820", shoes: "#3a2a20" } }
     kid: { body: child, figure: child-idle, mark: kid, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878", shirt: "#c8503a", shoes: "#3a2a20" } }
@@ -91,7 +93,7 @@ sections:
 
   - id: lead-1
     say: >-
-      Welcome, dear friends! In North Africa, there lived a clever boy named Augustine. One night, he and his friends took lots of pears from somebody else's tree. They weren't even hungry! They threw the pears to the pigs. It was wrong, and it did not make him happy. When he grew up, Augustine told God about it. He said,
+      Welcome, dear friends! In North Africa, there lived a clever boy named Augustine. He was born in the year 354. One night, he and his friends took lots of pears from somebody else's tree. They weren't even hungry! They threw the pears to the pigs. It was wrong, and it did not make him happy. When he grew up, Augustine told God about it. He said,
     cues:
       - { at: 0, camera: wide, card: none, show: [grandpa, kid, board], grandpa: wave, kid: hands-back }
       - { at: In North, camera: talk, grandpa: stand, kid: stand }
@@ -183,7 +185,7 @@ sections:
 
   - id: explain-3
     say: >-
-      That means to live close to Jesus, and to live like him. And light came into Augustine's heart! At Easter, Saint Ambrose baptized him. How happy his mother was!
+      That means to live close to Jesus, and to live like him. And light came into Augustine's heart! At Easter, in the year 387, Saint Ambrose baptized him. How happy his mother was!
     cues:
       - { at: 0, camera: wide, ease: 5, light: garden.light }
       - { at: At Easter, go: font, camera: near, light: font.pour, monica-f: pray-standing }
@@ -281,6 +283,10 @@ sources:
     url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
 
 claims:
+  - says: "Augustine was born in 354 and baptized at Easter 387."
+    in: [lead-1, explain-3]
+    quotes:
+      - { from: ce, cite: "Catholic Encyclopedia", text: "Augustine was born at Tagaste on 13 November, 354" }
   - says: "As a boy Augustine took pears with his friends at night and threw them to the pigs; our hearts are made for God."
     in: [lead-1, quote-1, explain-1, heart-q, teach]
     quotes:

@@ -137,6 +137,7 @@ frames are matched by the head drop, not by position.
 | `jesus-teach` | Jesus teaching: right hand up beside him, left hand held out (his ask, Dec 21, 2026) |
 | `jesus-risen-idle` | his Jesus all in white, for Easter (his note, Dec 20, 2026) |
 | `jesus-risen-orans` | the risen Jesus with his arms straight out (his arms-out prayer pose), bobbing with the idle (his ask, Dec 21, 2026) |
+| `jesus-risen-bless` | the risen Jesus with his right hand raised in blessing (the Ascension), bobbing with the idle (his note, Dec 27, 2026) |
 | `jesus-crucified`, `thief-crucified`, `thief-beard-crucified` | on the cross: his man in his own "arms straight out" prayer pose, the body skin color with one strip of cloth; Jesus has red hands and feet and his halo (`crucified()`; his note, Dec 20) |
 | `man-kneel-forward`, `-up-front`, `-raised`, `-out` (also `man-beard-`, `woman-`, `child-`) | kneeling with the arms of his standing prayer poses: his kneel frame, its joined hands taken off, his man-pray arms put on; a child's arm is one voxel shorter (`kneel_pray()`; his picks, Dec 20). Hands together is his own kneel frame. The girl has `child-girl-kneel-forward`, `-up-front` and `-out`, not raised: her side hair covers it (his note) |
 | `monk-black-writing` (also brown, white, orthodox) | a monk sitting with his hands forward, for a desk: his sit pose with the arms of his hold-close pose (`monk_writing()`; his note, Dec 20) |
@@ -150,6 +151,7 @@ frames are matched by the head drop, not by position.
 | `gabriel-idle` | the angel with the halo behind, holding a white lily |
 | `angel-halo-pray` | the angel with the halo, hands joined in the center of the chest ("together"; his note, Dec 20) |
 | `mary-pray` | Mary standing with the joined hands of his own prayer frame (frame 5 of `woman-poses`, which kneels), put on his standing frame (`stand_pray()`; his pick, Dec 20) |
+| `host-dad`, `host-mom` (`-idle`, `-walk`) | the family hosts (his picks, Dec 26, 2026). Dad: his man with a beard, a few gray spots, an all-black hoodie with black strings and black trousers, and the beard a little lighter so it stands out (his notes, Dec 27, 2026); look hair `#0e0c0d`, eyes `#120d0b`, skin `#94694e`. Mom: his woman in a green dress with a gray streak; hair `#1b1719`, eyes `#120d0b`, skin `#bd9068` |
 | `st-michael-idle` | the angel with the halo, red tunic, gold armor on the chest, a sword held up in his hand with his own one-hand hold (`angel_with()`; his OK, Dec 20) |
 | `st-raphael-idle` | the angel with the halo, a traveler's green robe, a tall walking staff with a crook at the top, in his hand with his own one-hand hold (his OK, Dec 20) |
 | `gabriel-orans` | Gabriel with the halo, in his own "arms straight out" prayer pose, no lily (his ask, Dec 20) |
@@ -221,6 +223,7 @@ A staff stands one voxel out from the hand, so it doesn't run into the ear from 
 |---|---|
 | `king-david-idle` | his bearded man, purple royal robe, gold belt, crown (red jewel), wooden harp at his side |
 | `king-david-staff-idle` | King David holding a staff with a gold top in his hand (his one-hand hold); the staff goes up and down with him (his ask, Dec 21, 2026) |
+| `priest-mass-sprinkle`, `priest-mass-pour` | his priest in the chasuble with the right arm at work: the sprinkler up, then flicked down; the hand out with a silver shell (Which Way, Lord?) |
 | `priest-mass-orans` | his priest in the chasuble in his "arms straight out" prayer pose, the arms one voxel lower (his note, Dec 19) |
 | `solomon-idle` | his man, crimson royal robe, crown (blue jewel), his "arms straight out" prayer pose; the scene tips his head up |
 | `elijah-idle` | his old man, shaggy brown hair cloak, leather belt, barefoot |

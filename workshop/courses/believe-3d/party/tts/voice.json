@@ -1,137 +1,137 @@
 {
- "speaker": "qwen:storyteller",
+ "speaker": "qwen:own-f",
  "lines": {
   "welcome": {
    "text": "You finished What We Believe! We are so happy! Now you can tell your family and your friends about Jesus. Come and celebrate with us!",
-   "key": "qwen:storyteller|0.9|You finished What We Believe! We are so happy! Now you can tell your family and your friends about Jesus. Come and celebrate with us!",
+   "key": "qwen:own-f|1.0|You finished What We Believe! We are so happy! Now you can tell your family and your friends about Jesus. Come and celebrate with us!|[[\"You finished What We Believe!\", \"qwen:own-f\", 1.0], [\"We are so happy!\", \"qwen:own-h\", 1.0], [\"Now you can tell your family and your friends about Jesus.\", \"qwen:own-f\", 1.0], [\"Come and celebrate with us!\", \"qwen:own-h\", 1.0]]",
    "words": [
     [
-     0.867,
-     1.032,
+     0.436,
+     0.629,
      "You"
     ],
     [
-     1.042,
-     1.459,
+     0.641,
+     1.13,
      "finished"
     ],
     [
-     1.486,
-     1.713,
+     1.161,
+     1.428,
      "What"
     ],
     [
-     1.727,
-     1.892,
+     1.445,
+     1.638,
      "We"
     ],
     [
-     1.902,
-     2.256,
+     1.65,
+     2.066,
      "Believe!"
     ],
     [
-     2.969,
-     3.157,
+     2.721,
+     2.916,
      "We"
     ],
     [
-     3.169,
-     3.356,
+     2.928,
+     3.124,
      "are"
     ],
     [
-     3.368,
-     3.628,
+     3.136,
+     3.406,
      "so"
     ],
     [
-     3.644,
-     3.976,
+     3.424,
+     3.769,
      "happy!"
     ],
     [
-     5.287,
-     5.479,
+     4.62,
+     4.796,
      "Now"
     ],
     [
-     5.491,
-     5.629,
+     4.808,
+     4.935,
      "you"
     ],
     [
-     5.638,
-     5.83,
+     4.943,
+     5.12,
      "can"
     ],
     [
-     5.842,
-     6.034,
+     5.131,
+     5.307,
      "tell"
     ],
     [
-     6.046,
-     6.238,
+     5.319,
+     5.495,
      "your"
     ],
     [
-     6.25,
-     6.602,
+     5.506,
+     5.83,
      "family"
     ],
     [
-     6.625,
-     6.816,
+     5.85,
+     6.027,
      "and"
     ],
     [
-     6.829,
-     7.02,
+     6.038,
+     6.215,
      "your"
     ],
     [
-     7.033,
-     7.384,
+     6.226,
+     6.549,
      "friends"
     ],
     [
-     7.407,
-     7.705,
+     6.57,
+     6.845,
      "about"
     ],
     [
-     7.724,
-     8.076,
+     6.862,
+     7.186,
      "Jesus."
     ],
     [
-     9.333,
-     9.605,
+     8.124,
+     8.327,
      "Come"
     ],
     [
-     9.623,
-     9.895,
+     8.34,
+     8.543,
      "and"
     ],
     [
-     9.913,
-     10.639,
+     8.556,
+     9.097,
      "celebrate"
     ],
     [
-     10.686,
-     10.958,
+     9.131,
+     9.334,
      "with"
     ],
     [
-     10.976,
-     11.172,
+     9.347,
+     9.494,
      "us!"
     ]
    ],
-   "dur": 11.306
+   "dur": 10.184
   }
  }
 }

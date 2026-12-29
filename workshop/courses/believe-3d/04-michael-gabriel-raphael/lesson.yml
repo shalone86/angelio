@@ -11,11 +11,12 @@ number: 4
 excerpt: >-
   The Bible names three angels: Michael, who defends us, Gabriel, who brings God's messages, and Raphael, who heals. For kids.
 replaces: [who-is-saint-michael-the-archangel, who-is-saint-gabriel-the-archangel, who-is-saint-raphael-the-archangel]
-kits: [believe, after-christmas, places-bible, places-world]
+kits: [believe, places-bible, places-world, latin, the-cross, east, town, places, after-christmas, life-of-jesus, how-we-live]
 kicker: What We Believe · Lesson 4
 voice:
-  speaker: "qwen:storyteller"
-  speed: 0.9
+  speaker: "qwen:own-f"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
+  respell: { Raphael: Rahfaell }   # "rah-fah-EL" (his word, Dec 27, 2026); plain came out "RAF-ee-el", with dashes there was a gap before the end
+  cast: { michael: { speaker: "qwen:saint-thomas", speed: 0.9, fx: soft } }
 music:
   song: holy-god
   volume: 0.08
@@ -30,9 +31,10 @@ thumb:
     - { figure: st-raphael-idle, size: 0.9, pos: [1.0, 0, -0.1], face: -0.3, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
 
 stage:
+  mouths: true                # small block mouths (his yes, Dec 26)
   set: classroom
   cast:
-    dad: { body: man-beard, figure: man-beard-idle, mark: host, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
+    dad: { body: man-beard, figure: host-dad-idle, mark: host, look: { hair: "#0e0c0d", eyes: "#120d0b", skin: "#94694e" } }
     kid: { body: child, figure: child-idle, mark: kid, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#e8574a", shoes: "#3a2a20" } }
     s1:  { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c68c5a", dress: "#f0b632", shoes: "#5a3a1e" } }
     s2:  { body: child, figure: child-idle, mark: class-b, hidden: true, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a48", shoes: "#3a2a20" } }
@@ -56,7 +58,7 @@ stage:
         gabriel: { body: woman, figure: gabriel-orans, mark: angel, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
         mary:    { body: woman, figure: mary-idle, mark: mary, poses: { kneel: mary-pray }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
     shore:
-      set: galilee
+      set: tobias-road   # the road by the water (his note, Dec 27: the background needs details)
       cast:
         # Raphael travels disguised as a man (Tobit 5): the traveler is shown until he says who he is, then the angel
         traveler: { body: man-beard, figure: man-beard-idle, mark: walk-1, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a", shirt: "#3f7a5a", belt: "#c9a640", shoes: "#5a3b26" } }
@@ -74,7 +76,7 @@ sections:
     say: God made more angels than we can count. But the Bible tells us the names of just a few. An Eastern Catholic catechism says
     cues:
       - { at: 0, camera: host, card: none, dad: wave }
-      - { at: An Eastern, dad: point }
+      - { at: An Eastern, dad: point, kid: think }
 
   - id: quote-1
     say: "Holy Scripture refers to some of them by name ... Michael ... Raphael ... Gabriel."
@@ -95,7 +97,7 @@ sections:
     say: >-
       First, meet Michael. The same catechism says
     cues:
-      - { at: 0, dad: point }
+      - { at: 0, dad: point, kid: hands-back }
 
   - id: quote-2
     say: "The Archangel Michael who led the battle against the fallen spirits, is called ... the chief commander of God’s army."
@@ -109,25 +111,26 @@ sections:
       Long ago, some angels turned against God. Michael stood up and said, Who is like God? That is what his name
       means. He led the good angels, and they won. That is why pictures show Michael with a sword. When something
       bad frightens us, we can ask Saint Michael to defend us.
+    voices: { "Who is like God": michael }
     cues:
       - { at: 0, camera: saints }
 
   - id: name
-    say: What does the name Michael mean? Who is like God? God is far away? Or, God is asleep?
+    say: What does the name Michael mean? Does it mean God is far away, God is asleep, or who is like God?
     ask:
       choose:
-        - { text: "Who is like God?", say: "Who is like God?" }
         - { text: God is far away, say: God is far away }
         - { text: God is asleep, say: God is asleep }
-      answer: 1
-      recap: { say: "What does the name Michael mean? Who is like God? God is far away? Or, God is asleep?", q: "What does the name Michael mean?" }
+        - { text: "Who is like God?", say: "who is like God" }
+      answer: 3
+      recap: { say: "What does the name Michael mean? Does it mean God is far away, God is asleep, or who is like God?", q: "What does the name Michael mean?" }
     cues: []
 
   # 3. Gabriel brings God's messages
   - id: lead-3
     say: Who is like God! Next, meet Gabriel. Gabriel is God's messenger. The Catechism says
     cues:
-      - { at: 0, go: home, camera: wide, dad: point }
+      - { at: 0, go: home, camera: wide, dad: point, kid: think }
 
   - id: quote-3
     say: The angel Gabriel announced the birth of the Precursor and that of Jesus himself.
@@ -162,7 +165,7 @@ sections:
       Bringing God's messages! And now, meet Raphael. His name means, God has healed. The Catholic Encyclopedia
       says
     cues:
-      - { at: 0, go: home, camera: wide, dad: point }
+      - { at: 0, go: home, camera: wide, dad: point, kid: hands-back }
 
   - id: quote-4
     say: He was sent by the Lord to heal him of his blindness.
@@ -183,14 +186,14 @@ sections:
       - { at: I am the angel, hide: traveler, show: raphael, tobias: wave }
 
   - id: who
-    say: Who walked with Tobias and kept him safe? Raphael, Michael, or Gabriel?
+    say: Who walked with Tobias and kept him safe? Michael, Raphael, or Gabriel?
     ask:
       choose:
-        - { text: Raphael, say: Raphael }
         - { text: Michael, say: Michael }
+        - { text: Raphael, say: Raphael }
         - { text: Gabriel, say: Gabriel }
-      answer: 1
-      recap: { say: "Who walked with Tobias and kept him safe? Raphael, Michael, or Gabriel?", q: "Who walked with Tobias and kept him safe?" }
+      answer: 2
+      recap: { say: "Who walked with Tobias and kept him safe? Michael, Raphael, or Gabriel?", q: "Who walked with Tobias and kept him safe?" }
     cues: []
 
   # 5. The Church remembers them
@@ -228,18 +231,18 @@ sections:
   - id: taught
     say: Your class learned it! Michael defends, Gabriel brings news, and Raphael heals. You're a great teacher.
     cues:
-      - { at: 0, camera: class }
+      - { at: 0, camera: class, dad: hold-wide, kid: hands-up }
 
   - id: remember
     say: Let's remember! Four quick questions.
     recap: all
     cues:
-      - { at: 0, camera: wide, kid: stand }
+      - { at: 0, camera: wide, kid: hands-back, dad: hands-back }
 
   - id: goodbye
     say: Great remembering! Saint Michael, Saint Gabriel, and Saint Raphael, pray for us!
     cues:
-      - { at: 0, camera: end, dad: wave }
+      - { at: 0, camera: end, dad: wave, kid: wave }
 
 sources:
   - { id: ccc, label: Catechism of the Catholic Church, url: "https://www.vatican.va/archive/ENG0015/__P1A.HTM" }

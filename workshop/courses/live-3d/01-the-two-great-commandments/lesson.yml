@@ -30,6 +30,7 @@ thumb:
     - { figure: child-idle, size: 1.0, pos: [1.86, 0, 0.1], face: -0.3, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#e8574a", shoes: "#3a2a20" } }
 stage:
   set: cloister-class
+  mouths: true               # small block mouths (his yes, Dec 28)
   cast:
     monk: { body: man, figure: monk-brown-idle, mark: host, poses: { sheet: monk-poses }, recolor: { "#ff9966": "#4a3122", "#ff9999": "#8f6a3a", "#d8c7a0": "#8f6a3a" }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
     # the class is a mix of children (his note, Dec 21)

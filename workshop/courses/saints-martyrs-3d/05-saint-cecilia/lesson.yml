@@ -17,6 +17,7 @@ voice:
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
     cecilia: { speaker: "qwen:mary-magdalene", speed: 0.95 }
     valerian: { speaker: "qwen:saint-lawrence", speed: 1.0 }
+  respell: { "220": two twenty }
 music:
   song: holy-god
   volume: 0.08
@@ -32,6 +33,7 @@ thumb:
     - { figure: child-girl-idle, size: 1.25, pos: [1.2, 0, 0.1], face: -0.35, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#e8b83a", shoes: "#5a3b26" } }
 stage:
   set: cecilia-house
+  mouths: true               # small block mouths (his yes, Dec 28)
   cast:
     cecilia: { body: woman, figure: saint-cecilia-idle, mark: cecilia, recolor: { "#f0c040": none, "#fff5c8": none }, look: { eyes: "#2a1a10", skin: "#e8c0a0" } }
     father: { body: man-beard, figure: joseph-idle, mark: valerian, recolor: { "#b8863b": "#e8dcc0", "#3f6b4a": "#8a2f3a" }, look: { hair: "#6a625c", eyes: "#2a1a10", skin: "#d8a878" } }
@@ -89,7 +91,7 @@ sections:
   # 1. A girl in Rome
   - id: lead-1
     say: >-
-      Long ago, in the city of Rome, there lived a young woman named Cecilia. Her family was rich and important. An old story says that Cecilia had loved Jesus ever since she was little. She promised her whole heart to him!
+      Long ago, around the year 220, in the city of Rome, there lived a young woman named Cecilia. Her family was rich and important. An old story says that Cecilia had loved Jesus ever since she was little. She promised him her whole heart!
     cues:
       - { at: 0, camera: wide, card: none, father: arms-crossed, cecilia: hands-back }
       - { at: An old story, cecilia: pray-standing }
@@ -114,6 +116,7 @@ sections:
       - { at: 0, go: wedding, camera: wide, holds: { tambourine: band-1, hand-drum: band-2 }, valerian-w: hands-back, g2: hands-back, g1: stand, g4: arms-crossed }
       - { at: But Cecilia, camera: song, cecilia-w: pray-standing }
       - { at: she sang in, light: song.heart }
+      - { at: The musicians played, sfx: tambourine }
 
   - id: quote-1
     say: >-
@@ -199,6 +202,7 @@ sections:
       Tap the organ!
     ask:
       tap: organ.organ
+      sound: organ
       q: Tap the organ!
       hint: 4
       auto: 1.6

@@ -10,6 +10,7 @@ import { scene } from "./draw.mjs";
 import { EMOJI_STICKERS } from "./sticker-list.mjs";
 import * as V from "../vox-stickers.mjs";
 import { readVox } from "../../hub/public/js/vox.js";
+import { tonsure } from "../../workshop/scripts/tonsure.mjs";
 import { recolor, MARK } from "../../apps/candles/public/js/looks.js";
 import { FOOD_CATALOG, buildFood } from "../../hub/public/js/food-voxels.js";
 import { belfryVox } from "../../hub/public/games/diorama/belfry-props.js";
@@ -25,14 +26,14 @@ import { carryVox } from "../../hub/public/js/carry-props.js";
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(HERE, "../..");
 const place = (size, voxels) => voxels.map(([x, y, z, c]) => [x - size[0] / 2 + 0.5, z + 0.5, -(y - size[1] / 2 + 0.5), c]);
 const EYE = "#2a1a11"; // the shine finds the eyes by their color, so an eye's color is one nothing else in the person has
-const person = (file, { look = {}, vestment, map = {} }) => {
+const person = (file, { look = {}, vestment, map = {}, tonsure: cut }) => {
   const v = readVox(fs.readFileSync(file)), f = v.frames[0];
   const mark = (look.eyes ?? EYE).toLowerCase(), eyes = mark.slice(0, 6) + ((parseInt(mark[6], 16) ^ 1).toString(16));
   const cells = place(f.size, f.voxels.map(([x, y, z, c]) => {
     const raw = (v.palette[c] ?? "#ff00ff").toLowerCase();
     return [x, y, z, MARK.eyes.includes(raw) ? eyes : raw === "#00ff00" ? look.skin ?? raw : map[raw] ?? recolor(raw, look, vestment)];
   }));
-  return { cells, eyes };
+  return { cells: cut ? tonsure(cells, cut, { ...look, eyes }) : cells, eyes };   // a monk of the West, his crown shaved
 };
 const made = (m) => ({ cells: place(m.size, m.voxels) });
 const CONFETTI = ["#f2b632", "#e5484d", "#1d7fe0", "#1ea55b", "#7c5cff"];

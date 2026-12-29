@@ -44,6 +44,29 @@ def lines_of(lesson):
     return out
 
 
+def own(who):
+    """`qwen:own-…`: a family host's own voice. The readings stay on the Mac, never in the repo."""
+    return who and who.startswith("qwen:own-") and os.path.join(QWEN, "refs-own", who[5:] + ".wav") or None
+
+
+# His copy beside his real reading was boxy, nasal and sharp: this brings it back, the "s" sounds a little softer (his pick "C", Dec 27, 2026)
+HIS_TONE = ("highpass=f=70,equalizer=f=90:t=q:w=1.2:g=-1.6,equalizer=f=250:t=q:w=1.5:g=-3.0,equalizer=f=880:t=q:w=1.0:g=1.8,equalizer=f=2020:t=q:w=2.4:g=-2.6,"
+            "highshelf=f=2900:t=q:w=0.7:g=-2.7,equalizer=f=3200:t=q:w=0.9:g=-1.2,highshelf=f=4200:t=q:w=0.7:g=-2.2")
+SOFT_TOP = "alimiter=limit=0.84:level=false:attack=3:release=40:latency=1"      # catches the peaks of a line without bending the voice
+
+
+def his_tone(x, sr):
+    y = np.frombuffer(subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", "-", "-af", HIS_TONE, "-f", "f32le", "-"],
+                                     input=x.astype(np.float32).tobytes(), capture_output=True, check=True).stdout, np.float32)
+    return np.pad(y, (0, max(0, len(x) - len(y))))[:len(x)]
+
+
+def even(x):
+    """As loud as the other voices, nothing rounded off: `level` bent the top of every loud sound, and he heard it as too much treble (his note, Dec 27)."""
+    live = np.abs(x) > 0.02 * max(np.abs(x).max(), 1e-6)
+    return x * (0.115 / max(float(np.sqrt(np.mean(x[live] ** 2))), 1e-6)) if live.any() else x
+
+
 def parts_of(lesson, name, text):
     """[(words, speaker, speed)] for a line, in order: its sentences, cut where somebody starts to talk ("Jesus said, |
     Come, and you will see."). The narrator says what `voices:` gives to nobody; whoever talks, talks to the sentence's end."""
@@ -64,7 +87,7 @@ def parts_of(lesson, name, text):
         if x[:at].strip():
             out.append((x[:at].strip(), *host))
         c = cast[said[k]]
-        out.append((x[at:], c["speaker"], float(c.get("speed", 1.0))))
+        out.append((x[at:], c["speaker"], float(c.get("speed", 1.0)), *([c["fx"]] if c.get("fx") else [])))   # fx: his echo for angels and God (voice_fx.py)
     if left:
         sys.exit(f"{name}: these words aren't in the line: {sorted(left)}")
     return out
@@ -82,7 +105,7 @@ def dates(text):
 
 
 def sentences(text):
-    return [s for s in re.split(r"(?<=[.!?])\s+", text.strip()) if s]
+    return [s for s in re.split(r"(?<=[.!?])(?<!\.\.\.)\s+", text.strip()) if s]      # ("This Jesus ... will come" is one sentence: cut there, it sounded off)
 
 
 def envelope(x, sr):
@@ -194,17 +217,32 @@ def main():
     def respelled(sent):
         for w, r in used(sent).items():
             sent = re.sub(rf"\b{re.escape(w)}\b", r, sent, flags=re.I)
-        return sent
+        return re.sub(r"\s*(?:\.\.\.|…)\s*", " ", sent).strip() if qwen else sent       # words left out of a quote are shown, not said
 
     made = {}
     if qwen and todo:   # every sentence in one run, so the model loads once
         py = os.path.join(QWEN, ".venv", "bin", "python")
         if not os.path.exists(py):
             sys.exit(f"The Qwen voice isn't set up on this Mac: {py} is missing.")
-        by = {}                                                   # who says what: one run for each voice
+        apart = tuple(v.get("apart") or ())                        # `apart: ["He said, Jesus"]`: this sentence starts a new breath (in every take it ran into the one before, his note Dec 27)
+        by, flow = {}, {}                                         # who says what: one run for each voice
         for n, t, _ in todo:
-            for x, who, _ in parts_of(lesson, n, t):
-                by.setdefault(who, set()).add(respelled(x))
+            run = []                                              # a host's own voice: a few of his sentences in one breath (qwen_flow.py)
+            for x, who, *_ in [*parts_of(lesson, n, t), ("", None)]:
+                if run and (who != run[0] or sum(map(len, run[1])) + len(x) > 230 or (apart and x.startswith(apart))):
+                    flow.setdefault(run[0], []).append(run[1]); run = []
+                if who and own(who):
+                    run = run or [who, []]; run[1].append(respelled(x))
+                elif who:
+                    by.setdefault(who, set()).add(respelled(x))
+        for who, want in sorted(flow.items()):
+            print(f"Qwen: {len(want)} passages in the host's own voice", flush=True)
+            with tempfile.TemporaryDirectory() as d:
+                subprocess.run([py, "-I", os.path.join(HERE, "qwen_flow.py"), QWEN, own(who), d], input=json.dumps(want), text=True, check=True)
+                for n, s in enumerate(want):
+                    for i, x in enumerate(s):
+                        with wave.open(os.path.join(d, f"{n}-{i}.wav")) as w:
+                            made[(who, x)] = (w.getframerate(), w.readframes(w.getnframes()), w.getsampwidth())
         for who, want in sorted(by.items()):
             want = sorted(want)
             print(f"Qwen: {len(want)} sentences in {who[5:]}'s voice", flush=True)
@@ -232,6 +270,8 @@ def main():
             x = np.frombuffer(raw, np.int16 if width == 2 else np.int32).astype(np.float32) / (32768 if width == 2 else 2 ** 31)
             if sr != RATE:
                 x = np.interp(np.arange(0, len(x), sr / RATE), np.arange(len(x)), x).astype(np.float32)
+            if own(who or speaker):
+                return even(his_tone(x, RATE) if "own-" in (who or speaker) else x), RATE
             return level(x), RATE
         if aura:
             said = sent
@@ -260,20 +300,34 @@ def main():
     for i, (name, text, rate) in enumerate(todo, 1):
         print(f"STEP {i}/{len(todo)} Computer voice: {name}", flush=True)
         parts, words, t = [np.zeros(int(RATE * LEAD), np.float32)], [], LEAD
-        for sent, who, sp in parts_of(lesson, name, text):
+        spots = []
+        for sent, who, sp, *fx in parts_of(lesson, name, text):
             x, sr = speak(sent, sp * rate, who)
+            wait = next((float(s) for w, s in (v.get("wait") or {}).items() if sent.startswith(w)), 0)   # `wait: { "Mary!": 0.5 }`: this much more silence before that sentence
+            if wait and len(parts) > 1:
+                parts.append(np.zeros(int(sr * wait), np.float32)); t += int(sr * wait) / sr
+            if fx:
+                spots.append((round(t * RATE), x, fx[0]))
+            gap = 0.05 if own(who) else GAP                        # (his own sentences keep the pause they were said with)
             for a, b, w in time_words(sent.split(), x, sr, weight):
                 words.append([round(t + a, 3), round(t + b, 3), w])
-            parts += [x.astype(np.float32), np.zeros(int(sr * GAP), np.float32)]
-            t += len(x) / sr + GAP
+            parts += [x.astype(np.float32), np.zeros(int(sr * gap), np.float32)]
+            t += len(x) / sr + gap
         audio = np.concatenate(parts[:-1])
-        fd, wav = tempfile.mkstemp(suffix=".wav")
-        os.close(fd)
-        with wave.open(wav, "wb") as w:
-            w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE)
-            w.writeframes((np.clip(audio * 1.6, -1, 1) * 32767).astype(np.int16).tobytes())
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", wav, "-c:a", "aac", "-b:a", "48k", os.path.join(tts, f"{name}.m4a")], check=True)
-        os.unlink(wav)
+        if spots:
+            from voice_fx import mix
+            audio = mix(audio, RATE, spots)
+        if own(speaker):                                           # one clean step: his voice, its peaks held, into the clip
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "f32le", "-ar", str(RATE), "-ac", "1", "-i", "-", "-af", SOFT_TOP, "-c:a", "aac", "-b:a", "96k", os.path.join(tts, f"{name}.m4a")],
+                           input=(audio * 1.6).astype(np.float32).tobytes(), check=True)
+        else:
+            fd, wav = tempfile.mkstemp(suffix=".wav")
+            os.close(fd)
+            with wave.open(wav, "wb") as w:
+                w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE)
+                w.writeframes((np.clip(audio * 1.6, -1, 1) * 32767).astype(np.int16).tobytes())
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", wav, "-c:a", "aac", "-b:a", "48k", os.path.join(tts, f"{name}.m4a")], check=True)
+            os.unlink(wav)
         keep[name] = {"text": text, "key": key(text, rate, name), "words": words, "dur": round(len(audio) / RATE, 3)}
         # saved after each line, so a stop halfway keeps what was made
         json.dump({"speaker": speaker, "lines": {**old, **keep}}, open(book_path, "w", encoding="utf-8"), indent=1)

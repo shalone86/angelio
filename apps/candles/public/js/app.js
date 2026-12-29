@@ -34,7 +34,8 @@ const route = createRouter([
   [/^$/, () => viewHome()],
   [/^menu$/, () => viewHome(true)],
   [/^play(?:\/([a-z]+))?$/, viewPlay],
-  [/^grownups$/, () => viewGrownups(app, { about: `<p><b>Candle Rack</b> is a little game about getting the church ready before Mass or the Divine
+  [/^grownups$/, () => viewGrownups(app, { about: `<p><b>For all ages.</b></p>
+    <p><b>Candle Rack</b> is a little game about getting the church ready before Mass or the Divine
     Liturgy: lighting the votive candles (or the tapers, in a Byzantine church) and keeping the sanctuary lamp burning, while people come in to pray (tap the
     priest or the altar server to kindly send them to a pew). A round is a minute and a half. Anyone can play by tapping;
     a high score takes focus (combos, "just in time", swiping a row, watching the door for drafts). Two stars open the next

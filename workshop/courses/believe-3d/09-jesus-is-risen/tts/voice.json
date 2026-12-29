@@ -1,2995 +1,2985 @@
 {
- "speaker": "qwen:storyteller",
+ "speaker": "qwen:own-f",
  "lines": {
   "lead-1": {
    "text": "Have you ever been so sad, and then so happy you wanted to shout? Jesus died on a Friday, and his friends laid him in a tomb. Then came Sunday morning. The Catechism says",
-   "key": "qwen:storyteller|0.9|Have you ever been so sad, and then so happy you wanted to shout? Jesus died on a Friday, and his friends laid him in a tomb. Then came Sunday morning. The Catechism says",
+   "key": "qwen:own-f|1.0|Have you ever been so sad, and then so happy you wanted to shout? Jesus died on a Friday, and his friends laid him in a tomb. Then came Sunday morning. The Catechism says",
    "words": [
     [
-     0.289,
-     0.542,
+     0.405,
+     0.654,
      "Have"
     ],
     [
-     0.558,
-     0.741,
+     0.669,
+     0.849,
      "you"
     ],
     [
-     0.752,
-     1.005,
+     0.86,
+     1.109,
      "ever"
     ],
     [
-     1.021,
-     1.274,
+     1.125,
+     1.374,
      "been"
     ],
     [
-     1.29,
-     1.542,
+     1.389,
+     1.638,
      "so"
     ],
     [
-     1.559,
-     1.811,
+     1.654,
+     1.903,
      "sad,"
     ],
     [
-     1.926,
-     2.133,
+     2.199,
+     2.419,
      "and"
     ],
     [
-     2.147,
-     2.355,
+     2.433,
+     2.653,
      "then"
     ],
     [
-     2.368,
-     2.576,
+     2.667,
+     2.887,
      "so"
     ],
     [
-     2.589,
-     2.855,
+     2.901,
+     3.182,
      "happy"
     ],
     [
-     2.872,
-     3.022,
+     3.2,
+     3.359,
      "you"
     ],
     [
-     3.031,
-     3.412,
+     3.369,
+     3.772,
      "wanted"
     ],
     [
-     3.437,
-     3.587,
+     3.798,
+     3.957,
      "to"
     ],
     [
-     3.596,
-     3.862,
+     3.967,
+     4.248,
      "shout?"
     ],
     [
-     5.021,
-     5.43,
+     5.139,
+     5.523,
      "Jesus"
     ],
     [
-     5.456,
-     5.741,
+     5.547,
+     5.815,
      "died"
     ],
     [
-     5.759,
-     5.92,
+     5.832,
+     5.983,
      "on"
     ],
     [
-     5.93,
-     6.091,
+     5.992,
+     6.143,
      "a"
     ],
     [
-     6.101,
-     6.572,
+     6.153,
+     6.595,
      "Friday,"
     ],
     [
-     6.931,
-     7.116,
+     6.9,
+     7.106,
      "and"
     ],
     [
-     7.128,
-     7.313,
+     7.12,
+     7.326,
      "his"
     ],
     [
-     7.325,
-     7.664,
+     7.339,
+     7.717,
      "friends"
     ],
     [
-     7.686,
-     7.923,
+     7.741,
+     8.005,
      "laid"
     ],
     [
-     7.938,
-     8.123,
+     8.022,
+     8.228,
      "him"
     ],
     [
-     8.135,
-     8.268,
+     8.241,
+     8.39,
      "in"
     ],
     [
-     8.277,
-     8.411,
+     8.4,
+     8.549,
      "a"
     ],
     [
-     8.419,
-     8.605,
+     8.558,
+     8.764,
      "tomb."
     ],
     [
-     9.243,
-     9.454,
+     9.332,
+     9.521,
      "Then"
     ],
     [
-     9.467,
-     9.737,
+     9.533,
+     9.774,
      "came"
     ],
     [
-     9.754,
-     10.142,
+     9.79,
+     10.136,
      "Sunday"
     ],
     [
-     10.166,
-     10.553,
+     10.158,
+     10.505,
      "morning."
     ],
     [
-     11.8,
-     11.963,
+     11.191,
+     11.351,
      "The"
     ],
     [
-     11.973,
-     12.636,
+     11.362,
+     12.015,
      "Catechism"
     ],
     [
-     12.679,
-     12.904,
+     12.056,
+     12.278,
      "says"
     ]
    ],
-   "dur": 13.288
+   "dur": 12.38
   },
   "quote-1": {
    "text": "Why do you seek the living among the dead? He is not here, but has risen.",
-   "key": "qwen:storyteller|0.81|Why do you seek the living among the dead? He is not here, but has risen.",
+   "key": "qwen:own-f|0.9|Why do you seek the living among the dead? He is not here, but has risen.",
    "words": [
     [
-     0.913,
-     1.143,
+     0.567,
+     0.786,
      "Why"
     ],
     [
-     1.158,
-     1.324,
+     0.8,
+     0.958,
      "do"
     ],
     [
-     1.335,
-     1.501,
+     0.968,
+     1.126,
      "you"
     ],
     [
-     1.512,
-     1.742,
+     1.136,
+     1.355,
      "seek"
     ],
     [
-     1.757,
-     1.923,
+     1.369,
+     1.528,
      "the"
     ],
     [
-     1.934,
-     2.292,
+     1.538,
+     1.878,
      "living"
     ],
     [
-     2.315,
-     2.609,
+     1.9,
+     2.18,
      "among"
     ],
     [
-     2.628,
-     2.794,
+     2.198,
+     2.356,
      "the"
     ],
     [
-     2.805,
-     3.035,
+     2.366,
+     2.585,
      "dead?"
     ],
     [
-     4.038,
-     4.236,
+     3.391,
+     3.604,
      "He"
     ],
     [
-     4.249,
-     4.448,
+     3.618,
+     3.83,
      "is"
     ],
     [
-     4.46,
-     4.735,
+     3.844,
+     4.138,
      "not"
     ],
     [
-     4.753,
-     5.027,
+     4.157,
+     4.452,
      "here,"
     ],
     [
-     5.358,
-     5.587,
+     4.887,
+     5.111,
      "but"
     ],
     [
-     5.601,
-     5.83,
+     5.125,
+     5.348,
      "has"
     ],
     [
-     5.845,
-     6.201,
+     5.363,
+     5.71,
      "risen."
     ]
    ],
-   "dur": 6.297
-  },
-  "messengers": {
-   "text": "Who told the apostles first? A king, some soldiers, or the women?",
-   "key": "qwen:storyteller|0.9|Who told the apostles first? A king, some soldiers, or the women?",
-   "words": [
-    [
-     0.796,
-     0.933,
-     "Who"
-    ],
-    [
-     0.942,
-     1.238,
-     "told"
-    ],
-    [
-     1.257,
-     1.395,
-     "the"
-    ],
-    [
-     1.404,
-     1.806,
-     "apostles"
-    ],
-    [
-     1.832,
-     2.075,
-     "first?"
-    ],
-    [
-     3.155,
-     3.327,
-     "A"
-    ],
-    [
-     3.338,
-     3.576,
-     "king,"
-    ],
-    [
-     3.591,
-     3.829,
-     "some"
-    ],
-    [
-     3.844,
-     4.413,
-     "soldiers,"
-    ],
-    [
-     4.449,
-     4.621,
-     "or"
-    ],
-    [
-     4.632,
-     4.804,
-     "the"
-    ],
-    [
-     4.815,
-     5.185,
-     "women?"
-    ]
-   ],
-   "dur": 5.537
-  },
-  "messengers-recap": {
-   "text": "Who told the apostles first? A king, some soldiers, or the women?",
-   "key": "qwen:storyteller|0.9|Who told the apostles first? A king, some soldiers, or the women?",
-   "words": [
-    [
-     0.796,
-     0.933,
-     "Who"
-    ],
-    [
-     0.942,
-     1.238,
-     "told"
-    ],
-    [
-     1.257,
-     1.395,
-     "the"
-    ],
-    [
-     1.404,
-     1.806,
-     "apostles"
-    ],
-    [
-     1.832,
-     2.075,
-     "first?"
-    ],
-    [
-     3.155,
-     3.327,
-     "A"
-    ],
-    [
-     3.338,
-     3.576,
-     "king,"
-    ],
-    [
-     3.591,
-     3.829,
-     "some"
-    ],
-    [
-     3.844,
-     4.413,
-     "soldiers,"
-    ],
-    [
-     4.449,
-     4.621,
-     "or"
-    ],
-    [
-     4.632,
-     4.804,
-     "the"
-    ],
-    [
-     4.815,
-     5.185,
-     "women?"
-    ]
-   ],
-   "dur": 5.537
-  },
-  "lead-3": {
-   "text": "The women! But was it only a dream? No! The Catechism says",
-   "key": "qwen:storyteller|0.9|The women! But was it only a dream? No! The Catechism says",
-   "words": [
-    [
-     0.589,
-     0.762,
-     "The"
-    ],
-    [
-     0.773,
-     1.145,
-     "women!"
-    ],
-    [
-     2.308,
-     2.501,
-     "But"
-    ],
-    [
-     2.513,
-     2.706,
-     "was"
-    ],
-    [
-     2.718,
-     2.857,
-     "it"
-    ],
-    [
-     2.866,
-     3.166,
-     "only"
-    ],
-    [
-     3.185,
-     3.325,
-     "a"
-    ],
-    [
-     3.334,
-     3.58,
-     "dream?"
-    ],
-    [
-     4.173,
-     4.559,
-     "No!"
-    ],
-    [
-     5.667,
-     5.829,
-     "The"
-    ],
-    [
-     5.84,
-     6.503,
-     "Catechism"
-    ],
-    [
-     6.545,
-     6.771,
-     "says"
-    ]
-   ],
-   "dur": 7.154
-  },
-  "quote-3": {
-   "text": "The mystery of Christ's resurrection is a real event",
-   "key": "qwen:storyteller|0.81|The mystery of Christ's resurrection is a real event",
-   "words": [
-    [
-     1.275,
-     1.439,
-     "The"
-    ],
-    [
-     1.449,
-     1.928,
-     "mystery"
-    ],
-    [
-     1.958,
-     2.122,
-     "of"
-    ],
-    [
-     2.132,
-     2.611,
-     "Christ's"
-    ],
-    [
-     2.641,
-     3.309,
-     "resurrection"
-    ],
-    [
-     3.351,
-     3.515,
-     "is"
-    ],
-    [
-     3.525,
-     3.689,
-     "a"
-    ],
-    [
-     3.7,
-     3.989,
-     "real"
-    ],
-    [
-     4.008,
-     4.36,
-     "event"
-    ]
-   ],
-   "dur": 4.693
-  },
-  "explain-3": {
-   "text": "Real means it truly happened. That night, the apostles were behind locked doors. And Jesus came and stood with them! They thought he was a ghost. So he asked for something to eat. They gave him a piece of fish, and he ate it! A ghost can't do that.",
-   "key": "qwen:storyteller|0.9|Real means it truly happened. That night, the apostles were behind locked doors. And Jesus came and stood with them! They thought he was a ghost. So he asked for something to eat. They gave him a piece of fish, and he ate it! A ghost can't do that.",
-   "words": [
-    [
-     0.73,
-     0.971,
-     "Real"
-    ],
-    [
-     0.986,
-     1.227,
-     "means"
-    ],
-    [
-     1.243,
-     1.379,
-     "it"
-    ],
-    [
-     1.388,
-     1.681,
-     "truly"
-    ],
-    [
-     1.7,
-     2.046,
-     "happened."
-    ],
-    [
-     3.605,
-     4.514,
-     "That"
-    ],
-    [
-     4.572,
-     5.733,
-     "night,"
-    ],
-    [
-     5.914,
-     5.953,
-     "the"
-    ],
-    [
-     5.955,
-     6.07,
-     "apostles"
-    ],
-    [
-     6.078,
-     6.117,
-     "were"
-    ],
-    [
-     6.12,
-     6.235,
-     "behind"
-    ],
-    [
-     6.242,
-     6.312,
-     "locked"
-    ],
-    [
-     6.316,
-     6.386,
-     "doors."
-    ],
-    [
-     7.33,
-     7.515,
-     "And"
-    ],
-    [
-     7.527,
-     7.865,
-     "Jesus"
-    ],
-    [
-     7.887,
-     8.122,
-     "came"
-    ],
-    [
-     8.137,
-     8.322,
-     "and"
-    ],
-    [
-     8.334,
-     8.57,
-     "stood"
-    ],
-    [
-     8.585,
-     8.769,
-     "with"
-    ],
-    [
-     8.781,
-     8.965,
-     "them!"
-    ],
-    [
-     10.235,
-     10.422,
-     "They"
-    ],
-    [
-     10.433,
-     10.62,
-     "thought"
-    ],
-    [
-     10.632,
-     10.767,
-     "he"
-    ],
-    [
-     10.776,
-     10.963,
-     "was"
-    ],
-    [
-     10.975,
-     11.11,
-     "a"
-    ],
-    [
-     11.118,
-     11.409,
-     "ghost."
-    ],
-    [
-     12.737,
-     12.956,
-     "So"
-    ],
-    [
-     12.97,
-     13.128,
-     "he"
-    ],
-    [
-     13.138,
-     13.418,
-     "asked"
-    ],
-    [
-     13.435,
-     13.654,
-     "for"
-    ],
-    [
-     13.668,
-     14.069,
-     "something"
-    ],
-    [
-     14.095,
-     14.253,
-     "to"
-    ],
-    [
-     14.263,
-     14.421,
-     "eat."
-    ],
-    [
-     15.349,
-     15.542,
-     "They"
-    ],
-    [
-     15.554,
-     15.801,
-     "gave"
-    ],
-    [
-     15.817,
-     16.01,
-     "him"
-    ],
-    [
-     16.022,
-     16.161,
-     "a"
-    ],
-    [
-     16.17,
-     16.363,
-     "piece"
-    ],
-    [
-     16.375,
-     16.515,
-     "of"
-    ],
-    [
-     16.524,
-     16.717,
-     "fish,"
-    ],
-    [
-     17.099,
-     17.25,
-     "and"
-    ],
-    [
-     17.26,
-     17.369,
-     "he"
-    ],
-    [
-     17.376,
-     17.527,
-     "ate"
-    ],
-    [
-     17.536,
-     17.645,
-     "it!"
-    ],
-    [
-     19.155,
-     19.311,
-     "A"
-    ],
-    [
-     19.321,
-     19.655,
-     "ghost"
-    ],
-    [
-     19.676,
-     19.951,
-     "can't"
-    ],
-    [
-     19.968,
-     20.124,
-     "do"
-    ],
-    [
-     20.134,
-     20.348,
-     "that."
-    ]
-   ],
-   "dur": 20.648
-  },
-  "noghost": {
-   "text": "How did Jesus show he was not a ghost? He hid, he ate some fish, or he fell asleep?",
-   "key": "qwen:storyteller|0.9|How did Jesus show he was not a ghost? He hid, he ate some fish, or he fell asleep?",
-   "words": [
-    [
-     0.816,
-     1.022,
-     "How"
-    ],
-    [
-     1.035,
-     1.24,
-     "did"
-    ],
-    [
-     1.253,
-     1.63,
-     "Jesus"
-    ],
-    [
-     1.654,
-     1.86,
-     "show"
-    ],
-    [
-     1.873,
-     2.021,
-     "he"
-    ],
-    [
-     2.031,
-     2.236,
-     "was"
-    ],
-    [
-     2.249,
-     2.455,
-     "not"
-    ],
-    [
-     2.468,
-     2.616,
-     "a"
-    ],
-    [
-     2.626,
-     2.946,
-     "ghost?"
-    ],
-    [
-     3.934,
-     4.146,
-     "He"
-    ],
-    [
-     4.16,
-     4.453,
-     "hid,"
-    ],
-    [
-     4.925,
-     5.1,
-     "he"
-    ],
-    [
-     5.111,
-     5.352,
-     "ate"
-    ],
-    [
-     5.368,
-     5.609,
-     "some"
-    ],
-    [
-     5.624,
-     5.866,
-     "fish,"
-    ],
-    [
-     5.976,
-     6.102,
-     "or"
-    ],
-    [
-     6.11,
-     6.236,
-     "he"
-    ],
-    [
-     6.244,
-     6.418,
-     "fell"
-    ],
-    [
-     6.429,
-     6.699,
-     "asleep?"
-    ]
-   ],
-   "dur": 6.87
-  },
-  "noghost-recap": {
-   "text": "How did Jesus show he was not a ghost? He hid, he ate some fish, or he fell asleep?",
-   "key": "qwen:storyteller|0.9|How did Jesus show he was not a ghost? He hid, he ate some fish, or he fell asleep?",
-   "words": [
-    [
-     0.816,
-     1.022,
-     "How"
-    ],
-    [
-     1.035,
-     1.24,
-     "did"
-    ],
-    [
-     1.253,
-     1.63,
-     "Jesus"
-    ],
-    [
-     1.654,
-     1.86,
-     "show"
-    ],
-    [
-     1.873,
-     2.021,
-     "he"
-    ],
-    [
-     2.031,
-     2.236,
-     "was"
-    ],
-    [
-     2.249,
-     2.455,
-     "not"
-    ],
-    [
-     2.468,
-     2.616,
-     "a"
-    ],
-    [
-     2.626,
-     2.946,
-     "ghost?"
-    ],
-    [
-     3.934,
-     4.146,
-     "He"
-    ],
-    [
-     4.16,
-     4.453,
-     "hid,"
-    ],
-    [
-     4.925,
-     5.1,
-     "he"
-    ],
-    [
-     5.111,
-     5.352,
-     "ate"
-    ],
-    [
-     5.368,
-     5.609,
-     "some"
-    ],
-    [
-     5.624,
-     5.866,
-     "fish,"
-    ],
-    [
-     5.976,
-     6.102,
-     "or"
-    ],
-    [
-     6.11,
-     6.236,
-     "he"
-    ],
-    [
-     6.244,
-     6.418,
-     "fell"
-    ],
-    [
-     6.429,
-     6.699,
-     "asleep?"
-    ]
-   ],
-   "dur": 6.87
-  },
-  "lead-4": {
-   "text": "He ate some fish! And Jesus rose for you and me, too! The Catechism says",
-   "key": "qwen:storyteller|0.9|He ate some fish! And Jesus rose for you and me, too! The Catechism says",
-   "words": [
-    [
-     0.596,
-     0.783,
-     "He"
-    ],
-    [
-     0.795,
-     1.053,
-     "ate"
-    ],
-    [
-     1.07,
-     1.328,
-     "some"
-    ],
-    [
-     1.345,
-     1.604,
-     "fish!"
-    ],
-    [
-     2.388,
-     2.643,
-     "And"
-    ],
-    [
-     2.659,
-     3.128,
-     "Jesus"
-    ],
-    [
-     3.157,
-     3.484,
-     "rose"
-    ],
-    [
-     3.505,
-     3.76,
-     "for"
-    ],
-    [
-     3.776,
-     3.961,
-     "you"
-    ],
-    [
-     3.973,
-     4.228,
-     "and"
-    ],
-    [
-     4.244,
-     4.429,
-     "me,"
-    ],
-    [
-     4.441,
-     4.625,
-     "too!"
-    ],
-    [
-     5.791,
-     5.954,
-     "The"
-    ],
-    [
-     5.964,
-     6.627,
-     "Catechism"
-    ],
-    [
-     6.67,
-     6.895,
-     "says"
-    ]
-   ],
-   "dur": 7.279
-  },
-  "quote-4": {
-   "text": "by his Resurrection, he opens for us the way to a new life.",
-   "key": "qwen:storyteller|0.81|by his Resurrection, he opens for us the way to a new life.",
-   "words": [
-    [
-     0.188,
-     0.442,
-     "by"
-    ],
-    [
-     0.458,
-     0.711,
-     "his"
-    ],
-    [
-     0.727,
-     1.473,
-     "Resurrection,"
-    ],
-    [
-     2.039,
-     2.192,
-     "he"
-    ],
-    [
-     2.202,
-     2.591,
-     "opens"
-    ],
-    [
-     2.616,
-     2.828,
-     "for"
-    ],
-    [
-     2.842,
-     2.995,
-     "us"
-    ],
-    [
-     3.005,
-     3.158,
-     "the"
-    ],
-    [
-     3.168,
-     3.38,
-     "way"
-    ],
-    [
-     3.394,
-     3.547,
-     "to"
-    ],
-    [
-     3.557,
-     3.71,
-     "a"
-    ],
-    [
-     3.72,
-     3.874,
-     "new"
-    ],
-    [
-     3.883,
-     4.155,
-     "life."
-    ]
-   ],
-   "dur": 4.496
-  },
-  "explain-4": {
-   "text": "This is how Eastern icons show it. Jesus breaks down the doors of death! He takes Adam and Eve by the hand, and pulls them up out of their graves. One day he will raise us up, too, body and soul. So when someone we love dies, we are sad, but we have hope. We can be together again.",
-   "key": "qwen:storyteller|0.9|This is how Eastern icons show it. Jesus breaks down the doors of death! He takes Adam and Eve by the hand, and pulls them up out of their graves. One day he will raise us up, too, body and soul. So when someone we love dies, we are sad, but we have hope. We can be together again.",
-   "words": [
-    [
-     0.79,
-     1.012,
-     "This"
-    ],
-    [
-     1.027,
-     1.187,
-     "is"
-    ],
-    [
-     1.197,
-     1.42,
-     "how"
-    ],
-    [
-     1.434,
-     1.78,
-     "Eastern"
-    ],
-    [
-     1.802,
-     2.21,
-     "icons"
-    ],
-    [
-     2.236,
-     2.458,
-     "show"
-    ],
-    [
-     2.472,
-     2.633,
-     "it."
-    ],
-    [
-     3.586,
-     3.977,
-     "Jesus"
-    ],
-    [
-     4.002,
-     4.393,
-     "breaks"
-    ],
-    [
-     4.418,
-     4.69,
-     "down"
-    ],
-    [
-     4.708,
-     4.862,
-     "the"
-    ],
-    [
-     4.872,
-     5.144,
-     "doors"
-    ],
-    [
-     5.161,
-     5.315,
-     "of"
-    ],
-    [
-     5.325,
-     5.538,
-     "death!"
-    ],
-    [
-     6.77,
-     6.928,
-     "He"
-    ],
-    [
-     6.938,
-     7.279,
-     "takes"
-    ],
-    [
-     7.301,
-     7.581,
-     "Adam"
-    ],
-    [
-     7.599,
-     7.818,
-     "and"
-    ],
-    [
-     7.832,
-     7.991,
-     "Eve"
-    ],
-    [
-     8.001,
-     8.22,
-     "by"
-    ],
-    [
-     8.234,
-     8.392,
-     "the"
-    ],
-    [
-     8.403,
-     8.683,
-     "hand,"
-    ],
-    [
-     9.138,
-     9.338,
-     "and"
-    ],
-    [
-     9.351,
-     9.607,
-     "pulls"
-    ],
-    [
-     9.624,
-     9.824,
-     "them"
-    ],
-    [
-     9.837,
-     9.982,
-     "up"
-    ],
-    [
-     9.991,
-     10.192,
-     "out"
-    ],
-    [
-     10.205,
-     10.349,
-     "of"
-    ],
-    [
-     10.359,
-     10.559,
-     "their"
-    ],
-    [
-     10.572,
-     10.94,
-     "graves."
-    ],
-    [
-     12.077,
-     12.3,
-     "One"
-    ],
-    [
-     12.314,
-     12.538,
-     "day"
-    ],
-    [
-     12.552,
-     12.714,
-     "he"
-    ],
-    [
-     12.724,
-     12.947,
-     "will"
-    ],
-    [
-     12.962,
-     13.247,
-     "raise"
-    ],
-    [
-     13.265,
-     13.427,
-     "us"
-    ],
-    [
-     13.437,
-     13.598,
-     "up,"
-    ],
-    [
-     13.763,
-     14.081,
-     "too,"
-    ],
-    [
-     14.498,
-     14.831,
-     "body"
-    ],
-    [
-     14.853,
-     15.113,
-     "and"
-    ],
-    [
-     15.13,
-     15.463,
-     "soul."
-    ],
-    [
-     16.747,
-     16.985,
-     "So"
-    ],
-    [
-     17.0,
-     17.238,
-     "when"
-    ],
-    [
-     17.253,
-     17.689,
-     "someone"
-    ],
-    [
-     17.717,
-     17.889,
-     "we"
-    ],
-    [
-     17.9,
-     18.137,
-     "love"
-    ],
-    [
-     18.153,
-     18.456,
-     "dies,"
-    ],
-    [
-     18.569,
-     18.808,
-     "we"
-    ],
-    [
-     18.823,
-     19.062,
-     "are"
-    ],
-    [
-     19.077,
-     19.408,
-     "sad,"
-    ],
-    [
-     20.031,
-     20.221,
-     "but"
-    ],
-    [
-     20.233,
-     20.37,
-     "we"
-    ],
-    [
-     20.379,
-     20.569,
-     "have"
-    ],
-    [
-     20.581,
-     20.824,
-     "hope."
-    ],
-    [
-     21.71,
-     21.887,
-     "We"
-    ],
-    [
-     21.899,
-     22.144,
-     "can"
-    ],
-    [
-     22.16,
-     22.337,
-     "be"
-    ],
-    [
-     22.348,
-     22.798,
-     "together"
-    ],
-    [
-     22.827,
-     23.14,
-     "again."
-    ]
-   ],
-   "dur": 23.35
-  },
-  "raiseus": {
-   "text": "What will Jesus do for us one day? Raise us up, forget about us, or turn us into angels?",
-   "key": "qwen:storyteller|0.9|What will Jesus do for us one day? Raise us up, forget about us, or turn us into angels?",
-   "words": [
-    [
-     0.82,
-     1.019,
-     "What"
-    ],
-    [
-     1.032,
-     1.231,
-     "will"
-    ],
-    [
-     1.244,
-     1.61,
-     "Jesus"
-    ],
-    [
-     1.633,
-     1.777,
-     "do"
-    ],
-    [
-     1.786,
-     1.986,
-     "for"
-    ],
-    [
-     1.998,
-     2.142,
-     "us"
-    ],
-    [
-     2.152,
-     2.351,
-     "one"
-    ],
-    [
-     2.364,
-     2.563,
-     "day?"
-    ],
-    [
-     3.65,
-     3.969,
-     "Raise"
-    ],
-    [
-     3.99,
-     4.17,
-     "us"
-    ],
-    [
-     4.182,
-     4.362,
-     "up,"
-    ],
-    [
-     4.373,
-     4.762,
-     "forget"
-    ],
-    [
-     4.787,
-     5.175,
-     "about"
-    ],
-    [
-     5.2,
-     5.38,
-     "us,"
-    ],
-    [
-     5.392,
-     5.572,
-     "or"
-    ],
-    [
-     5.584,
-     5.833,
-     "turn"
-    ],
-    [
-     5.849,
-     6.03,
-     "us"
-    ],
-    [
-     6.041,
-     6.36,
-     "into"
-    ],
-    [
-     6.381,
-     6.977,
-     "angels?"
-    ]
-   ],
-   "dur": 7.137
-  },
-  "raiseus-recap": {
-   "text": "What will Jesus do for us one day? Raise us up, forget about us, or turn us into angels?",
-   "key": "qwen:storyteller|0.9|What will Jesus do for us one day? Raise us up, forget about us, or turn us into angels?",
-   "words": [
-    [
-     0.82,
-     1.019,
-     "What"
-    ],
-    [
-     1.032,
-     1.231,
-     "will"
-    ],
-    [
-     1.244,
-     1.61,
-     "Jesus"
-    ],
-    [
-     1.633,
-     1.777,
-     "do"
-    ],
-    [
-     1.786,
-     1.986,
-     "for"
-    ],
-    [
-     1.998,
-     2.142,
-     "us"
-    ],
-    [
-     2.152,
-     2.351,
-     "one"
-    ],
-    [
-     2.364,
-     2.563,
-     "day?"
-    ],
-    [
-     3.65,
-     3.969,
-     "Raise"
-    ],
-    [
-     3.99,
-     4.17,
-     "us"
-    ],
-    [
-     4.182,
-     4.362,
-     "up,"
-    ],
-    [
-     4.373,
-     4.762,
-     "forget"
-    ],
-    [
-     4.787,
-     5.175,
-     "about"
-    ],
-    [
-     5.2,
-     5.38,
-     "us,"
-    ],
-    [
-     5.392,
-     5.572,
-     "or"
-    ],
-    [
-     5.584,
-     5.833,
-     "turn"
-    ],
-    [
-     5.849,
-     6.03,
-     "us"
-    ],
-    [
-     6.041,
-     6.36,
-     "into"
-    ],
-    [
-     6.381,
-     6.977,
-     "angels?"
-    ]
-   ],
-   "dur": 7.137
-  },
-  "lead-5": {
-   "text": "Raise us up! So when do we celebrate? An Eastern Catholic catechism says",
-   "key": "qwen:storyteller|0.9|Raise us up! So when do we celebrate? An Eastern Catholic catechism says",
-   "words": [
-    [
-     0.537,
-     0.847,
-     "Raise"
-    ],
-    [
-     0.867,
-     1.042,
-     "us"
-    ],
-    [
-     1.053,
-     1.228,
-     "up!"
-    ],
-    [
-     2.451,
-     2.625,
-     "So"
-    ],
-    [
-     2.637,
-     2.811,
-     "when"
-    ],
-    [
-     2.822,
-     2.947,
-     "do"
-    ],
-    [
-     2.956,
-     3.081,
-     "we"
-    ],
-    [
-     3.089,
-     3.553,
-     "celebrate?"
-    ],
-    [
-     4.262,
-     4.44,
-     "An"
-    ],
-    [
-     4.451,
-     4.835,
-     "Eastern"
-    ],
-    [
-     4.859,
-     5.311,
-     "Catholic"
-    ],
-    [
-     5.339,
-     6.065,
-     "catechism"
-    ],
-    [
-     6.111,
-     6.357,
-     "says"
-    ]
-   ],
-   "dur": 6.479
-  },
-  "quote-5": {
-   "text": "On Sunday ... the Church celebrates the Resurrection of Christ",
-   "key": "qwen:storyteller|0.81|On Sunday ... the Church celebrates the Resurrection of Christ",
-   "words": [
-    [
-     0.354,
-     0.521,
-     "On"
-    ],
-    [
-     0.532,
-     0.954,
-     "Sunday"
-    ],
-    [
-     0.981,
-     1.083,
-     "..."
-    ],
-    [
-     2.454,
-     2.615,
-     "the"
-    ],
-    [
-     2.625,
-     2.973,
-     "Church"
-    ],
-    [
-     2.995,
-     3.653,
-     "celebrates"
-    ],
-    [
-     3.695,
-     3.857,
-     "the"
-    ],
-    [
-     3.867,
-     4.525,
-     "Resurrection"
-    ],
-    [
-     4.567,
-     4.728,
-     "of"
-    ],
-    [
-     4.738,
-     5.148,
-     "Christ"
-    ]
-   ],
-   "dur": 5.309
-  },
-  "explain-5": {
-   "text": "That is why we go to church on Sunday. And once a year comes the biggest feast of all, Easter! Many Eastern Christians call it Pascha. In the dark of night, they walk around the church with candles. The priest knocks on the doors with his cross, and the doors open wide! And they tell each other, Christ is risen! Indeed, he is risen!",
-   "key": "qwen:storyteller|0.9|That is why we go to church on Sunday. And once a year comes the biggest feast of all, Easter! Many Eastern Christians call it Pascha. In the dark of night, they walk around the church with candles. The priest knocks on the doors with his cross, and the doors open wide! And they tell each other, Christ is risen! Indeed, he is risen!|{\"Pascha\": \"Paska\"}",
-   "words": [
-    [
-     0.826,
-     1.006,
-     "That"
-    ],
-    [
-     1.017,
-     1.147,
-     "is"
-    ],
-    [
-     1.156,
-     1.336,
-     "why"
-    ],
-    [
-     1.347,
-     1.477,
-     "we"
-    ],
-    [
-     1.485,
-     1.665,
-     "go"
-    ],
-    [
-     1.677,
-     1.807,
-     "to"
-    ],
-    [
-     1.815,
-     2.095,
-     "church"
-    ],
-    [
-     2.113,
-     2.243,
-     "on"
-    ],
-    [
-     2.251,
-     2.581,
-     "Sunday."
-    ],
-    [
-     3.629,
-     3.85,
-     "And"
-    ],
-    [
-     3.864,
-     4.147,
-     "once"
-    ],
-    [
-     4.165,
-     4.324,
-     "a"
-    ],
-    [
-     4.334,
-     4.555,
-     "year"
-    ],
-    [
-     4.569,
-     4.852,
-     "comes"
-    ],
-    [
-     4.87,
-     5.029,
-     "the"
-    ],
-    [
-     5.039,
-     5.445,
-     "biggest"
-    ],
-    [
-     5.47,
-     5.753,
-     "feast"
-    ],
-    [
-     5.771,
-     5.93,
-     "of"
-    ],
-    [
-     5.94,
-     6.1,
-     "all,"
-    ],
-    [
-     6.11,
-     6.392,
-     "Easter!"
-    ],
-    [
-     7.657,
-     7.934,
-     "Many"
-    ],
-    [
-     7.952,
-     8.29,
-     "Eastern"
-    ],
-    [
-     8.311,
-     8.89,
-     "Christians"
-    ],
-    [
-     8.927,
-     9.144,
-     "call"
-    ],
-    [
-     9.158,
-     9.315,
-     "it"
-    ],
-    [
-     9.325,
-     9.602,
-     "Pascha."
-    ],
-    [
-     10.87,
-     11.022,
-     "In"
-    ],
-    [
-     11.032,
-     11.184,
-     "the"
-    ],
-    [
-     11.193,
-     11.462,
-     "dark"
-    ],
-    [
-     11.479,
-     11.631,
-     "of"
-    ],
-    [
-     11.641,
-     11.91,
-     "night,"
-    ],
-    [
-     12.352,
-     12.552,
-     "they"
-    ],
-    [
-     12.564,
-     12.764,
-     "walk"
-    ],
-    [
-     12.777,
-     13.143,
-     "around"
-    ],
-    [
-     13.166,
-     13.311,
-     "the"
-    ],
-    [
-     13.32,
-     13.631,
-     "church"
-    ],
-    [
-     13.651,
-     13.85,
-     "with"
-    ],
-    [
-     13.863,
-     14.285,
-     "candles."
-    ],
-    [
-     15.123,
-     15.289,
-     "The"
-    ],
-    [
-     15.299,
-     15.655,
-     "priest"
-    ],
-    [
-     15.678,
-     15.97,
-     "knocks"
-    ],
-    [
-     15.989,
-     16.154,
-     "on"
-    ],
-    [
-     16.165,
-     16.33,
-     "the"
-    ],
-    [
-     16.341,
-     16.633,
-     "doors"
-    ],
-    [
-     16.652,
-     16.881,
-     "with"
-    ],
-    [
-     16.895,
-     17.124,
-     "his"
-    ],
-    [
-     17.139,
-     17.431,
-     "cross,"
-    ],
-    [
-     17.942,
-     18.157,
-     "and"
-    ],
-    [
-     18.171,
-     18.326,
-     "the"
-    ],
-    [
-     18.336,
-     18.611,
-     "doors"
-    ],
-    [
-     18.629,
-     18.963,
-     "open"
-    ],
-    [
-     18.984,
-     19.259,
-     "wide!"
-    ],
-    [
-     20.42,
-     20.618,
-     "And"
-    ],
-    [
-     20.631,
-     20.828,
-     "they"
-    ],
-    [
-     20.841,
-     21.039,
-     "tell"
-    ],
-    [
-     21.052,
-     21.249,
-     "each"
-    ],
-    [
-     21.262,
-     21.46,
-     "other,"
-    ],
-    [
-     22.115,
-     22.545,
-     "Christ"
-    ],
-    [
-     22.573,
-     22.742,
-     "is"
-    ],
-    [
-     22.753,
-     23.118,
-     "risen!"
-    ],
-    [
-     24.089,
-     24.66,
-     "Indeed,"
-    ],
-    [
-     25.201,
-     25.339,
-     "he"
-    ],
-    [
-     25.348,
-     25.487,
-     "is"
-    ],
-    [
-     25.495,
-     25.793,
-     "risen!"
-    ]
-   ],
-   "dur": 25.981
-  },
-  "celebrate": {
-   "text": "When do we celebrate that Jesus is risen? Only one time, when it snows, or every Sunday?",
-   "key": "qwen:storyteller|0.9|When do we celebrate that Jesus is risen? Only one time, when it snows, or every Sunday?",
-   "words": [
-    [
-     0.441,
-     0.642,
-     "When"
-    ],
-    [
-     0.654,
-     0.799,
-     "do"
-    ],
-    [
-     0.808,
-     0.953,
-     "we"
-    ],
-    [
-     0.962,
-     1.497,
-     "celebrate"
-    ],
-    [
-     1.531,
-     1.731,
-     "that"
-    ],
-    [
-     1.744,
-     2.111,
-     "Jesus"
-    ],
-    [
-     2.135,
-     2.28,
-     "is"
-    ],
-    [
-     2.289,
-     2.601,
-     "risen?"
-    ],
-    [
-     3.54,
-     3.972,
-     "Only"
-    ],
-    [
-     3.999,
-     4.277,
-     "one"
-    ],
-    [
-     4.294,
-     4.649,
-     "time,"
-    ],
-    [
-     4.672,
-     4.949,
-     "when"
-    ],
-    [
-     4.967,
-     5.167,
-     "it"
-    ],
-    [
-     5.18,
-     5.612,
-     "snows,"
-    ],
-    [
-     5.639,
-     5.84,
-     "or"
-    ],
-    [
-     5.853,
-     6.207,
-     "every"
-    ],
-    [
-     6.23,
-     6.739,
-     "Sunday?"
-    ]
-   ],
-   "dur": 6.959
-  },
-  "celebrate-recap": {
-   "text": "When do we celebrate that Jesus is risen? Only one time, when it snows, or every Sunday?",
-   "key": "qwen:storyteller|0.9|When do we celebrate that Jesus is risen? Only one time, when it snows, or every Sunday?",
-   "words": [
-    [
-     0.441,
-     0.642,
-     "When"
-    ],
-    [
-     0.654,
-     0.799,
-     "do"
-    ],
-    [
-     0.808,
-     0.953,
-     "we"
-    ],
-    [
-     0.962,
-     1.497,
-     "celebrate"
-    ],
-    [
-     1.531,
-     1.731,
-     "that"
-    ],
-    [
-     1.744,
-     2.111,
-     "Jesus"
-    ],
-    [
-     2.135,
-     2.28,
-     "is"
-    ],
-    [
-     2.289,
-     2.601,
-     "risen?"
-    ],
-    [
-     3.54,
-     3.972,
-     "Only"
-    ],
-    [
-     3.999,
-     4.277,
-     "one"
-    ],
-    [
-     4.294,
-     4.649,
-     "time,"
-    ],
-    [
-     4.672,
-     4.949,
-     "when"
-    ],
-    [
-     4.967,
-     5.167,
-     "it"
-    ],
-    [
-     5.18,
-     5.612,
-     "snows,"
-    ],
-    [
-     5.639,
-     5.84,
-     "or"
-    ],
-    [
-     5.853,
-     6.207,
-     "every"
-    ],
-    [
-     6.23,
-     6.739,
-     "Sunday?"
-    ]
-   ],
-   "dur": 6.959
-  },
-  "teach": {
-   "text": "Every Sunday! Now you're the teacher! Which sentence goes on the board? Jesus was only asleep. Jesus rose from the dead. Or, Jesus' friends had a dream?",
-   "key": "qwen:storyteller|0.9|Every Sunday! Now you're the teacher! Which sentence goes on the board? Jesus was only asleep. Jesus rose from the dead. Or, Jesus' friends had a dream?",
-   "words": [
-    [
-     0.827,
-     1.136,
-     "Every"
-    ],
-    [
-     1.156,
-     1.601,
-     "Sunday!"
-    ],
-    [
-     2.622,
-     2.866,
-     "Now"
-    ],
-    [
-     2.881,
-     3.125,
-     "you're"
-    ],
-    [
-     3.14,
-     3.316,
-     "the"
-    ],
-    [
-     3.327,
-     3.706,
-     "teacher!"
-    ],
-    [
-     4.92,
-     5.171,
-     "Which"
-    ],
-    [
-     5.187,
-     5.6,
-     "sentence"
-    ],
-    [
-     5.627,
-     5.877,
-     "goes"
-    ],
-    [
-     5.893,
-     6.035,
-     "on"
-    ],
-    [
-     6.044,
-     6.185,
-     "the"
-    ],
-    [
-     6.194,
-     6.445,
-     "board?"
-    ],
-    [
-     7.525,
-     7.911,
-     "Jesus"
-    ],
-    [
-     7.936,
-     8.147,
-     "was"
-    ],
-    [
-     8.16,
-     8.488,
-     "only"
-    ],
-    [
-     8.509,
-     8.837,
-     "asleep."
-    ],
-    [
-     10.023,
-     10.423,
-     "Jesus"
-    ],
-    [
-     10.449,
-     10.728,
-     "rose"
-    ],
-    [
-     10.746,
-     11.025,
-     "from"
-    ],
-    [
-     11.043,
-     11.201,
-     "the"
-    ],
-    [
-     11.211,
-     11.43,
-     "dead."
-    ],
-    [
-     12.368,
-     12.78,
-     "Or,"
-    ],
-    [
-     13.178,
-     13.517,
-     "Jesus'"
-    ],
-    [
-     13.538,
-     13.877,
-     "friends"
-    ],
-    [
-     13.898,
-     14.083,
-     "had"
-    ],
-    [
-     14.095,
-     14.228,
-     "a"
-    ],
-    [
-     14.237,
-     14.473,
-     "dream?"
-    ]
-   ],
-   "dur": 14.639
-  },
-  "teach-recap": {
-   "text": "True or false? Jesus is alive right now.",
-   "key": "qwen:storyteller|0.9|True or false? Jesus is alive right now.",
-   "words": [
-    [
-     0.302,
-     0.561,
-     "True"
-    ],
-    [
-     0.578,
-     0.765,
-     "or"
-    ],
-    [
-     0.777,
-     1.107,
-     "false?"
-    ],
-    [
-     2.029,
-     2.469,
-     "Jesus"
-    ],
-    [
-     2.498,
-     2.671,
-     "is"
-    ],
-    [
-     2.682,
-     3.056,
-     "alive"
-    ],
-    [
-     3.08,
-     3.387,
-     "right"
-    ],
-    [
-     3.406,
-     3.647,
-     "now."
-    ]
-   ],
-   "dur": 3.848
-  },
-  "taught": {
-   "text": "Your class learned it! Jesus is alive!",
-   "key": "qwen:storyteller|0.9|Your class learned it! Jesus is alive!",
-   "words": [
-    [
-     0.682,
-     0.878,
-     "Your"
-    ],
-    [
-     0.891,
-     1.141,
-     "class"
-    ],
-    [
-     1.157,
-     1.407,
-     "learned"
-    ],
-    [
-     1.423,
-     1.565,
-     "it!"
-    ],
-    [
-     2.925,
-     3.378,
-     "Jesus"
-    ],
-    [
-     3.407,
-     3.586,
-     "is"
-    ],
-    [
-     3.597,
-     3.982,
-     "alive!"
-    ]
-   ],
-   "dur": 4.203
-  },
-  "remember": {
-   "text": "Let's remember! Five quick questions.",
-   "key": "qwen:storyteller|0.9|Let's remember! Five quick questions.",
-   "words": [
-    [
-     0.74,
-     1.056,
-     "Let's"
-    ],
-    [
-     1.076,
-     1.598,
-     "remember!"
-    ],
-    [
-     2.806,
-     3.061,
-     "Five"
-    ],
-    [
-     3.077,
-     3.332,
-     "quick"
-    ],
-    [
-     3.348,
-     3.88,
-     "questions."
-    ]
-   ],
-   "dur": 4.026
-  },
-  "goodbye": {
-   "text": "Great remembering! And when somebody tells you, Christ is risen, you can answer, indeed, he is risen! See you next time.",
-   "key": "qwen:storyteller|0.9|Great remembering! And when somebody tells you, Christ is risen, you can answer, indeed, he is risen! See you next time.",
-   "words": [
-    [
-     0.478,
-     0.741,
-     "Great"
-    ],
-    [
-     0.758,
-     1.256,
-     "remembering!"
-    ],
-    [
-     2.085,
-     2.327,
-     "And"
-    ],
-    [
-     2.342,
-     2.584,
-     "when"
-    ],
-    [
-     2.6,
-     3.11,
-     "somebody"
-    ],
-    [
-     3.143,
-     3.452,
-     "tells"
-    ],
-    [
-     3.471,
-     3.646,
-     "you,"
-    ],
-    [
-     3.657,
-     4.1,
-     "Christ"
-    ],
-    [
-     4.129,
-     4.303,
-     "is"
-    ],
-    [
-     4.314,
-     4.69,
-     "risen,"
-    ],
-    [
-     4.714,
-     4.889,
-     "you"
-    ],
-    [
-     4.9,
-     5.142,
-     "can"
-    ],
-    [
-     5.157,
-     5.466,
-     "answer,"
-    ],
-    [
-     5.486,
-     5.862,
-     "indeed,"
-    ],
-    [
-     5.886,
-     6.061,
-     "he"
-    ],
-    [
-     6.072,
-     6.247,
-     "is"
-    ],
-    [
-     6.258,
-     6.634,
-     "risen!"
-    ],
-    [
-     7.684,
-     7.819,
-     "See"
-    ],
-    [
-     7.827,
-     7.962,
-     "you"
-    ],
-    [
-     7.971,
-     8.261,
-     "next"
-    ],
-    [
-     8.279,
-     8.518,
-     "time."
-    ]
-   ],
-   "dur": 8.701
+   "dur": 6.064
   },
   "explain-1": {
    "text": "He has risen! He is alive again! Some women came to his tomb with sweet spices. But the big stone was rolled away, and an angel was there! The tomb was empty! One of the women, Mary Magdalene, stood there crying. Then a man said her name. Mary! And she knew. It was Jesus! So Mary Magdalene hurried to tell the apostles, I have seen the Lord!",
-   "key": "qwen:storyteller|0.9|He has risen! He is alive again! Some women came to his tomb with sweet spices. But the big stone was rolled away, and an angel was there! The tomb was empty! One of the women, Mary Magdalene, stood there crying. Then a man said her name. Mary! And she knew. It was Jesus! So Mary Magdalene hurried to tell the apostles, I have seen the Lord!",
+   "key": "qwen:own-f|1.0|He has risen! He is alive again! Some women came to his tomb with sweet spices. But the big stone was rolled away, and an angel was there! The tomb was empty! One of the women, Mary Magdalene, stood there crying. Then a man said her name. Mary! And she knew. It was Jesus! So Mary Magdalene hurried to tell the apostles, I have seen the Lord!",
    "words": [
     [
-     0.656,
-     0.793,
+     0.432,
+     0.583,
      "He"
     ],
     [
-     0.801,
-     0.99,
+     0.593,
+     0.802,
      "has"
     ],
     [
-     1.002,
-     1.296,
+     0.815,
+     1.141,
      "risen!"
     ],
     [
-     2.476,
-     2.646,
+     2.017,
+     2.15,
      "He"
     ],
     [
-     2.657,
-     2.827,
+     2.158,
+     2.291,
      "is"
     ],
     [
-     2.838,
-     3.205,
+     2.3,
+     2.586,
      "alive"
     ],
     [
-     3.228,
-     3.529,
+     2.605,
+     2.84,
      "again!"
     ],
     [
-     4.753,
-     4.982,
+     3.906,
+     4.11,
      "Some"
     ],
     [
-     4.996,
-     5.352,
+     4.123,
+     4.441,
      "women"
     ],
     [
-     5.374,
-     5.667,
+     4.461,
+     4.722,
      "came"
     ],
     [
-     5.685,
-     5.85,
+     4.739,
+     4.887,
      "to"
     ],
     [
-     5.861,
-     6.089,
+     4.896,
+     5.1,
      "his"
     ],
     [
-     6.104,
-     6.333,
+     5.113,
+     5.318,
      "tomb"
     ],
     [
-     6.347,
-     6.576,
+     5.331,
+     5.535,
      "with"
     ],
     [
-     6.59,
-     6.882,
+     5.548,
+     5.809,
      "sweet"
     ],
     [
-     6.901,
-     7.384,
+     5.826,
+     6.257,
      "spices."
     ],
     [
-     8.095,
-     8.323,
+     7.139,
+     7.324,
      "But"
     ],
     [
-     8.337,
-     8.502,
+     7.336,
+     7.47,
      "the"
     ],
     [
-     8.512,
-     8.739,
+     7.478,
+     7.663,
      "big"
     ],
     [
-     8.754,
-     9.108,
+     7.675,
+     7.963,
      "stone"
     ],
     [
-     9.13,
-     9.358,
+     7.981,
+     8.166,
      "was"
     ],
     [
-     9.372,
-     9.726,
+     8.178,
+     8.466,
      "rolled"
     ],
     [
-     9.749,
-     10.039,
+     8.484,
+     8.721,
      "away,"
     ],
     [
-     10.179,
-     10.295,
+     8.736,
+     8.921,
      "and"
     ],
     [
-     10.303,
-     10.387,
+     8.932,
+     9.066,
      "an"
     ],
     [
-     10.392,
-     10.637,
+     9.075,
+     9.465,
      "angel"
     ],
     [
-     10.653,
-     10.769,
+     9.49,
+     9.675,
      "was"
     ],
     [
-     10.777,
-     10.893,
+     9.687,
+     9.872,
      "there!"
     ],
     [
-     11.803,
-     11.975,
+     10.617,
+     10.781,
      "The"
     ],
     [
-     11.986,
-     12.224,
+     10.791,
+     11.018,
      "tomb"
     ],
     [
-     12.24,
-     12.478,
+     11.032,
+     11.259,
      "was"
     ],
     [
-     12.493,
-     12.864,
+     11.274,
+     11.626,
      "empty!"
     ],
     [
-     14.267,
-     14.505,
+     12.368,
+     12.562,
      "One"
     ],
     [
-     14.521,
-     14.693,
+     12.575,
+     12.715,
      "of"
     ],
     [
-     14.704,
-     14.876,
+     12.724,
+     12.864,
      "the"
     ],
     [
-     14.887,
-     15.259,
+     12.873,
+     13.176,
      "women,"
     ],
     [
-     15.282,
-     15.587,
+     13.195,
+     13.444,
      "Mary"
     ],
     [
-     15.607,
-     16.243,
+     13.459,
+     13.978,
      "Magdalene,"
     ],
     [
-     16.284,
-     16.589,
+     14.011,
+     14.259,
      "stood"
     ],
     [
-     16.608,
-     16.847,
+     14.275,
+     14.47,
      "there"
     ],
     [
-     16.862,
-     17.299,
+     14.482,
+     14.838,
      "crying."
     ],
     [
-     18.198,
-     18.442,
+     15.601,
+     15.786,
      "Then"
     ],
     [
-     18.457,
-     18.634,
+     15.798,
+     15.931,
      "a"
     ],
     [
-     18.645,
-     18.889,
+     15.94,
+     16.125,
      "man"
     ],
     [
-     18.904,
-     19.148,
+     16.137,
+     16.322,
      "said"
     ],
     [
-     19.164,
-     19.34,
+     16.334,
+     16.468,
      "her"
     ],
     [
-     19.351,
-     19.663,
+     16.476,
+     16.713,
      "name."
     ],
     [
-     20.764,
-     21.206,
+     18.347,
+     18.706,
      "Mary!"
     ],
     [
-     22.281,
-     22.542,
+     19.325,
+     19.616,
      "And"
     ],
     [
-     22.559,
-     22.747,
+     19.635,
+     19.846,
      "she"
     ],
     [
-     22.759,
-     22.947,
+     19.859,
+     20.07,
      "knew."
     ],
     [
-     24.173,
-     24.367,
+     20.85,
+     21.02,
      "It"
     ],
     [
-     24.38,
-     24.648,
+     21.031,
+     21.267,
      "was"
     ],
     [
-     24.666,
-     25.158,
+     21.282,
+     21.713,
      "Jesus!"
     ],
     [
-     26.351,
-     26.574,
+     22.908,
+     23.127,
      "So"
     ],
     [
-     26.588,
-     26.874,
+     23.141,
+     23.422,
      "Mary"
     ],
     [
-     26.893,
-     27.489,
+     23.44,
+     24.025,
      "Magdalene"
     ],
     [
-     27.527,
-     27.875,
+     24.062,
+     24.403,
      "hurried"
     ],
     [
-     27.897,
-     28.059,
+     24.425,
+     24.584,
      "to"
     ],
     [
-     28.069,
-     28.293,
+     24.594,
+     24.813,
      "tell"
     ],
     [
-     28.307,
-     28.468,
+     24.827,
+     24.986,
      "the"
     ],
     [
-     28.479,
-     28.951,
+     24.996,
+     25.459,
      "apostles,"
     ],
     [
-     29.535,
-     29.702,
+     26.021,
+     26.224,
      "I"
     ],
     [
-     29.712,
-     29.944,
+     26.236,
+     26.517,
      "have"
     ],
     [
-     29.958,
-     30.19,
+     26.535,
+     26.815,
      "seen"
     ],
     [
-     30.204,
-     30.371,
+     26.833,
+     27.035,
      "the"
     ],
     [
-     30.382,
-     30.677,
+     27.048,
+     27.406,
      "Lord!"
     ]
    ],
-   "dur": 31.032
+   "dur": 28.038
+  },
+  "messengers": {
+   "text": "Who told the apostles first? A king, some soldiers, or the women?",
+   "key": "qwen:own-f|1.0|Who told the apostles first? A king, some soldiers, or the women?",
+   "words": [
+    [
+     0.346,
+     0.528,
+     "Who"
+    ],
+    [
+     0.539,
+     0.93,
+     "told"
+    ],
+    [
+     0.955,
+     1.137,
+     "the"
+    ],
+    [
+     1.148,
+     1.679,
+     "apostles"
+    ],
+    [
+     1.712,
+     2.033,
+     "first?"
+    ],
+    [
+     2.569,
+     2.747,
+     "A"
+    ],
+    [
+     2.759,
+     3.006,
+     "king,"
+    ],
+    [
+     3.022,
+     3.269,
+     "some"
+    ],
+    [
+     3.285,
+     3.875,
+     "soldiers,"
+    ],
+    [
+     3.913,
+     4.092,
+     "or"
+    ],
+    [
+     4.103,
+     4.282,
+     "the"
+    ],
+    [
+     4.293,
+     4.678,
+     "women?"
+    ]
+   ],
+   "dur": 5.48
+  },
+  "messengers-recap": {
+   "text": "Who told the apostles first? A king, some soldiers, or the women?",
+   "key": "qwen:own-f|1.0|Who told the apostles first? A king, some soldiers, or the women?",
+   "words": [
+    [
+     0.346,
+     0.528,
+     "Who"
+    ],
+    [
+     0.539,
+     0.93,
+     "told"
+    ],
+    [
+     0.955,
+     1.137,
+     "the"
+    ],
+    [
+     1.148,
+     1.679,
+     "apostles"
+    ],
+    [
+     1.712,
+     2.033,
+     "first?"
+    ],
+    [
+     2.569,
+     2.747,
+     "A"
+    ],
+    [
+     2.759,
+     3.006,
+     "king,"
+    ],
+    [
+     3.022,
+     3.269,
+     "some"
+    ],
+    [
+     3.285,
+     3.875,
+     "soldiers,"
+    ],
+    [
+     3.913,
+     4.092,
+     "or"
+    ],
+    [
+     4.103,
+     4.282,
+     "the"
+    ],
+    [
+     4.293,
+     4.678,
+     "women?"
+    ]
+   ],
+   "dur": 5.48
+  },
+  "lead-3": {
+   "text": "The women! But was it only a dream? No! The Catechism says",
+   "key": "qwen:own-f|1.0|The women! But was it only a dream? No! The Catechism says",
+   "words": [
+    [
+     0.41,
+     0.538,
+     "The"
+    ],
+    [
+     0.546,
+     0.823,
+     "women!"
+    ],
+    [
+     1.465,
+     1.669,
+     "But"
+    ],
+    [
+     1.683,
+     1.887,
+     "was"
+    ],
+    [
+     1.9,
+     2.048,
+     "it"
+    ],
+    [
+     2.058,
+     2.377,
+     "only"
+    ],
+    [
+     2.397,
+     2.545,
+     "a"
+    ],
+    [
+     2.554,
+     2.816,
+     "dream?"
+    ],
+    [
+     3.297,
+     3.691,
+     "No!"
+    ],
+    [
+     4.191,
+     4.349,
+     "The"
+    ],
+    [
+     4.359,
+     5.002,
+     "Catechism"
+    ],
+    [
+     5.043,
+     5.261,
+     "says"
+    ]
+   ],
+   "dur": 5.614
+  },
+  "quote-3": {
+   "text": "The mystery of Christ's resurrection is a real event",
+   "key": "qwen:own-f|0.9|The mystery of Christ's resurrection is a real event",
+   "words": [
+    [
+     0.353,
+     0.559,
+     "The"
+    ],
+    [
+     0.572,
+     1.172,
+     "mystery"
+    ],
+    [
+     1.21,
+     1.415,
+     "of"
+    ],
+    [
+     1.429,
+     2.029,
+     "Christ's"
+    ],
+    [
+     2.067,
+     2.904,
+     "resurrection"
+    ],
+    [
+     2.958,
+     3.163,
+     "is"
+    ],
+    [
+     3.176,
+     3.381,
+     "a"
+    ],
+    [
+     3.394,
+     3.758,
+     "real"
+    ],
+    [
+     3.781,
+     4.223,
+     "event"
+    ]
+   ],
+   "dur": 4.566
+  },
+  "explain-3": {
+   "text": "Real means it truly happened. That night, the apostles were behind locked doors. And Jesus came and stood with them! They thought he was a ghost. So he asked for something to eat. They gave him a piece of fish, and he ate it! A ghost can't do that.",
+   "key": "qwen:own-f|1.0|Real means it truly happened. That night, the apostles were behind locked doors. And Jesus came and stood with them! They thought he was a ghost. So he asked for something to eat. They gave him a piece of fish, and he ate it! A ghost can't do that.",
+   "words": [
+    [
+     0.42,
+     0.764,
+     "Real"
+    ],
+    [
+     0.786,
+     1.131,
+     "means"
+    ],
+    [
+     1.153,
+     1.347,
+     "it"
+    ],
+    [
+     1.36,
+     1.779,
+     "truly"
+    ],
+    [
+     1.806,
+     2.3,
+     "happened."
+    ],
+    [
+     3.153,
+     3.39,
+     "That"
+    ],
+    [
+     3.405,
+     3.707,
+     "night,"
+    ],
+    [
+     3.727,
+     3.898,
+     "the"
+    ],
+    [
+     3.909,
+     4.409,
+     "apostles"
+    ],
+    [
+     4.441,
+     4.612,
+     "were"
+    ],
+    [
+     4.623,
+     5.123,
+     "behind"
+    ],
+    [
+     5.155,
+     5.457,
+     "locked"
+    ],
+    [
+     5.477,
+     5.779,
+     "doors."
+    ],
+    [
+     6.622,
+     6.841,
+     "And"
+    ],
+    [
+     6.855,
+     7.256,
+     "Jesus"
+    ],
+    [
+     7.281,
+     7.561,
+     "came"
+    ],
+    [
+     7.579,
+     7.798,
+     "and"
+    ],
+    [
+     7.812,
+     8.092,
+     "stood"
+    ],
+    [
+     8.109,
+     8.328,
+     "with"
+    ],
+    [
+     8.342,
+     8.561,
+     "them!"
+    ],
+    [
+     9.141,
+     9.312,
+     "They"
+    ],
+    [
+     9.323,
+     9.494,
+     "thought"
+    ],
+    [
+     9.504,
+     9.628,
+     "he"
+    ],
+    [
+     9.636,
+     9.807,
+     "was"
+    ],
+    [
+     9.818,
+     9.941,
+     "a"
+    ],
+    [
+     9.949,
+     10.215,
+     "ghost."
+    ],
+    [
+     10.715,
+     10.932,
+     "So"
+    ],
+    [
+     10.946,
+     11.103,
+     "he"
+    ],
+    [
+     11.113,
+     11.391,
+     "asked"
+    ],
+    [
+     11.409,
+     11.626,
+     "for"
+    ],
+    [
+     11.64,
+     12.038,
+     "something"
+    ],
+    [
+     12.064,
+     12.221,
+     "to"
+    ],
+    [
+     12.231,
+     12.388,
+     "eat."
+    ],
+    [
+     13.236,
+     13.369,
+     "They"
+    ],
+    [
+     13.377,
+     13.547,
+     "gave"
+    ],
+    [
+     13.558,
+     13.69,
+     "him"
+    ],
+    [
+     13.699,
+     13.795,
+     "a"
+    ],
+    [
+     13.801,
+     13.934,
+     "piece"
+    ],
+    [
+     13.942,
+     14.038,
+     "of"
+    ],
+    [
+     14.044,
+     14.177,
+     "fish,"
+    ],
+    [
+     14.312,
+     14.656,
+     "and"
+    ],
+    [
+     14.678,
+     14.926,
+     "he"
+    ],
+    [
+     14.942,
+     15.286,
+     "ate"
+    ],
+    [
+     15.308,
+     15.557,
+     "it!"
+    ],
+    [
+     16.089,
+     16.239,
+     "A"
+    ],
+    [
+     16.249,
+     16.572,
+     "ghost"
+    ],
+    [
+     16.593,
+     16.859,
+     "can't"
+    ],
+    [
+     16.876,
+     17.026,
+     "do"
+    ],
+    [
+     17.035,
+     17.243,
+     "that."
+    ]
+   ],
+   "dur": 17.466
+  },
+  "noghost": {
+   "text": "How did Jesus show he was not a ghost? He hid, he ate some fish, or he fell asleep?",
+   "key": "qwen:own-f|1.0|How did Jesus show he was not a ghost? He hid, he ate some fish, or he fell asleep?",
+   "words": [
+    [
+     0.384,
+     0.578,
+     "How"
+    ],
+    [
+     0.591,
+     0.785,
+     "did"
+    ],
+    [
+     0.797,
+     1.153,
+     "Jesus"
+    ],
+    [
+     1.175,
+     1.369,
+     "show"
+    ],
+    [
+     1.382,
+     1.522,
+     "he"
+    ],
+    [
+     1.531,
+     1.724,
+     "was"
+    ],
+    [
+     1.737,
+     1.931,
+     "not"
+    ],
+    [
+     1.943,
+     2.083,
+     "a"
+    ],
+    [
+     2.092,
+     2.394,
+     "ghost?"
+    ],
+    [
+     3.291,
+     3.481,
+     "He"
+    ],
+    [
+     3.493,
+     3.756,
+     "hid,"
+    ],
+    [
+     3.983,
+     4.12,
+     "he"
+    ],
+    [
+     4.128,
+     4.318,
+     "ate"
+    ],
+    [
+     4.33,
+     4.519,
+     "some"
+    ],
+    [
+     4.531,
+     4.721,
+     "fish,"
+    ],
+    [
+     4.884,
+     5.013,
+     "or"
+    ],
+    [
+     5.022,
+     5.151,
+     "he"
+    ],
+    [
+     5.16,
+     5.339,
+     "fell"
+    ],
+    [
+     5.35,
+     5.63,
+     "asleep?"
+    ]
+   ],
+   "dur": 6.264
+  },
+  "noghost-recap": {
+   "text": "How did Jesus show he was not a ghost? He hid, he ate some fish, or he fell asleep?",
+   "key": "qwen:own-f|1.0|How did Jesus show he was not a ghost? He hid, he ate some fish, or he fell asleep?",
+   "words": [
+    [
+     0.384,
+     0.578,
+     "How"
+    ],
+    [
+     0.591,
+     0.785,
+     "did"
+    ],
+    [
+     0.797,
+     1.153,
+     "Jesus"
+    ],
+    [
+     1.175,
+     1.369,
+     "show"
+    ],
+    [
+     1.382,
+     1.522,
+     "he"
+    ],
+    [
+     1.531,
+     1.724,
+     "was"
+    ],
+    [
+     1.737,
+     1.931,
+     "not"
+    ],
+    [
+     1.943,
+     2.083,
+     "a"
+    ],
+    [
+     2.092,
+     2.394,
+     "ghost?"
+    ],
+    [
+     3.291,
+     3.481,
+     "He"
+    ],
+    [
+     3.493,
+     3.756,
+     "hid,"
+    ],
+    [
+     3.983,
+     4.12,
+     "he"
+    ],
+    [
+     4.128,
+     4.318,
+     "ate"
+    ],
+    [
+     4.33,
+     4.519,
+     "some"
+    ],
+    [
+     4.531,
+     4.721,
+     "fish,"
+    ],
+    [
+     4.884,
+     5.013,
+     "or"
+    ],
+    [
+     5.022,
+     5.151,
+     "he"
+    ],
+    [
+     5.16,
+     5.339,
+     "fell"
+    ],
+    [
+     5.35,
+     5.63,
+     "asleep?"
+    ]
+   ],
+   "dur": 6.264
+  },
+  "lead-4": {
+   "text": "He ate some fish! And Jesus rose for you and me! The Catechism says",
+   "key": "qwen:own-f|1.0|He ate some fish! And Jesus rose for you and me! The Catechism says",
+   "words": [
+    [
+     0.258,
+     0.453,
+     "He"
+    ],
+    [
+     0.465,
+     0.735,
+     "ate"
+    ],
+    [
+     0.752,
+     1.022,
+     "some"
+    ],
+    [
+     1.039,
+     1.309,
+     "fish!"
+    ],
+    [
+     1.903,
+     2.122,
+     "And"
+    ],
+    [
+     2.136,
+     2.539,
+     "Jesus"
+    ],
+    [
+     2.564,
+     2.845,
+     "rose"
+    ],
+    [
+     2.863,
+     3.082,
+     "for"
+    ],
+    [
+     3.096,
+     3.255,
+     "you"
+    ],
+    [
+     3.265,
+     3.484,
+     "and"
+    ],
+    [
+     3.498,
+     3.657,
+     "me!"
+    ],
+    [
+     4.221,
+     4.361,
+     "The"
+    ],
+    [
+     4.37,
+     4.939,
+     "Catechism"
+    ],
+    [
+     4.975,
+     5.169,
+     "says"
+    ]
+   ],
+   "dur": 5.809
+  },
+  "quote-4": {
+   "text": "by his Resurrection, he opens for us the way to a new life.",
+   "key": "qwen:own-f|0.9|by his Resurrection, he opens for us the way to a new life.",
+   "words": [
+    [
+     0.442,
+     0.694,
+     "by"
+    ],
+    [
+     0.71,
+     0.962,
+     "his"
+    ],
+    [
+     0.978,
+     1.72,
+     "Resurrection,"
+    ],
+    [
+     2.082,
+     2.264,
+     "he"
+    ],
+    [
+     2.275,
+     2.737,
+     "opens"
+    ],
+    [
+     2.766,
+     3.018,
+     "for"
+    ],
+    [
+     3.034,
+     3.215,
+     "us"
+    ],
+    [
+     3.227,
+     3.409,
+     "the"
+    ],
+    [
+     3.42,
+     3.672,
+     "way"
+    ],
+    [
+     3.688,
+     3.87,
+     "to"
+    ],
+    [
+     3.881,
+     4.063,
+     "a"
+    ],
+    [
+     4.075,
+     4.256,
+     "new"
+    ],
+    [
+     4.268,
+     4.59,
+     "life."
+    ]
+   ],
+   "dur": 5.221
+  },
+  "explain-4": {
+   "text": "This is how Eastern icons show it. Jesus breaks down the doors of death! He takes Adam and Eve by the hand, and pulls them up out of their graves. One day he will raise us up, body and soul. So when someone we love dies, we are sad, but we have hope. We can be together again.",
+   "key": "qwen:own-f|1.0|This is how Eastern icons show it. Jesus breaks down the doors of death! He takes Adam and Eve by the hand, and pulls them up out of their graves. One day he will raise us up, body and soul. So when someone we love dies, we are sad, but we have hope. We can be together again.",
+   "words": [
+    [
+     0.421,
+     0.655,
+     "This"
+    ],
+    [
+     0.67,
+     0.839,
+     "is"
+    ],
+    [
+     0.85,
+     1.084,
+     "how"
+    ],
+    [
+     1.099,
+     1.463,
+     "Eastern"
+    ],
+    [
+     1.486,
+     1.916,
+     "icons"
+    ],
+    [
+     1.943,
+     2.177,
+     "show"
+    ],
+    [
+     2.192,
+     2.361,
+     "it."
+    ],
+    [
+     3.086,
+     3.449,
+     "Jesus"
+    ],
+    [
+     3.472,
+     3.835,
+     "breaks"
+    ],
+    [
+     3.859,
+     4.112,
+     "down"
+    ],
+    [
+     4.128,
+     4.271,
+     "the"
+    ],
+    [
+     4.28,
+     4.533,
+     "doors"
+    ],
+    [
+     4.55,
+     4.693,
+     "of"
+    ],
+    [
+     4.702,
+     4.9,
+     "death!"
+    ],
+    [
+     5.535,
+     5.682,
+     "He"
+    ],
+    [
+     5.691,
+     6.008,
+     "takes"
+    ],
+    [
+     6.028,
+     6.289,
+     "Adam"
+    ],
+    [
+     6.305,
+     6.509,
+     "and"
+    ],
+    [
+     6.522,
+     6.669,
+     "Eve"
+    ],
+    [
+     6.679,
+     6.882,
+     "by"
+    ],
+    [
+     6.895,
+     7.042,
+     "the"
+    ],
+    [
+     7.052,
+     7.312,
+     "hand,"
+    ],
+    [
+     7.606,
+     7.806,
+     "and"
+    ],
+    [
+     7.819,
+     8.075,
+     "pulls"
+    ],
+    [
+     8.091,
+     8.292,
+     "them"
+    ],
+    [
+     8.304,
+     8.449,
+     "up"
+    ],
+    [
+     8.458,
+     8.659,
+     "out"
+    ],
+    [
+     8.671,
+     8.816,
+     "of"
+    ],
+    [
+     8.825,
+     9.026,
+     "their"
+    ],
+    [
+     9.039,
+     9.406,
+     "graves."
+    ],
+    [
+     10.263,
+     10.488,
+     "One"
+    ],
+    [
+     10.502,
+     10.728,
+     "day"
+    ],
+    [
+     10.742,
+     10.905,
+     "he"
+    ],
+    [
+     10.915,
+     11.14,
+     "will"
+    ],
+    [
+     11.155,
+     11.443,
+     "raise"
+    ],
+    [
+     11.461,
+     11.624,
+     "us"
+    ],
+    [
+     11.634,
+     11.797,
+     "up,"
+    ],
+    [
+     12.073,
+     12.309,
+     "body"
+    ],
+    [
+     12.324,
+     12.509,
+     "and"
+    ],
+    [
+     12.521,
+     12.757,
+     "soul."
+    ],
+    [
+     13.257,
+     13.492,
+     "So"
+    ],
+    [
+     13.507,
+     13.742,
+     "when"
+    ],
+    [
+     13.757,
+     14.188,
+     "someone"
+    ],
+    [
+     14.216,
+     14.386,
+     "we"
+    ],
+    [
+     14.397,
+     14.632,
+     "love"
+    ],
+    [
+     14.647,
+     14.947,
+     "dies,"
+    ],
+    [
+     15.14,
+     15.36,
+     "we"
+    ],
+    [
+     15.374,
+     15.593,
+     "are"
+    ],
+    [
+     15.607,
+     15.911,
+     "sad,"
+    ],
+    [
+     16.373,
+     16.596,
+     "but"
+    ],
+    [
+     16.611,
+     16.772,
+     "we"
+    ],
+    [
+     16.783,
+     17.006,
+     "have"
+    ],
+    [
+     17.02,
+     17.306,
+     "hope."
+    ],
+    [
+     17.901,
+     18.085,
+     "We"
+    ],
+    [
+     18.097,
+     18.351,
+     "can"
+    ],
+    [
+     18.367,
+     18.551,
+     "be"
+    ],
+    [
+     18.563,
+     19.029,
+     "together"
+    ],
+    [
+     19.059,
+     19.384,
+     "again."
+    ]
+   ],
+   "dur": 19.554
+  },
+  "raiseus": {
+   "text": "What will Jesus do for us one day? Raise us up, forget about us, or turn us into angels?",
+   "key": "qwen:own-f|1.0|What will Jesus do for us one day? Raise us up, forget about us, or turn us into angels?",
+   "words": [
+    [
+     0.357,
+     0.605,
+     "What"
+    ],
+    [
+     0.621,
+     0.869,
+     "will"
+    ],
+    [
+     0.885,
+     1.339,
+     "Jesus"
+    ],
+    [
+     1.368,
+     1.547,
+     "do"
+    ],
+    [
+     1.558,
+     1.806,
+     "for"
+    ],
+    [
+     1.822,
+     2.001,
+     "us"
+    ],
+    [
+     2.012,
+     2.26,
+     "one"
+    ],
+    [
+     2.276,
+     2.524,
+     "day?"
+    ],
+    [
+     3.069,
+     3.403,
+     "Raise"
+    ],
+    [
+     3.425,
+     3.614,
+     "us"
+    ],
+    [
+     3.626,
+     3.815,
+     "up,"
+    ],
+    [
+     3.827,
+     4.235,
+     "forget"
+    ],
+    [
+     4.261,
+     4.668,
+     "about"
+    ],
+    [
+     4.694,
+     4.883,
+     "us,"
+    ],
+    [
+     4.895,
+     5.084,
+     "or"
+    ],
+    [
+     5.097,
+     5.358,
+     "turn"
+    ],
+    [
+     5.375,
+     5.564,
+     "us"
+    ],
+    [
+     5.576,
+     5.911,
+     "into"
+    ],
+    [
+     5.932,
+     6.558,
+     "angels?"
+    ]
+   ],
+   "dur": 7.11
+  },
+  "raiseus-recap": {
+   "text": "What will Jesus do for us one day? Raise us up, forget about us, or turn us into angels?",
+   "key": "qwen:own-f|1.0|What will Jesus do for us one day? Raise us up, forget about us, or turn us into angels?",
+   "words": [
+    [
+     0.357,
+     0.605,
+     "What"
+    ],
+    [
+     0.621,
+     0.869,
+     "will"
+    ],
+    [
+     0.885,
+     1.339,
+     "Jesus"
+    ],
+    [
+     1.368,
+     1.547,
+     "do"
+    ],
+    [
+     1.558,
+     1.806,
+     "for"
+    ],
+    [
+     1.822,
+     2.001,
+     "us"
+    ],
+    [
+     2.012,
+     2.26,
+     "one"
+    ],
+    [
+     2.276,
+     2.524,
+     "day?"
+    ],
+    [
+     3.069,
+     3.403,
+     "Raise"
+    ],
+    [
+     3.425,
+     3.614,
+     "us"
+    ],
+    [
+     3.626,
+     3.815,
+     "up,"
+    ],
+    [
+     3.827,
+     4.235,
+     "forget"
+    ],
+    [
+     4.261,
+     4.668,
+     "about"
+    ],
+    [
+     4.694,
+     4.883,
+     "us,"
+    ],
+    [
+     4.895,
+     5.084,
+     "or"
+    ],
+    [
+     5.097,
+     5.358,
+     "turn"
+    ],
+    [
+     5.375,
+     5.564,
+     "us"
+    ],
+    [
+     5.576,
+     5.911,
+     "into"
+    ],
+    [
+     5.932,
+     6.558,
+     "angels?"
+    ]
+   ],
+   "dur": 7.11
+  },
+  "lead-5": {
+   "text": "Raise us up! So when do we celebrate? An Eastern Catholic catechism says",
+   "key": "qwen:own-f|1.0|Raise us up! So when do we celebrate? An Eastern Catholic catechism says",
+   "words": [
+    [
+     0.476,
+     0.724,
+     "Raise"
+    ],
+    [
+     0.74,
+     0.88,
+     "us"
+    ],
+    [
+     0.889,
+     1.029,
+     "up!"
+    ],
+    [
+     1.529,
+     1.673,
+     "So"
+    ],
+    [
+     1.683,
+     1.827,
+     "when"
+    ],
+    [
+     1.836,
+     1.94,
+     "do"
+    ],
+    [
+     1.947,
+     2.051,
+     "we"
+    ],
+    [
+     2.057,
+     2.441,
+     "celebrate?"
+    ],
+    [
+     2.956,
+     3.12,
+     "An"
+    ],
+    [
+     3.131,
+     3.484,
+     "Eastern"
+    ],
+    [
+     3.507,
+     3.923,
+     "Catholic"
+    ],
+    [
+     3.949,
+     4.618,
+     "catechism"
+    ],
+    [
+     4.661,
+     4.888,
+     "says"
+    ]
+   ],
+   "dur": 4.997
+  },
+  "quote-5": {
+   "text": "On Sunday ... the Church celebrates the Resurrection of Christ",
+   "key": "qwen:own-f|0.9|On Sunday ... the Church celebrates the Resurrection of Christ",
+   "words": [
+    [
+     0.499,
+     0.673,
+     "On"
+    ],
+    [
+     0.684,
+     1.127,
+     "Sunday"
+    ],
+    [
+     1.155,
+     1.263,
+     "..."
+    ],
+    [
+     1.765,
+     1.912,
+     "the"
+    ],
+    [
+     1.921,
+     2.237,
+     "Church"
+    ],
+    [
+     2.257,
+     2.855,
+     "celebrates"
+    ],
+    [
+     2.894,
+     3.04,
+     "the"
+    ],
+    [
+     3.05,
+     3.648,
+     "Resurrection"
+    ],
+    [
+     3.686,
+     3.833,
+     "of"
+    ],
+    [
+     3.842,
+     4.215,
+     "Christ"
+    ]
+   ],
+   "dur": 4.953
+  },
+  "explain-5": {
+   "text": "That is why we go to church on Sunday. And once a year comes the biggest feast of all, Easter! Many Eastern Christians call it Pascha. In the dark of night, they walk around the church with candles. The priest knocks on the doors with his cross, and the doors open wide! And they tell each other, Christ is risen! Indeed, he is risen!",
+   "key": "qwen:own-f|1.0|That is why we go to church on Sunday. And once a year comes the biggest feast of all, Easter! Many Eastern Christians call it Pascha. In the dark of night, they walk around the church with candles. The priest knocks on the doors with his cross, and the doors open wide! And they tell each other, Christ is risen! Indeed, he is risen!|{\"Pascha\": \"Paska\"}",
+   "words": [
+    [
+     0.397,
+     0.595,
+     "That"
+    ],
+    [
+     0.608,
+     0.752,
+     "is"
+    ],
+    [
+     0.761,
+     0.959,
+     "why"
+    ],
+    [
+     0.972,
+     1.116,
+     "we"
+    ],
+    [
+     1.125,
+     1.323,
+     "go"
+    ],
+    [
+     1.336,
+     1.48,
+     "to"
+    ],
+    [
+     1.489,
+     1.798,
+     "church"
+    ],
+    [
+     1.818,
+     1.961,
+     "on"
+    ],
+    [
+     1.97,
+     2.334,
+     "Sunday."
+    ],
+    [
+     3.026,
+     3.219,
+     "And"
+    ],
+    [
+     3.232,
+     3.478,
+     "once"
+    ],
+    [
+     3.494,
+     3.634,
+     "a"
+    ],
+    [
+     3.643,
+     3.836,
+     "year"
+    ],
+    [
+     3.848,
+     4.095,
+     "comes"
+    ],
+    [
+     4.111,
+     4.25,
+     "the"
+    ],
+    [
+     4.259,
+     4.613,
+     "biggest"
+    ],
+    [
+     4.636,
+     4.883,
+     "feast"
+    ],
+    [
+     4.898,
+     5.038,
+     "of"
+    ],
+    [
+     5.047,
+     5.186,
+     "all,"
+    ],
+    [
+     5.631,
+     6.01,
+     "Easter!"
+    ],
+    [
+     6.614,
+     6.911,
+     "Many"
+    ],
+    [
+     6.93,
+     7.291,
+     "Eastern"
+    ],
+    [
+     7.314,
+     7.933,
+     "Christians"
+    ],
+    [
+     7.972,
+     8.205,
+     "call"
+    ],
+    [
+     8.219,
+     8.387,
+     "it"
+    ],
+    [
+     8.398,
+     8.694,
+     "Pascha."
+    ],
+    [
+     9.455,
+     9.593,
+     "In"
+    ],
+    [
+     9.602,
+     9.74,
+     "the"
+    ],
+    [
+     9.749,
+     9.993,
+     "dark"
+    ],
+    [
+     10.009,
+     10.147,
+     "of"
+    ],
+    [
+     10.156,
+     10.4,
+     "night,"
+    ],
+    [
+     10.536,
+     10.714,
+     "they"
+    ],
+    [
+     10.725,
+     10.903,
+     "walk"
+    ],
+    [
+     10.914,
+     11.24,
+     "around"
+    ],
+    [
+     11.261,
+     11.389,
+     "the"
+    ],
+    [
+     11.397,
+     11.674,
+     "church"
+    ],
+    [
+     11.691,
+     11.869,
+     "with"
+    ],
+    [
+     11.88,
+     12.255,
+     "candles."
+    ],
+    [
+     13.121,
+     13.279,
+     "The"
+    ],
+    [
+     13.289,
+     13.629,
+     "priest"
+    ],
+    [
+     13.651,
+     13.93,
+     "knocks"
+    ],
+    [
+     13.948,
+     14.106,
+     "on"
+    ],
+    [
+     14.116,
+     14.274,
+     "the"
+    ],
+    [
+     14.284,
+     14.563,
+     "doors"
+    ],
+    [
+     14.581,
+     14.8,
+     "with"
+    ],
+    [
+     14.814,
+     15.032,
+     "his"
+    ],
+    [
+     15.046,
+     15.326,
+     "cross,"
+    ],
+    [
+     15.344,
+     15.562,
+     "and"
+    ],
+    [
+     15.576,
+     15.734,
+     "the"
+    ],
+    [
+     15.744,
+     16.023,
+     "doors"
+    ],
+    [
+     16.041,
+     16.381,
+     "open"
+    ],
+    [
+     16.403,
+     16.682,
+     "wide!"
+    ],
+    [
+     17.271,
+     17.439,
+     "And"
+    ],
+    [
+     17.449,
+     17.617,
+     "they"
+    ],
+    [
+     17.628,
+     17.796,
+     "tell"
+    ],
+    [
+     17.807,
+     17.974,
+     "each"
+    ],
+    [
+     17.985,
+     18.153,
+     "other,"
+    ],
+    [
+     18.313,
+     18.648,
+     "Christ"
+    ],
+    [
+     18.67,
+     18.802,
+     "is"
+    ],
+    [
+     18.81,
+     19.095,
+     "risen!"
+    ],
+    [
+     19.595,
+     19.956,
+     "Indeed,"
+    ],
+    [
+     19.979,
+     20.147,
+     "he"
+    ],
+    [
+     20.158,
+     20.326,
+     "is"
+    ],
+    [
+     20.336,
+     20.698,
+     "risen!"
+    ]
+   ],
+   "dur": 21.435
+  },
+  "celebrate": {
+   "text": "When do we celebrate that Jesus is risen? Only one time, when it snows, or every Sunday?",
+   "key": "qwen:own-f|1.0|When do we celebrate that Jesus is risen? Only one time, when it snows, or every Sunday?",
+   "words": [
+    [
+     0.248,
+     0.43,
+     "When"
+    ],
+    [
+     0.441,
+     0.573,
+     "do"
+    ],
+    [
+     0.581,
+     0.713,
+     "we"
+    ],
+    [
+     0.721,
+     1.207,
+     "celebrate"
+    ],
+    [
+     1.238,
+     1.42,
+     "that"
+    ],
+    [
+     1.432,
+     1.766,
+     "Jesus"
+    ],
+    [
+     1.787,
+     1.919,
+     "is"
+    ],
+    [
+     1.927,
+     2.211,
+     "risen?"
+    ],
+    [
+     3.184,
+     3.536,
+     "Only"
+    ],
+    [
+     3.559,
+     3.785,
+     "one"
+    ],
+    [
+     3.8,
+     4.089,
+     "time,"
+    ],
+    [
+     4.107,
+     4.333,
+     "when"
+    ],
+    [
+     4.348,
+     4.511,
+     "it"
+    ],
+    [
+     4.522,
+     4.874,
+     "snows,"
+    ],
+    [
+     4.896,
+     5.06,
+     "or"
+    ],
+    [
+     5.07,
+     5.359,
+     "every"
+    ],
+    [
+     5.378,
+     5.792,
+     "Sunday?"
+    ]
+   ],
+   "dur": 6.11
+  },
+  "celebrate-recap": {
+   "text": "When do we celebrate that Jesus is risen? Only one time, when it snows, or every Sunday?",
+   "key": "qwen:own-f|1.0|When do we celebrate that Jesus is risen? Only one time, when it snows, or every Sunday?",
+   "words": [
+    [
+     0.248,
+     0.43,
+     "When"
+    ],
+    [
+     0.441,
+     0.573,
+     "do"
+    ],
+    [
+     0.581,
+     0.713,
+     "we"
+    ],
+    [
+     0.721,
+     1.207,
+     "celebrate"
+    ],
+    [
+     1.238,
+     1.42,
+     "that"
+    ],
+    [
+     1.432,
+     1.766,
+     "Jesus"
+    ],
+    [
+     1.787,
+     1.919,
+     "is"
+    ],
+    [
+     1.927,
+     2.211,
+     "risen?"
+    ],
+    [
+     3.184,
+     3.536,
+     "Only"
+    ],
+    [
+     3.559,
+     3.785,
+     "one"
+    ],
+    [
+     3.8,
+     4.089,
+     "time,"
+    ],
+    [
+     4.107,
+     4.333,
+     "when"
+    ],
+    [
+     4.348,
+     4.511,
+     "it"
+    ],
+    [
+     4.522,
+     4.874,
+     "snows,"
+    ],
+    [
+     4.896,
+     5.06,
+     "or"
+    ],
+    [
+     5.07,
+     5.359,
+     "every"
+    ],
+    [
+     5.378,
+     5.792,
+     "Sunday?"
+    ]
+   ],
+   "dur": 6.11
+  },
+  "teach": {
+   "text": "Every Sunday! Now you're the teacher! Which sentence goes on the board? Jesus was only asleep. Jesus rose from the dead. Or, his friends had a dream?",
+   "key": "qwen:own-f|1.0|Every Sunday! Now you're the teacher! Which sentence goes on the board? Jesus was only asleep. Jesus rose from the dead. Or, his friends had a dream?",
+   "words": [
+    [
+     0.599,
+     0.862,
+     "Every"
+    ],
+    [
+     0.879,
+     1.257,
+     "Sunday!"
+    ],
+    [
+     1.98,
+     2.235,
+     "Now"
+    ],
+    [
+     2.251,
+     2.505,
+     "you're"
+    ],
+    [
+     2.522,
+     2.705,
+     "the"
+    ],
+    [
+     2.717,
+     3.113,
+     "teacher!"
+    ],
+    [
+     3.884,
+     4.143,
+     "Which"
+    ],
+    [
+     4.16,
+     4.588,
+     "sentence"
+    ],
+    [
+     4.615,
+     4.875,
+     "goes"
+    ],
+    [
+     4.891,
+     5.038,
+     "on"
+    ],
+    [
+     5.047,
+     5.194,
+     "the"
+    ],
+    [
+     5.203,
+     5.462,
+     "board?"
+    ],
+    [
+     6.528,
+     6.946,
+     "Jesus"
+    ],
+    [
+     6.973,
+     7.201,
+     "was"
+    ],
+    [
+     7.215,
+     7.57,
+     "only"
+    ],
+    [
+     7.593,
+     7.948,
+     "asleep."
+    ],
+    [
+     8.682,
+     9.112,
+     "Jesus"
+    ],
+    [
+     9.139,
+     9.439,
+     "rose"
+    ],
+    [
+     9.458,
+     9.757,
+     "from"
+    ],
+    [
+     9.776,
+     9.946,
+     "the"
+    ],
+    [
+     9.956,
+     10.191,
+     "dead."
+    ],
+    [
+     10.908,
+     11.204,
+     "Or,"
+    ],
+    [
+     11.68,
+     11.852,
+     "his"
+    ],
+    [
+     11.863,
+     12.179,
+     "friends"
+    ],
+    [
+     12.199,
+     12.371,
+     "had"
+    ],
+    [
+     12.382,
+     12.506,
+     "a"
+    ],
+    [
+     12.514,
+     12.734,
+     "dream?"
+    ]
+   ],
+   "dur": 13.649
+  },
+  "teach-recap": {
+   "text": "True or false? Jesus is alive right now.",
+   "key": "qwen:own-f|1.0|True or false? Jesus is alive right now.",
+   "words": [
+    [
+     0.459,
+     0.607,
+     "True"
+    ],
+    [
+     0.616,
+     0.722,
+     "or"
+    ],
+    [
+     0.729,
+     0.918,
+     "false?"
+    ],
+    [
+     1.879,
+     2.344,
+     "Jesus"
+    ],
+    [
+     2.373,
+     2.557,
+     "is"
+    ],
+    [
+     2.568,
+     2.963,
+     "alive"
+    ],
+    [
+     2.988,
+     3.312,
+     "right"
+    ],
+    [
+     3.333,
+     3.586,
+     "now."
+    ]
+   ],
+   "dur": 4.247
+  },
+  "taught": {
+   "text": "Your class learned it! Jesus is alive!",
+   "key": "qwen:own-f|1.0|Your class learned it! Jesus is alive!",
+   "words": [
+    [
+     0.225,
+     0.448,
+     "Your"
+    ],
+    [
+     0.463,
+     0.748,
+     "class"
+    ],
+    [
+     0.766,
+     1.051,
+     "learned"
+    ],
+    [
+     1.07,
+     1.231,
+     "it!"
+    ],
+    [
+     1.731,
+     2.241,
+     "Jesus"
+    ],
+    [
+     2.274,
+     2.475,
+     "is"
+    ],
+    [
+     2.488,
+     2.921,
+     "alive!"
+    ]
+   ],
+   "dur": 3.089
+  },
+  "remember": {
+   "text": "Let's remember! Five quick questions.",
+   "key": "qwen:own-f|1.0|Let's remember! Five quick questions.",
+   "words": [
+    [
+     0.305,
+     0.53,
+     "Let's"
+    ],
+    [
+     0.545,
+     0.917,
+     "remember!"
+    ],
+    [
+     1.657,
+     1.854,
+     "Five"
+    ],
+    [
+     1.867,
+     2.065,
+     "quick"
+    ],
+    [
+     2.077,
+     2.49,
+     "questions."
+    ]
+   ],
+   "dur": 3.59
+  },
+  "goodbye": {
+   "text": "Great remembering! And when somebody tells you, Christ is risen, you can answer, indeed, he is risen! See you next time.",
+   "key": "qwen:own-f|1.0|Great remembering! And when somebody tells you, Christ is risen, you can answer, indeed, he is risen! See you next time.",
+   "words": [
+    [
+     0.302,
+     0.595,
+     "Great"
+    ],
+    [
+     0.614,
+     1.167,
+     "remembering!"
+    ],
+    [
+     1.667,
+     1.949,
+     "And"
+    ],
+    [
+     1.967,
+     2.25,
+     "when"
+    ],
+    [
+     2.268,
+     2.865,
+     "somebody"
+    ],
+    [
+     2.903,
+     3.264,
+     "tells"
+    ],
+    [
+     3.287,
+     3.491,
+     "you,"
+    ],
+    [
+     3.504,
+     4.022,
+     "Christ"
+    ],
+    [
+     4.055,
+     4.259,
+     "is"
+    ],
+    [
+     4.272,
+     4.712,
+     "risen,"
+    ],
+    [
+     4.74,
+     4.944,
+     "you"
+    ],
+    [
+     4.957,
+     5.24,
+     "can"
+    ],
+    [
+     5.258,
+     5.619,
+     "answer,"
+    ],
+    [
+     5.642,
+     6.081,
+     "indeed,"
+    ],
+    [
+     6.109,
+     6.314,
+     "he"
+    ],
+    [
+     6.327,
+     6.531,
+     "is"
+    ],
+    [
+     6.544,
+     6.983,
+     "risen!"
+    ],
+    [
+     7.483,
+     7.627,
+     "See"
+    ],
+    [
+     7.636,
+     7.78,
+     "you"
+    ],
+    [
+     7.789,
+     8.099,
+     "next"
+    ],
+    [
+     8.119,
+     8.373,
+     "time."
+    ]
+   ],
+   "dur": 8.76
   }
  }
 }

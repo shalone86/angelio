@@ -82,7 +82,7 @@ const route = createRouter(
             ["highlights", "Highlight needed foods", "Glows and bounces the next ingredients to tap."],
             ["expertTimers", "Expert cook timers", "Adds beep-and-pull burn risk if food stays in the skillet or oven too long."],
           ],
-          about: `<p><b>Convent Kitchen</b>: the ${houseOf(myChef())} are cooking the parish dinner! It is a 3D voxel cooking arcade game with seven scaffolded stages (from cold prep and chopping up to measuring, baking, blending, roasting, and braising) plus <b>Endless Rush</b>. Every served dish shares a quick story about a Catholic saint! Cooking timers auto-finish safely by default for kids, or grown-ups can turn on <b>Expert cook timers</b>.</p>`,
+          about: `<p><b>For all ages.</b></p><p><b>Convent Kitchen</b>: the ${houseOf(myChef())} are cooking the parish dinner! It is a 3D voxel cooking arcade game with seven scaffolded stages (from cold prep and chopping up to measuring, baking, blending, roasting, and braising) plus <b>Endless Rush</b>. Every served dish shares a quick story about a Catholic saint! Cooking timers auto-finish safely by default for kids, or grown-ups can turn on <b>Expert cook timers</b>.</p>`,
         }),
     ],
   ],

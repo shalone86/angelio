@@ -49,7 +49,7 @@
     const clouds = [];
     for (let i = 0; i < 9; i++) {
       const g = new THREE.Group(), w = 3 + hash(i, 3) * 4, mat = new THREE.MeshBasicMaterial({ color: i % 2 ? "#463658" : "#6a5480", fog: false });
-      for (let k = 0; k < 4; k++) { const m = new THREE.Mesh(new THREE.BoxGeometry(w * (1 - k * 0.2), 0.32, 0.5), mat); m.position.set((hash(i, k + 5) - 0.5) * w * 0.4, k * 0.29, -k * 0.03); g.add(m); }
+      for (let k = 0; k < 4; k++) { const m = new THREE.Mesh(new THREE.BoxGeometry(w * (1 - k * 0.2), 0.32, 0.5), mat); m.position.set((hash(i, k + 5) - 0.5) * w * 0.4, k * 0.29, -k * 0.03); m.userData.cloud = true; g.add(m); }
       g.position.set(-14 + i * 3.6, 5.0 + hash(i, 9) * 3.4, -17 - i * 0.12); scene.add(g); clouds.push([g, g.position.x]);
     }
     const lamp = new THREE.PointLight("#ffe6c0", 0.85, 6.5, 1.5); lamp.position.set(-2.3, 4.7, -1.4); scene.add(lamp);
@@ -124,7 +124,7 @@
     return {
       ...base,
       marks: { ...base.marks, "before-cross": { pos: [0.0, 0, -0.25], face: Math.PI }, "priest-cross": { pos: [-0.75, 0, -2.3], face: 0.55 } },
-      shots: { ...base.shots, venerate: { pos: [2.75, 1.6, -0.35], look: [-0.2, 0.72, -0.72] } },
+      shots: { ...base.shots, venerate: { pos: [2.75, 1.6, -0.35], look: [-0.2, 0.72, -0.72] }, "venerate-all": { pos: [3.6, 3.1, -0.4], look: [-0.1, 0.2, 0.0] } },   // all: everyone bowing to the floor before the Cross
     };
   };
 })(typeof window !== "undefined" ? window : globalThis);

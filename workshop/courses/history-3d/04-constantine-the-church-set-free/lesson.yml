@@ -20,7 +20,7 @@ music:
   song: holy-god
   volume: 0.08
 thumb:
-  bg: ["#0f5a63", "#2f9c98", "#ffe2a0"]
+  bg: ["#6a4410", "#c8922e", "#ffe9b0"]
   lead: "Constantine and Helena"
   title: "The Church Set Free"
   cam: [0.0, 0.06, 1.0]
@@ -37,6 +37,7 @@ thumb:
 
 stage:
   set: study-new-city
+  mouths: true               # small block mouths (his yes, Dec 28)
   cast:
     grandpa: { body: old-man, figure: old-man-idle, mark: host, hidden: true, poses: { sheet: old-man-poses }, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#8a5638", shirt: "#8c3b46", belt: "#3a2820", shoes: "#3a2a20" } }
     kid: { body: child, figure: child-idle, mark: kid, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#6a4aa0", shoes: "#3a2a20" } }
@@ -106,7 +107,7 @@ sections:
   - id: lead-1
     say: >-
       Welcome, dear friends! For almost three hundred years, it was often dangerous to be a Christian. Then came an emperor named Constantine.
-      In the year three hundred and twelve, before a great battle, he looked up at the sky. He told a friend that he saw the Cross, made of light! An Eastern Catholic catechism says
+      In the year three hundred and twelve, before the Battle of the Milvian Bridge, he looked up at the sky. He told a friend that he saw the Cross, made of light! An Eastern Catholic catechism says
     cues:
       - { at: 0, camera: wide, card: none, show: [grandpa, kid, board], grandpa: wave, kid: hands-back }
       - { at: For almost, camera: talk, grandpa: hands-back, kid: stand }
@@ -125,7 +126,7 @@ sections:
 
   - id: explain-1
     say: >-
-      So Constantine put the sign of Christ on his banners. These two Greek letters begin the name of Christ. Constantine won, and he thanked the God of the Christians.
+      So Constantine put the sign of Christ on his banners. These two Greek letters begin the name of Christ. Constantine won against the army of Maxentius, and he thanked the God of the Christians.
     cues:
       - { at: 0, camera: banner, ease: 4, con-camp: { walk: sign, pose: stand } }
       - { at: the sign, light: camp.sign }
@@ -170,6 +171,7 @@ sections:
       - { at: And now, camera: card, ease: 6, m1: { walk: door-0, speed: 1.6 }, m3: pray-standing }
       - { at: together, m1: { walk: door-1, speed: 1.6 } }
       - { at: in the daylight, m2: { walk: door-2, speed: 1.25 } }
+      - { at: prison doors, sfx: door }
 
   - id: law-q
     say: "What did the new law do? It closed all the roads, it made candy free, or it made Christians free?"
@@ -317,6 +319,7 @@ claims:
     in: [lead-1, quote-1, explain-1, cross-q]
     quotes:
       - { from: cop, cite: "Christ – Our Pascha 642", text: "with the sign of the holy Cross on his army's banners, the Emperor Constantine defeated his enemies" }
+      - { from: ce-constantine, cite: "Catholic Encyclopedia, Constantine the Great", text: "called the Milvian Bridge, and here Maxentius' troops suffered a complete defeat" }
       - { from: ce-constantine, cite: "Catholic Encyclopedia, Constantine the Great", text: "A monogram combining the first letters, X and P, of the name of Christ" }
       - { from: ce-constantine, cite: "Catholic Encyclopedia, Constantine the Great", text: "a brilliant light in which he believed he descried the cross or the monogram of Christ" }
       - { from: ce-constantine, cite: "Catholic Encyclopedia, Constantine the Great", text: "Of his gratitude to the God of the Christians the victor immediately gave convincing proof" }

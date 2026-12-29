@@ -155,7 +155,7 @@
     cyl(0.3, 0.34, 0.06, 0.03); cyl(0.09, 0.12, 0.32, 0.22); cyl(0.2, 0.09, 0.1, 0.43);
     cyl(0.46, 0.3, 0.44, 0.7); cyl(0.5, 0.5, 0.045, 0.94);
     cyl(0.42, 0.42, 0.01, 0.955, new THREE.MeshLambertMaterial({ color: "#2d608a" }));
-    const pool = cyl(0.425, 0.425, 0.012, 0.968, new THREE.MeshLambertMaterial({ color: "#58ace8", emissive: new THREE.Color("#204868"), transparent: true, opacity: 0.78, depthWrite: false }), 20); pool.renderOrder = 2;
+    const pool = cyl(0.425, 0.425, 0.012, 0.968, root.LessonCore.voxels.waterMat(THREE, { fine: 4, clear: 0.85, flow: [0.02, 0.02] }), 20); pool.renderOrder = 2;
     const rip = new THREE.Mesh(new THREE.RingGeometry(0.14, 0.18, 18), new THREE.MeshBasicMaterial({ color: "#eefbff", transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false }));
     rip.rotation.x = -Math.PI / 2; rip.position.set(fx, 0.98, fz); rip.renderOrder = 3; scene.add(rip);
     box(0.05, 0.2, 0.02, GOLD2, fx, 0.72, fz + 0.4, { cast: false }); box(0.14, 0.05, 0.02, GOLD2, fx, 0.75, fz + 0.401, { cast: false });
@@ -275,6 +275,21 @@
     // the walls (they take no shadows), a band of darker stone along the bottom
     box(2 * HX + 0.4, H, 0.3, S.wall, 0, H / 2, BZ, { recv: false }); box(0.3, H, FZ - BZ, S.wall, -HX - 0.15, H / 2, (FZ + BZ) / 2, { recv: false }); box(0.3, H, FZ - BZ, S.wall, HX + 0.15, H / 2, (FZ + BZ) / 2, { recv: false });
     box(2 * HX, 0.5, 0.04, S.wall2, 0, 0.25, BZ + 0.17, { cast: false, recv: false }); for (const sx of [-1, 1]) box(0.04, 0.5, FZ - BZ, S.wall2, sx * (HX - 0.02), 0.25, (FZ + BZ) / 2, { cast: false, recv: false });
+    // the walls in small blocks: cut stone (castle) or panels of colored marble under a painted band (roman), and real panes in the windows
+    { const { fineLayer, ashlar, pick, aside } = root.LessonCore.voxels, V = 0.05, castle = opts.style === "castle", md = (a, b) => ((a % b) + b) % b, tone = (h, k) => "#" + new THREE.Color(h).multiplyScalar(k).getHexString(), W = [S.wall, tone(S.wall, 0.95), tone(S.wall, 1.05), tone(S.wall, 0.9)], ST = ashlar(W, "x", 8, 16), top = Math.round(H / V), PAN = castle ? W : ["#c8a07a", "#a8b49a", "#d8c4a0", "#b88a78"];
+      const at = (u, y) => {
+        if (y < 10) return y > 7 ? S.trim : pick([S.wall2, tone(S.wall2, 0.94)], u >> 4, y >> 3);
+        if (castle) return y > 82 && y < 90 ? (y === 83 || y === 89 ? S.trim : md(u + y, 8) < 4 ? color : tone(color, 0.72)) : ST(u, y, 0);
+        const q = md(u, 30); if (y < 46) return q < 3 || y < 13 || y > 42 ? pick(W, u >> 3, y >> 3) : q < 5 || q > 27 || y < 15 || y > 40 ? S.colBase : hash(u >> 1, y + (u >> 2)) > 0.86 ? "#efe4d0" : PAN[md(Math.floor(u / 30), 4)];
+        if (y < 56) return y === 46 || y === 55 ? S.trim : md(u - y, 10) < 5 && md(u + y, 10) < 5 ? tone(color, 1.25) : tone(color, 0.85);
+        return y > 100 ? (y === 101 || y === 106 ? S.trim : md(u, 6) < 3 ? S.colBase : S.col) : pick(W, Math.floor((u + (Math.floor(y / 11) % 2) * 9) / 18), Math.floor(y / 11));
+      };
+      const wall = (u0, u1, holes) => { const L = fineLayer(V); for (let u = Math.round(u0 / V); u < u1 / V; u++) for (let y = 0; y < top; y++) {
+        const w = holes.find((z) => Math.abs((u + 0.5) * V - z) < 0.5 && y > 53 && y < 91); if (w === undefined) { L.set(u, y, 0, at(u, y)); continue; }
+        const a = Math.round((u + 0.5) * V / V - w / V - 0.5), b = y - 57, e = Math.abs(a + 0.5); if (e > 7 || b < 0 || b > 30 || (b > 24 && Math.hypot(a + 0.5, b - 24) > 7)) { for (let d = 0; d < 3; d++) L.set(u, y, d, pick([S.colBase, tone(S.colBase, 1.06)], a >> 2, y >> 3)); continue; }
+        L.set(u, y, 0, e < 1 || b % 8 === 7 ? "#5a5048" : md(Math.round(a + b), 8) === 0 || md(Math.round(a - b), 8) === 0 ? "#8a8478" : b > 18 ? "#cfe6f6" : b > 9 ? "#dcedf4" : "#f0eedc"); } return L.mesh(THREE, { cast: false, recv: false }); };
+      const put = (m, x, z, ry) => { const g = new THREE.Group(); m.position.z = 0.012 - V; g.add(m); g.position.set(x, 0.001, z); g.rotation.y = ry; scene.add(g); };
+      put(wall(-HX, HX, []), 0, BZ + 0.15, 0); const WN = [-2.6, -0.6, 1.4]; put(wall(-8.4, -BZ, WN.map((z) => -z)), -HX, 0, Math.PI / 2); put(wall(BZ, 8.4, WN), HX, 0, -Math.PI / 2); }
     // columns down both sides
     const colZ = [-3.6, -1.6, 0.4, 2.4];
     for (const sx of [-1, 1]) for (const z of colZ) {
@@ -295,8 +310,7 @@
     // high windows in the side walls, bright with day, and the light they throw on the floor
     const shafts = [];
     for (const sx of [-1, 1]) for (const z of [-2.6, -0.6, 1.4]) {
-      box(0.04, 1.5, 0.7, S.sky, sx * (HX - 0.03), 3.6, z, { cast: false, recv: false, emissive: new THREE.Color(S.sky), emissiveIntensity: 0.75 });
-      box(0.05, 0.12, 0.86, S.colBase, sx * (HX - 0.035), 2.8, z, { cast: false, recv: false }); box(0.05, 1.5, 0.05, S.colBase, sx * (HX - 0.035), 3.6, z, { cast: false, recv: false });
+      box(0.12, 0.08, 0.96, S.colBase, sx * (HX - 0.06), 2.72, z, { cast: false, recv: false });
     }
     // the dais: three steps, and the throne on it
     const tz = -4.45;

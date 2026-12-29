@@ -280,7 +280,7 @@ export const PHONEMES = [
       arabic: "Arabic speakers may add a vowel before s-clusters (“estreet” or “sitreet”). Glide straight from /s/ into the next consonant.",
       farsi: "Farsi speakers often add an “e” before s-clusters (“eschool”). Start on the hiss.",
       hindi: "Some speakers add “i” before s-clusters (“ischool”). Start on the hiss.",
-      japanese: "Japanese turns “si” into “shi”: “sea” comes out as “she”, “sit” as “shit”. Keep your tongue forward and smile for /s/.",
+      japanese: "Japanese turns “si” into “shi”: “sea” comes out as “she”, “seat” as “sheet”. Keep your tongue forward and smile for /s/.",
       korean: "Korean turns “si” into “shi” (“she” for sea). Keep your tongue forward and smile.",
       mandarin: "Watch /s/ vs /ʃ/ (sip/ship) and /s/ vs /θ/ (sink/think).",
       thai: "Final /s/ is often dropped or turned into /t/. Hold the hiss at the end.",

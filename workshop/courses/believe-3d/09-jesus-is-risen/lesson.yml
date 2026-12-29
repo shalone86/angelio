@@ -11,12 +11,13 @@ excerpt: >-
   On the third day the tomb was empty! Jesus really rose from the dead, and one day he will raise us up, too. For kids.
 watch_id: jesus-is-risen
 replaces: [what-is-the-resurrection-of-christ]
-kits: [believe, places-bible, places-world, town, risen]
+kits: [believe, christmas, places-bible, places-world, east, latin, town, places, the-cross, risen, ascension, after-christmas, life-of-jesus, how-we-live, fine-places]
 kicker: What We Believe · Lesson 9
 voice:
-  speaker: "qwen:storyteller"
-  speed: 0.9
+  speaker: "qwen:own-f"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
   respell: { Pascha: Paska }   # the plain spelling came out as "Passa", "Pah-skuh" as "Pasku" (his note); this one ends in a clear "ah"
+  apart: ["Mary!", "Some women"]   # these start a fresh breath
+  wait: { "Mary!": 0.6 }   # a longer pause before her name (his note)
 music:
   song: praise-bright
   volume: 0.08
@@ -30,9 +31,10 @@ thumb:
     - { figure: mary-magdalene-idle, size: 0.95, pos: [-1.36, 0, -0.1], face: 0.35, look: { hair: "#6a2e1a", eyes: "#2a1a10", skin: "#d8a878" } }
     - { figure: angel-halo-pray, size: 1.05, pos: [1.36, 0, -0.1], face: -0.35, look: { hair: "#7a4a24", eyes: "#2a1a10", skin: "#d8a070" } }
 stage:
+  mouths: true                # small block mouths
   set: classroom
   cast:
-    dad: { body: man-beard, figure: man-beard-idle, mark: host, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
+    dad: { body: man-beard, figure: host-dad-idle, mark: host, look: { hair: "#0e0c0d", eyes: "#120d0b", skin: "#94694e" } }
     # the class is a mix of children (his note, Dec 21)
     kid: { body: child, figure: child-idle, mark: kid, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#4f9a48", shoes: "#5a3a1e" } }
     s1:  { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#f0b632", shoes: "#3a2a20" } }
@@ -42,7 +44,7 @@ stage:
     globe: { kit: globe, mark: table }
   away:
     garden:
-      set: easter-garden
+      set: easter-morning
       cast:
         mary-m: { body: woman, figure: mary-magdalene-idle, mark: w1, look: { hair: "#6a2e1a", eyes: "#2a1a10", skin: "#d8a878" } }
         w-a: { body: woman, figure: woman-veil-idle, mark: w2, recolor: { "#f4efe6": "#6a7a9a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a", dress: "#4a5a7a", belt: "#2a2020", shoes: "#3a2a20" } }
@@ -50,7 +52,7 @@ stage:
         angel: { body: woman, figure: angel-halo-pray, mark: angel-tomb, look: { hair: "#7a4a24", eyes: "#2a1a10", skin: "#d8a070" } }
         jesus-g: { body: man-beard, figure: jesus-risen-orans, mark: gardener, hidden: true, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
     news:
-      set: apostles-room
+      set: apostles-room-fine
       night: false
       cast:
         mary-n: { body: woman, figure: mary-magdalene-idle, mark: mary-door, look: { hair: "#6a2e1a", eyes: "#2a1a10", skin: "#d8a878" } }
@@ -61,7 +63,7 @@ stage:
         philip-n: { body: man-beard, figure: joseph-idle, mark: p1, recolor: { "#b8863b": "#7a4a6a", "#3f6b4a": "#c8a878" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b08a5a" } }
         bart-n: { body: man-beard, figure: joseph-idle, mark: p6, recolor: { "#b8863b": "#4a7a7a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#d8b080" } }
     room:
-      set: apostles-room
+      set: apostles-room-fine
       cast:
         jesus-u: { body: man-beard, figure: jesus-risen-idle, mark: risen, hidden: true, pose: pray, poses: { kneel: jesus-risen-orans }, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
         peter: { body: man, figure: peter-fisherman-idle, mark: p3, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
@@ -75,7 +77,7 @@ stage:
         james-2: { body: man-beard, figure: joseph-idle, mark: p8, recolor: { "#b8863b": "#a85a3a", "#3f6b4a": "#e0d0b0" }, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c68c5a" } }
         simon: { body: man-beard, figure: joseph-idle, mark: p9, recolor: { "#b8863b": "#3f5a8a", "#3f6b4a": "#c8b48a" }, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#a8703e" } }
     icon:
-      set: resurrection-icon
+      set: resurrection-icon-fine
       cast:
         jesus-i: { body: man-beard, figure: jesus-risen-orans, mark: risen, glow: "#fff2c0", glowAmount: 0.05, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
         adam: { body: man, figure: adam-idle, mark: adam, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c68c5a" } }
@@ -87,7 +89,7 @@ stage:
         isaiah: { body: man-beard, figure: isaiah-idle, mark: r2, look: { hair: "#5a5a5a", eyes: "#2a1a10", skin: "#c68c5a" } }
         abraham: { body: grandfather, figure: abraham-idle, mark: r3, look: { eyes: "#2a1a10", skin: "#b88a5a" } }
     sunday:
-      set: easter-church-day
+      set: easter-church-day-fine
       cast:
         priest-d: { body: man-beard, figure: east-priest-idle, mark: priest-turn, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" } }
         dad-d: { body: man-beard, figure: man-beard-idle, mark: g1, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#3a6a5a", belt: "#2a2020", shoes: "#2a2020" } }
@@ -101,7 +103,7 @@ stage:
         house-1d: { kit: model, model: town-house-cottage, mark: house-l, colors: { wall: "#e8d8b8", roof: "#a8503a", door: "#3f6b4a" } }
         house-2d: { kit: model, model: town-house-corner, mark: house-r, colors: { wall: "#c8d4dc", roof: "#5a5a72", door: "#8a3a3a" } }
     pascha:
-      set: easter-church-night
+      set: easter-church-night-fine
       cast:
         priest-p: { body: man-beard, figure: east-priest-idle, mark: priest, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" } }
         server-1: { body: child, bob: true, figure: server-candle-idle, mark: server-l, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#f0c69a" } }
@@ -156,6 +158,7 @@ sections:
       - { at: It was Jesus, mary-m: { pose: pray-standing, head: ahead } }
       - { at: So Mary Magdalene hurried, go: news, camera: news, mary-n: { walk: mary-in }, peter-n: { pose: stand, eyes: sad }, john-n: { pose: arms-crossed, head: right }, andrew-n: { pose: think }, james-n: { head: down }, philip-n: { pose: hands-back }, bart-n: { head: right } }
       - { at: I have seen, mary-n: wave, peter-n: { eyes: normal, pose: think }, john-n: { pose: stand, head: ahead }, james-n: { head: ahead } }
+      - { at: "Mary! And", jesus-g: { mouth: smile } }   # the risen Jesus: calm, a smile at the warm moments (he picked these ideas, Dec 28)
 
   - id: messengers
     say: Who told the apostles first? A king, some soldiers, or the women?
@@ -209,7 +212,7 @@ sections:
 
   # 3. We will rise, too
   - id: lead-4
-    say: He ate some fish! And Jesus rose for you and me, too! The Catechism says
+    say: He ate some fish! And Jesus rose for you and me! The Catechism says
     cues:
       - { at: 0, go: home, camera: wide, dad: stand, kid: pockets }
       - { at: And Jesus, dad: { pose: hands-back, head: left } }
@@ -225,13 +228,14 @@ sections:
   - id: explain-4
     say: >-
       This is how Eastern icons show it. Jesus breaks down the doors of death! He takes Adam and Eve by the
-      hand, and pulls them up out of their graves. One day he will raise us up, too, body and soul. So when someone we love dies,
+      hand, and pulls them up out of their graves. One day he will raise us up, body and soul. So when someone we love dies,
       we are sad, but we have hope. We can be together again.
     cues:
       - { at: He takes, camera: hands }
       - { at: One day, camera: wide, baptist: { head: left } }
       - { at: So when, go: home, camera: wide, dad: { pose: hands-back, head: left }, kid: { pose: stand, head: down } }
       - { at: but we have, dad: { pose: point, head: ahead }, kid: { pose: hands-back, head: ahead } }
+      - { at: "One day", jesus-i: { mouth: smile } }   # the risen Jesus: calm, a smile at the warm moments (he picked these ideas, Dec 28)
 
   - id: raiseus
     say: What will Jesus do for us one day? Raise us up, forget about us, or turn us into angels?
@@ -268,7 +272,8 @@ sections:
       - { at: we go to church, camera: doors, boy-d: { walk: in-1 }, girl-d: { walk: in-2, pose: stand }, priest-d: stand, mom-d: hands-back }
       - { at: In the dark, go: pascha, camera: wide, holds: { candle1: n1, candle2: n2, candle3: n3, candle4: n4, candle5: n5, candle6: n6, candle7: n7, candle8: n8, cross: priest-p }, priest-p: hold-one }
       - { at: The priest knocks, camera: doors }
-      - { at: and the doors, light: church-n.doors }
+      - { at: on the doors with, knock: true }
+      - { at: and the doors, sfx: door, light: church-n.doors }
       - { at: And they tell, camera: faces, priest-p: { walk: priest-turn, pose: hold-one }, n2: { head: ahead }, n4: { head: left }, n5: { head: ahead }, n8: { head: right } }
 
   - id: celebrate
@@ -285,12 +290,12 @@ sections:
   - id: teach
     say: >-
       Every Sunday! Now you're the teacher! Which sentence goes on the board? Jesus was only asleep. Jesus rose from the dead. Or,
-      Jesus' friends had a dream?
+      his friends had a dream?
     ask:
       choose:
         - { text: Jesus was only asleep., say: Jesus was only asleep }
         - { text: Jesus rose from the dead., say: Jesus rose from the dead }
-        - { text: "Jesus' friends had a dream.", say: "Jesus' friends had a dream" }
+        - { text: His friends had a dream., say: his friends had a dream }
       answer: 2
       write: board
       hold: 4.4

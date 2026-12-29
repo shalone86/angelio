@@ -8,9 +8,7 @@ const DEFAULTS = {
   settings: {
     language: "", // learner's first language id (for ESL tips)
     showIpa: true,
-    ttsSource: "auto", // auto | server | browser
-    voice: "", // browser voice name
-    serverVoice: "helena",
+    reader: "", // whose voice: f (Ashley) | m (Shalone); "" until picked: the pick on angelio.org's home page (tts.js reader)
     autoSay: true, // play the word right away in Pairs and Homophones
     rate: 0.9,
     passcode: "",
@@ -28,9 +26,6 @@ function load() {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) ?? "null");
     if (s) {
-      // Earlier default voices → the current one (once, so a voice picked later sticks).
-      if (!s.settings?.voiceV3 && ["asteria", "thalia"].includes(s.settings?.serverVoice)) delete s.settings.serverVoice;
-      if (s.settings) s.settings.voiceV3 = true;
       return { ...DEFAULTS, ...s, settings: { ...DEFAULTS.settings, ...s.settings } };
     }
   } catch { /* private mode or corrupted — fall through */ }

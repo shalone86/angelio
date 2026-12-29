@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Sick workshop</title>
+<meta name="claude:search" content="A workshop for choosing how a sick person looks in the 3D voxel lessons: six looks on a man, a boy, a girl and an uncle in bed, side by side and moving, with a button that heals them. Save a pick or a note.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+/*CSS*/
+</head><body><main>
+<h1>Sick workshop</h1><p>How should we show that somebody is sick? Tap a look below to see it large, then press Heal to see the miracle light make them well.</p>
+<div class="top"><canvas id="big" aria-label="The chosen look, large" style="touch-action:none"></canvas>
+<div><p id="name"></p><p id="about"></p>
+<div class="row" id="who"></div><div class="row" id="view"></div><div class="row"><button id="heal">Heal</button></div>
+<textarea id="note" aria-label="A note" placeholder="A note, if you like"></textarea>
+<div class="row"><button class="go" id="pick">Pick this look</button><button id="save">Save note only</button></div><p id="msg" role="status"></p></div></div>
+<h2>All of them, side by side</h2><div class="grid" id="grid"></div>
+<h2>Your picks and notes</h2><ul id="saved"><li>Nothing saved yet.</li></ul>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>/*CORE*/</script>
+<script>{
+const FIG=/*CELLS*/;
+const STYLES=[["fever","Fever","Red cheeks, drops of sweat and sleepy eyes."],["green","Green face","The face turns pale green, with sleepy eyes."],["greenfever","Green and fever","A green face with red cheeks and drops of sweat."],["chills","Chills","A pale blue face and sleepy eyes. They shiver now and then."],["cloth","Cool cloth","Red cheeks, sleepy eyes and a wet cloth on the forehead."],["dizzy","Dizzy","A green face, with a green swirl turning over the head."]];
+const WHO=[["man","A man"],["boy","A boy"],["girl","A girl"],["uncle","In bed"]],VIEW=[["lesson","As in a lesson",.32,.13],["side","From the side",1.1,.15],["above","From above",.45,.75]];
+const $=(i)=>document.getElementById(i),still=matchMedia("(prefers-reduced-motion: reduce)").matches,{voxFigure,healing}=LessonCore;
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,30),turn=new THREE.Group();scene.background=new THREE.Color("#a9d8ee");scene.add(turn,new THREE.HemisphereLight("#fff4e0","#8a7a70",.78));
+const sun=new THREE.DirectionalLight("#fff0d4",.58);sun.position.set(-2.2,5,4.5);scene.add(sun);
+const ground=new THREE.Mesh(new THREE.CircleGeometry(1.1,40),new THREE.MeshLambertMaterial({color:"#8cc46c"}));ground.rotation.x=-Math.PI/2;ground.position.y=-.005;turn.add(ground);
+const glow=(color,size)=>{const mat=new THREE.ShaderMaterial({uniforms:{color:{value:new THREE.Color(color)},amt:{value:1},push:{value:size*.5}},vertexShader:"uniform float push; varying vec2 vUv; void main(){ vUv = uv; vec4 mv = modelViewMatrix * vec4(position,1.0); mv.xyz += normalize(-mv.xyz) * min(push, max(0.0, length(mv.xyz) - 0.3)); gl_Position = projectionMatrix * mv; }",fragmentShader:"uniform vec3 color; uniform float amt; varying vec2 vUv; void main(){ float d = length(vUv-0.5)*2.0; float a = pow(max(0.0,1.0-d),2.2)*amt; gl_FragColor = vec4(color*a, a); }",transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}),m=new THREE.Mesh(new THREE.PlaneGeometry(size,size),mat);m.userData.billboard=true;return m};
+const figs={};const get=(w)=>{if(!figs[w]){const F=FIG[w],L=F.look,f=voxFigure(THREE,F.cells,w,/boy|girl/.test(w)?.82:1,false,{},{glow,eyes:L.eyes,hair:L.hair,skin:L.skin});f.home=.5*(f.V||.15);f.y=0;if(F.lying)f.group.rotation.y=.0;turn.add(f.group);const b=new THREE.Box3().setFromObject(f.group),c=b.getCenter(new THREE.Vector3());f.home=-c.x;f.group.position.z=-c.z;f.mid=c.y;f.lying=F.lying;f.heal=healing(THREE,f,glow);figs[w]=f}return figs[w]};
+const ease=(x)=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},q0=new THREE.Quaternion();let healAt=-99;
+const st={style:0,who:"man",view:"lesson",yaw:.32,pitch:.13,t:0};
+const gl=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}),dpr=Math.min(2,devicePixelRatio||1);gl.setPixelRatio(1);
+function draw(cv,i,big){const w=Math.round(cv.clientWidth*dpr),h0=Math.round(cv.clientHeight*dpr);if(!w||!h0)return;if(cv.width!==w||cv.height!==h0){cv.width=w;cv.height=h0}
+ const s=gl.getSize(new THREE.Vector2());if(s.x!==w||s.y!==h0)gl.setSize(w,h0,false);const F=get(st.who);for(const k in figs)figs[k].group.visible=figs[k]===F;const h=big?st.t-healAt:-1,k=h<0||h>8?1:h>7?ease(h-7):1-ease((h-.5)/1.6);
+ try{F.pose("stand",1,null,st.t)}catch(e){}const ill=F.sick(k,STYLES[i][0],st.t),p=(st.t+1.4)%4.1;F.eyes("normal",st.t);F.group.position.x=F.home+(still?0:ill.shiver);F.blink(Math.max(ill.lids,p<.09?p/.09:p<.2?1:p<.3?1-(p-.2)/.1:0));F.setHead&&F.setHead(k*.12+Math.sin(st.t*.5)*.03,Math.sin(st.t*.31)*.07);
+ turn.rotation.y=st.yaw+(still||down?0:Math.sin(st.t*.6)*.16);const L=F.lying,kid=/boy|girl/.test(st.who),d=(big?3.1:3.2)*(kid?.8:1),pitch=L?Math.max(.62,st.pitch):st.pitch,y=L?.2:kid?.6:.82;cam.aspect=w/h0;cam.position.set(0,y+Math.sin(pitch)*d,Math.cos(pitch)*d);cam.lookAt(0,y,0);cam.updateProjectionMatrix();cam.updateMatrixWorld();turn.updateMatrixWorld(true);F.heal.tick(h);F.group.traverse((o)=>{if(o.userData.billboard){o.parent.getWorldQuaternion(q0);o.quaternion.copy(cam.quaternion).premultiply(q0.invert())}});gl.render(scene,cam);cv.getContext("2d").drawImage(gl.domElement,0,0,w,h0)}
+let dirty=true,last=0,n=0,down=null,bigOn=true;
+const tiles=STYLES.map(([,name],i)=>{const b=document.createElement("button"),c=document.createElement("canvas"),s=document.createElement("span");b.className="tile";s.textContent=name;b.append(c,s);b.onclick=()=>{st.style=i;ui();if(innerWidth<840)$("big").scrollIntoView({behavior:still?"auto":"smooth",block:"center"})};$("grid").append(b);return{b,c,on:false}});
+const io=new IntersectionObserver((es)=>{for(const e of es){const x=tiles.find((q)=>q.c===e.target);if(x)x.on=e.isIntersecting;else bigOn=e.isIntersecting}});tiles.forEach((x)=>io.observe(x.c));io.observe($("big"));
+const row=(el,items,go)=>{for(const it of items){const b=document.createElement("button");b.textContent=it[1];b.dataset.k=it[0];b.onclick=()=>{go(it);ui()};$(el).append(b)}};
+row("who",WHO,(x)=>{st.who=x[0]});row("view",VIEW,(x)=>{[st.view,,st.yaw,st.pitch]=x});
+function ui(){$("name").textContent=STYLES[st.style][1];$("about").textContent=STYLES[st.style][2];tiles.forEach((x,i)=>x.b.setAttribute("aria-pressed",i===st.style));for(const k of["who","view"])for(const b of $(k).children)b.setAttribute("aria-pressed",b.dataset.k===st[k]);dirty=true}
+$("big").onpointerdown=(e)=>{down=[e.clientX,e.clientY,st.yaw,st.pitch];$("big").setPointerCapture(e.pointerId)};$("big").onpointermove=(e)=>{if(down){st.yaw=down[2]+(e.clientX-down[0])*.01;st.pitch=Math.max(-.1,Math.min(1.35,down[3]+(e.clientY-down[1])*.008));if(st.view){st.view="";ui()}dirty=true}};$("big").onpointerup=$("big").onpointercancel=()=>{down=null};
+addEventListener("resize",()=>{dirty=true});
+function frame(now){requestAnimationFrame(frame);if(now-last<33)return;st.t+=Math.min(.1,(now-last)/1000);last=now;n++;if(still&&!dirty)return;if(bigOn||dirty)draw($("big"),st.style,true);tiles.forEach((x,i)=>{if(dirty||(x.on&&(i+n)%4===0))draw(x.c,i,false)});dirty=false}
+ui();requestAnimationFrame(frame);window.ST=st;window.UI=ui;window.HEAL=(x)=>{healAt=x};
+let db=null;const msg=$("msg");
+function put(kind){const v=$("note").value.trim();if(kind==="note"&&!v){msg.textContent="Type a note first.";return}if(!db){msg.textContent="This can't be saved in this view. Open the page signed in.";return}msg.textContent="Saving…";const s=STYLES[st.style];
+ db.doc("notes/n"+Date.now()).set({kind,style:s[0],name:s[1],text:v,who:st.who,at:Date.now()}).then(()=>{$("note").value="";msg.textContent=kind==="pick"?"Picked. Claude can read it now.":"Saved. Claude can read it now."},()=>{msg.textContent="Could not save. Try again."})}
+$("heal").onclick=()=>{healAt=st.t;$("big").scrollIntoView({behavior:still?"auto":"smooth",block:"center"})};$("pick").onclick=()=>put("pick");$("save").onclick=()=>put("note");
+if(window.claude&&claude.use)claude.use("db").then((d)=>{db=d;if(!d)return;d.collection("notes").onSnapshot((s)=>{const ul=$("saved");ul.textContent="";const rows=s.docs.map((x)=>({id:x.id,d:x.data()||{}})).sort((a,b)=>(b.d.at||0)-(a.d.at||0));if(!rows.length){const li=document.createElement("li");li.textContent="Nothing saved yet.";ul.append(li)}
+ for(const r of rows){const li=document.createElement("li"),a=document.createElement("span"),b=document.createElement("button");a.textContent=(r.d.kind==="pick"?"Picked: ":"Note on ")+(r.d.name||"")+(r.d.text?". "+r.d.text:"");b.textContent="Delete";b.onclick=()=>db.doc("notes/"+r.id).delete().catch(()=>{msg.textContent="Could not delete."});li.append(a,b);ul.append(li)}},()=>{})}).catch(()=>{});
+}</script></body></html>

@@ -12,6 +12,8 @@
 //     [b, cross, mark, west]   the Roman sign of the cross (without `west`: the Eastern one)
 //     [b, line, way, back]     once round the closed way `marks[way].way` (a list of [x, z], evenly spaced), `back` meters behind its start: a line of children
 //     [b, waltz, mark, turns]  two friends, hand in hand, turn round that mark (each starts on his own side of it)
+//     [b, salsa, mark, lead]   two friends dance a salsa round that mark, face to face (each starts on his own side of it; the other one has `follow`): steps, a turn under his arm, steps to
+//                              the side, a change of places. Its music is `praise-salsa` (music.js), four quick beats to a bar of three; a whole number of sixes is best, `[144, …]` to `[192, …]`.
 //   On a cast entry: `taps: true` plays with both hands up and down (a piano, a glockenspiel); `hold: hold-close` is how the thing in `plays` is held, `holdAt: [x, y, z]` where it is from his hands (a figure with no drawn `hold-one` needs `hold: hold-out`, or his arms hang down).
 //   How many stars: a cast entry with `stars: 2` comes when the child has 2 stars on every lesson, `stars: 3` with 3 on every one (three/player.js, `?party=1|2|3`);
 //   the set gets `opts.stars`, and brings its animals from 2 and its big surprise at 3.
@@ -101,6 +103,20 @@
         if (g.what === "line") { const W = P.marks[g.arg].way, w = along(W, -(g.more || 0)), q = along(W, k * w.len - (g.more || 0)); pos[0] = q.pos[0]; pos[2] = q.pos[1]; way = q.heading; s.pose = "hold-out"; s.carrying = true; }
         else { const C = P.marks[g.arg].pos, r = Math.hypot(g.p0[0] - C[0], g.p0[2] - C[2]), A = Math.atan2(g.p0[0] - C[0], g.p0[2] - C[2]) + k * Math.PI * 2 * (g.more || 2); pos[0] = C[0] + Math.sin(A) * r; pos[2] = C[2] + Math.cos(A) * r; way = A + Math.PI; s.pose = x > 1 && left > 1 ? (can("hold-out") ? "hold-out" : can("hold-low") ? "hold-low" : "stand") : "stand"; if (go > 0 && go < 1) s.roll = Math.sin((b / 6) * Math.PI * 2) * 0.045; }
         face = turnTo(turnTo(was.f, way, smooth(x / 1.4)), g.f, smooth(1 - left / 1.4)); if (go > 0 && go < 1) s.walk = { phase: b * Math.PI }; break; }
+      case "salsa": {
+        // a salsa for two (his ask, Dec 28, 2026), in eights: one, two, three, wait, five, six, seven, wait. Four of its beats are a bar of three, so an eight is six beats of the song.
+        const him = g.more === "lead", me = him ? -1 : 1, C = P.marks[g.arg].pos, r = Math.hypot(g.p0[0] - C[0], g.p0[2] - C[2]), A0 = Math.atan2((g.p0[0] - C[0]) * me, (g.p0[2] - C[2]) * me), N = Math.max(1, Math.round((g.b1 - g.b0) / 6)), n = Math.min(N - 1, Math.floor(x / 6)), k = mod(x, 6) * 4 / 3;
+        const FIG = ["basic", "turn", "across", "side", "both", "across", "basic", "end"], fig = n === N - 1 ? "end" : FIG[n % (FIG.length - 1)], done = FIG.slice(0, n).filter((q, i) => q === "across" && i < n).length;
+        const on = smooth(x / 1.2) * smooth(left / 1.2), bit = (a, b) => smooth((k - a) / (b - a)), A = A0 + Math.PI * (done + (fig === "across" ? bit(0.6, 6.6) : 0)), ux = Math.sin(A), uz = Math.cos(A);
+        // the rock: a step forward, back in place, and then the other way; who leads goes forward when the other goes back
+        const rock = fig === "basic" ? (bit(0, 0.8) - bit(1, 2.6)) - (bit(4, 4.8) - bit(5, 6.6)) : 0, aside2 = fig === "side" ? (bit(0, 0.8) - bit(1, 2.6)) - (bit(4, 4.8) - bit(5, 6.6)) : 0;
+        pos[0] = C[0] + ux * (me * r + rock * 0.15) * 1 + aside2 * 0.17; pos[2] = C[2] + uz * (me * r + rock * 0.15);
+        const to = Math.atan2(-ux * me, -uz * me), front = P.marks[g.arg].face || 0, open = fig === "side" ? bit(0, 1) * (1 - bit(6.6, 8)) : fig === "end" ? bit(3.6, 5) : 0;   // they turn to us, side by side (and a little always, but not with their back to us: there it would flip)
+        const spin = (fig === "turn" && !him) || (fig === "both" && !him) ? -bit(0.2, 6.4) : fig === "both" && him ? bit(3.4, 7.4) : fig === "end" && !him ? -bit(0, 3.4) : 0;
+        face = turnTo(turnTo(was.f, turnTo(to, front, 0.2 * smooth((1 + Math.cos(to - front)) / 0.6)), smooth(x / 1.2)), front, open) + spin * Math.PI * 2; face = turnTo(face, g.f, smooth(1 - left / 1.2));
+        const part = fig === "turn" || fig === "both" || (fig === "end" && k < 3.6), up = part && k > 0.3 && k < 6.8; if (fig === "end" && open > 0.5 && left > 1) s.pose = can("hands-up") ? "hands-up" : "wave"; else if (up) s.pose = him && !spin ? "wave" : can("hold-low") ? "hold-low" : "stand"; else if (open > 0.4) s.pose = "stand"; else if (x > 0.8 && left > 1) s.pose = can("hold-out") ? "hold-out" : "stand";
+        const q3 = k % 4, foot = Math.floor(k / 4) * 3 + Math.min(3, Math.floor(q3) + smooth((q3 % 1) / 0.85) * (q3 < 3 ? 1 : 0)); if (q3 < 2.85 && on > 0.2 && s.pose !== "wave" && s.pose !== "hands-up") s.walk = { phase: foot * Math.PI + (him ? 0 : Math.PI) + 0.001 };
+        const hip = Math.sin((k / 2) * Math.PI) * on; s.roll = hip * 0.075; pos[1] += Math.abs(Math.sin((k / 2) * Math.PI)) * 0.018 * on; s.head = [0, -hip * 0.12]; break; }
       case "ring": { const C = [P.center[0], P.center[2] + 0.05];
         const a0 = Math.atan2(-(g.p0[2] - C[1]), g.p0[0] - C[0]), span = g.b1 - g.b0, turn = (g.arg ?? 1) * Math.PI * 2, r = Math.hypot(g.p0[0] - C[0], g.p0[2] - C[1]);
         const go = clamp((x - 1.2) / (span - 2.4)), e = 0.06, k = go < e ? go * go / (2 * e * (1 - e)) : go > 1 - e ? 1 - (1 - go) ** 2 / (2 * e * (1 - e)) : (go - e / 2) / (1 - e), A = a0 + turn * k;
@@ -108,13 +124,16 @@
         const way = Math.atan2(-Math.sin(A) * Math.sign(turn), -Math.cos(A) * Math.sign(turn)); face = turnTo(turnTo(was.f, way, smooth(x / 1.4)), g.f, smooth(1 - left / 1.4)); if (go > 0 && go < 1) s.walk = { phase: b * Math.PI }; break; }
       case "go": {
         const T = (g.len / g.speed) / sec, k = clamp((x - 1.1) / T); if (x < 1.1 || k >= 1) { if (g.len > 0.01) { const A = walkAlong(g.p0, g.way, 0.001).heading, last = g.way.length > 1 ? g.way[g.way.length - 2] : [g.p0[0], g.p0[2]], Z = Math.atan2(g.p1[0] - last[0], g.p1[2] - last[1]); face = k >= 1 ? turnTo(Z, g.f, smooth((x - 1.1 - T) / 1.4)) : turnTo(was.f, A, smooth(x / 1.1)); } if (k >= 1) { pos[0] = g.p1[0]; pos[2] = g.p1[2]; if (x - T > 2.6) sway(0.7 * smooth((x - T - 2.6) / 2)); } break; }
-        const w = walkAlong(g.p0, g.way, k), n = walkAlong(g.p0, g.way, Math.min(1, k + 0.22 / g.len)), p = walkAlong(g.p0, g.way, Math.max(0, k - 0.22 / g.len)); pos[0] = w.pos[0]; pos[2] = w.pos[2]; face = Math.atan2(n.pos[0] - p.pos[0], n.pos[2] - p.pos[2]); s.walk = { phase: b * Math.PI }; break; }
+        const w = walkAlong(g.p0, g.way, k), n = walkAlong(g.p0, g.way, Math.min(1, k + 0.22 / g.len)), p = walkAlong(g.p0, g.way, Math.max(0, k - 0.22 / g.len)); pos[0] = w.pos[0]; pos[2] = w.pos[2]; face = Math.atan2(n.pos[0] - p.pos[0], n.pos[2] - p.pos[2]);
+        { let d = -k * g.len, from = [g.p0[0], g.p0[2]]; for (let i = 0; i < g.way.length - 1; i++) { const at = g.way[i], next = g.way[i + 1], l0 = Math.hypot(at[0] - from[0], at[1] - from[1]), l1 = Math.hypot(next[0] - at[0], next[1] - at[1]), W = Math.min(0.45, l0 / 2, l1 / 2); d += l0;   // a sharp corner: turn round it bit by bit, not in one snap
+          const H0 = Math.atan2(at[0] - from[0], at[1] - from[1]), H1 = Math.atan2(next[0] - at[0], next[1] - at[1]); if (Math.cos(H1 - H0) < 0.4 && Math.abs(d) < W) face = turnTo(H0, H1, smooth((W - d) / (2 * W))); from = at; } }
+        s.walk = { phase: b * Math.PI }; break; }
       case "play": {
         const h = mod(b, 1); sway(0.6); s.head = [0.06, Math.sin(b * Math.PI / 8) * 0.12]; s.clock = b * 0.6;
         s.pose = c.plays === "drum" || c.taps ? (h < 0.45 ? "hold-low" : "hold-out") : c.hold || (c.plays === "bandura" ? "hold-close" : "hold-one"); break; }
       default: break;
     }
-    s.carrying = !!s.walk && (!!c.plays || g.what === "line" || g.what === "waltz"); if (c.plays && (s.pose === "stand" || s.walk)) s.pose = s.walk || c.plays === "basket" || c.plays === "drum" || c.taps ? "hold-out" : c.hold ? c.hold : c.plays === "bandura" ? "hold-close" : "hold-one";
+    s.carrying = !!s.walk && (!!c.plays || g.what === "line" || g.what === "waltz" || g.what === "salsa"); if (c.plays && (s.pose === "stand" || s.walk)) s.pose = s.walk || c.plays === "basket" || c.plays === "drum" || c.taps ? "hold-out" : c.hold ? c.hold : c.plays === "bandura" ? "hold-close" : "hold-one";
     s.pos = pos; s.face = face;
   }
 
@@ -136,9 +155,12 @@
       const m = L.mesh(THREE); m.position.set(cx, 0, cz); scene.add(m); solids.push([cx, cz, w, d, h]); return h; };
     const flames = [], fire = new THREE.MeshBasicMaterial({ color: "#ffd98a" }), light = (x, y, z, k = 1) => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.022 * k, 0.05 * k, 0.022 * k), fire); m.position.set(x, y + 0.026 * k, z); m.userData.ignoreBounds = true; scene.add(m); flames.push(m); };
     const HELD = { bandura: ["bandura", [-0.1, 0.02, 0.05], -1.05], tambourine: ["tambourine", [-0.1, 0.19, 0.135], 0], ...held };   // `held`: more things to hold, { flute: ["flute", [x, y, z], tilt] }
+    // a big harp stands on the ground: he sways, it doesn't, or its foot goes into the grass (his note, Dec 26). `held`: [thing, [x, y, z], tilt, ground height]
+    const resting = [], stand = () => resting.forEach(([o, y, p]) => { const up = o.parent; if (!up?.updateWorldMatrix || !up.matrixWorld?.elements) return; up.updateWorldMatrix(true, false); const w = up.localToWorld(PO.copy(p)), e = up.matrixWorld.elements, turn = Math.atan2(e[8], e[10]); w.y = y; const s = Math.hypot(e[4], e[5], e[6]) || 1;
+      SC.setScalar(s); M4.compose(w, QU.setFromEuler(EU.set(0, turn, 0)), SC).premultiply(up.matrixWorld.clone().invert()); M4.decompose(o.position, o.quaternion, o.scale); });
     const give = (a, c) => { const g = new THREE.Group(); g.userData.ignoreBounds = true;
       if (c.plays === "basket") { const b = lib("lesson-bread-basket", 0.0255, 0, -0.01, 0.13); if (b) { scene.remove(b); g.add(b); } } else { const [k, p, tilt] = HELD[c.plays], o = (typeof k === "function" ? k() : PROPS[k](THREE).group); o.position.set(...(c.holdAt || p)); g.userData.shakes = o; o.rotation.set(k === "bandura" ? 0.3 : 0, 0, tilt); g.add(o); }
-      a.hand.add(g); return g; };
+      a.hand.add(g); if (HELD[c.plays]?.[3] !== undefined) resting.push([g.userData.shakes, HELD[c.plays][3], g.userData.shakes.position.clone()]); return g; };
     const NP = 56, petals = still || !falling ? null : new THREE.InstancedMesh(new THREE.BoxGeometry(0.07, 0.012, 0.055), new THREE.MeshLambertMaterial({ color: 0xffffff, emissive: new THREE.Color("#40282c") }), NP), M4 = new THREE.Matrix4(), PO = new THREE.Vector3(), QU = new THREE.Quaternion(), EU = new THREE.Euler(), SC = new THREE.Vector3();
     if (petals) { for (let i = 0; i < NP; i++) petals.setColorAt(i, k.set(["#f7a8c0", "#ffffff", "#ffd86a", "#f07a96", "#c8a0f0"][i % 5])); petals.frustumCulled = false; petals.userData.ignoreBounds = true; petals.name = "petals"; scene.add(petals); }
     const fall = (b) => { for (let i = 0; i < NP; i++) { const start = i < 38 ? hash(i, 21) * 7 : 24 + ((i - 38) / (NP - 38)) * 140 + hash(i, 22) * 6, T = 13 + hash(i, 23) * 8, x = mod(b - start, song?.beats || 192), u = x / T, on = u < 1.35 ? 1 : 0, a = i * 2.4, q2 = Math.min(1, u);
@@ -149,6 +171,7 @@
         if (c.plays === "rope") ringer = a; else if (c.plays && (c.plays === "basket" || HELD[c.plays])) { a.inst ??= give(a, c); if (c.plays === "tambourine") a.inst.userData.shakes.rotation.set(0, Math.sin(beat * Math.PI * 2) * 0.3, Math.sin(beat * Math.PI * 2) * 0.12); }   // round its own middle: turned round his hand it went into the body (his note, Dec 24)
     };
     const frame = (idle) => {
+      stand();
       if (petals) fall(beat);
       flames.forEach((m, i) => { m.scale.y = 1 + Math.sin(idle * 7 + i * 1.9) * 0.16; m.rotation.z = Math.sin(idle * 4.3 + i * 2.3) * 0.07; }); lamps.forEach((m, i) => m.scale.setScalar(1 + Math.sin(idle * 1.3 + i * 1.7) * 0.05));
     };
@@ -157,5 +180,25 @@
       m.place = (i, x, y, z, ry = 0, s = 1, tip = 0) => m.setMatrixAt(i, M4.compose(PO.set(x, y, z), QU.setFromEuler(EU.set(tip, ry, tip * 0.7)), SC.setScalar(Math.max(0.0001, s)))); return m; };
     return { lib, glowAt, cloth, light, direct, frame, since, many, beat: () => beat, song: () => song, ringer: () => ringer };
   }
-  root.LessonCore.party = { plan, dance, dress, along };
+  // ───────── for the parties of the saints (party-knights.js, party-world.js) ─────────
+  /** A picture 30 by 30, drawn with boxes, rounds and lines; y goes up. `at(x, y)` gives its color, or undefined. */
+  const drawing = (draw) => { const m = new Map(), put = (x, y, c) => { x = Math.round(x); y = Math.round(y); if (x >= 0 && x < 30 && y >= 0 && y < 30) c ? m.set(x * 30 + y, c) : m.delete(x * 30 + y); };
+    draw({ put, B: (x0, y0, x1, y1, c) => { for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) put(x, y, typeof c === "function" ? c(x, y) : c); }, O: (cx, cy, rx, ry, c) => { for (let x = Math.floor(cx - rx); x <= cx + rx; x++) for (let y = Math.floor(cy - ry); y <= cy + ry; y++) if (Math.hypot((x - cx) / rx, (y - cy) / ry) <= 1) put(x, y, typeof c === "function" ? c(x, y) : c); },
+      L: (x0, y0, x1, y1, w, c) => { const n = Math.ceil(Math.hypot(x1 - x0, y1 - y0) * 2); for (let i = 0; i <= n; i++) { const x = x0 + (x1 - x0) * i / n, y = y0 + (y1 - y0) * i / n; for (let a = 0; a < w; a++) for (let b = 0; b < w; b++) put(x + a - (w - 1) / 2, y + b - (w - 1) / 2, c); } } });
+    return (x, y) => m.get(x * 30 + y); };
+  /** A big animal that walks, from a model all in one piece: `cells` [x, y, z, color] (y up, nose at +z). Its four feet are found on the ground; `trunk`: the first thing on the ground is no foot. */
+  const walker = (THREE, cells, U, { hip = 6, trunk = false } = {}) => {
+    const lo = Math.min(...cells.map((c) => c[1])), xs = cells.map((c) => c[0]), X0 = (Math.min(...xs) + Math.max(...xs)) / 2, zs = cells.map((c) => c[2]), Z0 = (Math.min(...zs) + Math.max(...zs)) / 2, ground = [...new Set(cells.filter((c) => c[1] < lo + 2).map((c) => c[2]))].sort((a, b) => b - a), runs = [];
+    for (const z of ground) { const r = runs.at(-1); if (r && r[0] - z <= 1) r[0] = z; else runs.push([z, z]); } if (trunk) runs.shift();
+    const front = runs[0] || [0, 0], back = runs.at(-1) || [0, 0], L = Array.from({ length: 5 }, () => fineLayer(U)), mid = [front, back].map(([a, b]) => (a + b) / 2);
+    for (const [x, y, z, c] of cells) { const Y = y - lo, q = Y < hip ? [front, back].findIndex(([a, b]) => z >= a - 1 && z <= b + 1) : -1, i = q < 0 ? 0 : 1 + q * 2 + (x > X0 ? 1 : 0); L[i].set(Math.round(x - X0), q < 0 ? Y : Y - hip, Math.round(z - (q < 0 ? Z0 : mid[q])), c); if (q >= 0 && Y === hip - 1) L[0].set(Math.round(x - X0), Y, Math.round(z - Z0), c); }
+    const g = new THREE.Group(), body = new THREE.Group(), [m, ...legs] = L.map((l) => l.mesh(THREE)); body.add(m); legs.forEach((p, i) => { p.position.set(0, hip * U, (mid[i >> 1] - Z0) * U); body.add(p); }); g.add(body);
+    return { g, walk(ph) { const w = Math.sin(ph) * 0.4; legs.forEach((p, i) => { p.rotation.x = i === 0 || i === 3 ? w : -w; }); body.position.y = Math.abs(Math.cos(ph)) * 0.025; body.rotation.z = Math.sin(ph) * 0.012; } };
+  };
+  const cellsOf = (vox) => [...vox.m.values()], modelCells = (m) => { const b = unpack(m.data), [sx, sy] = m.size, out = []; for (let i = 0; i + 3 < b.length; i += 4) out.push([b[i] - (sx >> 1), b[i + 2], sy - 1 - b[i + 1] - (sy >> 1), m.pal[b[i + 3]]]); return out; };
+  /** All the animals walk by, one behind the other, from left to right: [{ g, gap: meters behind the first, z, walk, hop, two, tail }]. Call it every frame with `beats` since it began (-1: not on). */
+  const parade = (scene, list, { speed = 0.56, from = -9, to = 9.4 } = {}) => { for (const p of list) { p.g.userData.ignoreBounds = true; p.g.visible = false; scene.add(p.g); }
+    return (x, idle) => { for (const p of list) { const X = from + (x * speed - p.gap); p.g.visible = x >= 0 && X > from && X < to; if (!p.g.visible) continue; const hop = p.hop ? mod(x * speed / 0.42, 1) : 0; p.g.position.set(X, p.hop ? Math.sin(hop * Math.PI) * 0.13 : 0, p.z); p.g.rotation.set(0, Math.PI / 2, p.two ? Math.sin(x * Math.PI) * 0.06 : 0); if (!p.hop) p.walk?.(x * Math.PI); if (p.tail) p.tail.rotation.x = -0.15 + Math.sin(idle * 4 + p.gap) * 0.2; } }; };
+  const small = (THREE, is, size, gap, z) => { const a = root.LessonCore.animal?.(THREE, is, { size }); return a && { g: a.group, gap, z, walk: a.walk, tail: a.parts?.tail, hop: /rabbit/.test(is), two: /duck|goose|chicken/.test(is) }; };
+  root.LessonCore.party = { plan, dance, dress, along, drawing, walker, cellsOf, modelCells, parade, small };
 })(typeof window !== "undefined" ? window : globalThis);

@@ -1,21 +1,21 @@
 # The fourteenth "What We Believe" lesson, a 3D click-along (Dec 22, 2026). Home base is the classroom; it cuts away to Mary's
 # home in Nazareth (the angel Gabriel), the cave at Bethlehem, an Eastern shrine with an icon of the Theotokos beside a Roman
 # Catholic shrine with a statue of Mary (one picture, side by side), Calvary, the upper room at Pentecost, and heaven. We honor
-# Mary; we worship only God. God the Father is not drawn. No intro or outro. Computer voice. All characters are his.
+# Mary; we worship only God. God the Father is not drawn. No intro or outro. The owner's own voice. All characters are his.
 title: Who Is the Virgin Mary?
 slug: who-is-mary
 status: reviewed
 course: believe-3d
 number: 14
 excerpt: >-
-  The Virgin Mary said yes to God, and she became the mother of Jesus. She is the Mother of God, she is our mother, too, and she prays for us in heaven. For kids.
+  The Virgin Mary said yes to God, and she became the mother of Jesus. She is the Mother of God, she is also our mother, and she prays for us in heaven. For kids.
 watch_id: who-is-mary
-kits: [believe, christmas, after-christmas, places-bible, places-world, east, latin, places, the-cross, ascension, pentecost, how-we-live, mary]
+kits: [believe, christmas, after-christmas, places-bible, places-world, east, latin, places, the-cross, ascension, pentecost, how-we-live, fine-places, mary, heaven-home]
 kicker: What We Believe · Lesson 14
 voice:
-  speaker: "qwen:storyteller"
-  speed: 0.9
-  respell: { Theotokos: "Thay-oh-toh-kohs" }
+  speaker: "qwen:own-f"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
+  cast: { gabriel: { speaker: "qwen:saint-lawrence", speed: 0.95, fx: soft } }
+  apart: ["In Greek"]         # a fresh breath after "Theotokos" (said right just as it is spelled)
 music:
   song: holy-god
   volume: 0.08
@@ -27,13 +27,14 @@ thumb:
   zoom: 1.2
   hero:
     - { figure: mary-idle, size: 1.55, pos: [0, 0, 0], face: 0, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
-    - { kit: swaddled-baby, v: 0.027, pos: [-0.1, 0.42, 0.42] }
+    - { kit: baby-jesus, v: 0.085, lie: 1.3, pos: [0.04, 0.46, 0.55] }
     - { kit: lavender, scale: 0.8, pos: [-1.6, 0, -0.1] }
     - { kit: lavender, scale: 0.8, pos: [0.75, 0, -0.1] }
 stage:
+  mouths: true                # small block mouths
   set: classroom-quote
   cast:
-    dad: { body: man-beard, figure: man-beard-idle, mark: host, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
+    dad: { body: man-beard, figure: host-dad-idle, mark: host, look: { hair: "#0e0c0d", eyes: "#120d0b", skin: "#94694e" } }
     kid: { body: child-girl, figure: child-girl-idle, mark: kid, look: { hair: "#b8502a", eyes: "#2a1a10", skin: "#f4d0b0", dress: "#3f8a7a", shoes: "#3a2a20" } }
     s1:  { body: child, figure: child-idle, mark: class-a, hidden: true, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", shirt: "#e8a030", shoes: "#3a2a20" } }
     s2:  { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, look: { hair: "#5a3418", eyes: "#2a1a10", skin: "#e8c090", dress: "#9a5ab0", shoes: "#3a2a20" } }
@@ -53,8 +54,8 @@ stage:
         joseph-b: { body: man-beard, figure: joseph-idle, mark: father, pose: pray-standing, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060" } }
       props:
         manger: { kit: manger, mark: manger, baby: false }
-        ox:     { kit: ox, mark: ox }
-        donkey: { kit: donkey, mark: donkey }
+        ox:     { kit: ox, mark: ox, size: 1.6, calm: true }
+        donkey: { kit: donkey, mark: donkey, size: 0.045 }
         star:   { kit: bethlehem-star, mark: star }
     honor:
       set: mary-east-west
@@ -92,16 +93,15 @@ stage:
         simon: { body: man-beard, figure: man-beard-idle, mark: s12, pose: arms-crossed, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#b07a4a", shirt: "#3f5a8a", belt: "#4a3020", shoes: "#5a4030" } }
         matthias: { body: man, figure: man-idle, mark: s7, pose: pray-standing, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#b88050", shirt: "#c8a060", belt: "#4a3020", shoes: "#5a4030" } }
     heaven:
-      set: mary-heaven
+      set: heaven-gates   # the detailed one from lesson 15
       cast:
-        jesus-g: { body: man-beard, figure: jesus-risen-orans, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
-        mary-g: { body: woman, figure: mary-idle, mark: mary, pose: pray-standing, halo: add, recolor: { "#ffd75e": "#ffd65e" }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
-        nicholas-g: { body: man-beard, figure: saint-nicholas-idle, mark: saint-l2, pose: pray-standing, halo: add, look: { hair: "#d8d8d8", skin: "#c89060", eyes: "#2a1a10" } }
-        bakhita-g: { body: woman, figure: saint-bakhita-idle, mark: saint-l3, pose: pray-standing, halo: add, look: { hair: "#141014", skin: "#6f4329", eyes: "#2a1a10" } }
-        carlo-g: { body: man, figure: saint-carlo-idle, mark: saint-r2, pose: pray-standing, halo: add, look: { hair: "#2a1c14", skin: "#e2b085", eyes: "#2a1a10" } }
-        olga-g: { body: woman, figure: saint-olga-idle, mark: saint-r3, pose: pray-standing, halo: add, look: { hair: "#5a3a1e", skin: "#f0c69a", eyes: "#2a1a10" } }
-        ang-l: { body: woman, figure: angel-halo-pray, mark: angel-l, look: { hair: "#e8c060", skin: "#f0c69a", eyes: "#2a1a10" } }
-        ang-r: { body: woman, figure: angel-halo-pray, mark: angel-r, look: { hair: "#3a2414", skin: "#8a5a3a", eyes: "#2a1a10" } }
+        jesus-g: { body: man-beard, figure: jesus-risen-orans, mark: jesus-2, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        mary-g: { body: woman, figure: mary-idle, mark: mary-2, pose: pray-standing, halo: add, recolor: { "#2a4f8f": "#4a8bdb", "#203d70": "#4a8bdb", "#7b2333": "#a8324c" }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+        nicholas-g: { body: man-beard, figure: saint-nicholas-idle, mark: l1, pose: pray-standing, halo: add, look: { hair: "#d8d8d8", skin: "#c89060", eyes: "#2a1a10" } }
+        bakhita-g: { body: woman, figure: saint-bakhita-idle, mark: l2, pose: pray-standing, halo: add, look: { hair: "#141014", skin: "#6f4329", eyes: "#2a1a10" } }
+        carlo-g: { body: man, figure: saint-carlo-idle, mark: r1, pose: pray-standing, halo: add, look: { hair: "#2a1c14", skin: "#e2b085", eyes: "#2a1a10" } }
+        olga-g: { body: woman, figure: saint-olga-idle, mark: r2, pose: pray-standing, halo: add, look: { hair: "#5a3a1e", skin: "#f0c69a", eyes: "#2a1a10" } }
+        kateri-g: { body: woman, figure: saint-kateri-idle, mark: l3, pose: pray-standing, halo: add, look: { hair: "#1a171c", eyes: "#2a1a10", skin: "#c08050" } }
 
 sections:
   - id: title
@@ -129,19 +129,20 @@ sections:
     say: >-
       Gabriel told her, You will have a baby boy, and you will name him Jesus. He is the Son of God! The Virgin Mary loved God,
       and she trusted him. She said yes to God! And by the power of the Holy Spirit, baby Jesus began to grow inside her.
+    voices: { "You will have": gabriel }
     cues:
       - { at: 0, camera: yes, mary-n: { head: right } }
       - { at: She said yes, mary-n: { pose: pray, head: ahead } }
 
   - id: yes-q
-    say: "What did the Virgin Mary say to God? No, yes, or maybe later?"
+    say: "What did the Virgin Mary say to God? No? Yes? Or maybe later?"
     ask:
       choose:
         - { text: "No", say: "No" }
-        - { text: "Yes", say: "yes" }
+        - { text: "Yes", say: "Yes" }
         - { text: "Maybe later", say: "maybe later" }
       answer: 2
-      recap: { say: "What did the Virgin Mary say to God? No, yes, or maybe later?", q: "What did the Virgin Mary say to God?", cues: [{ at: 0, dad: think, kid: think }, { at: maybe later, s1: hands-back }] }
+      recap: { say: "What did the Virgin Mary say to God? No? Yes? Or maybe later?", q: "What did the Virgin Mary say to God?", cues: [{ at: 0, dad: think, kid: think }, { at: maybe later, s1: hands-back }] }
     cues: [{ at: 0, camera: ask }]
 
   # 2. The Mother of God
@@ -161,7 +162,7 @@ sections:
   - id: explain-2
     say: >-
       God was always there! The Virgin Mary did not make him. But God the Son became a real baby, and she is his real mother. So we call her
-      the Mother of God. Eastern Catholics also call her Theotokos. That is Greek for, the one who gave birth to God.
+      the Mother of God. Eastern Catholics also call her Theotokos. In Greek, that means the one who gave birth to God.
     cues:
       - { at: 0, camera: mother }
       - { at: Eastern Catholics, go: honor, camera: icon }
@@ -179,7 +180,7 @@ sections:
 
   # 3. Our mother
   - id: lead-3
-    say: Because Jesus is God! And the Virgin Mary is our mother, too! The Catechism says
+    say: Because Jesus is God! And the Virgin Mary is our mother! The Catechism says
     cues:
       - { at: 0, go: home, camera: host, dad: stand, kid: pockets }
       - { at: And the Virgin Mary is, dad: point, kid: hands-back }
@@ -194,11 +195,11 @@ sections:
   - id: explain-3
     say: >-
       When Jesus was on the cross, the Virgin Mary stood close to him. She was very sad, but she did not leave him. Jesus gave her to his friend John,
-      to be his mother. And he gave her to all of us, too! After Jesus went up to heaven, she prayed with his friends, and the
+      to be his mother. And he gave her to all of us! After Jesus went up to heaven, she prayed with his friends, and the
       Holy Spirit came.
     cues:
-      - { at: 0, go: friday, camera: wide, jesus-x: { head: down }, mary-x: { eyes: sad, head: up-left }, john-x: { eyes: sad, head: up-right }, w1: { pose: kneel, eyes: sad }, w2: { eyes: sad, head: down } }
-      - { at: Jesus gave, camera: foot, mary-x: { head: left }, john-x: { head: right } }
+      - { at: 0, go: friday, camera: wide, thief-l: { head: [0.42, -0.12], eyes: sad }, thief-r: { head: [0.42, 0.12], eyes: sad }, jesus-x: { head: down }, mary-x: { eyes: sad, head: up-left }, john-x: { eyes: sad, head: up-right }, w1: { pose: kneel, eyes: sad }, w2: { eyes: sad, head: down } }
+      - { at: Jesus gave, jesus-x: { head: down }, mary-x: { head: left }, john-x: { head: right } }
       - { at: After Jesus, go: room, camera: wide, light: spirit.light }
       - { at: with his friends, light: spirit.fire }
 
@@ -225,16 +226,16 @@ sections:
     say: In the Dormition, the Mother of God was bodily taken up to heaven.
     quote: { cite: Christ – Our Pascha 576, highlight: taken up to heaven }
     cues:
-      - { at: 0, go: heaven, camera: sky, card: quote, light: heaven.glory }
+      - { at: 0, go: heaven, camera: quote, card: quote, light: gates.open }
       - { at: end, card: none }
 
   - id: explain-4
     say: >-
       God took her to heaven, body and soul! Eastern Catholics call this feast the Dormition. That means
-      falling asleep. Roman Catholics call it the Assumption. Now the Virgin Mary is with Jesus, and she prays for us. We worship only God. But we love the Virgin Mary, and we
+      falling asleep. Roman Catholics call it the Assumption. Now, the Virgin Mary is with Jesus, and she prays for us. We worship only God. But we love the Virgin Mary, and we
       honor her with icons and with statues. And we ask her, Mother of Jesus, please pray for us!
     cues:
-      - { at: 0, camera: together }
+      - { at: 0, camera: wide }
       - { at: We worship, go: home, camera: host, dad: point, kid: hands-back }
       - { at: But we love, go: honor, camera: icon }
       - { at: and with statues, camera: statue }
@@ -254,7 +255,7 @@ sections:
   - id: teach
     say: >-
       Now you're the teacher! Who is the Virgin Mary? Which sentence goes on the board?
-      She is one of the angels. She is the Mother of God, and our mother. Or, she lived on the moon?
+      She is one of the angels. She is the Mother of God, and our mother. Or she lived on the moon.
     ask:
       choose:
         - { text: She is one of the angels., say: She is one of the angels }

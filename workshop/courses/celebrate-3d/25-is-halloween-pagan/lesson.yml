@@ -29,6 +29,7 @@ images:
 
 stage:
   set: prayer-corner-day
+  mouths: true               # small block mouths (his yes, Dec 28)
   cast:
     dad: { body: woman, figure: woman-idle, mark: lectern-side, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#3a2a20", shoes: "#3a2a20" } }   # Mom teaches the whole series (the cue name is dad)
     kid: { body: child-girl, figure: child-girl-idle, mark: rug, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#f0b632", shoes: "#3a2a20" } }
@@ -75,7 +76,7 @@ stage:
       set: heaven-saints
       cast:
         jesus-s: { body: man-beard, figure: jesus-risen-orans, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
-        mary-s: { body: woman, figure: mary-idle, mark: mary, poses: { kneel: mary-pray }, pose: pray, halo: add, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+        mary-s: { body: woman, figure: mary-idle, recolor: { "#2a4f8f": "#4a8bdb", "#203d70": "#4a8bdb", "#7b2333": "#a8324c" }, mark: mary, poses: { kneel: mary-pray }, pose: pray, halo: add, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
         kateri-h: { body: woman, figure: saint-kateri-idle, mark: f1, pose: pray-standing, halo: add, look: { hair: "#1a171c", eyes: "#2a1a10", skin: "#c08050" } }
         bakhita-h: { body: woman, figure: saint-bakhita-idle, mark: f2, pose: pray-standing, halo: add, look: { hair: "#141014", eyes: "#2a1a10", skin: "#6f4329" } }
         nicholas-h: { body: man-beard, figure: saint-nicholas-pray, mark: f3, halo: add, look: { hair: "#d8d8d8", eyes: "#2a1a10", skin: "#c89060" } }
@@ -84,7 +85,7 @@ stage:
         macrina-h: { body: woman, figure: saint-macrina-idle, mark: f6, pose: pray-standing, halo: add, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8b080" } }
         chrysostom-h: { body: man-beard, figure: saint-chrysostom-idle, mark: m1, pose: pray-standing, halo: add, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#d8a878" } }
         therese-h: { body: woman, figure: saint-therese-idle, mark: m2, pose: pray-standing, halo: add, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
-        francis-h: { body: man, figure: saint-francis-idle, mark: m3, pose: pray-standing, halo: add, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" } }
+        francis-h: { body: man, figure: saint-francis-idle, tonsure: crown, mark: m3, pose: pray-standing, halo: add, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" } }
         olga-h: { body: woman, figure: saint-olga-idle, mark: m4, pose: pray-standing, halo: add, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
         vladimir-h: { body: man-beard, figure: saint-vladimir-idle, mark: k1, pose: pray-standing, halo: add, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" } }
         perpetua-h: { body: woman, figure: saint-perpetua-idle, mark: k2, pose: pray-standing, halo: add, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a" } }

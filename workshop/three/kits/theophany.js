@@ -250,7 +250,7 @@
     const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.09, 0.09, 32, 1, true), brass); bowl.position.set(bx, 0.065, 0);
     const bottom = new THREE.Mesh(new THREE.CircleGeometry(0.09, 24), brass); bottom.rotation.x = -Math.PI / 2; bottom.position.set(bx, 0.021, 0);
     for (const m of [foot, bowl, bottom]) { m.castShadow = true; m.receiveShadow = true; group.add(m); }
-    const waterMat = new THREE.MeshLambertMaterial({ color: "#3d7fb8", emissive: new THREE.Color("#0b1d33"), transparent: true, opacity: 0.92 });
+    const waterMat = LessonCore.voxels.waterMat(THREE, { fine: 9, clear: 0.92, flow: [0.01, 0.01] });
     const water = new THREE.Mesh(new THREE.CircleGeometry(0.137, 32), waterMat); water.rotation.x = -Math.PI / 2; water.position.set(bx, 0.095, 0); group.add(water);
     const shine = glow("#bfe8ff", 0.42); shine.position.set(bx, 0.13, 0); group.add(shine);
     const rippleMat = new THREE.MeshBasicMaterial({ color: "#e6f6ff", transparent: true, opacity: 0, depthWrite: false });

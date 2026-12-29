@@ -10,11 +10,10 @@ number: 12
 excerpt: >-
   The Church is more than a building. It is God's family, East and West, with Jesus as its head and the Pope in Rome to serve it. For kids.
 watch_id: what-is-the-church
-kits: [believe, places-bible, places-world, east, latin, the-cross, town, risen, the-church]
+kits: [believe, places-bible, places-world, east, latin, the-cross, town, risen, the-church, advent, places, ascension, after-christmas, life-of-jesus, how-we-live, heaven-home, fine-places, whole-world-2]
 kicker: What We Believe · Lesson 12
 voice:
-  speaker: "qwen:storyteller"
-  speed: 0.9
+  speaker: "qwen:own-f"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
 music:
   song: holy-god
   volume: 0.08
@@ -30,10 +29,11 @@ thumb:
     - { figure: child-girl-idle, size: 0.95, pos: [-0.98, 0, 0.6], face: 0.2, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#f0b632", shoes: "#3a2a20" } }
     - { figure: child-idle, size: 0.95, pos: [0.98, 0, 0.6], face: -0.2, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#e8574a", shoes: "#3a2a20" } }
 stage:
+  mouths: true                # small block mouths
   set: classroom
   touch: [[m1, "a pew"], [m2, "a pew"], [m3, "a pew"], [m4, "a pew"], [m5, "a pew"], [m6, "a pew"], [m7, "a pew"], [m8, "a pew"], [priest-l, "the altar"], [priest-l, "the tabernacle"], [priest-l, "the sanctuary lamp"]]   # standing at their places in the pews
   cast:
-    dad: { body: man-beard, figure: man-beard-idle, mark: host, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
+    dad: { body: man-beard, figure: host-dad-idle, mark: host, look: { hair: "#0e0c0d", eyes: "#120d0b", skin: "#94694e" } }
     kid: { body: child, figure: child-idle, mark: kid, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#e8574a", shoes: "#3a2a20" } }
     s1:  { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#5a9ad0", shoes: "#3a2a20" } }
     s2:  { body: child, figure: child-idle, mark: class-b, hidden: true, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4f9a48", shoes: "#5a3a1e" } }
@@ -81,7 +81,7 @@ stage:
         simon-k: { body: man-beard, figure: joseph-idle, mark: p10, pose: hands-back, recolor: { "#b8863b": "#3f5a8a", "#3f6b4a": "#c8b48a" }, look: { hair: "#5a3a1e", skin: "#a8703e", eyes: "#2a1a10" } }
         judas-k: { body: man, figure: man-idle, mark: p11, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b07a4a", shirt: "#7a6a4a", belt: "#4a3020", shoes: "#5a4030" } }
     rome:
-      set: rome-square
+      set: peters-day
       cast:
         pope: { body: man, figure: pope-idle, mark: pope, look: { hair: "#d8d8d8", skin: "#e8c0a0", eyes: "#2a1a10" } }
         bw1: { body: man, figure: bishop-idle, mark: w1, pose: hands-back, look: { hair: "#4a4038", skin: "#6f4329", eyes: "#2a1a10" } }
@@ -121,6 +121,7 @@ stage:
         n8: { body: woman, figure: woman-idle, mark: row2-d, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#a83a4a", belt: "#3a2820", shoes: "#2e2420" } }
     family:
       set: family
+      food: [supper-corn, supper-tacos, supper-tomato-soup, supper-fruit-bowl, supper-braided-bread, supper-strawberry-cake]   # the newer dinner dishes (his note, Dec 27)
       cast:
         dad-m: { body: man-beard, figure: man-beard-idle, mark: dad, pose: pray-standing, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", shirt: "#4f9a48", belt: "#3a2820", shoes: "#2e2420" } }
         mom-m: { body: woman, figure: woman-idle, mark: mom, pose: pray-standing, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#d8803a", belt: "#3a2820", shoes: "#2e2420" } }
@@ -147,17 +148,15 @@ stage:
         east-2: { kit: open-church, model: church-byzantine, mark: east }
         latin-2: { kit: latin-parish, mark: latin }
     heaven:
-      set: heaven
+      set: heaven-gates   # the detailed one from lesson 15
       cast:
-        jesus-g: { body: man-beard, figure: jesus-risen-orans, mark: center, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", skin: "#c89060", eyes: "#2a1a10" } }
-        mary-g: { body: woman, figure: mary-idle, mark: saint-l2, pose: pray, halo: add, poses: { kneel: mary-pray }, look: { hair: "#3a2414", skin: "#d8a878", eyes: "#2a1a10" } }
-        nicholas-g: { body: man-beard, figure: saint-nicholas-idle, mark: saint-l4, pose: pray-standing, halo: add, look: { hair: "#d8d8d8", skin: "#c89060", eyes: "#2a1a10" } }
-        bakhita-g: { body: woman, figure: saint-bakhita-idle, mark: saint-l3, pose: pray-standing, halo: add, look: { hair: "#141014", skin: "#6f4329", eyes: "#2a1a10" } }
-        carlo-g: { body: man, figure: saint-carlo-idle, mark: saint-r2, pose: pray-standing, halo: add, look: { hair: "#2a1c14", skin: "#e2b085", eyes: "#2a1a10" } }
-        olga-g: { body: woman, figure: saint-olga-idle, mark: saint-r3, pose: pray-standing, halo: add, look: { hair: "#5a3a1e", skin: "#f0c69a", eyes: "#2a1a10" } }
-        kateri-g: { body: woman, figure: saint-kateri-idle, mark: saint-r4, pose: pray-standing, halo: add, look: { hair: "#1a171c", skin: "#c08050", eyes: "#2a1a10" } }
-        ang-l: { body: woman, figure: angel-halo-pray, mark: angel-l, look: { hair: "#e8c060", skin: "#f0c69a", eyes: "#2a1a10" } }
-        ang-r: { body: woman, figure: angel-halo-pray, mark: angel-r, look: { hair: "#3a2414", skin: "#8a5a3a", eyes: "#2a1a10" } }
+        jesus-g: { body: man-beard, figure: jesus-risen-orans, mark: jesus-2, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        mary-g: { body: woman, figure: mary-idle, mark: mary-2, pose: pray-standing, halo: add, recolor: { "#2a4f8f": "#4a8bdb", "#203d70": "#4a8bdb", "#7b2333": "#a8324c" }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+        nicholas-g: { body: man-beard, figure: saint-nicholas-idle, mark: l1, pose: pray-standing, halo: add, look: { hair: "#d8d8d8", skin: "#c89060", eyes: "#2a1a10" } }
+        bakhita-g: { body: woman, figure: saint-bakhita-idle, mark: l2, pose: pray-standing, halo: add, look: { hair: "#141014", skin: "#6f4329", eyes: "#2a1a10" } }
+        carlo-g: { body: man, figure: saint-carlo-idle, mark: r1, pose: pray-standing, halo: add, look: { hair: "#2a1c14", skin: "#e2b085", eyes: "#2a1a10" } }
+        olga-g: { body: woman, figure: saint-olga-idle, mark: r2, pose: pray-standing, halo: add, look: { hair: "#5a3a1e", skin: "#f0c69a", eyes: "#2a1a10" } }
+        kateri-g: { body: woman, figure: saint-kateri-idle, mark: l3, pose: pray-standing, halo: add, look: { hair: "#1a171c", eyes: "#2a1a10", skin: "#c08050" } }
 
 sections:
   - id: title
@@ -204,11 +203,11 @@ sections:
   # 2. Jesus, Peter and the Pope
   - id: lead-2
     say: >-
-      By being baptized! And who started the Church? Jesus did! He chose twelve apostles, and he gave one of them, Peter, something special. The Catechism says
+      By being baptized! And who started the Church? Jesus did! He chose twelve apostles, and he gave Peter something special. The Catechism says
     cues:
       - { at: 0, go: home, camera: wide, dad: pockets, kid: hands-back }
       - { at: Jesus did, go: keys-hill, camera: wide }
-      - { at: he gave one, james-k: { head: right }, john-k: { head: left }, thomas-k: { head: left } }
+      - { at: he gave Peter, james-k: { head: right }, john-k: { head: left }, thomas-k: { head: left } }
 
   - id: quote-2
     say: He gave him the keys of his Church
@@ -295,14 +294,14 @@ sections:
 
   - id: explain-4
     say: >-
-      A mission is a big job, and you can help! We are the Church at home, when we pray, and at school, when we are kind. When we share our food, help someone, or tell a friend about Jesus, we are the Church! The saints in heaven are in this family, too, and they pray for us.
+      A mission is a big job, and you can help! We are the Church at home, when we pray, and at school, when we are kind. When we share our food, help someone, or tell a friend about Jesus, we are the Church! The saints in heaven are in this family too, and they pray for us.
     cues:
       - { at: 0, camera: table }
       - { at: We are the Church at home, go: family, camera: wide, dad-m: { head: down }, boy-m: { head: down }, sis-m: { head: down } }
       - { at: and at school, go: home, camera: wide, show: [s1, s2], dad: hands-back, kid: { pose: wave, head: ahead }, s1: wave, s2: hands-back }
       - { at: When we share, go: share, camera: table, old: hold-out, holds: { loaf: old } }
       - { at: or tell a friend, giver: hands-back, t1: point }
-      - { at: The saints, go: heaven, camera: wide, light: heaven.glory }
+      - { at: The saints, go: heaven, camera: wide, light: gates.open }
 
   - id: help-q
     say: "What can you do in God's family? Keep Jesus a secret, help others, or do nothing at all?"
@@ -318,7 +317,7 @@ sections:
   - id: teach
     say: >-
       Now you're the teacher! What is the Church? Which sentence goes on the board?
-      The Church is a big ship. The Church is only for grown-ups. Or, the Church is God's family.
+      The Church is a big ship. The Church is only for grown-ups. Or the Church is God's family.
     ask:
       choose:
         - { text: The Church is a big ship., say: The Church is a big ship }

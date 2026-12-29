@@ -352,50 +352,50 @@
   },
   "quote": {
    "text": "Lord, do not hold this sin against them.",
-   "key": "qwen:presenter-woman|0.9|Lord, do not hold this sin against them.",
+   "key": "qwen:presenter-woman|0.9|Lord, do not hold this sin against them.|[[\"Lord, do not hold this sin against them.\", \"qwen:saint-lawrence\", 0.95]]",
    "words": [
     [
-     0.187,
-     0.546,
+     0.746,
+     1.197,
      "Lord,"
     ],
     [
-     0.672,
-     0.828,
+     1.471,
+     1.64,
      "do"
     ],
     [
-     0.838,
-     1.055,
+     1.65,
+     1.884,
      "not"
     ],
     [
-     1.068,
-     1.405,
+     1.899,
+     2.262,
      "hold"
     ],
     [
-     1.427,
-     1.643,
+     2.285,
+     2.518,
      "this"
     ],
     [
-     1.657,
-     1.874,
+     2.533,
+     2.767,
      "sin"
     ],
     [
-     1.887,
-     2.284,
+     2.782,
+     3.209,
      "against"
     ],
     [
-     2.31,
-     2.526,
+     3.237,
+     3.47,
      "them."
     ]
    ],
-   "dur": 2.966
+   "dur": 3.672
   },
   "forgave": {
    "text": "Stephen looked up and saw Jesus in heaven. And he forgave the people who hurt him, just like Jesus did. Latin Catholics keep his feast on December twenty-sixth. Byzantine Catholics keep it on December twenty-seventh.",
@@ -580,8 +580,8 @@
    "dur": 14.31
   },
   "martyr": {
-   "text": "So, what is a martyr? Someone who dies for Jesus, someone who sings in church, or someone who bakes bread?",
-   "key": "qwen:presenter-woman|1.0|So, what is a martyr? Someone who dies for Jesus, someone who sings in church, or someone who bakes bread?",
+   "text": "So, what is a martyr? Someone who sings in church, someone who bakes bread, or someone who dies for Jesus?",
+   "key": "qwen:presenter-woman|1.0|So, what is a martyr? Someone who sings in church, someone who bakes bread, or someone who dies for Jesus?",
    "words": [
     [
      0.7,
@@ -609,86 +609,86 @@
      "martyr?"
     ],
     [
-     2.991,
-     3.365,
+     2.974,
+     3.349,
      "Someone"
     ],
     [
-     3.388,
-     3.535,
+     3.373,
+     3.52,
      "who"
     ],
     [
-     3.545,
-     3.805,
-     "dies"
-    ],
-    [
-     3.822,
-     4.025,
-     "for"
-    ],
-    [
-     4.038,
-     4.411,
-     "Jesus,"
-    ],
-    [
-     5.019,
-     5.407,
-     "someone"
-    ],
-    [
-     5.432,
-     5.585,
-     "who"
-    ],
-    [
-     5.595,
-     5.866,
+     3.529,
+     3.79,
      "sings"
     ],
     [
-     5.883,
-     6.036,
+     3.807,
+     3.954,
      "in"
     ],
     [
-     6.046,
-     6.375,
+     3.964,
+     4.281,
      "church,"
     ],
     [
-     6.827,
-     6.986,
-     "or"
-    ],
-    [
-     6.996,
-     7.4,
+     4.801,
+     5.183,
      "someone"
     ],
     [
-     7.426,
-     7.585,
+     5.208,
+     5.358,
      "who"
     ],
     [
-     7.595,
-     7.937,
+     5.368,
+     5.692,
      "bakes"
     ],
     [
-     7.959,
-     8.24,
-     "bread?"
+     5.713,
+     5.98,
+     "bread,"
+    ],
+    [
+     6.541,
+     6.693,
+     "or"
+    ],
+    [
+     6.703,
+     7.09,
+     "someone"
+    ],
+    [
+     7.114,
+     7.266,
+     "who"
+    ],
+    [
+     7.276,
+     7.545,
+     "dies"
+    ],
+    [
+     7.563,
+     7.773,
+     "for"
+    ],
+    [
+     7.787,
+     8.173,
+     "Jesus?"
     ]
    ],
-   "dur": 8.47
+   "dur": 8.63
   },
   "martyr-recap": {
-   "text": "What is a martyr? Someone who dies for Jesus, someone who sings in church, or someone who bakes bread?",
-   "key": "qwen:presenter-woman|1.0|What is a martyr? Someone who dies for Jesus, someone who sings in church, or someone who bakes bread?",
+   "text": "What is a martyr? Someone who sings in church, someone who bakes bread, or someone who dies for Jesus?",
+   "key": "qwen:presenter-woman|1.0|What is a martyr? Someone who sings in church, someone who bakes bread, or someone who dies for Jesus?",
    "words": [
     [
      0.183,
@@ -711,82 +711,82 @@
      "martyr?"
     ],
     [
-     2.031,
-     2.405,
+     2.014,
+     2.389,
      "Someone"
     ],
     [
-     2.428,
-     2.575,
+     2.413,
+     2.56,
      "who"
     ],
     [
-     2.585,
-     2.845,
-     "dies"
-    ],
-    [
-     2.862,
-     3.065,
-     "for"
-    ],
-    [
-     3.078,
-     3.451,
-     "Jesus,"
-    ],
-    [
-     4.059,
-     4.447,
-     "someone"
-    ],
-    [
-     4.472,
-     4.625,
-     "who"
-    ],
-    [
-     4.635,
-     4.906,
+     2.569,
+     2.83,
      "sings"
     ],
     [
-     4.923,
-     5.076,
+     2.847,
+     2.994,
      "in"
     ],
     [
-     5.086,
-     5.415,
+     3.004,
+     3.321,
      "church,"
     ],
     [
-     5.867,
-     6.026,
-     "or"
-    ],
-    [
-     6.036,
-     6.44,
+     3.841,
+     4.223,
      "someone"
     ],
     [
-     6.466,
-     6.625,
+     4.248,
+     4.398,
      "who"
     ],
     [
-     6.635,
-     6.977,
+     4.408,
+     4.732,
      "bakes"
     ],
     [
-     6.999,
-     7.28,
-     "bread?"
+     4.753,
+     5.02,
+     "bread,"
+    ],
+    [
+     5.581,
+     5.733,
+     "or"
+    ],
+    [
+     5.743,
+     6.13,
+     "someone"
+    ],
+    [
+     6.154,
+     6.306,
+     "who"
+    ],
+    [
+     6.316,
+     6.585,
+     "dies"
+    ],
+    [
+     6.603,
+     6.813,
+     "for"
+    ],
+    [
+     6.827,
+     7.213,
+     "Jesus?"
     ]
    ],
-   "dur": 7.51
+   "dur": 7.67
   },
   "herod": {
    "text": "Yes! Next comes a sad story with a brave ending. A wicked king named Herod wanted to hurt baby Jesus. So one night, an angel came to Joseph in a dream.",
@@ -949,63 +949,6 @@
     ]
    ],
    "dur": 12.79
-  },
-  "flee": {
-   "text": "Rise, take the child and his mother, flee to Egypt.",
-   "key": "qwen:presenter-woman|0.9|Rise, take the child and his mother, flee to Egypt.",
-   "words": [
-    [
-     0.42,
-     0.929,
-     "Rise,"
-    ],
-    [
-     1.256,
-     1.533,
-     "take"
-    ],
-    [
-     1.551,
-     1.708,
-     "the"
-    ],
-    [
-     1.718,
-     2.116,
-     "child"
-    ],
-    [
-     2.142,
-     2.359,
-     "and"
-    ],
-    [
-     2.373,
-     2.59,
-     "his"
-    ],
-    [
-     2.604,
-     2.882,
-     "mother,"
-    ],
-    [
-     3.236,
-     3.464,
-     "flee"
-    ],
-    [
-     3.478,
-     3.643,
-     "to"
-    ],
-    [
-     3.653,
-     4.071,
-     "Egypt."
-    ]
-   ],
-   "dur": 4.566
   },
   "wake": {
    "text": "Joseph is still asleep! Tap the angel to wake him up.",
@@ -1413,6 +1356,138 @@
    ],
    "dur": 19.19
   },
+  "family": {
+   "text": "Later, the Holy Family came home to Nazareth. On the Sunday after Christmas, Latin Catholics celebrate the Holy Family: Jesus, the Virgin Mary, and Joseph.",
+   "key": "qwen:presenter-woman|1.0|Later, the Holy Family came home to Nazareth. On the Sunday after Christmas, Latin Catholics celebrate the Holy Family: Jesus, the Virgin Mary, and Joseph.",
+   "words": [
+    [
+     0.246,
+     0.531,
+     "Later,"
+    ],
+    [
+     0.55,
+     0.682,
+     "the"
+    ],
+    [
+     0.69,
+     0.975,
+     "Holy"
+    ],
+    [
+     0.993,
+     1.329,
+     "Family"
+    ],
+    [
+     1.351,
+     1.585,
+     "came"
+    ],
+    [
+     1.6,
+     1.834,
+     "home"
+    ],
+    [
+     1.849,
+     1.981,
+     "to"
+    ],
+    [
+     1.989,
+     2.376,
+     "Nazareth."
+    ],
+    [
+     3.547,
+     3.706,
+     "On"
+    ],
+    [
+     3.716,
+     3.875,
+     "the"
+    ],
+    [
+     3.885,
+     4.288,
+     "Sunday"
+    ],
+    [
+     4.313,
+     4.594,
+     "after"
+    ],
+    [
+     4.612,
+     5.076,
+     "Christmas,"
+    ],
+    [
+     5.56,
+     5.649,
+     "Latin"
+    ],
+    [
+     5.654,
+     5.774,
+     "Catholics"
+    ],
+    [
+     5.782,
+     5.933,
+     "celebrate"
+    ],
+    [
+     5.943,
+     5.984,
+     "the"
+    ],
+    [
+     5.986,
+     6.075,
+     "Holy"
+    ],
+    [
+     6.08,
+     6.184,
+     "Family:"
+    ],
+    [
+     6.296,
+     7.887,
+     "Jesus,"
+    ],
+    [
+     8.434,
+     8.53,
+     "the"
+    ],
+    [
+     8.536,
+     8.779,
+     "Virgin"
+    ],
+    [
+     8.795,
+     8.964,
+     "Mary,"
+    ],
+    [
+     9.295,
+     9.734,
+     "and"
+    ],
+    [
+     9.762,
+     10.687,
+     "Joseph."
+    ]
+   ],
+   "dur": 10.95
+  },
   "obey": {
    "text": "He went down with them and came to Nazareth, and was obedient to them.",
    "key": "qwen:presenter-woman|0.9|He went down with them and came to Nazareth, and was obedient to them.",
@@ -1489,6 +1564,387 @@
     ]
    ],
    "dur": 4.299
+  },
+  "obeyed": {
+   "text": "Jesus is God, and he still obeyed his mother and Saint Joseph! True or false? Jesus obeyed the Virgin Mary and Joseph.",
+   "key": "qwen:presenter-woman|1.0|Jesus is God, and he still obeyed his mother and Saint Joseph! True or false? Jesus obeyed the Virgin Mary and Joseph.",
+   "words": [
+    [
+     0.418,
+     0.905,
+     "Jesus"
+    ],
+    [
+     0.937,
+     1.129,
+     "is"
+    ],
+    [
+     1.141,
+     1.407,
+     "God,"
+    ],
+    [
+     1.764,
+     1.943,
+     "and"
+    ],
+    [
+     1.955,
+     2.084,
+     "he"
+    ],
+    [
+     2.092,
+     2.322,
+     "still"
+    ],
+    [
+     2.336,
+     2.666,
+     "obeyed"
+    ],
+    [
+     2.687,
+     2.866,
+     "his"
+    ],
+    [
+     2.877,
+     3.107,
+     "mother"
+    ],
+    [
+     3.121,
+     3.301,
+     "and"
+    ],
+    [
+     3.312,
+     3.592,
+     "Saint"
+    ],
+    [
+     3.609,
+     3.988,
+     "Joseph!"
+    ],
+    [
+     5.047,
+     5.324,
+     "True"
+    ],
+    [
+     5.341,
+     5.541,
+     "or"
+    ],
+    [
+     5.554,
+     5.907,
+     "false?"
+    ],
+    [
+     6.612,
+     6.957,
+     "Jesus"
+    ],
+    [
+     6.978,
+     7.323,
+     "obeyed"
+    ],
+    [
+     7.345,
+     7.481,
+     "the"
+    ],
+    [
+     7.489,
+     7.834,
+     "Virgin"
+    ],
+    [
+     7.856,
+     8.096,
+     "Mary"
+    ],
+    [
+     8.111,
+     8.299,
+     "and"
+    ],
+    [
+     8.311,
+     8.708,
+     "Joseph."
+    ]
+   ],
+   "dur": 9.27
+  },
+  "obeyed-recap": {
+   "text": "True or false? Jesus obeyed the Virgin Mary and Joseph.",
+   "key": "qwen:presenter-woman|1.0|True or false? Jesus obeyed the Virgin Mary and Joseph.",
+   "words": [
+    [
+     0.407,
+     0.684,
+     "True"
+    ],
+    [
+     0.701,
+     0.901,
+     "or"
+    ],
+    [
+     0.914,
+     1.267,
+     "false?"
+    ],
+    [
+     1.972,
+     2.317,
+     "Jesus"
+    ],
+    [
+     2.338,
+     2.683,
+     "obeyed"
+    ],
+    [
+     2.705,
+     2.841,
+     "the"
+    ],
+    [
+     2.849,
+     3.194,
+     "Virgin"
+    ],
+    [
+     3.216,
+     3.456,
+     "Mary"
+    ],
+    [
+     3.471,
+     3.659,
+     "and"
+    ],
+    [
+     3.671,
+     4.068,
+     "Joseph."
+    ]
+   ],
+   "dur": 4.63
+  },
+  "mary": {
+   "text": "True! Then comes January first, the eighth day of Christmas. Latin Catholics celebrate the Virgin Mary, the Mother of God. Jesus is God, so she is truly God's mother! Byzantine Catholics give her special praise on the day after Christmas.",
+   "key": "qwen:presenter-woman|1.0|True! Then comes January first, the eighth day of Christmas. Latin Catholics celebrate the Virgin Mary, the Mother of God. Jesus is God, so she is truly God's mother! Byzantine Catholics give her special praise on the day after Christmas.",
+   "words": [
+    [
+     0.615,
+     1.032,
+     "True!"
+    ],
+    [
+     2.261,
+     2.492,
+     "Then"
+    ],
+    [
+     2.507,
+     2.803,
+     "comes"
+    ],
+    [
+     2.822,
+     3.439,
+     "January"
+    ],
+    [
+     3.479,
+     3.775,
+     "first,"
+    ],
+    [
+     3.982,
+     4.136,
+     "the"
+    ],
+    [
+     4.146,
+     4.417,
+     "eighth"
+    ],
+    [
+     4.434,
+     4.647,
+     "day"
+    ],
+    [
+     4.661,
+     4.814,
+     "of"
+    ],
+    [
+     4.824,
+     5.272,
+     "Christmas."
+    ],
+    [
+     5.942,
+     6.267,
+     "Latin"
+    ],
+    [
+     6.288,
+     6.729,
+     "Catholics"
+    ],
+    [
+     6.757,
+     7.314,
+     "celebrate"
+    ],
+    [
+     7.349,
+     7.5,
+     "the"
+    ],
+    [
+     7.51,
+     7.893,
+     "Virgin"
+    ],
+    [
+     7.917,
+     8.184,
+     "Mary,"
+    ],
+    [
+     8.374,
+     8.518,
+     "the"
+    ],
+    [
+     8.527,
+     8.783,
+     "Mother"
+    ],
+    [
+     8.799,
+     8.944,
+     "of"
+    ],
+    [
+     8.953,
+     9.153,
+     "God."
+    ],
+    [
+     9.73,
+     10.177,
+     "Jesus"
+    ],
+    [
+     10.205,
+     10.381,
+     "is"
+    ],
+    [
+     10.392,
+     10.636,
+     "God,"
+    ],
+    [
+     10.858,
+     11.098,
+     "so"
+    ],
+    [
+     11.114,
+     11.287,
+     "she"
+    ],
+    [
+     11.298,
+     11.472,
+     "is"
+    ],
+    [
+     11.483,
+     11.857,
+     "truly"
+    ],
+    [
+     11.881,
+     12.188,
+     "God's"
+    ],
+    [
+     12.207,
+     12.514,
+     "mother!"
+    ],
+    [
+     13.279,
+     13.774,
+     "Byzantine"
+    ],
+    [
+     13.806,
+     14.244,
+     "Catholics"
+    ],
+    [
+     14.272,
+     14.479,
+     "give"
+    ],
+    [
+     14.493,
+     14.642,
+     "her"
+    ],
+    [
+     14.652,
+     15.032,
+     "special"
+    ],
+    [
+     15.057,
+     15.379,
+     "praise"
+    ],
+    [
+     15.4,
+     15.55,
+     "on"
+    ],
+    [
+     15.559,
+     15.709,
+     "the"
+    ],
+    [
+     15.719,
+     15.926,
+     "day"
+    ],
+    [
+     15.939,
+     16.204,
+     "after"
+    ],
+    [
+     16.221,
+     16.659,
+     "Christmas."
+    ]
+   ],
+   "dur": 17.03
   },
   "basil": {
    "text": "And on January first, Byzantine Catholics remember the day the baby was named Jesus. They also celebrate Saint Basil the Great, a holy bishop who cared for the poor and the sick.",
@@ -2132,518 +2588,62 @@
    ],
    "dur": 6.23
   },
-  "family": {
-   "text": "Later, the Holy Family came home to Nazareth. On the Sunday after Christmas, Latin Catholics celebrate the Holy Family: Jesus, the Virgin Mary, and Joseph.",
-   "key": "qwen:presenter-woman|1.0|Later, the Holy Family came home to Nazareth. On the Sunday after Christmas, Latin Catholics celebrate the Holy Family: Jesus, the Virgin Mary, and Joseph.",
+  "flee": {
+   "text": "Rise, take the child and his mother, flee to Egypt.",
+   "key": "qwen:presenter-woman|0.9|Rise, take the child and his mother, flee to Egypt.|[[\"Rise, take the child and his mother, flee to Egypt.\", \"qwen:saint-thomas\", 0.95, \"soft\"]]",
    "words": [
     [
-     0.246,
-     0.531,
-     "Later,"
-    ],
-    [
-     0.55,
-     0.682,
-     "the"
-    ],
-    [
-     0.69,
-     0.975,
-     "Holy"
-    ],
-    [
-     0.993,
-     1.329,
-     "Family"
+     0.436,
+     1.203,
+     "Rise,"
     ],
     [
      1.351,
-     1.585,
-     "came"
+     1.579,
+     "take"
     ],
     [
-     1.6,
-     1.834,
-     "home"
-    ],
-    [
-     1.849,
-     1.981,
-     "to"
-    ],
-    [
-     1.989,
-     2.376,
-     "Nazareth."
-    ],
-    [
-     3.547,
-     3.706,
-     "On"
-    ],
-    [
-     3.716,
-     3.875,
+     1.593,
+     1.722,
      "the"
     ],
     [
-     3.885,
-     4.288,
-     "Sunday"
+     1.731,
+     2.058,
+     "child"
     ],
     [
-     4.313,
-     4.594,
-     "after"
-    ],
-    [
-     4.612,
-     5.076,
-     "Christmas,"
-    ],
-    [
-     5.56,
-     5.649,
-     "Latin"
-    ],
-    [
-     5.654,
-     5.774,
-     "Catholics"
-    ],
-    [
-     5.782,
-     5.933,
-     "celebrate"
-    ],
-    [
-     5.943,
-     5.984,
-     "the"
-    ],
-    [
-     5.986,
-     6.075,
-     "Holy"
-    ],
-    [
-     6.08,
-     6.184,
-     "Family:"
-    ],
-    [
-     6.296,
-     7.887,
-     "Jesus,"
-    ],
-    [
-     8.434,
-     8.53,
-     "the"
-    ],
-    [
-     8.536,
-     8.779,
-     "Virgin"
-    ],
-    [
-     8.795,
-     8.964,
-     "Mary,"
-    ],
-    [
-     9.295,
-     9.734,
+     2.079,
+     2.258,
      "and"
     ],
     [
-     9.762,
-     10.687,
-     "Joseph."
-    ]
-   ],
-   "dur": 10.95
-  },
-  "obeyed": {
-   "text": "Jesus is God, and he still obeyed his mother and Saint Joseph! True or false? Jesus obeyed the Virgin Mary and Joseph.",
-   "key": "qwen:presenter-woman|1.0|Jesus is God, and he still obeyed his mother and Saint Joseph! True or false? Jesus obeyed the Virgin Mary and Joseph.",
-   "words": [
-    [
-     0.418,
-     0.905,
-     "Jesus"
-    ],
-    [
-     0.937,
-     1.129,
-     "is"
-    ],
-    [
-     1.141,
-     1.407,
-     "God,"
-    ],
-    [
-     1.764,
-     1.943,
-     "and"
-    ],
-    [
-     1.955,
-     2.084,
-     "he"
-    ],
-    [
-     2.092,
-     2.322,
-     "still"
-    ],
-    [
-     2.336,
-     2.666,
-     "obeyed"
-    ],
-    [
-     2.687,
-     2.866,
+     2.269,
+     2.448,
      "his"
     ],
     [
-     2.877,
-     3.107,
-     "mother"
+     2.459,
+     2.687,
+     "mother,"
     ],
     [
-     3.121,
-     3.301,
-     "and"
+     3.263,
+     3.51,
+     "flee"
     ],
     [
-     3.312,
-     3.592,
-     "Saint"
+     3.525,
+     3.703,
+     "to"
     ],
     [
-     3.609,
-     3.988,
-     "Joseph!"
-    ],
-    [
-     5.047,
-     5.324,
-     "True"
-    ],
-    [
-     5.341,
-     5.541,
-     "or"
-    ],
-    [
-     5.554,
-     5.907,
-     "false?"
-    ],
-    [
-     6.612,
-     6.957,
-     "Jesus"
-    ],
-    [
-     6.978,
-     7.323,
-     "obeyed"
-    ],
-    [
-     7.345,
-     7.481,
-     "the"
-    ],
-    [
-     7.489,
-     7.834,
-     "Virgin"
-    ],
-    [
-     7.856,
-     8.096,
-     "Mary"
-    ],
-    [
-     8.111,
-     8.299,
-     "and"
-    ],
-    [
-     8.311,
-     8.708,
-     "Joseph."
+     3.715,
+     4.167,
+     "Egypt."
     ]
    ],
-   "dur": 9.27
-  },
-  "obeyed-recap": {
-   "text": "True or false? Jesus obeyed the Virgin Mary and Joseph.",
-   "key": "qwen:presenter-woman|1.0|True or false? Jesus obeyed the Virgin Mary and Joseph.",
-   "words": [
-    [
-     0.407,
-     0.684,
-     "True"
-    ],
-    [
-     0.701,
-     0.901,
-     "or"
-    ],
-    [
-     0.914,
-     1.267,
-     "false?"
-    ],
-    [
-     1.972,
-     2.317,
-     "Jesus"
-    ],
-    [
-     2.338,
-     2.683,
-     "obeyed"
-    ],
-    [
-     2.705,
-     2.841,
-     "the"
-    ],
-    [
-     2.849,
-     3.194,
-     "Virgin"
-    ],
-    [
-     3.216,
-     3.456,
-     "Mary"
-    ],
-    [
-     3.471,
-     3.659,
-     "and"
-    ],
-    [
-     3.671,
-     4.068,
-     "Joseph."
-    ]
-   ],
-   "dur": 4.63
-  },
-  "mary": {
-   "text": "True! Then comes January first, the eighth day of Christmas. Latin Catholics celebrate the Virgin Mary, the Mother of God. Jesus is God, so she is truly God's mother! Byzantine Catholics give her special praise on the day after Christmas.",
-   "key": "qwen:presenter-woman|1.0|True! Then comes January first, the eighth day of Christmas. Latin Catholics celebrate the Virgin Mary, the Mother of God. Jesus is God, so she is truly God's mother! Byzantine Catholics give her special praise on the day after Christmas.",
-   "words": [
-    [
-     0.615,
-     1.032,
-     "True!"
-    ],
-    [
-     2.261,
-     2.492,
-     "Then"
-    ],
-    [
-     2.507,
-     2.803,
-     "comes"
-    ],
-    [
-     2.822,
-     3.439,
-     "January"
-    ],
-    [
-     3.479,
-     3.775,
-     "first,"
-    ],
-    [
-     3.982,
-     4.136,
-     "the"
-    ],
-    [
-     4.146,
-     4.417,
-     "eighth"
-    ],
-    [
-     4.434,
-     4.647,
-     "day"
-    ],
-    [
-     4.661,
-     4.814,
-     "of"
-    ],
-    [
-     4.824,
-     5.272,
-     "Christmas."
-    ],
-    [
-     5.942,
-     6.267,
-     "Latin"
-    ],
-    [
-     6.288,
-     6.729,
-     "Catholics"
-    ],
-    [
-     6.757,
-     7.314,
-     "celebrate"
-    ],
-    [
-     7.349,
-     7.5,
-     "the"
-    ],
-    [
-     7.51,
-     7.893,
-     "Virgin"
-    ],
-    [
-     7.917,
-     8.184,
-     "Mary,"
-    ],
-    [
-     8.374,
-     8.518,
-     "the"
-    ],
-    [
-     8.527,
-     8.783,
-     "Mother"
-    ],
-    [
-     8.799,
-     8.944,
-     "of"
-    ],
-    [
-     8.953,
-     9.153,
-     "God."
-    ],
-    [
-     9.73,
-     10.177,
-     "Jesus"
-    ],
-    [
-     10.205,
-     10.381,
-     "is"
-    ],
-    [
-     10.392,
-     10.636,
-     "God,"
-    ],
-    [
-     10.858,
-     11.098,
-     "so"
-    ],
-    [
-     11.114,
-     11.287,
-     "she"
-    ],
-    [
-     11.298,
-     11.472,
-     "is"
-    ],
-    [
-     11.483,
-     11.857,
-     "truly"
-    ],
-    [
-     11.881,
-     12.188,
-     "God's"
-    ],
-    [
-     12.207,
-     12.514,
-     "mother!"
-    ],
-    [
-     13.279,
-     13.774,
-     "Byzantine"
-    ],
-    [
-     13.806,
-     14.244,
-     "Catholics"
-    ],
-    [
-     14.272,
-     14.479,
-     "give"
-    ],
-    [
-     14.493,
-     14.642,
-     "her"
-    ],
-    [
-     14.652,
-     15.032,
-     "special"
-    ],
-    [
-     15.057,
-     15.379,
-     "praise"
-    ],
-    [
-     15.4,
-     15.55,
-     "on"
-    ],
-    [
-     15.559,
-     15.709,
-     "the"
-    ],
-    [
-     15.719,
-     15.926,
-     "day"
-    ],
-    [
-     15.939,
-     16.204,
-     "after"
-    ],
-    [
-     16.221,
-     16.659,
-     "Christmas."
-    ]
-   ],
-   "dur": 17.03
+   "dur": 5.214
   }
  }
 }

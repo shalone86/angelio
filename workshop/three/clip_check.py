@@ -42,6 +42,19 @@ def stub(x, sr, text):
     return bool(quiet) and int((db[quiet[-1] + 1: last + 1] > -30).sum()) < 7
 
 
+def hiss(x, sr, text):
+    """How long (ms) the last ch, sh or ss hisses. "Church!" that ended in a 20 ms tick sounded cut off (his note, Dec 26);
+    a finished one hisses 100 ms or more. None when the last word ends in another sound."""
+    word, n = re.sub(r"[^a-z]", "", (text.split() or [""])[-1].lower()), sr // 100
+    if len(x) < 20 * n or not re.search(r"(ch|sh|ss)$", word):
+        return None
+    y = x[: len(x) // n * n].reshape(-1, n)
+    f, p = np.fft.rfftfreq(n, 1 / sr), np.abs(np.fft.rfft(y * np.hanning(n), axis=1)) ** 2
+    low, high = 10 * np.log10(p[:, f < 900].sum(1) + 1e-9), 10 * np.log10(p[:, f > 2000].sum(1) + 1e-9)
+    loud = np.sort(np.maximum(low, high))[-max(1, len(y) // 5):].mean()
+    return int(((high > low) & (high > loud - 32))[-35:].sum()) * 10
+
+
 def fade(x, sr, text):
     """How long (ms) the last sound takes to die away, from 16 to 40 dB under the loud parts. "Together" and "another" that went
     from full voice to nothing in 40 ms sounded cut off (his notes, Dec 22); a finished one takes 60 or more. None after a t, k, s…"""
@@ -62,6 +75,9 @@ def ending(x, sr, text=""):
         return -99.0
     if stub(x, sr, text):
         return 0.0
+    h = hiss(x, sr, text)
+    if h is not None and h < 80:
+        return -5.0 - h / 10
     f = fade(x, sr, text)
     if f is not None and f < 60:
         return -10.0 - f / 10
@@ -100,7 +116,7 @@ def main():
             raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", os.path.join(tts, name + ".m4a"), "-f", "s16le", "-ar", str(sr), "-ac", "1", "-"],
                                  capture_output=True, check=True).stdout
             x, words, i = np.frombuffer(raw, np.int16) / 32768, line["words"], 0
-            for sent in [s for s in re.split(r"(?<=[.!?])\s+", line["text"].strip()) if s]:
+            for sent in [s for s in re.split(r"(?<=[.!?])(?<!\.\.\.)\s+", line["text"].strip()) if s]:
                 j = i + len(sent.split())
                 piece = x[int(words[i][0] * sr): int((words[j][0] + 0.1) * sr) if j < len(words) else len(x)]
                 if j < len(words):

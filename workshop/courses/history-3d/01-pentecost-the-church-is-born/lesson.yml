@@ -15,11 +15,12 @@ kicker: The Early Church · Lesson 1
 voice:
   speaker: "qwen:history"
   speed: 0.9
+  respell: { "30": thirty }
 music:
   song: holy-god
   volume: 0.08
 thumb:
-  bg: ["#0f5a63", "#2f9c98", "#ffe2a0"]
+  bg: ["#6a4410", "#c8922e", "#ffe9b0"]
   lead: "Pentecost"
   title: "The Church Is Born"
   cam: [0.0, 0.06, 1.0]
@@ -34,6 +35,7 @@ thumb:
 
 stage:
   set: grandpas-study
+  mouths: true               # small block mouths (his yes, Dec 28)
   cast:
     grandpa: { body: old-man, figure: old-man-idle, mark: host, hidden: true, poses: { sheet: old-man-poses }, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#8a5638", shirt: "#8c3b46", belt: "#3a2820", shoes: "#3a2a20" } }
     kid: { body: child, figure: child-idle, mark: kid, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#1c1410", eyes: "#2a1a10", skin: "#6f4329", shirt: "#e8a030", shoes: "#3a2a20" } }
@@ -143,7 +145,7 @@ sections:
   # 1. They prayed and waited
   - id: lead-1
     say: >-
-      Hello, dear friends! Today we begin the story of the Church, the family of God! It starts in Jerusalem.
+      Hello, dear friends! Today we begin the story of the Church, the family of God! It starts in Jerusalem, around the year 30.
       Jesus had gone up to heaven, and his friends were waiting. About his mother, the Virgin Mary, the Catechism says
     cues:
       - { at: 0, camera: talk, card: none, show: [grandpa, kid, board], grandpa: wave, kid: hands-back }
@@ -190,6 +192,8 @@ sections:
       - { at: And flames, light: spirit.light, mary: { head: ahead }, peter: { head: ahead }, andrew: { pose: pray-standing, head: ahead }, james-2: { pose: pray-standing, head: ahead }, thomas: { pose: pray-standing, head: ahead }, simon: { pose: pray-standing, head: ahead }, philip: { pose: pray-standing, head: ahead }, bart: { head: ahead }, jude: { head: ahead }, matthew: { head: ahead } }
       - { at: like fire, light: spirit.fire }
       - { at: The Holy, unlight: spirit.wind }
+      - { at: strong wind, sfx: wind }
+      - { at: The Holy, sfx: none }
 
   - id: quote-2
     say: The Holy Spirit grants understanding among peoples
@@ -245,6 +249,7 @@ sections:
       - { at: 0, peter-q: stand }
       - { at: That day, go: pools, camera: wide, light: pools.pour }
       - { at: Jesus washed, camera: near, ease: 5 }
+      - { at: That day, sfx: pour }
 
   - id: thousands
     say: "How many people were baptized that day? About three thousand people, only three people, or about thirty?"

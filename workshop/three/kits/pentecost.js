@@ -153,6 +153,32 @@
   PROPS["swaddled-baby"] = function (THREE, { spec } = {}) { const group = new THREE.Group(); group.add(babyVox().mesh(THREE, spec?.v ?? 0.0235)); return { group }; };
   PROPS["swaddled-baby"].vox = babyVox;
 
+  // ───────── Baby Jesus (his ask, Dec 28: one Baby Jesus for every lesson, with a halo; sometimes swaddled, sometimes not) ─────────
+  // The head is his own baby's (`baby-idle` in char-variation.py), block for block, brown hair and all. `swaddled: false` leaves the cloth off his head and
+  // shows his arms. One block is half of a grown-up's. Built upright, his face to +z and 0, 0, 0 at the back of his neck, so a kit can lay or lean him.
+  const JESUS_HEAD = { 2: [".hhhh", "hsssh", "seses", "hsssh"], 1: [".hhhh", "h...h", "hs.sh", "h...h"], 0: [".hhhh", "hhhhh", "hhhhh", ".hhh."], "-1": [".....", "hhhhh", "hhhhh", "....."] };
+  const babyJesusVox = (swaddled = true) => {
+    const v = new Vox(), C = { h: "#5a3a20", s: "#e0b48c", e: "#2a1a10" }, W = "#fdfbf5", B = "#e9ddbd";
+    for (const [z, rows] of Object.entries(JESUS_HEAD)) rows.forEach((r, j) => [...r].forEach((c, i) => c !== "." && v.set(i - 2, 3 - j, +z, C[c])));
+    if (swaddled) {
+      for (let x = -2; x <= 2; x++) for (let y = 0; y <= 4; y++) for (let z = -1; z <= 2; z++) if (((Math.abs(x) === 2 && y !== 1) || y === 4 || z === -1) && !(z === 2 && y < 4 && Math.abs(x) < 2) && !(y === 4 && Math.abs(x) === 2)) v.set(x, y, z, W);   // the cloth round his head; his hair shows under it
+      for (let y = -5; y <= -1; y++) for (let x = -1; x <= 1; x++) for (let z = -1; z <= 1; z++) v.set(x, y, z, y % 2 ? W : B);                                      // his body, the bands wound round
+    } else {
+      for (let y = -4; y <= -1; y++) for (let x = -1; x <= 1; x++) for (let z = -1; z <= 1; z++) v.set(x, y, z, y === -4 && z < 1 ? W : W);
+      for (const s of [-1, 1]) { v.set(s * 2, -1, 0, W); v.set(s * 2, -2, 0, W); v.set(s * 2, -2, 1, C.s); v.set(s, -5, 0, C.s); v.set(s, -5, 1, C.s); }              // sleeves, hands and feet
+    }
+    return v;
+  };
+  const JESUS_RING = []; for (let x = -4; x <= 4; x++) for (let y = -4; y <= 4; y++) if (Math.hypot(x, y) < 4.3) JESUS_RING.push([x, y + 2, -2, "#ffd75e"]);
+  PROPS["baby-jesus"] = function (THREE, { spec = {} } = {}) {
+    const V = spec.v ?? 0.075, group = new THREE.Group(), body = babyJesusVox(spec.swaddled !== false).mesh(THREE, V, { mat: { emissive: new THREE.Color("#1c1a16") } }); body.position.setScalar(-V / 2); group.add(body);
+    const shine = new THREE.MeshBasicMaterial({ color: "#ffffff" }), a = spec.lie ?? 0;                                                                         // `lie`: how far he leans to our left, 0 upright, about 1.3 in someone's arms
+    for (const x of [-1, 1]) { const m = new THREE.Mesh(new THREE.BoxGeometry(V * 0.32, V * 0.32, V * 0.06), shine), up = [0.24 * Math.SQRT2 * Math.cos(Math.PI / 4 - a), 0.24 * Math.SQRT2 * Math.sin(Math.PI / 4 - a)]; m.position.set((x + up[0]) * V, (1 + up[1]) * V, 2.52 * V); m.rotation.z = -a; group.add(m); }
+    if (spec.halo !== false) group.add(root.LessonCore.haloLight(THREE, JESUS_RING, V));
+    group.rotation.z = a; const out = new THREE.Group(); out.add(group); return { group: out };
+  };
+  PROPS["baby-jesus"].vox = babyJesusVox;
+
   /** Rays of soft light spreading from a point (they stand still and breathe; no turning wheel). from/to: in turns, 0 = up. */
   const rayFan = (THREE, n, len, wide, from, to, color = [1, 0.93, 0.72]) => {
     const mat = new THREE.ShaderMaterial({ uniforms: { amt: { value: 0 } }, transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
@@ -310,8 +336,8 @@
     const step = new Vox(); for (let k = 0; k < 3; k++) for (let x = -39 - k * 4; x < 39 + k * 4; x++) for (let z = 0; z < 20 + k * 5; z++) for (let y = 0; y < 3; y++) if (y === 2 || z >= 18 + k * 5 || x < -37 - k * 4 || x > 36 + k * 4) step.set(x, 6 - k * 3 + y, z, (x + 200 + k * 5) % 12 === 0 || y === 0 ? "#b8a478" : pick(LIME, Math.floor((x + 200 + k * 5) / 12), k, 4));
     put(step, 0.06, 0, 0, HZ + 0.02);
     // neighbours on both sides, turned a little toward the square
-    put(houseVox(34, 33, 24, [[12, 0, 10, 17, true, "door"], [4, 20, 6, 8, true], [24, 20, 6, 8, true]], 2), B, -6.35, 0, -3.3, 0.5);
-    put(houseVox(34, 30, 24, [[12, 0, 10, 17, true, "door"], [4, 19, 6, 7, false, "lattice"], [24, 19, 6, 7, true]], 3), B, 4.0, 0, -4.6, -0.5);
+    put(houseVox(34, 33, 24, [[12, 0, 10, 17, true, "door"], [4, 20, 6, 8, true], [24, 20, 6, 8, true]], 2), B, -6.35, -0.006, -3.3, 0.5);   // their threshold a hair under the paving: level with it, it flickered (Dec 27)
+    put(houseVox(34, 30, 24, [[12, 0, 10, 17, true, "door"], [4, 19, 6, 7, false, "lattice"], [24, 19, 6, 7, true]], 3), B, 4.0, -0.006, -4.6, -0.5);
     put(awningVox("#a8423a", "#efe2c4"), B, -5.55, 1.62, -3.6, 0.5); put(awningVox("#3f6a8a", "#efe2c4"), B, 4.55, 1.62, -4.3, -0.5);
     [[-2.95, -2.75, 0, 0.034], [3.0, -2.8, 1, 0.034], [-4.3, -2.55, 2, 0.044], [4.4, -3.1, 0, 0.04]].forEach(([x, z, s, k], i) => put(i < 2 ? plantVox() : jarVox(s), k, x, 0, z, s));
     put(palmVox(), 0.092, -3.35, 0, -5.5); put(palmVox(), 0.08, 3.25, 0, -5.9, 2.2);

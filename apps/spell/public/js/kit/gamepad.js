@@ -456,7 +456,7 @@ function hintLabelA(el) {
 function updateHints() {
   if (typeof document === "undefined") return;
   const want = gpActive && !inGame() && document.body?.hasAttribute("data-gp-hints") && anyConnected();
-  document.documentElement.classList.toggle("gp-on", Boolean(gpActive && anyConnected()));
+  document.documentElement.classList.toggle("gp-on", Boolean(gpActive && (tv || anyConnected())));
   if (!want) { if (hintsEl) hintsEl.hidden = true; return; }
   if (!hintsEl) {
     hintsEl = document.createElement("div");
@@ -544,11 +544,59 @@ export function registerGamepadHandler(fn, { passive = false } = {}) {
   };
 }
 
+// ───────── a TV remote (Fire TV first, Dec 26, 2026) ─────────
+// A remote is a very small controller: its arrows, OK and Back arrive as keys, and work menus just as the D-pad, A and B do. Only on a TV
+// (or with ?tv=1, to try it on a computer), so a keyboard anywhere else works as before. A game's own keys win: it calls preventDefault.
+/** Is this a TV? Fire TV's browsers name their model (AFT…), or are a Silk with no touch screen (asking for a computer's page); ?tv=1 turns it
+ *  on by hand and ?tv=0 off. The 3D (workshop/three/core.js, `onTv`) has the same rule. */
+export function isTv(ua = "", search = "", touch = 1) {
+  const by = /[?&]tv=([01])/.exec(search); if (by) return by[1] === "1";
+  return /\bAFT[A-Z0-9]+\b|SMART-TV|SmartTV|Tizen.*TV|Web0S|BRAVIA|CrKey|Google ?TV|Android TV|AngelioTV/.test(ua) || (/\bSilk\//.test(ua) && !touch);
+}
+/** Which controller button a remote's key is: up, down, left, right, a (OK) or b (Back: 4 on older Fire TVs, 27 on newer ones), or null. */
+export function remoteButton(e) {
+  return { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right", Enter: "a", Escape: "b", GoBack: "b", BrowserBack: "b" }[e?.key]
+    ?? { 38: "up", 40: "down", 37: "left", 39: "right", 13: "a", 4: "b", 27: "b" }[e?.keyCode] ?? null;
+}
+/** The TV's Home button only hides the page, and its voice and music would play on under the TV's own menu: they stop here, and the music waits. */
+export function quietWhenHidden(win = window) {
+  const doc = win.document, sounds = new Set(), clips = new Set(), held = new Set(), play = win.HTMLMediaElement?.prototype.play;
+  for (const name of ["AudioContext", "webkitAudioContext"]) { const A = win[name]; if (A) win[name] = class extends A { constructor(...a) { super(...a); sounds.add(this); } }; }
+  if (play) win.HTMLMediaElement.prototype.play = function (...a) { clips.add(this); return play.apply(this, a); };
+  doc.addEventListener("visibilitychange", () => {
+    if (doc.hidden) { for (const s of sounds) if (s.state === "running") { held.add(s); s.suspend(); } for (const c of clips) if (!c.paused) c.pause(); clips.clear(); }
+    else { for (const s of held) if (s.state !== "closed") s.resume(); held.clear(); }
+  });
+}
+let tv = false;
+export const onTv = () => tv;
+function wireRemote() {
+  let kept = ""; try { if (/[?&]tv=[01]/.test(location.search)) sessionStorage.setItem("angelio-tv", location.search.match(/tv=[01]/)[0]); kept = sessionStorage.getItem("angelio-tv") ?? ""; } catch { /* private mode */ }
+  tv = isTv(navigator.userAgent, kept ? `?${kept}` : location.search, navigator.maxTouchPoints ?? 1); if (!tv) return;
+  quietWhenHidden();
+  const onKey = (e) => {
+    const b = remoteButton(e); if (!b || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+    const typing = e.target?.matches?.("input:not([type=range]):not([type=checkbox]):not([type=radio]), textarea");
+    if (typing && b !== "up" && b !== "down") return;                    // the letters and the text cursor stay the text box's
+    const own = document.activeElement; if (b === "a" && !focusedEl && own && own !== document.body) { return; }   // a page with its own highlight: OK presses that
+    e.preventDefault(); if (typing) e.target.blur();
+    gpActive = true;
+    if (b === "b" && !activeModal() && !findFirst(BACK)) { history.back(); return; }
+    if (b === "a" && e.repeat) return;                                   // holding OK is one press
+    if (b !== "a" && b !== "b") clearHold(b);
+    handleUniversal({ [b]: true }, {}, performance.now()); updateHints();
+  };
+  // Always the last to hear a key, so a page's or game's own keys come first (they say so with preventDefault).
+  window.addEventListener("keydown", () => { window.removeEventListener("keydown", onKey); window.addEventListener("keydown", onKey); }, true);
+}
+
 /** Initialize global Gamepad API polling and universal menu/game controls. Idempotent & Node-safe. */
 export function initGamepad() {
-  if (inited || typeof window === "undefined" || !navigator?.getGamepads) return;
+  if (inited || typeof window === "undefined" || typeof navigator === "undefined") return;
   inited = true;
   injectStyle();
+  wireRemote();
+  if (!navigator.getGamepads) return;
   window.addEventListener("pointerdown", () => { gpActive = false; setFocus(null); }, { passive: true });
   window.addEventListener("gamepadconnected", (e) => {
     showToast(`🎮 ${e.gamepad?.id ? "Controller connected" : "Controller ready"}`);

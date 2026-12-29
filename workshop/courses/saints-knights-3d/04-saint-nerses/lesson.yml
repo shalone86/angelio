@@ -14,9 +14,9 @@ kicker: Knights, Friars and Queens · Saint 4
 voice:
   speaker: "qwen:men-saints"
   speed: 0.95
-  respell: { Nerses: Nairsess, Edessa: Ehdessa }
+  respell: { Nerses: Nairsess, Edessa: Ehdessa, "1110": eleven ten, "1173": eleven seventy three }
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
-    nerses: { speaker: "qwen:saint-john-old", speed: 1.0 }
+    ners: { speaker: "qwen:saint-john-old", speed: 1.0 }
 music:
   song: holy-god
   volume: 0.08
@@ -31,6 +31,7 @@ thumb:
     - { figure: child-girl-idle, size: 1.25, pos: [-1.38, 0, 0.1], face: 0.35, look: { hair: "#1f140c", eyes: "#2a1a10", skin: "#cf9a68", dress: "#c8503a", shoes: "#5a3b26" } }
     - { figure: child-idle, size: 1.25, pos: [1.38, 0, 0.1], face: -0.35, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c", shirt: "#e0a83a", shoes: "#5a3b26" } }
 stage:
+  mouths: true                # small block mouths (his yes, Dec 26)
   set: red-monastery
   cast:
     ners-b: { body: child, figure: child-idle, mark: nerses, recolor: { "#3399cc": "#cf9a68" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#cf9a68", shirt: "#3f7a9a", shoes: "#5a3b26" } }
@@ -51,8 +52,8 @@ stage:
     gate:
       set: edessa-gate
       cast:
-        sick-1: { body: man, figure: old-man-lying, mark: bed-1, eyes: sad, look: { hair: "#b8b0a4", eyes: "#2a1a10", skin: "#d8a878", shirt: "#8a7a5a", belt: "#4a2c1a", shoes: "#8a7a5a" } }
-        sick-2: { body: man, figure: man-beard-asleep, mark: bed-2, eyes: sad, look: { hair: "#1f140c", eyes: "#2a1a10", skin: "#c89060", shirt: "#6a7a5a", belt: "#4a2c1a", shoes: "#6a7a5a" } }
+        sick-1: { body: man, figure: old-man-lying, mark: bed-1, sick: true, eyes: sad, look: { hair: "#b8b0a4", eyes: "#2a1a10", skin: "#d8a878", shirt: "#8a7a5a", belt: "#4a2c1a", shoes: "#8a7a5a" } }
+        sick-2: { body: man, figure: man-beard-asleep, mark: bed-2, sick: true, eyes: sad, look: { hair: "#1f140c", eyes: "#2a1a10", skin: "#c89060", shirt: "#6a7a5a", belt: "#4a2c1a", shoes: "#6a7a5a" } }
         well-1: { body: old-man, figure: old-man-idle, mark: up-1, hidden: true, look: { eyes: "#2a1a10", skin: "#d8a878", shirt: "#8a7a5a", belt: "#4a3020", shoes: "#5a4030" } }
         well-2: { body: man-beard, figure: man-beard-idle, mark: up-2, hidden: true, look: { hair: "#1f140c", eyes: "#2a1a10", skin: "#c89060", shirt: "#6a7a5a", belt: "#4a3020", shoes: "#5a4030" } }
         reader: { body: man-beard, figure: monk-orthodox-klobuk-idle, mark: reader-in, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878" } }
@@ -89,7 +90,7 @@ sections:
   # 1. The Red Monastery
   - id: lead-1
     say: >-
-      Long ago, there lived an Armenian boy named Nerses. When Nerses was still young, his father died. So he and his big brother Gregory went to live with the monks, high in the mountains. It was called the Red Monastery! The monks taught the two boys to read, and to sing, and to pray.
+      Long ago, around the year 1110, there lived an Armenian boy named Nerses. When Nerses was still young, his father died. So he and his big brother Gregory went to live with the monks, high in the mountains. It was called the Red Monastery! The monks taught the two boys to read, and to sing, and to pray.
     cues:
       - { at: 0, camera: wide, card: none, teach: hands-back, mk-1: stand, mk-2: hands-back }
       - { at: When Nerses was, camera: near, ners-b: { eyes: sad }, greg-b: { eyes: sad } }
@@ -133,7 +134,7 @@ sections:
   - id: lead-3
     say: >-
       Nerses the Gracious! And do you know what else he wrote? Riddles, for children! Here is a riddle like his. Listen! I have no feet, but I climb over the mountain. I have no mouth, but I wake up the whole world. What am I?
-    voices: { "I have no feet": nerses, "I have no mouth": nerses, "What am I": nerses }
+    voices: { "I have no feet": ners, "I have no mouth": ners, "What am I": ners }
     cues:
       - { at: 0, camera: wide, kid-a: hands-back, kid-b: stand, ners-r: stand }
       - { at: Riddles for children, camera: near, ners-r: hold-wide, kid-a: hold-wide, kid-b: hold-wide }
@@ -168,7 +169,7 @@ sections:
   - id: quote-1
     say: >-
       O Day-spring, Sun of righteousness, shine forth with light for me!
-    voices: { "O Day-spring": nerses }
+    voices: { "O Day-spring": ners }
     quote: { cite: "Saint Nerses, Morning Song", highlight: "shine forth with light" }
     cues:
       - { at: 0, card: quote }
@@ -208,12 +209,13 @@ sections:
   # 5. Heaven, and today
   - id: heaven
     say: >-
-      Take care of the sick! Nerses also wrote a prayer with twenty-four little parts. That's one for every hour of the day! Nerses lived until he was old, and then he died. And now, Saint Nerses is with Jesus in heaven. Armenian Christians still pray his prayer, and they still sing his songs. And in the year 2026, Pope Leo added his name to the big list of saints for the whole Church!
+      Take care of the sick! Nerses also wrote a prayer with twenty-four little parts. That's one for every hour of the day! Nerses lived until he was old, and then he died, in the year 1173. And now, Saint Nerses is with Jesus in heaven. Armenian Christians still pray his prayer, and they still sing his songs. And in the year 2026, Pope Leo added his name to the big list of saints for the whole Church!
     cues:
       - { at: 0, camera: wide, reader: hold-out }
       - { at: And now Saint, go: heaven, camera: wide, ners-h: pray }
       - { at: Armenian Christians still, go: today, camera: wide, priest-t: hands-back, mom-t: pray-standing, dad-t: hands-back, gran-t: pray-standing, kid-1: pray-standing, kid-2: pray-standing }
-      - { at: And in the, camera: near, priest-t: hold-wide, kid-1: stand, kid-2: hold-wide }
+      - { at: and they still, sing: true }
+      - { at: And in the, camera: near, priest-t: hold-wide, kid-1: stand, kid-2: hold-wide, sing: none }
 
   - id: remember
     say: Let's remember! Five quick questions.

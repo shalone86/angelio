@@ -28,6 +28,7 @@ images:
   picture: { file: images/nativity.jpg, credit: "The Nativity, icon (15th century), Annunciation Cathedral, Moscow. Wikimedia Commons" }
 
 stage:
+  mouths: true                # small block mouths (his yes, Dec 26)
   set: prayer-corner-day
   touch: [[m1, "a pew"], [m2, "a pew"], [m3, "a pew"], [m4, "a pew"], [m5, "a pew"], [m6, "a pew"], [m7, "a pew"], [m8, "a pew"], [n1, "a pew"], [n2, "a pew"], [n3, "a pew"], [n4, "a pew"], [n5, "a pew"], [n6, "a pew"], [n7, "a pew"], [n8, "a pew"], [m3, m4], [m5, m6], [n3, n4], [n5, n6], [priest-m, "the altar"], [priest-m, "the tabernacle"], [priest-m, "the sanctuary lamp"], [server-a, "the altar"], [server-b, "the altar"], [priest-n, "the bishop's chair"], [priest-n, "the priest's chair"], [deac-m, "the credence table"]]   # the people stand in the pews, the priests are at the altar and the chair
   cast:
@@ -95,11 +96,12 @@ sections:
   # 1. We come together
   - id: lead-1
     say: >-
-      Ding dong! Do you hear the church bells? It's Sunday, and people are coming to church. Roman Catholics call it the Mass. Byzantine Catholics call it the Divine Liturgy. So what happens first? The Catechism says
+      Do you hear the church bells? It's Sunday, and people are coming to church. Roman Catholics call it the Mass. Byzantine Catholics call it the Divine Liturgy. So what happens first? The Catechism says
     cues:
       - { at: 0, camera: dad, card: none, dad: wave, kid: { head: up-left } }
       - { at: It's Sunday, go: mass, camera: people }
       - { at: Byzantine, go: east, camera: carry }
+      - { at: -1.6, toll: 1 }
 
   - id: quote-1
     say: All gather together.
@@ -113,6 +115,7 @@ sections:
       We come together as one big family! We make the sign of the cross, and we sing. The priest leads our prayers. But somebody else is there too. It's Jesus! We can't see him, but he is the one who leads us all to God.
     cues:
       - { at: 0, go: mass, camera: people }
+      - { at: and we sing, sing: true }
       - { at: But somebody, go: home, camera: dad, dad: point, kid: hands-back }
 
   - id: with
@@ -170,6 +173,7 @@ sections:
       - { at: 0, camera: wide, dad: stand, kid: stand }
       - { at: Then comes, go: mass, camera: gifts }
       - { at: In a Byzantine, go: east, camera: carry, holds: { gospel: none, gifts: pr-c } }
+      - { at: and we sing, sing: true }
 
   - id: quote-3
     say: will become his body and blood.

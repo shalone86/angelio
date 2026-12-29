@@ -170,16 +170,16 @@ export function checkTypedSentence(rawInput, item) {
     return { ok: false, kind: "space", msg: "Almost! Take out the extra space before the punctuation mark." };
   }
   if (accepts.some((a) => a.toLowerCase() === typed.toLowerCase())) {
-    return { ok: false, kind: "caps", msg: "Almost! Check your capital letters (use ⇧ Shift)." };
+    return { ok: false, kind: "caps", msg: "Almost! Check your capital letters (use ⇧ Shift).", voice: "Almost! Check your capital letters. Use the Shift key." };
   }
   if (accepts.some((a) => stripEnd(a) === stripEnd(typed))) {
-    return { ok: false, kind: "end", msg: "Great words! Check the ending mark (. ? !)." };
+    return { ok: false, kind: "end", msg: "Great words! Check the ending mark (. ? !).", voice: "Great words! Check the ending mark." };
   }
   if (accepts.some((a) => stripInnerPunct(a) === stripInnerPunct(typed))) {
-    return { ok: false, kind: "punct", msg: "So close! Check your comma or apostrophe (, ')." };
+    return { ok: false, kind: "punct", msg: "So close! Check your comma or apostrophe (, ').", voice: "So close! Check your comma or apostrophe." };
   }
   if (accepts.some((a) => stripEnd(a).toLowerCase() === stripEnd(typed).toLowerCase())) {
-    return { ok: false, kind: "caps-end", msg: "Good words! Check your capital letter at the start and ending mark (. ? !)." };
+    return { ok: false, kind: "caps-end", msg: "Good words! Check your capital letter at the start and ending mark (. ? !).", voice: "Good words! Check your capital letter at the start, and the ending mark." };
   }
 
   const tw = typed.split(" ").filter(Boolean);
@@ -392,8 +392,8 @@ export function evaluateChecklist(rawInput, item) {
   const skill = typed ? checkSkillRule(typed, words, rules, item) : { ok: false, failMsg: rules.skillMsg ?? item.hint };
 
   const all = [
-    { id: "caps", label: "Aa Capital", ok: capsOk, failMsg: "Start with a capital letter (use ⇧ Shift)." },
-    { id: "end", label: ".?! End mark", ok: endOk, failMsg: "Finish with a period (.), question mark (?), or exclamation mark (!)." },
+    { id: "caps", label: "Aa Capital", ok: capsOk, failMsg: "Start with a capital letter (use ⇧ Shift).", voice: "Start with a capital letter. Use the Shift key." },
+    { id: "end", label: ".?! End mark", ok: endOk, failMsg: "Finish with a period (.), question mark (?), or exclamation mark (!).", voice: "Finish with a period, a question mark, or an exclamation mark." },
     { id: "length", label: `${minWords}+ words`, ok: lengthOk, failMsg: lenFail },
     { id: "words", label: "Real words", ok: real.ok, failMsg: real.failMsg },
     { id: "skill", label: item.skillLabel ?? "On topic", ok: lengthOk && skill.ok, failMsg: skill.failMsg },
@@ -408,5 +408,18 @@ export function checkFreeWrite(rawInput, item) {
   if (!typed) return { ok: false, empty: true, checks: evaluateChecklist("", item), msg: "Write your sentence first, then tap Check!" };
   const checks = evaluateChecklist(typed, item);
   const failed = checks.find((c) => !c.ok);
-  return { ok: !failed, empty: false, typed, checks, msg: failed?.failMsg ?? "" };
+  return { ok: !failed, empty: false, typed, checks, msg: failed?.failMsg ?? "", voice: failed?.voice ?? failed?.failMsg };
 }
+
+const SOUNDS = { a: "ah", b: "buh", c: "kuh", d: "duh", e: "eh", f: "fff", g: "guh", h: "huh", i: "ih", j: "juh", k: "kuh", l: "lll", m: "mmm", n: "nnn", o: "aw", p: "puh", q: "kwuh",
+  r: "rrr", s: "sss", t: "tuh", u: "uh", v: "vvv", w: "wuh", x: "ks", y: "yuh", z: "zzz" };
+/** A letter as Mom's or Dad's recording of its sound (js/clips.js): never a computer voice for one letter. */
+export const letterSound = (ch) => `{{${SOUNDS[ch.toLowerCase()] ?? ch}}}`;
+
+/** A line as it is said. Letters to sound out ("d, o, g") are the family's recorded sounds, and marks in brackets are left out:
+ * "Break after 'noon' (. Dad) or join with ', but Dad'." */
+export const aloud = (text) => String(text ?? "")
+  .replace(/\b[a-z]{2,3}(?:, [a-z]{2,3})+ — (?=[a-z], [a-z]\b)/g, "") // "duh, aw, guh — d, o, g": the recordings say it once
+  .replace(/\b[a-z](?:, (?:then )?[a-z])+\b(?! \w)/g, (run) => run.replace(/\b[a-z]\b/g, letterSound))
+  .replace(/ — (?=[a-z]+\.$)/, ". ")
+  .replace(/\b(Break|Split) after ('[^']+') (?:\([^)]*\)|with '\. \w+'),? or join with (?:\.{3}|[^.])*\.?/i, "$1 after $2, and start a new sentence there. Or join the two with a comma and a joining word.");

@@ -10,11 +10,10 @@ number: 7
 excerpt: >-
   Jesus grew up in Nazareth, called his friends to follow him, told stories about God, and did miracles. And he still helps us today! For kids.
 watch_id: the-life-of-jesus
-kits: [believe, after-christmas, jesse-tree, places-bible, places-world, life-of-jesus]
+kits: [believe, places-bible, places-world, latin, the-cross, east, town, places, after-christmas, jesse-tree, life-of-jesus, how-we-live]
 kicker: What We Believe · Lesson 7
 voice:
-  speaker: "qwen:storyteller"
-  speed: 0.9
+  speaker: "qwen:own-f"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
 music:
   song: joyful-bossa
   volume: 0.08
@@ -29,9 +28,10 @@ thumb:
     - { figure: peter-fisherman-idle, size: 1.1, pos: [-0.95, 0.42, 0], face: 0.25, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
     - { figure: john-fisherman-idle, size: 1.1, pos: [0.95, 0.42, 0], face: -0.25, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
 stage:
+  mouths: true                # small block mouths
   set: classroom
   cast:
-    dad: { body: man-beard, figure: man-beard-idle, mark: host, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
+    dad: { body: man-beard, figure: host-dad-idle, mark: host, look: { hair: "#0e0c0d", eyes: "#120d0b", skin: "#94694e" } }
     # the class is a mix of children (his note, Dec 21)
     kid: { body: child, figure: child-idle, mark: kid, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#f0b632", shoes: "#3a2a20" } }
     s1:  { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#4f9a48", shoes: "#3a2a20" } }
@@ -47,7 +47,7 @@ stage:
         mary:   { body: woman, figure: mary-idle, mark: mary, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
         jesus-boy: { body: child, figure: jesus-boy-idle, mark: boy, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
     call:
-      set: galilee-day
+      set: beatitude-hill   # the lake with the detailed hillside
       cast:
         jesus-c: { body: man-beard, figure: jesus-idle, mark: caller, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
         peter:   { body: man, figure: peter-fisherman-idle, mark: fisher-1, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
@@ -72,7 +72,8 @@ stage:
         flock: { kit: sheep-flock, mark: flock }
         sheep: { kit: lost-sheep, mark: lost }
     feed:
-      set: galilee-day
+      set: beatitude-hill   # the lake with the detailed hillside
+      path: false                # it would end in the middle of the people
       cast:
         jesus-f: { body: man-beard, figure: jesus-bless, mark: giver, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
         andrew-f: { body: man, figure: andrew-fisherman-idle, mark: helper, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
@@ -101,7 +102,7 @@ stage:
       sick: true
       cast:
         priest: { body: man, figure: priest-idle, mark: priest, look: { hair: "#5a5a5a", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#f4f1e8" } }
-        gpa: { body: man, figure: old-man-lying, mark: bed, look: { eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#6a7a8a" } }
+        gpa: { body: man, figure: old-man-lying, mark: bed, sick: true, look: { eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#6a7a8a" } }
         mom: { body: woman, figure: woman-idle, mark: bedside-2, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#2f5fae", belt: "#4a2c1a", shoes: "#3a2a20" } }
         son: { body: child, figure: child-idle, mark: bedside, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#e8574a", shoes: "#3a2a20" } }
 
@@ -196,6 +197,7 @@ sections:
       - { at: A shepherd had, go: lost, camera: looking, shepherd: { head: left } }
       - { at: He looked, shepherd: { walk: search } }
       - { at: And he was so, camera: found, light: sheep.found }
+      - { at: And he was so, sfx: sheep }
 
   - id: sheep-q
     say: What did the shepherd do when he lost a sheep? He looked until he found it, he stayed home, or he bought a new one?
@@ -238,6 +240,8 @@ sections:
       - { at: His friends, peter-s: { head: left, eyes: sad }, john-s: { head: left, eyes: sad }, andrew-s: { eyes: sad }, james-s: { eyes: sad } }
       - { at: Jesus told, hide: jesus-z, show: jesus-s }
       - { at: And everything, light: sea.calm, peter-s: { pose: think, eyes: normal }, john-s: { eyes: normal }, andrew-s: { pose: hands-back, eyes: normal }, james-s: { pose: arms-crossed, eyes: normal } }
+      - { at: Another time, sfx: storm }
+      - { at: And everything, sfx: none }
 
   - id: storm-q
     say: What happened when Jesus said, be still? The boat sank, the sea became calm, or the storm got louder?

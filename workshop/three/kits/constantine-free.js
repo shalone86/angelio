@@ -55,25 +55,7 @@
   };
   const clouds = (THREE, scene, list, cols = ["#ffffff"], glow = "#8a94a0") => { const L = fineLayer(0.4); for (const [x, y, z, s] of list) for (const [a, b, r] of [[0, 0, 1.3], [1.5, -0.1, 1], [-1.5, -0.15, 0.9], [0.5, 0.5, 0.9]]) L.ball(x + a * s, y + b * s, z + 1.6, r * s * 1.2, r * s * 0.55, r * s * 0.7, (i, j, k) => pick(cols, i >> 2, j, k)); const m = L.mesh(THREE, { cast: false, recv: false, mat: { fog: false, emissive: new THREE.Color(glow) } }); scene.add(m); return m; };
   const flameVox = () => { const v = new Vox(); [[1.4, "#ff9a2a"], [2.2, "#ffb03a"], [2.4, "#ffc850"], [2, "#ffd86a"], [1.6, "#ffe48a"], [1, "#fff0b0"], [0.6, "#fff8dc"]].forEach(([r, c], y) => { for (let x = -2; x <= 2; x++) for (let z = -2; z <= 2; z++) if (Math.hypot(x, z) <= r) v.set(x, y, z, Math.hypot(x, z) < r - 1 ? "#fff4c0" : c); }); return v; };
-  /** A living wood fire: small blocks rise in tongues and shrink, white-hot at the heart, then gold, orange and red at the tips; coals that
-      breathe and sparks that fly up. All worked out from the clock. Returns what moves it. `k`: its size. */
-  const livingFire = (THREE, scene, x, y, z, k = 1) => {
-    const N = 340, S = 16, C = 46, geo = new THREE.BoxGeometry(1, 1, 1), m = new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial({ color: 0xffffff }), N + S + C), M = new THREE.Matrix4(), q = new THREE.Quaternion(), at0 = new THREE.Vector3(), sz = new THREE.Vector3(), col = new THREE.Color(), mixed = new THREE.Color();
-    const RAMP = ["#fff6d0", "#ffe27a", "#ffbe3c", "#ff8a1e", "#f05a14", "#b8300e"].map((c) => new THREE.Color(c)), TONGUE = [[0, 0, 0.8, 0.12], [-0.11, 0.05, 0.52, 0.08], [0.12, 0.03, 0.58, 0.08], [0.02, 0.12, 0.44, 0.08], [-0.03, -0.11, 0.6, 0.08]];
-    const ramp = (u) => { const f = Math.max(0, Math.min(0.999, u)) * (RAMP.length - 1), i = Math.floor(f); return mixed.copy(RAMP[i]).lerp(RAMP[i + 1], f - i); };
-    m.castShadow = false; m.frustumCulled = false; m.position.set(x, y, z); m.scale.setScalar(k); scene.add(m);
-    const glow = glowDisc(THREE, scene, "#ff9a3c", 1.5 * k, 0.5, x, y + 0.3 * k, z - 0.12);
-    return (idle) => {
-      for (let i = 0; i < N; i++) {
-        const [tx, tz, H, R] = TONGUE[i % 5 === 4 ? 4 : i % 5], u = (idle * (0.75 + hash(i, 1) * 0.5) + hash(i, 2)) % 1, a = hash(i, 3) * 6.283, r = Math.sqrt(hash(i, 4)), leap = 0.82 + 0.18 * Math.sin(idle * 3.1 + (i % 5) * 2.2) + 0.08 * Math.sin(idle * 7.3 + (i % 5));
-        const wide = R * Math.pow(1 - u, 0.75) * (0.75 + Math.sin(u * 3.14) * 0.6), sway = Math.sin(idle * 3.4 - u * 5 + (i % 5) * 1.9) * 0.055 * u, s = (0.026 + 0.05 * Math.pow(1 - u, 0.8)) * Math.min(1, u * 8) * Math.min(1, (1 - u) * 6);
-        at0.set(tx * (1 - u * 0.55) + Math.cos(a) * r * wide + sway, 0.05 + u * H * leap * (1.05 - r * 0.42), tz * (1 - u * 0.55) + Math.sin(a) * r * wide + sway * 0.5); sz.set(s, s * 1.25, s); M.compose(at0, q, sz); m.setMatrixAt(i, M); m.setColorAt(i, col.copy(ramp(u * 0.72 + r * 0.34 - 0.04)));
-      }
-      for (let i = 0; i < S; i++) { const j = N + i, u = (idle * (0.22 + hash(i, 5) * 0.2) + hash(i, 6)) % 1, s = 0.016 * (1 - u) + 0.004; at0.set((hash(i, 7) - 0.5) * 0.2 + Math.sin(idle * 1.7 + i * 2.4) * 0.12 * u, 0.4 + u * 1.15, (hash(i, 8) - 0.5) * 0.2 + Math.cos(idle * 1.3 + i) * 0.08 * u); sz.set(s, s, s); M.compose(at0, q, sz); m.setMatrixAt(j, M); m.setColorAt(j, col.copy(ramp(0.3 + u * 0.6))); }
-      for (let i = 0; i < C; i++) { const j = N + S + i, a = hash(i, 9) * 6.283, r = Math.sqrt(hash(i, 10)) * 0.24, s = 0.045 + hash(i, 11) * 0.03; at0.set(Math.cos(a) * r, -0.075, Math.sin(a) * r); sz.set(s, s * 0.8, s); M.compose(at0, q, sz); m.setMatrixAt(j, M); m.setColorAt(j, col.copy(ramp(0.72 + 0.2 * Math.sin(idle * 1.6 + i * 1.3) + r * 0.5))); }
-      m.instanceMatrix.needsUpdate = true; m.instanceColor.needsUpdate = true; glow.material.uniforms.amt.value = 0.5 + Math.sin(idle * 8) * 0.04 + Math.sin(idle * 12.7) * 0.03;
-    };
-  };
+  const livingFire = (...a) => root.LessonCore.livingFire(...a);   // the wood fire lives in core.js: every kit can use it
   root.LessonCore.sky = { livingFire, skyPlane, rays };   // for the other kits (history-saints.js)
   /** A small flame with its glow; returns what moves it. */
   const flame = (THREE, scene, x, y, z, V = 0.018, r = 0.36, amt = 0.6) => { const f = flameVox().mesh(THREE, V, { material: new THREE.MeshBasicMaterial({ color: 0xffffff }) }); f.castShadow = false; f.position.set(x, y, z); scene.add(f); const g = glowDisc(THREE, scene, "#ffb45a", r, amt, x, y + 0.06, z + 0.06); return (idle) => { const k = Math.sin(idle * 7 + x * 5) * 0.06; f.scale.set(1 - k, 1 + k * 1.6, 1 - k); g.material.uniforms.amt.value = amt + k; }; };
@@ -195,7 +177,7 @@
     const CX = -6.0, CY = 7.0, sunny = glowDisc(THREE, scene, "#ffe2a0", 7, 0.95, CX, 1.6, -31.13); void sunny; glowDisc(THREE, scene, "#fff8e0", 1.9, 1.6, CX, 1.6, -31.08);
     const beam = rays(THREE, scene, { x: CX, y: CY + 0.8, z: -31.4, len: 8.5, n: 16, width: 0.8, around: true, color: "#ffeab0" }), halo = glowDisc(THREE, scene, "#fff0c0", 7.5, 0, CX, CY + 0.6, -31.2), cross = lightVox().mesh(THREE, 0.2, { material: new THREE.MeshBasicMaterial({ color: 0xffffff, fog: false, transparent: true }) }); cross.castShadow = false; cross.position.set(CX, CY, -30.8); cross.userData.ignoreBounds = true; scene.add(cross);
     for (let x = 30; x < 72; x++) for (let z = 0; z < 40; z++) for (let y = -4; y < 0; y++) B.del(x, y, z); for (let x = -50; x < -20; x++) for (let z = -20; z < 10; z++) for (let y = -4; y < 0; y++) B.del(x, y, z);
-    scene.add(aside(A.mesh(THREE)), B.mesh(THREE), far.mesh(THREE, { cast: false }), aside(city.mesh(THREE, { cast: false }), 9));
+    scene.add(root.LessonCore.voxels.drain(THREE, far, ["#f8c890", "#eeb488", "#c89cac", "#fcd8a0"], { deep: "#b88aa0", light: "#f4bc8c", sky: "#fce0b0", sun: "#fff0c8", fine: 0.6 })); scene.add(aside(A.mesh(THREE)), B.mesh(THREE), far.mesh(THREE, { cast: false }), aside(city.mesh(THREE, { cast: false }), 9));
     const hemi = new THREE.HemisphereLight("#ffe8dc", "#a08468", 0.76); scene.add(hemi); const fill = new THREE.PointLight("#ffe0c0", 0.4, 12, 1.2); fill.position.set(0, 2.4, 4.8); scene.add(fill); sun(THREE, scene, "#ffd0a0", 0.5, [-4.0, 9, 5.5], [0, 0, -0.8], 8);
     const lamp = new THREE.PointLight("#fff0c0", 0, 14, 1); lamp.position.set(-1.6, 3.6, 0.8); scene.add(lamp); let k1 = 0, k2 = 0;
     const trim = trimFor(THREE, "con-camp", { a: at(0.35, 0.15, 0), b: at(-0.75, 0.05, 0) });
@@ -254,7 +236,7 @@
     garland(HX - 1.45, 2.36, HZ + 1.02, HX, 2.36, HZ + 1.02, 0.22); garland(HX, 2.36, HZ + 1.02, HX + 1.45, 2.36, HZ + 1.02, 0.22); garland(-1.0, 3.55, PZ + 0.1, HX - 2.1, 3.4, HZ + 0.1, 0.55);
     // houses and a street between them, hills and trees behind
     townHouse(C, B, -0.45, -8.2, 2.1, 3, "#f2cfa0", 1); townHouse(C, B, 6.0, -3.6, 3.2, 3, "#eab890", 2); townHouse(C, B, -3.4, -9.4, 2.6, 4, "#f6e4c0", 3); townHouse(C, B, 9.4, -3.4, 3, 2, "#f4e0b8", 4);
-    for (const [hx, hz, hw, hh, c] of [[-8, -30, 18, 6, "#a4bc84"], [14, -30, 17, 7, "#98b478"], [3, -32, 24, 4.6, "#b0c494"]]) far.ball(hx, -0.4, hz, hw, hh, 2.4, (x, y, z) => mix(c, 0.06)(x >> 1, y, z >> 1), 0.05);
+    for (const [hx, hz, hw, hh, c] of [[-8, -30, 18, 6, "#a4bc84"], [14, -30, 17, 7, "#98b478"], [3, -32, 24, 4.6, "#b0c494"]]) root.LessonCore.voxels.farHill(far, hx, -0.4, hz, hw, hh, 2.4, (x, y, z) => mix(c, 0.06)(x >> 1, y, z >> 1));
     for (const [x, z, q, s] of [[0.95, -5.3, 1, 0.062], [6.0, -3.0, 4, 0.055], [-0.5, -3.0, 6, 0.05]]) put(THREE, scene, cypressVox(q, 44), s, x, 0, z, q);
     // pots of flowers along the walls
     const pot = (x, z, s, i) => { for (let y = 0; y < 6; y++) { const r = 2.6 + y * 0.35; for (let a = -5; a <= 5; a++) for (let c = -5; c <= 5; c++) if (Math.hypot(a, c) <= r) B.set(B.r(x) + a, y, B.r(z) + c, y === 4 ? "#e8c088" : pick(["#c0703e", "#b46636"], a, y, c)); } for (let g = 0; g < 22; g++) { const a = g * 2.4, r = Math.sqrt(g / 22) * 0.24 * s; B.ball(x + Math.cos(a) * r, 0.4 + (0.26 - r) * 0.8, z + Math.sin(a) * r, 0.065, 0.065, 0.065, g % 3 === 0 ? pick(LEAF, g) : BLOOM[(g + i) % 6]); } };
@@ -302,7 +284,7 @@
     for (const [x, z, q, s, r] of [[-6.6, -1.8, 3, 0.1, 0.5], [6.4, -3.4, 6, 0.105, 2], [7.4, -0.6, 8, 0.1, 1], [-7.6, -5.0, 5, 0.1, 3]]) put(THREE, scene, oliveVox(q), s, x, -0.02, z, r); for (const [x, z, q] of [[3.9, -6.8, 2], [4.7, -7.4, 5]]) put(THREE, scene, cypressVox(q, 44), 0.066, x, 0, z, q);
     const cw = ashlar(["#f0deb4", "#e8d4a8", "#f6e6c2"], "x", 2, 4); for (let x = -14; x < 100; x++) for (let y = 0; y < 8 + (mod(x, 17) < 5 ? 4 : 0) + (mod(x, 2) && mod(x, 17) > 4 ? 1 : 0); y++) for (let k = 0; k < 2 + (mod(x, 17) < 5 ? 1 : 0); k++) T.set(x, y - 8, -98 + k, cw(x, y, k));
     for (let n = 0; n < 70; n++) { const x = -2.4 + hash(n, 1) * 21, u = hash(n, 2), y = -0.7 + u * 2.4, z = -20 - u * 3, w = 0.8 + hash(n, 3) * 0.6, h = 0.7 + hash(n, 4) * 0.5, c = pick(["#fbf4e2", "#f4e8cc", "#eedcb8", "#fdf8ec"], n, 1); T.box(x, y - 1.6, z - 0.8, x + w, y + h, z, (a, b, d) => mix(c, 0.025)(a, b, d)); T.box(x - 0.2, y + h, z - 0.8, x + w + 0.2, y + h + 0.2, z + 0.2, "#d8c498"); if (n % 6 === 0) T.ball(x + w / 2, y + h + 0.2, z - 0.3, 0.5, 0.45, 0.4, "#f0dcb0"); T.box(x + 0.4, y + h - 0.6, z, x + 0.6, y + h - 0.2, z + 0.05, "#6a5a48"); }
-    for (const [hx, hz, hw, hh, c] of [[-16, -29, 16, 5.0, "#cbbc80"], [14, -31, 20, 4.8, "#c4b67c"], [0, -32, 22, 3.6, "#d4c68e"]]) far.ball(hx, -1.4, hz, hw, hh, 2.4, (x, y, z) => mix(mod(y, 4) === 0 ? "#b4a86c" : c, 0.05)(x >> 1, y, z >> 1), 0.05); for (let i = -80; i < 80; i++) for (let k = -80; k < -30; k++) far.set(i, -6, k, pick(["#a8aa5e", "#b4b468", "#bcb46c"], i >> 1, k >> 1));
+    for (const [hx, hz, hw, hh, c] of [[-16, -29, 16, 5.0, "#cbbc80"], [14, -31, 20, 4.8, "#c4b67c"], [0, -32, 22, 3.6, "#d4c68e"]]) root.LessonCore.voxels.farHill(far, hx, -1.4, hz, hw, hh, 2.4, (x, y, z) => mix(mod(y, 4) === 0 ? "#b4a86c" : c, 0.05)(x >> 1, y, z >> 1)); for (let i = -80; i < 80; i++) for (let k = -80; k < -30; k++) far.set(i, -6, k, pick(["#a8aa5e", "#b4b468", "#bcb46c"], i >> 1, k >> 1));
     clouds(THREE, scene, [[-14, 11.4, -33, 1.0], [3, 12.8, -33, 1.0], [18, 11.2, -32.5, 1.0]]); scene.add(aside(A.mesh(THREE)), B.mesh(THREE), aside(C.mesh(THREE), 3), far.mesh(THREE, { cast: false }), T.mesh(THREE, { cast: false }));
     scene.add(new THREE.HemisphereLight("#fbf6ea", "#ccb484", 0.78)); const fill = new THREE.PointLight("#fff0d8", 0.28, 12, 1.2); fill.position.set(0, 2.4, 4.8); scene.add(fill); sun(THREE, scene, "#fff0cc", 0.58, [-3.4, 10, 6], [0, 0, -1.8], 9);
     // bread for the poor: a basket of loaves, held or on the ground beside her

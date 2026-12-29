@@ -29,6 +29,7 @@ images:
   nativity: { file: images/nativity.jpg, credit: "The Nativity, icon (15th century), Annunciation Cathedral, Moscow. Wikimedia Commons" }
 
 stage:
+  mouths: true                # small block mouths (his yes, Dec 26)
   set: prayer-corner
   cast:                       # his characters (`figure:`), dressed with `look`
     dad: { body: woman, figure: woman-idle, mark: lectern-side, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#3a2a20", shoes: "#3a2a20" } }   # Mom teaches the whole series (his pick, Dec 22; the cue name stays dad)
@@ -101,7 +102,7 @@ sections:
     say: Merry Christmas! Today we celebrate the day Jesus was born. The Catechism tells us where the King of the world was born.
     cues:
       - { at: 0, camera: dad, card: none }
-      - { at: Catechism, dad: point }
+      - { at: Catechism, dad: point, kid: think }
 
   - id: quote
     say: Jesus was born in a humble stable, into a poor family. Simple shepherds were the first witnesses to this event.
@@ -122,6 +123,7 @@ sections:
       - { at: That shows us, shepherd: { walk: shepherd-path } }
       - { at: and the poor, shepherd: { walk: shepherd-visit } }
       - { at: came for everyone, shepherd: kneel }
+      - { at: where animals lived, sfx: ox }
 
   # quiz (his question): pick a card
   - id: shepherds
@@ -246,18 +248,18 @@ sections:
   - id: taught
     say: Your class learned it! You're a great teacher.
     cues:
-      - { at: 0, camera: class }
+      - { at: 0, camera: class, dad: hold-wide, kid: hands-up }
 
   - id: remember
     say: Let's remember! Four quick questions.
     recap: all
     cues:
-      - { at: 0, camera: wide, s1: sit, s2: sit, kid: stand }
+      - { at: 0, camera: wide, s1: sit, s2: sit, kid: hands-back, dad: hands-back }
 
   - id: goodbye
     say: Great remembering! Merry Christmas! And as Byzantine Christians say, Christ is born! Glorify him!
     cues:
-      - { at: 0, camera: end, kid: wave }
+      - { at: 0, camera: end, kid: wave, dad: wave }
 
 # Where each thing the lesson teaches comes from (the Sources page for parents). Every `text` is the source's exact
 # words; `note:` lines are ours. check_sources.py checks each quote against the real text.

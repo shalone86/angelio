@@ -1110,133 +1110,6 @@
    ],
    "dur": 4.358
   },
-  "explain-2": {
-   "text": "Both sides! After that, they drifted farther and farther apart. It was like a big family that stops talking. And that is very sad.",
-   "key": "qwen:history|0.9|Both sides! After that, they drifted farther and farther apart. It was like a big family that stops talking. And that is very sad.",
-   "words": [
-    [
-     0.361,
-     0.703,
-     "Both"
-    ],
-    [
-     0.725,
-     1.141,
-     "sides!"
-    ],
-    [
-     1.663,
-     1.998,
-     "After"
-    ],
-    [
-     2.02,
-     2.283,
-     "that,"
-    ],
-    [
-     2.421,
-     2.644,
-     "they"
-    ],
-    [
-     2.658,
-     3.128,
-     "drifted"
-    ],
-    [
-     3.159,
-     3.505,
-     "farther"
-    ],
-    [
-     3.527,
-     3.75,
-     "and"
-    ],
-    [
-     3.765,
-     4.111,
-     "farther"
-    ],
-    [
-     4.134,
-     4.48,
-     "apart."
-    ],
-    [
-     5.343,
-     5.494,
-     "It"
-    ],
-    [
-     5.504,
-     5.714,
-     "was"
-    ],
-    [
-     5.727,
-     5.995,
-     "like"
-    ],
-    [
-     6.012,
-     6.164,
-     "a"
-    ],
-    [
-     6.173,
-     6.383,
-     "big"
-    ],
-    [
-     6.397,
-     6.781,
-     "family"
-    ],
-    [
-     6.806,
-     7.016,
-     "that"
-    ],
-    [
-     7.029,
-     7.355,
-     "stops"
-    ],
-    [
-     7.376,
-     7.702,
-     "talking."
-    ],
-    [
-     8.323,
-     8.551,
-     "And"
-    ],
-    [
-     8.566,
-     8.793,
-     "that"
-    ],
-    [
-     8.808,
-     8.972,
-     "is"
-    ],
-    [
-     8.983,
-     9.274,
-     "very"
-    ],
-    [
-     9.293,
-     9.52,
-     "sad."
-    ]
-   ],
-   "dur": 9.972
-  },
   "apart-q": {
    "text": "Why did East and West grow apart? They stopped listening, they lost their shoes, or they ran out of candles?",
    "key": "qwen:history|0.9|Why did East and West grow apart? They stopped listening, they lost their shoes, or they ran out of candles?",
@@ -2699,6 +2572,188 @@
    ],
    "dur": 5.746
   },
+  "teach": {
+   "text": "Now you're the teacher. What did we learn about East and West? Which sentence goes on the board? Never talk to your brother. Jesus wants us to be one. Or, we need just one lung?",
+   "key": "qwen:history|0.9|Now you're the teacher. What did we learn about East and West? Which sentence goes on the board? Never talk to your brother. Jesus wants us to be one. Or, we need just one lung?",
+   "words": [
+    [
+     0.168,
+     0.437,
+     "Now"
+    ],
+    [
+     0.454,
+     0.723,
+     "you're"
+    ],
+    [
+     0.74,
+     0.934,
+     "the"
+    ],
+    [
+     0.947,
+     1.365,
+     "teacher."
+    ],
+    [
+     2.061,
+     2.256,
+     "What"
+    ],
+    [
+     2.268,
+     2.462,
+     "did"
+    ],
+    [
+     2.475,
+     2.615,
+     "we"
+    ],
+    [
+     2.624,
+     2.819,
+     "learn"
+    ],
+    [
+     2.831,
+     3.133,
+     "about"
+    ],
+    [
+     3.153,
+     3.347,
+     "East"
+    ],
+    [
+     3.359,
+     3.554,
+     "and"
+    ],
+    [
+     3.566,
+     3.815,
+     "West?"
+    ],
+    [
+     4.589,
+     4.881,
+     "Which"
+    ],
+    [
+     4.9,
+     5.383,
+     "sentence"
+    ],
+    [
+     5.413,
+     5.706,
+     "goes"
+    ],
+    [
+     5.724,
+     5.889,
+     "on"
+    ],
+    [
+     5.9,
+     6.065,
+     "the"
+    ],
+    [
+     6.076,
+     6.368,
+     "board?"
+    ],
+    [
+     7.165,
+     7.486,
+     "Never"
+    ],
+    [
+     7.507,
+     7.758,
+     "talk"
+    ],
+    [
+     7.774,
+     7.956,
+     "to"
+    ],
+    [
+     7.968,
+     8.219,
+     "your"
+    ],
+    [
+     8.235,
+     8.626,
+     "brother."
+    ],
+    [
+     9.651,
+     10.089,
+     "Jesus"
+    ],
+    [
+     10.117,
+     10.489,
+     "wants"
+    ],
+    [
+     10.513,
+     10.685,
+     "us"
+    ],
+    [
+     10.697,
+     10.869,
+     "to"
+    ],
+    [
+     10.88,
+     11.053,
+     "be"
+    ],
+    [
+     11.064,
+     11.303,
+     "one."
+    ],
+    [
+     12.045,
+     12.443,
+     "Or,"
+    ],
+    [
+     12.731,
+     12.921,
+     "we"
+    ],
+    [
+     12.933,
+     13.196,
+     "need"
+    ],
+    [
+     13.212,
+     13.621,
+     "just"
+    ],
+    [
+     13.647,
+     13.909,
+     "one"
+    ],
+    [
+     13.926,
+     14.188,
+     "lung?"
+    ]
+   ],
+   "dur": 14.466
+  },
   "taught": {
    "text": "Your class learned it! You're a wonderful teacher.",
    "key": "qwen:history|0.9|Your class learned it! You're a wonderful teacher.",
@@ -2915,187 +2970,247 @@
    ],
    "dur": 12.574
   },
-  "teach": {
-   "text": "Now you're the teacher. What did we learn about East and West? Which sentence goes on the board? Never talk to your brother. Jesus wants us to be one. Or, we need just one lung?",
-   "key": "qwen:history|0.9|Now you're the teacher. What did we learn about East and West? Which sentence goes on the board? Never talk to your brother. Jesus wants us to be one. Or, we need just one lung?",
+  "explain-2": {
+   "text": "Both sides! After that, they drifted farther and farther apart. It was like a big family that stops talking. Then, in the year 1204, an army of crusaders from the West attacked Constantinople! That was very wrong, and it hurt the East for a long, long time.",
+   "key": "qwen:history|0.9|Both sides! After that, they drifted farther and farther apart. It was like a big family that stops talking. Then, in the year 1204, an army of crusaders from the West attacked Constantinople! That was very wrong, and it hurt the East for a long, long time.|{\"1204\": \"twelve oh four\"}",
    "words": [
     [
-     0.168,
-     0.437,
-     "Now"
+     0.361,
+     0.703,
+     "Both"
     ],
     [
-     0.454,
-     0.723,
-     "you're"
+     0.725,
+     1.141,
+     "sides!"
     ],
     [
-     0.74,
-     0.934,
-     "the"
+     1.663,
+     1.998,
+     "After"
     ],
     [
-     0.947,
-     1.365,
-     "teacher."
+     2.02,
+     2.283,
+     "that,"
     ],
     [
-     2.061,
-     2.256,
-     "What"
+     2.421,
+     2.644,
+     "they"
     ],
     [
-     2.268,
-     2.462,
-     "did"
+     2.658,
+     3.128,
+     "drifted"
     ],
     [
-     2.475,
-     2.615,
-     "we"
+     3.159,
+     3.505,
+     "farther"
     ],
     [
-     2.624,
-     2.819,
-     "learn"
-    ],
-    [
-     2.831,
-     3.133,
-     "about"
-    ],
-    [
-     3.153,
-     3.347,
-     "East"
-    ],
-    [
-     3.359,
-     3.554,
+     3.527,
+     3.75,
      "and"
     ],
     [
-     3.566,
-     3.815,
-     "West?"
+     3.765,
+     4.111,
+     "farther"
     ],
     [
-     4.589,
-     4.881,
-     "Which"
+     4.134,
+     4.48,
+     "apart."
     ],
     [
-     4.9,
-     5.383,
-     "sentence"
+     5.343,
+     5.494,
+     "It"
     ],
     [
-     5.413,
-     5.706,
-     "goes"
+     5.504,
+     5.714,
+     "was"
     ],
     [
-     5.724,
-     5.889,
-     "on"
+     5.727,
+     5.995,
+     "like"
     ],
     [
-     5.9,
-     6.065,
+     6.012,
+     6.164,
+     "a"
+    ],
+    [
+     6.173,
+     6.383,
+     "big"
+    ],
+    [
+     6.397,
+     6.781,
+     "family"
+    ],
+    [
+     6.806,
+     7.016,
+     "that"
+    ],
+    [
+     7.029,
+     7.355,
+     "stops"
+    ],
+    [
+     7.376,
+     7.702,
+     "talking."
+    ],
+    [
+     8.431,
+     10.327,
+     "Then,"
+    ],
+    [
+     10.824,
+     11.042,
+     "in"
+    ],
+    [
+     11.056,
+     11.273,
      "the"
     ],
     [
-     6.076,
-     6.368,
-     "board?"
+     11.287,
+     11.588,
+     "year"
     ],
     [
-     7.165,
-     7.486,
-     "Never"
+     11.608,
+     13.499,
+     "1204,"
     ],
     [
-     7.507,
-     7.758,
-     "talk"
+     13.72,
+     13.77,
+     "an"
     ],
     [
-     7.774,
-     7.956,
-     "to"
+     13.773,
+     13.86,
+     "army"
     ],
     [
-     7.968,
-     8.219,
-     "your"
+     13.866,
+     13.916,
+     "of"
     ],
     [
-     8.235,
-     8.626,
-     "brother."
+     13.919,
+     14.101,
+     "crusaders"
     ],
     [
-     9.651,
-     10.089,
-     "Jesus"
+     14.113,
+     14.201,
+     "from"
     ],
     [
-     10.117,
-     10.489,
-     "wants"
+     14.206,
+     14.256,
+     "the"
     ],
     [
-     10.513,
-     10.685,
-     "us"
+     14.259,
+     14.347,
+     "West"
     ],
     [
-     10.697,
-     10.869,
-     "to"
+     14.352,
+     14.459,
+     "attacked"
     ],
     [
-     10.88,
-     11.053,
-     "be"
+     14.466,
+     14.763,
+     "Constantinople!"
     ],
     [
-     11.064,
-     11.303,
-     "one."
+     15.477,
+     15.766,
+     "That"
     ],
     [
-     12.045,
-     12.443,
-     "Or,"
+     15.784,
+     16.073,
+     "was"
     ],
     [
-     12.731,
-     12.921,
-     "we"
+     16.091,
+     16.46,
+     "very"
     ],
     [
-     12.933,
-     13.196,
-     "need"
+     16.483,
+     16.772,
+     "wrong,"
     ],
     [
-     13.212,
-     13.621,
-     "just"
+     16.791,
+     17.079,
+     "and"
     ],
     [
-     13.647,
-     13.909,
-     "one"
+     17.098,
+     17.306,
+     "it"
     ],
     [
-     13.926,
-     14.188,
-     "lung?"
+     17.319,
+     17.608,
+     "hurt"
+    ],
+    [
+     17.626,
+     17.835,
+     "the"
+    ],
+    [
+     17.848,
+     18.137,
+     "East"
+    ],
+    [
+     18.155,
+     18.444,
+     "for"
+    ],
+    [
+     18.462,
+     18.671,
+     "a"
+    ],
+    [
+     18.684,
+     18.973,
+     "long,"
+    ],
+    [
+     18.991,
+     19.28,
+     "long"
+    ],
+    [
+     19.298,
+     19.667,
+     "time."
     ]
    ],
-   "dur": 14.466
+   "dur": 19.952
   }
  }
 }

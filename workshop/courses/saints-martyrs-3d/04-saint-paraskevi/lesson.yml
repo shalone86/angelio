@@ -14,7 +14,7 @@ kicker: Brave Martyrs · Saint 4
 voice:
   speaker: "qwen:women-saints"
   speed: 0.95
-  respell: { Paraskevi: Parra-skeh-vee, "Paraskevi's": Parra-skeh-vees }
+  respell: { Paraskevi: Parra-skeh-vee, "Paraskevi's": Parra-skeh-vees, "140": one forty }
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
     paraskevi: { speaker: "qwen:saint-martha", speed: 0.95 }
     emperor: { speaker: "qwen:roman-ruler", speed: 1.0 }
@@ -34,6 +34,7 @@ thumb:
     - { figure: child-girl-idle, size: 1.25, pos: [1.2, 0, 0.1], face: -0.35, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", dress: "#d8a03a", shoes: "#5a3b26" } }
 stage:
   set: paraskevi-home
+  mouths: true               # small block mouths (his yes, Dec 28)
   cast:
     father: { body: man-beard, figure: joseph-idle, mark: father, recolor: { "#b8863b": "#d8c8a0", "#3f6b4a": "#8a2f3a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b98050" } }
     mother: { body: woman, figure: woman-veil-idle, mark: mother, recolor: { "#f4efe6": "#c8a24a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#2f6a78", belt: "#3a2a20", shoes: "#3a2a20" } }
@@ -87,7 +88,7 @@ sections:
   # 1. A girl named Friday
   - id: lead-1
     say: >-
-      Long ago, near Rome, there lived a mother and father who loved Jesus. An old story says that they prayed for a child for many years. And at last, God gave them a baby girl! She was born on a Friday. So they named her Paraskevi. That is the Greek word for Friday!
+      Long ago, around the year 140, near Rome, there lived a mother and father who loved Jesus. An old story says that they prayed for a child for many years. And at last, God gave them a baby girl! She was born on a Friday. So they named her Paraskevi. That is the Greek word for Friday!
     cues:
       - { at: 0, camera: wide, card: none, father: hands-back }
       - { at: they prayed for, father: pray-standing, mother: pray-standing }

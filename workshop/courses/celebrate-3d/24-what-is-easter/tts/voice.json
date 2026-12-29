@@ -175,75 +175,75 @@
   },
   "quote-1": {
    "text": "He is not here, for he has been raised just as he said.",
-   "key": "qwen:presenter-woman|0.9|He is not here, for he has been raised just as he said.",
+   "key": "qwen:presenter-woman|0.9|He is not here, for he has been raised just as he said.|[[\"He is not here, for he has been raised just as he said.\", \"qwen:saint-lawrence\", 0.95, \"soft\"]]",
    "words": [
     [
-     0.462,
-     0.63,
+     0.512,
+     0.72,
      "He"
     ],
     [
-     0.641,
-     0.809,
+     0.733,
+     0.941,
      "is"
     ],
     [
-     0.82,
-     1.054,
+     0.954,
+     1.242,
      "not"
     ],
     [
-     1.068,
-     1.302,
+     1.261,
+     1.549,
      "here,"
     ],
     [
-     1.955,
-     2.161,
+     2.112,
+     2.363,
      "for"
     ],
     [
-     2.175,
-     2.324,
+     2.379,
+     2.56,
      "he"
     ],
     [
-     2.334,
-     2.54,
+     2.572,
+     2.823,
      "has"
     ],
     [
-     2.554,
-     2.76,
+     2.839,
+     3.09,
      "been"
     ],
     [
-     2.774,
-     3.095,
+     3.106,
+     3.497,
      "raised"
     ],
     [
-     3.116,
-     3.437,
+     3.522,
+     3.912,
      "just"
     ],
     [
-     3.458,
-     3.607,
+     3.937,
+     4.119,
      "as"
     ],
     [
-     3.617,
-     3.766,
+     4.13,
+     4.311,
      "he"
     ],
     [
-     3.776,
-     3.983,
+     4.323,
+     4.574,
      "said."
     ]
    ],
-   "dur": 4.299
+   "dur": 5.588
   },
   "explain-1": {
    "text": "Jesus is alive! He was dead, and he rose again, just like he promised. Death could not hold him! That is why the Catechism calls Easter the Feast of feasts. It is even bigger than Christmas!",
@@ -2010,258 +2010,6 @@
    ],
    "dur": 3.321
   },
-  "explain-4": {
-   "text": "Look at all the baskets! Many families bring their Easter food to church, and the priest blesses it. There is sweet bread, and butter, and bright red eggs. An egg looks quiet, like a tomb. But then, crack! Out comes new life! It reminds us that Jesus is alive.",
-   "key": "qwen:presenter-woman|1.0|Look at all the baskets! Many families bring their Easter food to church, and the priest blesses it. There is sweet bread, and butter, and bright red eggs. An egg looks quiet, like a tomb. But then, crack! Out comes new life! It reminds us that Jesus is alive.",
-   "words": [
-    [
-     0.344,
-     0.575,
-     "Look"
-    ],
-    [
-     0.59,
-     0.756,
-     "at"
-    ],
-    [
-     0.767,
-     0.934,
-     "all"
-    ],
-    [
-     0.944,
-     1.111,
-     "the"
-    ],
-    [
-     1.122,
-     1.609,
-     "baskets!"
-    ],
-    [
-     2.312,
-     2.581,
-     "Many"
-    ],
-    [
-     2.598,
-     3.041,
-     "families"
-    ],
-    [
-     3.07,
-     3.338,
-     "bring"
-    ],
-    [
-     3.355,
-     3.566,
-     "their"
-    ],
-    [
-     3.579,
-     3.847,
-     "Easter"
-    ],
-    [
-     3.865,
-     4.075,
-     "food"
-    ],
-    [
-     4.088,
-     4.24,
-     "to"
-    ],
-    [
-     4.25,
-     4.577,
-     "church,"
-    ],
-    [
-     4.757,
-     4.945,
-     "and"
-    ],
-    [
-     4.957,
-     5.093,
-     "the"
-    ],
-    [
-     5.101,
-     5.394,
-     "priest"
-    ],
-    [
-     5.412,
-     5.757,
-     "blesses"
-    ],
-    [
-     5.778,
-     5.914,
-     "it."
-    ],
-    [
-     6.79,
-     7.011,
-     "There"
-    ],
-    [
-     7.026,
-     7.185,
-     "is"
-    ],
-    [
-     7.196,
-     7.478,
-     "sweet"
-    ],
-    [
-     7.497,
-     7.779,
-     "bread,"
-    ],
-    [
-     8.073,
-     8.301,
-     "and"
-    ],
-    [
-     8.315,
-     8.605,
-     "butter,"
-    ],
-    [
-     9.077,
-     9.331,
-     "and"
-    ],
-    [
-     9.347,
-     9.743,
-     "bright"
-    ],
-    [
-     9.768,
-     10.023,
-     "red"
-    ],
-    [
-     10.039,
-     10.293,
-     "eggs."
-    ],
-    [
-     10.852,
-     10.998,
-     "An"
-    ],
-    [
-     11.007,
-     11.153,
-     "egg"
-    ],
-    [
-     11.162,
-     11.42,
-     "looks"
-    ],
-    [
-     11.437,
-     11.807,
-     "quiet,"
-    ],
-    [
-     11.831,
-     12.089,
-     "like"
-    ],
-    [
-     12.105,
-     12.251,
-     "a"
-    ],
-    [
-     12.26,
-     12.462,
-     "tomb."
-    ],
-    [
-     13.69,
-     13.859,
-     "But"
-    ],
-    [
-     13.87,
-     14.04,
-     "then,"
-    ],
-    [
-     14.471,
-     14.725,
-     "crack!"
-    ],
-    [
-     15.318,
-     15.538,
-     "Out"
-    ],
-    [
-     15.552,
-     15.833,
-     "comes"
-    ],
-    [
-     15.851,
-     16.01,
-     "new"
-    ],
-    [
-     16.02,
-     16.301,
-     "life!"
-    ],
-    [
-     17.427,
-     17.568,
-     "It"
-    ],
-    [
-     17.577,
-     18.045,
-     "reminds"
-    ],
-    [
-     18.075,
-     18.217,
-     "us"
-    ],
-    [
-     18.226,
-     18.421,
-     "that"
-    ],
-    [
-     18.434,
-     18.793,
-     "Jesus"
-    ],
-    [
-     18.816,
-     18.958,
-     "is"
-    ],
-    [
-     18.967,
-     19.271,
-     "alive."
-    ]
-   ],
-   "dur": 19.51
-  },
   "egg": {
    "text": "What does an Easter egg remind us of? A cold winter, a round ball, or new life in Jesus?",
    "key": "qwen:presenter-woman|1.0|What does an Easter egg remind us of? A cold winter, a round ball, or new life in Jesus?",
@@ -2895,6 +2643,273 @@
     ]
    ],
    "dur": 7.99
+  },
+  "explain-4": {
+   "text": "Look at all the baskets! Many families bring their Easter food to church, and the priest blesses it. There is sweet bread, and butter, and bright red eggs. An egg looks quiet, like a tomb. But then it cracks open, and out comes new life! It reminds us that Jesus is alive.",
+   "key": "qwen:presenter-woman|1.0|Look at all the baskets! Many families bring their Easter food to church, and the priest blesses it. There is sweet bread, and butter, and bright red eggs. An egg looks quiet, like a tomb. But then it cracks open, and out comes new life! It reminds us that Jesus is alive.",
+   "words": [
+    [
+     0.344,
+     0.575,
+     "Look"
+    ],
+    [
+     0.59,
+     0.756,
+     "at"
+    ],
+    [
+     0.767,
+     0.934,
+     "all"
+    ],
+    [
+     0.944,
+     1.111,
+     "the"
+    ],
+    [
+     1.122,
+     1.609,
+     "baskets!"
+    ],
+    [
+     2.312,
+     2.581,
+     "Many"
+    ],
+    [
+     2.598,
+     3.041,
+     "families"
+    ],
+    [
+     3.07,
+     3.338,
+     "bring"
+    ],
+    [
+     3.355,
+     3.566,
+     "their"
+    ],
+    [
+     3.579,
+     3.847,
+     "Easter"
+    ],
+    [
+     3.865,
+     4.075,
+     "food"
+    ],
+    [
+     4.088,
+     4.24,
+     "to"
+    ],
+    [
+     4.25,
+     4.577,
+     "church,"
+    ],
+    [
+     4.757,
+     4.945,
+     "and"
+    ],
+    [
+     4.957,
+     5.093,
+     "the"
+    ],
+    [
+     5.101,
+     5.394,
+     "priest"
+    ],
+    [
+     5.412,
+     5.757,
+     "blesses"
+    ],
+    [
+     5.778,
+     5.914,
+     "it."
+    ],
+    [
+     6.79,
+     7.011,
+     "There"
+    ],
+    [
+     7.026,
+     7.185,
+     "is"
+    ],
+    [
+     7.196,
+     7.478,
+     "sweet"
+    ],
+    [
+     7.497,
+     7.779,
+     "bread,"
+    ],
+    [
+     8.073,
+     8.301,
+     "and"
+    ],
+    [
+     8.315,
+     8.605,
+     "butter,"
+    ],
+    [
+     9.077,
+     9.331,
+     "and"
+    ],
+    [
+     9.347,
+     9.743,
+     "bright"
+    ],
+    [
+     9.768,
+     10.023,
+     "red"
+    ],
+    [
+     10.039,
+     10.293,
+     "eggs."
+    ],
+    [
+     10.852,
+     10.998,
+     "An"
+    ],
+    [
+     11.007,
+     11.153,
+     "egg"
+    ],
+    [
+     11.162,
+     11.42,
+     "looks"
+    ],
+    [
+     11.437,
+     11.807,
+     "quiet,"
+    ],
+    [
+     11.831,
+     12.089,
+     "like"
+    ],
+    [
+     12.105,
+     12.251,
+     "a"
+    ],
+    [
+     12.26,
+     12.462,
+     "tomb."
+    ],
+    [
+     13.909,
+     14.09,
+     "But"
+    ],
+    [
+     14.102,
+     14.283,
+     "then"
+    ],
+    [
+     14.295,
+     14.426,
+     "it"
+    ],
+    [
+     14.434,
+     14.716,
+     "cracks"
+    ],
+    [
+     14.734,
+     15.016,
+     "open,"
+    ],
+    [
+     15.575,
+     15.805,
+     "and"
+    ],
+    [
+     15.82,
+     16.05,
+     "out"
+    ],
+    [
+     16.065,
+     16.359,
+     "comes"
+    ],
+    [
+     16.378,
+     16.544,
+     "new"
+    ],
+    [
+     16.555,
+     16.849,
+     "life!"
+    ],
+    [
+     17.827,
+     17.968,
+     "It"
+    ],
+    [
+     17.977,
+     18.445,
+     "reminds"
+    ],
+    [
+     18.475,
+     18.617,
+     "us"
+    ],
+    [
+     18.626,
+     18.821,
+     "that"
+    ],
+    [
+     18.834,
+     19.193,
+     "Jesus"
+    ],
+    [
+     19.216,
+     19.358,
+     "is"
+    ],
+    [
+     19.367,
+     19.671,
+     "alive."
+    ]
+   ],
+   "dur": 19.91
   }
  }
 }

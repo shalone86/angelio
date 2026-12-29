@@ -250,6 +250,38 @@
     return v;
   };
 
+  // ───────── the inside of the walls in small blocks: oak panels, cut stone pillars, a cornice, a painted wall behind the altar and the
+  // stone arch before it (his wish, Dec 27: no bare walls) ─────────
+  const dressWalls = (THREE, scene, { H, wx, ww, bs, bh, sz, sw, ss, wh, front }) => {
+    const { fineLayer, pick, aside } = root.LessonCore.voxels, D = 0.05, L = fineLayer(D), r = L.r, OAK = ["#7e5230", "#754b2b", "#865a36"], TRIM = "#5e3a1e";
+    const STONE = ["#e2d8c4", "#dad0ba", "#e8dfcd", "#d2c7b0"], PLASTER = ["#ece3d1", "#e8decb", "#efe7d7"], PAINT = ["#dcc598", "#d8c092", "#dfca9f"], top = r(H - 0.2);
+    // one wall: `put(u, y, d, color)`, u along it, d out into the room; `holes` are its windows
+    const face = (u0, u1, put, holes, posts, behind) => {
+      const inside = (u, y, m = 0) => holes.some((o) => u >= r(o.c - o.w / 2) - m && u < r(o.c + o.w / 2) + m && y >= r(o.y) - m && y < r(o.y + o.h) + m);
+      for (let u = u0; u < u1; u++) for (let y = 0; y < top; y++) {
+        if (inside(u, y)) continue;
+        if (inside(u, y, 2)) { put(u, y, 0, pick(STONE, u >> 2, y >> 3)); put(u, y, 1, pick(STONE, u >> 2, y >> 3)); continue; }      // cut stone round each window
+        const post = posts.some((c) => Math.abs(u + 0.5 - r(c)) < 4.6), cap = posts.some((c) => Math.abs(u + 0.5 - r(c)) < 5.6) && (y < 7 || (y > r(4.1) && y < r(4.35)));
+        if (y >= r(4.35)) { const k = y - r(4.35), out = k < 2 ? 2 : k < 3 ? 3 : k < 7 ? 1 : 3; for (let d = 0; d < out; d++) put(u, y, d, k === 2 ? GOLD2 : k > 2 && k < 7 ? ((u + 400) % 8 < 2 ? "#b8892a" : "#8a3a34") : pick(STONE, u >> 4, y)); continue; }
+        if (post || cap) { for (let d = 0; d < (cap ? 4 : 3); d++) put(u, y, d, y % 9 === 0 && !cap ? "#cabfa8" : pick(STONE, Math.floor(y / 9), posts.length, 2)); continue; }
+        if (behind) {                                                                                                      // behind the altar: a painted field with small gold crosses
+          const a = ((u + 400) % 12) - 6, b = (y % 14) - 7; put(u, y, 0, y < 8 ? pick(STONE, u >> 3, y >> 2) : y < 10 ? "#8a3a34" : (a === 0 && Math.abs(b) < 3) || (b === 1 && Math.abs(a) < 2) ? "#c0913a" : pick(PAINT, u >> 4, y >> 3)); continue;
+        }
+        if (y < 22) { const rail = y > 19 || y < 3, st = (u + 400) % 13; put(u, y, 0, rail || st < 2 ? pick(["#6a4226", "#63401f"], u >> 3, y) : st === 2 || y === 3 || y === 19 ? TRIM : pick(OAK, Math.floor((u + 400) / 13), 1)); if (rail || st < 2) put(u, y, 1, y > 19 ? "#8a5c38" : pick(["#744a2a", "#6e4526"], u >> 3, y)); continue; }
+        put(u, y, 0, pick(PLASTER, Math.floor((u + (Math.floor(y / 10) % 2) * 9) / 18), Math.floor(y / 10)));
+      }
+    };
+    const zb = r(front), side = r(3.9), z1 = r(4.95), holesOf = sz.map((z) => ({ c: z, w: sw, y: ss, h: wh }));
+    face(-side, side, (u, y, d, c) => L.set(u, y, zb + d, c), wx.map((x) => ({ c: x, w: ww, y: bs, h: bh })), [], true);
+    for (const s of [-1, 1]) face(zb + 1, z1, (u, y, d, c) => L.set(s < 0 ? -side + d : side - 1 - d, y, u, c), holesOf, [-1.85, 1.5, 3.95], false);
+    // the arch between the people and the sanctuary
+    const R = 3.25, cy = 1.55, za = r(-1.95); for (let u = -side + 3; u < side - 3; u++) for (let y = 0; y < top; y++) {
+      const x = (u + 0.5) * D, Y = (y + 0.5) * D, q = Y > cy ? Math.hypot(x, Y - cy) : Math.abs(x); if (q < R) continue; const rim = q < R + 0.3, n = Y > cy ? Math.floor(Math.atan2(Y - cy, Math.abs(x)) * 9) : Math.floor(y / 8);
+      for (let d = 0; d < (rim ? 6 : 4); d++) L.set(u, y, za - 2 + d, rim ? (Y > cy ? pick(STONE, n, x < 0 ? 1 : 2, 7) : pick(STONE, n, 3, 7)) : q < R + 0.36 ? "#b8892a" : pick(PLASTER, u >> 4, y >> 3));
+    }
+    scene.add(aside(L.mesh(THREE, { cast: false })));
+  };
+
   SETS["latin-church"] = function (THREE, scene, opts = {}) {
     scene.background = new THREE.Color("#1e1828");
     const box = boxer(THREE, scene), season = SEASON[opts.season] ?? SEASON.white;
@@ -282,7 +314,7 @@
       const gz = -2 * GV;                                            // set one voxel into the wall
       const gm = g.mesh(THREE, GV, { shadow: false, material: glassMat }); gm.position.set(x, y, gz); wg.add(gm);
       const lm = l.mesh(THREE, GV, { shadow: false, mat: { color: "#ffffff" } }); lm.position.set(x, y, gz); wg.add(lm);
-      const fm = f.mesh(THREE, GV, { mat: { color: "#ffffff" } }); fm.position.set(x, y, -1.5 * GV); fm.receiveShadow = false; wg.add(fm);   // flush with the wall face
+      const fm = f.mesh(THREE, GV, { mat: { color: "#ffffff" } }); fm.position.set(x, y, -1.5 * GV); fm.receiveShadow = false; fm.castShadow = false; wg.add(fm);   // flush with the wall face
       wg.updateMatrixWorld(true);
       const at = new THREE.Vector3(x, y + gh * GV * 0.6, 0.05).applyMatrix4(wg.matrixWorld);
       const light = new THREE.SpotLight(tint, 1.1, 7, 0.55, 0.7, 1.2);
@@ -307,6 +339,7 @@
       glassIn(left, i ? "chalice" : "cross", -z + 0.5, ss, 12, GH, i ? "#c8d8ff" : "#ffd2d8", [-1.6, 0, z], false);
       glassIn(right, i ? "cross" : "dove", z - 0.5, ss, 12, GH, i ? "#ffd2d8" : "#ffe2b8", [1.6, 0, z], false);
     });
+    dressWalls(THREE, scene, { H, wx, ww, bs, bh, sz, sw, ss, wh, front });
     // the front wall: the doors, a round-topped window above them
     const DW = 2.3, DH = 2.8, fwh = 22 * GV, fs = 3.15;   // wide enough for his characters (about 1 m) to walk through
     const fw = wall(8, [{ x: 0, w: DW, y: 0, h: DH }, { x: 0, w: sw, y: fs, h: fwh }], 0, dz - 0.1, Math.PI, false);
@@ -353,6 +386,7 @@
     const lz = front + 0.2; add(lampVox(), 0.42, P, lz);
     const lampGlass = new THREE.Mesh(new THREE.CylinderGeometry(1.9 * V, 1.5 * V, 5.4 * V, 12), new THREE.MeshLambertMaterial({ color: "#d01828", emissive: "#a0101c", transparent: true, opacity: 0.92 }));
     lampGlass.position.set(0.42 + 5.5 * V, P + 19.5 * V, lz + 0.5 * V); scene.add(lampGlass);
+    const wick = box(0.05, 0.1, 0.05, "#ffb347", lampGlass.position.x, lampGlass.position.y + 0.02, lampGlass.position.z + 0.06, { cast: false, emissive: new THREE.Color("#ff9a2a") }); flames.push(wick);   // the small flame that never goes out
     const lampLight = new THREE.PointLight("#ff3040", 0.5, 1.6); lampLight.position.copy(lampGlass.position); scene.add(lampLight);
     // the chairs, to the left of the altar, turned a little toward it
     add(chairVox(true), -2.35, P, -3.35, 0.35);

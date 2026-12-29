@@ -36,7 +36,9 @@ import { normalizeCode, newCode, codeStatus, day, month } from "./codes.js";
 import { stripeApi } from "./stripe.js";
 import { moveApi } from "./move.js";
 import { syncApi, cleanupSync } from "./sync.js";
-import { studioApi, backupToGitHub, READING_LIVE, FLUENCY_LIVE, ART_LIVE, CANDLES_LAYOUT, DIORAMA_SCENES, voxKey, HYMNS_SUNG, hymnAudioKey, hymnId, hymnLang } from "./studio.js";
+import { studioApi, backupToGitHub, READING_LIVE, FLUENCY_LIVE, ART_LIVE, CANDLES_LAYOUT, DIORAMA_SCENES, voxKey, HYMNS_SUNG, SONGS_LIVE, hymnAudioKey, hymnId, hymnLang } from "./studio.js";
+import { liveHymns, liveSheet } from "../public/js/song-maker.js";
+import { cardOf } from "../../apps/belltower/public/js/song-card.js";
 import { artSlug } from "../public/js/art-content.js";
 import { PUBLISHED_VARIATIONS, PUBLISHED_VERSION } from "../public/js/published-variations.js";
 import { voiceSet, publicClips, isPrivate, putClip, deleteClip, voiceLinkApi, voicesAdminApi } from "./voices.js";
@@ -73,6 +75,9 @@ export default {
       }
       return res;
     }
+
+    // An address he can remember: angelio.org/songs opens the Song Maker (it asks for the Studio key before it saves).
+    if (/^\/songs?\/?$/i.test(url.pathname)) return Response.redirect(`${url.origin}/studio/songs/`, 302);
 
     // Speech-check files too big for the site's own files (over 25 MB): the Whisper models and the speech engine
     // (ONNX Runtime), kept in R2 under models/ and downloaded once by each device. Their paths carry their version,
@@ -205,6 +210,14 @@ async function api(request, url, env) {
     const obj = env.WATCH_MEDIA ? await env.WATCH_MEDIA.get(HYMNS_SUNG) : null;
     return new Response(obj ? obj.body : "{}", { headers: { "content-type": "application/json", "cache-control": "public, max-age=20", "access-control-allow-origin": "*" } });
   }
+  // The songs he has put on the site from the Song Maker (/studio/songs/): ready for Bell Tower's Songbook, with their
+  // cards for Watch & Sing. Drafts never leave the Studio.
+  if (route === "GET /api/songs") {
+    const obj = env.WATCH_MEDIA ? await env.WATCH_MEDIA.get(SONGS_LIVE) : null;
+    let songs = [];
+    if (obj) { try { songs = liveHymns(await obj.json()); } catch { /* an unreadable list reads as empty */ } }
+    return new Response(JSON.stringify({ songs, cards: songs.map((h) => cardOf(h, h.shelf)) }), { headers: { "content-type": "application/json", "cache-control": "public, max-age=20", "access-control-allow-origin": "*" } });
+  }
   if (route === "GET /api/hymns/audio") {
     const id = hymnId(url.searchParams.get("id")), lang = hymnLang(url.searchParams.get("lang"));
     const range = request.headers.get("range");
@@ -248,7 +261,11 @@ async function api(request, url, env) {
   if (route === "GET /api/leadsheet") {
     const id = sheetId(url.searchParams.get("id"));
     const sheet = id && (await env.CODES.get(`leadsheet:${id}`));
-    if (!sheet) return json({ error: "no lead sheet" }, 404);
+    if (!sheet) { // a song he wrote in the Song Maker makes its own
+      let own = null;
+      try { const obj = id && env.WATCH_MEDIA ? await env.WATCH_MEDIA.get(SONGS_LIVE) : null; own = obj && liveSheet(await obj.json(), id); } catch { /* an unreadable list reads as none */ }
+      return own ? new Response(JSON.stringify(own), { headers: { "content-type": "application/json", "cache-control": "public, max-age=20" } }) : json({ error: "no lead sheet" }, 404);
+    }
     return new Response(sheet, { headers: { "content-type": "application/json", "cache-control": "public, max-age=60" } });
   }
   if (!url.pathname.startsWith("/api/admin/")) return json({ error: "not found" }, 404);

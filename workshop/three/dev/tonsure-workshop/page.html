@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Tonsure workshop</title>
+<meta name="claude:search" content="A workshop for comparing eight tonsures (the shaved crown of medieval monks) on 3D voxel monks and friars, side by side. Tap one to see it large, turn the head, look from above, change the monk, then save a pick or a note.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+/*CSS*/
+</head><body><main>
+<h1>Tonsure workshop</h1><p>Tap a tonsure below to see it large. Drag the picture to turn the head or look at it from above.</p>
+<div class="top"><canvas id="big" aria-label="The chosen tonsure, large" style="touch-action:none"></canvas>
+<div><p id="name"></p><p id="about"></p>
+<div class="row" id="who"></div><div class="row" id="view"></div>
+<textarea id="note" aria-label="A note" placeholder="A note, if you like"></textarea>
+<div class="row"><button class="go" id="pick">Pick this tonsure</button><button id="save">Save note only</button></div><p id="msg" role="status"></p></div></div>
+<h2>All of them, side by side</h2><div class="grid" id="grid"></div>
+<h2>Your picks and notes</h2><ul id="saved"><li>Nothing saved yet.</li></ul>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>/*CORE*/</script>
+<script>{
+const FIG=/*CELLS*/;
+const STYLES=[["today", "Today", "The hair the monks have now."], ["band", "Band and dome", "A forehead, a ring of hair, and a bald dome on top. One block taller than today."], ["bandlow", "Band and low dome", "A forehead, a ring of hair, and a gentle bald top only half a block high."], ["fringe", "Fringe and dome", "The ring sits low, like a fringe over the eyes, with the bald dome above it."], ["low", "Fringe and low dome", "A low ring over the eyes, and a gentle bald top only half a block high."], ["wide", "Fringe and big dome", "The same low ring, with a rounder, wider bald head."], ["flat", "Fringe, flat top", "A low ring and no dome, so the head is one block shorter."], ["crown", "Shaved crown", "From the front it looks like normal hair. The bald spot shows from above."], ["irish", "Irish tonsure", "The old Irish way: the front is shaved from ear to ear, and the back stays long. Used until about the 700s."]];
+const WHO=[["thomas","Thomas"],["francis","Francis"],["benedict","Benedict"],["monk","A Benedictine monk"]],VIEW=[["lesson","As in a lesson",.32,.13],["above","From above",.45,.75],["side","From the side",1.35,.15],["back","From behind",2.7,.3]];
+const $=(i)=>document.getElementById(i),still=matchMedia("(prefers-reduced-motion: reduce)").matches,{voxFigure}=LessonCore;
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,30),turn=new THREE.Group();scene.background=new THREE.Color("#a9d8ee");scene.add(turn,new THREE.HemisphereLight("#fff4e0","#8a7a70",.78));
+const sun=new THREE.DirectionalLight("#fff0d4",.58);sun.position.set(-2.2,5,4.5);scene.add(sun);
+const ground=new THREE.Mesh(new THREE.CircleGeometry(1.1,40),new THREE.MeshLambertMaterial({color:"#8cc46c"}));ground.rotation.x=-Math.PI/2;ground.position.y=-.005;turn.add(ground);
+const glow=(c,s)=>new THREE.Mesh(new THREE.PlaneGeometry(s,s),new THREE.MeshBasicMaterial({transparent:true,opacity:0}));
+const figs={};const get=(w,s)=>{const k=w+s;if(!figs[k]){const L=FIG[w].look,f=voxFigure(THREE,FIG[w].styles[s],k,1,false,{},{glow,eyes:L.eyes,hair:L.hair});f.group.position.x=.5*(f.V||.15);turn.add(f.group);figs[k]=f}return figs[k]};
+const st={style:STYLES.findIndex((x)=>x[0]==="low"),who:"thomas",view:"lesson",yaw:.32,pitch:.13,t:0};
+const gl=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}),dpr=Math.min(2,devicePixelRatio||1);gl.setPixelRatio(1);
+function draw(cv,i,big){const w=Math.round(cv.clientWidth*dpr),h=Math.round(cv.clientHeight*dpr);if(!w||!h)return;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+ const s=gl.getSize(new THREE.Vector2());if(s.x!==w||s.y!==h)gl.setSize(w,h,false);const F=get(st.who,STYLES[i][0]);for(const k in figs)figs[k].group.visible=figs[k]===F;try{F.pose("stand",1,null,st.t)}catch(e){}
+ turn.rotation.y=st.yaw+(still||down?0:Math.sin(st.t*.6)*.16);const d=big?3.0:3.3;cam.aspect=w/h;cam.position.set(0,.72+Math.sin(st.pitch)*d,Math.cos(st.pitch)*d);cam.lookAt(0,.72,0);cam.updateProjectionMatrix();gl.render(scene,cam);cv.getContext("2d").drawImage(gl.domElement,0,0,w,h)}
+let dirty=true,last=0,n=0,down=null,bigOn=true;
+const tiles=STYLES.map(([,name],i)=>{const b=document.createElement("button"),c=document.createElement("canvas"),s=document.createElement("span");b.className="tile";s.textContent=name;b.append(c,s);b.onclick=()=>{st.style=i;ui();if(innerWidth<840)$("big").scrollIntoView({behavior:still?"auto":"smooth",block:"center"})};$("grid").append(b);return{b,c,on:false}});
+const io=new IntersectionObserver((es)=>{for(const e of es){const x=tiles.find((q)=>q.c===e.target);if(x)x.on=e.isIntersecting;else bigOn=e.isIntersecting}});tiles.forEach((x)=>io.observe(x.c));io.observe($("big"));
+const row=(el,items,go)=>{for(const it of items){const b=document.createElement("button");b.textContent=it[1];b.dataset.k=it[0];b.onclick=()=>{go(it);ui()};$(el).append(b)}};
+row("who",WHO,(x)=>{st.who=x[0]});row("view",VIEW,(x)=>{[st.view,,st.yaw,st.pitch]=x});
+function ui(){$("name").textContent=STYLES[st.style][1];$("about").textContent=STYLES[st.style][2];$("pick").disabled=!st.style;$("pick").style.opacity=st.style?1:.5;tiles.forEach((x,i)=>x.b.setAttribute("aria-pressed",i===st.style));for(const k of["who","view"])for(const b of $(k).children)b.setAttribute("aria-pressed",b.dataset.k===st[k]);dirty=true}
+$("big").onpointerdown=(e)=>{down=[e.clientX,e.clientY,st.yaw,st.pitch];$("big").setPointerCapture(e.pointerId)};$("big").onpointermove=(e)=>{if(down){st.yaw=down[2]+(e.clientX-down[0])*.01;st.pitch=Math.max(-.1,Math.min(1.35,down[3]+(e.clientY-down[1])*.008));if(st.view){st.view="";ui()}dirty=true}};$("big").onpointerup=$("big").onpointercancel=()=>{down=null};
+addEventListener("resize",()=>{dirty=true});
+function frame(now){requestAnimationFrame(frame);if(now-last<33)return;st.t+=Math.min(.1,(now-last)/1000);last=now;n++;if(still&&!dirty)return;if(bigOn||dirty)draw($("big"),st.style,true);tiles.forEach((x,i)=>{if(dirty||(x.on&&(i+n)%4===0))draw(x.c,i,false)});dirty=false}
+ui();requestAnimationFrame(frame);window.ST=st;window.UI=ui;
+let db=null;const msg=$("msg");
+function put(kind){const v=$("note").value.trim();if(kind==="note"&&!v){msg.textContent="Type a note first.";return}if(!db){msg.textContent="This can't be saved in this view. Open the page signed in.";return}msg.textContent="Saving…";const s=STYLES[st.style];
+ db.doc("notes/n"+Date.now()).set({kind,style:s[0],name:s[1],text:v,who:st.who,at:Date.now()}).then(()=>{$("note").value="";msg.textContent=kind==="pick"?"Picked. Claude can read it now.":"Saved. Claude can read it now."},()=>{msg.textContent="Could not save. Try again."})}
+$("pick").onclick=()=>put("pick");$("save").onclick=()=>put("note");
+if(window.claude&&claude.use)claude.use("db").then((d)=>{db=d;if(!d)return;d.collection("notes").onSnapshot((s)=>{const ul=$("saved");ul.textContent="";const rows=s.docs.map((x)=>({id:x.id,d:x.data()||{}})).sort((a,b)=>(b.d.at||0)-(a.d.at||0));if(!rows.length){const li=document.createElement("li");li.textContent="Nothing saved yet.";ul.append(li)}
+ for(const r of rows){const li=document.createElement("li"),a=document.createElement("span"),b=document.createElement("button");a.textContent=(r.d.kind==="pick"?"Picked: ":"Note on ")+(r.d.name||"")+(r.d.text?". "+r.d.text:"");b.textContent="Delete";b.onclick=()=>db.doc("notes/"+r.id).delete().catch(()=>{msg.textContent="Could not delete."});li.append(a,b);ul.append(li)}},()=>{})}).catch(()=>{});
+}</script></body></html>

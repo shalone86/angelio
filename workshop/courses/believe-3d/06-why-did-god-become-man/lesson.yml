@@ -10,11 +10,10 @@ number: 6
 excerpt: >-
   The Son of God became a real man, Jesus. Why? To save us, to show us God's love, to show us how to live, and to make us God's children. For kids.
 watch_id: why-did-god-become-man
-kits: [believe, christmas, east, places-bible, places-world]
+kits: [believe, christmas, places-bible, places-world, latin, the-cross, east, town, places, risen, life-of-jesus, how-we-live, fine-places]
 kicker: What We Believe · Lesson 6
 voice:
-  speaker: "qwen:storyteller"
-  speed: 0.9
+  speaker: "qwen:own-f"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
 music:
   song: veni-emmanuel
   volume: 0.08
@@ -30,9 +29,10 @@ thumb:
     - { figure: child-girl-idle, size: 0.95, pos: [1.08, 0, 0.35], face: -0.55, look: { hair: "#141014", eyes: "#2a1a10", skin: "#b08a5a", dress: "#f0b632", shoes: "#3a2a20" } }
 
 stage:
+  mouths: true                # small block mouths
   set: classroom
   cast:
-    dad: { body: man-beard, figure: man-beard-idle, mark: host, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
+    dad: { body: man-beard, figure: host-dad-idle, mark: host, look: { hair: "#0e0c0d", eyes: "#120d0b", skin: "#94694e" } }
     # the class is a mix of children (his note, Dec 21)
     kid: { body: child, figure: child-idle, mark: kid, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#c0448a", shoes: "#3a2a20" } }
     s1:  { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#f0b632", shoes: "#3a2a20" } }
@@ -49,17 +49,17 @@ stage:
         baby:   { body: child, figure: baby-lying-idle, mark: baby, size: 0.55, glow: "#ffe7a8", look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e8b890" } }
       props:
         manger: { kit: manger, mark: manger, baby: false }
-        ox:     { kit: ox, mark: ox }
-        donkey: { kit: donkey, mark: donkey }
+        ox:     { kit: ox, size: 1.18, calm: true, mark: ox-big }   # the big calm ox, as in Who Is the Virgin Mary (his note, Dec 28)
+        donkey: { kit: donkey, size: 0.042, mark: donkey-big }
         star:   { kit: bethlehem-star, mark: star }
     easter:
-      set: calvary
+      set: easter-morning
       time: dawn
       cast:
         jesus-r: { body: man-beard, figure: jesus-risen-orans, mark: risen, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
     bless:
       # "Let the children come to me": Jesus with children by the sea
-      set: galilee
+      set: tobias-road   # the detailed shore (his note on the Archangels, Dec 27)
       cast:
         jesus:  { body: man-beard, figure: jesus-bless, mark: walk-1, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
         boy:    { body: child, figure: samuel-idle, mark: walk-2, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8b080" } }   # not the manna boy: his manna did not move with him (his note)
@@ -67,7 +67,7 @@ stage:
         mother: { body: woman, figure: manna-idle, mark: walk-4, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
     teach:
       # Jesus teaching the crowd on the hillside
-      set: galilee
+      set: beatitude-land   # the detailed hillside, with hills and a village beyond (his note, Dec 27)
       cast:
         jesus-t: { body: man-beard, figure: jesus-teach, mark: jesus, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
         c1:  { body: man-beard, figure: manna-father-idle, mark: c1, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b08a5a" } }

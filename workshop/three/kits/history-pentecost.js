@@ -236,7 +236,7 @@
     B.box(-1.6, 1.5, Z, 0.6, 1.57, Z + 0.28, (x) => pick(WOOD, x >> 3, 5)); B.box(3.0, 1.5, Z, 4.3, 1.57, Z + 0.28, (x) => pick(WOOD, x >> 3, 6));
     for (const [x, n] of [[-0.2, 3], [3.95, 2]]) for (let k = 0; k < n; k++) { B.box(x + k * 0.15, 1.57, Z + 0.05, x + k * 0.15 + 0.1, 1.67, Z + 0.25, "#f0e0b8"); B.box(x + k * 0.15, 1.57, Z + 0.25, x + k * 0.15 + 0.1, 1.67, Z + 0.3, k % 2 ? "#b8443a" : "#8a5c34"); }
     // a woven rug under the table and cushions
-    for (let x = B.r(-1.8); x < B.r(3.4); x++) for (let z = B.r(-1.7); z < B.r(0.95); z++) { const e = Math.min(x - B.r(-1.8), B.r(3.4) - 1 - x, z - B.r(-1.7), B.r(0.95) - 1 - z); B.set(x, 0, z, e < 2 ? "#f0e0b8" : e < 5 ? "#8a2f2c" : e < 7 ? "#e0b050" : (Math.abs((x + 400) % 16 - 8) + Math.abs((z + 400) % 16 - 8)) < 4 ? "#e8c878" : pick(["#2f5470", "#2b4d68"], x >> 2, z >> 2)); }
+    for (let x = B.r(-1.8); x < B.r(3.4); x++) for (let z = B.r(-1.7); z < B.r(0.975); z++) { const e = Math.min(x - B.r(-1.8), B.r(3.4) - 1 - x, z - B.r(-1.7), B.r(0.975) - 1 - z); B.set(x, 0, z, e < 2 ? "#f0e0b8" : e < 5 ? "#8a2f2c" : e < 7 ? "#e0b050" : (Math.abs((x + 400) % 16 - 8) + Math.abs((z + 400) % 16 - 8)) < 4 ? "#e8c878" : pick(["#2f5470", "#2b4d68"], x >> 2, z >> 2)); }
     const room = A.mesh(THREE), fine = aside(B.mesh(THREE), 0.7); scene.add(room, fine);
     const table = put(THREE, scene, tableVox(), 0.05, 0.8, 0.052, -0.62); void table;
     const lamps = []; const lamp = (x, y, z, s = 0.02, ry = 0) => { put(THREE, scene, lampVox(), s, x, y, z, ry, { mat: { emissive: new THREE.Color("#2a1a08") } }); lamps.push(glowAt(THREE, scene, x + Math.cos(ry) * 8 * s, y + 6.5 * s, z - Math.sin(ry) * 8 * s, 0.75, 0.6, "#ffb050")); };

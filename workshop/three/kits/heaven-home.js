@@ -277,11 +277,11 @@
     const g = garden(THREE, scene, { mid: "hill", steps, south: opts.lawn ? 92 : 62, keep: (x, z) => (Math.abs(x) < 5 && z > -3.9 && z < 1.5) || (!!opts.lawn && Math.abs(x) < 6.9 && z > 0.4) });
     // a tall hedge of roses close behind them, so every halo is seen against its dark leaves
     const H = layer(0.07), GRN = ["#2c5a30", "#264f2b", "#336638", "#2f5f34"];
-    for (let i = -70; i < 70; i++) for (let y = 0; y < 42; y++) { const x = (i + 0.5) * 0.07, h = 38 + Math.sin(x * 2.1) * 1.8 - Math.max(0, Math.abs(x) - 3.6) * 7; if (y > h) continue; const d = Math.floor(hash(i, y, 1) * 2.4); for (let k = -3; k < d; k++) H.set(i, y, k, pick(GRN, i, y, k)); if (hash(i >> 1, y >> 1, 4) > 0.93 && y > 4) H.set(i, y, d, pick(["#f28ab0", "#e8574a", "#fbf6ee", "#f4c93a"], i >> 1, y >> 1, 5)); }
+    if (opts.hedge !== false) for (let i = -70; i < 70; i++) for (let y = 0; y < 42; y++) { const x = (i + 0.5) * 0.07, h = 38 + Math.sin(x * 2.1) * 1.8 - Math.max(0, Math.abs(x) - 3.6) * 7; if (y > h) continue; const d = Math.floor(hash(i, y, 1) * 2.4); for (let k = -3; k < d; k++) H.set(i, y, k, pick(GRN, i, y, k)); if (hash(i >> 1, y >> 1, 4) > 0.93 && y > 4) H.set(i, y, d, pick(["#f28ab0", "#e8574a", "#fbf6ee", "#f4c93a"], i >> 1, y >> 1, 5)); }
     const hm = H.mesh(THREE); hm.position.set(0, 0, -3.75); scene.add(hm);
     const F = layer(0.04); for (const [x0, x1, , z1, y] of steps) for (let x = x0 + 0.06; x < x1 - 0.06; x += 0.12) { const i = Math.round(x * 25), b = y === Y1 ? 0 : Y1; F.box(x, b, z1 + 0.02, x + 0.08, b + 0.1 + hash(i, 1) * 0.06, z1 + 0.09, LEAF[((i % 4) + 4) % 4]); F.box(x, b + 0.12 + hash(i, 1) * 0.06, z1 + 0.02, x + 0.09, b + 0.18 + hash(i, 1) * 0.06, z1 + 0.1, BLOOM[Math.floor(hash(i, 2, b ? 1 : 2) * 7)]); }
     const fm = F.mesh(THREE); fm.position.set(0.004, 0.003, 0.005); scene.add(fm);
-    const at = (x, y, z) => ({ pos: [x, y, z], face: -x * 0.07 }), marks = { jesus: { pos: [-0.62, Y1, -1.1], face: 0.04 }, mary: { pos: [0.72, Y1, -1.1], face: -0.04 } };
+    const at = (x, y, z) => ({ pos: [x, y, z], face: -x * 0.07 }), marks = { jesus: { pos: [0.72, Y1, -1.1], face: -0.04 }, mary: { pos: [-0.62, Y1, -1.1], face: 0.04 } };   // she stands at his right hand, the viewer's left (his note, Dec 28, 2026)
     [-3.5, -2.35, -1.2, 1.3, 2.45, 3.6].forEach((x, i) => (marks[`f${i + 1}`] = at(x, 0, 0.12 + (i % 2) * 0.1)));
     [-3.0, -1.82, 1.95, 3.1].forEach((x, i) => (marks[`m${i + 1}`] = at(x, Y1, -1.1)));
     [-3.7, -2.42, -1.24, 0.05, 1.32, 2.52, 3.75].forEach((x, i) => (marks[`k${i + 1}`] = at(x, Y2, -2.55)));
@@ -292,9 +292,9 @@
   };
 
   // ───────── before the gates ─────────
-  SETS["heaven-gates"] = function (THREE, scene) {
-    const Z = -2.75, g = garden(THREE, scene, { mid: "path", dz: 0, keep: (x, z) => z > -3.3 && (Math.abs(x) < 5.4 && z < 1.4) });
-    const wall = gateLayer(8.6).mesh(THREE); wall.position.set(0, 0.002, Z); scene.add(wall);
+  SETS["heaven-gates"] = function (THREE, scene, opts = {}) {   // `lawn`: open grass and a long wall, for a dance (kits/party-knights.js)
+    const Z = -2.75, g = garden(THREE, scene, { mid: "path", dz: 0, south: opts.lawn ? 92 : 62, keep: (x, z) => z > -3.3 && ((Math.abs(x) < 5.4 && z < 1.4) || (!!opts.lawn && Math.abs(x) < 7.2)) });
+    const wall = gateLayer(opts.lawn ? 19 : 8.6).mesh(THREE); wall.position.set(0, 0.002, Z); scene.add(wall);
     const doors = [-1, 1].map((s) => { const p = new THREE.Group(); p.position.set(s * (GW - 0.02), 0.03, Z + 0.1); p.add(doorLayer(-s).mesh(THREE, { mat: { emissive: new THREE.Color("#2a1c04") } })); scene.add(p); return [p, s]; });
     // the light that comes out when they open
     const beam = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { a: { value: 0 } }, vertexShader: "varying vec2 u; void main(){ u = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
@@ -304,7 +304,7 @@
     const bed = roseBush(THREE, 0.95, 1.22, 0.7); bed.position.set(0, 0, -6.0); scene.add(bed);   // a round rose bush where the path divides, seen through the open gate
     let open = 0; const at = (x, z) => ({ pos: [x, 0, z], face: toward(x, z, 0, 0.9) * 0.62 });
     return {
-      marks: { jesus: { pos: [0, 0, -1.35], face: 0 }, l1: at(-1.75, -0.55), l2: at(-2.95, -0.75), l3: at(-3.95, -1.35), r1: at(1.75, -0.55), r2: at(2.95, -0.75), r3: at(3.95, -1.35) },
+      marks: { jesus: { pos: [0, 0, -1.35], face: 0 }, "jesus-2": { pos: [0.56, 0, -1.2], face: -0.04 }, "mary-2": { pos: [-0.62, 0, -1.1], face: 0.12 } /* side by side, she at his right hand */, l1: at(-1.75, -0.55), l2: at(-2.95, -0.75), l3: at(-3.95, -1.35), r1: at(1.75, -0.55), r2: at(2.95, -0.75), r3: at(3.95, -1.35) },
       solids: [[-5.2, Z + 0.15, 6.0, 0.9, 2.8], [5.2, Z + 0.15, 6.0, 0.9, 2.8]], solidNames: ["the wall of heaven", "the wall of heaven"],
       shots: { wide: { pos: [0.2, 2.2, 6.4], look: [0, 1.45, -2.4] }, quote: { pos: [0.2, 2.1, 8.6], look: [0, 2.55, -2.6] } },
       parts: { "gates.open": { fade: 3.2, set(k) { open = k; g.part.set(k); } } },

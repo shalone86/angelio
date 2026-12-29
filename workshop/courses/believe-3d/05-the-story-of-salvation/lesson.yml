@@ -10,11 +10,11 @@ number: 5
 excerpt: >-
   God made a promise to Adam and Eve, and kept it. Follow the promise through Abraham, Moses, David and the prophets, all the way to Jesus. For kids.
 watch_id: the-story-of-salvation
-kits: [believe, jesse-tree, christmas, places, places-bible, places-world]
+kits: [christmas, believe, places-bible, places-world, jesse-tree, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, risen, the-church, how-we-live, heaven-home, doing-good, mary, mercy, sacraments, healing-and-marriage, church-life, lent-easter, what-is-prayer, stations, ash-wednesday, constantine-free, jesus-prayer]
 kicker: What We Believe · Lesson 5
 voice:
-  speaker: "qwen:storyteller"
-  speed: 0.9
+  speaker: "qwen:own-f"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
+  cast: { god: { speaker: "qwen:saint-john-old", speed: 0.9, fx: sky } }
 music:
   song: holy-god
   volume: 0.08
@@ -32,9 +32,10 @@ thumb:
     - { figure: king-david-staff-idle, size: 1.0, pos: [2.05, 0, -0.1], face: -0.3, look: { hair: "#a0542a", eyes: "#2a1a10", skin: "#d8a878" } }
 
 stage:
+  mouths: true                # small block mouths (his yes, Dec 26)
   set: classroom
   cast:
-    dad: { body: man-beard, figure: man-beard-idle, mark: host, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
+    dad: { body: man-beard, figure: host-dad-idle, mark: host, look: { hair: "#0e0c0d", eyes: "#120d0b", skin: "#94694e" } }
     # the class is a mix of children (his note, Dec 21): Black, Asian, Hispanic
     kid: { body: child, figure: child-idle, mark: kid, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#e8574a", shoes: "#3a2a20" } }
     s1:  { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#f0b632", shoes: "#5a3a1e" } }
@@ -44,24 +45,24 @@ stage:
     globe: { kit: globe, mark: table }
   away:
     eden:
-      set: eden
+      set: eden-dawn   # the garden in small blocks
       cast:
-        adam: { body: man, figure: adam-idle, mark: adam, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c68c5a" } }
+        adam: { body: man, figure: adam-idle, mark: adam-by, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c68c5a" } }
         eve:  { body: woman, figure: eve-idle, mark: eve, look: { hair: "#4a2c1a", eyes: "#2a1a10", skin: "#c68c5a" } }
     stars:
-      set: wilderness
-      night: true
+      set: abraham-camp   # small blocks, tents and a living fire (his notes, Dec 27)
       cast:
         abraham: { body: man-beard, figure: abraham-idle, mark: one, look: { hair: "#d8d8d8", eyes: "#2a1a10", skin: "#c89060" } }
         sarah:   { body: woman, figure: old-woman-idle, mark: tent, look: { hair: "#d8d8d8", eyes: "#2a1a10", skin: "#c89060" } }
     sinai:
-      set: wilderness
+      set: sinai-fine
+      tables: later
       cast:
-        moses:  { body: man-beard, figure: moses-idle, mark: one, look: { hair: "#d8d8d8", eyes: "#2a1a10", skin: "#c89060" } }
-        father: { body: man-beard, figure: manna-father-idle, mark: two, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b08a5a" } }
-        mother: { body: woman, figure: manna-idle, mark: three, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
-        boy:    { body: child, figure: manna-boy-idle, mark: kid-l, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8b080" } }
-        girl:   { body: child-girl, figure: manna-girl-idle, mark: kid-r, look: { hair: "#141014", eyes: "#2a1a10", skin: "#c89060" } }
+        moses:  { body: man-beard, figure: moses-idle, mark: moses, look: { hair: "#d8d8d8", eyes: "#2a1a10", skin: "#c89060" } }
+        father: { body: man-beard, figure: manna-father-idle, mark: f1, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b08a5a" } }
+        mother: { body: woman, figure: manna-idle, mark: f3, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
+        boy:    { body: child, figure: manna-boy-idle, mark: f2, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8b080" } }
+        girl:   { body: child-girl, figure: manna-girl-idle, mark: f4, look: { hair: "#141014", eyes: "#2a1a10", skin: "#c89060" } }
     palace:
       # King David belongs in a throne room (his note, Dec 21)
       set: throne-hall
@@ -78,11 +79,11 @@ stage:
         baby:   { body: child, figure: baby-lying-idle, mark: baby, size: 0.55, glow: "#ffe7a8", look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e8b890" } }
       props:
         manger: { kit: manger, mark: manger, baby: false }
-        ox:     { kit: ox, mark: ox }
-        donkey: { kit: donkey, mark: donkey }
+        ox:     { kit: ox, size: 1.18, calm: true, mark: ox-big }   # the big calm ox, as in Who Is the Virgin Mary (his note, Dec 28)
+        donkey: { kit: donkey, size: 0.042, mark: donkey-big }
         star:   { kit: bethlehem-star, mark: star }
     easter:
-      set: calvary
+      set: easter-morning
       time: dawn
       cast:
         jesus: { body: man-beard, figure: jesus-risen-orans, mark: risen, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#d8a878" } }
@@ -100,7 +101,7 @@ sections:
       catechism says
     cues:
       - { at: 0, camera: host, card: none, dad: wave }
-      - { at: An Eastern, dad: point }
+      - { at: An Eastern, dad: point, kid: think }
 
   - id: quote-1
     say: Immediately after their fall, God announces to Adam and Eve his promise of salvation.
@@ -134,7 +135,7 @@ sections:
     say: >-
       Someone would come to save us! Many years later, God chose a man named Abraham. The Catechism says
     cues:
-      - { at: 0, go: home, camera: wide, dad: point }
+      - { at: 0, go: home, camera: wide, dad: point, kid: hands-back }
 
   - id: quote-2
     say: In you all the nations of the earth shall be blessed.
@@ -146,8 +147,9 @@ sections:
   - id: explain-2
     say: >-
       Abraham and his wife Sarah were old, and they had no children. One night, God told Abraham to look up and
-      count the stars. Your family will be that big, God said. Abraham believed God. And from his family, a
+      count the stars. God said, Your family will be that big. Abraham believed God. And from his family, a
       blessing would come for the whole world.
+    voices: { "Your family will": god }
     cues:
       - { at: One night, camera: sky, abraham: { head: up-left } }
       - { at: Abraham believed, camera: close, abraham: { head: ahead } }
@@ -158,13 +160,13 @@ sections:
       Abraham's family grew into a people called Israel. But they became slaves in the land of Egypt. The
       Catechism says
     cues:
-      - { at: 0, go: home, camera: wide, dad: point }
+      - { at: 0, go: home, camera: wide, dad: point, kid: think }
 
   - id: quote-3
     say: God formed Israel as his people by freeing them from slavery in Egypt.
     quote: { cite: Catechism 62, highlight: freeing them from slavery }
     cues:
-      - { at: 0, go: sinai, camera: wide, card: quote }
+      - { at: 0, go: sinai, camera: people, card: quote }
       - { at: end, card: none }
 
   - id: explain-3
@@ -174,16 +176,17 @@ sections:
     cues:
       - { at: They walked, camera: mount }
       - { at: "There, God gave", light: mount.fire }
+      - { at: "the Ten Commandments", camera: tables, light: sinai.tables }
 
   - id: moses
-    say: Who led God's people out of Egypt? Moses, Adam, or David?
+    say: Who led God's people out of Egypt? Adam, Moses, or David?
     ask:
       choose:
-        - { text: Moses, say: Moses }
         - { text: Adam, say: Adam }
+        - { text: Moses, say: Moses }
         - { text: David, say: David }
-      answer: 1
-      recap: { say: "Who led God's people out of Egypt? Moses, Adam, or David?", q: "Who led God's people out of Egypt?" }
+      answer: 2
+      recap: { say: "Who led God's people out of Egypt? Adam, Moses, or David?", q: "Who led God's people out of Egypt?" }
     cues: []
 
   # 4. David and the prophets
@@ -192,7 +195,7 @@ sections:
       Moses! Later, God chose a shepherd boy named David to be the king. And God sent prophets to speak for him.
       The Catechism says
     cues:
-      - { at: 0, go: home, camera: wide, dad: point }
+      - { at: 0, go: home, camera: wide, dad: point, kid: hands-back }
 
   - id: quote-4
     say: Through the prophets, God forms his people in the hope of salvation.
@@ -203,7 +206,7 @@ sections:
 
   - id: explain-4
     say: >-
-      God made a promise to King David. One day, a king from your family will rule forever. Then the prophets,
+      God made a promise to King David. One day a king from your family will rule forever. Then the prophets,
       like Isaiah, told the people more. The Savior will be born in Bethlehem. A virgin will be his mother. He
       will be called Emmanuel, which means God is with us.
     cues:
@@ -211,14 +214,14 @@ sections:
       - { at: Then the prophets, show: isaiah }
 
   - id: town
-    say: Where did the prophets say the Savior would be born? Bethlehem, Egypt, or Rome?
+    say: Where did the prophets say the Savior would be born? Egypt, Rome, or Bethlehem?
     ask:
       choose:
-        - { text: Bethlehem, say: Bethlehem }
         - { text: Egypt, say: Egypt }
         - { text: Rome, say: Rome }
-      answer: 1
-      recap: { say: "Where did the prophets say the Savior would be born? Bethlehem, Egypt, or Rome?", q: "Where did the prophets say the Savior would be born?" }
+        - { text: Bethlehem, say: Bethlehem }
+      answer: 3
+      recap: { say: "Where did the prophets say the Savior would be born? Egypt, Rome, or Bethlehem?", q: "Where did the prophets say the Savior would be born?" }
     cues: []
 
   # 5. Jesus, the promised Savior
@@ -243,6 +246,7 @@ sections:
     cues:
       - { at: 0, camera: holy-family }
       - { at: Jesus died, go: easter, camera: garden, light: tomb.stone }
+      - { at: "God kept", jesus: { mouth: smile } }   # the risen Jesus: calm, a smile at the warm moments (he picked these ideas, Dec 28)
 
   - id: teach
     say: >-
@@ -270,19 +274,19 @@ sections:
   - id: taught
     say: Your class learned it! God promised a Savior, and Jesus is the Savior. You're a great teacher.
     cues:
-      - { at: 0, camera: class, kid: { head: ahead } }
+      - { at: 0, camera: class, kid: { head: ahead }, dad: hold-wide }
 
   - id: remember
     say: >-
       Let's remember! Four quick questions.
     recap: all
     cues:
-      - { at: 0, camera: wide, kid: stand }
+      - { at: 0, camera: wide, kid: hands-back, dad: hands-back }
 
   - id: goodbye
     say: Great remembering! From Adam to Jesus, God always keeps his promises. See you next time!
     cues:
-      - { at: 0, camera: end, dad: wave }
+      - { at: 0, camera: end, dad: wave, kid: wave }
 
 sources:
   - { id: ccc-fall, label: "Catechism of the Catholic Church (the fall)", url: "https://www.vatican.va/archive/ENG0015/__P1C.HTM" }

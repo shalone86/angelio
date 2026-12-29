@@ -193,3 +193,37 @@ test("a trip saves PreK Math's animals' voices at the addresses the app asks for
   const clip = new URL(hostPieces("bear", "Great job!")[0].clip), all = hostUrls(HOST_LINES, HOST_VERSION);
   assert.ok(all.includes(`/snap${clip.pathname.slice(clip.pathname.indexOf("/said/"))}${clip.search}`));
 });
+
+test("a trip saves the animals' recordings of every app that has them, and says how big they are", async () => {
+  const { HOST_APPS, HOST_MB } = await import("../public/js/trip.js"), fs = await import("node:fs"), apps = new URL("../../apps/", import.meta.url);
+  const have = fs.readdirSync(apps).filter((a) => fs.existsSync(new URL(`${a}/public/js/host-lines.js`, apps)));
+  assert.deepEqual([...HOST_APPS].sort(), have.sort());
+  let bytes = 0;
+  for (const a of have) for (const who of fs.readdirSync(new URL(`${a}/public/said/`, apps))) {
+    const d = new URL(`${a}/public/said/${who}/`, apps);
+    if (!/\./.test(who)) for (const f of fs.readdirSync(d)) bytes += fs.statSync(new URL(f, d)).size;
+  }
+  const said = new URL("../public/voices/said/", import.meta.url); // and Dad's and Mom's copied voices
+  for (const who of ["m", "f"]) if (fs.existsSync(new URL(who, said))) for (const f of fs.readdirSync(new URL(who, said))) bytes += fs.statSync(new URL(`${who}/${f}`, said)).size;
+  assert.ok(Math.abs(bytes / 1e6 - HOST_MB) < 30, `the page says about ${HOST_MB} MB, but they are ${Math.round(bytes / 1e6)} MB`);
+});
+
+test("the hosts' recordings come in packs: every recording is in one, byte for byte, and only what's missing is saved", async () => {
+  const { packPlan, hostUrls } = await import("../public/js/trip.js"), { makePacks, MOST } = await import("../../tools/host-packs.mjs"), fs = await import("node:fs"), os = await import("node:os"), path = await import("node:path");
+  const app = path.resolve(new URL("../../apps/letters", import.meta.url).pathname), out = fs.mkdtempSync(path.join(os.tmpdir(), "packs-"));
+  try {
+    const { HOST_LINES, HOST_VERSION } = await import("../../apps/letters/public/js/host-lines.js"), want = hostUrls(HOST_LINES, HOST_VERSION, "letters");
+    await makePacks(`${app}/public`, out);
+    const list = JSON.parse(fs.readFileSync(`${out}/packs.json`)), all = packPlan(list, HOST_VERSION, "letters", want);
+    assert.deepEqual(all.left, []);
+    assert.deepEqual(all.packs.flatMap((p) => p.clips.map(([u]) => u)).sort(), [...want].sort());
+    for (const p of all.packs) {
+      const file = fs.readFileSync(`${out}/${p.url.split("/").pop().split("?")[0]}`);
+      assert.ok(file.length === p.bytes && file.length <= MOST);
+      for (const [u, a, b] of p.clips) assert.ok(file.subarray(a, b).equals(fs.readFileSync(`${app}/public/${u.slice("/letters/".length).split("?")[0]}`)), u);
+    }
+    assert.deepEqual(packPlan(list, HOST_VERSION, "letters", want.slice(0, 3)), { packs: [], left: want.slice(0, 3) }, "a few new ones: one by one");
+    assert.deepEqual(packPlan(list, "another", "letters", want), { packs: [], left: want }, "packs of another version aren't used");
+    assert.deepEqual(packPlan(null, HOST_VERSION, "letters", want).left, want);
+  } finally { fs.rmSync(out, { recursive: true, force: true }); }
+});

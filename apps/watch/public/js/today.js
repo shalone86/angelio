@@ -14,6 +14,18 @@ import { starsIn } from "./kit/today.js";
 import { sawIt } from "./party.js";
 import { SEASONS, matchesSeason, seasonOn, seasonsOf, storyOrder } from "./season.js";
 
+/**
+ * A 3D lesson's stars, from the lesson page's message { mode, total, right }. Playing along: 3, 2 or 1, like any quiz.
+ * Just watching (his rule, Dec 26, 2026): never 3. Passing the quiz at the end (two of every three right the first time)
+ * is 2 stars; a quiz skipped or not passed is 1.
+ */
+export function lessonStars(end) {
+  const total = Math.max(0, end?.total | 0), right = Math.min(total, Math.max(0, end?.right | 0));
+  if (end?.mode === "watch") return total > 0 && right * 3 >= total * 2 ? 2 : 1;
+  return starsFor(total - right);
+}
+const starsFor = (mistakes) => (mistakes === 0 ? 3 : mistakes <= 3 ? 2 : 1); // the kit's rule (kit/ui.js; that file needs a page)
+
 /** The whole Catechism in order, by course. */
 export const COURSES = ["believe", "celebrate", "live", "pray"];
 /** The lesson builder also offers the seasons' courses. */

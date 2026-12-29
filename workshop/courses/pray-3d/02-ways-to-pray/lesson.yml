@@ -28,6 +28,7 @@ thumb:
     - { figure: child-girl-kneel, size: 1.25, pos: [-1.2, 0, 0.35], face: 0.75, look: { hair: "#8a3f20", eyes: "#2a1a10", skin: "#f0c69a", dress: "#f0c83a", belt: "#d8a82a", shoes: "#3a2a20" } }
     - { figure: child-kneel, size: 1.25, pos: [1.2, 0, 0.35], face: -0.75, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#3fa08a", shoes: "#3a2a20" } }
 stage:
+  mouths: true                # small block mouths (his yes, Dec 26)
   set: sisters-garden
   cast:
     sister: { body: woman, figure: east-nun-idle, mark: host, hidden: true, poses: { sheet: east-nun-poses }, look: { hair: "#111111", eyes: "#2a1a10", skin: "#8a5636" } }
@@ -114,6 +115,7 @@ sections:
     cues:
       - { at: 0, go: home, camera: talk, sister: hands-back, kid: stand }
       - { at: Long ago, go: hall, camera: court }
+      - { at: King David sang, sing: true }
       - { at: and we still, go: home, camera: wide, sister: point, kid: hands-back }
 
   - id: psalm

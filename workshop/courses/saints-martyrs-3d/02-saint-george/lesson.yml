@@ -18,6 +18,7 @@ voice:
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
     george: { speaker: "qwen:saint-andrew", speed: 0.95 }
     jesus: { speaker: "qwen:jesus", speed: 0.95 }
+  respell: { "300": three hundred, "303": three oh three }
 music:
   song: holy-god
   volume: 0.08
@@ -32,6 +33,7 @@ thumb:
     - { figure: saint-george-idle, size: 1.6, pos: [-1.2, 0, 0.2], face: 0.2, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
     - { figure: esther-idle, size: 1.4, pos: [1.35, 0, 0.2], face: -0.3, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878" } }
 stage:
+  mouths: true                # small block mouths (his yes, Dec 26)
   set: george-camp
   cast:
     george: { body: man, figure: george-soldier-idle, mark: george, recolor: { "#aeb4bc": "#c3cbd6", "#8d949e": "#a8b2bf" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
@@ -80,7 +82,7 @@ sections:
   # 1. A soldier
   - id: lead-1
     say: >-
-      This is George. An old story says that he was a soldier, long ago. He came from a Christian family, in a land called Cappadocia. George was strong, and he was brave. But most of all, he loved Jesus.
+      This is George. An old story says that he was a soldier, around the year 300. He came from a Christian family, in a land called Cappadocia. George was strong, and he was brave. But most of all, he loved Jesus.
     cues:
       - { at: 0, camera: wide, card: none, george: hands-back, sol-1: arms-crossed, sol-2: hands-back }
       - { at: George was, camera: george, george: arms-crossed }
@@ -100,7 +102,7 @@ sections:
   # 2. I am a Christian
   - id: lead-2
     say: >-
-      A soldier! Then the emperor made a terrible rule. He wanted everyone to stop following Jesus! So what did George do? The old story says that he gave everything he had to the poor. Then he stood in front of the emperor, and he said, I am a Christian!
+      A soldier! Then, in the year 303, the emperor made a terrible rule. He wanted everyone to stop following Jesus! So what did George do? The old story says that he gave everything he had to the poor. Then he stood in front of the emperor, and he said, I am a Christian!
     voices: { "I am a": george }
     cues:
       - { at: 0, go: hall, camera: wide, emperor: point }
@@ -127,6 +129,7 @@ sections:
       Everything he had! The emperor was angry. But George would not stop loving Jesus. So the emperor had him killed. Someone who dies for Jesus is called a martyr. Now George is with Jesus in heaven. And Jesus made a promise to all who are brave for him.
     cues:
       - { at: 0, camera: talk, emperor: point, george-a: hands-back }
+      - { at: The emperor was, emperor: { eyes: angry } }
       - { at: Someone who, go: heaven, camera: wide, george-h: pray-standing }
 
   - id: quote-1

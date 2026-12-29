@@ -627,8 +627,8 @@
    "dur": 6.101
   },
   "lead-2": {
-   "text": "Holy Wisdom! Thousands of builders came to help. They brought green stone, white stone, and purple stone from far away. And on top, they put a giant dome, round like the sky, with forty windows all around it. In less than six years, it was done! Two days after Christmas, everybody came in, singing. The sun shone through the windows, and the dome looked like it was floating on light! The Church teaches that holy art",
-   "key": "qwen:history|0.9|Holy Wisdom! Thousands of builders came to help. They brought green stone, white stone, and purple stone from far away. And on top, they put a giant dome, round like the sky, with forty windows all around it. In less than six years, it was done! Two days after Christmas, everybody came in, singing. The sun shone through the windows, and the dome looked like it was floating on light! The Church teaches that holy art",
+   "text": "Holy Wisdom! Thousands of builders came to help. They brought green stone, white stone, and purple stone from far away. And on top, they put a giant dome, round like the sky, with forty windows all around it. In less than six years, it was done! Two days after Christmas, in the year 537, everybody came in, singing. The sun shone through the windows, and the dome looked like it was floating on light! The Church teaches that holy art",
+   "key": "qwen:history|0.9|Holy Wisdom! Thousands of builders came to help. They brought green stone, white stone, and purple stone from far away. And on top, they put a giant dome, round like the sky, with forty windows all around it. In less than six years, it was done! Two days after Christmas, in the year 537, everybody came in, singing. The sun shone through the windows, and the dome looked like it was floating on light! The Church teaches that holy art|{\"537\": \"five thirty seven\"}",
    "words": [
     [
      0.355,
@@ -861,157 +861,177 @@
      "done!"
     ],
     [
-     18.9,
-     19.095,
+     18.893,
+     19.076,
      "Two"
     ],
     [
-     19.107,
-     19.452,
+     19.088,
+     19.411,
      "days"
     ],
     [
-     19.474,
-     19.819,
+     19.432,
+     19.756,
      "after"
     ],
     [
-     19.841,
-     20.411,
+     19.777,
+     20.312,
      "Christmas,"
     ],
     [
-     20.447,
-     21.092,
+     20.346,
+     20.529,
+     "in"
+    ],
+    [
+     20.541,
+     20.724,
+     "the"
+    ],
+    [
+     20.735,
+     20.989,
+     "year"
+    ],
+    [
+     21.005,
+     22.456,
+     "537,"
+    ],
+    [
+     22.548,
+     23.154,
      "everybody"
     ],
     [
-     21.133,
-     21.478,
+     23.192,
+     23.516,
      "came"
     ],
     [
-     21.5,
-     21.695,
+     23.537,
+     23.72,
      "in,"
     ],
     [
-     21.707,
-     22.127,
+     23.732,
+     24.126,
      "singing."
     ],
     [
-     23.079,
-     23.275,
+     25.035,
+     25.23,
      "The"
     ],
     [
-     23.287,
-     23.558,
+     25.243,
+     25.513,
      "sun"
     ],
     [
-     23.575,
-     23.845,
+     25.531,
+     25.801,
      "shone"
     ],
     [
-     23.863,
-     24.133,
+     25.818,
+     26.089,
      "through"
     ],
     [
-     24.151,
-     24.346,
+     26.106,
+     26.302,
      "the"
     ],
     [
-     24.358,
-     24.93,
+     26.314,
+     26.885,
      "windows,"
     ],
     [
-     25.536,
-     25.73,
+     27.491,
+     27.685,
      "and"
     ],
     [
-     25.742,
-     25.883,
+     27.698,
+     27.838,
      "the"
     ],
     [
-     25.891,
-     26.14,
+     27.847,
+     28.095,
      "dome"
     ],
     [
-     26.155,
-     26.404,
+     28.111,
+     28.359,
      "looked"
     ],
     [
-     26.419,
-     26.668,
+     28.375,
+     28.623,
      "like"
     ],
     [
-     26.683,
-     26.824,
+     28.639,
+     28.779,
      "it"
     ],
     [
-     26.833,
-     27.027,
+     28.788,
+     28.982,
      "was"
     ],
     [
-     27.039,
-     27.449,
+     28.995,
+     29.405,
      "floating"
     ],
     [
-     27.475,
-     27.616,
+     29.431,
+     29.571,
      "on"
     ],
     [
-     27.625,
-     27.873,
+     29.58,
+     29.828,
      "light!"
     ],
     [
-     28.832,
-     28.998,
+     30.788,
+     30.954,
      "The"
     ],
     [
-     29.009,
-     29.366,
+     30.964,
+     31.322,
      "Church"
     ],
     [
-     29.389,
-     29.81,
+     31.344,
+     31.765,
      "teaches"
     ],
     [
-     29.837,
-     30.066,
+     31.792,
+     32.022,
      "that"
     ],
     [
-     30.081,
-     30.438,
+     32.037,
+     32.394,
      "holy"
     ],
     [
-     30.461,
-     30.691,
+     32.417,
+     32.646,
      "art"
     ]
    ],
-   "dur": 31.137
+   "dur": 33.092
   },
   "quote-2": {
    "text": "draws man to adoration, to prayer, and to the love of God",
@@ -1650,6 +1670,113 @@
    ],
    "dur": 3.864
   },
+  "explain-3": {
+   "text": "That's why Byzantine churches today have a dome too, and gold, and icons. At church, heaven comes close to us!",
+   "key": "qwen:history|0.9|That's why Byzantine churches today have a dome too, and gold, and icons. At church, heaven comes close to us!|{\"Byzantine\": \"Bizenteen\"}",
+   "words": [
+    [
+     0.371,
+     0.686,
+     "That's"
+    ],
+    [
+     0.706,
+     0.953,
+     "why"
+    ],
+    [
+     0.969,
+     1.558,
+     "Byzantine"
+    ],
+    [
+     1.596,
+     2.117,
+     "churches"
+    ],
+    [
+     2.15,
+     2.534,
+     "today"
+    ],
+    [
+     2.558,
+     2.805,
+     "have"
+    ],
+    [
+     2.821,
+     2.999,
+     "a"
+    ],
+    [
+     3.01,
+     3.326,
+     "dome"
+    ],
+    [
+     3.346,
+     3.524,
+     "too,"
+    ],
+    [
+     4.009,
+     4.291,
+     "and"
+    ],
+    [
+     4.31,
+     4.749,
+     "gold,"
+    ],
+    [
+     5.111,
+     5.392,
+     "and"
+    ],
+    [
+     5.41,
+     5.925,
+     "icons."
+    ],
+    [
+     6.482,
+     6.676,
+     "At"
+    ],
+    [
+     6.689,
+     7.107,
+     "church,"
+    ],
+    [
+     7.593,
+     7.961,
+     "heaven"
+    ],
+    [
+     7.985,
+     8.287,
+     "comes"
+    ],
+    [
+     8.307,
+     8.675,
+     "close"
+    ],
+    [
+     8.698,
+     8.869,
+     "to"
+    ],
+    [
+     8.88,
+     9.051,
+     "us!"
+    ]
+   ],
+   "dur": 9.39
+  },
   "heaven-q": {
    "text": "What did the men from Kyiv say? Too dark, like heaven on earth, or smells like soup?",
    "key": "qwen:history|0.9|What did the men from Kyiv say? Too dark, like heaven on earth, or smells like soup?|{\"Kyiv\": \"Keev\"}",
@@ -1835,8 +1962,8 @@
    "dur": 6.99
   },
   "lead-4": {
-   "text": "Like heaven on earth! Hagia Sophia is still standing today, in Istanbul. It isn't a church any more. For a long time, it has mostly been a mosque, where Muslims pray. But up on the walls, there are still old pictures made of tiny gold stones, of Jesus, and of his Mother, the Virgin Mary. But God has another temple, and nobody needs stones to build it. Saint Paul wrote,",
-   "key": "qwen:history|0.9|Like heaven on earth! Hagia Sophia is still standing today, in Istanbul. It isn't a church any more. For a long time, it has mostly been a mosque, where Muslims pray. But up on the walls, there are still old pictures made of tiny gold stones, of Jesus, and of his Mother, the Virgin Mary. But God has another temple, and nobody needs stones to build it. Saint Paul wrote,",
+   "text": "Like heaven on earth! Hagia Sophia is still standing today, in Istanbul. In 1453, the army of the Ottoman Turks captured the city. For a long time since then, it has mostly been a mosque, where Muslims pray. But up on the walls, there are still old pictures made of tiny gold stones, of Jesus, and of his Mother, the Virgin Mary. But God has another temple, and nobody needs stones to build it. Saint Paul wrote,",
+   "key": "qwen:history|0.9|Like heaven on earth! Hagia Sophia is still standing today, in Istanbul. In 1453, the army of the Ottoman Turks captured the city. For a long time since then, it has mostly been a mosque, where Muslims pray. But up on the walls, there are still old pictures made of tiny gold stones, of Jesus, and of his Mother, the Virgin Mary. But God has another temple, and nobody needs stones to build it. Saint Paul wrote,|{\"1453\": \"fourteen fifty three\"}",
    "words": [
     [
      0.361,
@@ -1899,297 +2026,332 @@
      "Istanbul."
     ],
     [
-     7.334,
-     7.472,
-     "It"
+     7.121,
+     7.245,
+     "In"
     ],
     [
-     7.481,
-     7.777,
-     "isn't"
+     7.253,
+     8.616,
+     "1453,"
     ],
     [
-     7.796,
-     7.934,
-     "a"
+     9.208,
+     9.373,
+     "the"
     ],
     [
-     7.942,
-     8.239,
-     "church"
+     9.384,
+     9.676,
+     "army"
     ],
     [
-     8.258,
-     8.448,
-     "any"
+     9.695,
+     9.86,
+     "of"
     ],
     [
-     8.461,
-     8.651,
-     "more."
+     9.87,
+     10.035,
+     "the"
     ],
     [
-     9.403,
-     9.652,
+     10.046,
+     10.465,
+     "Ottoman"
+    ],
+    [
+     10.492,
+     10.784,
+     "Turks"
+    ],
+    [
+     10.803,
+     11.285,
+     "captured"
+    ],
+    [
+     11.316,
+     11.481,
+     "the"
+    ],
+    [
+     11.492,
+     11.784,
+     "city."
+    ],
+    [
+     12.717,
+     12.949,
      "For"
     ],
     [
-     9.667,
-     9.847,
+     12.964,
+     13.132,
      "a"
     ],
     [
-     9.859,
-     10.107,
+     13.142,
+     13.375,
      "long"
     ],
     [
-     10.123,
-     10.441,
-     "time,"
+     13.39,
+     13.686,
+     "time"
     ],
     [
-     10.461,
-     10.641,
+     13.705,
+     14.002,
+     "since"
+    ],
+    [
+     14.021,
+     14.254,
+     "then,"
+    ],
+    [
+     14.776,
+     14.924,
      "it"
     ],
     [
-     10.653,
-     10.901,
+     14.934,
+     15.139,
      "has"
     ],
     [
-     10.917,
-     11.443,
+     15.153,
+     15.587,
      "mostly"
     ],
     [
-     11.476,
-     11.725,
+     15.614,
+     15.82,
      "been"
     ],
     [
-     11.741,
-     11.92,
+     15.833,
+     15.981,
      "a"
     ],
     [
-     11.932,
-     12.25,
+     15.991,
+     16.254,
      "mosque,"
     ],
     [
-     12.27,
-     12.519,
+     16.566,
+     16.804,
      "where"
     ],
     [
-     12.535,
-     13.06,
+     16.819,
+     17.32,
      "Muslims"
     ],
     [
-     13.094,
-     13.411,
+     17.352,
+     17.655,
      "pray."
     ],
     [
-     14.237,
-     14.458,
+     18.415,
+     18.636,
      "But"
     ],
     [
-     14.472,
-     14.632,
+     18.65,
+     18.81,
      "up"
     ],
     [
-     14.642,
-     14.802,
+     18.82,
+     18.979,
      "on"
     ],
     [
-     14.812,
-     14.971,
+     18.99,
+     19.149,
      "the"
     ],
     [
-     14.982,
-     15.264,
+     19.159,
+     19.442,
      "walls,"
     ],
     [
-     15.282,
-     15.503,
+     19.46,
+     19.681,
      "there"
     ],
     [
-     15.517,
-     15.677,
+     19.695,
+     19.855,
      "are"
     ],
     [
-     15.687,
-     15.97,
+     19.865,
+     20.148,
      "still"
     ],
     [
-     15.988,
-     16.27,
+     20.166,
+     20.448,
      "old"
     ],
     [
-     16.288,
-     16.755,
+     20.466,
+     20.933,
      "pictures"
     ],
     [
-     16.785,
-     17.067,
+     20.963,
+     21.245,
      "made"
     ],
     [
-     17.085,
-     17.245,
+     21.263,
+     21.423,
      "of"
     ],
     [
-     17.255,
-     17.599,
+     21.433,
+     21.777,
      "tiny"
     ],
     [
-     17.621,
-     17.965,
+     21.799,
+     22.143,
      "gold"
     ],
     [
-     17.987,
-     18.392,
+     22.165,
+     22.57,
      "stones,"
     ],
     [
-     18.418,
-     18.578,
+     22.596,
+     22.756,
      "of"
     ],
     [
-     18.588,
-     18.993,
+     22.766,
+     23.171,
      "Jesus,"
     ],
     [
-     19.019,
-     19.24,
+     23.197,
+     23.418,
      "and"
     ],
     [
-     19.255,
-     19.414,
+     23.432,
+     23.592,
      "of"
     ],
     [
-     19.424,
-     19.645,
+     23.602,
+     23.823,
      "his"
     ],
     [
-     19.66,
-     19.942,
+     23.837,
+     24.12,
      "Mother,"
     ],
     [
-     19.96,
-     20.12,
+     24.138,
+     24.298,
      "the"
     ],
     [
-     20.13,
-     20.535,
+     24.308,
+     24.713,
      "Virgin"
     ],
     [
-     20.561,
-     20.844,
+     24.739,
+     25.022,
      "Mary."
     ],
     [
-     21.827,
-     22.059,
+     26.005,
+     26.237,
      "But"
     ],
     [
-     22.074,
-     22.307,
+     26.252,
+     26.485,
      "God"
     ],
     [
-     22.322,
-     22.554,
+     26.499,
+     26.732,
      "has"
     ],
     [
-     22.569,
-     22.931,
+     26.747,
+     27.109,
      "another"
     ],
     [
-     22.954,
-     23.381,
+     27.132,
+     27.558,
      "temple,"
     ],
     [
-     23.967,
-     24.177,
+     28.145,
+     28.355,
      "and"
     ],
     [
-     24.191,
-     24.634,
+     28.368,
+     28.812,
      "nobody"
     ],
     [
-     24.662,
-     24.931,
+     28.84,
+     29.108,
      "needs"
     ],
     [
-     24.948,
-     25.333,
+     29.126,
+     29.511,
      "stones"
     ],
     [
-     25.358,
-     25.509,
+     29.535,
+     29.687,
      "to"
     ],
     [
-     25.519,
-     25.787,
+     29.697,
+     29.965,
      "build"
     ],
     [
-     25.804,
-     25.956,
+     29.982,
+     30.134,
      "it."
     ],
     [
-     26.445,
-     26.784,
+     30.623,
+     30.962,
      "Saint"
     ],
     [
-     26.806,
-     27.024,
+     30.984,
+     31.202,
      "Paul"
     ],
     [
-     27.038,
-     27.316,
+     31.216,
+     31.494,
      "wrote,"
     ]
    ],
-   "dur": 27.734
+   "dur": 31.912
   },
   "quote-4": {
    "text": "Do you not know that you are God's temple and that God's Spirit dwells in you?",
@@ -2824,113 +2986,6 @@
     ]
    ],
    "dur": 11.597
-  },
-  "explain-3": {
-   "text": "That's why Byzantine churches today have a dome too, and gold, and icons. At church, heaven comes close to us!",
-   "key": "qwen:history|0.9|That's why Byzantine churches today have a dome too, and gold, and icons. At church, heaven comes close to us!|{\"Byzantine\": \"Bizenteen\"}",
-   "words": [
-    [
-     0.371,
-     0.686,
-     "That's"
-    ],
-    [
-     0.706,
-     0.953,
-     "why"
-    ],
-    [
-     0.969,
-     1.558,
-     "Byzantine"
-    ],
-    [
-     1.596,
-     2.117,
-     "churches"
-    ],
-    [
-     2.15,
-     2.534,
-     "today"
-    ],
-    [
-     2.558,
-     2.805,
-     "have"
-    ],
-    [
-     2.821,
-     2.999,
-     "a"
-    ],
-    [
-     3.01,
-     3.326,
-     "dome"
-    ],
-    [
-     3.346,
-     3.524,
-     "too,"
-    ],
-    [
-     4.009,
-     4.291,
-     "and"
-    ],
-    [
-     4.31,
-     4.749,
-     "gold,"
-    ],
-    [
-     5.111,
-     5.392,
-     "and"
-    ],
-    [
-     5.41,
-     5.925,
-     "icons."
-    ],
-    [
-     6.482,
-     6.676,
-     "At"
-    ],
-    [
-     6.689,
-     7.107,
-     "church,"
-    ],
-    [
-     7.593,
-     7.961,
-     "heaven"
-    ],
-    [
-     7.985,
-     8.287,
-     "comes"
-    ],
-    [
-     8.307,
-     8.675,
-     "close"
-    ],
-    [
-     8.698,
-     8.869,
-     "to"
-    ],
-    [
-     8.88,
-     9.051,
-     "us!"
-    ]
-   ],
-   "dur": 9.39
   }
  }
 }

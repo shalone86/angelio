@@ -29,6 +29,7 @@ thumb:
     - { figure: child-girl-idle, size: 1.0, pos: [1.25, 0, 0.3], face: -0.2, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#a8703e", dress: "#e88aa8", shoes: "#3a2a20" } }
 stage:
   set: cloister-class
+  mouths: true               # small block mouths (his yes, Dec 28)
   cast:
     monk: { body: man, figure: monk-brown-idle, mark: host, poses: { sheet: monk-poses }, recolor: { "#ff9966": "#4a3122", "#ff9999": "#8f6a3a", "#d8c7a0": "#8f6a3a" }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
     # the class is a mix of children (his note, Dec 21)
@@ -72,7 +73,7 @@ stage:
     sick:
       set: sick-day
       cast:
-        ill: { body: child, figure: child-asleep, eyes: normal, mark: bed, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#7fb0e0", shoes: "#7fb0e0" } }
+        ill: { body: child, figure: child-asleep, eyes: normal, mark: bed, sick: true, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#7fb0e0", shoes: "#7fb0e0" } }
         mom-s: { body: woman, figure: woman-idle, mark: by-bed, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
 
 sections:
@@ -103,6 +104,7 @@ sections:
       That is why we call it the Lord's Day.
     cues:
       - { at: 0, mary-m: { pose: pray-standing } }
+      - { at: But on Sunday, jesus-g: { mouth: smile } }
       - { at: So every, go: home, camera: wide, monk: point, kid: hands-back }
       - { at: That is why, monk: hands-back, kid: stand }
 

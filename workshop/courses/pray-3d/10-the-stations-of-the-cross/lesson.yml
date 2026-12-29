@@ -32,6 +32,7 @@ thumb:
 
 stage:
   set: sisters-garden
+  mouths: true               # small block mouths (his yes, Dec 28)
   cast:
     sister: { body: woman, figure: east-nun-idle, mark: host, hidden: true, poses: { sheet: east-nun-poses }, look: { hair: "#111111", eyes: "#2a1a10", skin: "#8a5636" } }
     kid: { body: child-girl, figure: child-girl-idle, mark: kid, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#c99468", dress: "#e07a4a", shoes: "#3a2a20" } }
@@ -251,7 +252,7 @@ sections:
       We thank him, and we stay with him. And the way doesn't end at the tomb. Jesus rose from the dead! He is alive!
     cues:
       - { at: 0, go: friday, camera: wide }
-      - { at: And the way, go: easter, camera: risen, light: tomb.stone }
+      - { at: And the way, go: easter, camera: risen, light: tomb.stone, jesus-e: { mouth: smile } }
 
   - id: why-q
     say: "Why did Jesus give his life for us? because he was lost, because he loves us, or because he was sleepy?"

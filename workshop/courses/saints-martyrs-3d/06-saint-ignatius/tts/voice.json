@@ -1,650 +1,6 @@
 {
  "speaker": "qwen:men-saints",
  "lines": {
-  "lead-3b": {
-   "text": "Seven! And in one of his letters, he wrote,",
-   "key": "qwen:men-saints|0.95|Seven! And in one of his letters, he wrote,",
-   "words": [
-    [
-     0.401,
-     0.733,
-     "Seven!"
-    ],
-    [
-     1.686,
-     1.834,
-     "And"
-    ],
-    [
-     1.843,
-     1.95,
-     "in"
-    ],
-    [
-     1.957,
-     2.105,
-     "one"
-    ],
-    [
-     2.114,
-     2.221,
-     "of"
-    ],
-    [
-     2.228,
-     2.375,
-     "his"
-    ],
-    [
-     2.385,
-     2.615,
-     "letters,"
-    ],
-    [
-     2.629,
-     2.736,
-     "he"
-    ],
-    [
-     2.743,
-     2.931,
-     "wrote,"
-    ]
-   ],
-   "dur": 3.116
-  },
-  "quote-1": {
-   "text": "wherever Jesus Christ is, there is the Catholic Church.",
-   "key": "qwen:men-saints|0.855|wherever Jesus Christ is, there is the Catholic Church.|[[\"wherever Jesus Christ is, there is the Catholic Church.\", \"qwen:saint-john-old\", 0.95]]",
-   "words": [
-    [
-     0.603,
-     1.162,
-     "wherever"
-    ],
-    [
-     1.197,
-     1.756,
-     "Jesus"
-    ],
-    [
-     1.792,
-     2.35,
-     "Christ"
-    ],
-    [
-     2.386,
-     2.606,
-     "is,"
-    ],
-    [
-     3.204,
-     3.464,
-     "there"
-    ],
-    [
-     3.48,
-     3.668,
-     "is"
-    ],
-    [
-     3.68,
-     3.867,
-     "the"
-    ],
-    [
-     3.879,
-     4.355,
-     "Catholic"
-    ],
-    [
-     4.385,
-     4.789,
-     "Church."
-    ]
-   ],
-   "dur": 5.075
-  },
-  "explain-3": {
-   "text": "Those are very special words. In all the old writings we have, he is the first one to say Catholic Church! Catholic means for everyone, everywhere.",
-   "key": "qwen:men-saints|0.95|Those are very special words. In all the old writings we have, he is the first one to say Catholic Church! Catholic means for everyone, everywhere.",
-   "words": [
-    [
-     0.461,
-     0.737,
-     "Those"
-    ],
-    [
-     0.755,
-     0.911,
-     "are"
-    ],
-    [
-     0.921,
-     1.197,
-     "very"
-    ],
-    [
-     1.214,
-     1.61,
-     "special"
-    ],
-    [
-     1.636,
-     1.911,
-     "words."
-    ],
-    [
-     2.695,
-     2.846,
-     "In"
-    ],
-    [
-     2.855,
-     3.006,
-     "all"
-    ],
-    [
-     3.016,
-     3.167,
-     "the"
-    ],
-    [
-     3.176,
-     3.443,
-     "old"
-    ],
-    [
-     3.46,
-     3.901,
-     "writings"
-    ],
-    [
-     3.929,
-     4.08,
-     "we"
-    ],
-    [
-     4.089,
-     4.298,
-     "have,"
-    ],
-    [
-     4.595,
-     4.752,
-     "he"
-    ],
-    [
-     4.762,
-     4.918,
-     "is"
-    ],
-    [
-     4.928,
-     5.085,
-     "the"
-    ],
-    [
-     5.095,
-     5.371,
-     "first"
-    ],
-    [
-     5.389,
-     5.606,
-     "one"
-    ],
-    [
-     5.62,
-     5.776,
-     "to"
-    ],
-    [
-     5.786,
-     6.003,
-     "say"
-    ],
-    [
-     6.016,
-     6.414,
-     "Catholic"
-    ],
-    [
-     6.439,
-     6.776,
-     "Church!"
-    ],
-    [
-     7.486,
-     7.888,
-     "Catholic"
-    ],
-    [
-     7.914,
-     8.194,
-     "means"
-    ],
-    [
-     8.212,
-     8.432,
-     "for"
-    ],
-    [
-     8.446,
-     8.909,
-     "everyone,"
-    ],
-    [
-     9.339,
-     9.828,
-     "everywhere."
-    ]
-   ],
-   "dur": 9.981
-  },
-  "letter-q": {
-   "text": "Tap the letter!",
-   "key": "qwen:men-saints|0.95|Tap the letter!",
-   "words": [
-    [
-     0.618,
-     0.835,
-     "Tap"
-    ],
-    [
-     0.849,
-     1.006,
-     "the"
-    ],
-    [
-     1.016,
-     1.293,
-     "letter!"
-    ]
-   ],
-   "dur": 1.473
-  },
-  "letter-q-recap": {
-   "text": "True or false? Catholic means for everyone, everywhere.",
-   "key": "qwen:men-saints|0.95|True or false? Catholic means for everyone, everywhere.",
-   "words": [
-    [
-     0.445,
-     0.711,
-     "True"
-    ],
-    [
-     0.728,
-     0.921,
-     "or"
-    ],
-    [
-     0.933,
-     1.273,
-     "false?"
-    ],
-    [
-     2.053,
-     2.456,
-     "Catholic"
-    ],
-    [
-     2.481,
-     2.762,
-     "means"
-    ],
-    [
-     2.78,
-     2.999,
-     "for"
-    ],
-    [
-     3.013,
-     3.476,
-     "everyone,"
-    ],
-    [
-     3.906,
-     4.396,
-     "everywhere."
-    ]
-   ],
-   "dur": 4.548
-  },
-  "remember": {
-   "text": "Let's remember! Five quick questions.",
-   "key": "qwen:men-saints|0.95|Let's remember! Five quick questions.",
-   "words": [
-    [
-     0.219,
-     0.422,
-     "Let's"
-    ],
-    [
-     0.435,
-     0.771,
-     "remember!"
-    ],
-    [
-     1.979,
-     2.309,
-     "Five"
-    ],
-    [
-     2.33,
-     2.661,
-     "quick"
-    ],
-    [
-     2.682,
-     3.371,
-     "questions."
-    ]
-   ],
-   "dur": 3.537
-  },
-  "lead-1": {
-   "text": "Ignatius lived a very long time ago, when some of Jesus' own friends were still alive. When he was young, he listened to one of them. It was the apostle John! John told him all about Jesus. Later, Ignatius became the bishop of a big city named Antioch. That is where the friends of Jesus were first called Christians!",
-   "key": "qwen:men-saints|0.95|Ignatius lived a very long time ago, when some of Jesus' own friends were still alive. When he was young, he listened to one of them. It was the apostle John! John told him all about Jesus. Later, Ignatius became the bishop of a big city named Antioch. That is where the friends of Jesus were first called Christians!",
-   "words": [
-    [
-     0.468,
-     1.043,
-     "Ignatius"
-    ],
-    [
-     1.08,
-     1.356,
-     "lived"
-    ],
-    [
-     1.374,
-     1.53,
-     "a"
-    ],
-    [
-     1.54,
-     1.815,
-     "very"
-    ],
-    [
-     1.833,
-     2.049,
-     "long"
-    ],
-    [
-     2.063,
-     2.339,
-     "time"
-    ],
-    [
-     2.356,
-     2.632,
-     "ago,"
-    ],
-    [
-     2.998,
-     3.19,
-     "when"
-    ],
-    [
-     3.202,
-     3.394,
-     "some"
-    ],
-    [
-     3.406,
-     3.545,
-     "of"
-    ],
-    [
-     3.554,
-     3.905,
-     "Jesus'"
-    ],
-    [
-     3.928,
-     4.12,
-     "own"
-    ],
-    [
-     4.132,
-     4.483,
-     "friends"
-    ],
-    [
-     4.506,
-     4.644,
-     "were"
-    ],
-    [
-     4.653,
-     4.898,
-     "still"
-    ],
-    [
-     4.914,
-     5.212,
-     "alive."
-    ],
-    [
-     6.084,
-     6.314,
-     "When"
-    ],
-    [
-     6.329,
-     6.495,
-     "he"
-    ],
-    [
-     6.505,
-     6.735,
-     "was"
-    ],
-    [
-     6.75,
-     6.979,
-     "young,"
-    ],
-    [
-     7.244,
-     7.365,
-     "he"
-    ],
-    [
-     7.373,
-     7.679,
-     "listened"
-    ],
-    [
-     7.699,
-     7.82,
-     "to"
-    ],
-    [
-     7.827,
-     7.994,
-     "one"
-    ],
-    [
-     8.005,
-     8.126,
-     "of"
-    ],
-    [
-     8.134,
-     8.301,
-     "them."
-    ],
-    [
-     9.098,
-     9.284,
-     "It"
-    ],
-    [
-     9.296,
-     9.554,
-     "was"
-    ],
-    [
-     9.571,
-     9.757,
-     "the"
-    ],
-    [
-     9.769,
-     10.242,
-     "apostle"
-    ],
-    [
-     10.272,
-     10.602,
-     "John!"
-    ],
-    [
-     11.528,
-     11.8,
-     "John"
-    ],
-    [
-     11.817,
-     12.147,
-     "told"
-    ],
-    [
-     12.168,
-     12.381,
-     "him"
-    ],
-    [
-     12.394,
-     12.548,
-     "all"
-    ],
-    [
-     12.557,
-     12.888,
-     "about"
-    ],
-    [
-     12.909,
-     13.298,
-     "Jesus."
-    ],
-    [
-     14.095,
-     14.414,
-     "Later,"
-    ],
-    [
-     14.646,
-     15.201,
-     "Ignatius"
-    ],
-    [
-     15.236,
-     15.617,
-     "became"
-    ],
-    [
-     15.641,
-     15.792,
-     "the"
-    ],
-    [
-     15.801,
-     16.124,
-     "bishop"
-    ],
-    [
-     16.145,
-     16.295,
-     "of"
-    ],
-    [
-     16.305,
-     16.455,
-     "a"
-    ],
-    [
-     16.464,
-     16.672,
-     "big"
-    ],
-    [
-     16.686,
-     16.951,
-     "city"
-    ],
-    [
-     16.968,
-     17.291,
-     "named"
-    ],
-    [
-     17.312,
-     17.693,
-     "Antioch."
-    ],
-    [
-     18.68,
-     18.882,
-     "That"
-    ],
-    [
-     18.894,
-     19.04,
-     "is"
-    ],
-    [
-     19.049,
-     19.251,
-     "where"
-    ],
-    [
-     19.264,
-     19.41,
-     "the"
-    ],
-    [
-     19.419,
-     19.789,
-     "friends"
-    ],
-    [
-     19.812,
-     19.958,
-     "of"
-    ],
-    [
-     19.967,
-     20.337,
-     "Jesus"
-    ],
-    [
-     20.361,
-     20.507,
-     "were"
-    ],
-    [
-     20.516,
-     20.774,
-     "first"
-    ],
-    [
-     20.79,
-     21.048,
-     "called"
-    ],
-    [
-     21.064,
-     21.602,
-     "Christians!"
-    ]
-   ],
-   "dur": 21.815
-  },
   "john-q": {
    "text": "Which apostle did Ignatius listen to? Saint John, Saint Thomas, or Saint Andrew?",
    "key": "qwen:men-saints|0.95|Which apostle did Ignatius listen to? Saint John, Saint Thomas, or Saint Andrew?",
@@ -790,8 +146,8 @@
    "dur": 6.316
   },
   "lead-2": {
-   "text": "Saint John! But in those days, the emperor was against the Christians. His soldiers took Ignatius away, all the way to Rome. It was a long, hard trip, over land and over sea. But in many towns, Christians came to meet him. And he told them, Stay close to Jesus, and stay close to each other!",
-   "key": "qwen:men-saints|0.95|Saint John! But in those days, the emperor was against the Christians. His soldiers took Ignatius away, all the way to Rome. It was a long, hard trip, over land and over sea. But in many towns, Christians came to meet him. And he told them, Stay close to Jesus, and stay close to each other!|[[\"Saint John!\", \"qwen:men-saints\", 0.95], [\"But in those days, the emperor was against the Christians.\", \"qwen:men-saints\", 0.95], [\"His soldiers took Ignatius away, all the way to Rome.\", \"qwen:men-saints\", 0.95], [\"It was a long, hard trip, over land and over sea.\", \"qwen:men-saints\", 0.95], [\"But in many towns, Christians came to meet him.\", \"qwen:men-saints\", 0.95], [\"And he told them,\", \"qwen:men-saints\", 0.95], [\"Stay close to Jesus, and stay close to each other!\", \"qwen:saint-john-old\", 0.95]]",
+   "text": "Saint John! But around the year 110, the emperor was against the Christians. His soldiers took Ignatius away, all the way to Rome. It was a long, hard trip, over land and over sea. But in many towns, Christians came to meet him. And he told them, Stay close to Jesus, and stay close to each other!",
+   "key": "qwen:men-saints|0.95|Saint John! But around the year 110, the emperor was against the Christians. His soldiers took Ignatius away, all the way to Rome. It was a long, hard trip, over land and over sea. But in many towns, Christians came to meet him. And he told them, Stay close to Jesus, and stay close to each other!|{\"110\": \"one ten\"}|[[\"Saint John!\", \"qwen:men-saints\", 0.95], [\"But around the year 110, the emperor was against the Christians.\", \"qwen:men-saints\", 0.95], [\"His soldiers took Ignatius away, all the way to Rome.\", \"qwen:men-saints\", 0.95], [\"It was a long, hard trip, over land and over sea.\", \"qwen:men-saints\", 0.95], [\"But in many towns, Christians came to meet him.\", \"qwen:men-saints\", 0.95], [\"And he told them,\", \"qwen:men-saints\", 0.95], [\"Stay close to Jesus, and stay close to each other!\", \"qwen:saint-john-old\", 0.95]]",
    "words": [
     [
      0.309,
@@ -804,277 +160,282 @@
      "John!"
     ],
     [
-     1.686,
-     1.887,
+     1.668,
+     1.84,
      "But"
     ],
     [
-     1.9,
-     2.046,
-     "in"
+     1.851,
+     2.168,
+     "around"
     ],
     [
-     2.055,
-     2.313,
-     "those"
-    ],
-    [
-     2.33,
-     2.587,
-     "days,"
-    ],
-    [
-     2.604,
-     2.75,
+     2.188,
+     2.312,
      "the"
     ],
     [
-     2.759,
-     3.129,
+     2.32,
+     2.493,
+     "year"
+    ],
+    [
+     2.504,
+     3.156,
+     "110,"
+    ],
+    [
+     3.461,
+     3.591,
+     "the"
+    ],
+    [
+     3.6,
+     3.93,
      "emperor"
     ],
     [
-     3.152,
-     3.354,
+     3.951,
+     4.131,
      "was"
     ],
     [
-     3.367,
-     3.737,
+     4.143,
+     4.473,
      "against"
     ],
     [
-     3.761,
-     3.906,
+     4.494,
+     4.624,
      "the"
     ],
     [
-     3.916,
-     4.454,
+     4.632,
+     5.113,
      "Christians."
     ],
     [
-     5.264,
-     5.455,
+     5.938,
+     6.129,
      "His"
     ],
     [
-     5.468,
-     5.923,
+     6.141,
+     6.597,
      "soldiers"
     ],
     [
-     5.953,
-     6.143,
+     6.626,
+     6.817,
      "took"
     ],
     [
-     6.156,
-     6.665,
+     6.829,
+     7.338,
      "Ignatius"
     ],
     [
-     6.697,
-     6.941,
+     7.371,
+     7.615,
      "away,"
     ],
     [
-     6.957,
-     7.094,
+     7.63,
+     7.768,
      "all"
     ],
     [
-     7.103,
-     7.241,
+     7.777,
+     7.915,
      "the"
     ],
     [
-     7.25,
-     7.441,
+     7.924,
+     8.114,
      "way"
     ],
     [
-     7.453,
-     7.591,
+     8.127,
+     8.264,
      "to"
     ],
     [
-     7.6,
-     7.843,
+     8.273,
+     8.517,
      "Rome."
     ],
     [
-     8.756,
-     9.064,
+     9.43,
+     9.738,
      "It"
     ],
     [
-     9.084,
-     9.511,
+     9.758,
+     10.184,
      "was"
     ],
     [
-     9.538,
-     9.846,
+     10.212,
+     10.52,
      "a"
     ],
     [
-     9.866,
-     10.293,
+     10.54,
+     10.966,
      "long,"
     ],
     [
-     10.802,
-     11.123,
+     11.475,
+     11.796,
      "hard"
     ],
     [
-     11.143,
-     11.464,
+     11.817,
+     12.138,
      "trip,"
     ],
     [
-     11.642,
-     11.788,
+     12.316,
+     12.462,
      "over"
     ],
     [
-     11.798,
-     11.944,
+     12.471,
+     12.617,
      "land"
     ],
     [
-     11.953,
-     12.067,
+     12.627,
+     12.741,
      "and"
     ],
     [
-     12.075,
-     12.221,
+     12.748,
+     12.895,
      "over"
     ],
     [
-     12.23,
-     12.313,
+     12.904,
+     12.986,
      "sea."
     ],
     [
-     13.337,
-     13.512,
+     14.011,
+     14.186,
      "But"
     ],
     [
-     13.523,
-     13.649,
+     14.197,
+     14.323,
      "in"
     ],
     [
-     13.657,
-     13.88,
+     14.331,
+     14.554,
      "many"
     ],
     [
-     13.894,
-     14.166,
+     14.568,
+     14.839,
      "towns,"
     ],
     [
-     14.183,
-     14.648,
+     14.857,
+     15.322,
      "Christians"
     ],
     [
-     14.678,
-     14.901,
+     15.352,
+     15.575,
      "came"
     ],
     [
-     14.915,
-     15.041,
+     15.589,
+     15.715,
      "to"
     ],
     [
-     15.049,
-     15.224,
+     15.723,
+     15.897,
      "meet"
     ],
     [
-     15.235,
-     15.409,
+     15.909,
+     16.083,
      "him."
     ],
     [
-     16.247,
-     16.401,
+     16.921,
+     17.074,
      "And"
     ],
     [
-     16.411,
-     16.522,
+     17.084,
+     17.195,
      "he"
     ],
     [
-     16.529,
-     16.768,
+     17.202,
+     17.441,
      "told"
     ],
     [
-     16.783,
-     16.936,
+     17.457,
+     17.61,
      "them,"
     ],
     [
-     18.732,
-     19.101,
+     19.406,
+     19.775,
      "Stay"
     ],
     [
-     19.125,
-     19.574,
+     19.798,
+     20.248,
      "close"
     ],
     [
-     19.603,
-     19.811,
+     20.276,
+     20.485,
      "to"
     ],
     [
-     19.825,
-     20.354,
+     20.498,
+     21.028,
      "Jesus,"
     ],
     [
-     20.8,
-     21.073,
+     21.474,
+     21.746,
      "and"
     ],
     [
-     21.09,
-     21.438,
+     21.764,
+     22.112,
      "stay"
     ],
     [
-     21.461,
-     21.884,
+     22.134,
+     22.558,
      "close"
     ],
     [
-     21.912,
-     22.108,
+     22.585,
+     22.782,
      "to"
     ],
     [
-     22.121,
-     22.393,
+     22.795,
+     23.067,
      "each"
     ],
     [
-     22.411,
-     22.683,
+     23.084,
+     23.357,
      "other!"
     ]
    ],
-   "dur": 22.869
+   "dur": 23.543
   },
   "rome-q": {
    "text": "Where did the soldiers take Ignatius? To the desert, to Egypt, or to Rome?",
@@ -1540,6 +901,316 @@
     ]
    ],
    "dur": 6.316
+  },
+  "lead-3b": {
+   "text": "Seven! And in one of his letters, he wrote,",
+   "key": "qwen:men-saints|0.95|Seven! And in one of his letters, he wrote,",
+   "words": [
+    [
+     0.401,
+     0.733,
+     "Seven!"
+    ],
+    [
+     1.686,
+     1.834,
+     "And"
+    ],
+    [
+     1.843,
+     1.95,
+     "in"
+    ],
+    [
+     1.957,
+     2.105,
+     "one"
+    ],
+    [
+     2.114,
+     2.221,
+     "of"
+    ],
+    [
+     2.228,
+     2.375,
+     "his"
+    ],
+    [
+     2.385,
+     2.615,
+     "letters,"
+    ],
+    [
+     2.629,
+     2.736,
+     "he"
+    ],
+    [
+     2.743,
+     2.931,
+     "wrote,"
+    ]
+   ],
+   "dur": 3.116
+  },
+  "quote-1": {
+   "text": "wherever Jesus Christ is, there is the Catholic Church.",
+   "key": "qwen:men-saints|0.855|wherever Jesus Christ is, there is the Catholic Church.|[[\"wherever Jesus Christ is, there is the Catholic Church.\", \"qwen:saint-john-old\", 0.95]]",
+   "words": [
+    [
+     0.603,
+     1.162,
+     "wherever"
+    ],
+    [
+     1.197,
+     1.756,
+     "Jesus"
+    ],
+    [
+     1.792,
+     2.35,
+     "Christ"
+    ],
+    [
+     2.386,
+     2.606,
+     "is,"
+    ],
+    [
+     3.204,
+     3.464,
+     "there"
+    ],
+    [
+     3.48,
+     3.668,
+     "is"
+    ],
+    [
+     3.68,
+     3.867,
+     "the"
+    ],
+    [
+     3.879,
+     4.355,
+     "Catholic"
+    ],
+    [
+     4.385,
+     4.789,
+     "Church."
+    ]
+   ],
+   "dur": 5.075
+  },
+  "explain-3": {
+   "text": "Those are very special words. In all the old writings we have, he is the first one to say Catholic Church! Catholic means for everyone, everywhere.",
+   "key": "qwen:men-saints|0.95|Those are very special words. In all the old writings we have, he is the first one to say Catholic Church! Catholic means for everyone, everywhere.",
+   "words": [
+    [
+     0.461,
+     0.737,
+     "Those"
+    ],
+    [
+     0.755,
+     0.911,
+     "are"
+    ],
+    [
+     0.921,
+     1.197,
+     "very"
+    ],
+    [
+     1.214,
+     1.61,
+     "special"
+    ],
+    [
+     1.636,
+     1.911,
+     "words."
+    ],
+    [
+     2.695,
+     2.846,
+     "In"
+    ],
+    [
+     2.855,
+     3.006,
+     "all"
+    ],
+    [
+     3.016,
+     3.167,
+     "the"
+    ],
+    [
+     3.176,
+     3.443,
+     "old"
+    ],
+    [
+     3.46,
+     3.901,
+     "writings"
+    ],
+    [
+     3.929,
+     4.08,
+     "we"
+    ],
+    [
+     4.089,
+     4.298,
+     "have,"
+    ],
+    [
+     4.595,
+     4.752,
+     "he"
+    ],
+    [
+     4.762,
+     4.918,
+     "is"
+    ],
+    [
+     4.928,
+     5.085,
+     "the"
+    ],
+    [
+     5.095,
+     5.371,
+     "first"
+    ],
+    [
+     5.389,
+     5.606,
+     "one"
+    ],
+    [
+     5.62,
+     5.776,
+     "to"
+    ],
+    [
+     5.786,
+     6.003,
+     "say"
+    ],
+    [
+     6.016,
+     6.414,
+     "Catholic"
+    ],
+    [
+     6.439,
+     6.776,
+     "Church!"
+    ],
+    [
+     7.486,
+     7.888,
+     "Catholic"
+    ],
+    [
+     7.914,
+     8.194,
+     "means"
+    ],
+    [
+     8.212,
+     8.432,
+     "for"
+    ],
+    [
+     8.446,
+     8.909,
+     "everyone,"
+    ],
+    [
+     9.339,
+     9.828,
+     "everywhere."
+    ]
+   ],
+   "dur": 9.981
+  },
+  "letter-q": {
+   "text": "Tap the letter!",
+   "key": "qwen:men-saints|0.95|Tap the letter!",
+   "words": [
+    [
+     0.618,
+     0.835,
+     "Tap"
+    ],
+    [
+     0.849,
+     1.006,
+     "the"
+    ],
+    [
+     1.016,
+     1.293,
+     "letter!"
+    ]
+   ],
+   "dur": 1.473
+  },
+  "letter-q-recap": {
+   "text": "True or false? Catholic means for everyone, everywhere.",
+   "key": "qwen:men-saints|0.95|True or false? Catholic means for everyone, everywhere.",
+   "words": [
+    [
+     0.445,
+     0.711,
+     "True"
+    ],
+    [
+     0.728,
+     0.921,
+     "or"
+    ],
+    [
+     0.933,
+     1.273,
+     "false?"
+    ],
+    [
+     2.053,
+     2.456,
+     "Catholic"
+    ],
+    [
+     2.481,
+     2.762,
+     "means"
+    ],
+    [
+     2.78,
+     2.999,
+     "for"
+    ],
+    [
+     3.013,
+     3.476,
+     "everyone,"
+    ],
+    [
+     3.906,
+     4.396,
+     "everywhere."
+    ]
+   ],
+   "dur": 4.548
   },
   "lead-4": {
    "text": "At last, they came to Rome. His friends there wanted to save him. But Ignatius wasn't afraid to die for Jesus. He had written to them,",
@@ -2378,6 +2049,38 @@
    ],
    "dur": 16.635
   },
+  "remember": {
+   "text": "Let's remember! Five quick questions.",
+   "key": "qwen:men-saints|0.95|Let's remember! Five quick questions.",
+   "words": [
+    [
+     0.219,
+     0.422,
+     "Let's"
+    ],
+    [
+     0.435,
+     0.771,
+     "remember!"
+    ],
+    [
+     1.979,
+     2.309,
+     "Five"
+    ],
+    [
+     2.33,
+     2.661,
+     "quick"
+    ],
+    [
+     2.682,
+     3.371,
+     "questions."
+    ]
+   ],
+   "dur": 3.537
+  },
   "goodbye": {
    "text": "Great remembering! In the Latin Church, the feast of Saint Ignatius is October 17. In Byzantine churches, it is December 20. Today, you can write a letter to someone, and tell them that Jesus loves them. Saint Ignatius, pray for us!",
    "key": "qwen:men-saints|0.95|Great remembering! In the Latin Church, the feast of Saint Ignatius is October 17. In Byzantine churches, it is December 20. Today, you can write a letter to someone, and tell them that Jesus loves them. Saint Ignatius, pray for us!|{\"December 20\": \"December twentieth\", \"October 17\": \"October seventeenth\"}",
@@ -2589,6 +2292,308 @@
     ]
    ],
    "dur": 16.888
+  },
+  "lead-1": {
+   "text": "Ignatius was born around the year 50, when some of Jesus' own friends were still alive. When he was young, he listened to one of them. It was the apostle John! John told him all about Jesus. Later, Ignatius became the bishop of Antioch, a very big city. That is where the friends of Jesus were first called Christians!",
+   "key": "qwen:men-saints|0.95|Ignatius was born around the year 50, when some of Jesus' own friends were still alive. When he was young, he listened to one of them. It was the apostle John! John told him all about Jesus. Later, Ignatius became the bishop of Antioch, a very big city. That is where the friends of Jesus were first called Christians!|{\"50\": \"fifty\"}",
+   "words": [
+    [
+     0.454,
+     1.023,
+     "Ignatius"
+    ],
+    [
+     1.06,
+     1.273,
+     "was"
+    ],
+    [
+     1.287,
+     1.559,
+     "born"
+    ],
+    [
+     1.577,
+     1.968,
+     "around"
+    ],
+    [
+     1.993,
+     2.147,
+     "the"
+    ],
+    [
+     2.157,
+     2.37,
+     "year"
+    ],
+    [
+     2.384,
+     2.716,
+     "50,"
+    ],
+    [
+     3.231,
+     3.413,
+     "when"
+    ],
+    [
+     3.425,
+     3.608,
+     "some"
+    ],
+    [
+     3.62,
+     3.752,
+     "of"
+    ],
+    [
+     3.76,
+     4.096,
+     "Jesus'"
+    ],
+    [
+     4.117,
+     4.3,
+     "own"
+    ],
+    [
+     4.312,
+     4.647,
+     "friends"
+    ],
+    [
+     4.668,
+     4.8,
+     "were"
+    ],
+    [
+     4.809,
+     5.043,
+     "still"
+    ],
+    [
+     5.057,
+     5.342,
+     "alive."
+    ],
+    [
+     6.253,
+     6.482,
+     "When"
+    ],
+    [
+     6.497,
+     6.663,
+     "he"
+    ],
+    [
+     6.674,
+     6.903,
+     "was"
+    ],
+    [
+     6.918,
+     7.148,
+     "young,"
+    ],
+    [
+     7.413,
+     7.533,
+     "he"
+    ],
+    [
+     7.541,
+     7.848,
+     "listened"
+    ],
+    [
+     7.867,
+     7.988,
+     "to"
+    ],
+    [
+     7.996,
+     8.163,
+     "one"
+    ],
+    [
+     8.173,
+     8.294,
+     "of"
+    ],
+    [
+     8.302,
+     8.469,
+     "them."
+    ],
+    [
+     9.267,
+     9.453,
+     "It"
+    ],
+    [
+     9.465,
+     9.723,
+     "was"
+    ],
+    [
+     9.739,
+     9.926,
+     "the"
+    ],
+    [
+     9.938,
+     10.411,
+     "apostle"
+    ],
+    [
+     10.441,
+     10.771,
+     "John!"
+    ],
+    [
+     11.697,
+     11.968,
+     "John"
+    ],
+    [
+     11.985,
+     12.316,
+     "told"
+    ],
+    [
+     12.337,
+     12.549,
+     "him"
+    ],
+    [
+     12.563,
+     12.716,
+     "all"
+    ],
+    [
+     12.726,
+     13.056,
+     "about"
+    ],
+    [
+     13.077,
+     13.466,
+     "Jesus."
+    ],
+    [
+     14.265,
+     14.682,
+     "Later,"
+    ],
+    [
+     15.044,
+     15.62,
+     "Ignatius"
+    ],
+    [
+     15.657,
+     16.053,
+     "became"
+    ],
+    [
+     16.078,
+     16.234,
+     "the"
+    ],
+    [
+     16.244,
+     16.58,
+     "bishop"
+    ],
+    [
+     16.602,
+     16.758,
+     "of"
+    ],
+    [
+     16.768,
+     17.164,
+     "Antioch,"
+    ],
+    [
+     17.609,
+     17.764,
+     "a"
+    ],
+    [
+     17.774,
+     18.049,
+     "very"
+    ],
+    [
+     18.067,
+     18.282,
+     "big"
+    ],
+    [
+     18.296,
+     18.571,
+     "city."
+    ],
+    [
+     19.438,
+     19.639,
+     "That"
+    ],
+    [
+     19.652,
+     19.798,
+     "is"
+    ],
+    [
+     19.807,
+     20.009,
+     "where"
+    ],
+    [
+     20.022,
+     20.168,
+     "the"
+    ],
+    [
+     20.177,
+     20.547,
+     "friends"
+    ],
+    [
+     20.57,
+     20.716,
+     "of"
+    ],
+    [
+     20.725,
+     21.095,
+     "Jesus"
+    ],
+    [
+     21.119,
+     21.264,
+     "were"
+    ],
+    [
+     21.274,
+     21.531,
+     "first"
+    ],
+    [
+     21.548,
+     21.806,
+     "called"
+    ],
+    [
+     21.822,
+     22.36,
+     "Christians!"
+    ]
+   ],
+   "dur": 22.573
   }
  }
 }

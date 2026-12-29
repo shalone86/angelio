@@ -2,7 +2,7 @@
 
 import { SUBJECTS, APP_LIST } from "./apps.js";
 import { jingleOnce } from "./jingle.js";
-import { ofTheDay } from "./day-picks.js";
+import { ofTheDay, lessonsOfTheDay } from "./day-picks.js";
 import { inProgress, doneToday, TRACKS } from "./today.js";
 import { initGamepad } from "./gamepad.js";
 import { nextFact, factHtml } from "./did-you-know.js";
@@ -32,31 +32,27 @@ catalog.innerHTML = SUBJECTS.filter((s) => subject ? s.id === subject : !s.page)
   return `<section class="subject" id="${s.id}" aria-label="${esc(s.title)} apps" style="--c:${s.color}">${heading}<div class="tiles">${live.map(tile).join("")}</div></section>`;
 }).join("");
 
-// Watch & Sing's box: the app, plus today's course, lesson and song (the same picks as inside the app).
+// Watch & Sing's box: the app, plus a new lesson from each topic (season, saints, history, the Catechism) and a song, different every day. His kids swipe a row and pick a video themselves and
+// hardly ever open a course (his note, Dec 23, 2026), so there's no course here and one tap plays. A phone swipes; a wide screen shows two rows.
 // ?date=2026-12-10 (or localStorage "watch:date", like Watch & Sing) previews another day.
 const today = (() => {
   let d = new URLSearchParams(location.search).get("date");
   if (!d) { try { d = localStorage.getItem("watch:date"); } catch { /* none */ } }
   return /^\d{4}-\d{2}-\d{2}$/.test(d ?? "") ? d : new Date();
 })();
-const dayTile = (href, label, title, pic, emoji) => `
+const dayTile = (href, label, title, pic) => `
   <div class="tile day">
     <a class="tile-go" href="${href}" aria-label="${esc(label)}: ${esc(title)}">
-      <span class="day-pic">${pic ? `<img src="/watch/${esc(pic)}" alt="" loading="lazy">` : ""}${emoji ? `<span class="day-emoji" aria-hidden="true">${esc(emoji)}</span>` : ""}</span>
+      <span class="day-pic">${pic ? `<img src="/watch/${esc(pic)}" alt="" loading="lazy">` : ""}</span>
       <small>${esc(label)}</small><b>${esc(title)}</b>
     </a>
     <button type="button" class="tile-say" data-say="${esc(`${label}: ${title}`)}" aria-label="Hear it">🔊</button>
   </div>`;
 const faithTiles = document.querySelector("#faith .tiles");
 if (faithTiles) fetch("/watch/data/library.json").then((r) => r.json()).then((lib) => {
-  const lessons = lib.lessons.filter((x) => !x.hidden), songs = lib.songs.filter((x) => !x.hidden);
-  const ids = new Set(lessons.map((x) => x.id));
-  const courses = lib.courses.map((c) => ({ ...c, items: c.items.filter((i) => ids.has(i)) })).filter((c) => c.items.length);
-  const course = ofTheDay(courses, 5, today), lesson = ofTheDay(lessons, 0, today), song = ofTheDay(songs, 3, today);
-  const first = course && lessons.find((l) => l.id === course.items[0]);
+  const lessons = lib.lessons.filter((x) => !x.hidden), song = ofTheDay(lib.songs.filter((x) => !x.hidden), 3, today);
   faithTiles.insertAdjacentHTML("beforeend",
-    (course ? dayTile(`/watch/#/course/${course.id}`, "Course of the day", course.title, first?.poster, course.emoji) : "")
-    + (lesson ? dayTile(`/watch/#/lesson/${lesson.id}`, "Lesson of the day", lesson.title, lesson.poster) : "")
+    lessonsOfTheDay(lessons, lib.courses, today).map((l) => dayTile(`/watch/#/lesson/${l.id}`, l.from || "Lesson", l.title, l.poster)).join("")
     + (song ? dayTile(`/watch/#/song/${song.id}`, "Song of the day", song.title, song.poster) : ""));
 }).catch(() => {});
 
@@ -162,10 +158,11 @@ if (codeForm) showCode(getCode());
   let j;
   try { j = await (await fetch("/api/clips", code ? { headers: { "x-angelio-code": code } } : undefined)).json(); } catch { return; }
   const voices = (j.voices ?? []).filter((v) => v.lines > 0 || v.id === "f" || v.id === "m");
-  if (!voices.some((v) => v.lines > 0)) return;
+  const copied = await import("/voices/js/host-lines.js").catch(() => null); // Dad's and Mom's copied voices
+  if (!copied && !voices.some((v) => v.lines > 0)) return;
   // a short sample in their own voice: the first of the shared lines they recorded ("Great job!" if they did)
   const lines = await fetch("/admin/lines.json").then((r) => r.json()).then((x) => x.groups[0].lines.map((l) => l.text)).catch(() => []);
-  const { lineId } = await import("/letters/js/kit/tts.js");
+  const { lineId, lineKey } = await import("/letters/js/kit/tts.js");
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const draw = () => {
     const now = get("angelio:voice") || "f";
@@ -179,7 +176,9 @@ if (codeForm) showCode(getCode());
     if (!b) return;
     try { localStorage.setItem("angelio:voice", b.dataset.reader); } catch { /* storage blocked */ }
     draw();
-    const set = b.dataset.reader, idx = j.clips?.[set] ?? {};
+    const set = b.dataset.reader, great = lineId(lineKey("Great job!"));
+    if (copied?.HOST_LINES[set]?.split(" ").includes(great.slice(5))) return void new Audio(`/voices/said/${set}/${great}.m4a?v=${copied.HOST_VERSION}`).play().catch(() => {});
+    const idx = j.clips?.[set] ?? {};
     const sample = ["Great job!", ...lines].find((t) => idx[lineId(t)] != null);
     if (sample) new Audio(`/api/clip?set=${set}&id=${lineId(sample)}&v=${idx[lineId(sample)]}${set.startsWith("v-") && code ? `&code=${encodeURIComponent(code)}` : ""}`).play().catch(() => {});
   };

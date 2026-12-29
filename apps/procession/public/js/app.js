@@ -7,7 +7,8 @@ import { createRouter } from "./kit/router.js";
 import { speak, stop, whenQuiet } from "./kit/tts.js";
 import { sfx } from "./kit/sound.js";
 import * as FX from "./kit/fx.js";
-import { todayKey, todayLabel, dailySeed, dailyStage, vary } from "./kit/vary.js";
+import { todayKey, todayLabel, dailyStage, vary } from "./kit/vary.js";
+import { seeded } from "./decor-kit.js";
 import { pickPlay, firstVisit, coachFor } from "./kit/playfirst.js";
 import { honk } from "./honk.js";
 import { esc, say, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
@@ -35,7 +36,8 @@ const route = createRouter([
   [/^$/, () => viewHome()],
   [/^menu$/, () => viewHome(true)],
   [/^play(?:\/([a-z]+))?$/, viewPlay],
-  [/^grownups$/, () => viewGrownups(app, { about: `<p><b>Procession!</b> is a fast, gentle touch arcade game built from the
+  [/^grownups$/, () => viewGrownups(app, { about: `<p><b>For all ages.</b></p>
+    <p><b>Procession!</b> is a fast, gentle touch arcade game built from the
     Pico Parish PICO-8 game. Walk ahead of the procession to patch potholes, light street lamps, repair broken bridges, and wave cars &amp; pups off the road — or tap <b>◀ / ▶</b> to steer the procession cleanly around single-lane hazards! Unlock five helpers with special skills. Nothing is collected; best scores and Parish Bells stay on this device.</p>` })],
 ], { before() { stop(); FX.clearFx(); clearToasts(); document.body.classList.remove("proc-game"); } });
 
@@ -203,7 +205,7 @@ function viewPlay(stageId) {
   const multEl = app.querySelector("[data-mult]");
   const candlesEl = app.querySelector("[data-candles]");
 
-  const rng = daily ? dailySeed("procession", dateKey) : Math.random;
+  const rng = daily ? seeded(`procession:${dateKey}`) : Math.random; // (the day's own dice: a function, not a number)
   const g = newGame(stage, { crewId: who.id, crewIds: crews && { blue: crews.blue.id, red: crews.red.id }, rng, players: two ? 2 : 1 });
   const counters = two ? togetherCounters(app.querySelector(".proc-play"), { top: `${(app.querySelector(".hud")?.offsetHeight ?? 50) + 40}px` }) : null;
   const syncCounters = () => { if (counters) { counters.set("blue", g.by.blue); counters.set("red", g.by.red); } };
@@ -577,7 +579,7 @@ function viewPlay(stageId) {
   Promise.all([modelsPromise, housesPromise]).then(([models, houses]) => {
     if (!alive || !canvas.isConnected) return;
     try { road = createRoad(canvas, { models, houses, crewInfo: who, crews, together: two, flairId: activeFlair.id }); }
-    catch { road = null; say(bubble, "This screen can't show the road. Tap the ✕ to go back and pick another game!"); return; } // (no WebGL: a gentle message, the page stays usable)
+    catch { road = null; say(bubble, "This screen can't show the road. Tap the ✕ button to go back and pick another game!"); return; } // (no WebGL: a gentle message, the page stays usable)
     road.sync(g);
     syncHud();
     renderPins();

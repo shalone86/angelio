@@ -2870,191 +2870,181 @@
    "dur": 8.63
   },
   "lead-1": {
-   "text": "Ding dong! Do you hear the church bells? It's Sunday, and people are coming to church. Roman Catholics call it the Mass. Byzantine Catholics call it the Divine Liturgy. So what happens first? The Catechism says",
-   "key": "qwen:presenter-woman|1.0|Ding dong! Do you hear the church bells? It's Sunday, and people are coming to church. Roman Catholics call it the Mass. Byzantine Catholics call it the Divine Liturgy. So what happens first? The Catechism says",
+   "text": "Do you hear the church bells? It's Sunday, and people are coming to church. Roman Catholics call it the Mass. Byzantine Catholics call it the Divine Liturgy. So what happens first? The Catechism says",
+   "key": "qwen:presenter-woman|1.0|Do you hear the church bells? It's Sunday, and people are coming to church. Roman Catholics call it the Mass. Byzantine Catholics call it the Divine Liturgy. So what happens first? The Catechism says",
    "words": [
     [
-     0.566,
-     0.857,
-     "Ding"
-    ],
-    [
-     0.875,
-     1.165,
-     "dong!"
-    ],
-    [
-     2.092,
-     2.215,
+     0.652,
+     0.775,
      "Do"
     ],
     [
-     2.223,
-     2.347,
+     0.783,
+     0.907,
      "you"
     ],
     [
-     2.354,
-     2.525,
+     0.914,
+     1.085,
      "hear"
     ],
     [
-     2.536,
-     2.659,
+     1.096,
+     1.219,
      "the"
     ],
     [
-     2.667,
-     2.932,
+     1.227,
+     1.492,
      "church"
     ],
     [
-     2.949,
-     3.167,
+     1.509,
+     1.727,
      "bells?"
     ],
     [
-     4.119,
-     4.329,
+     2.679,
+     2.889,
      "It's"
     ],
     [
-     4.342,
-     4.726,
+     2.902,
+     3.286,
      "Sunday,"
     ],
     [
-     5.209,
-     5.399,
+     3.769,
+     3.959,
      "and"
     ],
     [
-     5.411,
-     5.706,
+     3.971,
+     4.266,
      "people"
     ],
     [
-     5.725,
-     5.862,
+     4.285,
+     4.422,
      "are"
     ],
     [
-     5.871,
-     6.166,
+     4.431,
+     4.726,
      "coming"
     ],
     [
-     6.185,
-     6.322,
+     4.745,
+     4.882,
      "to"
     ],
     [
-     6.331,
-     6.626,
+     4.891,
+     5.186,
      "church."
     ],
     [
-     7.419,
-     7.864,
+     5.979,
+     6.424,
      "Roman"
     ],
     [
-     7.892,
-     8.404,
+     6.452,
+     6.964,
      "Catholics"
     ],
     [
-     8.436,
-     8.679,
+     6.996,
+     7.239,
      "call"
     ],
     [
-     8.694,
-     8.87,
+     7.254,
+     7.43,
      "it"
     ],
     [
-     8.881,
-     9.056,
+     7.441,
+     7.616,
      "the"
     ],
     [
-     9.067,
-     9.309,
+     7.627,
+     7.869,
      "Mass."
     ],
     [
-     9.769,
-     10.281,
+     8.329,
+     8.841,
      "Byzantine"
     ],
     [
-     10.313,
-     10.766,
+     8.873,
+     9.326,
      "Catholics"
     ],
     [
-     10.795,
-     11.009,
+     9.355,
+     9.569,
      "call"
     ],
     [
-     11.023,
-     11.177,
+     9.583,
+     9.737,
      "it"
     ],
     [
-     11.187,
-     11.342,
+     9.747,
+     9.902,
      "the"
     ],
     [
-     11.352,
-     11.745,
+     9.912,
+     10.305,
      "Divine"
     ],
     [
-     11.77,
-     12.222,
+     10.33,
+     10.782,
      "Liturgy."
     ],
     [
-     13.058,
-     13.261,
+     11.618,
+     11.821,
      "So"
     ],
     [
-     13.274,
-     13.478,
+     11.834,
+     12.038,
      "what"
     ],
     [
-     13.491,
-     13.864,
+     12.051,
+     12.424,
      "happens"
     ],
     [
-     13.888,
-     14.148,
+     12.448,
+     12.708,
      "first?"
     ],
     [
-     14.972,
-     15.126,
+     13.532,
+     13.686,
      "The"
     ],
     [
-     15.136,
-     15.762,
+     13.696,
+     14.322,
      "Catechism"
     ],
     [
-     15.802,
-     16.015,
+     14.362,
+     14.575,
      "says"
     ]
    ],
-   "dur": 16.63
+   "dur": 15.19
   }
  }
 }
