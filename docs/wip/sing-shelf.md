@@ -128,7 +128,8 @@ One button in the sing-along steps through them and remembers the last:
 
 ## His own voice, cloned (his ask, Dec 27, 2026)
 
-**Status:** all nine clips are good enough (his verdict, Dec 29: "This isn't to entertain people but to show them how the songs sounds"). Sent again with Bell Tower's bells on every note, at his ask (`bells.py`). **Next step:** his yes before anything goes on the site; then the other verses, in one take per hymn with the count-in the Songbook expects (`sung.js`).
+**Status:** all nine clips approved Dec 29 ("This isn't to entertain people but to show them how the songs sounds"), and **he said finish them and put them live**. The other verses are being sung (`verses.py make`, then `run.py`, `tune.py`, `verses.py place`): one file per hymn, timed to the Songbook, 4 beats of count-in first. **Next step:** they go in through the Studio's Hymns page ("bring in a recording"), which needs his key; not through the repo, which is public. The chant is sung whole at the Songbook's own beat, a little slower than the clip he approved (that clip also said "lead" like the metal).
+**Mom's voice (his ask, Dec 29):** recorder page claude.ai/artifact/45cjdRFcTTnkwEiPb45Eby (slug 18f069dc-0b6f-418f-b1a2-3b942e3076d0, code in `sing-tryout/clone/recorder-mom/`), private to him, so she sings on his phone. Collect like his: `takes/<m-mountain|m-sounds|m-grace|m-silent>/parts`. Nothing recorded yet.
 
 - **Tool:** SoulX-Singer (github.com/Soul-AILab/SoulX-Singer, Apache 2.0): notes + words + a few seconds of a voice; it makes its own English, so no
   accent carried over from CHiAKi or Lem. No graphics card needed: about 2.5 to 3 minutes per line, 11 a verse. Python 3.10, torch 2.2, `model.pt`
