@@ -25,6 +25,10 @@ SAME=dict(gloria='angels')   # sung once: this hymn's lines are all in that one
 JS='''import {HYMNS,versesOf} from "/home/user/angelio/apps/belltower/public/js/hymns.js";import {buildTrack} from "/home/user/angelio/apps/belltower/public/js/songbook.js";
 const h=HYMNS.find(x=>x.id==="%s"),t=buildTrack(h,1,"en");const at=[];for(const e of t.events)at[e.line]??=e.t0;console.log(JSON.stringify({lines:versesOf(h,"en").flat(),at,beat:t.beatSec,total:t.totalSec}))'''
 def hymn(id): return json.loads(subprocess.run(['node','--input-type=module','-e',JS%id],capture_output=True,text=True,check=True).stdout)
+def last(out):   # a syllable held over several notes: its closing consonants only on the last one (lo-o-ord), heard clearer
+    for a,b in zip(out,out[1:]):
+        if b[4]==3 and a[2]!='<SP>': a[2]=re.sub(r'(\d).*$',r'\1',a[2])
+    return out
 def line(l,do,beat):
     toks=l['w'].split(); words=[];new=True
     for k in toks:
@@ -45,9 +49,9 @@ def line(l,do,beat):
                 else: raise SystemExit(f'{full}: {S} for {words[wi]}')
             cur=(re.sub('[^a-z]','',full.lower()),'en_'+S[si]); new=not(k.endswith('-') and not k.endswith('--'))
         q=p.rstrip("',"); out.append([float(b)*beat,cur[0],cur[1],do+SC[q]+12*(p.count("'")-p.count(',')),ty])
-    if out[-1][3]==0: return [[.2,'<SP>','<SP>',0,1]]+out             # ends on a written rest: that is the breath
+    if out[-1][3]==0: return [[.2,'<SP>','<SP>',0,1]]+last(out)             # ends on a written rest: that is the breath
     r=min(.3,max(0,out[-1][0]-.45)); out[-1][0]-=r                    # a breath at the end, inside the last note's own time
-    return [[.2,'<SP>','<SP>',0,1]]+out+[[max(r,.1),'<SP>','<SP>',0,1]]
+    return [[.2,'<SP>','<SP>',0,1]]+last(out)+[[max(r,.1),'<SP>','<SP>',0,1]]
 def meta(it,t):
     j=lambda c:' '.join(('%.4f'%x[c] if c==0 else str(x[c])) for x in it); d=sum(x[0] for x in it)
     return dict(index='l',language='English',time=[round(t*1000),round((t+d)*1000)],duration=j(0),text=j(1),phoneme=j(2),note_pitch=j(3),note_type=j(4),f0='')
