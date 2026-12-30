@@ -213,7 +213,7 @@ async function save() {
     }
     sung = j.sung;
     setTake(take); drawList();
-    say("Saved: the Songbook plays your voice for this hymn now.");
+    say("Saved: the Songbook has your voice for this hymn now (tap the sound button there).");
   } catch (e) { say(`Couldn't save: ${e.message}`, true); }
 }
 $("save").onclick = save;

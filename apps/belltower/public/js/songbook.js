@@ -269,7 +269,8 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
   let speedId = "easy";
   const langs = languagesOf(hymn);
   let lang = langs[0];
-  let voice = voicesFor(hymn, lang)[0]; // a real voice when the hymn has been recorded, else the choir or the bells
+  let voice = voicesFor(hymn, lang)[0]; // the first way it can sound (sung.js)
+  let voicePicked = false;
   const myLooks = looksFor(hymn), book = bookShift(hymn);
   const moved = () => (look === "book" && book ? book : null); // "As in the book": notes and sound move to the printed key
   let look = savedLook(hymn); // how the notes are drawn (LOOKS): colors unless the child picked another
@@ -510,7 +511,7 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
       if (ev.d == null || ev.t0 < curTime - 0.05) continue;
       if (loopLine >= 0 && ev.line !== loopLine) continue;
       const at = audioZero + ev.t0;
-      if (voice === "both") { A.ring(ev.d, { at, vol: 0.34, tonic: bellDo(sungFor(hymn.id, lang), hymn.key) * (ev.sharp ? 2 ** (1 / 12) : 1) }); continue; } // in the voice's own key, softer
+      if (voice === "both") { A.ring(ev.d, { at, vol: 0.62, tonic: bellDo(sungFor(hymn.id, lang), hymn.key) * (ev.sharp ? 2 ** (1 / 12) : 1) }); continue; } // in the voice's own key
       const base = 261.63 / (ev.turn === "call" ? 2 : 1); // the leader's call sounds an octave lower than the kids' echo
       const up = (moved()?.semis ?? 0) + (ev.sharp ? 1 : 0);
       const tonic = up || moved() || ev.turn === "call" ? base * 2 ** (up / 12) : undefined;
@@ -627,6 +628,7 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
   });
   voiceBtn.addEventListener("click", () => {
     const all = voicesFor(hymn, lang);
+    voicePicked = true;
     voice = all[(all.indexOf(voice) + 1) % all.length];
     voiceBtn.textContent = VOICE_LABELS[voice];
     if (playing) seek(curTime); // the other voice takes over from this spot
@@ -654,7 +656,7 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
     if (b.dataset.lang === lang) return;
     setPlaying(false);
     lang = b.dataset.lang;
-    if (!voicesFor(hymn, lang).includes(voice) || sungFor(hymn.id, lang)) voice = voicesFor(hymn, lang)[0];
+    if (!voicePicked || !voicesFor(hymn, lang).includes(voice)) voice = voicesFor(hymn, lang)[0];
     voiceBtn.textContent = VOICE_LABELS[voice];
     paintSynthetic();
     loopLine = -1;
@@ -673,12 +675,12 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
   buildLane();
   paintFrame();
   document.fonts?.ready.then(() => { if (alive) { buildLane(); paintFrame(); } }); // measured again in the real letters
-  // His recordings come from the Studio's list: once it answers, a hymn he has sung opens on his voice.
+  // His recordings come from the Studio's list: once it answers, a hymn he has sung gets its voice choices.
   paintSynthetic();
   loadSung().then(() => {
     if (alive) paintSynthetic();
-    if (!alive || playing || voice === "sung" || !sungFor(hymn.id, lang)) return;
-    voice = "sung";
+    if (!alive || playing || voicePicked || !sungFor(hymn.id, lang)) return;
+    voice = voicesFor(hymn, lang)[0];
     voiceBtn.textContent = VOICE_LABELS[voice];
   });
 

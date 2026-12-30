@@ -45,20 +45,23 @@ export const clipTime = (sung, t, k = 1) => (sung?.lead ?? 0) + Math.max(0, t) *
 const PC = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 /**
  * How high do rings (Hz) for bells played along with a recording, so they agree with the voice: the note it was sung on (sung.do),
- * else the hymn's printed key, which is what the Studio's guide plays while he records. Moved by octaves to sit near middle C.
+ * else the hymn's printed key, which is what the Studio's guide plays while he records. Moved by octaves so do is middle C or up to a seventh above it:
+ * lower bells rumble right where the voice is and muddy the words.
  */
 export function bellDo(sung, key = "C") {
   const pc = Number.isInteger(sung?.do) ? sung.do : (PC[String(key)[0]] ?? 0) + (key?.[1] === "#" ? 1 : key?.[1] === "b" ? -1 : 0);
-  const near = (((pc + 5) % 12) + 12) % 12 - 5; // -5 … 6 half steps from middle C
-  return 261.6256 * 2 ** (near / 12);
+  return 261.6256 * 2 ** ((((pc % 12) + 12) % 12) / 12);
 }
 /** How fast the recording plays while bells ring along: a touch quicker when it's behind (`late` seconds), slower when ahead. */
 export const keepUp = (k, late) => k * (1 + Math.max(-0.08, Math.min(0.08, late)));
 
-/** The ways a hymn can sound, first one first: the real voice when there is one, then the coded choir and the bells. */
+/**
+ * The ways a hymn can sound, first one first. With a recording, his order (Dec 30, 2026): the bells for the tune, then bells and
+ * voice together, then the voice alone (the choir last). Without one: the coded choir and the bells.
+ */
 export const voicesFor = (hymn, lang = "en", all = live) => {
   const coded = hymn?.eastern || hymn?.chant ? ["choir", "bells"] : ["bells", "choir"];
-  return sungFor(hymn?.id, lang, all) ? ["sung", "both", ...coded] : coded;
+  return sungFor(hymn?.id, lang, all) ? ["bells", "both", "sung", "choir"] : coded;
 };
 /** For grown-ups, under a hymn whose voice is a clone (his ask, Dec 29, 2026). A hymn he records himself doesn't show it. */
 export const SYNTHETIC_NOTE = "For grown-ups: the vocals on this hymn are synthetic and for reference only.";
