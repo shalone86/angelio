@@ -157,6 +157,12 @@
   "scatter": "Write the feasts and people from the lesson on slips and mix them up. Take turns acting them out with no words while the others guess.",
   "focus": "Lay the slips in the order the days come. Choose the one day you know the least about, and make up a tiny play for it together. Perform it once, all the way through."
  },
+ "how-we-celebrate-three-kings-day-3d": {
+  "kind": "Making",
+  "need": "Chalk or paper, tape",
+  "scatter": "Draw as many crowns as you can on half a sheet of paper, every one different. Then choose together the one that looks most like a king who would kneel down to a baby.",
+  "focus": "Bless your front door. Write this year's numbers with C, M and B in the middle, in chalk above the door or on a strip of paper. Say together, \"Christ, bless this house and everyone who comes in.\""
+ },
  "what-is-baptism-3d": {
   "kind": "Drawing",
   "need": "A bowl of water, paper, pencils",
@@ -175,6 +181,12 @@
   "scatter": "Name every meal in the Bible that you can remember: the manna, the loaves and fish, the fish on the beach. Act out a bite from each one.",
   "focus": "Mix flour, water and a little salt, and make flat bread together. While it cooks, read Luke 22:14–20. Break the bread and share it. Then talk about how different this is from the Eucharist, which is truly Jesus himself."
  },
+ "what-is-confession-3d": {
+  "kind": "Acting",
+  "need": "A Bible, a robe or blanket",
+  "scatter": "Read Luke 15:11–32. Now take turns being someone from the story, using only your face: the son who wants his money now, the son who is hungry and alone, the father watching the road, the angry brother. The others guess who it is.",
+  "focus": "Act out only the moment when the father runs. One is the father and one is the child who comes home. Then trade, so everyone gets to be the child. Then talk about how that feels, and what it has to do with confession."
+ },
  "what-is-anointing-of-the-sick-3d": {
   "kind": "Prayer",
   "need": "Paper, pencils",
@@ -187,6 +199,12 @@
   "scatter": "Ask the married people in the room, or remember the ones you know: how did you meet, what went wrong at the wedding, what do you love about each other? Get as many stories as you can.",
   "focus": "Learn \"Many Years\" from our song section, with the do re mi notes. Then choose one married couple and sing it for them with no help from the device. If they're in the room, make them stand up.",
   "song": "many-years"
+ },
+ "what-is-holy-orders-3d": {
+  "kind": "Card game",
+  "need": "Slips of paper, pens",
+  "scatter": "On slips, write things that happen in church: say Mass, hear confessions, read the Gospel, bless people, make a new priest. Shuffle them and flip one. Who can do it: a bishop, a priest, a deacon? Some have more than one answer. Only a bishop can make a new priest, and only a bishop or a priest can say Mass or hear confessions.",
+  "focus": "Put the slips away. Together write one short prayer for your own bishop, your priest, and your deacon if you have one, using their real names. Stand up and pray it slowly."
  },
  "what-happens-at-mass-3d": {
   "kind": "Acting",
@@ -287,6 +305,12 @@
   "scatter": "On half a sheet of paper, invent as many signs for Jesus as you can: letters, fish, crosses, suns. Small and quick.",
   "focus": "Learn the sign from the story: a P with an X across it, the first two letters of \"Christ\" in Greek. Draw it large, tape it to a stick to make a banner, and march it through the whole house."
  },
+ "history-nicaea-3d": {
+  "kind": "Card game",
+  "need": "Slips of paper, pens",
+  "scatter": "On each slip, write something about Jesus. Make some true (\"He was born in Bethlehem\") and some mistaken (\"God made him, like an angel\"). Shuffle, flip one, and decide: true or mistaken? Whoever answers must give a reason.",
+  "focus": "Say this line of the Creed until everyone has it by heart: \"God from God, Light from Light, true God from true God, begotten, not made.\" Then stand up and say it together, strong and slow."
+ },
  "history-desert-fathers-3d": {
   "kind": "Prayer",
   "need": "Nothing at all",
@@ -323,6 +347,24 @@
   "scatter": "Hunt through your own rooms for things you have more than one of. Bring them all into the middle of the floor and be amazed at the pile.",
   "focus": "Saint Gregory said that when we give to people in need, we give them what is already theirs. Each person chooses one good thing, not a broken one, and puts it in the bag. Say a prayer for whoever will get it."
  },
+ "history-cyril-methodius-3d": {
+  "kind": "Making",
+  "need": "Paper, pencils",
+  "scatter": "Saints Cyril and Methodius made an alphabet for people who had none. On half a sheet, invent an alphabet of your own, with as many brand-new shapes as you can fit. Give every one a sound.",
+  "focus": "Use your new alphabet to write one real sentence about God. Trade papers, along with the key, and read each other's messages out loud."
+ },
+ "history-vladimir-3d": {
+  "kind": "Acting",
+  "need": "Things from around the house",
+  "scatter": "Princes sent messengers from Kyiv to see how people prayed. Take turns being the messenger. Go to another room, come back, and describe what you saw as if it were the most amazing place on earth.",
+  "focus": "Now tell about your own church in the same way. Each person describes one real thing that is beautiful there, so well that someone who has never been would want to come and see."
+ },
+ "history-east-and-west-3d": {
+  "kind": "Music",
+  "need": "Your voices",
+  "scatter": "Breathe in together, breathe out together. Then one side hums a low note while the other side sings \"Lord, have mercy\" on any tune. One person can be a whole side. Trade. Notice how much better it sounds with both.",
+  "focus": "Stand on two sides, East and West, facing each other. Pray for all Christians to be one, one line at a time, back and forth. At the end, walk to the middle and give each other the sign of peace."
+ },
  "history-francis-dominic-3d": {
   "kind": "Drawing",
   "need": "Paper, pencils, a window or the outdoors",
@@ -334,5 +376,29 @@
   "need": "Nothing",
   "scatter": "Little Thomas kept asking, \"What is God?\" Take turns asking the biggest questions about God that you can think of. Nobody answers yet. Just collect them.",
   "focus": "Choose one question. First, each person gives the best wrong answer they can, and says why someone might believe it. Then work out the true answer together, step by step, as Saint Thomas did. If you get stuck, write it down for your priest."
+ },
+ "history-guadalupe-3d": {
+  "kind": "Making",
+  "need": "Paper, scissors, a coat or blanket",
+  "scatter": "Cut out as many paper roses as you can, in every size and color you have. Pile them up.",
+  "focus": "Act out the end of the story. Someone is Juan Diego, and carries the roses through the house in the blanket. When it opens and the roses fall, everyone kneels. Then say together the words of the Virgin Mary: \"Am I not here, who am your Mother?\""
+ },
+ "history-trent-and-missions-3d": {
+  "kind": "Drawing",
+  "need": "One big sheet of paper, pens",
+  "scatter": "On half a big sheet, draw a map of the world from memory. Don't look anything up. Add ships, winds, whales and every country you can name.",
+  "focus": "Put your finger on one place where someone needs to hear about Jesus. Plan the trip there together. What would you bring, how would you learn the language, what would you say first? Then pray for the people who live there now."
+ },
+ "history-martin-and-rose-3d": {
+  "kind": "Kindness",
+  "need": "A broom, a cloth",
+  "scatter": "Saint Martin swept floors with love. Everyone grabs something and cleans one little corner, doing it as beautifully as they can. Greet every bug, mouse or pet as politely as he would.",
+  "focus": "Now do one job that belongs to someone else in the room, without being asked, and do it well. When it's finished, say only, \"It was a joy.\" Trade until everyone has been helped."
+ },
+ "history-kateri-3d": {
+  "kind": "Making",
+  "need": "Two sticks, string or grass",
+  "scatter": "Go outside, or look out a window, in silence. Notice everything God made that you usually walk past. Come back and tell each other all of it.",
+  "focus": "Saint Kateri made crosses out of sticks in the woods. Make one together, and set it by a tree or in a plant pot. Kneel there, and each say one short prayer."
  }
 }
