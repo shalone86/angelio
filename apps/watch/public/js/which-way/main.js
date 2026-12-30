@@ -214,16 +214,18 @@ async function turnPages(mine) {
 
 // ───────── a remote, a keyboard ─────────
 addEventListener("pointerdown", () => { keys = false; });
+/** Where the highlight lands when nothing has it: the page to turn, the first answer, or ➜; never ←. An early OK or two while the voice talked used to leave the game (Dec 29). */
+const landing = () => (book.hidden ? pickAt(0) ?? (nextBtn.hidden ? null : nextBtn) : book.querySelector(".turn"));
 addEventListener("keydown", (e) => {
   const list = [...document.querySelectorAll(book.hidden ? ".pick, .hear, .dot, #next:not([hidden]), .top .round:not([hidden])" : ".turn")], at = list.indexOf(document.activeElement), d = { ArrowLeft: "left", ArrowUp: "up", ArrowRight: "right", ArrowDown: "down" }[e.key];
-  if (d) { keys = true; e.preventDefault(); const box = (el) => el.getBoundingClientRect(); if (at < 0) return void list[0]?.focus();   // the one next to it on the screen, that way
+  if (d) { keys = true; e.preventDefault(); const box = (el) => el.getBoundingClientRect(); if (at < 0) return void (landing() ?? (d === "up" ? list[0] : null))?.focus();   // the one next to it on the screen, that way
     const mine = list[at].closest(".answer"), answers = list.filter((x) => x.matches(".pick")), i = answers.indexOf(mine?.querySelector(".pick"));
     if (i >= 0 && /left|right/.test(d)) return void answers[i + (d === "right" ? 1 : -1)]?.focus();   // left and right only step from answer to answer (his note from his TV, Dec 26)
     const to = (l) => pickSpatialTarget(box(list[at]), l.filter((x) => x !== list[at]).map((el) => ({ el, rect: box(el) })), d)?.el;
     if (i >= 0 && d === "up" && list[at].matches(".hear")) return void answers[i].focus();
     (to(list.filter((x) => !x.closest(".answer") || x.matches(".pick"))) ?? (d === "down" && i >= 0 ? mine.querySelector(".hear") : null))?.focus(); }   // up and down land on an answer; under the last one is its speaker
   else if (/^[1-4]$/.test(e.key)) pickAt(e.key - 1)?.click();
-  else if ((e.key === "Enter" || e.key === " ") && at < 0) { keys = true; e.preventDefault(); (list[0] ?? nextBtn).focus(); }
+  else if ((e.key === "Enter" || e.key === " ") && at < 0) { keys = true; e.preventDefault(); landing()?.focus(); }
 });
 $("again").onclick = async () => {
   const mine = ++run; hush(); picks.replaceChildren(); signs.replaceChildren(); nextBtn.hidden = true; const q = "Start a new life?"; sayEl.textContent = q; speak(q); delete picks.dataset.done;

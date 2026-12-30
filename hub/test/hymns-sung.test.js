@@ -22,6 +22,8 @@ const pub = (path) => worker.fetch(new Request(`https://angelio.org${path}`), en
 test("the list of recordings keeps only hymns, languages and numbers that make sense", () => {
   assert.deepEqual(cleanSung({ "holy-full": { en: { lead: "2.8571", saved: "2026-12-21T00:00:00Z", bytes: 10.4, extra: 1 }, EN: { saved: "x" } }, "Bad Id": { en: { saved: "x" } }, x: { en: { lead: 1 } } }),
     { "holy-full": { en: { lead: 2.857, saved: "2026-12-21T00:00:00Z", bytes: 10 } } });
+  assert.equal(cleanSung({ a: { en: { saved: "s", synthetic: true } } }).a.en.synthetic, true, "a cloned voice stays marked");
+  assert.ok(!("synthetic" in cleanSung({ a: { en: { saved: "s", synthetic: "x" } } }).a.en));
   assert.deepEqual(cleanSung(null), {});
   assert.equal(cleanSung({ a: { en: { lead: -5, saved: "s" } } }).a.en.lead, 0);
 });
@@ -57,4 +59,13 @@ test("a hymn recording: its timing can be nudged, and it can be taken down", asy
   assert.deepEqual(gone.sung, {});
   assert.equal((await pub("/api/hymns/audio?id=holy-full&lang=en")).status, 404);
   assert.deepEqual(await (await pub("/api/hymns/sung")).json(), {});
+});
+
+test("a cloned voice stays marked when its timing is nudged, and the mark goes when he records the hymn himself", async () => {
+  files.set("content/hymns/sung.json", JSON.stringify({ joyful: { en: { lead: 0.6, saved: "s", bytes: 9, synthetic: true } } }));
+  files.set("content/hymns/audio/joyful-en.wav", wav());
+  const nudged = await (await admin("/hymns/lead", { method: "POST", body: JSON.stringify({ id: "joyful", lang: "en", lead: 0.7 }) })).json();
+  assert.equal(nudged.sung.joyful.en.synthetic, true);
+  const own = await (await admin("/hymns/audio?id=joyful&lang=en&lead=1", { method: "POST", body: wav(50) })).json();
+  assert.ok(!("synthetic" in own.sung.joyful.en));
 });

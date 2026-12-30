@@ -94,14 +94,14 @@ export const hymnLang = (s) => (/^[a-z]{2,3}$/.test(String(s ?? "")) ? String(s)
 export const MAX_HYMN_BYTES = 30 * 1024 * 1024;
 /** The lead: seconds of the recording before the first note. */
 const cleanLead = (v) => (Number.isFinite(Number(v)) ? Math.round(Math.max(0, Math.min(30, Number(v))) * 1000) / 1000 : 0);
-/** The list of recordings with only what belongs in it: { [hymn id]: { [lang]: { lead, saved, bytes } } }. */
+/** The list of recordings with only what belongs in it: { [hymn id]: { [lang]: { lead, saved, bytes, synthetic? } } } (synthetic: a cloned voice; the Songbook tells grown-ups). */
 export function cleanSung(doc) {
   const out = {};
   for (const [id, langs] of Object.entries(doc && typeof doc === "object" && !Array.isArray(doc) ? doc : {})) {
     if (!hymnId(id) || !langs || typeof langs !== "object") continue;
     for (const [lang, v] of Object.entries(langs)) {
       if (!hymnLang(lang) || !v || typeof v !== "object" || typeof v.saved !== "string") continue;
-      (out[id] ??= {})[lang] = { lead: cleanLead(v.lead), saved: v.saved.slice(0, 40), bytes: Math.max(0, Math.round(Number(v.bytes) || 0)) };
+      (out[id] ??= {})[lang] = { lead: cleanLead(v.lead), saved: v.saved.slice(0, 40), bytes: Math.max(0, Math.round(Number(v.bytes) || 0)), ...(v.synthetic === true ? { synthetic: true } : {}) };
     }
   }
   return out;

@@ -41,3 +41,9 @@ test("the Studio's recordings: each take has its own address, and a failed answe
   assert.equal(sungFor("holy-full", "en").lead, 2.9);
   assert.deepEqual(voicesFor({ id: "holy-full" }, "en"), ["sung", "bells", "choir"]);
 });
+
+test("a cloned voice is marked for the grown-ups' note; a real recording isn't", () => {
+  const all = fromStudio({ a: { en: { lead: 0.6, saved: "s", synthetic: true } }, b: { en: { lead: 1, saved: "s" } } });
+  assert.equal(all.a.en.synthetic, true);
+  assert.ok(!all.b.en.synthetic);
+});

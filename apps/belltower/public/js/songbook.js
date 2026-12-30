@@ -6,7 +6,7 @@ import { colorOf, nameOf, staffPos, parseLine } from "./notes.js";
 import { churchYear } from "./church.js";
 import { ownSongs, withOwn, loadSongs, songsAnswered, fromStudio, PREVIEW_ID } from "./songs.js";
 import * as A from "./audio.js";
-import { sungFor, clipTime, voicesFor, loadSung, VOICE_LABELS } from "./sung.js";
+import { sungFor, clipTime, voicesFor, loadSung, VOICE_LABELS, SYNTHETIC_NOTE } from "./sung.js";
 
 const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ESC[c]);
@@ -330,6 +330,7 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
 
       <p class="sing-hint muted small" data-loop-hint>🔁 Tap a line to practice it</p>
       <div class="sing-lyrics card" data-lyrics></div>
+      <p class="sing-synthetic muted small" data-synthetic hidden>${SYNTHETIC_NOTE}</p>
 
       ${hymn.own && hymn.id !== PREVIEW_ID ? `<p class="center"><a class="btn small ghosty" href="/leadsheet/?id=${encodeURIComponent(hymn.id)}">📄 Lead sheet</a></p>` : ""}
       <div class="sing-nav"${hymn.id === PREVIEW_ID ? " hidden" : ""}>
@@ -368,6 +369,7 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
     shownVerse = -1;
     paintLoop();
   };
+  const paintSynthetic = () => { app.querySelector("[data-synthetic]").hidden = !sungFor(hymn.id, lang)?.synthetic; };
   const hintEl = app.querySelector("[data-loop-hint]");
   const paintLoop = () => {
     for (const p of lyricsEl.querySelectorAll("[data-line]")) {
@@ -651,6 +653,7 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
     lang = b.dataset.lang;
     if (!voicesFor(hymn, lang).includes(voice) || sungFor(hymn.id, lang)) voice = voicesFor(hymn, lang)[0];
     voiceBtn.textContent = VOICE_LABELS[voice];
+    paintSynthetic();
     loopLine = -1;
     app.querySelectorAll("[data-lang]").forEach((x) => x.classList.toggle("on", x === b));
     track = buildTrack(hymn, speedK(), lang);
@@ -668,7 +671,9 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
   paintFrame();
   document.fonts?.ready.then(() => { if (alive) { buildLane(); paintFrame(); } }); // measured again in the real letters
   // His recordings come from the Studio's list: once it answers, a hymn he has sung opens on his voice.
+  paintSynthetic();
   loadSung().then(() => {
+    if (alive) paintSynthetic();
     if (!alive || playing || voice === "sung" || !sungFor(hymn.id, lang)) return;
     voice = "sung";
     voiceBtn.textContent = VOICE_LABELS[voice];
