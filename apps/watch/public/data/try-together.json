@@ -1,24 +1,338 @@
 {
- "who-is-god": {"kind":"Drawing","need":"Paper, pencils","scatter":"Fold a sheet of paper into quarters. On one quarter, draw as many things God made as you can fit, small and quick, no erasing. Include something too tiny to see, and something nobody can see at all. Stop when that quarter is full.","focus":"Pick one of your drawings and go find the real thing: a leaf, the cat, your own hand. Draw it again on the rest of the paper, slowly, looking at it more than at your page. When you finish, do what God did in Genesis 1: look at it, say \"it is good,\" and say why."},
- "what-is-the-trinity": {"kind":"Acting","need":"A Bible","scatter":"A parent reads the baptism of Jesus out loud, Matthew 3:13–17. Everyone listens for the three Persons: where is the Father, where is the Son, where is the Holy Spirit?","focus":"Read it again and act it out. One person is Jesus being baptized, one is the voice from heaven, and one is the dove. Everyone else is John the Baptist and the river, with sound effects. Then trade parts and go again."},
- "what-are-angels": {"kind":"Music","need":"Pots, spoons, jars, your voices","scatter":"In Isaiah 6:1–3 the angels call out \"Holy, holy, holy!\" Send everyone through the house to find three good sounds: something to tap, something to shake, something that hums or rings. Come back and try them all at once.","focus":"Now each person keeps only one sound. Build one \"Holy, holy, holy\" together: start with a single whisper, add one person at a time, and grow until it is as big as you can make it. Then stop all at once, and stay silent for a while."},
- "who-is-saint-michael-the-archangel": {"kind":"Card game","need":"Slips of paper, pens","scatter":"Everyone writes five Obstacles, one on each slip: a scary dream, a long trip, a sick friend, news that is hard to tell. Shuffle them. Flip one over, and everybody argues for which archangel you would ask to pray for you, and why. Vote. The best answer keeps the slip.","focus":"Each person finds the one slip that feels most real to them right now. Write a one-sentence prayer on the back, asking that archangel for help. Then go around the circle and pray them out loud together."},
- "the-story-of-salvation": {"kind":"Acting","need":"Slips of paper, a pen","scatter":"Write these names on slips: Adam and Eve, Abraham, Moses, David, Isaiah, the Virgin Mary, Jesus. Shuffle them. Take turns drawing one and acting out that person's story with no words while everyone guesses.","focus":"Lay the slips on the floor in the order they happened. Walk along them and tell the whole story, one sentence for each slip. Do it again without looking down. By the end, see if your child can tell the whole story alone."},
- "why-did-god-become-man": {"kind":"Acting","need":"Nothing","scatter":"Play Copycat. One person moves, talks and makes faces, and everyone copies exactly. Keep trading leaders until everyone has had a turn. Then sit down and name everything Jesus did that a person could copy: he prayed, he forgave, he welcomed children, he helped the sick.","focus":"Each person picks one from the list and does it right now, for someone in the room, without saying which one it is. Everyone else guesses how you are copying Jesus."},
- "the-life-of-jesus": {"kind":"Game","need":"Paper, pencils, a Bible","scatter":"Go around the room naming things Jesus said or did: a miracle, a story he told, a person he met. No repeats. Keep going until everyone is stuck, then open one of the Gospels to any page and find three more.","focus":"Play the lost sheep. Draw a sheep on a sheet of paper. One person hides the paper sheep somewhere hard, and the shepherd keeps looking until it is found, with no giving up. Carry it home on your shoulders while everyone cheers, then trade places. At the end, read Luke 15:4–7 and ask: who is the sheep?"},
- "why-did-jesus-die-on-the-cross": {"kind":"Making","need":"Two sticks, string, a Bible","scatter":"Walk through your home, or around the block, and count every cross you can find. Count the ones nobody made on purpose too: window frames, fences, floor tiles.","focus":"Find two sticks and make one cross. While one person ties it, another slowly reads Luke 23:33–46. Nobody else needs to talk. Put the cross where your family prays, and let each person say one thank-you to Jesus."},
- "jesus-is-risen": {"kind":"Music","need":"Pot lids, bells, a Bible","scatter":"Turn off the lights and sit close with every bell and pot lid in the house. A parent reads John 20:11–18 almost in a whisper. At the moment Jesus says \"Mary!\" turn on the lights and make all the joyful noise you can.","focus":"Learn the Easter greeting by heart. One says \"Christ is risen!\" and the others answer \"Indeed he is risen!\" Then take turns being Saint Mary Magdalene. Leave the room, run back in with the good news, and tell everyone. Say it as if nobody had ever heard it before."},
- "what-is-the-ascension": {"kind":"Prayer","need":"A patch of sky, a Bible","scatter":"Go outside, lie on your backs and watch the clouds. Call out what you see. Then, still looking up, listen to someone read Acts 1:6–11.","focus":"Jesus was blessing his friends as he went up (Luke 24:50–51). Choose one short blessing, like \"God bless you and keep you.\" Before anyone goes back inside, bless each other one at a time, tracing a little cross on each forehead."},
- "who-is-the-holy-spirit": {"kind":"Acting","need":"Paper, ribbon, a feather or leaf, a Bible","scatter":"You can't see the wind, but you can see what it does. Gather light things like paper, ribbon, leaves and a feather. Find as many ways as you can to move them without touching them.","focus":"Read Acts 2:1–12 slowly, with everyone making the wind. Start with one tiny breath and build to a roar, then stop together at the tongues of fire. Now stand up like Saint Peter. One at a time, in a big brave voice, each person says one true thing about Jesus."},
- "what-is-the-church": {"kind":"Drawing","need":"A big sheet of paper, pens","scatter":"Draw the outline of a church, as big as the paper. Fill it with people instead of furniture: grandparents, godparents, your priest, friends, saints, people in other countries. Keep adding until there is no room left.","focus":"Choose one living person from the drawing. Write them a real letter, or draw them a card, and tell them one thing you are thankful for. Then stop and pray for that person out loud, together, before you put the pencils away."},
- "why-are-there-sinners-in-the-church": {"kind":"Card game","need":"Slips of paper, pens","scatter":"Everyone writes three Troubles, each on its own slip: grabbed a toy, broke a promise, told a lie. Then write three Mends: say sorry, give it back, help fix it. Shuffle the Troubles and flip one. Everyone plays a Mend and says how it would help. Vote for the best one.","focus":"Now a real one, and parents go first. Look at someone in the room and say, \"I'm sorry for…\" and name one thing. Then ask, \"Will you forgive me?\" The other person answers, \"I forgive you.\" No excuses and no \"but.\" Finish with a hug."},
- "who-is-mary": {"kind":"Music","need":"\"Hail, Holy Queen\" in our song section, then only your voices","scatter":"Learn \"Hail, Holy Queen, Enthroned Above\" from our song section. Turn on the do re mi notes, and repeat one line at a time until everyone has it.","focus":"Put the device away. Sing it with your family or friends with no help at all. If you forget a line, work it out together.","song":"hail-holy-queen"},
- "what-is-heaven": {"kind":"Drawing","need":"One sheet of paper, pencils","scatter":"Fold a sheet of paper in half. On one half, draw everything you think will be in heaven, as many things as you can fit.","focus":"Pick your favorite thing. Draw it again on the other half, bigger and with much more detail."},
- "what-is-advent-3d": {"kind":"Drawing","need":"Paper, pencils","scatter":"Fold a sheet of paper into thirds. On one third, draw everything people do to get ready for a guest: sweeping, cooking, making the bed. Fill it up.","focus":"On the rest of the page, draw one big picture of how your own heart could get ready for Jesus. Share your drawings, then pray together, \"Come, Lord Jesus!\""},
- "what-is-philips-fast-3d": {"kind":"Cooking","need":"Bread, water, a few plain foods","scatter":"Look through the kitchen together and name every food that would be easy to give up, and every food that would be hard. Talk about why Christians fast before a feast.","focus":"Make one very simple snack, like bread and water. Turn everything else off, say grace, and eat it slowly with no rushing. Before you get up, each person names someone who is hungry and prays for them."},
- "what-is-a-jesse-tree-3d": {"kind":"Drawing","need":"Paper, scissors, a branch or string","scatter":"Read Isaiah 11:1. On small pieces of paper, draw as many people and things from the Old Testament as you can remember: an apple, an ark, a ladder, a harp, a crown.","focus":"Choose the one you know best. Draw it again with care, hang it on a branch or a string, and tell its whole story to everyone in the room."},
- "what-is-christmas-3d": {"kind":"Acting","need":"A Bible, things from around the house","scatter":"Read Luke 2:1–20 out loud. Everyone grabs something to make a sound with: hooves, sheep, the wind, angels, a baby. Try them all.","focus":"Read it again as a radio play. The listeners close their eyes, and each sound comes in at just the right word. End by singing \"Silent Night\" softly, all together."},
- "what-is-epiphany-3d": {"kind":"Game","need":"Paper, scissors, a Bible","scatter":"Cut out a paper star. One person hides it while the others cover their eyes. The Magi search, and the hider only says \"warmer\" or \"colder.\" Trade until everyone has hidden it.","focus":"Read Matthew 2:1–12. Each person thinks of one gift they could truly give Jesus, something they do and not something they buy. Kneel down like the Magi and tell it to him."},
- "what-is-theophany-3d": {"kind":"Prayer","need":"A bowl of water, a Bible","scatter":"Read Matthew 3:13–17. Then walk through your home and name everything that water does here: it washes, cooks, cools, grows things.","focus":"If you have holy water, bless each room together, with one person praying \"Lord, bless this place\" at every door. If you don't, carry a bowl of plain water, and thank God in each room for the gift of water and for your baptism."},
- "is-christmas-really-jesus-birthday-3d": {"kind":"Game","need":"Slips of paper, pens","scatter":"Be detectives. On slips, everyone writes facts about themselves that are true, and a few that sound true but aren't. Mix them up, read them out, and ask of each one, \"How could we find out?\"","focus":"Now take one question from the lesson: why December 25? Each person explains it in their own words, as if to a friend who has never heard it. The others may ask, \"How do you know?\" Keep going until the answer is clear."}
+ "who-is-god": {
+  "kind": "Drawing",
+  "need": "Paper, pencils",
+  "scatter": "Fold a sheet of paper into quarters. On one quarter, draw as many things God made as you can fit, small and quick, no erasing. Include something too tiny to see, and something nobody can see at all. Stop when that quarter is full.",
+  "focus": "Pick one of your drawings and go find the real thing: a leaf, the cat, your own hand. Draw it again on the rest of the paper, slowly, looking at it more than at your page. When you finish, do what God did in Genesis 1: look at it, say \"it is good,\" and say why."
+ },
+ "what-is-the-trinity": {
+  "kind": "Acting",
+  "need": "A Bible",
+  "scatter": "A parent reads the baptism of Jesus out loud, Matthew 3:13–17. Everyone listens for the three Persons: where is the Father, where is the Son, where is the Holy Spirit?",
+  "focus": "Read it again and act it out. One person is Jesus being baptized. Another is the voice from heaven and the dove. If there are more of you, share out the parts and add John the Baptist and the river, with sound effects. Then trade parts and go again."
+ },
+ "what-are-angels": {
+  "kind": "Music",
+  "need": "Pots, spoons, jars, your voices",
+  "scatter": "In Isaiah 6:1–3 the angels call out \"Holy, holy, holy!\" Send everyone through the house to find three good sounds: something to tap, something to shake, something that hums or rings. Come back and try them all at once.",
+  "focus": "Now each person keeps only one sound. Build one \"Holy, holy, holy\" together: start with a single whisper, add one person at a time, and grow until it is as big as you can make it. Then stop all at once, and stay silent for a while."
+ },
+ "who-is-saint-michael-the-archangel": {
+  "kind": "Card game",
+  "need": "Slips of paper, pens",
+  "scatter": "Everyone writes five Obstacles, one on each slip: a scary dream, a long trip, a sick friend, news that is hard to tell. Shuffle them. Flip one over, and everybody argues for which archangel you would ask to pray for you, and why. Agree on the best answer together, and whoever said it keeps the slip.",
+  "focus": "Each person finds the one slip that feels most real to them right now. Write a one-sentence prayer on the back, asking that archangel for help. Then go around the circle and pray them out loud together."
+ },
+ "the-story-of-salvation": {
+  "kind": "Acting",
+  "need": "Slips of paper, a pen",
+  "scatter": "Write these names on slips: Adam and Eve, Abraham, Moses, David, Isaiah, the Virgin Mary, Jesus. Shuffle them. Take turns drawing one and acting out that person's story with no words while everyone guesses.",
+  "focus": "Lay the slips on the floor in the order they happened. Walk along them and tell the whole story, one sentence for each slip. Do it again without looking down. By the end, see if your child can tell the whole story alone."
+ },
+ "why-did-god-become-man": {
+  "kind": "Acting",
+  "need": "Nothing",
+  "scatter": "Play Copycat. One person moves, talks and makes faces, and everyone copies exactly. Keep trading leaders until everyone has had a turn. Then sit down and name everything Jesus did that a person could copy: he prayed, he forgave, he welcomed children, he helped the sick.",
+  "focus": "Each person picks one from the list and does it right now, for someone in the room, without saying which one it is. Everyone else guesses how you are copying Jesus."
+ },
+ "the-life-of-jesus": {
+  "kind": "Game",
+  "need": "Paper, pencils, a Bible",
+  "scatter": "Go around the room naming things Jesus said or did: a miracle, a story he told, a person he met. No repeats. Keep going until everyone is stuck, then open one of the Gospels to any page and find three more.",
+  "focus": "Play the lost sheep. Draw a sheep on a sheet of paper. One person hides the paper sheep somewhere hard, and the shepherd keeps looking until it is found, with no giving up. Carry it home on your shoulders while everyone cheers, then trade places. At the end, read Luke 15:4–7 and ask: who is the sheep?"
+ },
+ "why-did-jesus-die-on-the-cross": {
+  "kind": "Making",
+  "need": "Two sticks, string, a Bible",
+  "scatter": "Walk through your home, or around the block, and count every cross you can find. Count the ones nobody made on purpose too: window frames, fences, floor tiles.",
+  "focus": "Find two sticks and make one cross. While one person ties it, another slowly reads Luke 23:33–46. Nobody else needs to talk. Put the cross where your family prays, and let each person say one thank-you to Jesus."
+ },
+ "jesus-is-risen": {
+  "kind": "Music",
+  "need": "Pot lids, bells, a Bible",
+  "scatter": "Turn off the lights and sit close with every bell and pot lid in the house. A parent reads John 20:11–18 almost in a whisper. At the moment Jesus says \"Mary!\" turn on the lights and make all the joyful noise you can.",
+  "focus": "Learn the Easter greeting by heart. One says \"Christ is risen!\" and the others answer \"Indeed he is risen!\" Then take turns being Saint Mary Magdalene. Leave the room, run back in with the good news, and tell everyone. Say it as if nobody had ever heard it before."
+ },
+ "what-is-the-ascension": {
+  "kind": "Prayer",
+  "need": "A patch of sky, a Bible",
+  "scatter": "Go outside, lie on your backs and watch the clouds. Call out what you see. Then, still looking up, listen to someone read Acts 1:6–11.",
+  "focus": "Jesus was blessing his friends as he went up (Luke 24:50–51). Choose one short blessing, like \"God bless you and keep you.\" Before anyone goes back inside, bless each other one at a time, tracing a little cross on each forehead."
+ },
+ "who-is-the-holy-spirit": {
+  "kind": "Acting",
+  "need": "Paper, ribbon, a feather or leaf, a Bible",
+  "scatter": "You can't see the wind, but you can see what it does. Gather light things like paper, ribbon, leaves and a feather. Find as many ways as you can to move them without touching them.",
+  "focus": "Read Acts 2:1–12 slowly, with everyone making the wind. Start with one tiny breath and build to a roar, then stop together at the tongues of fire. Now stand up like Saint Peter. One at a time, in a big brave voice, each person says one true thing about Jesus."
+ },
+ "what-is-the-church": {
+  "kind": "Drawing",
+  "need": "A big sheet of paper, pens",
+  "scatter": "Draw the outline of a church, as big as the paper. Fill it with people instead of furniture: grandparents, godparents, your priest, friends, saints, people in other countries. Keep adding until there is no room left.",
+  "focus": "Choose one living person from the drawing. Write them a real letter, or draw them a card, and tell them one thing you are thankful for. Then stop and pray for that person out loud, together, before you put the pencils away."
+ },
+ "why-are-there-sinners-in-the-church": {
+  "kind": "Card game",
+  "need": "Slips of paper, pens",
+  "scatter": "Everyone writes three Troubles, each on its own slip: grabbed a toy, broke a promise, told a lie. Then write three Mends: say sorry, give it back, help fix it. Shuffle the Troubles and flip one. Everyone plays a Mend and says how it would help. Choose the best one together.",
+  "focus": "Now a real one, and parents go first. Look at someone in the room and say, \"I'm sorry for…\" and name one thing. Then ask, \"Will you forgive me?\" The other person answers, \"I forgive you.\" No excuses and no \"but.\" Finish with a hug."
+ },
+ "who-is-mary": {
+  "kind": "Music",
+  "need": "\"Hail, Holy Queen\" in our song section, then only your voices",
+  "scatter": "Learn \"Hail, Holy Queen, Enthroned Above\" from our song section. Turn on the do re mi notes, and repeat one line at a time until everyone has it.",
+  "focus": "Put the device away. Sing it with your family or friends with no help at all. If you forget a line, work it out together.",
+  "song": "hail-holy-queen"
+ },
+ "what-is-heaven": {
+  "kind": "Drawing",
+  "need": "One sheet of paper, pencils",
+  "scatter": "Fold a sheet of paper in half. On one half, draw everything you think will be in heaven, as many things as you can fit.",
+  "focus": "Pick your favorite thing. Draw it again on the other half, bigger and with much more detail."
+ },
+ "what-is-advent-3d": {
+  "kind": "Drawing",
+  "need": "Paper, pencils",
+  "scatter": "Fold a sheet of paper into thirds. On one third, draw everything people do to get ready for a guest: sweeping, cooking, making the bed. Fill it up.",
+  "focus": "On the rest of the page, draw one big picture of how your own heart could get ready for Jesus. Share your drawings, then pray together, \"Come, Lord Jesus!\""
+ },
+ "what-is-philips-fast-3d": {
+  "kind": "Cooking",
+  "need": "Bread, water, a few plain foods",
+  "scatter": "Look through the kitchen together and name every food that would be easy to give up, and every food that would be hard. Talk about why Christians fast before a feast.",
+  "focus": "Make one very simple snack, like bread and water. Turn everything else off, say grace, and eat it slowly with no rushing. Before you get up, each person names someone who is hungry and prays for them."
+ },
+ "what-is-a-jesse-tree-3d": {
+  "kind": "Drawing",
+  "need": "Paper, scissors, a branch or string",
+  "scatter": "Read Isaiah 11:1. On small pieces of paper, draw as many people and things from the Old Testament as you can remember: an apple, an ark, a ladder, a harp, a crown.",
+  "focus": "Choose the one you know best. Draw it again with care, hang it on a branch or a string, and tell its whole story to everyone in the room."
+ },
+ "what-is-christmas-3d": {
+  "kind": "Acting",
+  "need": "A Bible, things from around the house",
+  "scatter": "Read Luke 2:1–20 out loud. Everyone grabs something to make a sound with: hooves, sheep, the wind, angels, a baby. Try them all.",
+  "focus": "Read it again as a radio play. One person reads, and the sounds come in at just the right word. If anyone is only listening, they close their eyes. End by singing \"Silent Night\" softly, all together."
+ },
+ "what-is-epiphany-3d": {
+  "kind": "Game",
+  "need": "Paper, scissors, a Bible",
+  "scatter": "Cut out a paper star. One person hides it while the others cover their eyes. The Magi search, and the hider only says \"warmer\" or \"colder.\" Trade until everyone has hidden it.",
+  "focus": "Read Matthew 2:1–12. Each person thinks of one gift they could truly give Jesus, something they do and not something they buy. Kneel down like the Magi and tell it to him."
+ },
+ "what-is-theophany-3d": {
+  "kind": "Prayer",
+  "need": "A bowl of water, a Bible",
+  "scatter": "Read Matthew 3:13–17. Then walk through your home and name everything that water does here: it washes, cooks, cools, grows things.",
+  "focus": "If you have holy water, bless each room together, with one person praying \"Lord, bless this place\" at every door. If you don't, carry a bowl of plain water, and thank God in each room for the gift of water and for your baptism."
+ },
+ "is-christmas-really-jesus-birthday-3d": {
+  "kind": "Game",
+  "need": "Slips of paper, pens",
+  "scatter": "Be detectives. On slips, everyone writes facts about themselves that are true, and a few that sound true but aren't. Mix them up, read them out, and ask of each one, \"How could we find out?\"",
+  "focus": "Now take one question from the lesson: why December 25? Each person explains it in their own words, as if to a friend who has never heard it. The others may ask, \"How do you know?\" Keep going until the answer is clear."
+ },
+ "what-is-midnight-mass-3d": {
+  "kind": "Music",
+  "need": "Your voices, a dim room",
+  "scatter": "Turn the lights low and listen. Call out every small sound you can hear at night. Then add quiet sounds of your own, one at a time, until the room feels like Bethlehem.",
+  "focus": "Learn \"Silent Night\" from our song section, with the do re mi notes. Then put the device away and sing it in the dark, as softly as you can while still singing together.",
+  "song": "silent-night"
+ },
+ "what-is-the-christmas-vigil-3d": {
+  "kind": "Acting",
+  "need": "A Bible, a blanket",
+  "scatter": "Read Luke 2:8–20. Everyone becomes a sleepy shepherd under the blanket, talking about the cold, the sheep and the stars. Make it as real as you can.",
+  "focus": "Someone is the angel. At \"Do not be afraid,\" everybody freezes. Act out the rest slowly: the light, the run to Bethlehem, and the quiet when you see the baby. Stay kneeling there for a while and say nothing."
+ },
+ "who-is-saint-nicholas-3d": {
+  "kind": "Making",
+  "need": "Paper, pencils, small things you already have",
+  "scatter": "On half a sheet of paper, draw all the kinds of secret gifts one person could give another without spending any money. Fill the half.",
+  "focus": "Make one of them now for someone in the house. Leave it in their shoe without being seen, like Saint Nicholas. Try hard to keep a straight face when they find it."
+ },
+ "the-days-after-christmas-3d": {
+  "kind": "Acting",
+  "need": "Slips of paper, a pen",
+  "scatter": "Write the feasts and people from the lesson on slips and mix them up. Take turns acting them out with no words while the others guess.",
+  "focus": "Lay the slips in the order the days come. Choose the one day you know the least about, and make up a tiny play for it together. Perform it once, all the way through."
+ },
+ "what-is-baptism-3d": {
+  "kind": "Drawing",
+  "need": "A bowl of water, paper, pencils",
+  "scatter": "Ask everyone what they know about their own baptism: the day, the church, the godparents, who cried. Pull out a photo or a candle if you have one. If someone isn't baptized yet, talk about what they would like to ask.",
+  "focus": "Draw one person's baptism, with everyone who was there and all three Persons remembered at the top in words. Then dip your fingers in the water and make the Sign of the Cross, slowly."
+ },
+ "what-is-confirmation-3d": {
+  "kind": "Prayer",
+  "need": "Olive oil, paper",
+  "scatter": "On half a sheet of paper, everyone writes or draws things that are hard to be brave about. Fill it up with big ones and small ones.",
+  "focus": "Pass around a little olive oil and notice how it soaks in and stays. Each person picks one hard thing from the paper. The others put a hand on their shoulder and pray, \"Come, Holy Spirit, make them strong.\" This isn't the sacrament. It is a family asking for help."
+ },
+ "what-is-the-eucharist-3d": {
+  "kind": "Cooking",
+  "need": "Flour, water, salt, a hot pan and a grown-up",
+  "scatter": "Name every meal in the Bible that you can remember: the manna, the loaves and fish, the fish on the beach. Act out a bite from each one.",
+  "focus": "Mix flour, water and a little salt, and make flat bread together. While it cooks, read Luke 22:14–20. Break the bread and share it. Then talk about how different this is from the Eucharist, which is truly Jesus himself."
+ },
+ "what-is-anointing-of-the-sick-3d": {
+  "kind": "Prayer",
+  "need": "Paper, pencils",
+  "scatter": "On half a sheet of paper, write or draw the names of everyone you know who is sick, sad, old or in the hospital. Keep going until the half is full.",
+  "focus": "Choose one person. On the other half, make them a card. Then read James 5:14–15, put your hands on the card, and pray for that person by name."
+ },
+ "what-is-marriage-3d": {
+  "kind": "Music",
+  "need": "\"Many Years\" in our song section",
+  "scatter": "Ask the married people in the room, or remember the ones you know: how did you meet, what went wrong at the wedding, what do you love about each other? Get as many stories as you can.",
+  "focus": "Learn \"Many Years\" from our song section, with the do re mi notes. Then choose one married couple and sing it for them with no help from the device. If they're in the room, make them stand up.",
+  "song": "many-years"
+ },
+ "what-happens-at-mass-3d": {
+  "kind": "Acting",
+  "need": "A Bible, a table",
+  "scatter": "Everyone calls out things you do with your body at Mass or the Divine Liturgy: stand, bow, sing, cross yourself, listen. Do each one as it's called, faster and faster.",
+  "focus": "Now do only one of them, very well. Choose a bow or the Sign of the Cross. Do it slowly, one person at a time, meaning every part. Tell each other what you are saying to God when you do it."
+ },
+ "inside-a-church-3d": {
+  "kind": "Drawing",
+  "need": "Paper, pencils",
+  "scatter": "Fold a sheet into quarters. On one quarter, draw every single thing you remember seeing in your own church. Don't stop to make it neat.",
+  "focus": "Pick one thing nobody can explain. Draw it large on the rest of the paper, and guess together what it's for. Write your question at the bottom and fold it into a pocket or bag, ready for church."
+ },
+ "what-is-lent-3d": {
+  "kind": "Making",
+  "need": "Slips of paper, a jar or bowl",
+  "scatter": "On slips, everyone writes ideas for prayer, fasting and giving. Silly ones are allowed at first. Read them all out and sort them into the three piles.",
+  "focus": "Each person picks one that they can do right here, right now. Do them all: say the prayer, put away the thing, find something to give. Then tell each other which was hardest."
+ },
+ "what-is-holy-week-3d": {
+  "kind": "Prayer",
+  "need": "A Bible, things from around the house",
+  "scatter": "Name each day of Holy Week, and hunt for one thing in the house that reminds you of it: a branch, a cup, a towel, a nail, a cloth. Lay them out in order.",
+  "focus": "Sit around them in a row. Pick up each thing and say in one sentence what happened that day. When you reach the last one, stay quiet together before you put anything away."
+ },
+ "what-is-easter-3d": {
+  "kind": "Music",
+  "need": "\"Christ Is Risen\" in our song section",
+  "scatter": "Greet each other with \"Christ is risen!\" in every voice you can think of: whispering, shouting, singing, like a giant, like a mouse. Always answer, \"Indeed he is risen!\"",
+  "focus": "Learn \"Christ Is Risen\" from our song section, with the do re mi notes. Put the device away, open the front door, and sing it out into the world together.",
+  "song": "christ-risen-1906"
+ },
+ "is-halloween-pagan-3d": {
+  "kind": "Drawing",
+  "need": "Paper, pencils",
+  "scatter": "On half a sheet of paper, draw as many saints as you can, small and quick, each one holding something that tells who they are. Let the others guess.",
+  "focus": "Choose one saint. On the other half, design a costume you could really make from things at home, and label every part. Then put it on somebody and introduce the saint to the room."
+ },
+ "is-easter-pagan-3d": {
+  "kind": "Making",
+  "need": "Eggs or paper eggs, crayons",
+  "scatter": "Ask everyone, \"What does an egg make you think of?\" Go around and around with no repeats until you run out. Listen for new life, a stone, a tomb.",
+  "focus": "Decorate one egg slowly, with only signs of Jesus rising: a cross, a sun, an empty tomb, \"Christ is risen.\" Then trade eggs and explain each other's pictures."
+ },
+ "a-walk-through-the-mass-3d": {
+  "kind": "Acting",
+  "need": "Nothing",
+  "scatter": "Say every answer from Mass that you can remember, in any order: \"Amen,\" \"Thanks be to God,\" \"And with your spirit.\" Keep score as a team and see how many you find.",
+  "focus": "Take just one answer. Talk about who you're speaking to and what you mean by it. Then say it together three times, each time as if you meant it more."
+ },
+ "a-walk-through-the-divine-liturgy-3d": {
+  "kind": "Music",
+  "need": "\"Lord, Have Mercy\" in our song section",
+  "scatter": "One person sings a short prayer on any one note, for peace, for the sick, for the weather, for Grandma. Everyone sings back, \"Lord, have mercy.\" Pass the leader around the circle.",
+  "focus": "Learn \"Lord, Have Mercy\" from our song section, with the do re mi notes. Then put the device away and sing your own litany, one real person or need at a time, until everyone has added one.",
+  "song": "lord-have-mercy"
+ },
+ "what-is-ash-wednesday-3d": {
+  "kind": "Drawing",
+  "need": "Paper, a soft pencil or a piece of charcoal",
+  "scatter": "Rub the pencil or charcoal all over one half of a sheet of paper, until it's as dark as you can get it. Smudge it. Get your fingers dirty.",
+  "focus": "Use an eraser or a clean finger to lift out one bright cross from the dark. While you work, say the words, \"Repent, and believe in the Gospel.\" Talk about how something clean can come from ashes."
+ },
+ "clean-monday-and-great-lent-3d": {
+  "kind": "Prayer",
+  "need": "A cloth, a broom, whatever is messy",
+  "scatter": "Clean Monday means a clean start. Everyone grabs one small messy place, a drawer, a shelf, a shoe pile, and makes it clean. Cheer for each one.",
+  "focus": "Now clean up between people. Face one another, bow, and say, \"Forgive me, a sinner.\" The other answers, \"God forgives, and I forgive.\" Do it until everyone has asked everyone."
+ },
+ "what-is-the-easter-vigil-3d": {
+  "kind": "Prayer",
+  "need": "One candle for each person, and a grown-up to light them",
+  "scatter": "Turn off every light in the house and gather in the dark. Say out loud all the things that are hard to do without light. Notice how much your eyes begin to see.",
+  "focus": "A grown-up lights one candle and says, \"The light of Christ.\" Pass the flame carefully from person to person. When everyone is shining, listen to someone read Genesis 1:1–5."
+ },
+ "history-pentecost-3d": {
+  "kind": "Making",
+  "need": "Paper, scissors, crayons",
+  "scatter": "Say \"Jesus is risen!\" in every language anyone in the room knows, or in made-up voices from every corner of the earth. All together, all at once, as at Pentecost.",
+  "focus": "Each person cuts out one paper flame and writes on it one gift they would like the Holy Spirit to give them. Read them out, then pray together, \"Come, Holy Spirit.\""
+ },
+ "history-peter-and-paul-3d": {
+  "kind": "Drawing",
+  "need": "Paper, pencils",
+  "scatter": "On half a sheet, draw as many things as you can that belong to Saint Peter or Saint Paul: a net, a boat, keys, a rooster, a letter, a sword, chains.",
+  "focus": "Saint Paul wrote letters to people he missed. On the other half, write a short letter to someone, and use the way he began: \"Grace to you and peace.\" Fold it, seal it, and put it by the door."
+ },
+ "history-the-martyrs-3d": {
+  "kind": "Acting",
+  "need": "A Bible, a dim room",
+  "scatter": "Perpetua and her friends encouraged each other in prison. Go around the circle and say something true and strong to the person beside you. Keep going until nobody can think of another.",
+  "focus": "Choose the best sentence you heard. Write it in large letters, decorate the edges, and give it to the person who needs it most right now. Finish by learning one line of \"Faith of Our Fathers\" from our song section and singing it.",
+  "song": "faith-of-our-fathers"
+ },
+ "history-constantine-3d": {
+  "kind": "Making",
+  "need": "Paper, a stick or ruler, tape",
+  "scatter": "On half a sheet of paper, invent as many signs for Jesus as you can: letters, fish, crosses, suns. Small and quick.",
+  "focus": "Learn the sign from the story: a P with an X across it, the first two letters of \"Christ\" in Greek. Draw it large, tape it to a stick to make a banner, and march it through the whole house."
+ },
+ "history-desert-fathers-3d": {
+  "kind": "Prayer",
+  "need": "Nothing at all",
+  "scatter": "Walk around and name everything in the room you could live without. Be brave. See how long the list gets, and what's left at the end.",
+  "focus": "Each person finds a quiet spot in the same room, a little desert of their own. Sit still and pray one short line over and over: \"Lord, make haste to help me.\" Come back together when everyone is ready, and share what it was like."
+ },
+ "history-augustine-3d": {
+  "kind": "Making",
+  "need": "Paper, pencils",
+  "scatter": "Go around the circle finishing this sentence: \"I thought I would be happy if I had…\" Keep going, funny ones and serious ones.",
+  "focus": "Draw a heart as large as half your paper. Inside, write or draw what makes your heart restless. Then write Saint Augustine's words around the edge: \"Our heart is restless until it rests in you.\" Pray it together."
+ },
+ "history-patrick-3d": {
+  "kind": "Moving",
+  "need": "Room to move",
+  "scatter": "Learn part of an old prayer called Saint Patrick's Breastplate. Point as you say it: Christ with me, before me, behind me, beneath me, above me. Do it faster, slower, hopping, whispering.",
+  "focus": "Now do it one last time, very slowly, and mean it. Close your eyes, and think where each word is. Then say it over one another, putting the person's own name in place of \"me.\""
+ },
+ "history-benedict-3d": {
+  "kind": "Prayer",
+  "need": "A bell, or a glass and a spoon",
+  "scatter": "Saint Benedict's monks had a time for prayer and a time for work. Ring a bell and call out a job: sweep, stack, fold, carry. Everyone works until the bell rings again, then freezes.",
+  "focus": "Ring the bell and sit down together. Someone reads one short psalm, like Psalm 23, slowly. Then read it again. Each person says the one word they heard with \"the ear of the heart.\""
+ },
+ "history-hagia-sophia-3d": {
+  "kind": "Making",
+  "need": "Blocks, boxes, cups, cushions",
+  "scatter": "Build the biggest, most beautiful church you can from whatever is in the room. Everybody builds at once. No plans.",
+  "focus": "Choose one part to make truly beautiful: a dome, a door, an altar. Work on it together, slowly. Then turn off the lights, shine a lamp through it, and be quiet, like the visitors who felt they were in heaven."
+ },
+ "history-gregory-3d": {
+  "kind": "Kindness",
+  "need": "A bag or a box",
+  "scatter": "Hunt through your own rooms for things you have more than one of. Bring them all into the middle of the floor and be amazed at the pile.",
+  "focus": "Saint Gregory said that when we give to people in need, we give them what is already theirs. Each person chooses one good thing, not a broken one, and puts it in the bag. Say a prayer for whoever will get it."
+ },
+ "history-francis-dominic-3d": {
+  "kind": "Drawing",
+  "need": "Paper, pencils, a window or the outdoors",
+  "scatter": "Saint Francis called the sun his brother and the moon his sister. Look outside and greet everything you see that way: Brother Wind, Sister Rain, Brother Squirrel. Find as many as you can.",
+  "focus": "Pick one. On half a sheet of paper, draw it carefully and write a verse of praise underneath: \"Praised be you, my Lord, through…\" Read all your verses together, one after another, as one long song."
+ },
+ "history-thomas-aquinas-3d": {
+  "kind": "Talking",
+  "need": "Nothing",
+  "scatter": "Little Thomas kept asking, \"What is God?\" Take turns asking the biggest questions about God that you can think of. Nobody answers yet. Just collect them.",
+  "focus": "Choose one question. First, each person gives the best wrong answer they can, and says why someone might believe it. Then work out the true answer together, step by step, as Saint Thomas did. If you get stuck, write it down for your priest."
+ }
 }
