@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { SUNG, sungFor, clipTime, voicesFor, fromStudio, loadSung, VOICE_LABELS } from "../public/js/sung.js";
+import { SUNG, sungFor, clipTime, voicesFor, fromStudio, loadSung, bellDo, keepUp, VOICE_LABELS } from "../public/js/sung.js";
 import { HYMNS } from "../public/js/hymns.js";
 
 test("a recording keeps step with the sing-along at every speed", () => {
@@ -14,12 +14,12 @@ test("a recording keeps step with the sing-along at every speed", () => {
 
 test("the real voice comes first when a hymn has one, and only in the language it was sung in", () => {
   const all = { holy: { en: { src: "sung/holy-en.m4a", lead: 1 } } };
-  assert.deepEqual(voicesFor({ id: "holy" }, "en", all), ["sung", "bells", "choir"]);
+  assert.deepEqual(voicesFor({ id: "holy" }, "en", all), ["sung", "both", "bells", "choir"]);
   assert.deepEqual(voicesFor({ id: "holy" }, "cu", all), ["bells", "choir"]);
   assert.deepEqual(voicesFor({ id: "other", eastern: true }, "en", all), ["choir", "bells"]);
   assert.deepEqual(voicesFor({ id: "other", chant: true }, "la", all), ["choir", "bells"], "a Latin chant");
   assert.equal(sungFor("nope", "en", all), null);
-  for (const v of ["sung", "choir", "bells"]) assert.ok(VOICE_LABELS[v]);
+  for (const v of ["sung", "both", "choir", "bells"]) assert.ok(VOICE_LABELS[v]);
 });
 
 test("every recording listed is a real hymn and its file is there", () => {
@@ -39,11 +39,24 @@ test("the Studio's recordings: each take has its own address, and a failed answe
   assert.equal(sungFor("holy-full", "en"), null); // nothing asked yet
   await loadSung(async () => ({ ok: true, json: async () => ({ "holy-full": { en: { lead: 2.9, saved: "s" } } }) }));
   assert.equal(sungFor("holy-full", "en").lead, 2.9);
-  assert.deepEqual(voicesFor({ id: "holy-full" }, "en"), ["sung", "bells", "choir"]);
+  assert.deepEqual(voicesFor({ id: "holy-full" }, "en"), ["sung", "both", "bells", "choir"]);
 });
 
 test("a cloned voice is marked for the grown-ups' note; a real recording isn't", () => {
   const all = fromStudio({ a: { en: { lead: 0.6, saved: "s", synthetic: true } }, b: { en: { lead: 1, saved: "s" } } });
   assert.equal(all.a.en.synthetic, true);
   assert.ok(!all.b.en.synthetic);
+});
+
+test("bells along with the voice ring in the key it was sung in, near middle C", () => {
+  const near = (hz, midi) => assert.ok(Math.abs(hz - 440 * 2 ** ((midi - 69) / 12)) < 0.01, `${hz} is note ${midi}`);
+  near(bellDo({ do: 48 }), 60);
+  near(bellDo({ do: 44 }), 56);
+  near(bellDo({ do: 43 }), 55);
+  near(bellDo({ do: 50 }), 62);
+  near(bellDo({}, "G"), 55); // he recorded it himself: the Studio's guide plays the printed key
+  near(bellDo({}, "Bb"), 58);
+  near(bellDo(null), 60);
+  assert.equal(fromStudio({ a: { en: { saved: "s", do: 48 } } }).a.en.do, 48);
+  assert.ok(keepUp(0.78, 0.1) > 0.78 && keepUp(0.78, -0.1) < 0.78 && keepUp(1, 5) <= 1.08);
 });

@@ -6,7 +6,7 @@ import { colorOf, nameOf, staffPos, parseLine } from "./notes.js";
 import { churchYear } from "./church.js";
 import { ownSongs, withOwn, loadSongs, songsAnswered, fromStudio, PREVIEW_ID } from "./songs.js";
 import * as A from "./audio.js";
-import { sungFor, clipTime, voicesFor, loadSung, VOICE_LABELS, SYNTHETIC_NOTE } from "./sung.js";
+import { sungFor, clipTime, voicesFor, loadSung, VOICE_LABELS, SYNTHETIC_NOTE, bellDo, keepUp } from "./sung.js";
 
 const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ESC[c]);
@@ -484,15 +484,17 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
   let clip = null, clipSrc = "", clipJump = 0;
   const stopClip = () => { try { clip?.pause(); } catch { /* nothing playing */ } };
   const syncClip = () => {
-    const sung = voice === "sung" ? sungFor(hymn.id, lang) : null;
+    const sung = voice === "sung" || voice === "both" ? sungFor(hymn.id, lang) : null;
     if (!sung || !playing) { stopClip(); return; }
     if (clipSrc !== sung.src) { stopClip(); clip = new Audio(sung.src); clip.preload = "auto"; clipSrc = sung.src; }
     const span = loopSpan();
     if (span && curTime >= span.t1) { stopClip(); return; } // the breath before a repeated line starts again
-    const k = speedK(), want = clipTime(sung, curTime, k);
+    const want = clipTime(sung, curTime, speedK());
+    // With the bells ringing too, the voice is pulled in close so each word lands on its bell.
+    const late = want - (clip.currentTime || 0), k = voice === "both" && Math.abs(late) > 0.02 ? keepUp(speedK(), late) : speedK();
     try {
       clip.preservesPitch = true;
-      if (clip.playbackRate !== k) clip.playbackRate = k;
+      if (Math.abs(clip.playbackRate - k) > (voice === "both" && k !== speedK() ? 0.01 : 0)) clip.playbackRate = k;
       // Jump only when it has drifted, and not while a jump is still under way (a jump every frame would never play).
       const t = performance.now();
       if (Math.abs(clip.currentTime - want) > 0.15 && !clip.seeking && t - clipJump > 400) { clip.currentTime = want; clipJump = t; }
@@ -508,6 +510,7 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
       if (ev.d == null || ev.t0 < curTime - 0.05) continue;
       if (loopLine >= 0 && ev.line !== loopLine) continue;
       const at = audioZero + ev.t0;
+      if (voice === "both") { A.ring(ev.d, { at, vol: 0.34, tonic: bellDo(sungFor(hymn.id, lang), hymn.key) * (ev.sharp ? 2 ** (1 / 12) : 1) }); continue; } // in the voice's own key, softer
       const base = 261.63 / (ev.turn === "call" ? 2 : 1); // the leader's call sounds an octave lower than the kids' echo
       const up = (moved()?.semis ?? 0) + (ev.sharp ? 1 : 0);
       const tonic = up || moved() || ev.turn === "call" ? base * 2 ** (up / 12) : undefined;

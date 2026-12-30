@@ -24,6 +24,8 @@ test("the list of recordings keeps only hymns, languages and numbers that make s
     { "holy-full": { en: { lead: 2.857, saved: "2026-12-21T00:00:00Z", bytes: 10 } } });
   assert.equal(cleanSung({ a: { en: { saved: "s", synthetic: true } } }).a.en.synthetic, true, "a cloned voice stays marked");
   assert.ok(!("synthetic" in cleanSung({ a: { en: { saved: "s", synthetic: "x" } } }).a.en));
+  assert.equal(cleanSung({ a: { en: { saved: "s", do: 48 } } }).a.en.do, 48);
+  assert.ok(!("do" in cleanSung({ a: { en: { saved: "s", do: 900 } } }).a.en));
   assert.deepEqual(cleanSung(null), {});
   assert.equal(cleanSung({ a: { en: { lead: -5, saved: "s" } } }).a.en.lead, 0);
 });
