@@ -127,7 +127,7 @@ export const LESSON3D_PROPS = {
   "rome-basilica": { slug: "lesson-rome-basilica", file: "the-church.js", needs: ["places-bible.js", "places-world.js", "town.js", "risen.js"] },
   "pentecost-flame": { slug: "lesson-pentecost-flame", file: "pentecost.js", needs: ["places-bible.js", "east.js", "latin.js", "places.js", "ascension.js"] },
   "white-dove": { slug: "lesson-white-dove", file: "pentecost.js", needs: ["places-bible.js", "east.js", "latin.js", "places.js", "ascension.js"] },
-  "baby-jesus": { slug: "lesson-baby-jesus", file: "pentecost.js", needs: ["places-bible.js", "east.js", "latin.js", "places.js", "ascension.js"] },
+  "baby-jesus": { slug: "lesson-baby-jesus", file: "christmas.js" },
   "swaddled-baby": { slug: "lesson-swaddled-baby", file: "pentecost.js", needs: ["places-bible.js", "east.js", "latin.js", "places.js", "ascension.js"] },
   "theotokos-icon": { slug: "lesson-theotokos-icon", file: "icon-screen.js" },
   "john-scroll": { slug: "lesson-john-scroll", file: "saints.js", needs: ["places-bible.js", "places-world.js", "christmas.js", "jesse-tree.js", "town.js", "believe.js", "the-cross.js", "risen.js", "life-of-jesus.js", "how-we-live.js"] },

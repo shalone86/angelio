@@ -153,31 +153,7 @@
   PROPS["swaddled-baby"] = function (THREE, { spec } = {}) { const group = new THREE.Group(); group.add(babyVox().mesh(THREE, spec?.v ?? 0.0235)); return { group }; };
   PROPS["swaddled-baby"].vox = babyVox;
 
-  // ───────── Baby Jesus (his ask, Dec 28: one Baby Jesus for every lesson, with a halo; sometimes swaddled, sometimes not) ─────────
-  // The head is his own baby's (`baby-idle` in char-variation.py), block for block, brown hair and all. `swaddled: false` leaves the cloth off his head and
-  // shows his arms. One block is half of a grown-up's. Built upright, his face to +z and 0, 0, 0 at the back of his neck, so a kit can lay or lean him.
-  const JESUS_HEAD = { 2: [".hhhh", "hsssh", "seses", "hsssh"], 1: [".hhhh", "h...h", "hs.sh", "h...h"], 0: [".hhhh", "hhhhh", "hhhhh", ".hhh."], "-1": [".....", "hhhhh", "hhhhh", "....."] };
-  const babyJesusVox = (swaddled = true) => {
-    const v = new Vox(), C = { h: "#5a3a20", s: "#e0b48c", e: "#2a1a10" }, W = "#fdfbf5", B = "#e9ddbd";
-    for (const [z, rows] of Object.entries(JESUS_HEAD)) rows.forEach((r, j) => [...r].forEach((c, i) => c !== "." && v.set(i - 2, 3 - j, +z, C[c])));
-    if (swaddled) {
-      for (let x = -2; x <= 2; x++) for (let y = 0; y <= 4; y++) for (let z = -1; z <= 2; z++) if (((Math.abs(x) === 2 && y !== 1) || y === 4 || z === -1) && !(z === 2 && y < 4 && Math.abs(x) < 2) && !(y === 4 && Math.abs(x) === 2)) v.set(x, y, z, W);   // the cloth round his head; his hair shows under it
-      for (let y = -5; y <= -1; y++) for (let x = -1; x <= 1; x++) for (let z = -1; z <= 1; z++) v.set(x, y, z, y % 2 ? W : B);                                      // his body, the bands wound round
-    } else {
-      for (let y = -4; y <= -1; y++) for (let x = -1; x <= 1; x++) for (let z = -1; z <= 1; z++) v.set(x, y, z, y === -4 && z < 1 ? W : W);
-      for (const s of [-1, 1]) { v.set(s * 2, -1, 0, W); v.set(s * 2, -2, 0, W); v.set(s * 2, -2, 1, C.s); v.set(s, -5, 0, C.s); v.set(s, -5, 1, C.s); }              // sleeves, hands and feet
-    }
-    return v;
-  };
-  const JESUS_RING = []; for (let x = -4; x <= 4; x++) for (let y = -4; y <= 4; y++) if (Math.hypot(x, y) < 4.3) JESUS_RING.push([x, y + 2, -2, "#ffd75e"]);
-  PROPS["baby-jesus"] = function (THREE, { spec = {} } = {}) {
-    const V = spec.v ?? 0.075, group = new THREE.Group(), body = babyJesusVox(spec.swaddled !== false).mesh(THREE, V, { mat: { emissive: new THREE.Color("#1c1a16") } }); body.position.setScalar(-V / 2); group.add(body);
-    const shine = new THREE.MeshBasicMaterial({ color: "#ffffff" }), a = spec.lie ?? 0;                                                                         // `lie`: how far he leans to our left, 0 upright, about 1.3 in someone's arms
-    for (const x of [-1, 1]) { const m = new THREE.Mesh(new THREE.BoxGeometry(V * 0.32, V * 0.32, V * 0.06), shine), up = [0.24 * Math.SQRT2 * Math.cos(Math.PI / 4 - a), 0.24 * Math.SQRT2 * Math.sin(Math.PI / 4 - a)]; m.position.set((x + up[0]) * V, (1 + up[1]) * V, 2.52 * V); m.rotation.z = -a; group.add(m); }
-    if (spec.halo !== false) group.add(root.LessonCore.haloLight(THREE, JESUS_RING, V));
-    group.rotation.z = a; const out = new THREE.Group(); out.add(group); return { group: out };
-  };
-  PROPS["baby-jesus"].vox = babyJesusVox;
+  // Baby Jesus: christmas.js
 
   /** Rays of soft light spreading from a point (they stand still and breathe; no turning wheel). from/to: in turns, 0 = up. */
   const rayFan = (THREE, n, len, wide, from, to, color = [1, 0.93, 0.72]) => {

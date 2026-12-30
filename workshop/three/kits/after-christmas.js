@@ -150,7 +150,7 @@
     return {
       marks: {
         // Joseph sleeps apart, on his own mat by the fire, like a guard at the door (his OK, Dec 19: Mary ever-virgin, Joseph her guardian)
-        sleeper: { pos: [-1.3, 0.03, 0.5], face: Math.PI / 2 }, "baby-z": { pos: [-1.75, -0.049, -0.95], face: Math.PI / 2 }, "mary-z": { pos: [-1.6, 0.03, -1.5], face: Math.PI / 2 },
+        sleeper: { pos: [-1.3, 0.03, 0.5], face: Math.PI / 2 }, "baby-z": { pos: [-1.75, -0.049, -0.95], face: Math.PI / 2 }, "child-z": { pos: [-1.22, 0.14, -0.86] }, "mary-z": { pos: [-1.6, 0.03, -1.5], face: Math.PI / 2 },
         mary: { pos: [-0.3, 0, -1.2], face: 0.35 },
         angel: { pos: [-2.75, 0, 0.45], face: 1.5 }, glory: { pos: [-2.85, 0, 0.2] }, wake: { pos: [-2.0, 0, 0.5] },
         "joseph-up": { pos: [-1.3, 0, 0.5], face: 1.2 },
