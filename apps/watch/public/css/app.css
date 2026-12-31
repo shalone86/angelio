@@ -46,6 +46,22 @@ html.click-along-full, html.click-along-full body { overflow: hidden; }
 .up-next { display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; padding: 10px; border-radius: 14px;
   background: var(--yellow-soft); font-weight: 700; }
 .reviewed { max-width: 60ch; margin: 14px auto 0; text-align: center; font-size: .9rem; line-height: 1.45; opacity: .8; text-wrap: balance; }
+/* "Try It Together": the no-screen activity under a lesson, for grown-ups (js/try-together.js) */
+.try-btn { scroll-margin-top: 130px; }
+.try-pic { flex: none; width: 1.5em; height: 1.5em; vertical-align: -.4em; }
+.try-step h2 .try-pic { width: 40px; height: 40px; }
+.try-card { width: min(100%, 640px); margin: 0 auto; padding: 18px; text-align: left; }
+.try-need { margin: 0 0 16px; line-height: 1.5; }
+.try-need b { display: block; }
+.try-step + .try-step { margin-top: 18px; padding-top: 18px; border-top: 2px solid var(--border); }
+.try-step h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; font-size: 1.45rem; }
+.try-step p { margin: 0; font-size: 1.1rem; line-height: 1.6; }
+.try-step .btn { margin-top: 12px; }
+.finish .try-card { margin-block: 14px; }
+.finish-more { margin-top: 14px; }
+/* both of a lesson's buttons on one line, also on a phone */
+.lesson-actions .btn, .finish-more .btn { white-space: nowrap; }
+@media (max-width: 430px) { .lesson-actions, .finish-more { gap: 8px; } .lesson-actions .btn, .finish-more .btn { padding-inline: 11px; font-size: .97rem; } }
 .words h3 { margin: 14px 0 4px; font-size: 1.1rem; }
 .words p { margin: 6px 0; line-height: 1.55; }
 .words .refs { margin-left: 4px; font-size: .75em; font-weight: 800; line-height: 0; opacity: .75; }
@@ -151,6 +167,7 @@ html.click-along-full, html.click-along-full body { overflow: hidden; }
   .watch > :not(.video-wrap):not(.watch-actions) { grid-column: 1 / -1; }
   .video-wrap { width: min(100%, calc((100vh - 110px) * 16 / 9)); }
   .watch-actions { flex-direction: column; align-items: stretch; }
+  .click-along ~ .watch-actions { grid-column: 1 / -1; flex-direction: row; justify-content: center; } /* under a 3D lesson, not beside it */
   .answer-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); max-width: none; }
   .choice-card.answer { min-height: 48px; padding: 8px 12px; font-size: 1rem; }
   .why p { font-size: .95rem; }
@@ -308,6 +325,10 @@ html.click-along-full, html.click-along-full body { overflow: hidden; }
   display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; border-radius: 999px; text-decoration: none;
   font: 800 1.05rem var(--font-display); color: var(--watch-ink); background: var(--watch-paper); box-shadow: 0 4px 0 var(--watch-edge);
 }
+.page-nav { position: sticky; top: calc(var(--topbar-h, 0px) + 8px); z-index: 6; display: flex; justify-content: space-between; gap: 10px; pointer-events: none; }
+.page-nav .back-pill { position: static; pointer-events: auto; min-width: 0; }
+.page-nav .back-pill:first-child { display: block; line-height: 48px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.page-nav .back-pill:last-child { flex: none; }
 .course-hero {
   position: relative; isolation: isolate; overflow: hidden; margin-top: -60px; min-height: 270px; padding: 64px 16px 20px;
   display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px; text-align: center;
