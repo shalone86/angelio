@@ -43,7 +43,7 @@ test("every line parses, stays on the Carillon's bells and has words for the sin
 
 test("a printed sharp is only in Songbook songs that never ring in the tower", () => {
   const sharp = HYMNS.filter((h) => languagesOf(h).some((l) => versesOf(h, l).flat().some((x) => parseLine(x.n).some((n) => n.sharp))));
-  assert.deepEqual(sharp.map((h) => h.id).sort(), ["christ-lord-risen", "crown-him", "little-town", "truly-proper", "what-child"]);
+  assert.deepEqual(sharp.map((h) => h.id).sort(), ["christ-lord-risen", "crown-him", "little-town", "theophany-troparion", "truly-proper", "what-child"]);
   for (const h of sharp) assert.ok(h.songbook && !h.seasons, h.id);
 });
 

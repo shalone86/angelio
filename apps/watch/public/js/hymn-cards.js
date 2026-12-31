@@ -212,6 +212,15 @@ export const HYMN_CARDS = [
    ["#e5484d", 74.4, 7.8, 41],
    ["#9b4fd1", 84.2, 7.8, 48]]
  },
+ { "id": "theophany-troparion", "title": "When in Jordan (Theophany)", "kind": "eastern", "shelf": "christmas", "seasons": [], "slavonic": true, "first": "When in Jordan thou wast baptized, O Lord,", "notes": [
+   ["#4b5fd1", 6, 10.6, 55],
+   ["#9b4fd1", 18.6, 10.6, 48],
+   ["#e5484d", 31.1, 10.6, 41],
+   ["#9b4fd1", 43.7, 10.6, 48],
+   ["#e5484d", 56.3, 10.6, 41],
+   ["#f08a24", 68.9, 10.6, 34],
+   ["#f2c230", 81.4, 10.6, 27]]
+ },
  { "id": "boh-predvicnyj", "title": "God Eternal Is Born (Boh predvičnyj)", "kind": "eastern", "shelf": "christmas", "seasons": ["christmas"], "slavonic": false, "first": "Boh predvičny narodilsja,", "notes": [
    ["#e5484d", 6, 15.6, 42],
    ["#9b4fd1", 23.6, 6.8, 49],
@@ -299,6 +308,24 @@ export const HYMN_CARDS = [
    ["#2a9fd6", 41.2, 15.6, 38],
    ["#2a9fd6", 58.8, 15.6, 38],
    ["#2a9fd6", 76.4, 15.6, 38]]
+ },
+ { "id": "cherubic-hymn", "title": "The Cherubic Hymn", "kind": "eastern", "shelf": "eastern", "seasons": [], "slavonic": true, "first": "Let us, the Cherubim,", "notes": [
+   ["#2a9fd6", 6, 9, 43],
+   ["#2a9fd6", 17, 9, 43],
+   ["#2a9fd6", 28, 9, 43],
+   ["#4b5fd1", 39, 20, 36],
+   ["#3fae5a", 61, 9, 50],
+   ["#2a9fd6", 72, 9, 43],
+   ["#4b5fd1", 83, 9, 36]]
+ },
+ { "id": "only-begotten", "title": "O Only-begotten Son", "kind": "eastern", "shelf": "eastern", "seasons": [], "slavonic": true, "first": "Glory to the Father, and to the Son,", "notes": [
+   ["#e5484d", 6, 9, 53],
+   ["#f08a24", 17, 9, 46],
+   ["#f2c230", 28, 9, 39],
+   ["#f2c230", 39, 9, 39],
+   ["#f2c230", 50, 20, 39],
+   ["#f2c230", 72, 9, 39],
+   ["#f2c230", 83, 9, 39]]
  },
  { "id": "holy-lord-of-sabaoth", "title": "Holy, Holy, Holy, Lord of Sabaoth", "kind": "eastern", "shelf": "eastern", "seasons": [], "slavonic": true, "first": "Holy, Holy,", "notes": [
    ["#e5484d", 6, 15.6, 45],
