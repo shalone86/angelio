@@ -6,6 +6,7 @@ D=os.path.dirname(os.path.abspath(__file__)); W='/tmp/claude-0/s/860197431913/sc
 exec(open(D+'/hymn.py').read().split("h=json.loads(")[0])
 EXTRA.update(resound='R IH0 Z AW1 N D',lead='L IY1 D',ardour='AA1 R D ER0',overpast='OW2 V ER0 P AE1 S T',entreat='EH0 N T R IY1 T',redeemer='R IH0 D IY1 M ER0',bereavd='B IH0 R IY1 V IH0 D',grievd='G R IY1 V IH0 D',didst='D IH1 D S T',fount='F AW1 N T',enthrond='EH0 N TH R OW1 N D',lovest='L AH1 V IH0 S T',fillest='F IH1 L IH0 S T',
  sabaoth='S AE1 B EY0 AO0 TH',cometh='K AH1 M IH0 TH',hosanna='HH OW0 Z AE1 N AH0',maria='M AH0 R IY1 AH0',salve='S AA1 L V EY0',regina='R EY0 JH IY1 N AA0',cherubim='CH EH1 R AH0 B IH0 M',seraphim='S EH1 R AH0 F IH0 M',clement='K L EH1 M AH0 N T',
+ nicholas='N IH1 K L AH0 S',theodora='TH IY2 AH0 D AO1 R AH0',trinity='T R IH1 N AH0 T IY0',baptized='B AE1 P T AY0 Z D',created='K R IY0 EY1 T AH0 D',creation='K R IY0 EY1 SH AH0 N',animals='AE1 N AH0 M AH0 L Z',
  honourable='AA1 N ER0 AH0 B AH0 L',undefiled='AH0 N D IH0 F AY1 L D',barest='B EH1 R AH0 S T',magnify='M AE1 G N AH0 F AY2',corruption='K ER0 AH1 P SH AH0 N',
  henceforth='HH EH1 N S F AO1 R TH',thereby='DH EH1 R B AY1',alleluia='AE2 L EH0 L UW1 Y AH0',israel='IH1 Z R IY0 EH0 L',emmanuel='IH0 M AE1 N Y UW0 EH0 L',exile='EH1 G Z AY2 L',laud='L AO1 D',evermore='EH2 V ER0 M AO1 R',eternal='IH0 T ER1 N AH0 L',eternally='IH0 T ER1 N AH0 L IY0',suffering='S AH1 F R IH0 NG',thou='DH AW1',thine='DH AY1 N',anointing='AH0 N OY1 N T IH0 NG',bestow='B IH0 S T OW1',piercing='P IH1 R S IH0 NG',compassion='K AH0 M P AE1 SH AH0 N',
  virtuous='V ER1 CH W AH0 S',mystery='M IH1 S T ER0 IY0',heavnly='HH EH1 V N L IY0',jesu='JH IY1 Z UW0',gloria='G L AO1 R IY0 AH0',excelsis='EH0 K S CH EH1 L S IY0 S',deo='D EY1 OW0',thangelic='DH AE0 N JH EH1 L IH0 K',everywhere='EH1 V ER0 IY0 W EH2 R',risn='R IH1 Z AH0 N',saviours='S EY1 V Y ER0 Z',ye='Y IY1',o='OW1',oer='AO1 R',bethlehem='B EH1 TH L AH0 HH EH2 M',reconciled='R EH1 K AH0 N S AY2 L D',righteousness='R AY1 CH AH0 S N AH0 S',undivided='AH2 N D IH0 V AY1 D IH0 D',essence='EH1 S AH0 N S')
@@ -22,7 +23,9 @@ H=dict(holy=('holy-full',44,'ps','e-holy','dt1-holy'),grace=('amazing-grace',48,
  ghost=('come-holy-ghost',48,'ps',None,None),queen=('hail-holy-queen',44,'ps',None,None),old=('old-hundredth',50,'ps',None,None),
  blessed=('blessed-are-you',48,'ps',None,None),king=('heavenly-king',42,'ps',None,None),worship=('come-let-us-worship',44,'ps',None,None),
  sabaoth=('holy-lord-of-sabaoth',50,'ps',None,None),praise=('we-praise-thee',50,'ps',None,None),name=('blessed-be-the-name',48,'ps',None,None),
- proper=('truly-proper',46,'ps',None,None))
+ proper=('truly-proper',46,'ps',None,None),
+ # his own songs, his words exactly (Dec 31: "let's try the clone and see"); the echo uses the leader's take
+ saints=('who-are-the-saints',41,'ps',None,None),sign=('sign-of-the-cross',48,'ps',None,None),created=('god-created-it-all',48,'ps',None,None))
 SAME=dict(gloria='angels')   # sung once: this hymn's lines are all in that one
 JS='''import {HYMNS,versesOf} from "/home/user/angelio/apps/belltower/public/js/hymns.js";import {buildTrack} from "/home/user/angelio/apps/belltower/public/js/songbook.js";
 const h=HYMNS.find(x=>x.id==="%s"),t=buildTrack(h,1,"en");const at=[];for(const e of t.events)at[e.line]??=e.t0;console.log(JSON.stringify({lines:versesOf(h,"en").flat(),at,beat:t.beatSec,total:t.totalSec}))'''

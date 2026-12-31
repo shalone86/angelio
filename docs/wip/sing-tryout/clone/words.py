@@ -8,7 +8,7 @@ const h=HYMNS.find(x=>x.id==="%s"),t=buildTrack(h,1,"en"),L=versesOf(h,"en").fla
 SAME={"heavn":"heaven","heavnly":"heavenly","risn":"risen","oer":"over","whens":"when","thangelic":"the angelic","opning":"opening","enthrond":"enthroned","saviour":"savior","saviours":"saviors","honour":"honor","honourable":"honorable","ardour":"ardor","sceptre":"scepter","o":"oh","ye":"you","ere":"air","reigns":"rains","son":"sun","sons":"suns","holy":"holy","till":"til","blest":"blessed","two":"to","too":"to","be":"be","bee":"be","would":"would","wood":"would","neer":"near","u":"you","jesu":"jesus","yee":"you","hale":"hail","rite":"right","mourning":"morning","peace":"peace","piece":"peace","hart":"heart","sole":"soul","praise":"praise","prays":"praise","reign":"rain","through":"through","won":"one","four":"for","hymn":"him","hosanna":"hosanna","dye":"die","king":"king","an":"and","n":"and","evry":"every","echoe":"echo","excelsius":"excelsis","mornin":"morning","reviled":"reviled","knight":"night","deo":"deo","day-o":"deo",
       "laud":"lord","ruling":"rule in","overpast":"over past","salve":"solve"}   # the same sound, or the right Latin sound, spelled another way
 def norm(t):
-    o=[]; t=re.sub(r'\bfor ever(more)?\b',r'forever\1',t.lower()); t=re.sub(r'\bjeez,? you\b','jesus',t.lower())   # Jesu, sung JEE-zoo
+    o=[]; t=re.sub(r'\bbirth[- ]+giver','birthgiver',t.lower()); t=re.sub(r'\bfor ever(more)?\b',r'forever\1',t.lower()); t=re.sub(r'\bjeez,? you\b','jesus',t.lower())   # Jesu, sung JEE-zoo
     for w in re.sub(r"[-–—]",' ',t.lower().replace('’',"'")).split():
         w=re.sub(r"[^a-z]",'',w.replace('è','e'))
         if w: o+=SAME.get(w,w).split()
