@@ -639,6 +639,34 @@ export const HYMNS = [
     ],
   },
   {
+    // KINGS OF ORIENT read note for note from the Elmhurst Hymnal (1921, hymn 83, archive.org), in 3/8, G major (so do is G):
+    // a beat here is a quarter note. The refrain's first "O" is held, as its fermata asks. Verses 1 and 5 (first and last there).
+    id: "three-kings", key: "G", title: "We Three Kings", tune: "KINGS OF ORIENT", credit: "Words and tune: John H. Hopkins, 1862.",
+    bpm: 84, seasons: ["christmas"], songbook: true,
+    lines: [
+      { n: "mi re:.5 do la,:.5 ti,:.5 do:.5 ti,:.5 la,:1.5", w: "We three kings of O- ri- ent are," },
+      { n: "mi re:.5 do la,:.5 ti,:.5 do:.5 ti,:.5 la,:1.5", w: "Bear- ing gifts we trav- erse a- far" },
+      { n: "do do:.5 re re:.5 mi mi:.5 sol:.5 fa:.5 mi:.5", w: "Field and foun- tain, moor and moun- _ tain," },
+      { n: "re:.5 mi:.5 re:.5 do ti,:.5 la,:1.5", w: "Fol- low- ing yon- der star." },
+      { n: "ti,:2 re do do:.5 do sol,:.5 do la,:.5 do:1.5", w: "O _ star of won- der, star of night," },
+      { n: "do do:.5 do sol,:.5 do la,:.5 do:1.5", w: "Star with roy- al beau- ty bright," },
+      { n: "do do:.5 re mi:.5 fa mi:.5 re mi:.5", w: "West- ward lead- ing, still pro- ceed- ing," },
+      { n: "do do:.5 do sol,:.5 do la,:.5 do:1.5", w: "Guide us to thy per- fect light." },
+    ],
+    verses: [
+      [
+        "Glo- rious now be- hold Him a- rise,",
+        "King and God and Sac- _ ri- fice;",
+        "Al- le- lu- ia, al- le- lu- _ ia!",
+        "Earth _ to heav'n re- plies.",
+        "O _ star of won- der, star of night,",
+        "Star with roy- al beau- ty bright,",
+        "West- ward lead- ing, still pro- ceed- ing,",
+        "Guide us to thy per- fect light.",
+      ],
+    ],
+  },
+  {
     // Boh predvičnyj, the Carpatho-Rusyn Christmas carol, the one song here that is not from before 1931: he chose it
     // ("Use the tune as printed in 1958", Dec 14, 2026), so the 1958 notes and words may not be free to use. Read note
     // for note from the soprano of Kacan, Kolady (Bridgeport, 1958), page 10 (G major, 2/4, so do is G), which matches
@@ -1180,6 +1208,31 @@ export const HYMNS = [
     ],
   },
   {
+    // ROYAL OAK read note for note from Songs of Praise (1925, hymn 203, archive.org; the tune's setting is from 1915): 2/4, a
+    // flat major, written an octave up here so it stays on the bells. The refrain, its first verse, and its last, each with
+    // the refrain after it. No key: the book's look would show the wrong octave.
+    id: "all-things-bright", title: "All Things Bright and Beautiful", tune: "ROYAL OAK", credit: "Words: Cecil F. Alexander, 1848. Tune: English, 17th century, arr. Martin Shaw, 1915.",
+    bpm: 80, seasons: null, songbook: true,
+    lines: [
+      { n: "sol':.5 mi':.5 fa':.5 mi':.5 re':.25 do':.25 ti:.25 la:.25 sol:.5 mi':.5 fa':.5 la:.5 ti:.5 la:.25 ti:.25 do':2", w: "All things bright and beau- _ ti- _ ful, All crea- tures great and _ small," },
+      { n: "sol':.5 mi':.5 fa':.5 mi':.5 re':.25 do':.25 ti:.25 la:.25 sol:.5 mi':.5 fa':.5 la:.5 ti:.5 la:.25 ti:.25 do':1.5", w: "All things wise and won- _ der- _ ful, The Lord God made them _ all." },
+      { n: "sol:.5 mi:.5 sol:.5 sol:.5 fa:.25 mi:.25 fa:.5 la la:.5 ti:.25 do':.25 re':.5 ti:.25 do':.25 re':.5 sol:1.5", w: "Each lit- tle flower that _ o- pens, Each lit- _ tle bird _ that sings," },
+      { n: "do':.25 re':.25 mi':.5 re':.5 do':.5 re':.25 mi':.25 fa':.75 mi':.25 re':.5 mi':.25 fa':.25 sol':.5 la:.5 ti:.5 la:.25 ti:.25 do':2", w: "He _ made their glow- ing _ col- _ ours, He _ made their ti- ny _ wings:" },
+      { n: "sol':.5 mi':.5 fa':.5 mi':.5 re':.25 do':.25 ti:.25 la:.25 sol:.5 mi':.5 fa':.5 la:.5 ti:.5 la:.25 ti:.25 do':2", w: "All things bright and beau- _ ti- _ ful, All crea- tures great and _ small," },
+      { n: "sol':.5 mi':.5 fa':.5 mi':.5 re':.25 do':.25 ti:.25 la:.25 sol:.5 mi':.5 fa':.5 la:.5 ti:.5 la:.25 ti:.25 do':1.5", w: "All things wise and won- _ der- _ ful, The Lord God made them _ all." },
+    ],
+    verses: [
+      [
+        { n: "sol:.5 mi:.5 sol:.5 sol:.5 fa:.25 mi:.25 fa:.5 la", w: "He gave us eyes to _ see them," },
+        { n: "la:.5 ti:.25 do':.25 re':.5 ti:.25 do':.25 re':.5 sol:1.5", w: "And lips _ that we _ might tell" },
+        { n: "do':.25 re':.25 mi':.5 re':.5 do':.5 re':.25 mi':.25 fa':.75 mi':.25 re':.5", w: "How _ great is God Al- _ might- _ y," },
+        { n: "mi':.25 fa':.25 sol':.5 la:.5 ti:.5 la:.25 ti:.25 do':2", w: "Who _ has made all things _ well." },
+        { n: "sol':.5 mi':.5 fa':.5 mi':.5 re':.25 do':.25 ti:.25 la:.25 sol:.5 mi':.5 fa':.5 la:.5 ti:.5 la:.25 ti:.25 do':2", w: "All things bright and beau- _ ti- _ ful, All crea- tures great and _ small," },
+        { n: "sol':.5 mi':.5 fa':.5 mi':.5 re':.25 do':.25 ti:.25 la:.25 sol:.5 mi':.5 fa':.5 la:.5 ti:.5 la:.25 ti:.25 do':1.5", w: "All things wise and won- _ der- _ ful, The Lord God made them _ all." },
+      ],
+    ],
+  },
+  {
     // Notes and words: Open Hymnal Project (openhymnal.org, public domain) from The Chorale Book for England (1863), hymn 9.
     // Verses 1 and 5 (first and last there).
     id: "praise-to-the-lord", key: "G", title: "Praise to the Lord, the Almighty", tune: "LOBE DEN HERREN", credit: "Words: Joachim Neander, 1680, tr. Catherine Winkworth, 1863. Tune: 1665.",
@@ -1240,7 +1293,7 @@ export const HYMNS = [
     ],
     verses: [
       [
-        "At His feet the six wingèd _ ser- aph,",
+        "At His feet the six wing- èd ser- aph,",
         "Che- ru- bim with sleep- less _ eye,",
         "Veil their fa- ces to the _ pre- sence,",
         "As with cease- less voice they _ cry:",

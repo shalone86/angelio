@@ -203,6 +203,15 @@ export const HYMN_CARDS = [
    ["#f2c230", 64.7, 12.7, 56],
    ["#f08a24", 79.3, 12.7, 63]]
  },
+ { "id": "three-kings", "title": "We Three Kings", "kind": "hymn", "shelf": "christmas", "seasons": ["christmas"], "slavonic": false, "first": "We three kings of Orient are,", "notes": [
+   ["#f2c230", 6, 17.6, 27],
+   ["#f08a24", 25.6, 7.8, 34],
+   ["#e5484d", 35.3, 17.6, 41],
+   ["#4b5fd1", 54.9, 7.8, 55],
+   ["#9b4fd1", 64.7, 7.8, 48],
+   ["#e5484d", 74.4, 7.8, 41],
+   ["#9b4fd1", 84.2, 7.8, 48]]
+ },
  { "id": "boh-predvicnyj", "title": "God Eternal Is Born (Boh predvičnyj)", "kind": "eastern", "shelf": "christmas", "seasons": ["christmas"], "slavonic": false, "first": "Boh predvičny narodilsja,", "notes": [
    ["#e5484d", 6, 15.6, 42],
    ["#9b4fd1", 23.6, 6.8, 49],
@@ -366,6 +375,15 @@ export const HYMN_CARDS = [
    ["#9b4fd1", 56.3, 10.6, 52],
    ["#e5484d", 68.9, 10.6, 45],
    ["#f08a24", 81.4, 10.6, 38]]
+ },
+ { "id": "all-things-bright", "title": "All Things Bright and Beautiful", "kind": "hymn", "shelf": "hymns", "seasons": [], "slavonic": false, "first": "All things bright and beautiful, All creatures great and small,", "notes": [
+   ["#2a9fd6", 6, 14, 25],
+   ["#f2c230", 22, 14, 39],
+   ["#3fae5a", 38, 14, 32],
+   ["#f2c230", 54, 14, 39],
+   ["#f08a24", 70, 6, 46],
+   ["#e5484d", 78, 6, 53],
+   ["#9b4fd1", 86, 6, 60]]
  },
  { "id": "praise-to-the-lord", "title": "Praise to the Lord, the Almighty", "kind": "hymn", "shelf": "hymns", "seasons": [], "slavonic": false, "first": "Praise to the Lord, the Almighty,", "notes": [
    ["#e5484d", 6, 10.6, 48],

@@ -176,6 +176,12 @@ One button in the sing-along steps through them and remembers the last:
   No voice yet (12): christ-risen-1906, trisagion, lord-have-mercy, truly-proper (English, can be cloned); salve-regina (Latin); boh-predvicnyj, god-is-the-lord-tones,
   many-years (Slavonic, he records); who-are-the-saints, sign-of-the-cross, god-created-it-all (his own songs); guido.
   Every new hymn now passes four checks: `words.py`, `slips.py` (off-pitch notes; `unslip.py` moves just those), `rude.py` ("emotion" once sounded like something awful), then `golive.py`.
+- **New songs (Dec 31, his pick: all four groups), on the branch, not live:** The First Noel, Away in a Manger, O Little Town, What Child, God Rest Ye, Joy to the World (whole),
+  We Three Kings; Jesus Christ Is Risen Today, Christ the Lord Is Risen Today, Crown Him; All Things Bright, Praise to the Lord, For All the Saints, Let All Mortal Flesh.
+  Sources: Open Hymnal Project text (`newhymns/abc.py`, `add.py`) and two scans on archive.org (in the notes in `hymns.js`). First and last printed verse.
+  **Next:** the clone sings them (`clone/songs.sh`, safe to run again), then live with his yes. Then from the 1906 Prostopinije scan (mci.archpitt.org/books/Bokshai/):
+  Only-begotten Son (p. 157-159), Cherubic Hymn (No. 1, p. 164: fits the bells). The Theophany troparion isn't in it (only the canon, p. 120).
+- **His three Catechism songs:** he wants to hear the clone try them ("But I might end up recording them"). Send him the mp3s; don't put them up without his yes.
 - **His voice stays out of the repo** and off outside services unless he says so.
 
 ## Stand-in until he records: the tune on "la" or "doo" (his idea, Dec 21): no
