@@ -1,0 +1,286 @@
+# Icons and Sacred Art, lesson 1 (Dec 31, 2026). Home base is Mom's icon studio, with real icons in the gold frame. It cuts away to Jesus with
+# children by the sea, his Byzantine church (the icon on the little table, the two big icons) and a family's icon corner. Computer voice.
+title: "What Is an Icon?"
+slug: what-is-an-icon
+status: draft
+course: icons-3d
+number: 1
+excerpt: >-
+  What icons are, why we may make them, how to read the colors, and how to pray with one. For kids.
+watch_id: what-is-an-icon-3d
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, heaven-home, doing-good, mercy, sacraments, healing-and-marriage, icon-screen, mary, how-we-pray, ways-to-pray, what-is-prayer, the-rosary, history, church-life, icons]
+kicker: Icons and Sacred Art · Lesson 1
+voice: { speaker: "qwen:wife-e" }
+music: { song: holy-god, volume: 0.08 }
+thumb:
+  bg: ["#8a3414", "#e07a2e", "#ffe6b0"]
+  title: "What Is an Icon?"
+  cam: [0.0, 0.05, 1.0]
+  zoom: 1.12
+  lower: 16
+  hero:
+    - { kit: art-frame, image: sinai, w: 1.5, h: 1.85, pos: [0, 1.0, -0.2] }
+    - { figure: child-girl-idle, size: 1.0, pos: [-1.15, 0, 0.25], face: 0.45, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a36", dress: "#3f8a94", belt: "#2a5a62", shoes: "#3a2a20" } }
+    - { figure: host-mom-idle, size: 1.25, pos: [1.2, 0, 0.2], face: -0.4, look: { hair: "#1b1719", eyes: "#120d0b", skin: "#bd9068" } }
+
+images:
+  sinai: { file: images/christ-of-sinai-500s.jpg, credit: "Christ of Sinai, icon (500s), Saint Catherine's Monastery. Wikimedia Commons, public domain" }
+  damascus: { file: images/saint-john-of-damascus-fresco.jpg, credit: "Saint John of Damascus, fresco, Mount Athos. Wikimedia Commons, public domain" }
+  mosaic: { file: images/christ-mosaic-in-hagia-sophia.jpg, credit: "Christ, mosaic in Hagia Sophia. Photo: Dianelos Georgoudis, Wikimedia Commons, public domain" }
+  grandma: { file: images/grandma.jpg, credit: "Our own picture" }
+
+stage:
+  mouths: true
+  set: icon-studio
+  cast:
+    mom: { body: woman, figure: host-mom-idle, mark: art-side, hidden: true, poses: { sheet: host-mom-poses }, look: { hair: "#1b1719", eyes: "#120d0b", skin: "#bd9068" } }
+    kid: { body: child-girl, figure: child-girl-idle, mark: art-kid, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a36", dress: "#e0a030", shoes: "#3a2a20" } }
+    s1: { body: child, figure: child-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#3f7ab0", shoes: "#3a2a20" } }
+    s2: { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#c8505a", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, hidden: true, title: "What Is an Icon?" }
+    art: { kit: art-frame, mark: art, image: sinai }
+    photo: { kit: grandma-photo, mark: kid, image: grandma, hidden: true }
+    brush: { kit: paint-brush, mark: easel, hidden: true }
+  away:
+    bless:
+      set: tobias-road
+      cast:
+        jesus: { body: man-beard, figure: jesus-bless, mark: walk-1, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        boy: { body: child, figure: samuel-idle, mark: walk-2, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8b080" } }
+        girl: { body: child-girl, figure: manna-girl-idle, mark: walk-3, look: { hair: "#141014", eyes: "#2a1a10", skin: "#b08a5a" } }
+        mother: { body: woman, figure: manna-idle, mark: walk-4, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
+    church:
+      set: icon-wall
+      props:
+        tet: { kit: tetrapod, mark: tetrapod, image: sinai }
+      cast:
+        gr: { body: woman, figure: old-woman-idle, mark: kisser, pose: hands-back, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#8a5a36", dress: "#3f7a8a", belt: "#3a2a4a", shoes: "#3a2a20" } }
+        bo: { body: child, figure: child-idle, mark: wait-1, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#4f9a48", shoes: "#3a2a20" } }
+        wo: { body: woman, figure: woman-idle, mark: wait-2, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    wall:
+      set: icon-wall
+      props:
+        tet2: { kit: tetrapod, mark: tetrapod, image: sinai }
+      cast: {}
+    corner:
+      set: icon-home
+      cast:
+        pa: { body: man, figure: man-idle, mark: pa, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e", shirt: "#4a6fa8", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        ma: { body: woman, figure: woman-idle, mark: ma, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#4f8a5a", belt: "#2f5a3a", shoes: "#3a2a20" } }
+        dau: { body: child-girl, figure: child-girl-idle, mark: dau, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b8804e", dress: "#e88aa8", shoes: "#3a2a20" } }
+        son: { body: child, figure: child-idle, mark: son, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e", shirt: "#e8574a", shoes: "#3a2a20" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: title, card: title }
+
+  - id: lead-1
+    say: >-
+      Welcome, dear friends! Look at this picture. It is called an icon. The word icon means image. Long ago, God told his people not to make idols, and nobody had ever seen God. So nobody could paint him. But then God the Son became man! People saw his face, and heard his voice, and held his hand. So now, the Catechism says,
+    cues:
+      - { at: 0, camera: art-talk, card: none, show: [mom, kid], mom: wave, kid: hands-back }
+      - { at: Look at, mom: point, kid: stand }
+      - { at: It is called, camera: art }
+      - { at: Long ago, camera: art-talk, mom: stand, kid: think }
+      - { at: But then, go: bless, camera: group }
+      - { at: People saw, jesus: { head: left }, girl: { head: right } }
+      - { at: and held, boy: wave }
+      - { at: So now, go: home, camera: art, mom: { walk: host, pose: stand }, kid: { walk: kid, pose: stand } }
+
+  - id: quote-1
+    say: "the human face of Jesus can be portrayed"
+    quote: { cite: "Catechism 476", highlight: "the human face of Jesus" }
+    cues:
+      - { at: 0, card: quote, show: [board] }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      Portrayed means shown in a picture. We can make icons of Jesus because he truly became one of us.
+    cues:
+      - { at: 0, camera: talk, mom: hold-out, kid: stand }
+      - { at: We can, mom: stand, kid: hands-back }
+
+  - id: why-q
+    say: "Why can we make an icon of Jesus? Because painters are very clever, because he became man, and people saw him, or because he was never really here?"
+    ask:
+      choose:
+        - { text: "Because painters are very clever", say: "Because painters are very clever" }
+        - { text: "Because he became man, and people saw him", say: "because he became man, and people saw him" }
+        - { text: "Because he was never really here", say: "because he was never really here" }
+      answer: 2
+      recap: { say: "Why can we make an icon of Jesus? Because painters are very clever, because he became man, and people saw him, or because he was never really here?", q: "Why can we make an icon of Jesus?", cues: [{ at: 0, mom: hands-back, kid: stand }, { at: because he was, s2: think }] }
+    cues:
+      - { at: 0, camera: answers, mom: hands-back, kid: think }
+
+  - id: lead-2
+    say: >-
+      Look, she is kissing the icon. Is she in love with the paint and the wood? No! When you kiss a photo of your grandma, you are not kissing paper. You are loving your grandma. Saint John of Damascus said it this way:
+    cues:
+      - { at: 0, go: church, camera: kiss, gr: { pose: cross-east, head: ahead } }
+      - { at: she is, gr: { pose: hands-back, head: down } }
+      - { at: "No!", gr: { head: ahead } }
+      - { at: When you, go: home, camera: talk, show: [photo], holds: { photo: kid }, kid: hold-low, mom: point }
+      - { at: You are, mom: stand, kid: { head: down } }
+      - { at: Saint John, camera: art, picture: art, image: damascus }
+
+  - id: quote-2
+    say: "the honour that we render unto the image belongs to the Prototype"
+    quote: { cite: "Saint John of Damascus, in Christ – Our Pascha 591", highlight: "belongs to the Prototype" }
+    cues:
+      - { at: 0, card: quote, holds: { photo: none }, hide: [photo], kid: { pose: stand, head: ahead } }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      The prototype is the real person in the icon. We worship God alone. We honor the saints, and their icons help us do it.
+    cues:
+      - { at: 0, camera: talk, mom: hold-out, kid: hands-back }
+      - { at: We worship, mom: pray-standing, kid: stand }
+      - { at: We honor, go: wall, camera: nicholas, mom: stand }
+
+  - id: honor-q
+    say: "When we kiss an icon of Saint Nicholas, whom are we honoring? The painter, the piece of wood, or Saint Nicholas himself?"
+    ask:
+      choose:
+        - { text: "The painter", say: "The painter" }
+        - { text: "The piece of wood", say: "the piece of wood" }
+        - { text: "Saint Nicholas himself", say: "Saint Nicholas himself" }
+      answer: 3
+      recap: { say: "When we kiss an icon of Saint Nicholas, whom are we honoring? The painter, the piece of wood, or Saint Nicholas himself?", q: "When we kiss an icon of Saint Nicholas, whom are we honoring?", cues: [{ at: 0, mom: stand, kid: think }, { at: the piece, s1: think }] }
+    cues:
+      - { at: 0, go: home, camera: answers, mom: hands-back, kid: hands-back }
+
+  - id: lead-3
+    say: >-
+      Icons speak with colors! In many icons, Jesus wears a red tunic, and a blue cloak over it.
+    cues:
+      - { at: 0, go: wall, camera: both }
+      - { at: In many, camera: christ, ease: 4 }
+
+  - id: quote-3
+    say: "The royal red of the tunic signifies the divine nature of Christ"
+    quote: { cite: "Christ – Our Pascha 593", highlight: "royal red" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      The red says he is God. The blue says he became man. Now look at the Virgin Mary. Her blue dress says she is human, like us. Her red veil says that God filled her with his grace. And the gold all around? That is the light of God.
+    cues:
+      - { at: Now look, camera: theotokos, ease: 3 }
+      - { at: And the gold, go: home, camera: art, picture: art, image: mosaic }
+
+  - id: gold-q
+    say: "What does the gold in an icon show us? The light of God, that the saint was rich, or that it was a sunny day?"
+    ask:
+      choose:
+        - { text: "The light of God", say: "The light of God" }
+        - { text: "That the saint was rich", say: "that the saint was rich" }
+        - { text: "That it was a sunny day", say: "that it was a sunny day" }
+      answer: 1
+      recap: { say: "What does the gold in an icon show us? The light of God, that the saint was rich, or that it was a sunny day?", q: "What does the gold in an icon show us?", cues: [{ at: 0, mom: think, kid: stand }, { at: that it was, s1: hands-back }] }
+    cues:
+      - { at: 0, camera: answers, mom: stand, kid: think }
+
+  - id: lead-4
+    say: >-
+      An icon is not only for looking at. We light a lamp in front of it. We become quiet. We look at Jesus, and we remember that he is looking at us.
+    cues:
+      - { at: 0, camera: icons }
+      - { at: We become, go: corner, camera: wide, son: pray-standing, mom: { walk: easel, pose: stand }, kid: { walk: easel-kid, pose: stand } }
+      - { at: We look, camera: eyes, ease: 5 }
+
+  - id: quote-4
+    say: "An icon is written (painted) in prayer and for prayer."
+    quote: { cite: "Christ – Our Pascha 592", highlight: "in prayer and for prayer" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      The painter prays while painting it. And you pray when you look at it!
+    cues:
+      - { at: 0, go: home, camera: paint, show: [brush], holds: { brush: mom }, mom: hold-out, kid: hands-back }
+      - { at: And you, kid: pray-standing }
+
+  - id: front-q
+    say: "What is the best thing to do in front of an icon? Hurry past it, pray, or count the colors, and go home?"
+    ask:
+      choose:
+        - { text: "Hurry past it", say: "Hurry past it" }
+        - { text: "Pray", say: "pray" }
+        - { text: "Count the colors, and go home", say: "count the colors, and go home" }
+      answer: 2
+      recap: { say: "What is the best thing to do in front of an icon? Hurry past it, pray, or count the colors, and go home?", q: "What is the best thing to do in front of an icon?", cues: [{ at: 0, mom: hands-back, kid: hands-back }, { at: or count, s2: think }] }
+    cues:
+      - { at: 0, camera: art, picture: art, image: sinai, holds: { brush: none }, hide: [brush], mom: { walk: host, speed: 1.7, pose: hands-back }, kid: { walk: kid, speed: 1.4, pose: think } }
+      - { at: Hurry past, camera: answers }
+
+  - id: teach
+    say: >-
+      Now you're the teacher! What is an icon? Which sentence goes on the board? A picture we worship instead of God. A decoration, just to fill up a wall. Or, a holy picture that helps us honor the real person, and pray?
+    ask:
+      choose:
+        - { text: "A picture we worship instead of God.", say: "A picture we worship instead of God" }
+        - { text: "A decoration, just to fill up a wall.", say: "A decoration, just to fill up a wall" }
+        - { text: "A holy picture that helps us honor the real person, and pray.", say: "a holy picture that helps us honor the real person, and pray" }
+      answer: 3
+      write: board
+      hold: 4
+      then: { kid: reach, s1: wave }
+    cues:
+      - { at: 0, camera: class, show: [s1, s2], mom: { walk: host-aside, pose: stand }, kid: { walk: board-side }, s1: hands-back, s2: stand }
+      - { at: Which sentence, camera: board, kid: { head: up }, mom: hands-back }
+      - { at: A decoration, s2: think }
+
+  - id: taught
+    say: Your class learned it! You're a wonderful teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, mom: stand, s1: arms-crossed, s2: wave }
+      - { at: "You're a", mom: point, s2: stand }
+
+  - id: remember
+    say: Let's remember! Four quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, mom: stand }
+
+  - id: goodbye
+    say: "This week, find an icon or a holy picture. Stand in front of it, and be quiet for a while. God bless you!"
+    cues:
+      - { at: 0, camera: end, mom: { walk: end-host, pose: stand }, kid: stand, s1: { walk: end-a, speed: 1.7, pose: stand }, s2: { walk: class-c, speed: 1.2 } }
+      - { at: 1.4, s2: { walk: end-b, speed: 1.5, pose: hands-back } }
+      - { at: Stand in, mom: pray-standing, kid: hands-back }
+      - { at: God bless, mom: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: ccc-true-man, label: "Catechism of the Catholic Church (true God and true man)", url: "https://www.vatican.va/archive/ENG0015/__P1J.HTM" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: "Because God the Son became man, his human face can be shown in pictures."
+    in: [lead-1, quote-1, explain-1, why-q]
+    quotes:
+      - { from: ccc-true-man, cite: "CCC 476", text: "the human face of Jesus can be portrayed" }
+  - says: "The honor given to an icon goes to the person it shows. God alone is worshiped."
+    in: [lead-2, quote-2, explain-2, honor-q, teach]
+    quotes:
+      - { from: cop, cite: "Christ – Our Pascha 591", text: "the honour that we render unto the image belongs to the Prototype" }
+  - says: "Christ's red tunic shows that he is God, and the blue mantle shows that he became man."
+    in: [lead-3, quote-3, explain-3, gold-q]
+    quotes:
+      - { from: cop, cite: "Christ – Our Pascha 593", text: "The royal red of the tunic signifies the divine nature of Christ" }
+    note: "The colors are a custom, not a fixed code; in some icons Christ wears white or gold. The lesson says 'in many icons'."
+  - says: "Icons are painted in prayer and for prayer."
+    in: [lead-4, quote-4, explain-4, front-q, goodbye]
+    quotes:
+      - { from: cop, cite: "Christ – Our Pascha 592", text: "An icon is written (painted) in prayer and for prayer." }

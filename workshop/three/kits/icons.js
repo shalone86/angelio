@@ -9,7 +9,10 @@
 //                           More shots: art (the picture fills the screen), art-talk (the picture and who shows it), icons (the icon corner).
 //   PROPS["art-frame"]      a golden frame for a real picture (`image:`, and the cue `picture:`). It takes the shape of the picture, so nothing is cut
 //                           off: `w` and `h` are the most it may be.
-//   PROPS["paint-easel"], ["color-jars"], ["tile-stove"]: each has a .vox.
+//                           Marks for the one who paints: easel, easel-kid. Shot: paint.
+//   SETS["icon-wall"]       church-life.js `icon-kiss`, with a camera on each big icon of the screen. Shots: christ, theotokos, nicholas, both.
+//   SETS["icon-home"]       what-is-prayer.js `family-corner`, with a camera on the icon of Christ. Shot: eyes.
+//   PROPS["paint-easel"], ["color-jars"], ["tile-stove"], ["paint-brush"], ["grandma-photo"] (`image:` the photo): each has a .vox.
 // The host is Mom: figure host-mom-idle, with the voice qwen:own-… of his wife (voice.py).
 (function (root) {
   "use strict";
@@ -23,7 +26,7 @@
 
   // ───────── a golden frame that takes the shape of its picture ─────────
   PROPS["art-frame"] = function (THREE, { makeCanvas, spec }) {
-    const group = new THREE.Group(), W = spec.w ?? 1.7, H = spec.h ?? 1.42, V = 0.0125, hit = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial()); let frame = null, last;
+    const group = new THREE.Group(), W = spec.w ?? 1.7, H = spec.h ?? 1.42, V = spec.v ?? 0.0125, hit = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial()); let frame = null, last;
     const surf = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshLambertMaterial({ color: "#8a8a8a", emissive: new THREE.Color("#8c8c8c") })); surf.position.z = 0.02; group.add(surf);
     function shape(w, h) {
       if (frame) { group.remove(frame); frame.geometry.dispose(); }
@@ -197,9 +200,9 @@
     return {
       marks: { board: { pos: [-1.55, 0, 0.95], face: 0.35 }, host: { pos: [-0.2, 0, 1.35], face: -0.05 }, "host-aside": { pos: [0.72, 0, 0.85], face: -0.15 }, "board-side": { pos: [-0.68, 0, 1.55], face: -1.8 },
         kid: { pos: [1.45, 0, 1.9], face: -1.1 }, "class-a": { pos: [2.5, 0, 3.4], face: -2.1 }, "class-b": { pos: [2.45, 0, 1.35], face: -1.65 }, "class-c": { pos: [2.4, 0, 3.0], face: -1.6 }, "end-host": { pos: [1.18, 0, 0.8], face: -0.1 }, "end-a": { pos: [-2.9, 0, 3.9], face: 0.75 }, "end-b": { pos: [-3.0, 0, 2.9], face: 0.65 },
-        art: { pos: [MX, 2.02, Z + 0.02], face: 0 }, "art-side": { pos: [0.22, 0, -0.75], face: -0.35 }, "art-kid": { pos: [-2.35, 0, -0.55], face: 2.2 } },
+        art: { pos: [MX, 2.02, Z + 0.02], face: 0 }, "art-side": { pos: [0.22, 0, -0.75], face: -0.35 }, "art-kid": { pos: [-2.2, 0, -0.5], face: 1.0 }, easel: { pos: [3.98, 0, 0.72], face: -1.25 }, "easel-kid": { pos: [2.3, 0, 0.82], face: 1.2 } },
       shots: { wide: { pos: [0.75, 1.95, 7.8], look: [0.35, 1.05, 1.0] }, host: { pos: [-1.0, 1.3, 3.95], look: [-0.12, 0.86, 1.35] }, board: { pos: [-2.2, 1.55, 4.0], look: [-0.88, 0.95, 1.1] }, class: { pos: [1.4, 1.7, 7.2], look: [0.9, 0.95, 1.3] }, end: { pos: [0.6, 1.9, 7.5], look: [-1.29, 1.0, 1.5] }, title: { pos: [0.55, 1.75, 6.6], look: [0.25, 1.95, -1.5] },
-        talk: { pos: [-0.75, 1.4, 4.6], look: [0.6, 1.02, 1.35] }, answers: { pos: [-1.3, 1.7, 6.6], look: [-0.85, 1.05, 1.2] }, art: { pos: [MX, 1.96, 0.72], look: [MX, 1.94, -1.9] }, "art-talk": { pos: [-0.5, 1.6, 2.0], look: [-0.62, 1.48, -1.9] }, icons: { pos: [2.5, 1.6, 0.9], look: [2.66, 1.5, -1.9] } },
+        talk: { pos: [-0.75, 1.4, 4.6], look: [0.6, 1.02, 1.35] }, answers: { pos: [-1.3, 1.7, 6.6], look: [-0.85, 1.05, 1.2] }, art: { pos: [MX, 1.96, 0.72], look: [MX, 1.94, -1.9] }, "art-talk": { pos: [-0.85, 1.35, 3.3], look: [-0.88, 1.3, -1.9] }, icons: { pos: [2.5, 1.6, 0.9], look: [2.66, 1.5, -1.9] }, paint: { pos: [2.35, 1.5, 3.75], look: [3.12, 0.95, 0.4] } },
       parts: {},
       solids: [[DX, DZ + 0.35, 2.24, 0.7, 1.2], [-1.18, Z + 0.25, 1.95, 0.5, 1.3], [-3.5, Z + 0.17, 2.4, 0.36, 2.5], [MXI, Z + 0.3, 1.3, 0.55, 1], [4.15, Z + 0.17, 1.1, 0.36, 2.5], [EX, EZ, 0.8, 0.9, 1.7], [2.62, 0.12, 0.36, 0.36, 0.5], [CXD, CZD, 0.85, 0.7, 0.4], [-X + 0.35, SZ, 0.72, 1.3, 2.2], [X - 0.17, -0.15, 0.36, 2.5, 2.3], [-X + 0.17, 3.55, 0.36, 1.7, 2.3]],
       solidNames: ["the painting bench", "the chest", "the bookcase", "the icon table", "the bookcase", "the easel", "the stool", "the dog's cushion", "the stove", "the bookcase", "the bookcase"],
@@ -211,4 +214,20 @@
       },
     };
   };
+
+  // ───────── his church and his family's corner, with cameras close to the icons ─────────
+  SETS["icon-wall"] = function (THREE, scene, opts) {
+    const base = (SETS["icon-kiss"] || SETS["byzantine-church"])(THREE, scene, opts), Y = 1.12;
+    return { ...base, shots: { ...base.shots, christ: { pos: [1.5, 1.32, -0.55], look: [1.675, Y, -2.83] }, theotokos: { pos: [-1.5, 1.32, -0.55], look: [-1.675, Y, -2.83] }, nicholas: { pos: [-2.75, 1.32, -0.55], look: [-3.025, Y, -2.83] }, both: { pos: [0, 1.5, 1.4], look: [0, 1.15, -2.83] } } };
+  };
+  SETS["icon-home"] = function (THREE, scene, opts) {
+    const base = SETS["family-corner"](THREE, scene, opts);
+    return { ...base, shots: { ...base.shots, eyes: { pos: [-0.42, 1.62, -1.02], look: [-1.95, 1.5, -1.05] } } };
+  };
+
+  // ───────── a painter's brush, wet with red: it points ahead, so it never covers a face ─────────
+  PROPS["paint-brush"] = asProp(() => { const v = new Vox(); for (let k = 0; k < 26; k++) for (const [x, y] of k < 7 || k > 20 ? [[0, 0]] : [[0, 0], [1, 0], [0, 1], [1, 1]]) v.set(x, y + (k >> 2), k - 5, k > 22 ? "#c0302e" : k > 20 ? "#5a3a24" : k > 16 ? "#d8b050" : HONEY[(k >> 2) & 3]); return v; }, 0.0125);
+
+  // ───────── the photo of a grandma, in a small wooden frame ─────────
+  PROPS["grandma-photo"] = function (THREE, { makeCanvas, spec }) { return PROPS["art-frame"](THREE, { makeCanvas, spec: { w: 0.2, h: 0.24, v: 0.004, ...spec } }); };
 })(typeof window !== "undefined" ? window : globalThis);

@@ -58,7 +58,7 @@ html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; backgrou
 <script src="/three/core.js?v={{V_CORE}}"></script>
 {{KITS}}
 <script>
-(function () {
+(async function () {
   "use strict";
   const LESSON = JSON.parse(document.getElementById("lesson-data").textContent || "{}");
   const T = LESSON.thumb || {};
@@ -163,7 +163,10 @@ html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; backgrou
   for (const h of [].concat(T.hero || [])) {
     let obj = null;
     if (h.kit && PROPS[h.kit]) {
-      const built = PROPS[h.kit](THREE, { glow, Vox, tint, spec: h });
+      const built = PROPS[h.kit](THREE, { glow, Vox, tint, spec: h, makeCanvas: (w, hh) => Object.assign(document.createElement("canvas"), { width: w, height: hh }) });
+      if (h.image && built.picture) {   // one of the lesson's real pictures in its frame (Icons and Sacred Art, Dec 31)
+        const im = new Image(); im.src = LESSON.images?.[h.image]?.file || ""; await im.decode().catch(() => {}); if (im.naturalWidth) built.picture(im, h.image);
+      }
       for (const pl of [].concat(h.place || [])) built.places?.[pl]?.set(1);
       for (const p of Object.values(built.parts || {})) p.set?.(0, 0);
       for (const li of [].concat(h.light || [])) built.parts?.[li]?.set(1, 0);

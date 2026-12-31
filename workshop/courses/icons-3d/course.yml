@@ -1,0 +1,12 @@
+slug: icons-3d
+title: Icons and Sacred Art (3D)
+# The 3D click-along lessons about icons and holy art (his ask, Dec 31, 2026). The host is Mom in her icon studio (three/kits/icons.js): her cast
+# line, to copy word for word, is in lesson 1; her voice is qwen:wife-e. The real pictures hang in the big gold frame (`art-frame`), never cropped.
+# The Union of Uzhhorod is not here: it is history (his note), so it goes to Missions and Reform with Grandpa.
+style: kids
+# Its course in Watch & Sing (Approve and send to Angelio puts each lesson there).
+watch: icons
+# On that shelf the lessons follow their numbers, whichever was sent first.
+watchOrder: number
+watchTitle: Icons and Sacred Art
+emoji: "🎨"
