@@ -689,7 +689,7 @@ questions, public domain).
 ## Maybe someday (not part of 1.0)
 
 - **Vocation adventure** (his wife's idea, Dec 26, 2026; he wants it on the site and on TV): a choose-your-life game, from Baptism on. `docs/wip/vocation-adventure.md`
-- **Angelio on TV** (Dec 26, 2026): Roku and Fire TV (he has both to test on), lessons and the adventure played with the remote. `docs/wip/tv-app.md`
+- **Angelio on TV** (Dec 26, 2026): Roku and Fire TV (he has both to test on), lessons and the adventure played with the remote. `docs/wip/tv-app.md` **Next after Fire TV: Which Way, Lord? on Roku**, as filmed scenes with choices to click (his ask, Dec 31: "don't let me forget").
 
 ## Platform
 
