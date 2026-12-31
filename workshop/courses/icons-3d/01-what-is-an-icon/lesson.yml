@@ -10,7 +10,9 @@ excerpt: >-
 watch_id: what-is-an-icon-3d
 kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, heaven-home, doing-good, mercy, sacraments, healing-and-marriage, icon-screen, mary, how-we-pray, ways-to-pray, what-is-prayer, the-rosary, history, church-life, icons]
 kicker: Icons and Sacred Art · Lesson 1
-voice: { speaker: "qwen:wife-e" }
+voice:
+  speaker: "qwen:wife-e"
+  cast: { happy: { speaker: "qwen:wife-x", host: true } }   # her excited voice, a few lines (his note, Dec 31)
 music: { song: holy-god, volume: 0.08 }
 thumb:
   bg: ["#8a3414", "#e07a2e", "#ffe6b0"]
@@ -27,10 +29,12 @@ images:
   sinai: { file: images/christ-of-sinai-500s.jpg, credit: "Christ of Sinai, icon (500s), Saint Catherine's Monastery. Wikimedia Commons, public domain" }
   damascus: { file: images/saint-john-of-damascus-fresco.jpg, credit: "Saint John of Damascus, fresco, Mount Athos. Wikimedia Commons, public domain" }
   mosaic: { file: images/christ-mosaic-in-hagia-sophia.jpg, credit: "Christ, mosaic in Hagia Sophia. Photo: Dianelos Georgoudis, Wikimedia Commons, public domain" }
+  nicholas: { file: images/saint-nicholas-sinai-1200s.jpg, credit: "Saint Nicholas, icon (early 1200s), Saint Catherine's Monastery. Wikimedia Commons, public domain" }
   grandma: { file: images/grandma.jpg, credit: "Our own picture" }
 
 stage:
   mouths: true
+  host: mom   # she starts beside the picture, not on the host mark, so her mouth needs her name
   set: icon-studio
   cast:
     mom: { body: woman, figure: host-mom-idle, mark: art-side, hidden: true, poses: { sheet: host-mom-poses }, look: { hair: "#1b1719", eyes: "#120d0b", skin: "#bd9068" } }
@@ -73,11 +77,12 @@ stage:
 
 sections:
   - id: title
-    hold: 3
+    hold: 2.4
     cues:
       - { at: 0, camera: title, card: title }
 
   - id: lead-1
+    voices: { Welcome: happy, But then: happy }
     say: >-
       Welcome, dear friends! Look at this picture. It is called an icon. The word icon means image. Long ago, God told his people not to make idols, and nobody had ever seen God. So nobody could paint him. But then God the Son became man! People saw his face, and heard his voice, and held his hand. So now, the Catechism says,
     cues:
@@ -123,9 +128,10 @@ sections:
       - { at: 0, go: church, camera: kiss, gr: { pose: cross-east, head: ahead } }
       - { at: she is, gr: { pose: hands-back, head: down } }
       - { at: "No!", gr: { head: ahead } }
-      - { at: When you, go: home, camera: talk, show: [photo], holds: { photo: kid }, kid: hold-low, mom: point }
+      - { at: When you, go: home, camera: talk, picture: art, image: damascus, show: [photo], holds: { photo: kid }, kid: hold-low, mom: point }
       - { at: You are, mom: stand, kid: { head: down } }
-      - { at: Saint John, camera: art-quote, picture: art, image: damascus }
+      - { at: loving your, camera: art-over, ease: 1.1 }
+      - { at: Saint John, camera: art-quote }
 
   - id: quote-2
     say: "the honour that we render unto the image belongs to the Prototype"
@@ -139,8 +145,9 @@ sections:
       The prototype is the real person in the icon. We worship God alone. We honor the saints, and their icons help us do it.
     cues:
       - { at: 0, camera: talk, mom: hold-out, kid: hands-back }
-      - { at: We worship, mom: pray-standing, kid: stand }
-      - { at: We honor, go: wall, camera: nicholas, mom: stand }
+      - { at: We worship, mom: pray-standing, kid: stand, picture: art, image: nicholas }
+      - { at: God alone, camera: art-over, ease: 1.1 }
+      - { at: We honor, camera: art, mom: stand }
 
   - id: honor-q
     say: "When we kiss an icon of Saint Nicholas, whom are we honoring? The painter, the piece of wood, or Saint Nicholas himself?"
@@ -152,9 +159,10 @@ sections:
       answer: 3
       recap: { say: "When we kiss an icon of Saint Nicholas, whom are we honoring? The painter, the piece of wood, or Saint Nicholas himself?", q: "When we kiss an icon of Saint Nicholas, whom are we honoring?", cues: [{ at: 0, mom: stand, kid: think }, { at: the piece, s1: think }] }
     cues:
-      - { at: 0, go: home, camera: answers, mom: hands-back, kid: hands-back }
+      - { at: 0, camera: answers, mom: hands-back, kid: hands-back }
 
   - id: lead-3
+    voices: { Icons speak: happy }
     say: >-
       Icons speak with colors! In many icons, Jesus wears a red tunic, and a blue cloak over it.
     cues:
@@ -223,6 +231,7 @@ sections:
       - { at: Hurry past, camera: answers }
 
   - id: teach
+    voices: { Now you: happy }
     say: >-
       Now you're the teacher! What is an icon? Which sentence goes on the board? A picture we worship instead of God. A decoration, just to fill up a wall. Or, a holy picture that helps us honor the real person, and pray?
     ask:
@@ -232,7 +241,7 @@ sections:
         - { text: "A holy picture that helps us honor the real person, and pray.", say: "a holy picture that helps us honor the real person, and pray" }
       answer: 3
       write: board
-      hold: 4
+      hold: 2.8
       then: { kid: reach, s1: wave }
     cues:
       - { at: 0, camera: class, show: [s1, s2], mom: { walk: host-aside, pose: stand }, kid: { walk: board-side }, s1: hands-back, s2: stand }
@@ -240,6 +249,7 @@ sections:
       - { at: A decoration, s2: think }
 
   - id: taught
+    voices: { Your class: happy, You: happy }
     say: Your class learned it! You're a wonderful teacher.
     cues:
       - { at: 0, camera: class, kid: { head: ahead }, mom: stand, s1: arms-crossed, s2: wave }
