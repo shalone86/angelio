@@ -172,6 +172,8 @@ One button in the sing-along steps through them and remembers the last:
 - **Voice + Bells** (his ask, Dec 30: "The bells give you the best melodic idea to match, the voice gives you an idea of how the words should
   sound"): the sound button goes Bells, Voice + Bells, Voice, Choir. The bells ring in the voice's key (`do` in `sung.json`, else the printed key), from
   middle C up: lower ones muddied Silent Night.
+- **Dec 31:** 29 live, Our Father redone from sample prompt3 (his pick, C), Emmanuel with the 3-beat hold, O Sacred Head. Waiting for his ear: blessed-are-you, stabat-mater.
+  Every new hymn now passes four checks: `words.py`, `slips.py` (off-pitch notes; `unslip.py` moves just those), `rude.py` ("emotion" once sounded like something awful), then `golive.py`.
 - **His voice stays out of the repo** and off outside services unless he says so.
 
 ## Stand-in until he records: the tune on "la" or "doo" (his idea, Dec 21): no
