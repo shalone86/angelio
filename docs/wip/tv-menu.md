@@ -15,7 +15,9 @@ their films no longer fitted. His word: "we can move forward with making videos 
 **Now (`claude/tv-films`, Dec 29):** (1) a lesson sent again keeps its last film until it is filmed again; (2) one command films everything new or
 changed, looks it over and puts it online; (3) "Which way game is slow": each new place takes about half as long to build (see below).
 **All 128 films are online** (Dec 29, 15 GB; all checked). (1) and (3) are **live since Dec 29 (his yes, v254)**, checked on the live site.
-**Ten filmed again the same evening** (new Baby Jesus, Watch v262): Advent, Jesse Tree, Christmas, Epiphany, Really Jesus' Birthday, Midnight Mass, Christmas Vigil, Days After, Story of Salvation, Why God Became Man. Online and checked in the live menu; not yet seen on his TV.
+**Ten filmed again the same evening** (new Baby Jesus, Watch v262): Advent, Jesse Tree, Christmas, Epiphany, Really Jesus' Birthday, Midnight Mass, Christmas Vigil, Days After, Story of Salvation, Why God Became Man. Online and checked in the live menu.
+**His TV, Dec 30: "they work great! The which way game is faster too."**
+**Next idea (he asked Dec 30, not decided):** songs (53 videos), older videos (63) and sing-along hymns (43, Bell Tower's Songbook) on the TV menu. The 116 videos all open and are H.264; about 20 are an odd size or 50-60 pictures a second, so try those on the TV. The Songbook has no remote control yet. Roku: the videos yes, the hymns only if filmed, Which Way no (a Roku can't open web pages).
 **OK in Which Way (v261, his yes):** with nothing picked it lands on an answer or ➜, never ← (it used to: two early presses closed the game). Up, or Back, still leaves. **Later:** a lesson new or changed later (`node tv/roku/film-all.mjs` does whatever is left).
 
 | Measured on a processor slowed 6 times | The site in the app | This menu |
