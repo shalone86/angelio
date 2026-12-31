@@ -389,6 +389,13 @@
   "scatter": "On half a big sheet, draw a map of the world from memory. Don't look anything up. Add ships, winds, whales and every country you can name.",
   "focus": "Put your finger on one place where someone needs to hear about Jesus. Plan the trip there together. What would you bring, how would you learn the language, what would you say first? Then pray for the people who live there now."
  },
+ "history-union-of-brest-3d": {
+  "kind": "Music",
+  "need": "\"Many Years\" in our song section",
+  "scatter": "Find things in the house that are different but belong together: two shoes, a cup and a saucer, a lock and a key. Race to bring back as many pairs as you can.",
+  "focus": "The people of the Union of Brest kept their own prayers and stayed one with the Pope. Learn \"Many Years\" from our song section, with the do re mi notes, then put the device away. Someone calls out, \"For our Holy Father, Pope…\" and says his name, and everyone sings \"Many Years\" for him. Then do it again with your own bishop's name.",
+  "song": "many-years"
+ },
  "history-martin-and-rose-3d": {
   "kind": "Kindness",
   "need": "A broom, a cloth",
@@ -400,5 +407,373 @@
   "need": "Two sticks, string or grass",
   "scatter": "Go outside, or look out a window, in silence. Notice everything God made that you usually walk past. Come back and tell each other all of it.",
   "focus": "Saint Kateri made crosses out of sticks in the woods. Make one together, and set it by a tree or in a plant pot. Kneel there, and each say one short prayer."
+ },
+ "history-therese-3d": {
+  "kind": "Kindness",
+  "need": "Slips of paper, pens",
+  "scatter": "Saint Thérèse did little things with great love. On slips, write as many tiny kind things as you can think of, so small that nobody might notice them.",
+  "focus": "Shuffle the slips and draw one each. Do it right now, for someone in the room, with all the love you can put into it. See if anyone notices."
+ },
+ "history-lourdes-and-fatima-3d": {
+  "kind": "Prayer",
+  "need": "A rosary, or ten small things to count with",
+  "scatter": "Talk about how the Virgin Mary came to children who were poor and ordinary. Go around and name ordinary people you know whom God could use for something big.",
+  "focus": "Pray one decade of the Rosary together, passing the beads so that each person leads one Hail Mary. Before you start, choose one person or one country to pray it for."
+ },
+ "history-martyrs-communism-3d": {
+  "kind": "Prayer",
+  "need": "A Bible",
+  "scatter": "Under communism, many people had to know their prayers by heart, because their books were taken away. Close every book. How many prayers, songs and Bible verses can your family remember all together?",
+  "focus": "Choose one prayer or verse that nobody knows perfectly. Learn it now, line by line, until you could never lose it. Then say it in a whisper, all together, as they had to."
+ },
+ "history-vatican-ii-3d": {
+  "kind": "Talking",
+  "need": "Slips of paper, a bowl",
+  "scatter": "Hold a family meeting. Everyone writes questions or ideas on slips: how could our family pray better, welcome people, help our parish? Put them in the bowl and read out every one.",
+  "focus": "Choose one idea together. Then make a plan so simple that you can do the first step before you stand up. Do that step. Close with a prayer to the Holy Spirit, as the bishops did."
+ },
+ "history-john-paul-and-teresa-3d": {
+  "kind": "Acting",
+  "need": "A few props",
+  "scatter": "Karol loved acting in plays. Take turns acting out, with no words, good things you could do too, as Saint John Paul and Saint Teresa did: hiking, praying, forgiving, feeding, holding a hand. Everyone else guesses.",
+  "focus": "Saint Teresa looked for Jesus in each person. Sit facing someone and look at them kindly without talking. Then tell them one good thing you see in them. Go around until everyone has heard one."
+ },
+ "history-today-3d": {
+  "kind": "Drawing",
+  "need": "One big sheet of paper, pens",
+  "scatter": "Draw a circle that fills half the sheet. Inside it, draw Catholics from as many countries as you can think of, in the clothes, weather and churches they have there.",
+  "focus": "Choose one country. Learn or remember how people there might say \"Jesus,\" \"peace\" or \"hello,\" or ask someone in the room who knows. Then hold hands around the picture and pray the Our Father with the whole world."
+ },
+ "the-two-great-commandments": {
+  "kind": "Making",
+  "need": "Paper, scissors, crayons",
+  "scatter": "Cut a sheet of paper into two hearts. On one, draw every way you can think of to show God you love him. On the other, every way to show people.",
+  "focus": "Pick one from each heart. Do them both right now, one after the other: first the one for God, then the one for your neighbor. Then talk about which of them helped with the other."
+ },
+ "the-ten-commandments-loving-god": {
+  "kind": "Music",
+  "need": "Pots, boxes, hands",
+  "scatter": "Beat a steady rhythm and chant the first three commandments: God first, honor his name, keep his day holy. Try it loud, soft, marching, and in a round.",
+  "focus": "Choose the one about God's name. Say the name of each person in the family with great care, as if it were precious. Then say the name of Jesus, with even more care. Bow your head only when you say his name, because he is God."
+ },
+ "the-ten-commandments-loving-others": {
+  "kind": "Card game",
+  "need": "Slips of paper, pens",
+  "scatter": "Play Obstacles. On slips, everyone writes a tricky moment: you broke a lamp, you found money, your brother is winning. Flip one. Everyone says which commandment helps, and how. Then agree on the best answer.",
+  "focus": "Take the fourth commandment, \"Honor your father and your mother.\" Each child finds one way to do it right now. Then talk about how it lasts your whole life: grown-up children honor their parents too, by helping them when they are old. Each grown-up tells a story about helping their own parents or grandparents."
+ },
+ "why-we-go-to-mass-on-sunday": {
+  "kind": "Making",
+  "need": "Paper, pencils",
+  "scatter": "Fold a sheet into quarters. On one quarter, draw everything that makes Sunday different from other days, or could make it different.",
+  "focus": "On the rest of the page, design your family's perfect Sunday together, with Mass or the Divine Liturgy in the center and everything else around it. Agree on one thing you'll all protect. Hang it where everyone can see."
+ },
+ "what-are-the-beatitudes": {
+  "kind": "Acting",
+  "need": "A Bible",
+  "scatter": "Read Matthew 5:3–10. After each Beatitude, everyone freezes into a statue of someone living it: someone making peace, someone who is sad, someone being merciful.",
+  "focus": "Choose one statue to bring to life. Make up a short scene from an ordinary day where that Beatitude happens. Act it out, then ask, \"Where was God in it?\""
+ },
+ "what-are-the-works-of-mercy": {
+  "kind": "Card game",
+  "need": "Slips of paper, pens",
+  "scatter": "Write the seven corporal works of mercy on slips, and deal them out: feed the hungry, give drink to the thirsty, clothe the naked, shelter the homeless, visit the sick, visit prisoners, bury the dead. One person tells about somebody in trouble, like \"She is cold and has no coat.\" Whoever has the slip that helps puts it down and says what they would do. Then the next person tells about somebody in trouble. Keep taking turns until all the slips are down.",
+  "focus": "Now do one for someone in the house. Bring them a drink of water, a snack or a blanket. Then sit down together, read Matthew 25:35–40, and find the part that you just did."
+ },
+ "what-are-virtues": {
+  "kind": "Moving",
+  "need": "Something to balance, like a book or a spoon",
+  "scatter": "A virtue is a good habit, and habits take practice. Take turns balancing a book on your head or walking with a spoon full of water. Try again and again, and notice how you get better.",
+  "focus": "Choose one virtue, like patience or courage. Set up a tiny practice for it right now: wait for the last cookie, or do the thing you're shy about. Do it more than once. Cheer for every try."
+ },
+ "sin-sorrow-and-forgiveness": {
+  "kind": "Acting",
+  "need": "A cup, a chair, whatever is near",
+  "scatter": "Act out quick little scenes: a vase falls, someone tells a lie, someone grabs a toy. After each one, everyone calls out \"accident\" or \"sin,\" and says why.",
+  "focus": "Choose one scene and play it all the way to the happy ending: being sorry, saying it out loud, making it right, being forgiven. Then pray an Act of Contrition together, slowly."
+ },
+ "what-is-prayer": {
+  "kind": "Talking",
+  "need": "Two chairs, a Bible",
+  "scatter": "Prayer is a conversation. Put out an empty chair and take turns telling God something in one sentence: a thank-you, a question, a worry, something funny. Keep the turns moving.",
+  "focus": "God speaks to us in the Bible, and we can answer him. Read Psalm 23 slowly. Then each person picks one line they like and says one sentence back to God about it: a thank-you, a sorry or a please. Finish with the Our Father, the prayer that Jesus taught his friends."
+ },
+ "ways-to-pray": {
+  "kind": "Moving",
+  "need": "Room to move",
+  "scatter": "Pray with your whole body. Someone calls out a way, and everyone does it: kneel, sing, bow, whisper, walk, lift up your hands, be silent. Mix them up.",
+  "focus": "Each person picks the way that fits them best. Everyone prays in their own way, in the same room, at the same time. Finish together with the Our Father."
+ },
+ "how-we-make-the-sign-of-the-cross": {
+  "kind": "Moving",
+  "need": "\"The Sign of the Cross\" in our song section",
+  "scatter": "Name every time and place that people make the Sign of the Cross: before eating, in church, when they're afraid. Then show each other the Western way and the Eastern way.",
+  "focus": "Learn \"The Sign of the Cross\" from our song section. Then put the device away and make one Sign of the Cross together, as slowly as you can, thinking about each Person as you name him.",
+  "song": "sign-of-the-cross"
+ },
+ "the-our-father": {
+  "kind": "Drawing",
+  "need": "Paper, pencils",
+  "scatter": "Fold a sheet into eight boxes. Say the Our Father one phrase at a time, and draw a quick picture for each phrase in its own box until they're all full.",
+  "focus": "Choose the phrase that is hardest to do. It might be \"as we forgive those who trespass against us.\" Talk about why it's hard. Then hold hands and pray the whole prayer slowly, and squeeze hands when you come to that phrase."
+ },
+ "the-hail-mary": {
+  "kind": "Acting",
+  "need": "A Bible",
+  "scatter": "Read Luke 1:26–45. Practice saying \"Hail!\" and \"God bless you!\" to one another in the most joyful ways you can, as if you had the best news in the world. Then talk about why the angel's greeting was so special: God had already filled the Virgin Mary with his grace.",
+  "focus": "Act out the two greetings that made this prayer: the angel Gabriel's, and Elizabeth's. Then pray one Hail Mary together, with one person saying Gabriel's words, another Elizabeth's, and everyone joining at \"Holy Mary, Mother of God.\""
+ },
+ "the-glory-be": {
+  "kind": "Music",
+  "need": "Pots, bells, clapping",
+  "scatter": "Read Psalm 150 out loud. At each instrument, someone plays the closest thing in the house. Let it get loud.",
+  "focus": "Make up one simple tune for the Glory Be, only a few notes, that everyone can sing. Sing it until you all know it by heart. It's yours now."
+ },
+ "the-jesus-prayer": {
+  "kind": "Prayer",
+  "need": "String or yarn",
+  "scatter": "Read Luke 18:35–43. Everyone tries calling out to Jesus as the blind man did: loud, then louder when people say \"Hush!\" Then very quietly, when Jesus stops and listens.",
+  "focus": "Tie a row of knots in a piece of string. Hold one knot at a time and pray, \"Lord Jesus Christ, Son of God, have mercy on me, a sinner.\" Breathe slowly. Go all the way along the string."
+ },
+ "the-rosary": {
+  "kind": "Making",
+  "need": "String, and beads, buttons or dry pasta",
+  "scatter": "Name as many moments from the life of Jesus and the Virgin Mary as you can: happy, bright, sad and glorious. Act out your favorites with one frozen pose each.",
+  "focus": "Make one decade together: ten beads and a bigger one, on a string. Keep small pieces away from little ones. Then choose one mystery, and use your new beads to pray it."
+ },
+ "morning-and-night-prayers": {
+  "kind": "Acting",
+  "need": "A pillow, a blanket, paper, a pen",
+  "scatter": "Act out the funniest morning in your house, with everyone rushing. Then act out bedtime the same way. Where did God get forgotten?",
+  "focus": "Write down two short prayers, one for waking up and one for going to sleep. Use ones you remember, or make up your own. Here are two that the Church prays: \"Lord, open my lips, and my mouth will proclaim your praise,\" and \"Into your hands, Lord, I commend my spirit.\" Practice them now: lie down, pretend to wake, and pray. Then close your eyes, and pray the other one."
+ },
+ "the-stations-of-the-cross-3d": {
+  "kind": "Drawing",
+  "need": "Paper, pencils, tape",
+  "scatter": "Tear or cut paper into fourteen pieces. Share them out, and quickly draw the Stations of the Cross, one on each. Ask a grown-up for the list. Simple is fine: a cross, a hand, a cloth.",
+  "focus": "Tape them around the house. Walk from one to the next together. At each one, stop, look, and say, \"We adore you, O Christ, and we bless you, because by your holy Cross you have redeemed the world.\""
+ },
+ "saint-john-the-apostle": {
+  "kind": "Moving",
+  "need": "Room to run, a Bible",
+  "scatter": "Read John 20:1–8, then race like Saint Peter and Saint John to the tomb. Whoever gets there first has to stop and let the other go in. Trade places and run it again.",
+  "focus": "Saint John was called the friend whom Jesus loved. Sit down, and each say one sentence: \"Jesus loves me, and I know it because…\" Take your time with it."
+ },
+ "saint-andrew-the-apostle": {
+  "kind": "Game",
+  "need": "A Bible, paper, pencils",
+  "scatter": "Read John 1:35–42. Then play Come and See: one person finds something wonderful in the house or yard, runs back, and says only, \"Come and see!\" Everyone follows. Take turns.",
+  "focus": "Saint Andrew brought his own brother to Jesus. Each person draws one friend or relative they'd love to bring to Jesus, on half a sheet of paper. Hold up the pictures and pray for each one by name."
+ },
+ "saint-thomas-the-apostle": {
+  "kind": "Game",
+  "need": "A bag, things from around the house",
+  "scatter": "Put mystery things in a bag. Take turns reaching in without looking, and guess. When do you believe it: when someone tells you, when you touch it, or when you see it?",
+  "focus": "Read John 20:24–29. Learn Saint Thomas' prayer, \"My Lord and my God!\" Kneel and say it together. Then talk about something you believe even though you can't see it."
+ },
+ "saint-james-the-apostle": {
+  "kind": "Moving",
+  "need": "Good shoes, a small bag",
+  "scatter": "Pack a pilgrim's bag with only what you truly need. Everyone may add one thing and must take one thing out, until the bag is light.",
+  "focus": "Now be pilgrims. Walk to a church if one is close, or all the way around your house or block. Pray for one person at each corner. When you arrive, say thank you to God, and share something to eat."
+ },
+ "saint-martha-of-bethany": {
+  "kind": "Acting",
+  "need": "Things for a small snack, a Bible",
+  "scatter": "Read Luke 10:38–42. One person is busy Martha, cooking and cleaning in a hurry. Everyone else sits perfectly still, listening. Then trade.",
+  "focus": "Make a real snack for each other with care. But before anyone eats, stop and sit down. Someone reads the story again, slowly, while everyone only listens. Then enjoy the food together."
+ },
+ "saint-mary-magdalene": {
+  "kind": "Acting",
+  "need": "A Bible",
+  "scatter": "Say one another's names in every way you can: angry, bored, surprised, far away. Then say them the way someone says the name of a person they love. Notice the difference.",
+  "focus": "Read John 20:11–18 and act it out in the garden. When Jesus says \"Mary!\" wait a moment before she turns around. Then she runs through the house calling, \"I have seen the Lord!\""
+ },
+ "saint-clare-of-assisi": {
+  "kind": "Kindness",
+  "need": "Your own closet or shelf",
+  "scatter": "Saint Clare gave up her fine dress for a plain one. Everyone puts on the plainest clothes they own, or takes off anything fancy. Walk around and see how it feels.",
+  "focus": "Set one lamp in a window and sit in front of it together. When soldiers came, Clare held up Jesus in the Eucharist at her window, and trusted him. Each person tells Jesus one fear, out loud or silently. End with, \"Jesus, I trust you.\""
+ },
+ "saint-theodosius-of-the-caves": {
+  "kind": "Acting",
+  "need": "A chair or a cart",
+  "scatter": "Make a wagon out of chairs. Take turns being the rude driver and the quiet passenger. How rude can the driver get? How kind can the passenger stay?",
+  "focus": "Saint Theodosius did other people's hard jobs. Find one chore in the house that nobody likes, and do it together, right now, without telling anyone how good you are."
+ },
+ "saint-elizabeth-of-hungary": {
+  "kind": "Making",
+  "need": "Paper, scissors, bread or a snack",
+  "scatter": "Cut out paper roses, as many as will fit from half a sheet. Hide them in a folded apron or towel, on top of some bread.",
+  "focus": "Act out the story: \"What are you carrying?\" Open the apron, and let the roses fall. Then share the bread, and give the first and biggest piece to someone else."
+ },
+ "saint-nerses-the-gracious": {
+  "kind": "Game",
+  "need": "Paper, pencils",
+  "scatter": "Saint Nerses wrote riddles for children. Look around the room and make up as many \"What am I?\" riddles as you can. Try them out on each other.",
+  "focus": "Now make one riddle about something from the Bible or from church. Pick the thing first, then say three true things about it: \"I am very big. I float. I am full of animals. What am I?\" Little ones can whisper their three things to a grown-up. Older ones can try to make theirs rhyme. Then ask everyone your riddle."
+ },
+ "saint-joan-of-arc": {
+  "kind": "Game",
+  "need": "Paper or index cards, pencils",
+  "scatter": "Play the Hidden King. Draw a few people on cards or pieces of paper, one on each. On the back of one, draw a crown: that is the true king. One person mixes the cards, looks at the backs, and lays them out with the crowns hidden. Can Joan find the king just by watching that person's face? Trade and play again.",
+  "focus": "Saint Joan listened for what God wanted. Each person finishes this prayer out loud: \"Lord, help me to be brave when…\" After each one, everyone answers, \"Go forward bravely!\""
+ },
+ "saint-sergius-of-radonezh": {
+  "kind": "Acting",
+  "need": "Bread or crackers",
+  "scatter": "Take turns being a hungry bear: a big one, a sleepy one, a grumpy one. Saint Sergius wasn't afraid of the bear. Find a kind way to make friends with each one.",
+  "focus": "Saint Sergius shared his bread with the bear, even when he had only a little. Take one piece of bread. Break it so that everyone gets some, and the one who breaks it takes the smallest piece."
+ },
+ "saint-lawrence-of-rome": {
+  "kind": "Drawing",
+  "need": "Paper, pencils",
+  "scatter": "The ruler wanted the Church's treasure. Fill half a sheet of paper with every treasure you can think of: gold, jewels, ships, crowns.",
+  "focus": "Saint Lawrence said that the poor are the treasures of the Church. On the other half, draw one real person, and draw them like treasure, with light and gold all around. Tell everyone why that person is precious."
+ },
+ "saint-george-the-martyr": {
+  "kind": "Making",
+  "need": "Cardboard, crayons, tape",
+  "scatter": "What makes someone brave? Call out as many kinds of brave as you can: telling the truth, trying again, standing by a friend. Act out each one with one strong pose.",
+  "focus": "Make a shield from cardboard with a cross in the middle. Around it, write or draw one brave thing that you want to do for Jesus. Hold it up and say, as Saint George did, \"I am a Christian!\""
+ },
+ "saint-lucy-of-syracuse": {
+  "kind": "Making",
+  "need": "A lamp or flashlight, paper, scissors",
+  "scatter": "Lucy's name comes from light. Turn off the lights and find every way you can to make light and shadows: a lamp, a mirror, a glass of water, paper with holes.",
+  "focus": "Cut one careful shape out of paper, like a cross, a star or a flame. Shine the light through it onto the wall. Sit in front of it and pray for someone who is in a dark time."
+ },
+ "saint-paraskevi-of-rome": {
+  "kind": "Kindness",
+  "need": "Paper, pencils",
+  "scatter": "Name people who are hard to be kind to, without using anyone's real name: the one who cuts in line, the one who laughs at you. For each, think of one surprising, kind thing to do.",
+  "focus": "Saint Paraskevi prayed for someone who had hurt her. Sit quietly, and let each person think of one real name and keep it secret. Then pray together, \"Lord, bless them, and help me to love them.\""
+ },
+ "saint-cecilia-of-rome": {
+  "kind": "Music",
+  "need": "Your voices, pots, strings, anything; \"Holy God, We Praise Thy Name\" in our song section if you need a hymn",
+  "scatter": "Make the noisiest wedding band you can, with everyone playing at once. Then one person closes their eyes and tries to sing a quiet song to God in the middle of it all. Take turns.",
+  "focus": "Now stop the band. Choose one hymn that everyone knows. If you need one, learn \"Holy God, We Praise Thy Name\" from our song section, and then put the device away. Sing it silently, only in your hearts, all at the same time. Start together and see if you finish together. Then sing it out loud.",
+  "song": "holy-god"
+ },
+ "saint-ignatius-of-antioch": {
+  "kind": "Making",
+  "need": "Paper, pencils, envelopes",
+  "scatter": "Saint Ignatius wrote seven letters on his long trip. List all the people your family could write to: friends, cousins, your priest, a neighbor. Keep going until you have at least seven.",
+  "focus": "Everyone chooses one name and writes a real letter by hand. Tell them something good, and how you are praying for them. Fold it, address it, and leave it ready to go."
+ },
+ "saint-brigid-of-kildare": {
+  "kind": "Cooking",
+  "need": "Heavy cream and a jar with a tight lid, bread; or butter and bread",
+  "scatter": "Make real butter. Fill a jar less than halfway with heavy cream, close it tight, and take turns shaking it. Dance while you shake. First it turns into whipped cream. Keep going, even when it's hard to shake, until you see a yellow lump in thin milk. That lump is butter. No cream? Spread butter on bread together instead.",
+  "focus": "Saint Brigid kept the biggest piece for Jesus, and gave it to the hungry. Make one beautiful piece of bread and butter. Decide together who gets it, and serve it to them as if they were Jesus."
+ },
+ "saint-macrina-the-younger": {
+  "kind": "Teaching",
+  "need": "Nothing",
+  "scatter": "Saint Macrina taught her little brothers. Everyone gets a turn to teach one thing they know: how to whistle, tie a knot, draw a cat, say a prayer.",
+  "focus": "The oldest and the youngest trade places. The youngest teaches everyone one thing about God, in their own words, and nobody interrupts. Then thank them for being your teacher."
+ },
+ "saint-martin-of-tours": {
+  "kind": "Drawing",
+  "need": "One sheet of paper, pencils",
+  "scatter": "Tear the sheet in half, as Saint Martin cut his cloak. On your half, draw all the things that you could share. Fill it to the edges.",
+  "focus": "Give the other half to someone else. Together, make both halves into one picture of the poor man, Saint Martin, and Jesus wearing the cloak. Join them so that they match."
+ },
+ "saint-john-chrysostom": {
+  "kind": "Talking",
+  "need": "Nothing",
+  "scatter": "John Chrysostom means \"golden mouth.\" Take turns describing the most ordinary thing in the room, a sock, a spoon, a potato, as if it were the most glorious thing in the world.",
+  "focus": "Now use your golden mouth for a person. Choose someone in the room. Say three good things about them, true ones, with the most beautiful words you can find. Go around until everyone has been praised."
+ },
+ "saint-dunstan": {
+  "kind": "Music",
+  "need": "Glasses, water, a spoon",
+  "scatter": "Saint Dunstan made bells. Fill glasses with different amounts of water and tap them gently to find high notes and low notes. Try pots, lids and flowerpots too.",
+  "focus": "Choose your best-sounding bells. Line them up from low to high, and work out the first line of one hymn together. Play it until it sounds like a real bell tower."
+ },
+ "saint-olga-of-kyiv": {
+  "kind": "Making",
+  "need": "A sponge, two bowls of water",
+  "scatter": "People said that Saint Olga listened like a sponge soaking up water. Race to move water from one bowl to the other with a sponge. Laugh when it spills.",
+  "focus": "Now listen like a sponge. Someone reads Psalm 23 or a story of Jesus, slowly. Afterward, everyone squeezes out what they soaked up: each tells one thing they remember, until you've put the whole thing back together."
+ },
+ "saint-maximilian-kolbe": {
+  "kind": "Making",
+  "need": "Paper, pencils, scissors",
+  "scatter": "Saint Maximilian printed a magazine about Jesus and the Virgin Mary. Everyone calls out ideas for one of your own: stories, jokes, puzzles, prayers, pictures.",
+  "focus": "Fold one sheet of paper in half to make a tiny magazine. Give each person one page, and finish it together. Read it out loud, and choose someone to give it to."
+ },
+ "saint-josaphat": {
+  "kind": "Prayer",
+  "need": "A picture of Jesus, or an icon or cross",
+  "scatter": "Gather every picture of Jesus in the house. What do you notice about each one: his eyes, his hands, the colors? Find something that nobody has seen before.",
+  "focus": "Choose one, and set it up in front of you. Saint Josaphat bowed down low when he prayed. Each person bows, or kneels, and prays, \"Jesus Christ, Son of God, have mercy on me.\""
+ },
+ "saint-josephine-bakhita": {
+  "kind": "Drawing",
+  "need": "Dark paper, or pencils to color it dark, and chalk or a light crayon",
+  "scatter": "Saint Bakhita looked at the stars and wondered who made them. Look out of a window or go outside, and take turns asking \"Who made…?\" about everything you can see.",
+  "focus": "Color half a sheet of paper dark, and fill it with stars. In the middle, write your own name. Then tell each other, \"God knows your name, and he never forgets you.\""
+ },
+ "saint-mariam-baouardy": {
+  "kind": "Drawing",
+  "need": "Paper, pencils, scissors",
+  "scatter": "On half a sheet, draw as many birds as you can: fat ones, tiny ones, silly ones. Give each one a song, and sing them all together.",
+  "focus": "Saint Mariam lost her two little birds, and Jesus told her that he would stay with her for ever. Cut out one bird. On its wings, write the name of someone or something you miss. Hold it, and tell Jesus about it."
+ },
+ "saint-carlo-acutis": {
+  "kind": "Making",
+  "need": "Paper, pencils",
+  "scatter": "Turn off every screen in the house together. Then name everything fun that people did before there were computers. Try out a few of them.",
+  "focus": "Saint Carlo called the Eucharist \"the highway to heaven.\" On a sheet of paper, draw a road from your front door to your church, and on to heaven. Along it, draw what helps you on the way."
+ },
+ "saint-charbel": {
+  "kind": "Prayer",
+  "need": "A small table or shelf, a cloth, a picture or icon",
+  "scatter": "As a boy, Saint Charbel made a place to pray inside a cave. Explore your home and find every spot that could be a prayer corner: under a table, on the stairs, by a window. Try each one.",
+  "focus": "Choose the best one and make it beautiful, with a cloth, a picture and something from outdoors. Then squeeze in together and pray there for the first time."
+ },
+ "saint-charles-lwanga": {
+  "kind": "Making",
+  "need": "Paper, scissors, crayons",
+  "scatter": "Saint Charles Lwanga took care of the younger boys and helped them follow Jesus. Name everyone who has ever taught you something about God. Get as long a list as you can.",
+  "focus": "Each older person teaches a younger one a prayer or a bit of a prayer they don't know yet. Then trade, and let the younger ones teach. Say all of them together at the end."
+ },
+ "saint-alphonsa": {
+  "kind": "Kindness",
+  "need": "Paper, pencils",
+  "scatter": "Saint Alphonsa answered hard words with sweet ones. One person says something grumpy. Everyone else tries to think of the sweetest true answer. Trade grumps often.",
+  "focus": "Each person writes one sweet, true sentence for someone in the house. Fold it small, trade notes, and read them out loud. Notice what sweet words feel like."
+ },
+ "saint-elizabeth-ann-seton": {
+  "kind": "Teaching",
+  "need": "A bell, or a glass and a spoon",
+  "scatter": "Ring the bell and open a school. Everyone gets to be the teacher for a moment and call out any lesson: count to ten in another language, stand on one leg, spell \"saint.\"",
+  "focus": "Ring the bell once more for one real lesson. The teacher picks one thing from this video and helps everyone learn it well enough to say it back. Then thank God for your own teachers by name."
+ },
+ "saint-rafqa": {
+  "kind": "Making",
+  "need": "Yarn or string, or paper strips",
+  "scatter": "When Saint Rafqa was very sick, her hands still worked, so she knitted little socks and thanked God for her hands. Try doing simple things with one hand or with your eyes closed: a button, a knot, a drawing.",
+  "focus": "Finger-knit a cord, or braid three strands of yarn or paper, slowly. As you work, offer each loop to Jesus for someone who is in pain. Give the finished cord to someone as a reminder."
+ },
+ "saint-gianna-molla": {
+  "kind": "Moving",
+  "need": "Room to move, your own hearts",
+  "scatter": "Saint Gianna was a doctor. Find your own heartbeat, then someone else's. Jump, dance, sit still, and listen to how it changes.",
+  "focus": "Put your hand on your heart, and thank God for making you. Then tell one another the story of when each child was born or came into the family, and what a joy it was."
+ },
+ "saint-ignatius-maloyan": {
+  "kind": "Making",
+  "need": "Paper, scissors, crayons",
+  "scatter": "Saint Ignatius Maloyan told everyone that Jesus loves us with his whole heart. Cut out paper hearts, as many as half a sheet will make. On each, write one person whom Jesus loves.",
+  "focus": "Make one large heart. In the middle, write \"Jesus.\" Then glue or tape all the small hearts inside it. Read every name out loud, and after each one say, \"Jesus loves you with his whole heart.\""
+ },
+ "martyrs-of-libya": {
+  "kind": "Prayer",
+  "need": "A Bible, your voices",
+  "scatter": "The friends in this story sang and prayed together every evening. Everyone names a song or prayer they love. Sing or say a little of each one, all sitting close together on the floor.",
+  "focus": "Choose the one that everyone knows best, and sing or pray it all the way through. Then pray by name for people who are far from home, and for Christians who are in danger today."
  }
 }
