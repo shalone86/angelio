@@ -1,5 +1,6 @@
 # Does any line of a finished hymn sound like a word kids shouldn't hear? (An early "emotion" was heard as something awful.)
-#   python rude.py <hymn-id> ...     both listeners, whole hymn in 25 s pieces
+#   python rude.py <hymn-id> ...     both listeners, whole hymn in 25 s pieces. A hit at a piece's edge can be a cut-off word
+#   ("Holy Fa-" in Holy God, checked Dec 31: fine): listen to that spot whole before worrying.
 import sys,os,re
 D=os.path.dirname(os.path.abspath(__file__)); exec(open(D+'/words.py').read().split('for id in sys.argv')[0])
 BAD=re.compile(r"\b(abort\w*|shit\w*|fuck\w*|bitch\w*|ass|asses|asshole|damn\w*|crap\w*|sex\w*|rape\w*|naked|porn\w*|piss\w*|penis|vagina|boob\w*|tits?|whore\w*|slut\w*|bastard\w*|cock\w*|dick\w*|nazi\w*|suicid\w*|nigg\w*|fag\w*|cunt\w*|hell|satan\w*|kill\w*|dildo|orgas\w*|retard\w*)\b")
