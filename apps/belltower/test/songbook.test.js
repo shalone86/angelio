@@ -192,7 +192,7 @@ test("the Songbook's sections: every song in exactly one, Christmas carols first
   assert.equal(shelvesFor("easter")[0].id, "easter");
   assert.equal(shelvesFor("ordinary")[0].id, "echo");
   const carols = singableHymns().filter((h) => shelfOf(h) === "christmas").map((h) => h.id);
-  for (const id of ["hark-herald", "adeste", "gloria-in-excelsis", "silent-night", "angels-heard", "joy-world"]) assert.ok(carols.includes(id), id);
+  for (const id of ["hark-herald", "adeste", "gloria-in-excelsis", "silent-night", "angels-heard", "joy-world-full", "first-noel", "away-manger", "little-town"]) assert.ok(carols.includes(id), id);
 });
 
 test("Silent Night and O Come, All Ye Faithful: every line has one syllable a note, to the very end", () => {

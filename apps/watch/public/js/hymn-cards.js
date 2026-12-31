@@ -61,6 +61,32 @@ export const HYMN_CARDS = [
    ["#f08a24", 35.3, 27.3, 37.3],
    ["#e5484d", 64.7, 27.3, 44.3]]
  },
+ { "id": "risen-today", "title": "Jesus Christ Is Risen Today", "kind": "hymn", "shelf": "easter", "seasons": ["easter"], "slavonic": false, "first": "Jesus Christ is ris'n today, Alleluia!", "notes": [
+   ["#e5484d", 6, 10.6, 61],
+   ["#f2c230", 18.6, 10.6, 47],
+   ["#2a9fd6", 31.1, 10.6, 33],
+   ["#e5484d", 43.7, 10.6, 61],
+   ["#3fae5a", 56.3, 10.6, 40],
+   ["#4b5fd1", 68.9, 10.6, 26],
+   ["#4b5fd1", 81.4, 10.6, 26]]
+ },
+ { "id": "christ-lord-risen", "title": "Christ the Lord Is Risen Today", "kind": "hymn", "shelf": "easter", "seasons": [], "slavonic": false, "first": "Christ, the Lord, is risen today, Alleluia!", "notes": [
+   ["#e5484d", 6, 12.7, 55],
+   ["#e5484d", 20.7, 12.7, 55],
+   ["#f2c230", 35.3, 12.7, 41],
+   ["#f2c230", 50, 12.7, 41],
+   ["#2a9fd6", 64.7, 12.7, 27],
+   ["#3fae5a", 79.3, 5.3, 34],
+   ["#f2c230", 86.7, 5.3, 41]]
+ },
+ { "id": "crown-him", "title": "Crown Him with Many Crowns", "kind": "hymn", "shelf": "easter", "seasons": [], "slavonic": false, "first": "Crown Him with many crowns,", "notes": [
+   ["#e5484d", 6, 10.6, 52.5],
+   ["#e5484d", 18.6, 4.3, 52.5],
+   ["#e5484d", 24.9, 4.3, 52.5],
+   ["#f2c230", 31.1, 10.6, 38.5],
+   ["#f2c230", 43.7, 10.6, 38.5],
+   ["#4b5fd1", 56.3, 35.7, 17.5]]
+ },
  { "id": "emmanuel", "title": "O Come, O Come, Emmanuel", "kind": "hymn", "shelf": "advent", "seasons": ["advent"], "slavonic": false, "first": "O come, O come, Emmanuel,", "notes": [
    ["#4b5fd1", 6, 10.6, 64],
    ["#e5484d", 18.6, 10.6, 50],
@@ -123,7 +149,52 @@ export const HYMN_CARDS = [
    ["#f2c230", 68.9, 10.6, 28],
    ["#f2c230", 81.4, 10.6, 28]]
  },
- { "id": "joy-world", "title": "Joy to the World", "kind": "hymn", "shelf": "christmas", "seasons": [], "slavonic": false, "first": "Joy to the world! the Lord is come;", "notes": [
+ { "id": "first-noel", "title": "The First Noel", "kind": "hymn", "shelf": "christmas", "seasons": ["christmas"], "slavonic": false, "first": "The first Noel the angel did say", "notes": [
+   ["#f2c230", 6, 5.3, 41],
+   ["#f08a24", 13.3, 5.3, 48],
+   ["#e5484d", 20.7, 20, 55],
+   ["#f08a24", 42.7, 5.3, 48],
+   ["#f2c230", 50, 5.3, 41],
+   ["#3fae5a", 57.3, 5.3, 34],
+   ["#2a9fd6", 64.7, 27.3, 27]]
+ },
+ { "id": "away-manger", "title": "Away in a Manger", "kind": "hymn", "shelf": "christmas", "seasons": ["christmas"], "slavonic": false, "first": "Away in a manger, no crib for a bed,", "notes": [
+   ["#2a9fd6", 6, 10.6, 30],
+   ["#2a9fd6", 18.6, 16.9, 30],
+   ["#3fae5a", 37.4, 4.3, 37],
+   ["#f2c230", 43.7, 10.6, 44],
+   ["#f2c230", 56.3, 16.9, 44],
+   ["#f08a24", 75.1, 4.3, 51],
+   ["#e5484d", 81.4, 10.6, 58]]
+ },
+ { "id": "little-town", "title": "O Little Town of Bethlehem", "kind": "hymn", "shelf": "christmas", "seasons": [], "slavonic": false, "first": "O little town of Bethlehem,", "notes": [
+   ["#f2c230", 6, 10.6, 44],
+   ["#f2c230", 18.6, 10.6, 44],
+   ["#f2c230", 31.1, 10.6, 44],
+   ["#f08a24", 43.7, 10.6, 51],
+   ["#f2c230", 56.3, 10.6, 44],
+   ["#2a9fd6", 68.9, 10.6, 30],
+   ["#3fae5a", 81.4, 10.6, 37]]
+ },
+ { "id": "what-child", "title": "What Child Is This?", "kind": "hymn", "shelf": "christmas", "seasons": [], "slavonic": false, "first": "What Child is this who, laid to rest", "notes": [
+   ["#f08a24", 6, 7.8, 62],
+   ["#3fae5a", 15.8, 17.6, 48],
+   ["#2a9fd6", 35.3, 7.8, 41],
+   ["#4b5fd1", 45.1, 12.7, 34],
+   ["#4b5fd1", 59.8, 2.9, 34],
+   ["#4b5fd1", 64.7, 7.8, 34],
+   ["#2a9fd6", 74.4, 17.6, 41]]
+ },
+ { "id": "god-rest-ye", "title": "God Rest Ye Merry, Gentlemen", "kind": "hymn", "shelf": "christmas", "seasons": ["christmas"], "slavonic": false, "first": "God rest ye merry, gentlemen,", "notes": [
+   ["#4b5fd1", 6, 10.6, 56],
+   ["#4b5fd1", 18.6, 10.6, 56],
+   ["#f2c230", 31.1, 10.6, 28],
+   ["#f2c230", 43.7, 10.6, 28],
+   ["#f08a24", 56.3, 10.6, 35],
+   ["#e5484d", 68.9, 10.6, 42],
+   ["#9b4fd1", 81.4, 10.6, 49]]
+ },
+ { "id": "joy-world-full", "title": "Joy to the World", "kind": "hymn", "shelf": "christmas", "seasons": ["christmas"], "slavonic": false, "first": "Joy to the world, the Lord is come!", "notes": [
    ["#e5484d", 6, 12.7, 21],
    ["#9b4fd1", 20.7, 9, 28],
    ["#4b5fd1", 31.7, 1.7, 35],
@@ -295,6 +366,33 @@ export const HYMN_CARDS = [
    ["#9b4fd1", 56.3, 10.6, 52],
    ["#e5484d", 68.9, 10.6, 45],
    ["#f08a24", 81.4, 10.6, 38]]
+ },
+ { "id": "praise-to-the-lord", "title": "Praise to the Lord, the Almighty", "kind": "hymn", "shelf": "hymns", "seasons": [], "slavonic": false, "first": "Praise to the Lord, the Almighty,", "notes": [
+   ["#e5484d", 6, 10.6, 48],
+   ["#e5484d", 18.6, 10.6, 48],
+   ["#2a9fd6", 31.1, 10.6, 20],
+   ["#f2c230", 43.7, 16.9, 34],
+   ["#f08a24", 62.6, 4.3, 41],
+   ["#e5484d", 68.9, 10.6, 48],
+   ["#9b4fd1", 81.4, 10.6, 55]]
+ },
+ { "id": "all-the-saints", "title": "For All the Saints", "kind": "hymn", "shelf": "hymns", "seasons": [], "slavonic": false, "first": "For all the saints, who from their labors rest,", "notes": [
+   ["#2a9fd6", 6, 7.8, 16],
+   ["#f2c230", 15.8, 7.8, 30],
+   ["#f08a24", 25.6, 7.8, 37],
+   ["#e5484d", 35.3, 27.3, 44],
+   ["#2a9fd6", 64.7, 7.8, 65],
+   ["#4b5fd1", 74.4, 7.8, 58],
+   ["#e5484d", 84.2, 7.8, 44]]
+ },
+ { "id": "mortal-flesh", "title": "Let All Mortal Flesh Keep Silence", "kind": "hymn", "shelf": "hymns", "seasons": [], "slavonic": false, "first": "Let all mortal flesh keep silence,", "notes": [
+   ["#4b5fd1", 6, 9, 59],
+   ["#9b4fd1", 17, 9, 52],
+   ["#e5484d", 28, 9, 45],
+   ["#f08a24", 39, 9, 38],
+   ["#f2c230", 50, 20, 31],
+   ["#f2c230", 72, 9, 31],
+   ["#f08a24", 83, 9, 38]]
  },
  { "id": "go-tell-it", "title": "Go Tell It on the Mountain", "kind": "spiritual", "shelf": "christmas", "seasons": ["christmas"], "slavonic": false, "first": "When I was a seeker I sought both night and day,", "notes": [
    ["#f2c230", 6, 9, 49],

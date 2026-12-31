@@ -229,6 +229,74 @@ export const HYMNS = [
     },
   },
   {
+    // Notes and words: Open Hymnal Project (openhymnal.org, public domain) from Church Praise (1885), hymn 91.
+    // Verses 1 and 4 (first and last there).
+    id: "risen-today", key: "C", title: "Jesus Christ Is Risen Today", tune: "EASTER HYMN", credit: "Words: Latin, 14th century, tr. 1749; last verse Charles Wesley, 1740. Tune: Lyra Davidica, 1708.",
+    bpm: 120, seasons: ["easter"], songbook: true,
+    lines: [
+      { n: "do mi sol do fa la la sol mi:.5 fa:.5 sol:.5 do:.5 fa mi:.5 fa:.5 mi re do:2", w: "Je- sus Christ is ris'n to- day, _ Al- _ _ _ _ le- _ lu- _ ia!" },
+      { n: "fa sol la sol fa mi mi re mi:.5 fa:.5 sol:.5 do:.5 fa mi:.5 fa:.5 mi re do:2", w: "Our tri- um- phant ho- ly day, _ Al- _ _ _ _ le- _ lu- _ ia!" },
+      { n: "ti do' re' sol do' re' mi':2 ti:.5 do':.5 re':.5 sol:.5 do' ti:.5 do':.5 ti la sol:2", w: "Who did once, up- on the cross, Al- _ _ _ _ le- _ lu- _ ia!" },
+      { n: "sol:.5 la:.5 ti:.5 sol:.5 do' mi fa la la sol do':.5 ti:.5 do':.5 sol:.5 la:.5 ti:.5 do':.5 re':.5 do' ti do':2", w: "Suf- _ fer _ to re- deem our loss, _ Al- _ _ _ _ _ le- _ lu- _ ia!" },
+    ],
+    verses: [
+      [
+        "Sing we to our God a- bove, _ Al- _ _ _ _ le- _ lu- _ ia!",
+        "Praise e- ter- nal as His love, _ Al- _ _ _ _ le- _ lu- _ ia!",
+        "Praise Him, all you heav'n- ly host, Al- _ _ _ _ le- _ lu- _ ia!",
+        "Fa- _ ther, _ Son, and Ho- ly Ghost, _ Al- _ _ _ _ _ le- _ lu- _ ia!",
+      ],
+    ],
+  },
+  {
+    // Notes and words: Open Hymnal Project (openhymnal.org, public domain) from John Roberts's setting (1837).
+    // Printed sharps, so only the Songbook sings it. Verses 1 and 5 (first and last there).
+    id: "christ-lord-risen", key: "F", title: "Christ the Lord Is Risen Today", tune: "LLANFAIR", credit: "Words: Charles Wesley, 1739. Tune: Robert Williams, 1817.",
+    bpm: 120, seasons: null, shelf: "easter", songbook: true,
+    lines: [
+      { n: "do do mi mi sol fa:.5 mi:.5 re:2 sol:1.5 fa:.5 mi fa:.5 mi:.5 re:2 do:2", w: "Christ, the Lord, is risen to- _ day, Al- _ _ le- _ lu- ia!" },
+      { n: "do do mi mi sol fa:.5 mi:.5 re:2 sol:1.5 fa:.5 mi fa:.5 mi:.5 re:2 do:2", w: "Sons of men and an- gels _ say, Al- _ _ le- _ lu- ia!" },
+      { n: "mi mi sol sol la:.5 sol:.5 fa:.5 mi:.5 re:2 mi:1.5 re:.5 mi fa# sol:2 sol:2", w: "Raise your joys and tri- _ umphs _ high, Al- _ _ le- lu- ia!" },
+      { n: "do do mi mi sol fa:.5 mi:.5 re:2 sol:1.5 fa:.5 mi fa:.5 mi:.5 re:2 do:2", w: "Sing, ye heavens, and earth, re- _ ply, Al- _ _ le- _ lu- ia!" },
+    ],
+    verses: [
+      [
+        "Soar we now where Christ hath _ led, Al- _ _ le- _ lu- ia!",
+        "Fol- l'wing our ex- al- ted _ Head, Al- _ _ le- _ lu- ia!",
+        "Made like Him, like Him _ we _ rise, Al- _ _ le- lu- ia!",
+        "Ours the cross, the grave, the _ skies, Al- _ _ le- _ lu- ia!",
+      ],
+    ],
+  },
+  {
+    // Notes and words: Open Hymnal Project (openhymnal.org, public domain) from the Appendix to Hymns Ancient and Modern (1869), hymn 318.
+    // Printed sharps, so only the Songbook sings it. Verses 1 and 5 (first and last there).
+    id: "crown-him", key: "D", title: "Crown Him with Many Crowns", tune: "DIADEMATA", credit: "Words: Matthew Bridges, 1852. Tune: George J. Elvey, 1868.",
+    bpm: 110, seasons: null, shelf: "easter", songbook: true,
+    lines: [
+      { n: "do do:.5 do:.5 mi mi la:3", w: "Crown Him with man- y crowns," },
+      { n: "la sol do fa mi re:3", w: "the Lamb up- on His throne." },
+      { n: "re mi sol la sol fa# mi:.5 re:.5 sol", w: "Hark! How the heav'n- ly an- them _ drowns" },
+      { n: "do' ti do' la la sol:3", w: "all mu- sic but its own." },
+      { n: "sol sol mi re do la:3", w: "A- wake, my soul, and sing" },
+      { n: "la la fa# mi re ti:3", w: "of Him who died for thee," },
+      { n: "ti do':1.5 ti:.5 la sol fa re mi", w: "And hail Him as thy match- less King" },
+      { n: "sol fa mi re re do:4", w: "through all e- ter- ni- ty." },
+    ],
+    verses: [
+      [
+        "Crown Him the Lord of peace,",
+        "Whose pow'r a scep- ter sways",
+        "From pole to pole, that wars may _ cease,",
+        "and all be prayer and praise.",
+        "His reign shall know no end,",
+        "and round His pierc- ed feet",
+        "Fair flow'rs of pa- ra- dise ex- tend",
+        "their fra- grance ev- er sweet.",
+      ],
+    ],
+  },
+  {
     // VENI EMMANUEL read note for note from the public-domain score on hymnary.org (G major, so do is G).
     // Words: the four verses as printed in Hymns Ancient and Modern (1874 edition, archive.org), each with its refrain,
     // set to the notes the way the score sets its verses ("victory" and "heavenly" sung in two syllables).
@@ -414,6 +482,160 @@ export const HYMNS = [
     lines: [
       { n: "do':2 ti:1.5 la:.5 sol:3 fa mi:2 re:2 do:3", w: "Joy to the world! the Lord is come;" },
       { n: "sol la:3 la ti:3 ti do':4", w: "Let earth re- ceive her King;" },
+    ],
+  },
+  {
+    // Notes and words: Open Hymnal Project (openhymnal.org, public domain) from The Methodist Sunday School Hymnal (1911), hymn 66.
+    // Verses 1 and 5 (first and last there).
+    id: "first-noel", key: "D", title: "The First Noel", tune: "THE FIRST NOWELL", credit: "Traditional English carol.",
+    bpm: 100, seasons: ["christmas"], songbook: true,
+    lines: [
+      { n: "mi:.5 re:.5 do:1.5 re:.5 mi:.5 fa:.5 sol:2 la:.5 ti:.5 do' ti la sol:2", w: "The _ first _ No- _ el the _ an- gel did say" },
+      { n: "la:.5 ti:.5 do' ti la sol la ti do' sol fa mi:2", w: "Was to cer- tain poor shep- herds in fields as they lay;" },
+      { n: "mi:.5 re:.5 do:1.5 re:.5 mi:.5 fa:.5 sol:2 la:.5 ti:.5 do' ti la sol:2", w: "In _ fields _ where _ they lay _ tend- ing their sheep," },
+      { n: "la:.5 ti:.5 do' ti la sol la ti do' sol fa mi:2", w: "On a cold win- ter's night _ that was _ so deep." },
+      { n: "mi:.5 re:.5 do:1.5 re:.5 mi:.5 fa:.5 sol:2 do':.5 ti:.5 la:2 la sol:3", w: "No- _ el, _ No- _ el, No- _ el, No- el," },
+      { n: "do' ti la sol la ti do' sol fa mi:2", w: "Born is the King _ of Is- _ ra- el." },
+    ],
+    verses: [
+      [
+        "Then _ did _ they _ know as- _ sur- _ ed- ly",
+        "With- _ in _ that house _ the King _ did lie;",
+        "One _ en- _ tered _ it them _ for _ to see,",
+        "And _ found _ the Babe _ in pov- _ er- ty.",
+        "No- _ el, _ No- _ el, No- _ el, No- el,",
+        "Born is the King _ of Is- _ ra- el.",
+      ],
+    ],
+  },
+  {
+    // Notes and words: Open Hymnal Project (openhymnal.org, public domain) from Hymnal for American Youth (1919), hymn 84.
+    // Verses 1 and 3 (first and last there).
+    id: "away-manger", key: "F", title: "Away in a Manger", tune: "MUELLER", credit: "Words: Philadelphia, 1885; last verse John T. McFarland. Tune: James R. Murray, 1887.",
+    bpm: 100, seasons: ["christmas"], songbook: true,
+    lines: [
+      { n: "sol sol:1.5 fa:.5 mi mi:1.5 re:.5 do do ti, la, sol,:2", w: "A- way in a man- ger, no crib for a bed," },
+      { n: "sol, sol,:1.5 la,:.5 sol, sol, re ti, la, sol, do mi:2", w: "The lit- tle Lord Je- sus laid down His sweet head." },
+      { n: "sol sol:1.5 fa:.5 mi mi:1.5 re:.5 do do ti, la, sol,:2", w: "The stars in the sky _ looked down where He lay," },
+      { n: "sol, fa:1.5 mi:.5 re mi re do re la, ti, do:2", w: "The lit- tle Lord Je- sus, a- sleep on the hay." },
+    ],
+    verses: [
+      [
+        "Be near me, Lord Je- sus, I ask Thee to stay",
+        "Close by me for- ev- er, and love me, I pray;",
+        "Bless all the dear chil- dren in Thy ten- der care,",
+        "And fit us for Hea- ven to live with Thee there.",
+      ],
+    ],
+  },
+  {
+    // Notes and words: Open Hymnal Project (openhymnal.org, public domain) from The Chapel Hymnal (1898).
+    // Printed sharps, so only the Songbook sings it. Verses 1 and 5 (first and last there).
+    id: "little-town", key: "F", title: "O Little Town of Bethlehem", tune: "ST. LOUIS", credit: "Words: Phillips Brooks, 1867. Tune: Lewis H. Redner, 1868.",
+    bpm: 100, seasons: null, shelf: "christmas", songbook: true,
+    lines: [
+      { n: "mi mi mi re# mi sol fa la,", w: "O lit- tle town of Beth- le- hem," },
+      { n: "re do ti,:.5 do:.5 re sol, mi:3", w: "how still we _ see thee lie!" },
+      { n: "mi mi mi la sol sol fa la,", w: "A- bove thy deep and dream- less sleep" },
+      { n: "re do ti,:.5 do:.5 mi re do:3", w: "the si- lent _ stars go by." },
+      { n: "mi mi mi re do ti,:2 ti,", w: "Yet in thy dark streets shin- eth" },
+      { n: "ti, la, ti, do re mi:3", w: "the ev- er- last- ing Light;" },
+      { n: "mi mi mi re# mi sol fa la,", w: "The hopes and fears of all the years" },
+      { n: "la sol do mi:1.5 re:.5 do:3", w: "are met in thee to- night." },
+    ],
+    verses: [
+      [
+        "O ho- ly Child of Beth- le- hem,",
+        "de- scend to _ us, we pray;",
+        "Cast out our sin, and en- ter in,",
+        "be born in _ us to- day.",
+        "We hear the Christ- mas an- gels",
+        "the great glad tid- ings tell;",
+        "O come to us, a- bide with us,",
+        "our Lord Em- man- u- el!",
+      ],
+    ],
+  },
+  {
+    // Notes and words: Open Hymnal Project (openhymnal.org, public domain) from The Sunday School Hymnal and Service Book (1871).
+    // Printed sharps, so only the Songbook sings it. Verses 1 and 3 (first and last there).
+    id: "what-child", key: "D", title: "What Child Is This?", tune: "GREENSLEEVES", credit: "Words: William C. Dix, 1865. Tune: English, 16th century.",
+    bpm: 80, seasons: null, shelf: "christmas", songbook: true,
+    lines: [
+      { n: "re:.5 fa sol:.5 la:.75 la#:.25 la:.5 sol mi:.5 do:.75 re:.25", w: "What Child is this _ who, laid to rest _" },
+      { n: "mi:.5 fa re:.5 re:.75 do#:.25 re:.5 mi:1.5 la,", w: "On Ma- ry's lap _ is sleep- ing?" },
+      { n: "re:.5 fa sol:.5 la:.75 la#:.25 la:.5 sol mi:.5 do:.75 re:.25", w: "Whom an- gels greet _ with an- thems sweet, _" },
+      { n: "mi:.5 fa:.75 mi:.25 re:.5 do#:.75 ti,:.25 do#:.5 re:1.5 re:1.5", w: "While shep- _ herds watch _ are keep- ing?" },
+      { n: "do':1.5 do':.75 ti:.25 la:.5 sol mi:.5 do:.75 re:.25", w: "This, this _ is Christ the King, _" },
+      { n: "mi:.5 fa re:.5 re:.75 do#:.25 re:.5 mi do:.5 la,:1.5", w: "Whom shep- herds guard _ and an- gels sing;" },
+      { n: "do':1.5 do':.75 ti:.25 la:.5 sol mi:.5 do:.75 re:.25", w: "Haste, haste, _ to bring Him laud, _" },
+      { n: "mi:.5 fa:.75 mi:.25 re:.5 do#:.75 ti,:.25 do#:.5 re:1.5 re", w: "The Babe, _ the Son _ of Ma- ry." },
+    ],
+    verses: [
+      [
+        "So bring Him in- _ cense, gold and myrrh, _",
+        "Come pea- sant, king _ to own Him;",
+        "The King of kings _ sal- va- tion brings, _",
+        "Let lov- _ ing hearts _ en- throne Him.",
+        "Raise, raise _ a song on high, _",
+        "The vir- gin sings _ her lul- la- by.",
+        "Joy, joy _ for Christ is born, _",
+        "The Babe, _ the Son _ of Ma- ry.",
+      ],
+    ],
+  },
+  {
+    // Notes and words: Open Hymnal Project (openhymnal.org, public domain) from Carols Old and Carols New (1918 printing), carol 722.
+    // Verses 1 and 5 (first and last there).
+    id: "god-rest-ye", key: "G", title: "God Rest Ye Merry, Gentlemen", tune: "GOD REST YE MERRY", credit: "Traditional English carol.",
+    bpm: 160, seasons: ["christmas"], songbook: true,
+    lines: [
+      { n: "la, la, mi mi re do ti, la,", w: "God rest ye mer- ry, gen- tle- men," },
+      { n: "sol, la, ti, do re mi:3", w: "let no- thing you dis- may," },
+      { n: "la, la, mi mi re do ti, la,", w: "Re- mem- ber Christ our Sa- _ vior" },
+      { n: "sol, la, ti, do re mi:3", w: "was born on Christ- mas Day;" },
+      { n: "mi fa re mi fa sol la mi", w: "To save us all from Sa- tan's pow'r" },
+      { n: "re do la, ti, do re:2", w: "when we were gone a- stray." },
+      { n: "do re mi:2 fa mi mi re do ti, la,:2", w: "O _ ti- dings of com- _ fort and joy," },
+      { n: "do:.5 ti,:.5 la, re:2", w: "com- fort and joy;" },
+      { n: "do re mi fa sol la mi re do ti, la,:3", w: "O _ ti- _ dings of com- _ fort and joy." },
+    ],
+    verses: [
+      [
+        "The shep- herds at those ti- _ dings",
+        "re- joic- ed much in mind,",
+        "And left their flocks a- feed- _ ing",
+        "in tem- pest, storm and wind,",
+        "And went to Beth- l'em straight- a- way",
+        "this bless- èd Babe to find.",
+        "O _ ti- dings of com- _ fort and joy,",
+        "com- fort and joy;",
+        "O _ ti- _ dings of com- _ fort and joy.",
+      ],
+    ],
+  },
+  {
+    // Notes and words: Open Hymnal Project (openhymnal.org, public domain) from Lowell Mason's setting.
+    // Verses 1 and 4 (first and last there).
+    id: "joy-world-full", key: "D", title: "Joy to the World", tune: "ANTIOCH", credit: "Words: Isaac Watts, 1719. Tune: arranged by Lowell Mason, 1836.",
+    bpm: 80, seasons: ["christmas"], songbook: true,
+    lines: [
+      { n: "do' ti:.75 la:.25 sol:1.5 fa:.5 mi re do:1.5", w: "Joy to the world, the Lord is come!" },
+      { n: "sol:.5 la:1.5 la:.5 ti:1.5 ti:.5 do':1.5", w: "Let earth re- ceive her King;" },
+      { n: "do':.5 do':.5 ti:.5 la:.5 sol:.5 sol:.75 fa:.25 mi:.5 do':.5 do':.5 ti:.5 la:.5 sol:.5 sol:.75 fa:.25 mi:.5", w: "Let ev- _ 'ry _ heart _ _ pre- pare _ Him _ room, _ _" },
+      { n: "mi:.5 mi:.5 mi:.5 mi:.5 mi:.25 fa:.25 sol:1.5", w: "And Heav'n and na- ture _ sing," },
+      { n: "fa:.25 mi:.25 re:.5 re:.5 re:.5 re:.25 mi:.25 fa:1.5", w: "And _ Heav'n and na- ture _ sing," },
+      { n: "mi:.25 re:.25 do:.5 do' la:.5 sol:.75 fa:.25 mi:.5 fa:.5 mi re do:2", w: "And _ Heav'n, _ and Heav'n, _ _ and na- ture sing." },
+    ],
+    verses: [
+      [
+        "He rules the world with truth and grace,",
+        "And makes the na- tions prove",
+        "The glo- _ ries _ of _ _ His right- _ eous- _ ness, _ _",
+        "And won- ders of His _ love,",
+        "And _ won- ders of His _ love,",
+        "And _ won- _ ders, won- _ _ ders, of His love.",
+      ],
     ],
   },
   {
@@ -954,6 +1176,76 @@ export const HYMNS = [
         "By kind- ly words and vir- _ tuous life.",
         "Faith of our fa- thers, ho- ly faith!",
         "We will be true to thee till death.",
+      ],
+    ],
+  },
+  {
+    // Notes and words: Open Hymnal Project (openhymnal.org, public domain) from The Chorale Book for England (1863), hymn 9.
+    // Verses 1 and 5 (first and last there).
+    id: "praise-to-the-lord", key: "G", title: "Praise to the Lord, the Almighty", tune: "LOBE DEN HERREN", credit: "Words: Joachim Neander, 1680, tr. Catherine Winkworth, 1863. Tune: 1665.",
+    bpm: 120, seasons: null, songbook: true,
+    lines: [
+      { n: "do do sol mi:1.5 re:.5 do ti, la,", w: "Praise to the Lord, the Al- might- y," },
+      { n: "sol, la, ti, do re:3 do:3", w: "the King of cre- a- tion!" },
+      { n: "do do sol mi:1.5 re:.5 do ti, la,", w: "O my soul, praise Him, for He is" },
+      { n: "sol, la, ti, do re:3 do:3", w: "thy health and sal- va- tion!" },
+      { n: "sol sol sol la:3", w: "All ye who hear," },
+      { n: "mi:1.5 fa:.5 sol sol:1.5 fa:.5 mi re:3", w: "now to His tem- ple draw near;" },
+      { n: "sol, la, ti, do re mi re:3 do:3", w: "Praise Him in glad a- dor- a- tion." },
+    ],
+    verses: [
+      [
+        "Praise to the Lord, Who, when tem- pests",
+        "their war- fare are wa- ging,",
+        "Who, when the e- le- ments mad- ly",
+        "a- round thee are ra- ging,",
+        "Bid- deth them cease,",
+        "turn- eth their fu- ry to peace,",
+        "Whirl- winds and wa- ters as- suag- ing.",
+      ],
+    ],
+  },
+  {
+    // Notes and words: Open Hymnal Project (openhymnal.org, public domain) from The English Hymnal (1906).
+    // Verses 1 and 10 (first and last there).
+    id: "all-the-saints", key: "G", title: "For All the Saints", tune: "SINE NOMINE", credit: "Words: William W. How, 1864. Tune: Ralph Vaughan Williams, 1906.",
+    bpm: 130, seasons: null, songbook: true,
+    lines: [
+      { n: "sol mi re do:3 sol, la, do re sol, mi:4", w: "For all the saints, who from their la- bors rest," },
+      { n: "re:2 re do ti,:2 ti,:2 do re ti, la, sol,:3", w: "Who Thee by faith be- fore the world con- fessed," },
+      { n: "sol, do:2 do:2 sol:3 sol fa sol fa:.5 mi:.5 re:.5 do:.5 re:2", w: "Thy Name, O Je- sus, be for- ev- _ er _ blessed." },
+      { n: "sol:2 la sol:.5 fa:.5 sol:2 do:3 re:.5 mi:.5 fa mi re:2 do:4", w: "Al- _ le- _ lu- ia, Al- _ _ le- lu- ia!" },
+    ],
+    verses: [
+      [
+        { n: "sol mi re do:3 sol, la, do re sol, mi:3", w: "But lo! there breaks a yet more glo- rious day;" },
+        { n: "mi re:2 re do ti,:2 ti,:2 do re ti, la, sol,:3", w: "The saints _ tri- um- phant rise in bright ar- ray;" },
+        "The King of glo- ry pass- es on _ His _ way.",
+        "Al- _ le- _ lu- ia, Al- _ _ le- lu- ia!",
+      ],
+    ],
+  },
+  {
+    // Notes and words: Open Hymnal Project (openhymnal.org, public domain) from The English Hymnal (1906), hymn 318.
+    // Verses 1 and 4 (first and last there).
+    id: "mortal-flesh", key: "F", title: "Let All Mortal Flesh Keep Silence", tune: "PICARDY", credit: "Words: Liturgy of St. James, tr. Gerard Moultrie, 1864. Tune: French carol.",
+    bpm: 120, seasons: null, songbook: true,
+    lines: [
+      { n: "la, ti, do re mi:2 mi re mi:2 mi:2", w: "Let all mor- tal flesh keep _ si- lence," },
+      { n: "mi mi fa sol fa:2 mi re mi:4", w: "And with fear and trem- bling _ stand;" },
+      { n: "la, ti, do re mi:2 mi re mi:2 mi:2", w: "Pon- der no- thing earth- ly _ mind- ed," },
+      { n: "mi mi fa sol fa:2 mi re mi:4", w: "For with bles- sing in His _ hand," },
+      { n: "mi mi la mi re:3 do la, do mi do ti,:4", w: "Christ our God to earth de- scend- _ _ _ eth," },
+      { n: "mi mi la mi re:2 ti, do la,:4", w: "Our full hom- age to de- _ mand." },
+    ],
+    verses: [
+      [
+        "At His feet the six wingèd _ ser- aph,",
+        "Che- ru- bim with sleep- less _ eye,",
+        "Veil their fa- ces to the _ pre- sence,",
+        "As with cease- less voice they _ cry:",
+        "Al- le- lu- _ ia, Al- le- _ lu- _ ia",
+        "Al- le- lu- ia, Lord Most _ High!",
       ],
     ],
   },
