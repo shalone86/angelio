@@ -182,6 +182,12 @@ One button in the sing-along steps through them and remembers the last:
   **Next:** the clone sings them (`clone/songs.sh`, safe to run again), then live with his yes. Then from the 1906 Prostopinije scan (mci.archpitt.org/books/Bokshai/):
   Only-begotten Son (p. 157-159), Cherubic Hymn (No. 1, p. 164: fits the bells). The Theophany troparion isn't in it (only the canon, p. 120).
 - **His three Catechism songs:** he wants to hear the clone try them ("But I might end up recording them"). Send him the mp3s; don't put them up without his yes.
+- **"Many of the Eastern chants just don't sound right" (his note, Dec 31):** the chants are sung with every quarter note the same length, like a march. Prostopinije goes in the
+  rhythm of careful speech (mci.archpitt.org/prostopinije/Rhythm.html): strong syllables longer, small words quick, a pause after a sentence, not too slow. Tones 2, 5 and 8 troparia do
+  keep a walking beat, and the Cherubic Hymns may. `clone/speech.py` times a chant like that. **Next:** he compares It Is Truly Proper both ways; if he likes it, the bells and the
+  words on screen need the same timing (a chant's own pace in `buildTrack`), then every free-rhythm chant is sung again. No new chant goes up before that.
+  Live chants it touches: Our Father, Come Let Us Worship, Holy Lord of Sabaoth, We Praise Thee, Blessed Be the Name, O Heavenly King (Blessed Are You is tone 8: steady).
+- **His songs:** God Created It All is live (32). The Sign of the Cross: no, he didn't pick the clone. Who Are the Saints: "Theodora" still unclear.
 - **His voice stays out of the repo** and off outside services unless he says so.
 
 ## Stand-in until he records: the tune on "la" or "doo" (his idea, Dec 21): no
