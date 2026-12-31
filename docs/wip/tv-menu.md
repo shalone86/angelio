@@ -17,7 +17,7 @@ changed, looks it over and puts it online; (3) "Which way game is slow": each ne
 **All 128 films are online** (Dec 29, 15 GB; all checked). (1) and (3) are **live since Dec 29 (his yes, v254)**, checked on the live site.
 **Ten filmed again the same evening** (new Baby Jesus, Watch v262): Advent, Jesse Tree, Christmas, Epiphany, Really Jesus' Birthday, Midnight Mass, Christmas Vigil, Days After, Story of Salvation, Why God Became Man. Online and checked in the live menu.
 **His TV, Dec 30: "they work great! The which way game is faster too."**
-**Hymns, songs and older videos (built Dec 31, his "Yes, build all three"; not live yet, waits for his yes):**
+**Hymns, songs and older videos (built Dec 31, his "Yes, build all three"; live the same day with his yes: Watch v263, Bell Tower v93):**
 
 | New on the menu | How it plays |
 |---|---|

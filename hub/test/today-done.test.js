@@ -125,6 +125,8 @@ async function page(store, search = "") {
   globalThis.speechSynthesis = { cancel() {}, speak(u) { u.onend?.(); } };
   globalThis.SpeechSynthesisUtterance = class { constructor(t) { this.text = t; } };
   await import(`../public/today/today-page.js?n=${++loads}`);
+  // Until it has drawn itself or gone to a stage (a busy computer can take longer than a fixed wait), then a moment to settle.
+  for (let i = 0; i < 250 && !app.innerHTML && !globalThis.location.href; i++) await new Promise((r) => setTimeout(r, 20));
   await new Promise((r) => setTimeout(r, 30));
   return app.innerHTML;
 }
