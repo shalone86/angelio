@@ -165,6 +165,13 @@ One button in the sing-along steps through them and remembers the last:
 - **Slavonic cheat sheet (his ask, Dec 29):** the Studio's Hymns page sounds out every Slavonic line under it, strong syllable in capitals, with a sound key
   (`hub/public/studio/hymns/slavonic.js`). Sounds and most accents: the Byzantine Catholic Hymnal (Metropolitan Cantor Institute, 2007) and its Rusyn alphabet
   sheet. Accents not marked there are in `ALSO`, from the usual Church Slavonic: he should check those. Left hooks off as printed: Prijsol, Cest, lud.
+- **Dec 30:** 22 hymns live; the grown-ups' note (`SYNTHETIC_NOTE`) is live. Held for his ear: Hail, Holy Queen ("Sing with us" glitched, retakes `qs`),
+  Emmanuel ("strange pacing": the Songbook has the free-rhythm version, "Emmanuel" ends on 1 beat; trying the common 3-beat hold, `fix5` takes 0-2;
+  if he likes it, change `emmanuel` lines 1 and 5 in hymns.js to end `do:3`), Our Father (samples pc and prompt3, `ask2/`).
+  Being redone: we-praise-thee, come-let-us-worship, heavenly-king, holy-lord-of-sabaoth (`fix5`). Still to sing: stabat, blessed, sacred.
+- **Voice + Bells** (his ask, Dec 30: "The bells give you the best melodic idea to match, the voice gives you an idea of how the words should
+  sound"): the sound button goes Bells, Voice + Bells, Voice, Choir. The bells ring in the voice's key (`do` in `sung.json`, else the printed key), from
+  middle C up: lower ones muddied Silent Night.
 - **His voice stays out of the repo** and off outside services unless he says so.
 
 ## Stand-in until he records: the tune on "la" or "doo" (his idea, Dec 21): no

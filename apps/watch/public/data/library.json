@@ -1,6 +1,6 @@
 {
  "source": "Angelio Studio",
- "built": "2026-12-29",
+ "built": "2026-12-30",
  "courses": [
   {
    "id": "intro-to-byzantine-rite",
@@ -2289,7 +2289,7 @@
    "id": "who-is-saint-michael-the-archangel",
    "title": "Michael, Gabriel and Raphael",
    "about": null,
-   "poster": "media/studio/2026/12/poster-3bce6c.jpg",
+   "poster": "media/studio/2026/12/poster-c9f6e9.jpg",
    "tags": [
     "angels",
     "catholic-kids-video-lessons"
@@ -2363,7 +2363,7 @@
     "Great remembering! Saint Michael, Saint Gabriel, and Saint Raphael, pray for us!"
    ],
    "quizDraft": true,
-   "lesson3d": "media/studio/2026/12/click-along-6c332e.json",
+   "lesson3d": "media/studio/2026/12/click-along-e18a1d.json",
    "sources": [
     {
      "label": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
@@ -2497,7 +2497,7 @@
    "id": "what-are-angels",
    "title": "What Are Angels?",
    "about": null,
-   "poster": "media/studio/2026/12/poster-cb9072.jpg",
+   "poster": "media/studio/2026/12/poster-30f261.jpg",
    "tags": [
     "angels",
     "catholic-kids-video-lessons"
@@ -2573,7 +2573,7 @@
     "Great remembering! Angels serve God, and they watch over you. Say hello to your guardian angel today!"
    ],
    "quizDraft": true,
-   "lesson3d": "media/studio/2026/12/click-along-976995.json",
+   "lesson3d": "media/studio/2026/12/click-along-3331f1.json",
    "sources": [
     {
      "label": "Catechism of the Catholic Church",
@@ -4574,8 +4574,8 @@
   {
    "id": "who-is-god",
    "title": "Who Is God?",
-   "lesson3d": "media/studio/2026/12/click-along-e916aa.json",
-   "poster": "media/studio/2026/12/poster-6ffc3a.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-0c7082.json",
+   "poster": "media/studio/2026/12/poster-fe14fe.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -4703,8 +4703,8 @@
   {
    "id": "what-is-the-trinity",
    "title": "What Is the Trinity?",
-   "lesson3d": "media/studio/2026/12/click-along-4d13be.json",
-   "poster": "media/studio/2026/12/poster-b129bb.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-cea673.json",
+   "poster": "media/studio/2026/12/poster-371e79.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -4837,8 +4837,8 @@
   {
    "id": "what-is-christmas-3d",
    "title": "What Is Christmas?",
-   "lesson3d": "media/studio/2026/12/click-along-3350c4.json",
-   "poster": "media/studio/2026/12/poster-580daf.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-03b037.json",
+   "poster": "media/studio/2026/12/poster-734a0c.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -4925,7 +4925,7 @@
      "url": "https://archpitt.org/?p=7357"
     }
    ],
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "refs": [
     [
      0,
@@ -4987,8 +4987,8 @@
   {
    "id": "what-is-advent-3d",
    "title": "What Is Advent?",
-   "lesson3d": "media/studio/2026/12/click-along-14dcaa.json",
-   "poster": "media/studio/2026/12/poster-fec4d6.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-ff3cbc.json",
+   "poster": "media/studio/2026/12/poster-d66058.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -5078,7 +5078,7 @@
      "url": "https://www.usccb.org/prayer-and-worship/the-mass/general-instruction-of-the-roman-missal/girm-chapter-6"
     }
    ],
-   "date": "2026-12-27",
+   "date": "2026-12-30",
    "refs": [
     [
      0,
@@ -5266,8 +5266,8 @@
   {
    "id": "what-is-epiphany-3d",
    "title": "What Is Epiphany?",
-   "lesson3d": "media/studio/2026/12/click-along-424cb2.json",
-   "poster": "media/studio/2026/12/poster-1a5c33.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-8e9b1d.json",
+   "poster": "media/studio/2026/12/poster-9659d2.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -5366,7 +5366,7 @@
      "url": "https://www.newadvent.org/cathen/05504c.htm"
     }
    ],
-   "date": "2026-12-27",
+   "date": "2026-12-30",
    "refs": [
     [
      0
@@ -5415,8 +5415,8 @@
   {
    "id": "what-is-a-jesse-tree-3d",
    "title": "What Is a Jesse Tree?",
-   "lesson3d": "media/studio/2026/12/click-along-ae2b80.json",
-   "poster": "media/studio/2026/12/poster-e11249.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-cd5cc2.json",
+   "poster": "media/studio/2026/12/poster-4cf66b.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -5524,7 +5524,7 @@
      "url": "https://www.usccb.org/prayers/o-antiphons-advent"
     }
    ],
-   "date": "2026-12-27",
+   "date": "2026-12-30",
    "refs": [
     [
      0
@@ -5574,8 +5574,8 @@
   {
    "id": "is-christmas-really-jesus-birthday-3d",
    "title": "Is Christmas Really Jesus' Birthday?",
-   "lesson3d": "media/studio/2026/12/click-along-59ca41.json",
-   "poster": "media/studio/2026/12/poster-215adf.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-a2d12c.json",
+   "poster": "media/studio/2026/12/poster-d88277.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -5654,7 +5654,7 @@
      "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
     }
    ],
-   "date": "2026-12-27",
+   "date": "2026-12-30",
    "refs": [
     [
      0
@@ -5849,8 +5849,8 @@
   {
    "id": "what-is-midnight-mass-3d",
    "title": "What Is Midnight Mass?",
-   "lesson3d": "media/studio/2026/12/click-along-766ced.json",
-   "poster": "media/studio/2026/12/poster-eee2d2.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-5b3ff4.json",
+   "poster": "media/studio/2026/12/poster-c7e63f.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -5933,7 +5933,7 @@
      "url": "https://archpitt.org/?p=7357"
     }
    ],
-   "date": "2026-12-27",
+   "date": "2026-12-30",
    "refs": [
     [
      0,
@@ -5969,8 +5969,8 @@
   {
    "id": "what-is-the-christmas-vigil-3d",
    "title": "What Is the Christmas Vigil?",
-   "lesson3d": "media/studio/2026/12/click-along-275006.json",
-   "poster": "media/studio/2026/12/poster-7f6829.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-181fd5.json",
+   "poster": "media/studio/2026/12/poster-8f8ddf.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -6046,7 +6046,7 @@
      "url": "https://bible.usccb.org/bible/luke/2"
     }
    ],
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "refs": [
     [
      0,
@@ -6086,8 +6086,8 @@
   {
    "id": "who-is-saint-nicholas-3d",
    "title": "Who Is Saint Nicholas?",
-   "lesson3d": "media/studio/2026/12/click-along-7ca839.json",
-   "poster": "media/studio/2026/12/poster-4de25d.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-22448d.json",
+   "poster": "media/studio/2026/12/poster-964350.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -6211,8 +6211,8 @@
   {
    "id": "the-days-after-christmas-3d",
    "title": "The Days After Christmas",
-   "lesson3d": "media/studio/2026/12/click-along-bb151c.json",
-   "poster": "media/studio/2026/12/poster-253607.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-f36562.json",
+   "poster": "media/studio/2026/12/poster-c61676.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -6328,7 +6328,7 @@
      "url": "https://mci.archpitt.org/menaion/01-01.html"
     }
    ],
-   "date": "2026-12-27",
+   "date": "2026-12-30",
    "refs": [
     [],
     [
@@ -6390,8 +6390,8 @@
   {
    "id": "the-story-of-salvation",
    "title": "The Story of Salvation, from Adam to Jesus",
-   "lesson3d": "media/studio/2026/12/click-along-f18afa.json",
-   "poster": "media/studio/2026/12/poster-780c57.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-19b19e.json",
+   "poster": "media/studio/2026/12/poster-746c44.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -6479,7 +6479,7 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P1E.HTM"
     }
    ],
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "refs": [
     [
      0,
@@ -6717,8 +6717,8 @@
   {
    "id": "why-did-god-become-man",
    "title": "Why Did God Become Man?",
-   "lesson3d": "media/studio/2026/12/click-along-9addc4.json",
-   "poster": "media/studio/2026/12/poster-48fa33.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-a394fc.json",
+   "poster": "media/studio/2026/12/poster-67f379.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -6798,7 +6798,7 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P1J.HTM"
     }
    ],
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "refs": [
     [
      0,
@@ -6864,8 +6864,8 @@
   {
    "id": "the-life-of-jesus",
    "title": "Jesus' Life and Miracles",
-   "lesson3d": "media/studio/2026/12/click-along-812280.json",
-   "poster": "media/studio/2026/12/poster-a1e718.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-7ae234.json",
+   "poster": "media/studio/2026/12/poster-250826.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -7008,8 +7008,8 @@
   {
    "id": "why-did-jesus-die-on-the-cross",
    "title": "Why Did Jesus Die on the Cross?",
-   "lesson3d": "media/studio/2026/12/click-along-a3be7b.json",
-   "poster": "media/studio/2026/12/poster-5e14b1.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-3c266c.json",
+   "poster": "media/studio/2026/12/poster-443418.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -7144,8 +7144,8 @@
   {
    "id": "what-is-the-ascension",
    "title": "What Is the Ascension?",
-   "lesson3d": "media/studio/2026/12/click-along-f3ad66.json",
-   "poster": "media/studio/2026/12/poster-e4b8bb.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-f878ec.json",
+   "poster": "media/studio/2026/12/poster-c4b487.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -7301,8 +7301,8 @@
   {
    "id": "jesus-is-risen",
    "title": "Jesus Is Risen!",
-   "lesson3d": "media/studio/2026/12/click-along-046db6.json",
-   "poster": "media/studio/2026/12/poster-6b5a75.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-32c608.json",
+   "poster": "media/studio/2026/12/poster-6d54ac.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -7450,8 +7450,8 @@
   {
    "id": "who-is-the-holy-spirit",
    "title": "Who Is the Holy Spirit?",
-   "lesson3d": "media/studio/2026/12/click-along-e8e6f6.json",
-   "poster": "media/studio/2026/12/poster-27ca3c.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-e2c734.json",
+   "poster": "media/studio/2026/12/poster-1e19f5.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -7626,8 +7626,8 @@
   {
    "id": "what-is-the-church",
    "title": "What Is the Church?",
-   "lesson3d": "media/studio/2026/12/click-along-07a835.json",
-   "poster": "media/studio/2026/12/poster-9e38cf.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-d66788.json",
+   "poster": "media/studio/2026/12/poster-3864db.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -7697,7 +7697,7 @@
     "“The Church of Christ is one, for God is one” (Christ – Our Pascha 284)",
     "Roman Catholics pray at Mass. Look at the shining windows! Byzantine Catholics pray at the Divine Liturgy. Look at the golden icons! The songs and the vestments are different. But we have the same faith, the same sacraments, and the same Pope!",
     "What do Catholics in the East and the West share? The same faith, the same shoes, or the same birthday?",
-    "The same faith! Is the work of the Church only for priests? The Catechism says",
+    "The same faith. Is the work of the Church only for priests? The Catechism says",
     "“All members of the Church share in this mission” (Catechism 863)",
     "A mission is a big job, and you can help! We are the Church at home, when we pray, and at school, when we are kind. When we share our food, help someone, or tell a friend about Jesus, we are the Church! The saints in heaven are in this family too, and they pray for us.",
     "What can you do in God's family? Keep Jesus a secret, help others, or do nothing at all?",
@@ -8612,8 +8612,8 @@
   {
    "id": "why-are-there-sinners-in-the-church",
    "title": "Why Are There Sinners in the Church?",
-   "lesson3d": "media/studio/2026/12/click-along-e253b0.json",
-   "poster": "media/studio/2026/12/poster-6ea16f.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-010c48.json",
+   "poster": "media/studio/2026/12/poster-4ccb59.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -8780,8 +8780,8 @@
   {
    "id": "who-is-mary",
    "title": "Who Is the Virgin Mary?",
-   "lesson3d": "media/studio/2026/12/click-along-0e2d80.json",
-   "poster": "media/studio/2026/12/poster-2b00bb.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-853392.json",
+   "poster": "media/studio/2026/12/poster-8a3923.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -8946,8 +8946,8 @@
   {
    "id": "what-is-heaven",
    "title": "What Is Heaven?",
-   "lesson3d": "media/studio/2026/12/click-along-06aa2c.json",
-   "poster": "media/studio/2026/12/poster-518aa7.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-46c211.json",
+   "poster": "media/studio/2026/12/poster-54c2f1.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -10768,8 +10768,8 @@
   {
    "id": "the-hail-mary",
    "title": "The Hail Mary",
-   "lesson3d": "media/studio/2026/12/click-along-b636c5.json",
-   "poster": "media/studio/2026/12/poster-8662d7.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-2000c5.json",
+   "poster": "media/studio/2026/12/poster-bd8afc.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -10950,8 +10950,8 @@
   {
    "id": "the-glory-be",
    "title": "The Glory Be",
-   "lesson3d": "media/studio/2026/12/click-along-75bc94.json",
-   "poster": "media/studio/2026/12/poster-32f341.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-88d4dd.json",
+   "poster": "media/studio/2026/12/poster-8ee566.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -11322,8 +11322,8 @@
   {
    "id": "what-is-anointing-of-the-sick-3d",
    "title": "What Is the Anointing of the Sick?",
-   "lesson3d": "media/studio/2026/12/click-along-8d1e51.json",
-   "poster": "media/studio/2026/12/poster-307d7d.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-659240.json",
+   "poster": "media/studio/2026/12/poster-2c5a32.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -11871,8 +11871,8 @@
   {
    "id": "the-rosary",
    "title": "The Rosary",
-   "lesson3d": "media/studio/2026/12/click-along-5de333.json",
-   "poster": "media/studio/2026/12/poster-195723.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-9adb88.json",
+   "poster": "media/studio/2026/12/poster-95226b.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -12894,8 +12894,8 @@
   {
    "id": "the-stations-of-the-cross-3d",
    "title": "The Stations of the Cross",
-   "lesson3d": "media/studio/2026/12/click-along-610816.json",
-   "poster": "media/studio/2026/12/poster-cb6991.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-400b58.json",
+   "poster": "media/studio/2026/12/poster-5d248e.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -13086,8 +13086,8 @@
   {
    "id": "history-pentecost-3d",
    "title": "Pentecost: the Church Is Born",
-   "lesson3d": "media/studio/2026/12/click-along-05d7d7.json",
-   "poster": "media/studio/2026/12/poster-cea0db.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-4cd4ee.json",
+   "poster": "media/studio/2026/12/poster-641349.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -14548,8 +14548,8 @@
   {
    "id": "saint-andrew-the-apostle",
    "title": "Saint Andrew, the First-Called",
-   "lesson3d": "media/studio/2026/12/click-along-b6ebea.json",
-   "poster": "media/studio/2026/12/poster-ab63d8.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-49f6ba.json",
+   "poster": "media/studio/2026/12/poster-68af66.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -17188,8 +17188,8 @@
   {
    "id": "saint-macrina-the-younger",
    "title": "Saint Macrina, the Big Sister",
-   "lesson3d": "media/studio/2026/12/click-along-1df897.json",
-   "poster": "media/studio/2026/12/poster-6e1ab8.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-6c013f.json",
+   "poster": "media/studio/2026/12/poster-9d60bb.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -17276,7 +17276,7 @@
      "url": "https://mci.archpitt.org/menaion/07-19.html"
     }
    ],
-   "date": "2026-12-27",
+   "date": "2026-12-29",
    "refs": [
     [
      0,
@@ -17314,8 +17314,8 @@
   {
    "id": "saint-martin-of-tours",
    "title": "Saint Martin and the Cloak",
-   "lesson3d": "media/studio/2026/12/click-along-89c8c5.json",
-   "poster": "media/studio/2026/12/poster-250999.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-76068a.json",
+   "poster": "media/studio/2026/12/poster-14588f.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -17444,8 +17444,8 @@
   {
    "id": "history-desert-fathers-3d",
    "title": "The Desert Fathers: Saint Anthony",
-   "lesson3d": "media/studio/2026/12/click-along-6a799b.json",
-   "poster": "media/studio/2026/12/poster-688b5a.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-474352.json",
+   "poster": "media/studio/2026/12/poster-b20031.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -18965,8 +18965,8 @@
   {
    "id": "saint-theodosius-of-the-caves",
    "title": "Saint Theodosius and the Rude Driver",
-   "lesson3d": "media/studio/2026/12/click-along-2186d8.json",
-   "poster": "media/studio/2026/12/poster-0f2bb1.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-95e1e5.json",
+   "poster": "media/studio/2026/12/poster-8d2dee.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -19093,8 +19093,8 @@
   {
    "id": "saint-elizabeth-of-hungary",
    "title": "Saint Elizabeth and the Roses",
-   "lesson3d": "media/studio/2026/12/click-along-d45134.json",
-   "poster": "media/studio/2026/12/poster-2b1bce.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-30f5ce.json",
+   "poster": "media/studio/2026/12/poster-0a0a09.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -19174,7 +19174,7 @@
      "url": "https://www.vatican.va/content/benedict-xvi/en/audiences/2010/documents/hf_ben-xvi_aud_20101020.html"
     }
    ],
-   "date": "2026-12-27",
+   "date": "2026-12-29",
    "refs": [
     [
      0
@@ -19977,8 +19977,8 @@
   {
    "id": "saint-joan-of-arc",
    "title": "Saint Joan of Arc and the Hidden King",
-   "lesson3d": "media/studio/2026/12/click-along-a21aad.json",
-   "poster": "media/studio/2026/12/poster-471ef6.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-e5820f.json",
+   "poster": "media/studio/2026/12/poster-c7247d.jpg",
    "quiz": [
     {
      "type": "choice",
