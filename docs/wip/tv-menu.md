@@ -14,7 +14,22 @@ He tried again on Dec 29: Is Christmas Really Jesus' Birthday? "is good, no issu
 their films no longer fitted. His word: "we can move forward with making videos that way for fire tv".
 **Now (`claude/tv-films`, Dec 29):** (1) a lesson sent again keeps its last film until it is filmed again; (2) one command films everything new or
 changed, looks it over and puts it online; (3) "Which way game is slow": each new place takes about half as long to build (see below).
-**101 films are online** (Dec 29, 12 GB; all checked). (1) and (3) go live with his yes (`npm test`: all 24 passed). **Next step:** film the 27 lessons the What We Believe chat is still fixing (`node tv/roku/film-all.mjs` does whatever is left).
+**All 128 films are online** (Dec 29, 15 GB; all checked). (1) and (3) are **live since Dec 29 (his yes, v254)**, checked on the live site.
+**Ten filmed again the same evening** (new Baby Jesus, Watch v262): Advent, Jesse Tree, Christmas, Epiphany, Really Jesus' Birthday, Midnight Mass, Christmas Vigil, Days After, Story of Salvation, Why God Became Man. Online and checked in the live menu.
+**His TV, Dec 30: "they work great! The which way game is faster too."**
+**Hymns, songs and older videos (built Dec 31, his "Yes, build all three"; live the same day with his yes: Watch v263, Bell Tower v93):**
+
+| New on the menu | How it plays |
+|---|---|
+| 🎶 43 hymns, the season's first; one on the top line | Bell Tower's `tv/` page (`js/tv-sing.js`): the Songbook's own sing-along with ⏸, 🐢 Slower, 🔔 Bells → 🎤 Voice → 🎶 Choir, and 🌍 language on 12. The buttons go away after 4 seconds. At the end: gold star, next hymn |
+| 🎵 53 songs, by album | The plain video: OK pauses, ◀ ▶ 10 seconds. No questions |
+| 🎬 63 older videos, by course | The same; their quizzes don't show |
+
+His words: "I only need a few buttons, to play it, to play it slower, and to pick bells, voice, or choir." The search finds them all. Voice: only the 26 recorded hymns, with the grown-ups' "synthetic" line.
+Tried on the Mac with remote keys; hymns and menu stay smooth slowed 6 times. **Not tried on his TV:** the hymn sounds, and about 20 videos of an odd size or 50-60 pictures a second.
+**Roku:** the songs and older videos can be reused, the hymns only if filmed.
+![The top line, the hymns, a hymn, the songs](../img/tv-hymns-songs.jpg)
+**OK in Which Way (v261, his yes):** with nothing picked it lands on an answer or ➜, never ← (it used to: two early presses closed the game). Up, or Back, still leaves. **Later:** a lesson new or changed later (`node tv/roku/film-all.mjs` does whatever is left).
 
 | Measured on a processor slowed 6 times | The site in the app | This menu |
 |---|---|---|
@@ -29,7 +44,7 @@ series that is easy to get around, a search, seasonal pop-ups; every party open 
 | It does | It doesn't |
 |---|---|
 | The first card is picked already: one press of OK plays | Make you choose a course first |
-| Series on top (Faith, Church Year, Saints, History); one row for each course | Show the games, songs or older videos |
+| Series on top (Faith, Church Year, Saints, History); one row for each course | Show the learning games |
 | Search: letters on the screen, or ready-made words | Search by voice |
 | In a season: a pop-up once a day, and a row of its own | Pop up in Ordinary Time |
 | ✓ on watched lessons, kept on that TV only | Send it anywhere, or give stars and stickers |

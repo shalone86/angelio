@@ -6,7 +6,7 @@ import { colorOf, nameOf, staffPos, parseLine } from "./notes.js";
 import { churchYear } from "./church.js";
 import { ownSongs, withOwn, loadSongs, songsAnswered, fromStudio, PREVIEW_ID } from "./songs.js";
 import * as A from "./audio.js";
-import { sungFor, clipTime, voicesFor, loadSung, VOICE_LABELS } from "./sung.js";
+import { sungFor, clipTime, voicesFor, loadSung, VOICE_LABELS, SYNTHETIC_NOTE, bellDo, keepUp } from "./sung.js";
 
 const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ESC[c]);
@@ -269,7 +269,8 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
   let speedId = "easy";
   const langs = languagesOf(hymn);
   let lang = langs[0];
-  let voice = voicesFor(hymn, lang)[0]; // a real voice when the hymn has been recorded, else the choir or the bells
+  let voice = voicesFor(hymn, lang)[0]; // the first way it can sound (sung.js)
+  let voicePicked = false;
   const myLooks = looksFor(hymn), book = bookShift(hymn);
   const moved = () => (look === "book" && book ? book : null); // "As in the book": notes and sound move to the printed key
   let look = savedLook(hymn); // how the notes are drawn (LOOKS): colors unless the child picked another
@@ -330,6 +331,7 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
 
       <p class="sing-hint muted small" data-loop-hint>🔁 Tap a line to practice it</p>
       <div class="sing-lyrics card" data-lyrics></div>
+      <p class="sing-synthetic muted small" data-synthetic hidden>${SYNTHETIC_NOTE}</p>
 
       ${hymn.own && hymn.id !== PREVIEW_ID ? `<p class="center"><a class="btn small ghosty" href="/leadsheet/?id=${encodeURIComponent(hymn.id)}">📄 Lead sheet</a></p>` : ""}
       <div class="sing-nav"${hymn.id === PREVIEW_ID ? " hidden" : ""}>
@@ -368,6 +370,7 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
     shownVerse = -1;
     paintLoop();
   };
+  const paintSynthetic = () => { app.querySelector("[data-synthetic]").hidden = !sungFor(hymn.id, lang)?.synthetic; };
   const hintEl = app.querySelector("[data-loop-hint]");
   const paintLoop = () => {
     for (const p of lyricsEl.querySelectorAll("[data-line]")) {
@@ -482,15 +485,17 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
   let clip = null, clipSrc = "", clipJump = 0;
   const stopClip = () => { try { clip?.pause(); } catch { /* nothing playing */ } };
   const syncClip = () => {
-    const sung = voice === "sung" ? sungFor(hymn.id, lang) : null;
+    const sung = voice === "sung" || voice === "both" ? sungFor(hymn.id, lang) : null;
     if (!sung || !playing) { stopClip(); return; }
     if (clipSrc !== sung.src) { stopClip(); clip = new Audio(sung.src); clip.preload = "auto"; clipSrc = sung.src; }
     const span = loopSpan();
     if (span && curTime >= span.t1) { stopClip(); return; } // the breath before a repeated line starts again
-    const k = speedK(), want = clipTime(sung, curTime, k);
+    const want = clipTime(sung, curTime, speedK());
+    // With the bells ringing too, the voice is pulled in close so each word lands on its bell.
+    const late = want - (clip.currentTime || 0), k = voice === "both" && Math.abs(late) > 0.02 ? keepUp(speedK(), late) : speedK();
     try {
       clip.preservesPitch = true;
-      if (clip.playbackRate !== k) clip.playbackRate = k;
+      if (Math.abs(clip.playbackRate - k) > (voice === "both" && k !== speedK() ? 0.01 : 0)) clip.playbackRate = k;
       // Jump only when it has drifted, and not while a jump is still under way (a jump every frame would never play).
       const t = performance.now();
       if (Math.abs(clip.currentTime - want) > 0.15 && !clip.seeking && t - clipJump > 400) { clip.currentTime = want; clipJump = t; }
@@ -506,6 +511,7 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
       if (ev.d == null || ev.t0 < curTime - 0.05) continue;
       if (loopLine >= 0 && ev.line !== loopLine) continue;
       const at = audioZero + ev.t0;
+      if (voice === "both") { A.ring(ev.d, { at, vol: 0.62, tonic: bellDo(sungFor(hymn.id, lang), hymn.key) * (ev.sharp ? 2 ** (1 / 12) : 1) }); continue; } // in the voice's own key
       const base = 261.63 / (ev.turn === "call" ? 2 : 1); // the leader's call sounds an octave lower than the kids' echo
       const up = (moved()?.semis ?? 0) + (ev.sharp ? 1 : 0);
       const tonic = up || moved() || ev.turn === "call" ? base * 2 ** (up / 12) : undefined;
@@ -622,6 +628,7 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
   });
   voiceBtn.addEventListener("click", () => {
     const all = voicesFor(hymn, lang);
+    voicePicked = true;
     voice = all[(all.indexOf(voice) + 1) % all.length];
     voiceBtn.textContent = VOICE_LABELS[voice];
     if (playing) seek(curTime); // the other voice takes over from this spot
@@ -649,8 +656,9 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
     if (b.dataset.lang === lang) return;
     setPlaying(false);
     lang = b.dataset.lang;
-    if (!voicesFor(hymn, lang).includes(voice) || sungFor(hymn.id, lang)) voice = voicesFor(hymn, lang)[0];
+    if (!voicePicked || !voicesFor(hymn, lang).includes(voice)) voice = voicesFor(hymn, lang)[0];
     voiceBtn.textContent = VOICE_LABELS[voice];
+    paintSynthetic();
     loopLine = -1;
     app.querySelectorAll("[data-lang]").forEach((x) => x.classList.toggle("on", x === b));
     track = buildTrack(hymn, speedK(), lang);
@@ -667,10 +675,12 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
   buildLane();
   paintFrame();
   document.fonts?.ready.then(() => { if (alive) { buildLane(); paintFrame(); } }); // measured again in the real letters
-  // His recordings come from the Studio's list: once it answers, a hymn he has sung opens on his voice.
+  // His recordings come from the Studio's list: once it answers, a hymn he has sung gets its voice choices.
+  paintSynthetic();
   loadSung().then(() => {
-    if (!alive || playing || voice === "sung" || !sungFor(hymn.id, lang)) return;
-    voice = "sung";
+    if (alive) paintSynthetic();
+    if (!alive || playing || voicePicked || !sungFor(hymn.id, lang)) return;
+    voice = voicesFor(hymn, lang)[0];
     voiceBtn.textContent = VOICE_LABELS[voice];
   });
 

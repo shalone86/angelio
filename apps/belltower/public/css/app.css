@@ -386,6 +386,7 @@ body.bell-game .topbar { display: none; }
   font: 800 .88rem var(--font-body); cursor: pointer; }
 .sing-pill.on { border-color: #d97706; background: #fef3c7; color: #78350f; }
 
+.sing-synthetic { text-align: center; margin: 10px 12px; }
 .sing-lyrics { position: relative; padding: 14px 16px; text-align: center; max-height: 46vh; overflow-y: auto; }
 .sing-vnum { font: 800 .8rem var(--font-body) !important; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin: 10px 0 2px !important; }
 /* Call and echo: the leader's line, then the kids' line, each with its badge (over the notes and by the words). */

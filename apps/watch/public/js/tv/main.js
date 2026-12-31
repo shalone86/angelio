@@ -1,4 +1,5 @@
-// Angelio's TV home (tv/): the interactive lessons by series and course, Which Way, Lord?, a search and the season's pop-up,
+// Angelio's TV home (tv/): the interactive lessons by series and course, Which Way, Lord?, the hymns to sing along with, his songs
+// and older videos, a search and the season's pop-up,
 // all with the arrows, OK and Back. What is on it: menu.js. The Fire TV app opens watch/ and index.html sends it here.
 import * as S from "../kit/store.js";
 S.init("watch:v1", { watched: {} });
@@ -6,7 +7,9 @@ import { speak, stop } from "../kit/tts.js";
 import { esc } from "../kit/ui.js";
 import { quietWhenHidden, remoteButton } from "../kit/gamepad.js";
 import { sawIt } from "../party.js";
-import { SERIES, tvLibrary, courseRows, partyAt, seasonNow, lessonAfter, topCards, popsUp, findLessons, filmOf, IDEAS, KEYS } from "./menu.js";
+import { SERIES, tvLibrary, courseRows, partyAt, seasonNow, lessonAfter, topCards, popsUp, findAll, filmOf, moreRows, moreAfter, hymnToday, MORE, IDEAS, KEYS } from "./menu.js";
+import { HYMN_CARDS } from "../hymn-cards.js";
+import { loadOwnCards } from "../own-songs.js";
 import { playClips } from "./clips.js";
 
 const $ = (id) => document.getElementById(id), saved = (k) => { try { return localStorage.getItem(k) ?? ""; } catch { return ""; } }, save = (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } };
@@ -14,27 +17,34 @@ const params = new URLSearchParams(location.search), day = /^\d{4}-\d\d-\d\d$/.t
 // The app closes on Back only from watch/ with nothing after a # (MainActivity.java, isHome). So the top of this page says it is watch/,
 // and everything deeper has a #/name: Back then comes here as Escape. Nothing is added to the browser's history.
 const at = (name = "") => history.replaceState(null, "", `${new URL("./", document.baseURI).pathname}?tv=1${params.get("date") ? `&date=${day}` : ""}${name ? `#/${name}` : ""}`);
-const watched = (id) => !!S.settings().watched?.[id];
+const watched = (id) => !!S.settings().watched?.[id], dayNo = Math.floor(Date.now() / 864e5);
+/** A hymn sung whole has its gold star in Bell Tower's own save, on the same site; everything else is kept here. */
+const seen = (x) => { if (x.kind !== "hymn") return watched(x.id); try { return JSON.parse(localStorage.getItem("belltower:v1") ?? "null")?.settings?.watched?.[x.id] > 0; } catch { return false; } };
 
 let tv, season, rows = [], bar = [], r = 1, cols = [], view = "home", list = [], pick = 0, across = 1, typed = "", onPick = null, quiet = 0, close = null, player = null, filmed = {};
 let justWatch = saved("tv:watch") === "1"; const setWatch = (on) => { justWatch = on; save("tv:watch", on ? "1" : "0"); };
 
 // ───────── the home rows ─────────
-const pic = (l) => `<span class="pic${watched(l.id) ? " done" : ""}"><img alt="" data-src="${esc(l.poster ?? "")}"></span>`;
-const tile = (l) => `<div class="tile">${pic(l)}<b>${esc(l.title)}</b></div>`;   // the picture has its name on it, so the words under it show only on the picked one
+const SKY = { advent: ["#3a2f6b", "#6a55a8"], christmas: ["#1e2a5a", "#3b4a8c"], lent: ["#4b2a63", "#7a4a8f"], easter: ["#8a5a00", "#d9a520"], eastern: ["#7a1f2b", "#b8653a"] };   // (as on the site's hymn cards)
+/** A hymn has no picture: its first notes in the bell colors, and its name. */
+const notes = (h) => { const [a, b] = SKY[h.shelf] ?? SKY[h.seasons?.[0]] ?? ["#2f6f8f", "#5fa0b8"]; return `<span class="pic notes${seen({ ...h, kind: "hymn" }) ? " done" : ""}" style="background:linear-gradient(160deg,${a},${b})">${h.notes.map(([c, x, w, y]) => `<i style="left:${x}%;width:${w}%;top:${y * 0.62}%;background:${c}"></i>`).join("")}<strong>${esc(h.title)}</strong></span>`; };
+const pic = (l) => l.kind === "hymn" ? notes(l) : `<span class="pic${seen(l) ? " done" : ""}"><img alt="" data-src="${esc(l.poster ?? "")}"></span>`;
+const tile = (l) => `<div class="tile${l.kind === "song" || l.kind === "old" ? " named" : ""}">${pic(l)}<b>${esc(l.title)}</b></div>`;   // a lesson's picture has its name on it, so the words under it show only on the picked one
 function drawHome() {
-  bar = [{ id: "search", title: "Search", emoji: "🔍" }, ...SERIES.filter((s) => courseRows(tv).some((x) => x.series === s.id)), { id: "ask", title: justWatch ? "Just watch" : "Questions", emoji: justWatch ? "👀" : "🙋" }, { id: "voice", title: "", say: S.settings().readAloud === false ? "Voice off" : "Voice on", emoji: S.settings().readAloud === false ? "🔇" : "🔊" }];
-  $("bar").innerHTML = `<span class="logo">Angelio</span>${bar.map((b) => `<span class="tab" data-tab="${b.id}">${b.emoji} ${esc(b.title)}</span>`).join("")}`;
-  const cards = topCards(tv, { season, last: saved("tv:last"), watched });
-  rows = [{ items: bar }, { items: cards }, ...(season ? [{ id: "season", title: season.label, emoji: season.emoji, series: "", items: season.lessons }] : []), ...courseRows(tv).map((x) => ({ ...x, items: x.party ? [...x.lessons, x.party] : x.lessons }))];
+  const more = moreRows(tv, HYMN_CARDS, season);
+  bar = [{ id: "search", title: "", say: "Search", emoji: "🔍" }, ...SERIES.filter((s) => courseRows(tv).some((x) => x.series === s.id)), ...MORE.filter((s) => more.some((x) => x.series === s.id)), { id: "ask", title: "", say: justWatch ? "Just watch" : "Questions", emoji: justWatch ? "👀" : "🙋" }, { id: "voice", title: "", say: S.settings().readAloud === false ? "Voice off" : "Voice on", emoji: S.settings().readAloud === false ? "🔇" : "🔊" }];
+  $("bar").innerHTML = `<span class="logo">Angelio</span>${bar.map((b) => `<span class="tab" data-tab="${b.id}">${b.emoji} ${esc(b.title)}${!b.title && b.say ? `<em>${esc(b.say)}</em>` : ""}</span>`).join("")}`;
+  const cards = topCards(tv, { season, last: saved("tv:last"), watched, hymn: hymnToday(HYMN_CARDS, season, dayNo) });
+  rows = [{ items: bar }, { items: cards }, ...(season ? [{ id: "season", title: season.label, emoji: season.emoji, series: "", items: season.lessons }] : []), ...courseRows(tv).map((x) => ({ ...x, items: x.party ? [...x.lessons, x.party] : x.lessons })), ...more];
   $("rows").innerHTML = rows.slice(1).map((x, i) => i === 0
-    ? `<div class="row top"><div class="strip">${cards.map((c) => `<div class="big" style="${c.kind === "season" ? `--tint:${season.color}` : ""}"><span class="pic"><img alt="" data-src="${esc(c.lesson?.poster ?? "tv/which-way.jpg")}"></span><i>${c.emoji} ${esc(c.label)}</i>${c.lesson ? "" : `<strong>${esc(c.title)}</strong>`}</div>`).join("")}</div></div>`
-    : `<div class="row"><h2>${x.emoji} ${esc(x.title)} <small>${heard(x.items)}</small></h2><div class="strip">${x.items.map(tile).join("")}</div></div>`).join("");
+    ? `<div class="row top"><div class="strip">${cards.map((c) => `<div class="big" style="${c.kind === "season" ? `--tint:${season.color}` : ""}">${c.hymn ? notes(c.hymn) : `<span class="pic"><img alt="" data-src="${esc(c.lesson?.poster ?? "tv/which-way.jpg")}"></span>`}<i>${c.emoji} ${esc(c.label)}</i>${c.lesson || c.hymn ? "" : `<strong>${esc(c.title)}</strong>`}</div>`).join("")}</div></div>`
+    : `<div class="row"><h2>${x.emoji} ${esc(x.title)} <small>${heard(x)}</small></h2><div class="strip">${x.items.map(tile).join("")}</div></div>`).join("");
   cols = rows.map((x, i) => Math.min(cols[i] ?? (i ? 0 : 1), x.items.length - 1));
   r = Math.min(r, rows.length - 1);
   show(false);
 }
-const heard = (all) => { const ls = all.filter((x) => x.kind !== "party"), n = ls.filter((l) => watched(l.id)).length; return n ? `${n} of ${ls.length} watched` : `${ls.length} lessons`; };
+const heard = ({ items, one = "lesson" }) => { const ls = items.filter((x) => x.kind !== "party"), n = ls.filter(seen).length; return n ? `${n} of ${ls.length} ${one === "hymn" ? "sung" : "watched"}` : `${ls.length} ${one}${ls.length === 1 ? "" : "s"}`; };
+const openIt = (x) => x.kind === "game" ? openGame() : x.kind === "party" ? openParty(x) : x.kind === "hymn" ? openHymn(x.hymn ?? x) : x.kind === "song" || x.kind === "old" ? openVideo(x) : openLesson(x.lesson ?? x);
 const rowEl = (i) => $("rows").children[i - 1];
 function show(talk = true) {
   document.querySelectorAll("#home .on, #home .here").forEach((e) => e.classList.remove("on", "here"));
@@ -68,7 +78,7 @@ function move(b) {
 }
 function okHome() {
   const x = rows[r].items[cols[r]];
-  if (r > 0) return x.kind === "game" ? openGame() : x.kind === "party" ? openParty(x) : openLesson(x.lesson ?? x);
+  if (r > 0) return openIt(x);
   if (x.id === "search") return openSearch();
   if (x.id === "ask") { setWatch(!justWatch); drawHome(); return say(justWatch ? "Just watch. The questions answer themselves." : "With questions."); }
   if (x.id === "voice") { S.setSetting("readAloud", S.settings().readAloud === false); const on = S.settings().readAloud !== false; drawHome(); return on && speak("Voice on"); }
@@ -103,10 +113,10 @@ function shutSearch() { $("search").hidden = true; $("home").hidden = false; vie
 function drawKeys() { $("keys").innerHTML = KEYS.map((k) => `<span class="key${k.length > 1 || k === "⌫" ? " wide" : ""}">${k}</span>`).join(""); }
 function find() {
   $("typed").textContent = typed || "🔍 What do you want to learn?"; $("typed").classList.toggle("none", !typed);
-  hits = typed.trim() ? findLessons(tv, typed) : [];
-  $("count").textContent = !typed.trim() ? "Or pick one of these:" : hits.length ? (hits.length === 1 ? "1 lesson" : hits.length === 30 ? "Lots of lessons! Add a letter." : `${hits.length} lessons`) : "Nothing found. Try another word.";
-  $("hits").innerHTML = typed.trim() ? hits.map(tile).join("") : IDEAS.filter((w) => findLessons(tv, w).length).map((w) => `<span class="idea">${w}</span>`).join("");
-  $("hits").style.transform = ""; $("hits").querySelectorAll("img").forEach((im) => { im.src = im.dataset.src; });
+  hits = findAll(tv, HYMN_CARDS, typed);
+  $("count").textContent = !typed.trim() ? "Or pick one of these:" : hits.length ? (hits.length === 1 ? "1 found" : hits.length === 30 ? "Lots of them! Add a letter." : `${hits.length} found`) : "Nothing found. Try another word.";
+  $("hits").innerHTML = typed.trim() ? hits.map(tile).join("") : IDEAS.filter((w) => findAll(tv, HYMN_CARDS, w).length).map((w) => `<span class="idea">${w}</span>`).join("");
+  $("hits").style.transform = ""; $("hits").querySelectorAll("img[data-src]").forEach((im) => { im.src = im.dataset.src; });
 }
 function toKeys() { keysSide = true; list = [...$("keys").children]; across = 6; pick = keyAt; mark(); }
 function toHits() { const to = [...$("hits").children]; if (!to.length) return; keyAt = pick; keysSide = false; list = to; across = 3; pick = 0; mark(); sayHit(); }
@@ -121,7 +131,7 @@ function searchKey(b) {
     if (!step(b) && b === "right") toHits();
     return;
   }
-  if (b === "a") { if (hits.length) return openLesson(hits[pick]); typed = list[pick].textContent; find(); keyAt = 0; toKeys(); return toHits(); }
+  if (b === "a") { if (hits.length) return openIt(hits[pick]); typed = list[pick].textContent; find(); keyAt = 0; toKeys(); return toHits(); }
   if (b === "left" && pick % 3 === 0) { stop(); clearTimeout(quiet); return toKeys(); }
   if (step(b)) sayHit(); else if (b === "down" && Math.floor(pick / 3) < Math.floor((list.length - 1) / 3)) { pick = list.length - 1; mark(); sayHit(); }
 }
@@ -151,14 +161,27 @@ function openParty(p) {
   close.wait((w, d) => { if (!w.LessonPlayer) return false; startIt(d); return true; });
   close.heard = (e) => { if (e.source === frame.contentWindow && e.origin === location.origin && e.data?.three === "back") close?.(); }; addEventListener("message", close.heard);
 }
+/** A song or an older video: just the video. */
+function openVideo(x) {
+  openPlayer("", { poster: x.poster, video: x.video, all: x.kind === "song" ? "All songs" : "All videos", onEnd: (d) => { if (sawIt(d.seen)) S.setSetting("watched", { ...S.settings().watched, [x.id]: Date.now() }); endedMore(x, x.kind === "song" ? "That was the whole song!" : "You watched it all!"); } });
+}
+/** A hymn to sing along with: Bell Tower's own page for a TV (apps/belltower/public/tv/), which keeps the gold star. */
+function openHymn(h) {
+  if (close) close(); const frame = openStage(`../belltower/tv/?hymn=${encodeURIComponent(h.id)}`, h.title); at("sing");
+  close.heard = (e) => { if (e.source !== frame.contentWindow || e.origin !== location.origin) return; if (e.data?.three === "back") close?.(); if (e.data?.three === "end") endedMore({ ...h, kind: "hymn" }, "You sang the whole song! Here is your gold star."); };
+  addEventListener("message", close.heard);
+}
 /** The lesson as one filmed video, for TVs that can't draw the 3D fast enough (tv/roku/film.mjs). */
 function openClips(l, film) {
-  stop(); clearTimeout(quiet); const from = view; view = "clips"; list = []; at("play"); $("stage").hidden = false; $("home").hidden = true; $("search").hidden = true;
-  close = () => { player?.stop(); player = null; $("stage").innerHTML = ""; $("stage").hidden = true; close = null; view = from; if (from === "search") { $("search").hidden = false; at("search"); find(); toHits(); } else { $("home").hidden = false; drawHome(); } };
-  player = playClips($("stage"), `media/tv/${film}/`, { poster: l.poster, watch: justWatch, onWatch: setWatch, onLeave: () => close?.(), onEnd: (d) => {
+  openPlayer(`media/tv/${film}/`, { poster: l.poster, watch: justWatch, onWatch: setWatch, onEnd: (d) => {
     if (sawIt(d.seen)) S.setSetting("watched", { ...S.settings().watched, [l.id]: Date.now() });
     ended(l, d, () => { $("stage").querySelector(".end")?.remove(); view = "clips"; d.quiz(); });
   } });
+}
+function openPlayer(base, how) {
+  if (close) close(); stop(); clearTimeout(quiet); const from = view; view = "clips"; list = []; at("play"); $("stage").hidden = false; $("home").hidden = true; $("search").hidden = true;
+  close = () => { player?.stop(); player = null; $("stage").innerHTML = ""; $("stage").hidden = true; close = null; view = from; if (from === "search") { $("search").hidden = false; at("search"); find(); toHits(); } else { $("home").hidden = false; drawHome(); } };
+  player = playClips($("stage"), base, { ...how, onLeave: () => close?.() });
 }
 function openLesson(l) {
   save("tv:last", l.id); if (close) close();
@@ -179,6 +202,14 @@ function ended(l, d, quiz) {
   box.innerHTML = `<div>${next ? `<img alt="" src="${esc(next.poster)}">` : ""}<h1>You did it!</h1><p>${words}</p><div class="btns">${next ? `<span class="btn">${next.kind ? "🎉" : "▶"} Next: ${esc(next.title)}</span>` : ""}${d.quiz ? '<span class="btn">🙋 The quiz</span>' : ""}<span class="btn">↺ Again</span><span class="btn">All lessons</span></div></div>`;
   $("stage").append(box); focus(); view = "end"; const shut = () => { view = "stage"; close(); };
   buttons(box, `You did it! ${words}${next ? ` Next: ${next.title}` : ""}`, (i) => { const what = [next && "next", d.quiz && "quiz", "again", "all"].filter(Boolean)[i], k = { next: 0, again: 1, all: 2 }[what]; stop(); clearTimeout(quiet); if (what === "quiz") return quiz(); if (k === 2) return shut(); shut(); if (k === 0 && next.kind) openParty(next); else openLesson(k === 0 ? next : l); });
+}
+/** After a song, a hymn or an older video: the next one in its row, again, or back. */
+function endedMore(x, words) {
+  if ($("stage").querySelector(".end")) return;
+  const next = moreAfter(rows, x, rows[r]), all = { hymn: "All hymns", song: "All songs", old: "All videos" }[x.kind], box = document.createElement("div"); box.className = "end";
+  box.innerHTML = `<div>${next ? `<div class="after">${pic({ ...next }).replace("data-src", "src").replace(" done", "")}</div>` : ""}<h1>${x.kind === "hymn" ? "⭐ " : ""}You did it!</h1><p>${esc(words)}</p><div class="btns">${next ? `<span class="btn">▶ Next: ${esc(next.title)}</span>` : ""}<span class="btn">↺ Again</span><span class="btn">${all}</span></div></div>`;
+  $("stage").append(box); focus(); view = "end";
+  buttons(box, `You did it! ${words}${next ? ` Next: ${next.title}` : ""}`, (i) => { stop(); clearTimeout(quiet); view = "stage"; close(); const k = next ? i : i + 1; if (k === 0) { const at = view !== "home" ? -1 : rows[r].items.findIndex((q) => q.kind === next.kind && q.id === next.id); if (at >= 0) { cols[r] = at; show(false); } openIt(next); } else if (k === 1) openIt(x); });
 }
 function openGame() {
   const frame = openStage("which-way/?tv=1", "Which Way, Lord?"); at("game");
@@ -205,12 +236,13 @@ addEventListener("keydown", (e) => {
 addEventListener("resize", () => { if (view === "home" && tv) show(false); });
 
 // ───────── start ─────────
+const before = HYMN_CARDS.length;
 quietWhenHidden();
 /** What the menu needs of the library, small enough to keep on the TV: next time it is there at once, and the newest one is fetched behind it. */
-const slim = (t) => ({ lessons: t.lessons.map(({ id, title, poster, lesson3d, seasons, tags }) => ({ id, title, poster, lesson3d, seasons, tags })), courses: t.courses.map(({ id, title, emoji, items }) => ({ id, title, emoji, items })) });
+const slim = (t) => ({ lessons: t.lessons.map(({ id, title, poster, lesson3d, seasons, tags }) => ({ id, title, poster, lesson3d, seasons, tags })), courses: t.courses.map(({ id, title, emoji, items }) => ({ id, title, emoji, items })), songs: t.songs, albums: t.albums, old: t.old, older: t.older });
 const get = async (u) => { const res = await fetch(u); if (!res.ok) throw new Error(res.status); return res.json(); };
 function open(t) {
-  tv = t; $("note").hidden = true; season = seasonNow(tv, day, Math.floor(Date.now() / 864e5)); drawHome();
+  tv = t; $("note").hidden = true; season = seasonNow(tv, day, dayNo); drawHome();
   if (view === "home" && popsUp(season, day, saved("tv:season-day"))) openPop();
 }
 async function start() {
@@ -220,8 +252,9 @@ async function start() {
     const [lib, clips] = await Promise.all([get("data/library.json"), get(`media/tv/index.json?at=${Math.floor(Date.now() / 6e5)}`).catch(() => null)]);
     const fresh = slim(tvLibrary(lib)); if (!fresh.lessons.length) throw new Error("none");
     if (clips) filmed = { films: clips.films ?? [], of: clips.of ?? {} }; const text = JSON.stringify({ ...fresh, filmed });
-    if (text !== saved("tv:list")) { save("tv:list", text); if (!tv) open(fresh); else { tv = fresh; season = seasonNow(tv, day, Math.floor(Date.now() / 864e5)); if (view === "home") drawHome(); } }   // (what is open is never pulled away)
+    if (text !== saved("tv:list")) { save("tv:list", text); if (!tv) open(fresh); else { tv = fresh; season = seasonNow(tv, day, dayNo); if (view === "home") drawHome(); } }   // (what is open is never pulled away)
     else if (!tv) open(fresh);
   } catch { if (tv) return; $("note").textContent = "The lessons couldn't load. Trying again…"; $("note").hidden = false; setTimeout(start, 4000); }
 }
 start();
+loadOwnCards(HYMN_CARDS).then((c) => { if (c.length !== before && tv && view === "home") drawHome(); });      // the songs he writes in the Song Maker join the hymns

@@ -17,7 +17,7 @@ thumb:
   cam: [0.10, 0.28, 1.0]
   hero:
     - { kit: church-crib, pos: [0, 0, 0], scale: 0.9 }
-    - { figure: baby-lying-idle, size: 0.25, pos: [0, 0.38, 0], face: 1.57, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e8b890" } }
+    - { kit: baby-jesus, bed: true, pos: [0, 0.50, 0] }
 
 images:
   nativity: { file: images/nativity.jpg, credit: "The Nativity, icon (15th century), Annunciation Cathedral, Moscow. Wikimedia Commons" }
@@ -43,11 +43,11 @@ stage:
       cast:
         mary:     { body: woman, figure: mary-idle, mark: mary-side, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
         joseph:   { body: man-beard, figure: joseph-idle, mark: joseph-side, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060" } }
-        baby:     { body: child, figure: baby-lying-idle, mark: baby, size: 0.55, glow: "#ffe7a8", look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e8b890" } }
         shepherd: { body: man-beard, figure: shepherd-idle, mark: shepherd, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
         angel:    { body: man, figure: angel-halo-idle, mark: angel, hidden: true, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
       props:
         manger: { kit: manger, mark: manger, baby: false }
+        child: { kit: baby-jesus, bed: true, mark: child }   # the one Baby Jesus (his ask, Dec 29)
         glory:  { kit: angel-glory, mark: glory, hidden: true }
         fire:   { kit: campfire, mark: fire }
         flock:  { kit: flock, mark: flock }
@@ -59,7 +59,6 @@ stage:
         priest:   { body: man, figure: priest-mass-orans, mark: priest-altar, look: { hair: "#5a5a5a", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#f4f1e8" } }
         server-a: { body: child, figure: server-candle-idle, mark: server-l, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#f0c69a" } }
         server-b: { body: child, figure: server-candle-idle, mark: server-r, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a" } }
-        baby-ch:  { body: child, figure: baby-lying-idle, mark: crib-baby, size: 0.55, hidden: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e8b890" } }
         # the people in the pews, in neat rows (his rule): a big family in front, the parish behind
         mom-ch:  { body: woman, figure: woman-idle, mark: pew1-c, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", dress: "#7a2f3a", belt: "#3a2a20", shoes: "#3a2a20" } }
         dad-ch:  { body: man-beard, figure: man-beard-idle, mark: pew1-f, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
@@ -76,6 +75,7 @@ stage:
         man2-ch:  { body: man, figure: man-idle, mark: pew3-e, look: { hair: "#8a8a8a", eyes: "#2a1a10", skin: "#e2b085", shirt: "#5a3a2a", belt: "#2a2020", shoes: "#2a2020" } }
       props:
         crib:   { kit: church-crib, mark: crib }
+        child-ch: { kit: baby-jesus, bed: true, mark: crib-child, hidden: true }   # the one Baby Jesus (his ask, Dec 29)
         tree-l: { kit: church-tree, mark: tree-l }
         tree-r: { kit: church-tree, mark: tree-r }
     east:
@@ -172,7 +172,7 @@ sections:
       hint: 4
       auto: 1.6
       hold: 3.6
-      then: { show: baby-ch, camera: crib-close }
+      then: { show: child-ch, camera: crib-close }
       recap:
         say: Who is laid in the manger when Midnight Mass ends? Baby Jesus, a shepherd, or a lamb?
         q: Who is laid in the manger when Midnight Mass ends?

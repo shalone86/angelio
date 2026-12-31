@@ -7,6 +7,7 @@
   site. His part is reviewing: he and his kids use the apps every day and find the glitches. So: reach for AI first (voices,
   singing, art, music), hand-make only what AI does badly, and say plainly when it does badly.
   **No notes about AI on the site** ("people don't care"): no "made without AI", "no AI voices", "drawn by hand" promises. Remove any you find.
+  One exception (his ask, Dec 29, 2026): Songbook hymns sung by a cloned voice say so to grown-ups (`SYNTHETIC_NOTE`, `synthetic: true` in `sung.json`).
 - **Questions for him come as a box he can click or type in (owner's wish, Dec 19, 2026):** "I always forget and have to scroll
   back to see what I'm answering." Use the question tool (choices, with room to type), not a question buried in a long message.
 - **Keep docs short and visual:** Human time is valuable — never write walls of text or thousands of words. Make what a feature **does and doesn't** do clear in as few words as possible, and add real screenshots (`docs/img/`) wherever an image explains it faster than prose.

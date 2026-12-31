@@ -4,10 +4,12 @@
 // his voice for that hymn; a hymn with no recording keeps its choir and bells.
 // The hymns, their words and their timing come from Bell Tower itself (/belltower/js/), so what he sings to here is
 // what the Songbook plays.
-import { versesOf, wordsOf, languagesOf, LANG_NAMES } from "/belltower/js/hymns.js";
+import { versesOf, wordsOf, languagesOf, syllables, LANG_NAMES } from "/belltower/js/hymns.js";
 import { buildTrack, singableHymns } from "/belltower/js/songbook.js";
 import { loadSongs } from "/belltower/js/songs.js";
 import { COUNT_IN, SAVE_RATE, guidePlan, lineTimes, mixMono, cutTake, encodeWav, takeLead } from "./take.js";
+
+import { SOUNDS, sayLine } from "./slavonic.js";
 
 const $ = (id) => document.getElementById(id);
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* fine */ } } };
@@ -211,7 +213,7 @@ async function save() {
     }
     sung = j.sung;
     setTake(take); drawList();
-    say("Saved: the Songbook plays your voice for this hymn now.");
+    say("Saved: the Songbook has your voice for this hymn now (tap the sound button there).");
   } catch (e) { say(`Couldn't save: ${e.message}`, true); }
 }
 $("save").onclick = save;
@@ -286,8 +288,13 @@ async function pick(h, l) {
   $("words").replaceChildren(...verses.flatMap((v, i) => {
     const head = document.createElement("h3");
     head.textContent = `Verse ${i + 1}`;
-    return [...(verses.length > 1 ? [head] : []), ...v.map((line) => { const p = document.createElement("p"); p.textContent = wordsOf(line).map((w) => w.text).join(" "); return p; })];
+    return [...(verses.length > 1 ? [head] : []), ...v.map((line) => { const p = document.createElement("p"); p.textContent = wordsOf(line).map((w) => w.text).join(" ");
+      if (l === "cu" && line.w) { const s = document.createElement("small"); s.textContent = sayLine(syllables(line)); p.append(s); } // sounded out, under the line
+      return p;
+    })];
   }));
+  $("say").hidden = l !== "cu";
+  paintSay();
   drawList();
   setTake(null);
   say("");
@@ -304,6 +311,11 @@ async function pick(h, l) {
     say("");
   } catch (e) { if (hymn === h && lang === l) say(`Couldn't load your saved recording: ${e.message}`, true); }
 }
+// Slavonic: each line sounded out under it (slavonic.js), and what the letters stand for.
+$("sounds").append(...SOUNDS.map(([a, b, like]) => { const d = document.createElement("div"); d.innerHTML = "<b></b> <span></span> <i></i>"; d.children[0].textContent = a; d.children[1].textContent = b; d.children[2].textContent = like; return d; }));
+const sayOn = () => store.get("angelio:studio-say") !== "off";
+function paintSay() { $("words").classList.toggle("nosay", !sayOn()); $("optSay").checked = sayOn(); }
+$("optSay").onchange = () => { store.set("angelio:studio-say", $("optSay").checked ? "on" : "off"); paintSay(); };
 $("optLow").onclick = () => $("optLow").setAttribute("aria-pressed", String($("optLow").getAttribute("aria-pressed") !== "true"));
 addEventListener("beforeunload", (e) => { if (take?.fresh) e.preventDefault(); });
 

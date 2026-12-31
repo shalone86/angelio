@@ -1,0 +1,28 @@
+/* One hymn on a TV (tv/): the Songbook's sing-along with nothing else around it. Drawn for a picture 960 wide; tv-sing.js makes it as big as the TV. */
+.tv-sing { height: 100vh; overflow: hidden; color: #fff; }
+.tv-sing #app { padding: 0; margin: 0; max-width: none; }
+.tv-sing .sing-stage { max-width: none; margin: 0; gap: 0; display: block; }
+.tv-sing .sing-controls, .tv-sing .sing-nav, .tv-sing .sing-hint, .tv-sing .sing-done, .tv-sing .sing-head .icon-btn, .tv-sing .sing-vnum { display: none !important; }
+.tv-sing .sing-head { position: absolute; left: 40px; right: 40px; top: 18px; }
+.tv-sing .sing-title-box { text-align: left; }
+.tv-sing .sing-title-box h1 { font-size: 27px; color: #ffd257; }
+.tv-sing .sing-title-box p { font-size: 13px; color: #ffffffa8; max-width: 860px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tv-sing .sing-ribbon { position: absolute; left: 0; right: 0; top: 88px; height: 208px; border-radius: 0; border-width: 2px 0; background: linear-gradient(180deg, #fff 0%, #fffaf0 68%, #f7ebcf 100%); }
+.tv-sing .sing-staff { inset: 16px 0 68px; }
+.tv-sing .sing-staff i { background: rgb(120 100 70 / .22); }
+.tv-sing .sing-rword { color: #4b391e; } .tv-sing .sing-rword.on { background: #fde68a; color: #2b1d07; }
+.tv-sing .sing-lyrics { position: absolute; left: 40px; right: 40px; top: 308px; height: 142px; max-height: none; overflow: hidden; padding: 0; background: none; border: 0; box-shadow: none; }
+.tv-sing .sing-verse { opacity: 1 !important; }
+.tv-sing .sing-lyrics p[data-line] { display: none; margin: 0; padding: 0; border: 0; }
+.tv-sing .sing-lyrics p[data-line].now { display: block; font-size: 37px; line-height: 1.25; color: #fff; }
+.tv-sing .sing-lyrics p[data-line].next { display: block; font-size: 24px; line-height: 1.3; margin-top: 8px; color: #ffffffa0; }
+.tv-sing .sing-note.on { transform: none; }
+.tv-sing .sing-lyrics span { padding: 0; }
+.tv-sing .sing-lyrics .now span.on { background: none; color: #ffd257; }
+.tv-sing .sing-lyrics .now .sing-turn { font-size: 20px; vertical-align: middle; }
+.tv-sing .sing-synthetic { position: absolute; left: 0; right: 0; bottom: 8px; margin: 0; font-size: 12px; color: #ffffff9c; }
+.tv-sing:not(.voiced) .sing-synthetic { display: none; }
+#tvbar { position: fixed; left: 0; right: 0; bottom: 34px; display: flex; justify-content: center; gap: 14px; transition: opacity .35s; }
+#tvbar[hidden] { display: none; } #tvbar.away { opacity: 0; }
+.tvbtn { padding: 10px 22px; border-radius: 99px; border: 4px solid transparent; background: #120c1ea6; font: 800 20px/1.2 var(--font-body); white-space: nowrap; }
+.tvbtn.set { background: #3fae49; } .tvbtn.on { border-color: #ffc94d; background-color: #120c1e; } .tvbtn.set.on { background: #3fae49; }

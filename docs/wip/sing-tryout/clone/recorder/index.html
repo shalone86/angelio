@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Clean singing samples</title>
+<meta name="claude:search" content="A phone recorder with a checklist of four short songs to sing without music. Pick a song, read the big words, hear the tune, record, listen back and keep the take, which ticks it off. Crimson and white with a gold check mark and a recording bar at the bottom. Also called a voice sample recorder or singing checklist.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0a10);--ink:light-dark(#2a0c14,#fdeef0);--soft:light-dark(#7a4a55,#d3a6af);--line:light-dark(#ecd3d8,#4a2029);--red:#b3122d;--deep:#8a0b20;--gold:#ffc93c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip;padding-bottom:210px}
+header{background:var(--red);color:#fff;padding:20px 16px 18px}
+.in{max-width:680px;margin:auto}
+h1{font-size:32px;line-height:1.05;margin:0 0 4px;font-weight:800}
+header p{margin:0 0 14px}
+button,.file{font:600 16px/1.2 Outfit,system-ui,sans-serif;min-height:48px;border-radius:14px;border:0;padding:10px 16px;cursor:pointer;color:inherit;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#songs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#songs button{display:flex;gap:10px;align-items:center;text-align:left;background:var(--deep);color:#fff;padding:10px 12px;min-height:66px}
+#songs button[aria-current=true]{background:#fff;color:#2a0c14}
+#songs small{display:block;font-weight:400;font-size:13px}
+.tick{flex:none;width:28px;height:28px;border-radius:50%;border:2.5px solid currentColor;display:grid;place-items:center}
+.done .tick{background:var(--gold);border-color:var(--gold)}
+.tick svg{display:none;width:18px}.done .tick svg{display:block}
+main{padding:22px 16px}
+h2{font-size:26px;line-height:1.1;margin:0 0 4px}
+#how{color:var(--soft);margin:0 0 16px}
+#words{font-size:24px;line-height:1.4;font-weight:600;margin:0 0 20px}
+#words div{padding:3px 0}
+#kept{border-top:2px solid var(--line);padding-top:14px;margin-bottom:18px}
+#kept p{margin:0 0 8px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.plain{background:none;border:2px solid var(--line);display:inline-flex;align-items:center}
+details{border-top:2px solid var(--line);padding-top:12px}summary{font-weight:600;min-height:44px;cursor:pointer}
+li{margin-bottom:6px}
+#dock{position:fixed;inset:auto 0 0;background:var(--deep);color:#fff;padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px))}
+#say{margin:0 0 8px;min-height:24px;font-size:16px}
+#meter{height:12px;border-radius:6px;background:#5d0513;overflow:hidden;margin-bottom:10px}
+#meter i{display:block;height:100%;width:0;background:var(--gold)}
+#dock .row{flex-wrap:nowrap}#dock button{flex:1}
+#rec,#keep{background:#fff;color:#8a0b20;font-size:19px;min-height:60px}
+#rec.on{background:var(--gold);color:#2a0c14}
+#keep{background:var(--gold);color:#2a0c14}
+.dark{background:#5d0513;color:#fff}
+body.sing header,body.sing details,body.sing main p:not(#how),body.sing #kept{display:none}
+audio{width:100%;height:44px;margin-bottom:10px;display:block}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+.file:focus-within{outline:3px solid var(--gold)}
+button:disabled{opacity:.55}[hidden]{display:none!important}
+</style></head><body>
+<header><div class="in"><h1>Clean singing samples</h1><p id="count">Loading what you've saved…</p><div id="songs"></div></div></header>
+<main><div class="in">
+<h2 id="title"></h2><p id="how"></p><div id="words"></div>
+<div id="kept" hidden><p id="keptText"></p><div class="row"><button class="plain" id="hearKept">Listen</button><button class="plain" id="drop">Delete it</button></div><audio id="keptAudio" controls hidden></audio></div>
+<details open><summary>Before you sing</summary><ul>
+<li>Quiet room with soft things in it. Fans off, and only your voice.</li>
+<li>Hold the phone about a hand's width away.</li>
+<li>Any key is fine. No music while you sing.</li>
+<li>Slipped? Keep going and sing that line again.</li></ul></details>
+<p><label class="plain file">Add a recording from my phone<input type="file" id="file" accept="audio/*,video/mp4,video/quicktime,.m4a,.wav,.mp3"></label></p>
+</div></main>
+<div id="dock"><div class="in">
+<p id="say" role="status">Hear the tune, or just start singing.</p>
+<div id="meter"><i></i></div>
+<audio id="play" controls hidden></audio>
+<div class="row" id="a"><button class="dark" id="tune">Hear the tune</button><button id="rec">Record</button></div>
+<div class="row" id="b" hidden><button class="dark" id="again">Try again</button><button id="keep">Keep this one</button></div>
+</div></div>
+<script>
+{
+const $=i=>document.getElementById(i), RATE=44100, FADE=12, PART=160000, MAX=240;
+// do = the note "do" sits on (MIDI), beat = seconds
+const SONGS=[
+ {id:"holy",name:"Holy, Holy, Holy",tag:"Needed",how:"Verse 1. Plain and steady, with clear words.",do:50,beat:60/84,
+  words:["Holy, holy, holy! Lord God Almighty!","Early in the morning our song shall rise to Thee;","Holy, holy, holy! merciful and mighty!","God in three Persons, blessed Trinity!"],
+  n:"do do mi mi sol:2 sol:2 la:1.5 la:.5 la la sol:2 mi:2 sol:1.5 sol:.5 sol sol do' do' ti sol re sol la:1.5 sol:.5 sol:4 do do mi mi sol sol sol:2 la:1.5 la:.5 la la sol:2 sol:2 do':2 sol sol la:2 mi:2 fa re re:1.5 do:.5 do:4"},
+ {id:"saints",name:"Who Are the Saints?",tag:"Needed",how:"One chorus, the leader's part only. No echo.",do:48,beat:60/89,
+  words:["Who are the saints?","Saints are baptized people","Saints love Jesus Christ","We should be like the saints"],
+  n:"do':1.5 re':.5 do':.5 do':1.5 do':.5 do':.5 do':.5 la:.5 sol:.5 mi:.5 mi:1 do':.5 do':.5 do':.5 re':.5 mi':2 do':.5 do':.5 do':.5 la:.5 mi:.5 mi:1.5"},
+ {id:"mountain",name:"Go Tell It on the Mountain",tag:"Extra",how:"One verse and the chorus. Sing it with feeling.",do:53,beat:60/96,
+  words:["When I was a seeker, I sought both night and day,","I asked the Lord to help me, and He showed me the way.","Go tell it on the mountain, over the hills and everywhere;","Go tell it on the mountain, that Jesus Christ is born."],
+  n:"mi sol sol la sol mi:2 do re re do re mi:2 - do mi sol sol la sol mi:2 do re re do la, sol,:2 la, ti, mi:2 mi:.75 re:.25 do:.75 la,:.25 sol,:2 do - re:.5 re re:.5 re do mi:.667 re:.667 mi:.667 do - mi:2 mi:.75 re:.25 do:.75 la,:.25 sol,:2 do -:.5 do:.5 mi:.5 mi:1.5 re:.667 do:.667 re:.667 do:4"},
+ {id:"chant",name:"Our Father, chanted",tag:"Extra",how:"These lines, the way you'd chant them in church. Your tone can differ from the tune here.",do:55,beat:60/116,
+  words:["Our Father, who art in heaven,","Hallowed be thy Name;","Thy kingdom come;","Thy will be done on earth,","As it is in heaven."],
+  n:"do:.5 re:.5 mi:2 mi mi:2 mi mi mi mi:2 re:2 re:2 re re re re re do mi:2 mi mi:2 mi:2 mi mi mi mi mi mi mi mi mi mi:2 re:2"}];
+let cur=SONGS[0], saved={}, loaded=false, ac, take=null, live=null, tuneNodes=[], busy=false;
+try{cur=SONGS.find(s=>s.id===localStorage.song)||cur}catch{}
+const say=t=>{$("say").textContent=t};
+const mmss=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+const ctx=()=>{ac??=new (window.AudioContext||webkitAudioContext)();ac.resume?.();return ac};
+const dbP=(async()=>{try{return await window.claude?.use("db")??null}catch{return null}})();
+
+$("songs").innerHTML=SONGS.map(s=>`<button id="s-${s.id}"><span class="tick"><svg viewBox="0 0 20 20" fill="none" stroke="#2a0c14" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l4 4 8-10"/></svg></span><span>${s.name}<small></small></span></button>`).join("");
+function draw(){
+  for(const s of SONGS){const b=$("s-"+s.id),k=saved[s.id];b.setAttribute("aria-current",s===cur);b.classList.toggle("done",!!k);b.querySelector("small").textContent=k?"Saved, "+mmss(k.seconds):s.tag}
+  const need=SONGS.filter(s=>s.tag==="Needed"&&!saved[s.id]).length,n=Object.keys(saved).length;
+  if(loaded)$("count").textContent=n===4?"All four saved. Tell Claude in the chat: my samples are ready.":!need?"The two needed are saved. Add the extras, or tell Claude in the chat that they're ready.":n+" of 4 saved. Two are needed, two are extra.";
+  $("title").textContent=cur.name;$("how").textContent=cur.how;
+  $("words").replaceChildren(...cur.words.map(w=>Object.assign(document.createElement("div"),{textContent:w})));
+  const k=saved[cur.id];$("kept").hidden=!k;if(k)$("keptText").textContent="Saved: "+mmss(k.seconds)+". A new take you keep replaces it.";
+  $("a").hidden=!!take;$("b").hidden=!take;$("play").hidden=!take;$("meter").hidden=!!take;
+}
+function pick(s){if(live||busy)return;stopTune();if(take&&take.song!==s.id){say("Keep this take or try again first.");return}cur=s;try{localStorage.song=s.id}catch{}
+  $("keptAudio").hidden=true;$("keptAudio").pause();draw();say("Hear the tune, or just start singing.")}
+for(const s of SONGS)$("s-"+s.id).onclick=()=>pick(s);
+
+// ---- the tune
+const DEG={do:0,re:2,mi:4,fa:5,sol:7,la:9,ti:11};
+function stopTune(){for(const o of tuneNodes)try{o.stop()}catch{}tuneNodes=[];$("tune").textContent="Hear the tune"}
+$("tune").onclick=()=>{if(tuneNodes.length){stopTune();return}const a=ctx();let t=a.currentTime+.1;
+  for(const x of cur.n.split(" ")){const[p,b="1"]=x.split(":"),d=b*cur.beat;
+    if(p!=="-"){const m=cur.do+DEG[p.replace(/[',]/g,"")]+12*((p.match(/'/g)||[]).length-(p.match(/,/g)||[]).length);
+      for(const[h,v]of[[1,.22],[2,.1]]){const o=a.createOscillator(),g=a.createGain();o.type="triangle";o.frequency.value=440*2**((m-69)/12)*h;
+        g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.03);g.gain.setValueAtTime(v,t+Math.max(.04,d-.08));g.gain.linearRampToValueAtTime(0,t+d-.01);
+        o.connect(g).connect(a.destination);o.start(t);o.stop(t+d);tuneNodes.push(o)}}
+    t+=d}
+  const last=tuneNodes.at(-1);last.onended=()=>{if(tuneNodes.at(-1)===last)stopTune()};$("tune").textContent="Stop the tune"};
+
+// ---- a take that isn't kept yet survives a reload
+const idb=(mode,fn)=>new Promise(res=>{try{const r=indexedDB.open("samples",1);r.onupgradeneeded=()=>r.result.createObjectStore("t");r.onerror=()=>res();
+  r.onsuccess=()=>{try{const q=fn(r.result.transaction("t",mode).objectStore("t"));q.onsuccess=()=>res(q.result);q.onerror=()=>res()}catch{res()}}}catch{res()}});
+
+// ---- recording. The first take from his phone faded in over its whole length (worklet, all mic processing off), so the phone's
+// own recorder (MediaRecorder) makes the take now, and a faded take switches to the phone's usual mic processing (mode 1).
+let mode=0;try{mode=+localStorage.micMode||0}catch{}
+$("rec").onclick=async()=>{
+  if(live){finish();return}if(busy)return;busy=true;stopTune();$("keptAudio").pause();const a=ctx();let stream;
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:mode===1||{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
+  catch(e){busy=false;say(e?.name==="NotFoundError"?"No microphone found.":"The mic isn't available here. If you just allowed it, tap Record again. In the Claude app, open this page in Safari or Chrome, or add a Voice Memo below.");return}
+  try{
+    await a.resume();const src=a.createMediaStreamSource(stream),mute=a.createGain();mute.gain.value=0;let node;const bits=[];let n=0;
+    let mr;const blobs=[];try{mr=new MediaRecorder(stream,{audioBitsPerSecond:256000});mr.ondataavailable=e=>e.data.size&&blobs.push(e.data);mr.start(1000)}catch{mr=null}
+    const got=c=>{n+=c.length;if(!mr)bits.push(c);let p=0;for(const v of c)p=Math.max(p,Math.abs(v));if(live)live.peak=Math.max(p,live.peak*.96)};
+    try{await a.audioWorklet.addModule("rec-worklet.js");node=new AudioWorkletNode(a,"rec");node.port.onmessage=e=>got(e.data)}
+    catch{node=a.createScriptProcessor(4096,1,1);node.onaudioprocess=e=>got(e.inputBuffer.getChannelData(0).slice(0))}
+    let lock;try{lock=await navigator.wakeLock?.request("screen")}catch{}
+    live={bits,mr,blobs,peak:0,stop(){src.disconnect();node.disconnect();mute.disconnect();stream.getTracks().forEach(t=>t.stop());lock?.release?.()}};
+    src.connect(node);node.connect(mute).connect(a.destination);
+    stream.getAudioTracks()[0].onended=()=>live&&finish();
+    $("rec").textContent="Stop";$("rec").classList.add("on");$("tune").disabled=true;document.body.classList.add("sing");scrollTo(0,0);
+    const tick=()=>{if(!live)return;const s=n/a.sampleRate;say("Recording "+mmss(s));$("meter").firstChild.style.width=Math.min(100,Math.sqrt(live.peak)*100)+"%";if(s>MAX)finish();else setTimeout(tick,80)};tick();
+  }catch{live=null;stream.getTracks().forEach(t=>t.stop());say("Recording didn't start. Tap Record again.")}
+  busy=false};
+async function finish(){const l=live;live=null;
+  if(l.mr&&l.mr.state!=="inactive")await new Promise(r=>{l.mr.onstop=r;setTimeout(r,3000);l.mr.stop()});l.stop();$("rec").textContent="Record";$("rec").classList.remove("on");$("tune").disabled=false;document.body.classList.remove("sing");$("meter").firstChild.style.width=0;
+  if(l.mr){busy=true;say("One moment…");let buf;
+    try{buf=await ac.decodeAudioData(await new Blob(l.blobs,{type:l.mr.mimeType}).arrayBuffer())}catch{}
+    busy=false;if(!buf||buf.duration<1){say(buf?"That was very short. Tap Record and sing.":"That take didn't come through. Tap Record to try again, or use Voice Memos.");return}
+    await ready(buf,mode);return}
+  const n=l.bits.reduce((s,b)=>s+b.length,0);if(n<ac.sampleRate){say("That was very short. Tap Record and sing.");return}
+  const buf=ac.createBuffer(1,n,ac.sampleRate);let o=0;for(const b of l.bits){buf.getChannelData(0).set(b,o);o+=b.length}
+  await ready(buf,mode)}
+$("file").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f||live||busy)return;if(take){say("Keep this take or try again first.");return}stopTune();say("Opening "+f.name+"…");
+  try{const b=await ctx().decodeAudioData(await f.arrayBuffer());if(b.duration>MAX+60){say("That file is over 5 minutes. Add one song at a time.");return}await ready(b)}catch{say("I couldn't open that file. Try an M4A, MP3 or WAV.")}};
+
+async function ready(buf,from="file"){
+  const off=new OfflineAudioContext(1,Math.ceil(buf.duration*RATE),RATE),s=off.createBufferSource();s.buffer=buf;s.connect(off.destination);s.start();
+  const f=(await off.startRendering()).getChannelData(0);let peak=0,clip=0;const pcm=new Int16Array(f.length),rms=[];
+  for(let i=0;i<f.length;i++){const v=Math.max(-1,Math.min(1,f[i])),a=Math.abs(v);if(a>peak)peak=a;if(a>.985)clip++;pcm[i]=v*32767}
+  for(let i=0;i+2205<=f.length;i+=2205){let q=0;for(let j=i;j<i+2205;j++)q+=f[j]*f[j];rms.push(Math.sqrt(q/2205))}
+  // loud moments of the first and last quarter: a big step up or down is the phone, not the singer
+  const q=Math.floor(rms.length/4),top=a=>20*Math.log10(([...a].sort((x,y)=>y-x)[Math.floor(a.length*.15)]||0)+1e-6),fade=buf.duration>=5?top(rms.slice(-q))-top(rms.slice(0,q)):0;
+  const faded=Math.abs(fade)>FADE,other=faded&&from!=="file"&&mode===0;if(faded&&from!=="file"){mode=1;try{localStorage.micMode=1}catch{}}
+  rms.sort((x,y)=>x-y);const at=p=>rms[Math.floor(p*(rms.length-1))]||0,gap=20*Math.log10((at(.9)+1e-6)/(at(.05)+1e-6));
+  const note=faded?(other?"The phone faded the volume on this one. I've switched the mic setting: tap Try again.":"The volume fades on this one. Record it in Voice Memos and add it below."):clip>20?"Too loud in spots. Hold the phone a bit farther away and try again.":peak<.06?"Very quiet. Move closer and try again.":gap<18?"There may be some background noise. Listen for a fan or hum.":"Sounds clear. Listen, then keep it.";
+  take={song:cur.id,pcm,seconds:pcm.length/RATE,note,peak,gap,fade,from:String(from)};idb("readwrite",o=>o.put(take,"take"));show()}
+function wav(pcm){const h=new DataView(new ArrayBuffer(44)),w=(o,s)=>[...s].forEach((c,i)=>h.setUint8(o+i,c.charCodeAt(0)));
+  w(0,"RIFF");h.setUint32(4,36+pcm.byteLength,true);w(8,"WAVEfmt ");h.setUint32(16,16,true);h.setUint16(20,1,true);h.setUint16(22,1,true);h.setUint32(24,RATE,true);h.setUint32(28,RATE*2,true);h.setUint16(32,2,true);h.setUint16(34,16,true);w(36,"data");h.setUint32(40,pcm.byteLength,true);
+  return new Blob([h,pcm],{type:"audio/wav"})}
+const setSrc=(el,pcm)=>{if(el.src)URL.revokeObjectURL(el.src);el.src=URL.createObjectURL(wav(pcm))};
+function show(){setSrc($("play"),take.pcm);draw();say(mmss(take.seconds)+". "+take.note)}
+function clear(){take=null;$("play").pause();idb("readwrite",o=>o.delete("take"));draw()}
+$("again").onclick=()=>{if(!busy){clear();say("Ready when you are.")}};
+
+// ---- saving: 16-bit sound in parts, then the entry that ticks the song off
+const nap=ms=>new Promise(r=>setTimeout(r,ms));
+async function tryIt(fn){for(let i=0;;i++)try{return await fn()}catch(e){if(i>=5||!["resource_exhausted","unavailable","upstream_error"].includes(e?.code))throw e;await nap(1500*(i+1))}}
+const b64=u=>{let s="";for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)};
+const partId=(tid,i)=>tid+"-"+String(i).padStart(3,"0");
+const wipe=async(db,id,k)=>{for(let i=0;i<k.parts;i++)await tryIt(()=>db.doc(`takes/${id}/parts/${partId(k.tid,i)}`).delete())};
+$("keep").onclick=async()=>{if(busy||!take)return;busy=true;$("keep").disabled=$("again").disabled=true;$("play").pause();say("Saving…");
+  const t=take,db=await dbP;
+  try{if(!db)throw{code:"none"};
+    const u=new Uint8Array(t.pcm.buffer,t.pcm.byteOffset,t.pcm.byteLength),tid="t"+Date.now().toString(36),parts=Math.ceil(u.length/PART),old=saved[t.song];
+    for(let i=0;i<parts;i++){await tryIt(()=>db.doc(`takes/${t.song}/parts/${partId(tid,i)}`).set({b64:b64(u.subarray(i*PART,(i+1)*PART))}));say("Saving, "+Math.round((i+1)/parts*100)+"%. Keep this page open.")}
+    const k={tid,parts,rate:RATE,bytes:u.length,seconds:t.seconds,peak:t.peak,gap:t.gap,fade:t.fade??0,from:t.from??"",phone:navigator.userAgent.slice(0,200),note:t.note,at:new Date().toISOString()};
+    await tryIt(()=>db.doc("takes/"+t.song).set(k));saved[t.song]=k;clear();
+    if(old)wipe(db,t.song,old).catch(()=>{});
+    const next=SONGS.find(s=>!saved[s.id]);busy=false;if(next)pick(next);say(next?"Saved. Next: "+next.name:"All four saved.")}
+  catch(e){say(e?.code==="none"?"Saving isn't available here. Open this page signed in to Claude. Your take is safe on this phone.":e?.code==="quota_exceeded"?"The page's storage is full. Tell Claude in the chat.":"It didn't save. Check your connection and tap Keep again.")}
+  busy=false;$("keep").disabled=$("again").disabled=false};
+$("hearKept").onclick=async()=>{const id=cur.id,k=saved[id];if(!k||busy||live)return;busy=true;say("Loading it…");
+  try{const db=await dbP,u=new Uint8Array(k.bytes);for(let i=0;i<k.parts;i++){const d=(await tryIt(()=>db.doc(`takes/${id}/parts/${partId(k.tid,i)}`).get())).data();const s=atob(d.b64);for(let j=0;j<s.length;j++)u[i*PART+j]=s.charCodeAt(j)}
+    setSrc($("keptAudio"),new Int16Array(u.buffer));$("keptAudio").hidden=false;say("Press play above.")}catch{say("It didn't load. Try again.")}busy=false};
+$("drop").onclick=async()=>{const id=cur.id,k=saved[id];if(!k||busy||live)return;
+  if($("drop").dataset.sure!==id){$("drop").dataset.sure=id;$("drop").textContent="Tap again to delete";setTimeout(()=>{$("drop").dataset.sure="";$("drop").textContent="Delete it"},4000);return}
+  busy=true;try{const db=await dbP;await tryIt(()=>db.doc("takes/"+id).delete());delete saved[id];$("keptAudio").hidden=true;draw();say("Deleted.");wipe(db,id,k).catch(()=>{})}catch{say("It didn't delete. Try again.")}busy=false};
+
+draw();
+idb("readonly",o=>o.get("take")).then(t=>{if(!t||take||live)return;take=t;cur=SONGS.find(s=>s.id===t.song)||cur;show()});
+const slow=setTimeout(()=>{$("count").textContent="Can't reach your saved samples yet. You can still record."},10000);
+dbP.then(db=>{if(!db){clearTimeout(slow);$("count").textContent="Saving isn't available in this view. Open this page signed in to Claude.";return}
+  db.collection("takes").onSnapshot(q=>{if(q.metadata.fromCache&&q.empty)return;if(!q.metadata.fromCache)clearTimeout(slow);loaded=true;saved={};for(const d of q.docs)if(SONGS.some(s=>s.id===d.id))saved[d.id]=d.data();draw()},
+    ()=>{clearTimeout(slow);$("count").textContent="Can't reach your saved samples. Reopen the page to try again."})});
+}
+</script></body></html>

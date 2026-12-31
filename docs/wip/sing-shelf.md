@@ -126,6 +126,54 @@ One button in the sing-along steps through them and remembers the last:
   Before using a voice: read its terms for use in a free app. Slavonic: try AI too; real voices only if it says the words wrong. Bell Tower's "no AI voices" line is gone
   (his rule, Dec 21: AI wherever it does the job, no notes about AI on the site; see CLAUDE.md).
 
+## His own voice, cloned (his ask, Dec 27, 2026)
+
+**Status:** all nine hymns are LIVE in the Songbook as 🎤 Voice, every verse (Dec 29, his yes). Checked on angelio.org: all nine list, download and play. Uploaded at his ask straight to R2 with the environment's `CLOUDFLARE_API_TOKEN` (no Studio key needed): run each `verses.py` file through the Studio page's own cut (lead 0.6), PUT to `content/hymns/audio/<id>-en.wav`, then add it to `content/hymns/sung.json` (last; keep what is in it). His voice doesn't go through the repo, which is public. **Now (his ask, Dec 29: "My daughter really wanted a real voice to sing along with, let's especially do the christmas ones next"):** Silent Night, Angels We Have Heard, the Gloria, Adeste, Hark, Joy to the World, Go Tell It (`verses.py make silent adeste angels hark joy gotell gloria`); then the other English hymns. Not Boh predvičnyj: the tool can't sing Church Slavonic. **He says the Our Father has the worst pronunciation of all:** redo or he sings it. **Later:** Mom's samples. Weak spot: "Hallowed" in the Our Father sounds like "hello it" to speech-to-text after six tries.
+**Mom's voice (his ask, Dec 29):** recorder page claude.ai/artifact/45cjdRFcTTnkwEiPb45Eby (slug 18f069dc-0b6f-418f-b1a2-3b942e3076d0, code in `sing-tryout/clone/recorder-mom/`), private to him, so she sings on his phone. Collect like his: `takes/<m-mountain|m-sounds|m-grace|m-silent>/parts`. Nothing recorded yet.
+
+- **Tool:** SoulX-Singer (github.com/Soul-AILab/SoulX-Singer, Apache 2.0): notes + words + a few seconds of a voice; it makes its own English, so no
+  accent carried over from CHiAKi or Lem. No graphics card needed: about 2.5 to 3 minutes per line, 11 a verse. Python 3.10, torch 2.2, `model.pt`
+  (the faster `model-mf.pt` has no published code yet). There is also a Mac app from the same makers, Loxi Singer Studio (not tried).
+- **Sample used:** 8 seconds, three leader lines of "Who Are the Saints?", separated from the music.
+- **Measured:** notes within a half step 47 of 48 (A, whole words) and 46 of 48 (B, split by syllable). Speech-to-text heard every word but one in each:
+  A "persons" as "burns"; B "and mighty" as "Almighty".
+- **Scripts:** `sing-tryout/clone/` (`make.py` notes and sample, `run.py` sings, `chk.py` checks). Paths inside are that session's.
+- **Recorder page (his ask, Dec 29):** claude.ai/artifact/EkRvpNGRJ4Esg4FxjQCYKS, private to him; code in `sing-tryout/clone/recorder/`. Four songs
+  to sing and tick off (two needed, two extra), from his phone's browser or a Voice Memo. To collect: `db_list` on `takes`, then on
+  `takes/<song>/parts` with `as_file`, then `clone/unpack.py <file> out.wav` (44.1 kHz).
+  First take (Holy, Dec 29): unusable, it fades in from silence over all 42 seconds (about 1.9 dB a second; cause on the phone not found). Its last
+  10 seconds are clean, so his mic, room and singing are fine. The page now records with the phone's own recorder and warns about a fade.
+  The Studio's Hymns page records the old way (`hub/public/studio/hymns/`): check it on his phone for the same fade.
+- **All four samples saved, Dec 29, all usable** (no fade; every word heard; the clipping is under 0.1 ms at a time). He sings Holy with do near G#2, lower than take B.
+  Being made from its line "Early in the morning…" (`clone/make2.py`): Holy in his key and in B's, and Amazing Grace, which he never recorded.
+  Next: his verdict, then a spiritual from the "Go Tell It" sample and a chant from the Our Father one.
+- **His verdict on the three clips (Dec 29): "all sound good but could be better, like more precise hitting of the notes", and more clarity.**
+  Clarity: the clone copies the sample's background noise (pauses at -29 dB in both), so the sample is cleaned first (demucs, vocals only: about -38 to -50 dB).
+  Notes: `clone/tune.py` puts each note on pitch after singing (within 1/10 of a half step: Holy 19 to 41 of 48, Amazing Grace 10 to 25 of 35).
+- **His verdict on the cleaned, tuned set (Dec 29):** Amazing Grace and Were You There? are good enough. Holy is usable but "doesn't sound like me" with a slight
+  accent. The Our Father chant is the worst: "a lot of accent", "too fast, not like chant at all".
+  Now: Holy and the chant again from the "Go Tell It" sample (the cleanest one), the chant about half as fast, and a batch: Lord, I Want to Be a Christian;
+  Jacob's Ladder; Faith of Our Fathers; Holy God, We Praise Thy Name; Joyful, Joyful. `clone/hymn.py` makes any English hymn (dictionary pronunciations).
+- **Batch of Dec 29, all from the "Go Tell It" sample, tuned.** Speech-to-text heard every word right. Notes within 1/10 of a half step (within 1/4):
+  Holy 42 of 48 (48), chant 25 of 45 (39), Lord I Want to Be a Christian 41 of 51 (49), Jacob's Ladder 24 of 29 (29), Faith of Our Fathers 30 of 54 (45),
+  Holy God 43 of 54 (52), Joyful 38 of 62 (58). The chant and Faith of Our Fathers are the least exact. Accent and likeness: only he can judge.
+- **His plan and rule (Dec 29):** the clone sings most hymns; he records the few it can't (Slavonic, any we can't get right). "better goofy and
+  available to learn that just bells and a synth choir." **A new hymn goes straight on the site once the checker hears every word right**, and he is told which;
+  one with a wrong word waits for him. Goofy vowels are fine; a word that sounds like another word is not. The Our Father stays up while a better one is tried.
+- **Order:** the carols, then emmanuel, old, queen, ghost, forty, expected, stars, sacred, stabat, king, worship, sabaoth, praise, name, blessed (names in
+  `verses.py`; about 3 hours of singing), then the chants whose words aren't split by syllable (christ-risen-1906, trisagion, lord-have-mercy).
+- **Slavonic cheat sheet (his ask, Dec 29):** the Studio's Hymns page sounds out every Slavonic line under it, strong syllable in capitals, with a sound key
+  (`hub/public/studio/hymns/slavonic.js`). Sounds and most accents: the Byzantine Catholic Hymnal (Metropolitan Cantor Institute, 2007) and its Rusyn alphabet
+  sheet. Accents not marked there are in `ALSO`, from the usual Church Slavonic: he should check those. Left hooks off as printed: Prijsol, Cest, lud.
+- **Dec 30:** 22 hymns live; the grown-ups' note (`SYNTHETIC_NOTE`) is live. Held for his ear: Hail, Holy Queen ("Sing with us" glitched, retakes `qs`),
+  Emmanuel ("strange pacing": the Songbook has the free-rhythm version, "Emmanuel" ends on 1 beat; trying the common 3-beat hold, `fix5` takes 0-2;
+  if he likes it, change `emmanuel` lines 1 and 5 in hymns.js to end `do:3`), Our Father (samples pc and prompt3, `ask2/`).
+  Being redone: we-praise-thee, come-let-us-worship, heavenly-king, holy-lord-of-sabaoth (`fix5`). Still to sing: stabat, blessed, sacred.
+- **Voice + Bells** (his ask, Dec 30: "The bells give you the best melodic idea to match, the voice gives you an idea of how the words should
+  sound"): the sound button goes Bells, Voice + Bells, Voice, Choir. The bells ring in the voice's key (`do` in `sung.json`, else the printed key), from
+  middle C up: lower ones muddied Silent Night.
+- **His voice stays out of the repo** and off outside services unless he says so.
+
 ## Stand-in until he records: the tune on "la" or "doo" (his idea, Dec 21): no
 
 Tried on Holy, Holy, Holy verse 1 with CHiAKi and Lem (`docs/wip/sing-tryout/holy-verse1-{chiaki,lem}-{la,doo}.m4a`).

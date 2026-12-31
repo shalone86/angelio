@@ -4,6 +4,7 @@
 remote works perfect. No slow downs." Branch: `claude/roku-app`.
 **Next step:** the TV menu (`tv-menu.md`) drawn in the Roku app, then the other 127 lessons filmed (`tv-menu.md`: 10 to 14 GB in all,
 to be kept where the videos are; his yes first), then the parties and Which Way, Lord?.
+**Don't forget (his words, Dec 31, 2026):** "I want which way Lord for Roku as well. Probably can be recorded videos with clicks. But let's finish fire TV first."
 
 ![The world to pick, the answer cards, the review, the end](../img/roku-app.jpg)
 

@@ -39,12 +39,13 @@ stage:
     bethlehem:
       set: bethlehem-cave
       cast:
-        mary: { body: woman, figure: mary-holding-baby-idle, mark: mary-magi, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+        mary: { body: woman, figure: mary-idle, pose: hold-low, mark: mary-magi, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
         magi-1: { body: man-beard, figure: magi-old-idle, mark: magi-1, look: { hair: "#d8d8d8", eyes: "#2a1a10", skin: "#e2b085", shirt: "#8f1d2c", shoes: "#4a2c1a" } }
         magi-2: { body: man-beard, figure: magi-bearded-idle, mark: magi-2, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#a8744a", shirt: "#1f4a9a", shoes: "#3b2314" } }
         magi-3: { body: man, figure: magi-young-idle, mark: magi-3, look: { hair: "#1a1010", eyes: "#2a1a10", skin: "#6a4028", shirt: "#1d6b3b", shoes: "#3b2314" } }
       props:
         manger: { kit: manger, mark: manger, baby: false }
+        child: { kit: baby-jesus, held: true, mark: mary-magi }   # the one Baby Jesus (his ask, Dec 29), in her hands
         gifts: { kit: magi-gifts, mark: magi-gifts, start: empty }
         star: { kit: bethlehem-star, mark: star }
         ox: { kit: ox, size: 1.18, calm: true, mark: ox-big }   # the big calm ox (his yes, Dec 29)
@@ -87,7 +88,7 @@ sections:
     say: >-
       When Jesus was born in Bethlehem, wise men called magi came from the east. They said, we saw his star rise, and we have come to worship him! The star went ahead of them, until it stopped over the place where the child was.
     cues:
-      - { at: 0, go: bethlehem, camera: star }
+      - { at: 0, go: bethlehem, camera: star, holds: { child: mary } }
       - { at: wise men, camera: magi-road, magi-1: { walk: magi-1-visit, speed: 0.55 }, magi-2: { walk: magi-2-visit, speed: 0.6 }, magi-3: { walk: magi-3-visit, speed: 0.6 } }
       - { at: stopped over, camera: star, light: star.shine }
 

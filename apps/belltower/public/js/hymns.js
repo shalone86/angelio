@@ -232,15 +232,16 @@ export const HYMNS = [
     // VENI EMMANUEL read note for note from the public-domain score on hymnary.org (G major, so do is G).
     // Words: the four verses as printed in Hymns Ancient and Modern (1874 edition, archive.org), each with its refrain,
     // set to the notes the way the score sets its verses ("victory" and "heavenly" sung in two syllables).
+    // "Emmanuel" is held three beats, as it is usually sung in four-beat bars (his pick, Dec 30, 2026; the score had one, with a breath).
     id: "emmanuel", key: "G", title: "O Come, O Come, Emmanuel", tune: "VENI EMMANUEL",
     credit: "Words: John M. Neale, 1851, as in Hymns Ancient and Modern. Tune: French processional, arr. Thomas Helmore, 1856.",
     bpm: 84, seasons: ["advent"], songbook: true,
     lines: [
-      { n: "la, do mi mi mi re fa mi re do", w: "O come, O come, Em- man- _ _ u- el," },
+      { n: "la, do mi mi mi re fa mi re do:3", w: "O come, O come, Em- man- _ _ u- el," },
       { n: "re fa do la, do re ti, la, sol, la,:3", w: "And ran- som cap- tive Is- _ _ ra- el;" },
       { n: "re re la, la, ti, do:2 ti, la, sol,:3", w: "That mourns in lone- ly ex- _ ile here," },
       { n: "do re mi mi mi re fa mi re do:3", w: "Un- til the Son of God _ _ ap- pear." },
-      { n: "sol sol:3 mi mi:3 mi re fa mi re do", w: "Re- joice! Re- joice! Em- man- _ _ u- el" },
+      { n: "sol sol:3 mi mi:3 mi re fa mi re do:3", w: "Re- joice! Re- joice! Em- man- _ _ u- el" },
       { n: "re mi do la, do re ti, la, sol, la,:3", w: "Shall come to Thee, O Is- _ _ ra- el!" },
     ],
     verses: [

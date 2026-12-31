@@ -1,6 +1,7 @@
 // Plays a filmed lesson (tv/roku/film.mjs) on a TV that can't draw 3D fast enough. The whole lesson is one video (tv/roku/join.mjs): it pauses in
 // the short still moment after each question, and the answer lets it carry on. The video never changes: going from one file to the next made his
 // Fire TV blink black, however well it was hidden. lesson.clips[i] is the part up to question i: { from, seconds }, and times in questions count from there.
+// A song or an older video (no questions, no film.json) plays the same way: playClips(box, "", { video: "media/…mp4", all: "All songs" }).
 //   const c = playClips(box, "media/tv/click-along-…/", { poster, watch, onWatch, onEnd, onLeave })     c.key("a")   c.stop()
 import { esc } from "../kit/ui.js";
 import { sfx } from "../kit/sound.js";
@@ -14,9 +15,10 @@ export function shuffle(choices, rnd = Math.random) {
 /** Where 10 seconds back or on lands in a clip: never past its question. */
 export const skipTo = (at, by, seconds, ask) => { const last = ask ? ask.askAt : seconds - 1; return by > 0 && at >= last ? at : Math.max(0, Math.min(last, at + by)); };
 
-export function playClips(box, base, { poster = "", watch = false, onWatch = () => {}, onEnd = () => {}, onLeave = () => {} } = {}) {
+export function playClips(box, base, { poster = "", watch = false, video: plain = "", all = "All lessons", onWatch = () => {}, onEnd = () => {}, onLeave = () => {} } = {}) {
   box.innerHTML = `<div class="clips"><video playsinline preload="auto" poster="${esc(poster)}"></video><img class="still cover" alt="" src="${esc(poster)}"><div class="over"></div><div class="paused" hidden></div><p class="wait-note" hidden></p></div>`;
   const root = box.firstElementChild, video = root.querySelector("video"), cover = root.querySelector(".cover"), over = root.querySelector(".over"), paused = root.querySelector(".paused"), note = root.querySelector(".wait-note");
+  if (plain) { watch = false; root.classList.add("plain"); video.addEventListener("loadedmetadata", () => { lesson.clips[0].seconds = video.duration || 1e6; }); }
   let lesson = null, mode = "loading", i = 0, ask = null, covered = true, list = null, focus = 0, ready = false, aimed = false, out = null, orders = {}, first = {}, missed = false, played = 0, before = 0, btns = [], bpick = 0, think = 0, slow = 0, tries = 0, quizOnly = false, dead = false, drawn = false, turn = 0;
   const fit = () => { over.style.transform = `scale(${root.clientWidth / 1920})`; }; addEventListener("resize", fit); fit();
   const clip = () => lesson.clips[i], now = () => video.currentTime - (lesson?.clips[i].from ?? 0);
@@ -54,7 +56,7 @@ export function playClips(box, base, { poster = "", watch = false, onWatch = () 
   video.addEventListener("waiting", () => { if (mode === "clip" && !covered) still(); });
   video.addEventListener("error", () => { if (dead || !video.src) return; const at = video.currentTime || clip().from + Math.max(0, before); if (tries++ < 3 && mode !== "end") setTimeout(() => { if (dead) return; load2(at); if (mode === "clip") go(); }, 800); else if (mode === "clip") fail(); });
   const still = () => { clearTimeout(slow); slow = setTimeout(() => { if (dead || mode !== "clip" || !paused.hidden) return; note.textContent = "Loading…"; note.hidden = false; const n = setInterval(() => { if (dead || mode !== "clip" || (!video.paused && video.readyState > 2)) { note.hidden = true; clearInterval(n); } }, 200); }, 1500); };
-  function fail() { mode = "error"; clear(); note.textContent = "The lesson can't be reached. Press OK to try again."; note.hidden = false; }
+  function fail() { mode = "error"; clear(); note.textContent = `The ${plain ? "video" : "lesson"} can't be reached. Press OK to try again.`; note.hidden = false; }
 
   // ───────── questions ─────────
   function clear() { over.innerHTML = ""; list = null; out = null; ready = aimed = false; focus = 0; }
@@ -95,19 +97,19 @@ export function playClips(box, base, { poster = "", watch = false, onWatch = () 
 
   // ───────── pause: go on, just watch or answer, or leave ─────────
   function pause(blocked = false) {
-    video.pause(); btns = [["▶ Go on", go2], [watch ? "🙋 With questions" : "👀 Just watch", () => { watch = !watch; onWatch(watch); go2(); }], ["All lessons", onLeave]]; if (blocked) btns.length = 1;
+    video.pause(); btns = [["▶ Go on", go2], [watch ? "🙋 With questions" : "👀 Just watch", () => { watch = !watch; onWatch(watch); go2(); }], [all, onLeave]]; if (plain) btns.splice(1, 1); if (blocked) btns.length = 1;
     paused.innerHTML = btns.map((b) => `<span class="btn">${b[0]}</span>`).join(""); paused.hidden = false; bpick = 0; mark();
   }
   const mark = () => [...paused.children].forEach((e, k) => e.classList.toggle("on", k === bpick));
   function go2() { paused.hidden = true; go(); }
   function finish() {
-    mode = "end"; video.pause(); clear(); clearTimeout(think); const all = lesson.asks.length, part = watch && !quizOnly && lesson.quiz ? lesson.clips.slice(0, lesson.quiz.clip).reduce((a, c) => a + c.seconds, lesson.quiz.at) : lesson.clips.reduce((a, c) => a + c.seconds, 0);
-    onEnd({ total: watch ? 0 : all, right: Object.values(first).filter(Boolean).length, seen: quizOnly ? 1 : Math.min(1, played / part), quiz: watch && !quizOnly && lesson.quiz ? () => { quizOnly = true; watch = false; first = {}; play(lesson.quiz.clip, lesson.quiz.at); } : null });
+    mode = "end"; video.pause(); clear(); clearTimeout(think); const asked = lesson.asks.length, part = watch && !quizOnly && lesson.quiz ? lesson.clips.slice(0, lesson.quiz.clip).reduce((a, c) => a + c.seconds, lesson.quiz.at) : lesson.clips.reduce((a, c) => a + c.seconds, 0);
+    onEnd({ total: watch ? 0 : asked, right: Object.values(first).filter(Boolean).length, seen: quizOnly ? 1 : Math.min(1, played / part), quiz: watch && !quizOnly && lesson.quiz ? () => { quizOnly = true; watch = false; first = {}; play(lesson.quiz.clip, lesson.quiz.at); } : null });
   }
 
   async function load() {
     mode = "loading"; note.hidden = true; clearTimeout(slow); slow = setTimeout(() => { note.textContent = "Loading…"; note.hidden = false; }, 1500);
-    try { const r = await fetch(`${base}film.json`); if (!r.ok) throw new Error(r.status); lesson = await r.json(); } catch { if (!dead) fail(); return; }
+    try { if (plain) lesson = { video: plain, still: 0, clips: [{ from: 0, seconds: 1e6 }], asks: [] }; else { const r = await fetch(`${base}film.json`); if (!r.ok) throw new Error(r.status); lesson = await r.json(); } } catch { if (!dead) fail(); return; }
     if (!dead) { video.removeAttribute("src"); play(0, 0); }
   }
   load();
