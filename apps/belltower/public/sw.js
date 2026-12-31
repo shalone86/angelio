@@ -1,7 +1,7 @@
 // Offline support: network first for the app (updates show right away), cache first for fonts
 // and voice clips. Bump VERSION when you change files, and list new files in ASSETS.
 
-const VERSION = "v91";
+const VERSION = "v92";
 const APP = "belltower";
 const SHELL = `${APP}-shell-${VERSION}`;
 const RUNTIME = `${APP}-runtime-v1`;
@@ -17,6 +17,7 @@ const ASSETS = [
   "js/kit/store.js", "js/kit/tts.js", "js/kit/ui.js", "js/kit/sticker-pics.js", "js/kit/gamepad.js", "js/kit/lesson.js", "js/kit/point.js", "js/kit/playfirst.js", "js/kit/vary.js", "js/kit/stickers.js", "js/kit/jingle.js", "js/kit/kids.js", "js/kit/emoji-fallback.js", "js/kit/sync.js", "js/kit/sync-merge.js", "js/kit/sync-ui.js", "js/kit/sync-banner.js", "js/kit/today.js", "js/kit/together.js", "js/kit/unlocks.js",
   "img/chars/brother.svg", "img/chars/sister.svg", "img/chars/cecilia.svg", "img/chars/dunstan.svg", "img/chars/chrysostom.svg", "img/chars/benedict.svg", "img/chars/clare.svg", "img/chars/hildegard.svg", "img/chars/gregory.svg", "img/chars/romanos.svg", "img/chars/agatha.svg", "img/chars/david.svg",
   "js/kit/sw-offline.js", "js/kit/no-zoom.js",
+  "tv/", "css/tv.css", "js/tv-sing.js", // one hymn on a TV (opened by Watch & Sing's TV menu)
 ];
 
 self.addEventListener("install", (e) => {

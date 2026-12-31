@@ -1,13 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { SERIES, KEYS, IDEAS, tvLibrary, courseRows, partyAt, seasonNow, lessonAfter, topCards, popsUp, findLessons, seriesOf, filmOf } from "../public/js/tv/menu.js";
+import { SERIES, KEYS, IDEAS, tvLibrary, courseRows, partyAt, seasonNow, lessonAfter, topCards, popsUp, findLessons, seriesOf, filmOf, moreRows, moreAfter, hymnToday, findAll, MORE } from "../public/js/tv/menu.js";
 import { PARTIES } from "../public/js/party.js";
+import { HYMN_CARDS } from "../public/js/hymn-cards.js";
 
 const lib = JSON.parse(fs.readFileSync(new URL("../public/data/library.json", import.meta.url)));
 const tv = tvLibrary(lib), rows = courseRows(tv), threeD = lib.lessons.filter((l) => l.lesson3d && !l.hidden);
 
-test("a TV shows the interactive lessons only, each one in a row, and nothing else", () => {
+test("the lesson rows: every interactive lesson, each one in a row, and nothing else", () => {
   assert.equal(tv.lessons.length, threeD.length);
   assert.deepEqual([...new Set(rows.flatMap((r) => r.lessons.map((l) => l.id)))].sort(), threeD.map((l) => l.id).sort());
   assert.ok(rows.every((r) => r.lessons.length && r.lessons.every((l) => l.lesson3d && l.poster)));
@@ -47,9 +48,12 @@ test("the first card always plays something, and it moves on with the child", ()
   assert.equal(lessonAfter(tv, tv.courses[0].items.at(-1)), null);
 });
 
-test("the search finds lessons only, and every idea finds some", () => {
+test("the search: lessons first, then hymns, songs and older videos, and every idea finds some", () => {
   assert.equal(findLessons(tv, "virgin mary")[0].id, "who-is-mary"); assert.deepEqual(findLessons(tv, "zzz"), []); assert.deepEqual(findLessons(tv, " "), []);
-  for (const w of IDEAS) assert.ok(findLessons(tv, w).length, w);
+  for (const w of IDEAS) assert.ok(findAll(tv, HYMN_CARDS, w).length, w);
+  assert.deepEqual(findAll(tv, HYMN_CARDS, "silent night").map((x) => [x.kind, x.id]), [["hymn", "silent-night"]]);
+  assert.ok(findAll(tv, HYMN_CARDS, "moran").every((x) => x.kind === "song")); assert.ok(findAll(tv, HYMN_CARDS, "moran").length > 10);   // (by whom, though the name isn't on the TV)
+  const c = findAll(tv, HYMN_CARDS, "christmas"); assert.equal(c[0].lesson3d !== undefined, true); assert.ok(c.some((x) => x.kind)); assert.ok(findAll(tv, HYMN_CARDS, "a").length <= 30); assert.deepEqual(findAll(tv, HYMN_CARDS, " "), []);
   assert.equal(KEYS.length, 28);
 });
 
@@ -58,4 +62,27 @@ test("a lesson sent again keeps its last film until it is filmed again", () => {
   assert.equal(filmOf(l, { films: ["click-along-new", "click-along-old"], of: { a: "click-along-old" } }), "click-along-new");
   assert.equal(filmOf(l, { films: ["click-along-old"], of: { a: "click-along-old" } }), "click-along-old");
   assert.equal(filmOf(l, { films: ["click-along-old"] }), null); assert.equal(filmOf(l, {}), null);
+});
+
+test("below the lessons: every hymn, song and older video, each kind with its tab", () => {
+  const all = moreRows(tv, HYMN_CARDS, null), ids = (kind) => [...new Set(all.flatMap((r) => r.items).filter((x) => x.kind === kind).map((x) => x.id))].sort();
+  assert.deepEqual(ids("hymn"), HYMN_CARDS.map((h) => h.id).sort());
+  assert.deepEqual(ids("song"), lib.songs.map((s) => s.id).sort());
+  assert.deepEqual(ids("old"), lib.lessons.filter((l) => !l.lesson3d).map((l) => l.id).sort());
+  assert.deepEqual([...new Set(all.map((r) => r.series))], MORE.map((m) => m.id));
+  assert.ok(all.every((r) => r.title && r.emoji && r.items.every((x) => x.title && (x.kind === "hymn" || (x.video && x.poster)))));
+});
+
+test("the season's hymns come first, and one is on the top line", () => {
+  const at = (d) => moreRows(tv, HYMN_CARDS, seasonNow(tv, d))[0].id;
+  assert.equal(at("2026-12-31"), "hymns-christmas"); assert.equal(at("2027-02-15"), "hymns-lent"); assert.equal(at("2027-04-05"), "hymns-easter"); assert.equal(at("2027-07-10"), "hymns-hymns");
+  for (let d = 0; d < 9; d++) assert.equal(hymnToday(HYMN_CARDS, seasonNow(tv, "2026-12-31"), d).shelf, "christmas");
+  assert.equal(topCards(tv, { hymn: hymnToday(HYMN_CARDS, null, 3) }).at(-1).kind, "hymn"); assert.equal(hymnToday([], null), null);
+});
+
+test("after a song or a hymn comes the next one in its row", () => {
+  const all = moreRows(tv, HYMN_CARDS), row = all.find((r) => r.series === "songs");
+  assert.equal(moreAfter(all, row.items[0]).id, row.items[1].id); assert.equal(moreAfter(all, all.at(-1).items.at(-1)), null);
+  const both = all.filter((r) => r.items.some((x) => x.kind === "song" && x.id === "when-we-go-to-mass")); assert.ok(both.length > 1);   // in two albums: the one it was picked in
+  assert.equal(moreAfter(all, { kind: "song", id: "when-we-go-to-mass" }, both[1]), both[1].items[both[1].items.findIndex((x) => x.id === "when-we-go-to-mass") + 1] ?? null);
 });
