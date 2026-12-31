@@ -90,7 +90,7 @@ if os.path.exists(pick):
     pick = json.load(open(pick)); REAL, SEED = (pick.get("pitch", REAL[0]), pick.get("moves", REAL[1])), pick["seed"]
 else: pick = {}
 # how much a take sounds like him: Qwen's own voice print of it, less what all voices share, beside his real readings' (1 is him, another man about 0.5; the main voice does the same)
-prints = os.path.join(os.path.dirname(ref), "own-likeness.npz"); him = np.load(prints) if pick.get("mood") and os.path.exists(prints) else None; AT_LEAST = 5 if him is not None else 1
+prints = os.path.join(os.path.dirname(ref), MINE.split("-")[0] + "-likeness.npz"); him = np.load(prints) if pick.get("mood") and os.path.exists(prints) else None; AT_LEAST = 5 if him is not None else 1
 
 
 def like(a):

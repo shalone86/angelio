@@ -45,8 +45,8 @@ def lines_of(lesson):
 
 
 def own(who):
-    """`qwen:own-…`: a family host's own voice. The readings stay on the Mac, never in the repo."""
-    return who and who.startswith("qwen:own-") and os.path.join(QWEN, "refs-own", who[5:] + ".wav") or None
+    """`qwen:own-…` (him), `qwen:wife-…` (his wife): a family host's own voice. The readings stay on the Mac, never in the repo."""
+    return who and who.startswith(("qwen:own-", "qwen:wife-")) and os.path.join(QWEN, "refs-own", who[5:] + ".wav") or None
 
 
 # His copy beside his real reading was boxy, nasal and sharp: this brings it back, the "s" sounds a little softer (his pick "C", Dec 27, 2026)
