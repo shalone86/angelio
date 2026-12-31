@@ -18,6 +18,10 @@ changed, looks it over and puts it online; (3) "Which way game is slow": each ne
 **Ten filmed again the same evening** (new Baby Jesus, Watch v262): Advent, Jesse Tree, Christmas, Epiphany, Really Jesus' Birthday, Midnight Mass, Christmas Vigil, Days After, Story of Salvation, Why God Became Man. Online and checked in the live menu.
 **His TV, Dec 30: "they work great! The which way game is faster too."**
 **Next idea (he asked Dec 30, not decided):** songs (53 videos), older videos (63) and sing-along hymns (43, Bell Tower's Songbook) on the TV menu. The 116 videos all open and are H.264; about 20 are an odd size or 50-60 pictures a second, so try those on the TV. The Songbook has no remote control yet. Roku: the videos yes, the hymns only if filmed, Which Way no (a Roku can't open web pages).
+**Hymns on the TV, the idea (Dec 31; a picture only, not built):** his words: "I only need a few buttons, to play it, to play it slower, and to pick bells, voice, or choir."
+Opens singing; ⏸, 🐢 Slower, 🔔 Bells → 🎤 Voice → 🎶 Choir; the buttons fade while it sings. A 4th, language, only on the 12 hymns that have two. Left out: Restart, 3 speeds,
+note looks, tap a line. Voice shows only on the 26 recorded hymns (keep the grown-ups' "synthetic" line). Smooth on the Mac slowed 6 times; not tried on a TV.
+![The idea](../img/tv-hymn-idea.jpg)
 **OK in Which Way (v261, his yes):** with nothing picked it lands on an answer or ➜, never ← (it used to: two early presses closed the game). Up, or Back, still leaves. **Later:** a lesson new or changed later (`node tv/roku/film-all.mjs` does whatever is left).
 
 | Measured on a processor slowed 6 times | The site in the app | This menu |
