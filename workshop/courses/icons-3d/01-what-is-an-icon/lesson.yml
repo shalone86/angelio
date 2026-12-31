@@ -88,7 +88,7 @@ sections:
       - { at: But then, go: bless, camera: group }
       - { at: People saw, jesus: { head: left }, girl: { head: right } }
       - { at: and held, boy: wave }
-      - { at: So now, go: home, camera: art, mom: { walk: host, pose: stand }, kid: { walk: kid, pose: stand } }
+      - { at: So now, go: home, camera: art-quote, mom: { walk: host, pose: stand }, kid: { walk: kid, pose: stand } }
 
   - id: quote-1
     say: "the human face of Jesus can be portrayed"
@@ -125,7 +125,7 @@ sections:
       - { at: "No!", gr: { head: ahead } }
       - { at: When you, go: home, camera: talk, show: [photo], holds: { photo: kid }, kid: hold-low, mom: point }
       - { at: You are, mom: stand, kid: { head: down } }
-      - { at: Saint John, camera: art, picture: art, image: damascus }
+      - { at: Saint John, camera: art-quote, picture: art, image: damascus }
 
   - id: quote-2
     say: "the honour that we render unto the image belongs to the Prototype"
@@ -165,7 +165,7 @@ sections:
     say: "The royal red of the tunic signifies the divine nature of Christ"
     quote: { cite: "Christ – Our Pascha 593", highlight: "royal red" }
     cues:
-      - { at: 0, card: quote }
+      - { at: 0, card: quote, camera: christ-quote, ease: 1.5 }
       - { at: end, card: none }
 
   - id: explain-3
