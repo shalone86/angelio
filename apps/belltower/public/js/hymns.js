@@ -146,31 +146,31 @@ export const HYMNS = [
     // so do is G), with the Church Slavonic words one per note. The book prints verse 1 note for note (pages 74-75) and
     // says the other verses are sung the same way, each followed by the troparion: verses 2-4 keep verse 1's chant
     // (start on ti, do; say the words on re; its turn and its ending), with their words as that book prints them on
-    // pages 84-85. English: Isabel F. Hapgood's Service Book (1906), which lights up a line at a time.
+    // pages 84-85. English: Isabel F. Hapgood's Service Book (1906), fitted to the same notes by ear.
     id: "christ-risen-1906", key: "G", title: "Christ Is Risen", tune: "Paschal troparion (Prostopinije)",
     credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906. English: Isabel F. Hapgood, Service Book, 1906.",
     bpm: 92, seasons: ["pascha"], eastern: true, songbook: true,
     lines: [
-      { n: "ti, do re re re re re mi fa mi re re re re", t: "Let God arise, and let his enemies be scattered," },
-      { n: "ti, do re re re re re re re re re re re do mi re do:2", t: "and let them also that hate him flee before him." },
-      { n: "sol, do re mi:2 re:2 sol:2 fa:2 fa:2 mi fa mi re", t: "Christ is risen from the dead," },
-      { n: "mi:2 sol sol fa mi re:2", t: "trampling down Death by death," },
-      { n: "mi fa:2 sol sol:.5 fa:.5 mi re:2", t: "and upon those in the tomb" },
-      { n: "sol:2 fa:2 mi mi re:2", t: "bestowing life." },
+      { n: "ti, do re re re re re mi fa mi re re re re", w: "Let God a- rise, and let his en- _ e- mies be scat- tered," },
+      { n: "ti, do re re re re re re do mi re do:2", w: "and let them al- so that hate him flee be- fore him." },
+      { n: "sol, do re mi:2 re:2 sol:2 fa:2 fa:2 mi fa mi re", w: "Christ _ is ris- en from the dead, _ _ _ _" },
+      { n: "mi:2 sol sol fa mi re:2", w: "tram- pling down Death by death," },
+      { n: "mi fa:2 sol sol:.5 fa:.5 mi re:2", w: "and up- on those in the tomb" },
+      { n: "sol:2 fa:2 mi mi re:2", w: "be- stow- _ ing life." },
     ],
     verses: [
       [
-        { n: "ti, do re re re re mi fa mi re", t: "This is the day which the Lord hath made:" },
-        { n: "ti, do re re re re re re do mi re do:2", t: "we will rejoice and be glad in it." },
-        { t: "Christ is risen from the dead," }, { t: "trampling down Death by death," },
-        { t: "and upon those in the tomb" }, { t: "bestowing life." },
+        { n: "ti, do re re re re mi fa mi re", w: "This is the day which the Lord _ hath made:" },
+        { n: "ti, do re re re do mi re do:2", w: "we will re- joice and be glad in it." },
+        { w: "Christ _ is ris- en from the dead, _ _ _ _" }, { w: "tram- pling down Death by death," },
+        { w: "and up- on those in the tomb" }, { w: "be- stow- _ ing life." },
       ],
     ],
     langs: {
       cu: { verses: [
         [
           "Da vo- skri- snit Boh, i ras- to- čat- sja vra- zi je- ho,",
-          "i da bi- žat ot li- ca je- ho ne- na- vi- dja- šči- ji je- ho.",
+          { n: "ti, do re re re re re re re re re re re do mi re do:2", w: "i da bi- žat ot li- ca je- ho ne- na- vi- dja- šči- ji je- ho." },
           "Chri- stos _ vo- skre- se iz mer- tvych, _ _ _", "smer- ti- ju smerť po- prav,",
           "i su- ščim vo _ hro- bich", "ži- vot da- ro- vav.",
         ],
@@ -187,22 +187,22 @@ export const HYMNS = [
     // The Trisagion ("Thrice-Holy") for the Songbook: chant No. 1 read note for note from Bokšay & Malinič, Cerkovnoje
     // Prostopinije (Uzhhorod, 1906), page 160 (D major, so do is D), with its Church Slavonic words one per note.
     // The book sings it three times; its "Glory… now and ever…" part is left out for now.
-    // English: Isabel F. Hapgood's Service Book (1906), a line at a time.
+    // English: Isabel F. Hapgood's Service Book (1906), fitted to the same notes by ear.
     id: "trisagion", key: "D", title: "Holy God (Trisagion)", tune: "Trisagion No. 1 (Prostopinije)",
     credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906. English: Isabel F. Hapgood, Service Book, 1906.",
     bpm: 84, seasons: null, eastern: true, songbook: true,
     lines: [
-      { n: "sol:2 mi fa:2 mi:2", t: "O Holy God," },
-      { n: "re mi fa:2 mi:2", t: "Holy Mighty," },
-      { n: "re mi fa sol la:2", t: "Holy Immortal One," },
-      { n: "sol:2 fa fa mi:2", t: "have mercy upon us." },
+      { n: "sol:2 mi fa:2 mi:2", w: "O Ho- ly God," },
+      { n: "re mi fa:2 mi:2", w: "Ho- ly Might- y," },
+      { n: "re mi fa sol sol la:2", w: "Ho- ly Im- mor- tal One," },
+      { n: "sol sol sol fa fa mi:2", w: "have mer- cy up- on us." },
     ],
     langs: {
       cu: { verses: [[
         "Svja- tyj Bo- že,",
         "svja- tyj krip- kij,",
-        "svja- tyj bez- smert- nyj,",
-        "po- mi- luj nas.",
+        { n: "re mi fa sol la:2", w: "svja- tyj bez- smert- nyj," },
+        { n: "sol:2 fa fa mi:2", w: "po- mi- luj nas." },
       ]] },
     },
   },
@@ -214,10 +214,10 @@ export const HYMNS = [
     credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906. English: Isabel F. Hapgood, Service Book, 1906.",
     bpm: 84, seasons: null, eastern: true, songbook: true,
     lines: [
-      { n: "do:2 re:2 do:2", t: "Amen." },
-      { n: "re:2 re re mi re:2 do:2", t: "Lord, have mercy." },
-      { n: "mi:2 fa sol:2 mi fa mi re:2 do:2", t: "Lord, have mercy." },
-      { n: "do mi:2 re:2 re do:2", t: "To thee, O Lord." },
+      { n: "do:2 re:2 do:2", w: "A- _ men." },
+      { n: "re:2 re re mi re:2 do:2", w: "Lord, _ _ have mer- cy." },
+      { n: "mi:2 fa sol:2 mi fa mi re:2 do:2", w: "Lord, _ have mer- _ _ _ cy." },
+      { n: "do mi:2 re:2 re do:2", w: "To thee, O _ Lord." },
     ],
     langs: {
       cu: { verses: [[

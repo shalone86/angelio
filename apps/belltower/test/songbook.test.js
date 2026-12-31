@@ -50,10 +50,9 @@ test("Christ Is Risen: the Songbook sings the 1906 troparion after its first and
   const troparion = ["Christ is risen from the dead,", "trampling down Death by death,", "and upon those in the tomb", "bestowing life."];
   const en = buildTrack(h, 0.78);
   assert.equal(en.verses, 2);
-  const lines = en.events.filter((e) => e.isWordStart).map((e) => e.text);
-  assert.deepEqual(lines.slice(0, 6), ["Let God arise, and let his enemies be scattered,", "and let them also that hate him flee before him.", ...troparion]);
-  assert.equal(lines.filter((l) => l === "Christ is risen from the dead,").length, 2);
-  assert.equal(lines[6], "This is the day which the Lord hath made:");
+  assert.equal(en.events.filter((e) => e.isWordStart).map((e) => e.text).join(" "), [
+    "Let God arise, and let his enemies be scattered,", "and let them also that hate him flee before him.", ...troparion,
+    "This is the day which the Lord hath made:", "we will rejoice and be glad in it.", ...troparion].join(" "));
   const cu = buildTrack(h, 0.78, "cu");
   assert.equal(cu.verses, 2);
   const words = cu.events.filter((e) => e.isWordStart).map((e) => e.text).join(" ");
@@ -61,10 +60,9 @@ test("Christ Is Risen: the Songbook sings the 1906 troparion after its first and
   assert.equal(words.split("Christos voskrese iz mertvych,").length - 1, 2);
   assert.ok(words.endsWith("voskrese iz mertvych, smertiju smerť poprav, i suščim vo hrobich život darovav."), words);
   assert.ok(cu.words.flat().some((w) => w.text === "v oň."), "two words on one note show with their space");
-  // Both languages sing the same notes, the troparion the same each time.
-  assert.deepEqual(cu.events.map((e) => e.d), en.events.map((e) => e.d));
-  const trop = (v) => en.events.filter((e) => e.verse === v && e.line % en.perVerse >= 2).map((e) => e.d);
-  assert.deepEqual(trop(1), trop(0));
+  // The troparion is the same notes in both languages, each time (the psalm verses say the reciting note as often as their words need).
+  const trop = (tr, v) => tr.events.filter((e) => e.verse === v && e.line % tr.perVerse >= 2).map((e) => e.d);
+  for (const t of [trop(en, 1), trop(cu, 0), trop(cu, 1)]) assert.deepEqual(t, trop(en, 0));
 });
 
 test("Boh predvičnyj: the 1958 carol at Christmas, line 1 then lines 2 to 4 twice, verses 1 and 10, in its own language only", () => {
