@@ -13,7 +13,7 @@ import { loadSung, voicesFor, VOICE_LABELS } from "./sung.js";
 /** The sounds one button goes through: bells, voice, choir (not the two at once), those this hymn has. */
 export const tvVoices = (hymn, lang) => voicesFor(hymn, lang).filter((v) => v !== "both");
 
-const SKY = { advent: ["#3a2f6b", "#6a55a8"], christmas: ["#1e2a5a", "#3b4a8c"], lent: ["#4b2a63", "#7a4a8f"], easter: ["#8a5a00", "#c08a1a"], eastern: ["#5e1721", "#a04a2a"] };
+const SKY = { advent: ["#3a2f6b", "#6a55a8"], christmas: ["#1e2a5a", "#3b4a8c"], lent: ["#4b2a63", "#7a4a8f"], easter: ["#8a5a00", "#c08a1a"], eastern: ["#5e1721", "#a04a2a"], fun: ["#8a2460", "#c8553d"] };
 const KEEP = "belltower:tv", AWAY = 4000;
 
 export async function start(win = globalThis) {
@@ -41,7 +41,7 @@ export async function start(win = globalThis) {
   hymn = singableHymns().find((h) => h.id === id); if (!hymn) return tell("back");
   mountSongbook(app, id, undefined, { starsOf: () => S.settings().watched ?? {}, onSung: () => { const w = S.settings().watched ?? {}; S.setSetting("watched", { ...w, [id]: (w[id] ?? 0) + 1 }); end(); } });
   await null; await document.fonts?.ready;
-  const [a, b] = SKY[shelfOf(hymn)] ?? ["#1d4f68", "#4a8fa8"]; document.body.style.background = `linear-gradient(${a}, ${b}) fixed`;
+  const [a, b] = SKY[hymn.fun ? "fun" : shelfOf(hymn)] ?? ["#1d4f68", "#4a8fa8"]; document.body.style.background = `linear-gradient(${a}, ${b}) fixed`;
 
   const toggle = $("[data-toggle]"), voiceBtn = $("[data-voice-mode]");
   const lang = () => $("[data-lang].on")?.dataset.lang ?? languagesOf(hymn)[0], voice = () => Object.keys(VOICE_LABELS).find((v) => VOICE_LABELS[v] === voiceBtn.textContent);

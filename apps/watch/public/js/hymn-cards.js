@@ -505,5 +505,160 @@ export const HYMN_CARDS = [
    ["#e5484d", 25.6, 7.8, 35],
    ["#4b5fd1", 35.3, 17.6, 49],
    ["#f2c230", 54.9, 37.1, 21]]
+ },
+ { "id": "twelve-days", "title": "The Twelve Days of Christmas", "kind": "fun", "shelf": "christmas", "seasons": [], "slavonic": false, "first": "On the first day of Christmas my true love gave to me:", "notes": [
+   ["#2a9fd6", 6, 7.8, 53],
+   ["#2a9fd6", 15.8, 7.8, 53],
+   ["#2a9fd6", 25.6, 17.6, 53],
+   ["#e5484d", 45.1, 7.8, 32],
+   ["#e5484d", 54.9, 7.8, 32],
+   ["#e5484d", 64.7, 17.6, 32],
+   ["#9b4fd1", 84.2, 7.8, 39]]
+ },
+ { "id": "jingle-bells", "title": "Jingle Bells", "kind": "fun", "shelf": "christmas", "seasons": [], "slavonic": false, "first": "Dashing through the snow", "notes": [
+   ["#2a9fd6", 6, 10.6, 58.8],
+   ["#f2c230", 18.6, 10.6, 23.8],
+   ["#f08a24", 31.1, 10.6, 30.8],
+   ["#e5484d", 43.7, 10.6, 37.8],
+   ["#2a9fd6", 56.3, 35.7, 58.8]]
+ },
+ { "id": "deck-the-halls", "title": "Deck the Halls", "kind": "fun", "shelf": "christmas", "seasons": [], "slavonic": false, "first": "Deck the halls with boughs of holly,", "notes": [
+   ["#2a9fd6", 6, 16.9, 27],
+   ["#3fae5a", 24.9, 4.3, 34],
+   ["#f2c230", 31.1, 10.6, 41],
+   ["#f08a24", 43.7, 10.6, 48],
+   ["#e5484d", 56.3, 10.6, 55],
+   ["#f08a24", 68.9, 10.6, 48],
+   ["#f2c230", 81.4, 10.6, 41]]
+ },
+ { "id": "merry-christmas", "title": "We Wish You a Merry Christmas", "kind": "fun", "shelf": "christmas", "seasons": [], "slavonic": false, "first": "We wish you a merry Christmas,", "notes": [
+   ["#2a9fd6", 6, 15.6, 58],
+   ["#e5484d", 23.6, 15.6, 37],
+   ["#e5484d", 41.2, 6.8, 37],
+   ["#f08a24", 50, 6.8, 30],
+   ["#e5484d", 58.8, 6.8, 37],
+   ["#9b4fd1", 67.6, 6.8, 44],
+   ["#4b5fd1", 76.4, 15.6, 51]]
+ },
+ { "id": "up-on-the-housetop", "title": "Up on the Housetop", "kind": "fun", "shelf": "christmas", "seasons": [], "slavonic": false, "first": "Up on the housetop reindeer pause,", "notes": [
+   ["#2a9fd6", 6, 12.7, 35],
+   ["#2a9fd6", 20.7, 5.3, 35],
+   ["#4b5fd1", 28, 5.3, 28],
+   ["#2a9fd6", 35.3, 12.7, 35],
+   ["#f2c230", 50, 12.7, 49],
+   ["#e5484d", 64.7, 12.7, 63],
+   ["#f2c230", 79.3, 12.7, 49]]
+ },
+ { "id": "jolly-old-st-nicholas", "title": "Jolly Old Saint Nicholas", "kind": "fun", "shelf": "christmas", "seasons": [], "slavonic": false, "first": "Jolly old Saint Nicholas,", "notes": [
+   ["#f2c230", 6, 9, 39],
+   ["#f2c230", 17, 9, 39],
+   ["#f2c230", 28, 9, 39],
+   ["#f2c230", 39, 9, 39],
+   ["#f08a24", 50, 9, 46],
+   ["#f08a24", 61, 9, 46],
+   ["#f08a24", 72, 20, 46]]
+ },
+ { "id": "twinkle", "title": "Twinkle, Twinkle, Little Star", "kind": "fun", "shelf": "fun", "seasons": [], "slavonic": false, "first": "Twinkle, twinkle, little star,", "notes": [
+   ["#e5484d", 6, 9, 64],
+   ["#e5484d", 17, 9, 64],
+   ["#2a9fd6", 28, 9, 36],
+   ["#2a9fd6", 39, 9, 36],
+   ["#4b5fd1", 50, 9, 29],
+   ["#4b5fd1", 61, 9, 29],
+   ["#2a9fd6", 72, 20, 36]]
+ },
+ { "id": "row-your-boat", "title": "Row, Row, Row Your Boat", "kind": "fun", "shelf": "fun", "seasons": [], "slavonic": false, "first": "Row, row, row your boat", "notes": [
+   ["#e5484d", 6, 20, 46.2],
+   ["#e5484d", 28, 20, 46.2],
+   ["#e5484d", 50, 12.7, 46.2],
+   ["#f08a24", 64.7, 5.3, 39.2],
+   ["#f2c230", 72, 20, 32.2]]
+ },
+ { "id": "old-macdonald", "title": "Old MacDonald Had a Farm", "kind": "fun", "shelf": "fun", "seasons": [], "slavonic": false, "first": "Old MacDonald had a farm,", "notes": [
+   ["#e5484d", 6, 9, 32],
+   ["#e5484d", 17, 9, 32],
+   ["#e5484d", 28, 9, 32],
+   ["#2a9fd6", 39, 9, 53],
+   ["#4b5fd1", 50, 9, 46],
+   ["#4b5fd1", 61, 9, 46],
+   ["#2a9fd6", 72, 20, 53]]
+ },
+ { "id": "baa-black-sheep", "title": "Baa, Baa, Black Sheep", "kind": "fun", "shelf": "fun", "seasons": [], "slavonic": false, "first": "Baa, baa, black sheep, have you any wool?", "notes": [
+   ["#e5484d", 6, 14, 68],
+   ["#e5484d", 22, 14, 68],
+   ["#2a9fd6", 38, 14, 40],
+   ["#2a9fd6", 54, 14, 40],
+   ["#4b5fd1", 70, 6, 33],
+   ["#9b4fd1", 78, 6, 26],
+   ["#e5484d", 86, 6, 19]]
+ },
+ { "id": "london-bridge", "title": "London Bridge Is Falling Down", "kind": "fun", "shelf": "fun", "seasons": [], "slavonic": false, "first": "London Bridge is falling down,", "notes": [
+   ["#2a9fd6", 6, 14.5, 39],
+   ["#4b5fd1", 22.5, 3.5, 32],
+   ["#2a9fd6", 28, 9, 39],
+   ["#3fae5a", 39, 9, 46],
+   ["#f2c230", 50, 9, 53],
+   ["#3fae5a", 61, 9, 46],
+   ["#2a9fd6", 72, 20, 39]]
+ },
+ { "id": "hickory-dickory", "title": "Hickory Dickory Dock", "kind": "fun", "shelf": "fun", "seasons": [], "slavonic": false, "first": "Hickory, dickory, dock,", "notes": [
+   ["#f2c230", 6, 6, 59],
+   ["#3fae5a", 14, 6, 52],
+   ["#2a9fd6", 22, 6, 45],
+   ["#2a9fd6", 30, 6, 45],
+   ["#4b5fd1", 38, 6, 38],
+   ["#9b4fd1", 46, 6, 31],
+   ["#e5484d", 54, 38, 24]]
+ },
+ { "id": "come-thou-fount", "title": "Come, Thou Fount of Every Blessing", "kind": "hymn", "shelf": "hymns", "seasons": [], "slavonic": false, "first": "Come, Thou Fount of ev'ry blessing,", "notes": [
+   ["#f2c230", 6, 6.8, 38],
+   ["#f08a24", 14.8, 6.8, 45],
+   ["#e5484d", 23.6, 15.6, 52],
+   ["#e5484d", 41.2, 15.6, 52],
+   ["#f2c230", 58.8, 6.8, 38],
+   ["#2a9fd6", 67.6, 6.8, 24],
+   ["#f08a24", 76.4, 15.6, 45]]
+ },
+ { "id": "simple-gifts", "title": "Simple Gifts", "kind": "hymn", "shelf": "hymns", "seasons": [], "slavonic": false, "first": "'Tis the gift to be simple, 'tis the gift to be free,", "notes": [
+   ["#2a9fd6", 6, 9, 60],
+   ["#2a9fd6", 17, 9, 60],
+   ["#e5484d", 28, 20, 39],
+   ["#e5484d", 50, 9, 39],
+   ["#f08a24", 61, 9, 32],
+   ["#f2c230", 72, 9, 25],
+   ["#e5484d", 83, 9, 39]]
+ },
+ { "id": "wayfaring-stranger", "title": "Wayfaring Stranger", "kind": "hymn", "shelf": "hymns", "seasons": [], "slavonic": false, "first": "I am a poor wayfaring stranger,", "notes": [
+   ["#4b5fd1", 6, 6, 60],
+   ["#4b5fd1", 14, 6, 60],
+   ["#f2c230", 22, 6, 32],
+   ["#f2c230", 30, 38, 32],
+   ["#f08a24", 70, 6, 39],
+   ["#f2c230", 78, 6, 32],
+   ["#f08a24", 86, 6, 39]]
+ },
+ { "id": "gather-at-the-river", "title": "Shall We Gather at the River", "kind": "hymn", "shelf": "hymns", "seasons": [], "slavonic": false, "first": "Shall we gather at the river,", "notes": [
+   ["#f2c230", 6, 12.7, 44],
+   ["#f2c230", 20.7, 12.7, 44],
+   ["#f2c230", 35.3, 9, 44],
+   ["#f08a24", 46.3, 1.7, 51],
+   ["#f2c230", 50, 9, 44],
+   ["#3fae5a", 61, 1.7, 37],
+   ["#2a9fd6", 64.7, 27.3, 30]]
+ },
+ { "id": "swing-low", "title": "Swing Low, Sweet Chariot", "kind": "spiritual", "shelf": "spiritual", "seasons": [], "slavonic": false, "first": "Swing low, sweet chariot,", "notes": [
+   ["#f2c230", 6, 7.8, 27],
+   ["#e5484d", 15.8, 27.3, 41],
+   ["#f2c230", 45.1, 7.8, 27],
+   ["#e5484d", 54.9, 12.7, 41],
+   ["#e5484d", 69.6, 2.9, 41],
+   ["#4b5fd1", 74.4, 2.9, 55],
+   ["#2a9fd6", 79.3, 12.7, 62]]
+ },
+ { "id": "when-the-saints", "title": "When the Saints Go Marching In", "kind": "spiritual", "shelf": "spiritual", "seasons": [], "slavonic": false, "first": "Oh, when the saints", "notes": [
+   ["#e5484d", 6, 9, 57.8],
+   ["#f2c230", 17, 9, 43.8],
+   ["#3fae5a", 28, 9, 36.8],
+   ["#2a9fd6", 39, 53, 29.8]]
  }
 ];

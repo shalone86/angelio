@@ -180,12 +180,12 @@ const groupCard = (href, g, list, noun, badge = "", old = false) => {
 // Hymns to sing along with (Bell Tower's Songbook; the cards are made by tools/hymn-cards.mjs). A hymn has no picture,
 // so its card shows its first notes in the bell colors. Tapping one opens the sing-along, with a way back here.
 const HYMN_SKY = { advent: ["#3a2f6b", "#6a55a8"], christmas: ["#1e2a5a", "#3b4a8c"], lent: ["#4b2a63", "#7a4a8f"], easter: ["#b8860b", "#f0c95a"] };
-const HYMN_KIND = { catechism: "🗣️ Sing and echo", own: "🎵 Song", eastern: "🎶 Eastern chant", carol: "🎄 Carol", spiritual: "🙌 Spiritual", hymn: "⛪ Hymn" };
+const HYMN_KIND = { catechism: "🗣️ Sing and echo", own: "🎵 Song", eastern: "🎶 Eastern chant", carol: "🎄 Carol", spiritual: "🙌 Spiritual", fun: "🎈 Just for fun", hymn: "⛪ Hymn" };
 const hymnHref = (h) => `/belltower/?from=watch#/songs/${h.id}`;
 /** Sung whole in Bell Tower's Songbook (it keeps its stars in its own save, on the same site). */
 const hymnSung = (id) => { try { return JSON.parse(localStorage.getItem("belltower:v1") ?? "null")?.settings?.watched?.[id] > 0; } catch { return false; } };
 const hymnThumb = (h) => {
-  const sky = HYMN_SKY[h.seasons[0]] ?? (h.kind === "eastern" ? ["#7a1f2b", "#c9973a"] : ["#2f6f8f", "#8fc7d9"]);
+  const sky = h.kind === "fun" ? ["#a82c6b", "#f2a65a"] : HYMN_SKY[h.seasons[0]] ?? (h.kind === "eastern" ? ["#7a1f2b", "#c9973a"] : ["#2f6f8f", "#8fc7d9"]);
   return `<span class="thumb hymn-thumb" style="--sky1:${sky[0]};--sky2:${sky[1]}">${h.notes.map(([c, x, w, y]) => `<i style="left:${x}%;width:${w}%;top:${y}%;background:${c}"></i>`).join("")}<b aria-hidden="true">▶</b>${hymnSung(h.id) ? SONG_SEEN : ""}</span>`;
 };
 const hymnTag = (h) => `${HYMN_KIND[h.kind] ?? HYMN_KIND.hymn}${h.slavonic ? " · Slavonic too" : ""}`;
@@ -197,13 +197,13 @@ const hymnCard = (h) => `
   </a>`;
 /** Christmas carols have their own row, from the first day of Advent through the Christmas season. */
 const carolTime = () => ["advent", "christmas"].includes(seasonOn(seasonToday())?.id);
-/** His own songs (call and echo or not): not hymns, so never the Hymn of the day. */
-const isOwn = (h) => h.kind === "catechism" || h.kind === "own";
+/** His own songs (call and echo or not) and the songs just for fun: not hymns, so never the Hymn of the day. */
+const isFun = (h) => h.kind === "fun", isOwn = (h) => h.kind === "catechism" || h.kind === "own";
 /** The hymns for the Hymns row: the season's own first, then his call-and-echo songs, then the all-year ones, then the rest. */
-const hymnsInOrder = (seasonId, all = HYMN_CARDS, list = all.filter((h) => !isOwn(h))) => [
-  ...list.filter((h) => h.seasons.includes(seasonId)), ...all.filter(isOwn), ...list.filter((h) => !h.seasons.length), ...list.filter((h) => h.seasons.length && !h.seasons.includes(seasonId))];
+const hymnsInOrder = (seasonId, all = HYMN_CARDS, list = all.filter((h) => !isOwn(h) && !isFun(h))) => [
+  ...list.filter((h) => h.seasons.includes(seasonId)), ...all.filter(isOwn), ...list.filter((h) => !h.seasons.length), ...list.filter((h) => h.seasons.length && !h.seasons.includes(seasonId)), ...all.filter(isFun)];
 /** The hymns a "Hymn of the day" is picked from: the season's own, or the all-year ones when it has none (never a Catechism song). */
-const hymnsOfSeason = (seasonId, list = HYMN_CARDS.filter((h) => !isOwn(h))) => {
+const hymnsOfSeason = (seasonId, list = HYMN_CARDS.filter((h) => !isOwn(h) && !isFun(h))) => {
   const fit = list.filter((h) => h.seasons.includes(seasonId));
   return fit.length ? fit : list.filter((h) => !h.seasons.length);
 };
@@ -394,7 +394,7 @@ function viewHome() {
 // ───────── "See all": every course, lesson, album or song on one page ─────────
 
 // The hymns page in sections, like Bell Tower's Songbook: Christmas carols first in Advent and Christmas.
-const HYMN_SHELVES = [["christmas", "🎄 Christmas carols"], ["advent", "🕯️ Advent"], ["lent", "✝️ Lent and Holy Week"], ["easter", "🌅 Easter and Pentecost"], ["echo", "🗣️ Sing and echo"], ["ours", "🎵 More songs"], ["hymns", "⛪ Hymns"], ["eastern", "🎶 Divine Liturgy and Eastern chant"], ["spiritual", "🙌 Spirituals"]];
+const HYMN_SHELVES = [["christmas", "🎄 Christmas carols"], ["advent", "🕯️ Advent"], ["lent", "✝️ Lent and Holy Week"], ["easter", "🌅 Easter and Pentecost"], ["echo", "🗣️ Sing and echo"], ["ours", "🎵 More songs"], ["hymns", "⛪ Hymns"], ["eastern", "🎶 Divine Liturgy and Eastern chant"], ["spiritual", "🙌 Spirituals"], ["fun", "🎈 Just for fun"]];
 function hymnSections() {
   const se = seasonOn(seasonToday())?.id, now = ([id]) => (id === "christmas" ? carolTime() : id === (se === "holyweek" ? "lent" : se));
   const seasonal = HYMN_SHELVES.slice(0, 4);

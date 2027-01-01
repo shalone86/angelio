@@ -3,6 +3,7 @@ import { parseLine } from "../public/js/notes.js";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { singableHymns, buildTrack, noteWords, HOLD, VERSE_GAP, lineSpan, noteShape, staffY, STAFF, LOOKS, looksFor, bookShift, KEYS, ledgersAt, shelvesFor, shelfOf, markSung, lineEnds } from "../public/js/songbook.js";
+import { cardOf } from "../public/js/song-card.js";
 import { PACE } from "../public/js/chant-pace.js";
 import { isSteady } from "../public/js/sung.js";
 import { build, OUT } from "../../../tools/chant-pace.mjs";
@@ -173,7 +174,17 @@ test("the Liturgy, Catholic and spiritual shelves: the songs he asked for are he
   const ids = singableHymns().map((h) => h.id);
   for (const id of ["our-father-tone", "god-is-the-lord-tones", "come-let-us-worship", "holy-lord-of-sabaoth", "we-praise-thee", "blessed-be-the-name", "many-years",
     "holy-god", "hail-holy-queen", "faith-of-our-fathers", "go-tell-it", "were-you-there", "lord-i-want", "jacobs-ladder", "amazing-grace"]) assert.ok(ids.includes(id), id);
-  assert.equal(singableHymns().filter((h) => h.spiritual).length, 4);
+  assert.equal(singableHymns().filter((h) => h.spiritual).length, 6);
+});
+
+test("songs just for fun (Jan 1, 2027): Christmas ones last on the Christmas shelf, nursery rhymes on their own, with their own kind", () => {
+  const all = singableHymns(), fun = all.filter((h) => h.fun), on = (id) => fun.filter((h) => shelfOf(h) === id).map((h) => h.id);
+  assert.deepEqual(on("christmas"), ["twelve-days", "jingle-bells", "deck-the-halls", "merry-christmas", "up-on-the-housetop", "jolly-old-st-nicholas"]);
+  assert.deepEqual(on("fun"), ["twinkle", "row-your-boat", "old-macdonald", "baa-black-sheep", "london-bridge", "hickory-dickory"]);
+  const carols = all.filter((h) => shelfOf(h) === "christmas");
+  assert.ok(carols.slice(-6).every((h) => h.fun), "the carols come first");
+  for (const h of fun) assert.equal(cardOf(h, shelfOf(h)).kind, "fun", h.id);
+  for (const id of ["come-thou-fount", "simple-gifts", "wayfaring-stranger", "gather-at-the-river"]) assert.equal(shelfOf(all.find((h) => h.id === id)), "hymns", id);
 });
 
 test("a Catechism song is call and echo all the way: every leader line is sung back, word for word", () => {

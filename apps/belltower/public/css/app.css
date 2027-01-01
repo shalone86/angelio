@@ -321,6 +321,8 @@ body.bell-game .topbar { display: none; }
 .songbook-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; margin: 12px 0 18px; }
 .song-card { display: flex; flex-direction: column; gap: 5px; text-decoration: none; color: var(--text); padding: 12px 14px; }
 .song-tag { font-size: .78rem; font-weight: 800; color: var(--muted); }
+.song-card.fun { background: #ffe9f3; border-color: #f29ac2; color: #3d1a2c; }   /* songs for fun, not hymns (his ask, Jan 1, 2027) */
+.song-card.fun :is(.song-tag, .song-preview) { color: #96215a; }
 .song-preview { flex: 1; }
 .song-star { float: right; font-size: 1.3rem; line-height: 1; }
 .song-stars { margin: 4px 0; font-size: 1.1rem; }

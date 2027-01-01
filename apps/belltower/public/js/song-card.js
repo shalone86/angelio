@@ -14,7 +14,7 @@ export function cardOf(h, shelf) {
   const notes = ns.map((n) => { const w = (n.beats / total) * 88, at = x; x += w; return [colorOf(n.d), r1(6 + at), r1(w - 2), r1(Math.max(8, Math.min(74, 42 - (staffPos(n.d) - mid) * 7)))]; });
   const first = wordsOf(h.lines.find((l) => l.w || l.t) ?? {}).map((w) => w.text).join(" ");
   return {
-    id: h.id, title: h.title, kind: h.catechism ? "catechism" : h.own ? "own" : h.eastern ? "eastern" : h.carol ? "carol" : h.spiritual ? "spiritual" : "hymn", shelf,
+    id: h.id, title: h.title, kind: h.fun ? "fun" : h.catechism ? "catechism" : h.own ? "own" : h.eastern ? "eastern" : h.carol ? "carol" : h.spiritual ? "spiritual" : "hymn", shelf,
     seasons: [...new Set((h.seasons ?? []).map((s) => SEASON[s] ?? s))], slavonic: !!h.langs?.cu, first, notes,
   };
 }

@@ -91,10 +91,11 @@ export const SHELVES = [
   { id: "hymns", title: "⛪ Hymns" },
   { id: "eastern", title: "🎶 Divine Liturgy and Eastern Chant" },
   { id: "spiritual", title: "🙌 Spirituals" },
+  { id: "fun", title: "🎈 Just for Fun" },   // nursery rhymes and such; the fun Christmas songs sit on the Christmas shelf
 ];
 const SHELF_OF_SEASON = { christmas: "christmas", advent: "advent", lent: "lent", "holy-week": "lent", easter: "easter", pascha: "easter", pentecost: "easter" };
 /** The one section a hymn sits in. */
-export const shelfOf = (h) => h.shelf ?? (h.catechism ? "echo" : SHELF_OF_SEASON[h.seasons?.[0]] ?? (h.eastern ? "eastern" : h.spiritual ? "spiritual" : "hymns"));
+export const shelfOf = (h) => h.shelf ?? (h.fun ? "fun" : h.catechism ? "echo" : SHELF_OF_SEASON[h.seasons?.[0]] ?? (h.eastern ? "eastern" : h.spiritual ? "spiritual" : "hymns"));
 /** The sections with their hymns, for a church season (church.js churchYear id): the season's first, empty ones left out. */
 export function shelvesFor(seasonId, list = singableHymns()) {
   const now = (s) => !!s.first?.includes(seasonId);
@@ -245,8 +246,8 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
     const stars = starsOf(), starred = list.filter((h) => stars[h.id] > 0).length;
     const songCard = (h) => {
             const firstLine = wordsOf(h.lines.find((l) => l.w) ?? {}).map((w) => w.text).join(" ");
-            const tag = h.catechism ? "🗣️ Sing and echo" : h.own ? "🎵 Song" : h.carol ? "🎄 Christmas Carol" : h.eastern ? "🎶 Eastern Chant" : h.spiritual ? "🙌 Spiritual" : (SEASON_TAG[h.seasons?.[0]] ?? "⛪ Hymn");
-            return `<a class="song-card card" href="#/songs/${h.id}">
+            const tag = h.fun ? "🎈 Just for fun" : h.catechism ? "🗣️ Sing and echo" : h.own ? "🎵 Song" : h.carol ? "🎄 Christmas Carol" : h.eastern ? "🎶 Eastern Chant" : h.spiritual ? "🙌 Spiritual" : (SEASON_TAG[h.seasons?.[0]] ?? "⛪ Hymn");
+            return `<a class="song-card card${h.fun ? " fun" : ""}" href="#/songs/${h.id}">
               <span class="song-tag">${tag}${stars[h.id] > 0 ? `<span class="song-star" role="img" aria-label="You sang it all">⭐</span>` : ""}</span>
               <b>${esc(h.title)}</b>
               <span class="muted small song-preview">${esc(firstLine)}…</span>
