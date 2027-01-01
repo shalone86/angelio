@@ -8,7 +8,7 @@ hymns easily", and the songs "can get bigger way faster than the others cuz ther
 | Idea | Recommendation | Already here |
 |---|---|---|
 | **Sing as its own section** | Its own tile and address; the same songs, recordings and stars underneath, old links keep working | The Songbook in Bell Tower, its cards in Watch & Sing, Song Maker (`/songs`), the TV version |
-| **Adult courses on their own site** | catholiccourses.org as its own front, run by the same plumbing; a link to it in Angelio's parents section | Watch & Sing's player, quizzes, the Studio |
+| **Adult courses on their own site** | Only a link in Angelio's parents section, once that site is live (built in another chat) | Watch & Sing's player, quizzes, the Studio |
 | **Chords (a fake book)** | Chord names over the words, a key picker, a simple print page; guitar first, then piano and kalimba | Song Maker's 🎸 Chords and 📄 Lead sheet (`hub/public/js/leadsheet.js`) |
 
 - **Watch out:** saved progress and sign-ins don't cross from angelio.org to another site name by themselves.
@@ -17,10 +17,7 @@ hymns easily", and the songs "can get bigger way faster than the others cuz ther
   stretches 1% of its syllables, O Little Town 4%, We Three Kings 5%; What Child Is This 23%, The First Noel 28%. Chants that stay on one
   note come out flat. Pick songs like the first kind.
 
-## The adult site: more is made than he may remember (found Jan 1, 2027)
+## The adult site
 
-On branch `claude/gifted-allen-lx57h4`, [PR #68](https://github.com/shalone86/angelio/pull/68), open since Dec 23, 2026 (main has moved on about 930 commits):
-- The new catholiccourses.org in `courses/`: all 114 old lessons, 24 courses and 112 quizzes in a new look, and a Studio page. Test address:
-  https://courses-site.ariyandhamma.workers.dev. The real address is still his Ghost site.
-- Grown-up 3D lessons: Confession, Marriage and Baptism approved by him; Confirmation staged; scripts for the Eucharist, Anointing, Holy Orders.
-- **His newer idea (Jan 1, 2027):** "only change the kids videos slightly and have a slightly different layout more like Blackboard and online courses."
+Built in another chat ("Adult Catechism 2"), not here; its site is [PR #68](https://github.com/shalone86/angelio/pull/68). Ideas that come up here go to
+that chat as a short summary for him to paste. Adult lessons go on catholiccourses.org, never on Angelio: Angelio only links to it.
