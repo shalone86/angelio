@@ -20,4 +20,5 @@ hymns easily", and the songs "can get bigger way faster than the others cuz ther
 ## The adult site
 
 Built in another chat ("Adult Catechism 2"), not here; its site is [PR #68](https://github.com/shalone86/angelio/pull/68). Ideas that come up here go to
-that chat as a short summary for him to paste. Adult lessons go on catholiccourses.org, never on Angelio: Angelio only links to it.
+that chat as a short summary for him to paste. Adult lessons go on catholiccourses.org, never on Angelio: Angelio only links to it. The old grown-up 3D
+sacrament lessons on that PR (Confession, Marriage, Baptism, Confirmation and three scripts) are retired (Jan 1, 2027): don't ask him to review them.
