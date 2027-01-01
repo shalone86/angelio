@@ -128,6 +128,8 @@ sections:
         - { text: "It was in a monastery far away in the desert", say: "it was in a monastery far away in the desert" }
         - { text: "It could fly", say: "it could fly" }
       answer: 2
+      auto: 1.1
+      hold: 2.2
       recap: { say: "Why did this icon survive the image breakers? It was made of iron, it was in a monastery far away in the desert, or it could fly?", q: "Why did this icon survive the image breakers?", cues: [{ at: 0, mom: stand, kid: hands-back }, { at: or it could, s1: think }] }
     cues:
       - { at: 0, camera: answers, mom: hands-back, kid: think }
@@ -169,6 +171,8 @@ sections:
         - { text: "The three Wise Men", say: "the three Wise Men" }
         - { text: "Three hungry brothers", say: "three hungry brothers" }
       answer: 1
+      auto: 1.1
+      hold: 2.2
       recap: { say: "Whom do the three angels help us think about? The Father, the Son and the Holy Spirit, the three Wise Men, or three hungry brothers?", q: "Whom do the three angels help us think about?", cues: [{ at: 0, mom: hands-back, kid: stand }, { at: or three, s2: think }] }
     cues:
       - { at: 0, camera: answers, mom: hands-back, kid: think, picture: art, image: trinity }
@@ -204,6 +208,8 @@ sections:
         - { text: "He wanted to go swimming", say: "he wanted to go swimming" }
         - { text: "Jesus ran to his mother", say: "Jesus ran to his mother" }
       answer: 3
+      auto: 1.1
+      hold: 2.2
       recap: { say: "Why is the sandal falling off? It was too big for him, he wanted to go swimming, or Jesus ran to his mother?", q: "Why is the sandal falling off?", cues: [{ at: 0, mom: stand, kid: think }, { at: or Jesus, s1: stand }] }
     cues:
       - { at: 0, camera: answers, mom: hands-back, kid: think }
@@ -239,6 +245,8 @@ sections:
         - { text: "God", say: "God" }
         - { text: "The painter", say: "the painter" }
       answer: 2
+      auto: 1.1
+      hold: 2.2
       recap: { say: "Who works a miracle through an icon? The paint, God, or the painter?", q: "Who works a miracle through an icon?", cues: [{ at: 0, mom: hands-back, kid: hands-back }, { at: or the painter, s2: think }] }
     cues:
       - { at: 0, go: home, camera: answers, mom: hands-back, kid: think }

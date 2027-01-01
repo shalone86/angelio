@@ -276,7 +276,7 @@ sources:
   - { id: ccc-icons, label: "Catechism of the Catholic Church (holy images)", url: "https://www.vatican.va/archive/ENG0015/__P38.HTM" }
   - { id: ccc-art, label: "Catechism of the Catholic Church (truth, beauty and sacred art)", url: "https://www.vatican.va/archive/ENG0015/__P8N.HTM" }
   - { id: ccc-brief, label: "Catechism of the Catholic Church (in brief)", url: "https://www.vatican.va/archive/ENG0015/__P3B.HTM" }
-  - { id: glass, label: "The stained glass of the ambulatory of Saint-Denis (Ministry of Culture, France)", url: "https://www.culture.gouv.fr/en/Regions/Drac-Ile-de-France/News/Headline/The-stained-glass-windows-of-the-ambulatory-of-the-Basilica-of-Saint-Denis-will-once-again-shine" }
+  - { id: suger, label: "Abbot Suger, On What Was Done in His Administration (Fordham Medieval Sourcebook)", url: "https://sourcebooks.web.fordham.edu/source/sugar.asp" }
   - id: cop
     label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
     file: sources-local/ugcc-catechism.txt
