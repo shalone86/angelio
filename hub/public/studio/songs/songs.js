@@ -102,7 +102,7 @@ function draw() {
 function drawFinish() {
   const no = M.problems(song), rec = sung[song.id];
   $("finish").innerHTML = `<div class="row"><button type="button" class="pillb" id="tryIt">🎤 Try it as a sing-along</button><button type="button" class="pillb" id="leadSheet">📄 Lead sheet</button></div>
-    ${song.live ? `<b>🌐 On the site</b><p class="note">On the Sing page, in the Songbook and on Watch. Press Save after a change and it shows there too.</p>
+    ${song.live ? `<b>🌐 On the site</b><p class="note">On the Sing page. Press Save after a change and it shows there too.</p>
       <div class="row"><a class="pillb" href="/belltower/?from=studio#/songs/${song.id}" style="text-decoration:none">Open it ↗</a><a class="pillb" href="/studio/hymns/?song=${song.id}" style="text-decoration:none">🎙️ Record my voice</a><button type="button" class="pillb danger" id="offSite">Take it off</button></div>`
     : no.length ? "" : `<button type="button" class="btn primary big" id="onSite">🌐 Put it on the site</button>`}
     ${rec ? `<p class="note">You recorded your voice for this one. If the tune, words or speed change, record it again.</p>` : ""}

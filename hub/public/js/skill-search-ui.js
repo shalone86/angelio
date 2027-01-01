@@ -109,7 +109,7 @@ function buildChips() {
   if (!box) return;
   const labels = load.labels ?? ["PreK", "K", "1", "2", "3", "4", "5"];
   const chip = (g, text) => `<button type="button" class="chip" data-g="${g}" aria-pressed="${g === grade}">${text}</button>`;
-  box.innerHTML = chip("", "All") + labels.map((g) => chip(g, g === "PreK" || g === "K" ? g : `Grade ${g}`)).join("") + chip("watch", "🎬 Watch &amp; Sing");
+  box.innerHTML = chip("", "All") + labels.map((g) => chip(g, g === "PreK" || g === "K" ? g : `Grade ${g}`)).join("") + chip("watch", "🎬 Faith &amp; songs");
 }
 
 const row = (e, i) => `<li role="option" id="sk-${i}" aria-selected="${i === active}" class="${i === active ? "on" : ""}"><a href="${esc(e.href)}">

@@ -131,7 +131,7 @@ test("the search lives in the parents section and in the nav bar of every hub pa
   }
   const ui = fs.readFileSync(new URL("../public/js/skill-search-ui.js", import.meta.url), "utf8");
   assert.match(ui, /aria-label", "Search skills"/); assert.match(ui, /role", "dialog"/); assert.match(ui, /Escape/); assert.match(ui, /\/watch\/data\/library\.json/);
-  assert.match(ui, /sk-open/); assert.match(ui, /🎬 Watch &amp; Sing/);
+  assert.match(ui, /sk-open/); assert.match(ui, /🎬 Faith &amp; songs/);
   assert.ok(fs.existsSync(new URL("../public/css/skill-search.css", import.meta.url)));
   assert.ok(expandQuery("carry").length === 1);
 });

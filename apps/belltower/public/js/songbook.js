@@ -199,7 +199,7 @@ export function lineSpan(track, line) {
 export const LOOP_GAP = 2;
 
 /** Opened from the Sing page or Watch (?from=sing, ?from=watch): the back buttons lead there, not into the tower. */
-const FROM = { sing: ["/sing/", "Back to Sing"], watch: ["/watch/", "Back to Watch"] };
+const FROM = { sing: ["/sing/", "Back to Sing"], watch: ["/watch/", "Back to Faith"] };
 const cameFrom = () => { try { return FROM[new URLSearchParams(globalThis.location?.search ?? "").get("from")] ?? null; } catch { return null; } };
 const fromSing = () => cameFrom() === FROM.sing;
 /** A song opened from the Sing page keeps that page's feather in the top bar, not the tower's name and menu. */

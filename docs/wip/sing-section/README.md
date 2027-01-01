@@ -1,7 +1,6 @@
 # Sing: its own section? (his ideas, Jan 1, 2027)
 
-**Status:** built on the branch: angelio.org/sing/, a Sing feather and box on the home page, "Watch & Sing" called "Watch" for now. **Next step:** going live (his OK, Jan 1);
-then the final name for Watch: he leans towards "Faith" (Jan 1), not decided (the spoken "Watch and Sing" in `kit/today.js` waits for it).
+**Status:** live (Jan 1, 2027). "Watch & Sing" is now "Faith" (his pick), with no hymns on its page; the TV menu keeps its hymns. **Next step:** chords.
 
 - Page: `hub/public/sing/`; shelves and cards: `hub/public/js/sing-cards.js`; songs: still Bell Tower's `hymns.js` (then `node tools/hymn-cards.mjs`).
 - A song opens in Bell Tower's sing-along (`/belltower/?from=sing#/songs/<id>`) with Sing's top bar. Bell Tower's 🎵 Songbook button opens Sing.

@@ -29,8 +29,6 @@ import { whatsLeft, lessonStars } from "./today.js";
 import { cleanPlayer, playable, timedLines } from "./song3d/data.js";
 import { backTarget, lengthLabel } from "./nav.js";
 import { search, resultLine } from "./search.js";
-import { HYMN_CARDS } from "./hymn-cards.js";
-import { loadOwnCards } from "./own-songs.js";
 import { HISTORY, historyGroups, historyIds, inYearOrder, isHistoryCourse, learningOrder, lessonGroups } from "./history.js";
 import { SAINTS, groupTitle, isSaintsCourse, saintIds, saintSection, saintSections } from "./saints.js";
 import { GROW, partyBest, partyFile, partyFor, partyLevel, partyPicture, leftLine, sawIt, heardPart } from "./party.js";
@@ -65,13 +63,13 @@ const courseEnd = (course) => partyOf(course)?.open ? { href: `#/course/${course
 
 const ABOUT = `
   <p><b>For all ages.</b></p>
-  <p><b>Watch</b> has short video lessons about the Faith, some in courses and some with a quiz, and songs and albums
+  <p><b>Faith</b> has short video lessons, some in courses and some with a quiz, and songs and albums
     that play one after another.</p>
   <ul>
     <li><b>Lessons:</b> the video starts by itself. In a course, the next lesson starts after a short countdown. A quiz reads
       every question aloud; a wrong answer gets a second try, then the answer is shown, and each answer says where it comes from.</li>
     <li><b>Songs:</b> an album plays straight through. Under <i>For grown-ups</i> you'll find the downloads: audio, instrumentals,
-      videos and lead sheets.</li>
+      videos and lead sheets. The hymns have their own page, <a href="/sing/">Sing</a>.</li>
   </ul>
   <p>All lessons and songs are written, drawn and performed by Shalone Cason and friends.</p>
   <p>Made to help parents and catechists, not replace them. Lessons quote two catechisms directly, and the history comes from
@@ -177,36 +175,6 @@ const groupCard = (href, g, list, noun, badge = "", old = false) => {
       ${done ? `<span class="muted small">${done} of ${g.items.length} watched</span>` : ""}
     </a>`;
 };
-// Hymns to sing along with (Bell Tower's Songbook; the cards are made by tools/hymn-cards.mjs). A hymn has no picture,
-// so its card shows its first notes in the bell colors. Tapping one opens the sing-along, with a way back here.
-const HYMN_SKY = { advent: ["#3a2f6b", "#6a55a8"], christmas: ["#1e2a5a", "#3b4a8c"], lent: ["#4b2a63", "#7a4a8f"], easter: ["#b8860b", "#f0c95a"] };
-const HYMN_KIND = { catechism: "🗣️ Sing and echo", own: "🎵 Song", eastern: "🎶 Eastern chant", carol: "🎄 Carol", spiritual: "🙌 Spiritual", fun: "🎈 Just for fun", hymn: "⛪ Hymn" };
-const hymnHref = (h) => `/belltower/?from=watch#/songs/${h.id}`;
-/** Sung whole in Bell Tower's Songbook (it keeps its stars in its own save, on the same site). */
-const hymnSung = (id) => { try { return JSON.parse(localStorage.getItem("belltower:v1") ?? "null")?.settings?.watched?.[id] > 0; } catch { return false; } };
-const hymnThumb = (h) => {
-  const sky = h.kind === "fun" ? ["#a82c6b", "#f2a65a"] : HYMN_SKY[h.seasons[0]] ?? (h.kind === "eastern" ? ["#7a1f2b", "#c9973a"] : ["#2f6f8f", "#8fc7d9"]);
-  return `<span class="thumb hymn-thumb" style="--sky1:${sky[0]};--sky2:${sky[1]}">${h.notes.map(([c, x, w, y]) => `<i style="left:${x}%;width:${w}%;top:${y}%;background:${c}"></i>`).join("")}<b aria-hidden="true">▶</b>${hymnSung(h.id) ? SONG_SEEN : ""}</span>`;
-};
-const hymnTag = (h) => `${HYMN_KIND[h.kind] ?? HYMN_KIND.hymn}${h.slavonic ? " · Slavonic too" : ""}`;
-const hymnCard = (h) => `
-  <a class="video-card hymn-card" href="${hymnHref(h)}">
-    ${hymnThumb(h)}
-    <span class="video-title">${esc(h.title)}</span>
-    <span class="tag">${hymnTag(h)}</span>
-  </a>`;
-/** Christmas carols have their own row, from the first day of Advent through the Christmas season. */
-const carolTime = () => ["advent", "christmas"].includes(seasonOn(seasonToday())?.id);
-/** His own songs (call and echo or not) and the songs just for fun: not hymns, so never the Hymn of the day. */
-const isFun = (h) => h.kind === "fun", isOwn = (h) => h.kind === "catechism" || h.kind === "own";
-/** The hymns for the Hymns row: the season's own first, then his call-and-echo songs, then the all-year ones, then the rest. */
-const hymnsInOrder = (seasonId, all = HYMN_CARDS, list = all.filter((h) => !isOwn(h) && !isFun(h))) => [
-  ...list.filter((h) => h.seasons.includes(seasonId)), ...all.filter(isOwn), ...list.filter((h) => !h.seasons.length), ...list.filter((h) => h.seasons.length && !h.seasons.includes(seasonId)), ...all.filter(isFun)];
-/** The hymns a "Hymn of the day" is picked from: the season's own, or the all-year ones when it has none (never a Catechism song). */
-const hymnsOfSeason = (seasonId, list = HYMN_CARDS.filter((h) => !isOwn(h) && !isFun(h))) => {
-  const fit = list.filter((h) => h.seasons.includes(seasonId));
-  return fit.length ? fit : list.filter((h) => !h.seasons.length);
-};
 const mountCourseThumbs = (root) => {
   const stops = [...root.querySelectorAll(".course-thumb-canvas")].map((cv) => mountScene(cv, cv.dataset.scene, { still: true }));
   return () => { for (const stop of stops) stop(); };
@@ -245,7 +213,7 @@ const LISTS = {
   lessons: { emoji: "📚", title: "Lessons", blurb: "Watch, and try the quiz.", cards: () => faithGroups().flatMap((g) => g.lessons.map((l) => lessonCard(l))) },
   albums: { emoji: "💿", title: "Albums", blurb: "Songs that play one after another.", cards: () => LIB.albums.map((a) => groupCard(`#/album/${a.id}`, a, LIB.songs, "songs")) },
   songs: { emoji: "🎵", title: "Songs", blurb: "Sing and dance!", cards: () => newest(LIB.songs).map((s) => card(`#/song/${s.id}`, s)) },
-  hymns: { emoji: "🎶", title: "Hymns", blurb: "Tap one and sing along. The words light up.", cards: () => hymnsInOrder(seasonOn(seasonToday())?.id).map(hymnCard) },
+
 };
 
 // A course and a song of the day: the same for everyone on a given day, new the next day.
@@ -350,29 +318,24 @@ function viewHome() {
   // in a church season (Advent, Christmas, Lent…), the lesson and song of the day come from that season's own, when it has some (his ask, Dec 17)
   const se = seasonOn(seasonToday()), inSeason = (list) => { const fit = se ? list.filter((x) => matchesSeason(x, se.id)) : []; return fit.length ? fit : list; };
   const mine = inSeason(LIB.lessons), fresh = mine.filter((l) => !isClassic(l));   // a new lesson when the season has one, else a classic
-  const lesson = ofTheDay(fresh.length ? fresh : mine, 0), song = ofTheDay(inSeason(LIB.songs), 3), hymn = ofTheDay(hymnsOfSeason(se?.id), 5);
+  const lesson = ofTheDay(fresh.length ? fresh : mine, 0), song = ofTheDay(inSeason(LIB.songs), 3);
   const today = (href, label, item, extra = "") => `<a class="today-card" href="${href}">
         <span class="today-label">${label}</span>
         <span class="thumb"><img src="${esc(item.poster ?? "")}" alt=""></span>
         <span class="video-title">${esc(item.title)}</span>${extra}</a>`;
   app.innerHTML = `
     <section class="hero small-hero">
-      <h1 class="title">Watch</h1>
+      <h1 class="title">Faith</h1>
       <p class="lede">Lessons about the Faith, and songs to sing!</p>
     </section>
     ${searchBar()}
     <section class="today">
       ${lesson ? today(`#/lesson/${lesson.id}`, "📚 Lesson of the day", lesson, lesson.quiz ? `<span class="tag">📝 Quiz ${starsHtml(S.progress(lesson.id).stars)}</span>` : "") : ""}
       ${song ? today(`#/song/${song.id}`, "🎵 Song of the day", song) : ""}
-      ${hymn ? `<a class="today-card hymn-today" href="${hymnHref(hymn)}">
-        <span class="today-label">🎶 Hymn of the day</span>
-        ${hymnThumb(hymn)}
-        <span class="video-title">${esc(hymn.title)}</span><span class="tag">${hymnTag(hymn)}</span></a>` : ""}
     </section>
     ${seasonShelf()}
     <a class="ww-band" href="which-way/" aria-label="Play Which Way, Lord? Live a whole life, and find the road God made for you.">
       <img src="which-way/icon.svg" alt="" width="84" height="84"><span><b>Which Way, Lord?</b>Live a whole life, and find the road God made for you!</span><i aria-hidden="true">▶ Play</i></a>
-    ${carolTime() ? shelf("🎄", "Christmas carols", HYMN_CARDS.filter((h) => h.shelf === "christmas").map(hymnCard).join(""), "hymns") : ""}
     ${HOME_ROWS.map(homeRow).join("")}
     ${stickerBook()}
     ${STICKER_WORLD && !S.stickers().length ? `<p class="center"><a class="btn world-link" href="${STICKER_WORLD}">🌍 Play in Sticker World</a></p>` : ""}`;
@@ -393,15 +356,8 @@ function viewHome() {
 
 // ───────── "See all": every course, lesson, album or song on one page ─────────
 
-// The hymns page in sections, like Bell Tower's Songbook: Christmas carols first in Advent and Christmas.
-const HYMN_SHELVES = [["christmas", "🎄 Christmas carols"], ["advent", "🕯️ Advent"], ["lent", "✝️ Lent and Holy Week"], ["easter", "🌅 Easter and Pentecost"], ["echo", "🗣️ Sing and echo"], ["ours", "🎵 More songs"], ["hymns", "⛪ Hymns"], ["eastern", "🎶 Divine Liturgy and Eastern chant"], ["spiritual", "🙌 Spirituals"], ["fun", "🎈 Just for fun"]];
-function hymnSections() {
-  const se = seasonOn(seasonToday())?.id, now = ([id]) => (id === "christmas" ? carolTime() : id === (se === "holyweek" ? "lent" : se));
-  const seasonal = HYMN_SHELVES.slice(0, 4);
-  return [...seasonal.filter(now), ...HYMN_SHELVES.slice(4), ...seasonal.filter((s) => !now(s))]
-    .map(([id, title]) => ({ title, cards: HYMN_CARDS.filter((h) => h.shelf === id).map(hymnCard) })).filter((s) => s.cards.length);
-}
 function viewAll(kind) {
+  if (kind === "hymns") { location.replace("/sing/"); return; } // the hymns have their own page now (his ask, Jan 1, 2027)
   const L = LISTS[kind];
   if (!L) { location.hash = "#/"; return; }
   const cards = L.cards();
@@ -409,7 +365,7 @@ function viewAll(kind) {
     <section class="watch watch-library">
       <div class="watch-top"><a class="btn library-back" href="#/"><span aria-hidden="true">←</span> Back</a>
         <h1 class="watch-title collection-heading">All ${L.title.toLowerCase()}<span class="muted small course-of">${cards.length} ${L.title.toLowerCase()}</span></h1></div>
-      ${kind === "hymns" ? hymnSections().map((s) => `<h2 class="shelf-title">${s.title}</h2><div class="video-grid">${s.cards.join("")}</div>`).join("") : kind === "lessons" ? faithGroups().map(lessonGroup).join("") + sectionLinks() : `<div class="video-grid">${cards.join("")}</div>`}
+      ${kind === "lessons" ? faithGroups().map(lessonGroup).join("") + sectionLinks() : `<div class="video-grid">${cards.join("")}</div>`}
     </section>`;
   wireParties();
   speak(`All the ${L.title.toLowerCase()}.`);
@@ -1048,8 +1004,7 @@ if (STUDIO) addEventListener("message", (e) => {
   if (e.data.library) LIB = e.data.library;
   if (e.data.go && location.hash !== e.data.go) location.hash = e.data.go; else route();
 });
-const ownCards = loadOwnCards(HYMN_CARDS); // asked at the same time as the library, and waited for a moment at most
-fetch("data/library.json", { cache: "no-cache" }).then((r) => r.json()).then(async (j) => { await ownCards; LIB = inYearOrder(visible(j)); route(); if (STUDIO) parent.postMessage({ type: "studio-ready" }, location.origin); })
+fetch("data/library.json", { cache: "no-cache" }).then((r) => r.json()).then((j) => { LIB = inYearOrder(visible(j)); route(); if (STUDIO) parent.postMessage({ type: "studio-ready" }, location.origin); })
   .catch(() => { app.innerHTML = `<p class="center">Couldn't load the videos. Check the internet connection and try again.</p>`; });
 keepDockVisible();
 if (!STUDIO && "serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
