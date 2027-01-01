@@ -26,6 +26,8 @@ thumb:
     - { figure: child-girl-idle, size: 0.85, pos: [0, 0, 0.5], face: 0, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a36", dress: "#3f8a94", belt: "#2a5a62", shoes: "#3a2a20" } }
 
 images:
+  pocs: { file: images/pocs.jpg, credit: "Our Lady of Pócs, the weeping icon (1676), Saint Stephen's Cathedral, Vienna. Public domain" }
+  transfiguration: { file: images/transfiguration.jpg, credit: "The Transfiguration, old icon of the Carpathians. Public domain" }
   vladimir: { file: images/vladimir.jpg, credit: "Our Lady of Vladimir, icon (1100s), made brighter. Wikimedia Commons, public domain" }
   vladimir-close: { file: images/vladimir-close.jpg, credit: "Our Lady of Vladimir, icon (1100s), made brighter, detail. Wikimedia Commons, public domain" }
   duccio: { file: images/duccio.jpg, credit: "Duccio, the Rucellai Madonna (1285). Wikimedia Commons, public domain" }
@@ -37,7 +39,7 @@ images:
   raphael: { file: images/raphael.jpg, credit: "Raphael, the Small Cowper Madonna (about 1505). Wikimedia Commons, public domain" }
   raphael-faces: { file: images/raphael-faces.jpg, credit: "Raphael, the Small Cowper Madonna (about 1505), detail. Wikimedia Commons, public domain" }
   raphael-hills: { file: images/raphael-hills.jpg, credit: "Raphael, the Small Cowper Madonna (about 1505), detail. Wikimedia Commons, public domain" }
-  four: { file: images/four.jpg, credit: "Catacomb of Priscilla; Our Lady of Vladimir; Raphael; and our own picture. Wikimedia Commons, public domain" }
+  four: { file: images/four.jpg, credit: "Catacomb of Priscilla; Our Lady of Vladimir; Raphael; Our Lady of Pócs. Wikimedia Commons, public domain" }
 
 stage:
   mouths: true
@@ -76,7 +78,7 @@ stage:
       set: tserkva-inside
       paint: true
       props:
-        can3: { kit: easel-picture, mark: pic, icon: theotokos-icon, flowers: true }
+        can3: { kit: easel-picture, mark: pic, image: pocs }
         br3: { kit: paint-brush, mark: painter }
       cast:
         pp: { body: man-beard, figure: man-beard-idle, mark: painter, recolor: { "#3399cc": skin }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e0b48c", shirt: "#f0e8d8", belt: "#4a2c1a", shoes: "#3a2a20" } }
@@ -198,9 +200,9 @@ sections:
     say: "But the East changed, too! In the Carpathian Mountains, in the 1700s, Byzantine painters borrowed soft shadows and bright flowers from the West. In our own time, many churches have gone back to the older way. Now look at all four together. They are different, but they tell us one thing:"
     cues:
       - { at: 0, go: wood, camera: wide, holds: { br3: pp }, pp: hold-out, pk: { head: right } }
-      - { at: Byzantine painters, camera: easel, ease: 4, pk: point }
-      - { at: In our own, go: wall, camera: theotokos }
-      - { at: Now look, go: home, camera: art, picture: art, image: four }
+      - { at: in the 1700s, camera: painting, ease: 3, pk: point }
+      - { at: In our own, go: home, camera: art, mom: point, kid: hands-back, picture: art, image: transfiguration }
+      - { at: Now look, picture: art, image: four }
       - { at: but they tell, camera: art-quote, mom: stand, kid: stand }
 
   - id: quote-4
@@ -291,4 +293,4 @@ claims:
     in: [lead-4, quote-4, explain-4, same-q, teach]
     quotes:
       - { from: jn1, cite: "John 1:14", text: "And the Word became flesh and lived among us" }
-    note: "The fourth picture is our own drawing until he says yes to a real Carpathian icon of the 1700s."
+    note: "The fourth picture is the icon of Pócs; the copy for the village was painted in 1707."

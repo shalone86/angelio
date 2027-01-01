@@ -26,6 +26,8 @@ thumb:
     - { figure: host-mom-idle, size: 1.25, pos: [1.35, 0, 0.2], face: -0.4, look: { hair: "#1b1719", eyes: "#120d0b", skin: "#bd9068" } }
 
 images:
+  pocs: { file: images/pocs.jpg, credit: "Our Lady of Pócs, the weeping icon (1676), Saint Stephen's Cathedral, Vienna. Public domain" }
+  pocs-in: { file: images/pocs-in.jpg, credit: "Our Lady of Pócs, the weeping icon (1676), Saint Stephen's Cathedral, Vienna. Public domain" }
   sinai: { file: images/sinai.jpg, credit: "Christ of Sinai, icon (500s), Saint Catherine's Monastery. Wikimedia Commons, public domain" }
   sinai-face: { file: images/sinai-face.jpg, credit: "Christ of Sinai, icon (500s), Saint Catherine's Monastery, detail. Wikimedia Commons, public domain" }
   sinai-gentle: { file: images/sinai-gentle.jpg, credit: "Christ of Sinai, icon (500s), Saint Catherine's Monastery, detail. Wikimedia Commons, public domain" }
@@ -79,6 +81,9 @@ stage:
         jo: { body: man, figure: john-fisherman-idle, mark: john, pose: pray-standing, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
     pocs:
       set: tserkva-inside
+      pocs: true
+      props:
+        wp: { kit: wall-picture, mark: weeping, image: pocs-in, w: 0.66, h: 0.98 }
       cast:
         fa: { body: man-beard, figure: east-priest-phelonion-idle, mark: priest, recolor: { "#000011": hair, "#ffff33": "#d4a436" }, look: { hair: "#8a8078", eyes: "#2a1a10", skin: "#e0b48c", chasuble: "#2f5fa0" } }
         v1: { body: woman, figure: woman-veil-idle, mark: p1, pose: pray-standing, recolor: { "#f4efe6": "#f4f1e8" }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#8a3a4a", belt: "#3a2a20", shoes: "#5a4030" } }
@@ -217,9 +222,11 @@ sections:
   - id: lead-4
     say: "The last one comes from a village of Byzantine Catholics, called Pócs, in Hungary. In 1696, people at the Divine Liturgy saw tears on the face of the Virgin Mary in the icon. They came from far away to pray there. The emperor took the icon to Vienna, and the village got a copy. Then people saw tears on the copy, too! Can wood and paint do that?"
     cues:
-      - { at: 0, go: pocs, camera: wide, fa: hands-up }
-      - { at: saw tears, camera: icon, ease: 3.5, light: icon.tears }
-      - { at: They came, camera: wide, ease: 2.5, fa: pray-standing, v1: { head: up }, v4: pray-standing }
+      - { at: 0, camera: art, mom: point, kid: stand, picture: art, image: pocs }
+      - { at: In 1696, go: pocs, camera: wide, fa: hands-up }
+      - { at: saw tears, camera: weeping, ease: 2.4, light: icon.tears }
+      - { at: They came, fa: pray-standing, v1: { head: up }, v4: pray-standing }
+      - { at: to pray there, camera: wide, ease: 2.5 }
       - { at: The emperor, v3: hands-back, v5: { head: right } }
       - { at: Then people, v2: point, fa: { head: left } }
       - { at: Can wood, v4: think }
