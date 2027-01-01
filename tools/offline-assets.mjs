@@ -82,7 +82,7 @@ export function swAssets(swText, base = "/") {
 // The pages a family uses on a trip (the games and apps have their own workers). Add a page here and run
 //   node tools/offline-assets.mjs
 // to rewrite the hub worker's ASSETS (and bump its VERSION).
-export const HUB_PAGES = ["/", "/today/", "/today/build/", "/jesse-tree/", "/kids/", "/stickers/", "/math/", "/reading/", "/read-together/", "/trip/", "/privacy", "/terms"];
+export const HUB_PAGES = ["/", "/today/", "/today/build/", "/jesse-tree/", "/kids/", "/stickers/", "/math/", "/reading/", "/sing/", "/read-together/", "/trip/", "/privacy", "/terms"];
 // Pictures the pages build in code (not in their HTML): every sticker in Sticker World, and the kid faces' looks.
 export const HUB_FOLDERS = ["/stickers/art/", "/stickers/pics/", "/faces/"];
 // Loaded on demand from code with a computed name, or from a dialog (the Skill Search and its look), and the workers' shared part.

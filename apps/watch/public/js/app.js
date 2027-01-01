@@ -65,7 +65,7 @@ const courseEnd = (course) => partyOf(course)?.open ? { href: `#/course/${course
 
 const ABOUT = `
   <p><b>For all ages.</b></p>
-  <p><b>Watch & Sing</b> has short video lessons about the Faith, some in courses and some with a quiz, and songs and albums
+  <p><b>Watch</b> has short video lessons about the Faith, some in courses and some with a quiz, and songs and albums
     that play one after another.</p>
   <ul>
     <li><b>Lessons:</b> the video starts by itself. In a course, the next lesson starts after a short countdown. A quiz reads
@@ -357,7 +357,7 @@ function viewHome() {
         <span class="video-title">${esc(item.title)}</span>${extra}</a>`;
   app.innerHTML = `
     <section class="hero small-hero">
-      <h1 class="title">Watch &amp; Sing</h1>
+      <h1 class="title">Watch</h1>
       <p class="lede">Lessons about the Faith, and songs to sing!</p>
     </section>
     ${searchBar()}

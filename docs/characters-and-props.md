@@ -2704,7 +2704,7 @@ lesson wants it and uses a stand-in until it's made.
 - `font`: Font (built in code, SVG; Lesson: What Is the Trinity? (believe-3d), Sticker World)
 - `forgiveness-sunday`: Forgiveness sunday (built in code; Lesson: Is Halloween Pagan? (celebrate-3d), Lesson: What Is Lent? (celebrate-3d))
 - `forgiveness-vespers`: Forgiveness vespers (built in code; Lesson: Clean Monday and Great Lent (celebrate-3d))
-- `forty-days`: Forty days (built in code; Bell Tower, Watch & Sing)
+- `forty-days`: Forty days (built in code; Bell Tower, Watch & Sing, angelio.org (js/hymn-cards.js))
 - `francis-town`: Francis town (built in code; Lesson: Saint Francis and Saint Dominic (history-middle-3d))
 - `freedom-square`: Freedom square (built in code; Lesson: Constantine: the Church Set Free (history-3d))
 - `friars-adoration`: Friars adoration (built in code; Lesson: Saint Thomas Aquinas (history-middle-3d))

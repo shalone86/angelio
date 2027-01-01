@@ -1,0 +1,38 @@
+/* angelio.org/sing/ (the song pictures themselves are in hub.css: the home page shows them too) */
+.hero { padding-bottom: 8px; }
+.song-today { display: flex; align-items: center; gap: 18px; padding: 16px; border-radius: 28px; color: #fff; text-decoration: none; background: linear-gradient(120deg, #1e2a5a, #3d55b0); box-shadow: 0 7px 0 rgb(0 40 110 / .28); }
+.song-today:active { transform: translateY(4px); box-shadow: 0 3px 0 rgb(0 40 110 / .28); }
+.song-today .song-pic { flex: 0 0 34%; border-radius: 18px; }
+.st-words { flex: 1; min-width: 0; } .st-words small { display: block; font-weight: 800; }
+.st-words b { display: block; font: 800 clamp(1.35rem, 4.6vw, 2.1rem)/1.1 "Baloo 2", sans-serif; overflow-wrap: anywhere; }
+.st-go { flex: none; padding: 12px 24px; border-radius: 99px; background: #ffc93c; color: #3a2600; font: 800 1.4rem/1.2 "Baloo 2", sans-serif; box-shadow: 0 4px 0 #c98f10; }
+.song-find { position: relative; margin: 16px 0 0; } .song-find label { display: flex; align-items: center; gap: 8px; padding: 0 16px; min-height: 52px; border-radius: 99px; background: var(--card); color: var(--ink); }
+.song-find label:focus-within { outline: 4px solid #ffc83d; }
+.song-find input { flex: 1; min-width: 0; min-height: 52px; padding: 0 44px 0 0; border: 0; outline: 0; background: none; color: inherit; font: 700 1.05rem Nunito, sans-serif; appearance: none; }
+.song-find input::-webkit-search-cancel-button { display: none; }
+.song-find button { position: absolute; right: 4px; top: 4px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: inherit; font-size: 1.1rem; cursor: pointer; }
+.song-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; scroll-margin-top: 12px; }
+.song-pills button, .song-all { min-height: 44px; padding: 6px 15px; border: 0; border-radius: 99px; background: var(--card); color: var(--ink); font: 800 1rem Nunito, sans-serif; box-shadow: 0 3px 0 rgb(0 60 120 / .14); cursor: pointer; }
+.song-pills button[aria-pressed="true"] { background: #1f4fb8; color: #fff; }
+.finding .song-pills, .finding #top { display: none; }
+#songs h2 { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 24px 0 10px; font: 800 1.5rem/1.15 "Baloo 2", sans-serif; }
+.song-all { flex: none; font-size: .92rem; }
+.song-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 640px) { .song-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
+.song-card { position: relative; border-radius: 22px; overflow: hidden; background: var(--card); box-shadow: 0 5px 0 rgb(0 60 120 / .14); }
+.song-card a { display: block; height: 100%; min-height: 100%; padding-bottom: 12px; color: var(--ink); text-decoration: none; }
+.song-card b { display: block; padding: 10px 12px 2px; font: 800 1.1rem/1.15 "Baloo 2", sans-serif; }
+.song-card small { display: block; padding: 4px 52px 4px 12px; font-weight: 800; color: var(--muted); }
+.song-card.fun { background: #ffe9f3; } .song-card.fun a { color: #3c1028; } .song-card.fun small { color: #96215a; }
+.song-say { position: absolute; right: 6px; bottom: 6px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgb(47 125 224 / .14); font-size: 1.1rem; cursor: pointer; }
+.song-say.saying { animation: say-pulse .8s ease-in-out infinite; }
+.song-voice { position: absolute; right: 8px; top: 8px; padding: 2px 9px; border-radius: 99px; background: #fff; color: #12304a; font: 800 .8rem/1.5 Nunito, sans-serif; }
+.song-none { padding: 20px; text-align: center; font-weight: 700; }
+:is(.song-today, .song-card a, .song-pills button, .song-all, .song-say, .song-find button):focus-visible { outline: 4px solid #ffc83d; outline-offset: 2px; }
+.song-card a:focus-visible { outline-offset: -4px; }
+@media (max-width: 560px) {
+  .song-today { flex-wrap: wrap; gap: 10px 14px; padding: 12px; } .song-today .song-pic { flex-basis: 38%; } .st-go { flex: 1 0 100%; text-align: center; }
+  .song-voice span { display: none; }
+}
+@media (prefers-color-scheme: dark) { .song-card.fun { background: #43203a; } .song-card.fun a { color: #ffe3f1; } .song-card.fun small { color: #ffb3d6; } .song-say { background: #253a5c; } .song-pills button[aria-pressed="true"] { background: #6fb1ff; color: #08213f; } }
+@media (prefers-reduced-motion: reduce) { .song-say.saying { animation: none; } }

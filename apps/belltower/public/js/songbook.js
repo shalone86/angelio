@@ -198,11 +198,20 @@ export function lineSpan(track, line) {
 /** Beats of quiet before a repeated line starts again. */
 export const LOOP_GAP = 2;
 
-/** Opened from Watch & Sing's hymn cards (?from=watch): the back buttons lead there, not into the tower. */
-const fromWatch = () => { try { return new URLSearchParams(globalThis.location?.search ?? "").get("from") === "watch"; } catch { return false; } };
-const WATCH = "/watch/", MAKER = "/studio/songs/";
+/** Opened from the Sing page or Watch (?from=sing, ?from=watch): the back buttons lead there, not into the tower. */
+const FROM = { sing: ["/sing/", "Back to Sing"], watch: ["/watch/", "Back to Watch"] };
+const cameFrom = () => { try { return FROM[new URLSearchParams(globalThis.location?.search ?? "").get("from")] ?? null; } catch { return null; } };
+const fromSing = () => cameFrom() === FROM.sing;
+/** A song opened from the Sing page keeps that page's feather in the top bar, not the tower's name and menu. */
+function singBar() {
+  if (!fromSing() || document.body.classList.contains("from-sing")) return;
+  document.body.classList.add("from-sing");
+  const a = document.querySelector(".topbar .games-link-top");
+  if (a) { a.href = "/sing/"; a.title = "Sing"; a.setAttribute("aria-label", "All the songs"); a.querySelector("img").src = "/sing/icon.svg"; }
+}
+const MAKER = "/studio/songs/";
 /** Where ◀ leads: back to whoever opened the song. */
-const backTo = () => (fromStudio() ? [MAKER, "Back to the Song Maker"] : fromWatch() ? [WATCH, "Back to Watch and Sing"] : ["#/songs", "All songs"]);
+const backTo = () => (fromStudio() ? [MAKER, "Back to the Song Maker"] : cameFrom() ?? ["#/songs", "All songs"]);
 
 const SEASON_TAG = {
   christmas: "🎄 Christmas", easter: "🌅 Easter", lent: "🌿 Lent", ordinary: "⛪ Hymn",
@@ -227,6 +236,7 @@ export const lineEnds = (track) => track.words.map((_, li) => lineSpan(track, li
 // A gold star for singing a whole song (his idea, Dec 26, 2026): one star, never a score, because nobody is graded for singing.
 // starsOf() → { hymn id: times sung }; onSung(id) saves it and cheers.
 export function mountSongbook(app, hymnId = "", seasonId = churchYear().id, stars = {}) {
+  singBar();
   const known = !hymnId || HYMNS.some((h) => h.id === hymnId);
   let gone = false, stop = () => {};
   if (known || songsAnswered()) stop = mountSongs(app, hymnId, seasonId, stars);
@@ -262,7 +272,7 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
         <div class="songbook-jump">${shelves.map((s) => `<button type="button" class="sing-pill" data-jump="${s.id}">${s.title}</button>`).join("")}</div>
         ${shelves.map((s) => `<h2 class="songbook-shelf" id="shelf-${s.id}">${s.title}</h2>
         <div class="songbook-grid">${s.hymns.map(songCard).join("")}</div>`).join("")}
-        <p class="center">${fromStudio() ? `<a class="btn" href="${MAKER}">◀ Back to the Song Maker</a>` : fromWatch() ? `<a class="btn" href="${WATCH}">◀ Back to Watch &amp; Sing</a>` : `<a class="btn" href="#/menu">🏠 Back to the tower</a>`}</p>
+        <p class="center">${fromStudio() ? `<a class="btn" href="${MAKER}">◀ Back to the Song Maker</a>` : cameFrom() ? `<a class="btn" href="${cameFrom()[0]}">◀ ${cameFrom()[1]}</a>` : `<a class="btn" href="#/menu">🏠 Back to the tower</a>`}</p>
       </section>`;
     app.querySelectorAll("[data-jump]").forEach((b) => b.addEventListener("click", () => app.querySelector(`#shelf-${b.dataset.jump}`)?.scrollIntoView({ behavior: "smooth", block: "start" })));
     return () => {};
@@ -313,7 +323,7 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
           <h1>🎵 ${esc(hymn.title)}</h1>
           <p class="muted small">${esc(hymn.credit ?? "Public domain hymn")} · Sing along!</p>
         </div>
-        <a class="icon-btn" href="#/menu" aria-label="Tower menu">🏠</a>
+        <a class="icon-btn songbook-home" href="#/menu" aria-label="Tower menu">🏠</a>
       </div>
 
       <div class="sing-ribbon" aria-label="Scrolling words and notes">
@@ -345,7 +355,7 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
       ${hymn.own && hymn.id !== PREVIEW_ID ? `<p class="center"><a class="btn small ghosty" href="/leadsheet/?id=${encodeURIComponent(hymn.id)}">📄 Lead sheet</a></p>` : ""}
       <div class="sing-nav"${hymn.id === PREVIEW_ID ? " hidden" : ""}>
         <a class="btn small" href="#/songs/${prev.id}">◀ ${esc(prev.title)}</a>
-        <a class="btn small ghosty" href="#/songs">🎵 All Songs</a>
+        <a class="btn small ghosty" href="${fromSing() ? "/sing/" : "#/songs"}">🎵 All Songs</a>
         <a class="btn small" href="#/songs/${next.id}">${esc(next.title)} ▶</a>
       </div>
     </section>`;

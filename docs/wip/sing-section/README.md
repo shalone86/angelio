@@ -1,8 +1,13 @@
 # Sing: its own section? (his ideas, Jan 1, 2027)
 
-**Status:** a mock-up of the page (`mock.html`). **Next step:** his answers on the look, the name and where it goes; then build it at `/sing/`.
+**Status:** built on the branch: angelio.org/sing/, a Sing feather and box on the home page, "Watch & Sing" called "Watch" for now. **Next step:** his OK to go live;
+then the final name for Watch (the spoken "Watch and Sing" in `kit/today.js` waits for it).
 
-![The Sing page, a mock-up](mock.png)
+- Page: `hub/public/sing/`; shelves and cards: `hub/public/js/sing-cards.js`; songs: still Bell Tower's `hymns.js` (then `node tools/hymn-cards.mjs`).
+- A song opens in Bell Tower's sing-along (`/belltower/?from=sing#/songs/<id>`) with Sing's top bar. Bell Tower's 🎵 Songbook button opens Sing.
+- His albums and songs with videos stay in Watch (his pick). The Song Maker isn't linked: only he can save there.
+
+![The page and the home page](built.png)
 
 His words: "it's actually a good way for kids and adults to learn singing in a group… there's not much out there just for learning
 hymns easily", and the songs "can get bigger way faster than the others cuz there's a lot less review".

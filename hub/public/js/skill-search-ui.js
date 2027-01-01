@@ -39,7 +39,8 @@ const loadShared = loadOnce(async () => {
     ...Object.keys(TODAY_APPS).map(async (a) => { try { modules[a] = await import(`/${a}/js/today.js`); } catch { /* that app isn't reachable: leave it out */ } }),
     (async () => { try { const r = await fetch("/watch/data/library.json", { cache: "no-cache" }); if (r.ok) lib = await r.json(); } catch { /* Watch & Sing stays out */ } })(),
   ]);
-  index = mod.buildIndex(modules, lib);
+  const { HYMN_CARDS = [] } = await import("/js/hymn-cards.js").catch(() => ({}));
+  index = mod.buildIndex(modules, lib, HYMN_CARDS);
   load.mod = mod; load.labels = GRADE_LABELS;
   buildChips();
 });

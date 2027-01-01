@@ -42,7 +42,7 @@ export const TODAY_APPS = {
   measure: { name: "Measure", say: "Measure, Time and Money", emoji: "📏", save: "measure:v1", track: "math" },
   maps: { name: "Maps & Grids", say: "Maps and Grids", emoji: "🗺️", save: "maps:v1", track: "math" },
   // its lessons open at #/lesson/<id>, and one is done when it was watched through (settings.watched), not when it has stars
-  watch: { name: "Watch & Sing", say: "Watch and Sing", emoji: "📺", save: "watch:v1", track: "catechism", page: "lesson", watched: true },
+  watch: { name: "Watch", say: "Watch and Sing", emoji: "📺", save: "watch:v1", track: "catechism", page: "lesson", watched: true },
 };
 export const TRACKS = {
   language: { id: "language", title: "Language", emoji: "📖", order: ["letters", "read", "grammar", "spell", "write"] },

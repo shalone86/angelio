@@ -4,7 +4,7 @@
 export const SUBJECTS = [
   { id: "math", title: "Math", emoji: "🔢", color: "#ff8a00" },
   { id: "language", title: "Reading & Writing", emoji: "📖", color: "#14a37f" },
-  { id: "faith", title: "Watch & Sing", emoji: "🎵", color: "#ff7a59" },
+  { id: "faith", title: "Watch", emoji: "🎬", color: "#ff7a59" },
   { id: "history", title: "History", emoji: "🗺️", color: "#7c5cff" },
   // the games have their own page (angelio.org/games/); the home page has a box with the Games app, today's game and more
   { id: "games", title: "Games", emoji: "🎮", color: "#e0453f", page: "/games/" },
@@ -60,7 +60,7 @@ export const APP_LIST = [
     blurb: "Build, fix, and type sentences on the keyboard, write friendly letters, organize paragraphs, summarize, and plan essays.",
   },
   {
-    name: "Watch & Sing", path: "watch", subject: "faith", grades: "All ages", emoji: "🎵",
+    name: "Watch", path: "watch", subject: "faith", grades: "All ages", emoji: "🎬",
     blurb: "Catholic video lessons with little quizzes, and songs to sing along with.",
   },
   {

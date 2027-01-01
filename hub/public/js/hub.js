@@ -5,6 +5,10 @@ import { jingleOnce } from "./jingle.js";
 import { ofTheDay, lessonsOfTheDay } from "./day-picks.js";
 import { inProgress, doneToday, TRACKS } from "./today.js";
 import { initGamepad } from "./gamepad.js";
+import "./say.js"; // 🔊 on the tiles
+import { songsOfTheDay, songTile } from "./sing-cards.js";
+import { HYMN_CARDS } from "./hymn-cards.js";
+import { loadOwnCards } from "./own-songs.js";
 import { nextFact, factHtml } from "./did-you-know.js";
 
 initGamepad();
@@ -53,8 +57,14 @@ if (faithTiles) fetch("/watch/data/library.json").then((r) => r.json()).then((li
   const lessons = lib.lessons.filter((x) => !x.hidden), song = ofTheDay(lib.songs.filter((x) => !x.hidden), 3, today);
   faithTiles.insertAdjacentHTML("beforeend",
     lessonsOfTheDay(lessons, lib.courses, today).map((l) => dayTile(`/watch/#/lesson/${l.id}`, l.from || "Lesson", l.title, l.poster)).join("")
-    + (song ? dayTile(`/watch/#/song/${song.id}`, "Song of the day", song.title, song.poster) : ""));
+    + (song ? dayTile(`/watch/#/song/${song.id}`, "A song to watch", song.title, song.poster) : ""));
 }).catch(() => {});
+
+// Sing's box: the Sing page, then three songs, different every day (the season's own first).
+// The same song of the day as the Sing page: both wait for the Studio's songs and the list of who sings what.
+const singTiles = document.querySelector("#sing .tiles");
+if (singTiles) Promise.all([loadOwnCards(HYMN_CARDS).catch(() => {}), fetch("/api/hymns/sung").then((r) => r.json()).catch(() => ({}))]).then(([, sung]) =>
+  singTiles.insertAdjacentHTML("beforeend", songsOfTheDay(HYMN_CARDS, today, 3, (id) => !!sung?.[id]).map((c, i) => songTile(c, i ? "Try this song" : "Song of the day")).join("")));
 
 // Games' box, built like Watch & Sing's: the Games app card, today's game and two more, picked by date (Sticker World is the button below).
 const gameTile = (g, label) => `<div class="tile">
@@ -80,26 +90,6 @@ if (gamesTiles) {
 const soon = APP_LIST.filter((a) => !a.path && (subject ? a.subject === subject : a.subject !== "games")); // Games has its own coming-soon tiles
 document.getElementById("soon").innerHTML = soon.length ? `<section class="soon-row" aria-label="Coming soon"><h3>Coming soon</h3>
   <div>${soon.map((a) => `<span class="chip" title="${esc(a.blurb)}"><span aria-hidden="true">${a.emoji}</span> ${esc(a.name)}</span>`).join("")}</div></section>` : "";
-
-// 🔊 on a tile: the games' own voice (any app's /api/tts works through the hub), or the device voice.
-let playing;
-document.addEventListener("click", async (e) => {
-  const b = e.target.closest("[data-say]");
-  if (!b) return;
-  const text = b.dataset.say;
-  try { playing?.pause(); speechSynthesis?.cancel(); } catch { /* ignore */ }
-  b.classList.add("saying");
-  const done = () => b.classList.remove("saying");
-  try {
-    const r = await fetch(`/snap/api/tts?${new URLSearchParams({ text, voice: "", v: "4" })}`);
-    if (!r.ok) throw new Error("voice");
-    playing = new Audio(URL.createObjectURL(await r.blob()));
-    playing.onended = done;
-    await playing.play();
-  } catch {
-    try { const u = new SpeechSynthesisUtterance(text); u.onend = done; speechSynthesis.speak(u); } catch { done(); }
-  }
-});
 
 // A soft halo chime on the first tap of a visit (browsers don't allow sound before a tap).
 jingleOnce("angelio");

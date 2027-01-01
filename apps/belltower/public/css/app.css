@@ -422,3 +422,6 @@ body.bell-game .topbar { display: none; }
   .sing-rword.on { background: #f59e0b; color: #1c1204; }
   .sing-lyrics span.on { background: #f59e0b; color: #1c1204; }
 }
+
+/* A song opened from angelio.org/sing/ (songbook.js singBar): no tower name, menu or 🏠, just the way back to Sing */
+.from-sing .topbar :is(.brand, .nav), .from-sing .songbook-home { display: none; }

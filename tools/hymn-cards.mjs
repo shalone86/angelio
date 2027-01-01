@@ -8,6 +8,9 @@ import { singableHymns, shelfOf } from "../apps/belltower/public/js/songbook.js"
 import { cardOf } from "../apps/belltower/public/js/song-card.js";
 
 export const OUT = fileURLToPath(new URL("../apps/watch/public/js/hymn-cards.js", import.meta.url));
+/** The Sing page (angelio.org/sing/) has its own copies, so it works offline without Watch. */
+export const HUB_OUT = fileURLToPath(new URL("../hub/public/js/hymn-cards.js", import.meta.url));
+export const OWN = ["../apps/watch/public/js/own-songs.js", "../hub/public/js/own-songs.js"].map((p) => fileURLToPath(new URL(p, import.meta.url)));
 export function hymnCards() {
   return singableHymns().map((h) => cardOf(h, shelfOf(h)));
 }
@@ -17,6 +20,7 @@ export const HYMN_CARDS = ${JSON.stringify(hymnCards(), null, 1).replace(/\n\s+(
 `;
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  fs.writeFileSync(OUT, fileText());
-  console.log(`hymn cards: ${hymnCards().length} hymns → apps/watch/public/js/hymn-cards.js`);
+  for (const f of [OUT, HUB_OUT]) fs.writeFileSync(f, fileText());
+  fs.copyFileSync(...OWN);
+  console.log(`hymn cards: ${hymnCards().length} hymns → apps/watch/public/js/hymn-cards.js and hub/public/js/`);
 }

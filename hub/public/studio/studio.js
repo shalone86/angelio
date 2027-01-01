@@ -106,7 +106,7 @@ $("backupBtn").onclick = async () => {
       commits += j.commits ?? 0;
       if (j.soundsLeft > 0 && (j.ok || j.commits > 0)) { toast(`Backing up the recorded sounds… ${j.soundsLeft} to go`, 60000); continue; }
       if (!j.ok) toast(j.error, 12000); // says what wasn't backed up; everything else went
-      else toast(commits ? "Backed up to GitHub ✓ (Watch & Sing, lead sheets and sounds)" : "Everything was already backed up ✓", 6000);
+      else toast(commits ? "Backed up to GitHub ✓ (Watch, lead sheets and sounds)" : "Everything was already backed up ✓", 6000);
       break;
     }
   } catch { /* shown */ }
@@ -221,7 +221,7 @@ function seasonCard(col, x) {
     h("div", { class: "season-boxes", style: "display:flex;flex-wrap:wrap;gap:8px 18px" },
       ...SEASON_IDS.map((id, i) => h("label", { class: "row", style: "font-weight:700" }, boxes[i], `${SEASONS[id].emoji} ${SEASONS[id].label}`)),
       h("label", { class: "row", style: "font-weight:700" }, none, "🚫 Never seasonal")),
-    h("p", { class: "muted", style: "margin:6px 0 0;font-size:.85rem" }, "Leave all off to let Angelio guess from the title. It shows at the top of Watch & Sing during those seasons."),
+    h("p", { class: "muted", style: "margin:6px 0 0;font-size:.85rem" }, "Leave all off to let Angelio guess from the title. It shows at the top of Watch during those seasons."),
     guess));
   const g = guessSeasons(x, tab === "lessons" ? lib.courses.filter((c) => c.items.includes(x.id)).map((c) => c.title).join(" ") : "");
   if (!x.seasons) guess.textContent = g.length ? `Right now Angelio guesses: ${g.map((id) => SEASONS[id].label).join(", ")}.` : "Right now Angelio guesses: not seasonal.";
