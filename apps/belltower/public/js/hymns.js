@@ -488,7 +488,7 @@ export const HYMNS = [
       [
         "Then _ did _ they _ know as- _ sur- _ ed- ly",
         "With- _ in _ that house _ the King _ did lie;",
-        "One _ en- _ tered _ it them _ for _ to see,",
+        "One _ en- _ tered _ in then _ for _ to see,",   // our source misprints this "it them"
         "And _ found _ the Babe _ in pov- _ er- ty.",
         "No- _ el, _ No- _ el, No- _ el, No- el,",
         "Born is the King _ of Is- _ ra- el.",
