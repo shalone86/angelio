@@ -684,7 +684,7 @@
    *  shadows that are redrawn every few frames, and a steady 30 a second. While it keeps up, the picture gets sharper step by step, up to full
    *  HD ("really low poly", his next note); slow, one step lighter, and that sharp isn't tried again. Anywhere else nothing changes.
    *  Lighter that isn't quicker goes back (then it's not the picture that is slow). ?fps=1 shows the numbers in a corner, ?fps=0 hides them.
-   *  `ease` (Which Way, Lord?, slow on his iPad, Jan 1, 2027): a phone, tablet or computer starts at its best picture, and only when it can't keep up
+   *  `ease` (Which Way, Lord? and the lessons, slow on his iPad, Jan 1, 2027): a phone, tablet or computer starts at its best picture, and only when it can't keep up
    *  goes a step down EASE: fewer pixels, then quick shadows (the soft ones are about 3/4 of the work), drawn every other frame, then fewer pixels again. It stays there for the visit (no going back and
    *  forth). When even the last step is no quicker, the picture isn't what is slow (a battery saver holds it at 30): back to the best one.
    *  ready(now, scene): draw this frame? ratio(h, most): pixels per page pixel. took(think, draw): how long they took, for the corner. */
@@ -697,14 +697,16 @@
     const lighter = () => PACE[level], shadows = () => { renderer.shadowMap.enabled = !!lighter().every; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true; };
     if (tv) { quick = true; renderer.shadowMap.type = THREE.BasicShadowMap; renderer.debug.checkShaderErrors = false; shadows(); } else renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     let step = 0, slow = 0, gaps = [], eased = tv || !ease;                       // slow: how slow it was at the best picture; eased: done trying
+    const madeFor = new WeakMap();                                      // each scene's shadows, as they were last made: a lesson's other rooms change when it cuts to them
+    function freshen(sc) { const type = renderer.shadowMap.type; if ((madeFor.get(sc) ?? THREE.PCFSoftShadowMap) !== type) sc.traverse((o) => { for (const x of [].concat(o.material ?? [])) x.needsUpdate = true; }); madeFor.set(sc, type); }
     function easeTo(to, sc) {
       step = to; keep("angelio-ease", to); const e = EASE[to], m = renderer.shadowMap, type = e.quick ? THREE.BasicShadowMap : THREE.PCFSoftShadowMap;
       m.autoUpdate = e.every === 1; m.needsUpdate = true;
-      if (m.type !== type) { m.type = type; sc?.traverse((o) => { for (const x of [].concat(o.material ?? [])) x.needsUpdate = true; }); }
+      m.type = type; if (sc) freshen(sc);
       gaps = []; since = last; changed();
     }
     function easing(now, sc) {
-      if (sc !== scene) { scene = sc; since = now; gaps = []; count = 0; }
+      if (sc !== scene) { scene = sc; since = now; gaps = []; count = 0; freshen(sc); }
       const gap = now - last; last = now; if (EASE[step].every > 1 && count++ % EASE[step].every === 0) renderer.shadowMap.needsUpdate = true;
       if (eased || now - since < 1500 || gap > 1000) return;             // a scene just built, or the page was away
       gaps.push(gap); if (gaps.length < 50 && (gaps.length < 8 || now - since < 4000)) return;
