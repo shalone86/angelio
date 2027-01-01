@@ -57,11 +57,11 @@ function clear() {
 }
 function build(scene) {
   clear();
-  stage = window.LessonCore.buildStage(THREE, lessonOf(scene, data), { images: {} }); set = last.set; clock = 0; fit(); draw();
+  stage = window.LessonCore.buildStage(THREE, lessonOf(scene, data), { images: {} }); set = last.set; clock = 0; fit(); gl.shadowMap.needsUpdate = true; draw();
 }
 function photo() {
   const c = document.createElement("canvas"), w = 640, h = 400, k = Math.max(w / W, h / H); c.width = w; c.height = h;
-  draw(); c.getContext("2d").drawImage(view, (w - W * k) / 2, (h - H * k) * 0.35, W * k, H * k); return c.toDataURL("image/jpeg", 0.82);
+  gl.shadowMap.needsUpdate = true; draw(); c.getContext("2d").drawImage(view, (w - W * k) / 2, (h - H * k) * 0.35, W * k, H * k); return c.toDataURL("image/jpeg", 0.82);
 }
 
 // ───────── a church bell, and soft music under it all (the lessons' own music, js/lesson3d/music.js) ─────────
@@ -236,7 +236,7 @@ $("again").onclick = async () => {
 (async () => {
   fade.classList.add("on");
   try { await load(); } catch { fade.firstElementChild.textContent = navigator.onLine ? "This game couldn't load. Try again in a minute." : "Connect to the internet to play the first time."; fade.classList.add("age"); return; }
-  gl = new THREE.WebGLRenderer({ canvas: view, antialias: true }); gl.shadowMap.enabled = true; pace = window.LessonCore.pace(THREE, gl, { changed: () => fit() }); ortho = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 120);
+  gl = new THREE.WebGLRenderer({ canvas: view, antialias: true }); gl.shadowMap.enabled = true; pace = window.LessonCore.pace(THREE, gl, { ease: true, changed: () => fit() }); ortho = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 120);
   const saved = S.settings().life; try { L = saved?.v === 1 && !sceneOf(saved).end ? saved : newLife(); } catch { L = newLife(); }   // back in the middle of a life: right where it was
   window.WhichWay = { get life() { return L; }, jump(at, more = {}) { Object.assign(L, more, { at }); show(); }, at(t) { clock = t; draw(); }, get stage() { return stage; }, get clock() { return clock; } };
   requestAnimationFrame(frame); show();

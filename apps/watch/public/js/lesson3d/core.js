@@ -684,25 +684,47 @@
    *  shadows that are redrawn every few frames, and a steady 30 a second. While it keeps up, the picture gets sharper step by step, up to full
    *  HD ("really low poly", his next note); slow, one step lighter, and that sharp isn't tried again. Anywhere else nothing changes.
    *  Lighter that isn't quicker goes back (then it's not the picture that is slow). ?fps=1 shows the numbers in a corner, ?fps=0 hides them.
+   *  `ease` (Which Way, Lord?, slow on his iPad, Jan 1, 2027): a phone, tablet or computer starts at its best picture, and only when it can't keep up
+   *  goes a step down EASE: fewer pixels, then quick shadows (the soft ones are about 3/4 of the work), drawn every other frame, then fewer pixels again. It stays there for the visit (no going back and
+   *  forth). When even the last step is no quicker, the picture isn't what is slow (a battery saver holds it at 30): back to the best one.
    *  ready(now, scene): draw this frame? ratio(h, most): pixels per page pixel. took(think, draw): how long they took, for the corner. */
   const PACE = [{ h: 1080, every: 2 }, { h: 900, every: 2 }, { h: 720, every: 2 }, { h: 540, every: 3 }, { h: 432, every: 0 }], PACE0 = 2;
-  function pace(THREE, renderer, { tv = onTv(), changed = () => {} } = {}) {
+  const EASE = [{ k: 1, every: 1 }, { k: 0.8, every: 1 }, { k: 0.8, every: 2, quick: true }, { k: 0.6, every: 2, quick: true }], EASE_LOW = 0.75;   // never under 3/4 of a page pixel
+  function pace(THREE, renderer, { tv = onTv(), ease = false, changed = () => {} } = {}) {
     const keep = (k, v) => { try { const at = k === "angelio-pace5" ? localStorage : sessionStorage; if (v !== undefined) at.setItem(k, v); return at.getItem(k); } catch { return null; } };   // how sharp it got is remembered for next time
     const ask = typeof location === "undefined" ? null : /[?&]fps=([01])/.exec(location.search)?.[1]; if (ask) keep("angelio-fps", ask);
     let level = tv ? Math.min(PACE.length - 1, Math.max(0, Number(keep("angelio-pace5") ?? PACE0) || 0)) : -1, top = 0, last = 0, n = 0, sum = 0, before = 0, settled = false, scene = null, since = 0, count = 0, tag = null, seen = 0, seenAt = 0, think = 0, draw = 0, frames = 0, framesAt = 0, tall = 0;
     const lighter = () => PACE[level], shadows = () => { renderer.shadowMap.enabled = !!lighter().every; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true; };
     if (tv) { quick = true; renderer.shadowMap.type = THREE.BasicShadowMap; renderer.debug.checkShaderErrors = false; shadows(); } else renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    let step = 0, slow = 0, gaps = [], eased = tv || !ease;                       // slow: how slow it was at the best picture; eased: done trying
+    function easeTo(to, sc) {
+      step = to; keep("angelio-ease", to); const e = EASE[to], m = renderer.shadowMap, type = e.quick ? THREE.BasicShadowMap : THREE.PCFSoftShadowMap;
+      m.autoUpdate = e.every === 1; m.needsUpdate = true;
+      if (m.type !== type) { m.type = type; sc?.traverse((o) => { for (const x of [].concat(o.material ?? [])) x.needsUpdate = true; }); }
+      gaps = []; since = last; changed();
+    }
+    function easing(now, sc) {
+      if (sc !== scene) { scene = sc; since = now; gaps = []; count = 0; }
+      const gap = now - last; last = now; if (EASE[step].every > 1 && count++ % EASE[step].every === 0) renderer.shadowMap.needsUpdate = true;
+      if (eased || now - since < 1500 || gap > 1000) return;             // a scene just built, or the page was away
+      gaps.push(gap); if (gaps.length < 50 && (gaps.length < 8 || now - since < 4000)) return;
+      const even = gaps.sort((a, b) => a - b).slice(0, Math.floor(gaps.length * 0.9)), is = even.reduce((a, b) => a + b) / even.length;   // without the odd hiccup
+      gaps = []; if (is < 21) return;                                   // 48 a second or more is fine
+      if (!step) slow = is;
+      if (step < EASE.length - 1) easeTo(step + 1, sc); else { eased = true; if (slow && is > slow * 0.92) easeTo(0, sc); }
+    }
+    if (!eased) { const was = Number(keep("angelio-ease")) || 0; if (EASE[was] && was) easeTo(was); }
     function go(to, sc) {
       const had = renderer.shadowMap.enabled; level = to; keep("angelio-pace5", level); shadows();
       if (had !== renderer.shadowMap.enabled) sc?.traverse((o) => { for (const m of [].concat(o.material ?? [])) m.needsUpdate = true; });
       n = sum = 0; since = last; changed();
     }
     return {
-      tv, get level() { return level; },
-      ratio: (h, most = 2) => { const full = Math.min((typeof devicePixelRatio === "undefined" ? 1 : devicePixelRatio) || 1, most); tall = (h || 0) * full; return tv && h ? Math.min(full, lighter().h / h) : full; },
+      tv, get level() { return tv ? level : step; },
+      ratio: (h, most = 2) => { const full = Math.min((typeof devicePixelRatio === "undefined" ? 1 : devicePixelRatio) || 1, most); tall = (h || 0) * full; return tv && h ? Math.min(full, lighter().h / h) : Math.max(full * EASE[step].k, Math.min(full, EASE_LOW)); },
       ready(now, sc) {
         if (keep("angelio-fps") === "1") { seen++; if (now - seenAt > 1000) { show(now); seenAt = now; seen = 0; } }
-        if (!tv) return true;
+        if (!tv) { if (ease) easing(now, sc); return true; }
         if (sc !== scene) { scene = sc; since = now; n = sum = 0; count = 0; }
         const gap = now - last; if (gap < 1000 / 31) return false;       // 30 even steps look calmer than 40 uneven ones
         last = now; if (lighter().every && count++ % lighter().every === 0) renderer.shadowMap.needsUpdate = true;
@@ -720,7 +742,7 @@
     function show(now) {
       if (!tag) { tag = document.createElement("div"); tag.style.cssText = "position:fixed;left:8px;top:8px;z-index:99;background:#000c;color:#fff;font:700 18px/1.35 monospace;padding:6px 12px;border-radius:10px;white-space:pre;pointer-events:none"; document.body.append(tag); }
       const s = renderer.getDrawingBufferSize(new THREE.Vector2()), g = renderer.getContext(), x = g.getExtension("WEBGL_debug_renderer_info"), sec = (now - framesAt) / 1000;
-      tag.textContent = `${Math.round((tv ? frames : seen) / sec)} pictures a second${tv ? ` (level ${level})` : ""}\n${s.x} x ${s.y} on a ${screen.width * devicePixelRatio} x ${screen.height * devicePixelRatio} screen\nthink ${think.toFixed(0)} ms, draw ${draw.toFixed(0)} ms, last build ${(built / 1000).toFixed(1)} s, first picture ${(first / 1000).toFixed(1)} s\n${x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : ""}\n${(/\(([^)]*)\)/.exec(navigator.userAgent) || ["", navigator.userAgent])[1]}`;
+      tag.textContent = `${Math.round((tv ? frames : seen) / sec)} pictures a second${tv ? ` (level ${level})` : ease ? ` (step ${step})` : ""}\n${s.x} x ${s.y} on a ${screen.width * devicePixelRatio} x ${screen.height * devicePixelRatio} screen\nthink ${think.toFixed(0)} ms, draw ${draw.toFixed(0)} ms, last build ${(built / 1000).toFixed(1)} s, first picture ${(first / 1000).toFixed(1)} s\n${x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : ""}\n${(/\(([^)]*)\)/.exec(navigator.userAgent) || ["", navigator.userAgent])[1]}`;
       frames = 0; framesAt = now;
     }
   }
