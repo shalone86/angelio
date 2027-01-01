@@ -94,14 +94,15 @@ export const hymnLang = (s) => (/^[a-z]{2,3}$/.test(String(s ?? "")) ? String(s)
 export const MAX_HYMN_BYTES = 30 * 1024 * 1024;
 /** The lead: seconds of the recording before the first note. */
 const cleanLead = (v) => (Number.isFinite(Number(v)) ? Math.round(Math.max(0, Math.min(30, Number(v))) * 1000) / 1000 : 0);
-/** The list of recordings with only what belongs in it: { [hymn id]: { [lang]: { lead, saved, bytes, synthetic? } } } (synthetic: a cloned voice; the Songbook tells grown-ups. do: the MIDI note do is sung on, when it isn't the guide's key). */
+const cleanVerses = (v) => Number.isInteger(v) && v >= 1 && v <= 20;
+/** The list of recordings with only what belongs in it: { [hymn id]: { [lang]: { lead, saved, bytes, synthetic? } } } (synthetic: a cloned voice; the Songbook tells grown-ups. do: the MIDI note do is sung on, when it isn't the guide's key. verses: how many verses it sings, when not all: the Songbook then plays a turnaround and the kids sing on). */
 export function cleanSung(doc) {
   const out = {};
   for (const [id, langs] of Object.entries(doc && typeof doc === "object" && !Array.isArray(doc) ? doc : {})) {
     if (!hymnId(id) || !langs || typeof langs !== "object") continue;
     for (const [lang, v] of Object.entries(langs)) {
       if (!hymnLang(lang) || !v || typeof v !== "object" || typeof v.saved !== "string") continue;
-      (out[id] ??= {})[lang] = { lead: cleanLead(v.lead), saved: v.saved.slice(0, 40), bytes: Math.max(0, Math.round(Number(v.bytes) || 0)), ...(v.synthetic === true ? { synthetic: true } : {}), ...(Number.isInteger(v.do) && v.do >= 24 && v.do <= 84 ? { do: v.do } : {}) };
+      (out[id] ??= {})[lang] = { lead: cleanLead(v.lead), saved: v.saved.slice(0, 40), bytes: Math.max(0, Math.round(Number(v.bytes) || 0)), ...(v.synthetic === true ? { synthetic: true } : {}), ...(Number.isInteger(v.do) && v.do >= 24 && v.do <= 84 ? { do: v.do } : {}), ...(cleanVerses(v.verses) ? { verses: v.verses } : {}) };
     }
   }
   return out;
@@ -255,9 +256,11 @@ async function studioRoutes(request, url, env) {
     if (old) await env.WATCH_MEDIA.put(`content/hymns/history/${id}-${lang}-${stamp()}.wav`, await old.arrayBuffer(), { httpMetadata: { contentType: "audio/wav" } });
     await env.WATCH_MEDIA.put(hymnAudioKey(id, lang), bytes, { httpMetadata: { contentType: "audio/wav" } });
     const sung = await readSung(env);
-    (sung[id] ??= {})[lang] = { lead: cleanLead(q("lead")), saved: new Date().toISOString(), bytes: bytes.length };
-    await writeSung(env, sung);
-    return json({ ok: true, sung });
+    const num = (k) => (q(k) ? Number(q(k)) : undefined);
+    (sung[id] ??= {})[lang] = { lead: cleanLead(q("lead")), saved: new Date().toISOString(), bytes: bytes.length, verses: num("verses"), do: num("do") };
+    const kept = cleanSung(sung);
+    await writeSung(env, kept);
+    return json({ ok: true, sung: kept });
   }
   if (route === "POST /hymns/lead" || route === "POST /hymns/remove") {
     let body;

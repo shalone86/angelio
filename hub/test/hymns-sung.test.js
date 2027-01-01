@@ -71,3 +71,14 @@ test("a cloned voice stays marked when its timing is nudged, and the mark goes w
   const own = await (await admin("/hymns/audio?id=joyful&lang=en&lead=1", { method: "POST", body: wav(50) })).json();
   assert.ok(!("synthetic" in own.sung.joyful.en));
 });
+
+test("a recording can sing only the first verses, in its own key", async () => {
+  const s = await (await admin("/hymns/audio?id=joyful&lang=en&lead=1&verses=1&do=53", { method: "POST", body: wav(50) })).json();
+  assert.equal(s.sung.joyful.en.verses, 1);
+  assert.equal(s.sung.joyful.en.do, 53);
+  const nudged = await (await admin("/hymns/lead", { method: "POST", body: JSON.stringify({ id: "joyful", lang: "en", lead: 0.7 }) })).json();
+  assert.equal(nudged.sung.joyful.en.verses, 1, "kept when its timing is nudged");
+  const all = await (await admin("/hymns/audio?id=joyful&lang=en&lead=1", { method: "POST", body: wav(50) })).json();
+  assert.ok(!("verses" in all.sung.joyful.en) && !("do" in all.sung.joyful.en), "a new take of every verse");
+  assert.ok(!("verses" in cleanSung({ a: { en: { saved: "s", verses: "x" } } }).a.en));
+});
