@@ -1,6 +1,8 @@
 # Sing: its own section? (his ideas, Jan 1, 2027)
 
-**Status:** he picked the Sing section to build first. **Next step:** plan and a picture of it for him.
+**Status:** a mock-up of the page (`mock.html`). **Next step:** his answers on the look, the name and where it goes; then build it at `/sing/`.
+
+![The Sing page, a mock-up](mock.png)
 
 His words: "it's actually a good way for kids and adults to learn singing in a group… there's not much out there just for learning
 hymns easily", and the songs "can get bigger way faster than the others cuz there's a lot less review".
