@@ -4182,6 +4182,84 @@ MAKERS.update({f"mother-teresa-{_p}": (lambda _p=_p: mother_teresa(_p)) for _p i
 MAKERS["saint-john-xxiii-idle"] = john_xxiii
 
 
+# ---- Icons and Sacred Art (Jan 1, 2027) --------------------------------------------------------------------------------
+def john_damascus(pose="idle"):
+    """Saint John of Damascus, as his icons show him: a monk in brown with a dark cloak behind, a gray beard, and the striped cloth of
+    the East wound round his head. `writing`: he sits at his desk."""
+    ROBE, HOOD, CORD = "#7a5236", "#3a2c24", "#2a1c14"
+    h, k, p, fs = monk_writing(ROBE, HOOD, CORD, BEARD=True) if pose == "writing" else monk(ROBE, HOOD, CORD, True, pose)
+    fs = put_hat(fs, "turban"); out = []
+    for f in fs:
+        top = head_at(f)[0]; back = max(y for _, y, z, c in f if c == ROBE)
+        out.append([(x, y, z, ("#6f84a8" if (x + z) % 3 == 0 else "#e6dcc6") if c in ("#f4f1e8", "#2f5fae") and z >= top - 1 else HOOD if c == ROBE and y == back and pose != "writing" else c) for x, y, z, c in f])
+    return h, k, p, out
+
+
+def boy_emperor(pose="idle"):
+    """Little Emperor Michael (843), whose mother Theodora ruled for him: his boy in a purple robe with a gold hem, and a small crown."""
+    h, k, p, fs = dressed_as(f"child-{pose}", "#7c2c5c", shoes="#6a2450", belt=GOLD)
+    return h, k, p, put_hat(fs, "crown-red")
+
+
+def painter(pose="idle", robe="#8a3a2e", cap="#7a2a24"):
+    """A painter of Italy about the year 1300: a red tunic, a linen apron with spots of paint, and a soft cap."""
+    h, k, p, fs = dressed_as(f"man-{pose}", robe, shoes=LEATHER, belt="#e8dcc0"); fs = put_hat(fs, "beret"); out = []
+    for f in fs:
+        top = head_at(f)[0]; v = {(x, y, z): c for x, y, z, c in f}; body = [q for q, c in v.items() if c in (robe, "#e8dcc0")]; front = min(y for _, y, _ in body)
+        for q in body:
+            if q[1] == front and 2 <= q[0] <= 4 and q[2] < top - 4: v[q] = {0: "#2f56a8", 1: "#e0b040"}.get((q[0] * 5 + q[2] * 3) % 7, "#e8dcc0")
+        for q, c in list(v.items()):
+            if q[2] >= top - 1 and c in ("#c0262d", "#7a1218"): v[q] = cap
+        out.append([(*q, c) for q, c in v.items()])
+    return h, k, p, out
+
+
+def sculptor(pose="idle"):
+    """Michelangelo about 1499: a young man with a short dark beard, a blue shirt white with marble dust, and a leather apron."""
+    h, k, p, fs = dressed_as(f"man-beard-{pose}", "#5a7488", shoes=LEATHER, belt="#6a4226"); out = []
+    for f in fs:
+        v = {(x, y, z): c for x, y, z, c in f}; top = head_at(f)[0]; body = [q for q, c in v.items() if c in ("#5a7488", "#6a4226")]; front = min(y for _, y, _ in body)
+        for q in body:
+            if q[1] == front and 2 <= q[0] <= 4 and q[2] < top - 4: v[q] = "#8a5a34"
+            elif (q[0] * 3 + q[1] * 5 + q[2] * 7) % 6 == 0: v[q] = "#a8b4bc"
+        out.append([(*q, c) for q, c in v.items()])
+    return h, k, p, out
+
+
+def emperor_leo(pose="idle"):
+    """Emperor Leo the Third (about 730), who had the icons taken down: the long robe of an emperor in deep blue with a red cloak, the crown,
+    and a brown beard."""
+    h, k, p, fs = justinian(pose); _, _, _, mb = read(f"man-beard-{pose}"); out = []
+    new = {"#6a2450": "#22406e", "#7c2c5c": "#2a4f86", "#8a3868": "#3560a0", "#46163a": "#8e2422"}
+    beard = [(x, y, z - head_at(f)[0]) for f in mb[:1] for x, y, z, c in f if c == HAIR and z < head_at(f)[0] - 1 and y <= 2]
+    for f in fs:
+        (top, dx), v = head_at(f), {(x, y, z): new.get(c.lower(), c) for x, y, z, c in f}
+        for x, y, z in beard: v[(x + dx, y, z + top)] = HAIR
+        out.append([(*q, c) for q, c in v.items()])
+    return h, k, p, out
+
+
+def empress(robe, fold, panel, crown):
+    """An empress of Constantinople, as in the mosaics: his veiled woman in a stiff silk robe with a wide gold band down the front set with
+    jewels, a white veil and a crown. Irene (787) in green, Theodora (843) in red."""
+    h, k, p, fs = woman_veil("idle"); out = []
+    for f in fs:
+        body = [q[:3] for q in f if q[3] in (DRESS, BELT, SHOES)]; front = min(y for _, y, _ in body); v = {}
+        for x, y, z, c in f:
+            if c in (DRESS, BELT, SHOES): c = (panel if z % 2 else GOLD) if y == front and x == 3 else GOLD if c == SHOES or z == 0 or c == BELT else fold if (x + y) % 3 == 0 else robe
+            v[(x, y, z)] = c
+        out.append([(*q, c) for q, c in v.items()])
+    return h, k, p, put_hat(out, crown)
+
+
+CROWNED += ("boy-emperor", "emperor-leo", "empress-irene", "empress-theodora")
+MAKERS.update({"empress-irene-idle": lambda: empress("#2f7a5c", "#28694f", "#c0262d", "crown-red"), "empress-theodora-idle": lambda: empress("#a82c3c", "#922434", "#2f6ab0", "crown-blue")})
+MAKERS.update({"emperor-leo-idle": emperor_leo})
+MAKERS.update({"john-damascus-idle": john_damascus, "john-damascus-writing": lambda: john_damascus("writing"), "john-damascus-walk": lambda: john_damascus("walk"),
+               "boy-emperor-idle": boy_emperor, "boy-emperor-walk": lambda: boy_emperor("walk"), "painter-giotto-idle": painter, "painter-florence-idle": lambda: painter(robe="#3f5f8a", cap="#2c3a5a"),
+               "sculptor-michelangelo-idle": sculptor})
+
+
 if __name__ == "__main__":
     for name in (sys.argv[1:] or MAKERS):  # no names: make them all
         path = os.path.join(ROOT, "hub", "public", "studio", "variations", name + ".vox")

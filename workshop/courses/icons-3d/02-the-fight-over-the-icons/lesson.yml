@@ -1,0 +1,343 @@
+# Icons and Sacred Art, lesson 2 (Jan 1, 2027). Mom tells it in her studio; the story goes to Hagia Sophia (730), the cell of Saint John of Damascus, a prison, the council of 787, the procession of 843, and a procession today.
+title: "The Fight over the Icons"
+slug: the-fight-over-the-icons
+status: draft
+course: icons-3d
+number: 2
+excerpt: >-
+  Iconoclasm, the time when icons were banned and broken, who defended them, and how they came home. For kids.
+watch_id: the-fight-over-the-icons-3d
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, easter-vigil-night, soldiers, saints, brave-martyrs, teachers-monks, history-saints, clean-monday, teachers-monks-2, knights-friars, middle-benedict, middle-sophia, middle-gregory, middle-slavs, middle-friars, church-walk, knights-friars-2, history-saints, whole-world, whole-world-2, whole-world-3, missions-voyages, missions-lima, modern-carmel, modern-grotto, modern-hidden, what-is-prayer, icons, icon-places]
+kicker: Icons and Sacred Art · Lesson 2
+voice:
+  speaker: "qwen:wife-e"
+  cast: { happy: { speaker: "qwen:wife-x", host: true } }   # her excited voice, a few lines
+  respell: { Hagia: Hahgya, Byzantine: Bizenteen, "730": seven thirty, "787": seven eighty seven, "815": eight fifteen, "843": eight forty three }
+music: { song: holy-god, volume: 0.08 }
+thumb:
+  bg: ["#8a3414", "#e07a2e", "#ffe6b0"]
+  title: "The Fight over the Icons"
+  cam: [0.0, 0.05, 1.0]
+  zoom: 1.3
+  lower: 12
+  hero:
+    - { kit: art-frame, image: sinai, w: 1.5, h: 1.85, pos: [0, 1.0, -0.2], face: 0 }
+    - { figure: emperor-leo-idle, size: 1.25, pos: [-1.3, 0, 0.2], face: 0.45, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#d8a878" } }
+    - { figure: empress-theodora-idle, size: 1.25, pos: [1.3, 0, 0.2], face: -0.4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878" } }
+
+images:
+  sinai: { file: images/sinai.jpg, credit: "Christ of Sinai, icon (500s), Saint Catherine's Monastery. Wikimedia Commons, public domain" }
+  chludov: { file: images/chludov.jpg, credit: "An icon being whitewashed, Chludov Psalter (800s). Wikimedia Commons, public domain" }
+  chludov-close: { file: images/chludov-close.jpg, credit: "An icon being whitewashed, Chludov Psalter (800s), detail. Wikimedia Commons, public domain" }
+  damascus: { file: images/damascus.jpg, credit: "Saint John of Damascus, fresco, Mount Athos. Wikimedia Commons, public domain" }
+  council: { file: images/council.jpg, credit: "The Council of Nicaea of 787, Menologion of Basil II (about 985). Wikimedia Commons, public domain" }
+  skylitzes: { file: images/skylitzes.jpg, credit: "The emperor and the patriarch argue about icons, Skylitzes Chronicle (1100s). Wikimedia Commons, public domain" }
+  triumph: { file: images/triumph.jpg, credit: "The Triumph of Orthodoxy, icon (about 1400). Wikimedia Commons, public domain" }
+
+stage:
+  mouths: true
+  host: mom
+  set: icon-studio
+  cast:
+    mom: { body: woman, figure: host-mom-idle, mark: art-side, hidden: true, poses: { sheet: host-mom-poses }, look: { hair: "#1b1719", eyes: "#120d0b", skin: "#bd9068" } }
+    kid: { body: child-girl, figure: child-girl-idle, mark: art-kid, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a36", dress: "#3f8a94", shoes: "#3a2a20" } }
+    s1: { body: child, figure: child-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#c8782e", shoes: "#3a2a20" } }
+    s2: { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#8a5ab0", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, hidden: true, title: "The Fight over the Icons" }
+    art: { kit: art-frame, mark: art, image: sinai }
+  away:
+    down:
+      set: icons-down
+      cast:
+        leo: { body: man-beard, figure: emperor-leo-idle, mark: emperor, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#d8a878" } }
+        ml: { body: man-beard, figure: joseph-idle, mark: man-l, recolor: { "#b8863b": "#7a8a5a", "#3f6b4a": "#c8b088" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060" } }
+        mr: { body: man-beard, figure: joseph-idle, mark: man-r, recolor: { "#b8863b": "#8a5a4a", "#3f6b4a": "#a8b0a0" }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#e0b48c" } }
+        sis: { body: woman, figure: woman-veil-idle, mark: w1, recolor: { "#f4efe6": "#d8a85a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e", dress: "#3f6a8a", belt: "#3a2a20", shoes: "#5a4030" } }
+        kd: { body: child, figure: samuel-idle, mark: k1, recolor: { "#3a5fa0": "#a83a4a", "#d9c7a0": "#e0c890" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e" } }
+        mk: { body: man-beard, figure: monk-orthodox-skufia-idle, mark: m1, look: { hair: "#5a4636", eyes: "#2a1a10", skin: "#d8b080" } }
+    john:
+      set: john-cell
+      props:
+        let: { kit: john-letter, mark: guest, hidden: true }
+      cast:
+        jd: { body: man-beard, figure: john-damascus-writing, mark: desk, bob: true, look: { hair: "#b8b0a4", eyes: "#2a1a10", skin: "#a8703e" } }
+        gu: { body: man, figure: monk-black-idle, mark: guest-in, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+    jail:
+      set: carthage-prison
+      cast:
+        pm: { body: man-beard, figure: monk-orthodox-skufia-idle, mark: f1, pose: pray-standing, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        pw: { body: woman, figure: woman-veil-idle, mark: perpetua, pose: pray-standing, recolor: { "#f4efe6": "#a8a0b0" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b8804e", dress: "#6a5a7a", belt: "#3a2a20", shoes: "#5a4030" } }
+        pn: { body: man, figure: monk-black-idle, mark: d1, pose: pray-standing, look: { hair: "#8a7a6a", eyes: "#2a1a10", skin: "#8a5a36" } }
+    hall:
+      set: council-hall
+      cast:
+        irene: { body: woman, figure: empress-irene-idle, mark: emperor, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#e0b48c" } }
+        wr: { body: man, figure: early-bishop-shaven-idle, mark: writer, pose: hold-out, recolor: { "#f4f1e8": "#c4c6cc", "#e8e5de": "#b6b8c0" }, look: { hair: "#d8d4cc", eyes: "#2a1a10", skin: "#d8a878", chasuble: "#8a5a3a" } }
+        b-l1: { body: man-beard, figure: early-bishop-old-idle, mark: l1, pose: stand, recolor: { "#f4f1e8": "#c4c6cc", "#e8e5de": "#b6b8c0" }, look: { hair: "#8a8078", eyes: "#2a1a10", skin: "#a8703e", chasuble: "#7a4a8a" } }
+        b-l3: { body: man-beard, figure: early-bishop-idle, mark: l3, pose: hands-back, recolor: { "#f4f1e8": "#c4c6cc", "#e8e5de": "#b6b8c0" }, look: { hair: "#8a7a6a", eyes: "#2a1a10", skin: "#c89060", chasuble: "#a83a5a" } }
+        b-l4: { body: man-beard, figure: early-bishop-idle, mark: l4, pose: think, recolor: { "#f4f1e8": "#c4c6cc", "#e8e5de": "#b6b8c0" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#5e3a26", chasuble: "#d88a2a" } }
+        b-r1: { body: man, figure: early-bishop-shaven-idle, mark: r1, pose: pray-standing, recolor: { "#f4f1e8": "#c4c6cc", "#e8e5de": "#b6b8c0" }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#e8b890", chasuble: "#2f6f9a" } }
+        b-r2: { body: man-beard, figure: early-bishop-idle, mark: r2, pose: stand, recolor: { "#f4f1e8": "#c4c6cc", "#e8e5de": "#b6b8c0" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8b080", chasuble: "#c8a03a" } }
+        b-r3: { body: man-beard, figure: early-bishop-old-idle, mark: r3, pose: arms-crossed, recolor: { "#f4f1e8": "#c4c6cc", "#e8e5de": "#b6b8c0" }, look: { hair: "#9a9088", eyes: "#2a1a10", skin: "#c89060", chasuble: "#3f8a5a" } }
+        b-r4: { body: man-beard, figure: early-bishop-idle, mark: r4, pose: hands-back, recolor: { "#f4f1e8": "#c4c6cc", "#e8e5de": "#b6b8c0" }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#8a5a36", chasuble: "#a83a3a" } }
+        b-l5: { body: man, figure: early-bishop-shaven-idle, mark: l5, pose: stand, recolor: { "#f4f1e8": "#c4c6cc", "#e8e5de": "#b6b8c0" }, look: { hair: "#8a7a6a", eyes: "#2a1a10", skin: "#d8b080", chasuble: "#6a5aa8" } }
+        b-l6: { body: man-beard, figure: early-bishop-idle, mark: l6, pose: hands-back, recolor: { "#f4f1e8": "#c4c6cc", "#e8e5de": "#b6b8c0" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a36", chasuble: "#8a3a7a" } }
+        b-l7: { body: man-beard, figure: early-bishop-idle, mark: l7, pose: think, recolor: { "#f4f1e8": "#c4c6cc", "#e8e5de": "#b6b8c0" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e8b890", chasuble: "#2f7a50" } }
+        b-l8: { body: man-beard, figure: early-bishop-idle, mark: l8, pose: pray-standing, recolor: { "#f4f1e8": "#c4c6cc", "#e8e5de": "#b6b8c0" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", chasuble: "#b83a4a" } }
+        b-l9: { body: man-beard, figure: early-bishop-old-idle, mark: l9, pose: stand, recolor: { "#f4f1e8": "#c4c6cc", "#e8e5de": "#b6b8c0" }, look: { hair: "#a09890", eyes: "#2a1a10", skin: "#d8a878", chasuble: "#c85a3a" } }
+        b-r5: { body: man-beard, figure: early-bishop-old-idle, mark: r5, pose: arms-crossed, recolor: { "#f4f1e8": "#c4c6cc", "#e8e5de": "#b6b8c0" }, look: { hair: "#b0a8a0", eyes: "#2a1a10", skin: "#5e3a26", chasuble: "#e08a4a" } }
+        b-r6: { body: man, figure: early-bishop-shaven-idle, mark: r6, pose: hands-back, recolor: { "#f4f1e8": "#c4c6cc", "#e8e5de": "#b6b8c0" }, look: { hair: "#8a7a6a", eyes: "#2a1a10", skin: "#c89060", chasuble: "#d8a83a" } }
+        b-r7: { body: man-beard, figure: early-bishop-idle, mark: r7, pose: stand, recolor: { "#f4f1e8": "#c4c6cc", "#e8e5de": "#b6b8c0" }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#a8703e", chasuble: "#a8763a" } }
+        b-r8: { body: man-beard, figure: early-bishop-idle, mark: r8, pose: hands-back, recolor: { "#f4f1e8": "#c4c6cc", "#e8e5de": "#b6b8c0" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8b080", chasuble: "#5a8a3a" } }
+        b-r9: { body: man-beard, figure: early-bishop-idle, mark: r9, pose: think, recolor: { "#f4f1e8": "#c4c6cc", "#e8e5de": "#b6b8c0" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a36", chasuble: "#2f8a7a" } }
+    bright:
+      set: sophia-inside
+      later: true
+      props:
+        ia: { kit: hand-icon, icon: christ-icon, w: 0.3, mark: in-l }
+        ib: { kit: hand-icon, icon: theotokos-icon, w: 0.3, mark: in-l }
+        ic: { kit: hand-icon, icon: icon-saint-nicholas, w: 0.24, mark: in-l }
+        id: { kit: hand-icon, icon: icon-saint-michael, w: 0.22, mark: in-l }
+        ie: { kit: hand-icon, icon: icon-resurrection, w: 0.24, mark: in-l }
+        hy: { kit: song-notes, mark: in-l, wide: 3.0, hidden: true }
+      cast:
+        theo: { body: woman, figure: empress-theodora-idle, mark: a3, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878" } }
+        mic: { body: child, figure: boy-emperor-idle, mark: a4, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#d8a878" } }
+        pat: { body: man-beard, figure: early-bishop-old-idle, mark: in-l, pose: hold-low, recolor: { "#f4f1e8": "#c4c6cc", "#e8e5de": "#b6b8c0" }, look: { hair: "#b8b0a4", eyes: "#2a1a10", skin: "#e2b890", chasuble: "#3f7a6a" } }
+        mo: { body: man-beard, figure: monk-orthodox-skufia-idle, mark: in-r, pose: hold-low, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#a8703e" } }
+        g1: { body: woman, figure: woman-veil-idle, mark: b1, pose: hold-low, recolor: { "#f4efe6": "#c8783a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c", dress: "#3f6a8a", belt: "#3a2a20", shoes: "#5a4030" } }
+        g2: { body: man-beard, figure: joseph-idle, mark: b2, pose: pray-standing, recolor: { "#b8863b": "#8a3a4a", "#3f6b4a": "#d8c090" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329" } }
+        g3: { body: child, figure: samuel-idle, mark: b4, pose: hold-low, recolor: { "#3a5fa0": "#3f7a5a", "#d9c7a0": "#d8a040" }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a" } }
+        g4: { body: woman, figure: naomi-idle, mark: b5, pose: hold-low, look: { eyes: "#2a1a10", skin: "#a8703e" } }
+    sunday:
+      set: icon-sunday
+      props:
+        ja: { kit: hand-icon, icon: christ-icon, w: 0.26, mark: s1 }
+        jb: { kit: hand-icon, icon: theotokos-icon, w: 0.28, mark: s2 }
+        jc: { kit: hand-icon, icon: icon-saint-nicholas, w: 0.24, mark: s3 }
+        jd2: { kit: hand-icon, icon: icon-saint-george, w: 0.24, mark: s4 }
+        je: { kit: hand-icon, icon: icon-saint-olga, w: 0.24, mark: s5 }
+        hz: { kit: song-notes, mark: e3, wide: 3.0, hidden: true }
+      cast:
+        c1: { body: child, figure: child-idle, mark: s1, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#3f7ab0", shoes: "#3a2a20" } }
+        pr: { body: man-beard, figure: east-priest-phelonion-idle, mark: s2, recolor: { "#000011": hair, "#ffff33": "#d4a436" }, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e0b48c", chasuble: "#8a3a7a" } }
+        c2: { body: child-girl, figure: child-girl-idle, mark: s3, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#e8a030", shoes: "#3a2a20" } }
+        c3: { body: child, figure: child-idle, mark: s4, recolor: { "#3399cc": skin }, look: { hair: "#c8903a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4f9a48", shoes: "#3a2a20" } }
+        c4: { body: woman, figure: woman-idle, mark: s5, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#e0b48c", dress: "#b84a5a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        c5: { body: man, figure: man-idle, mark: s6, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e", shirt: "#5a6a9a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+
+sections:
+  - id: title
+    hold: 2.4
+    cues:
+      - { at: 0, camera: title, card: title }
+
+  - id: lead-1
+    voices: { Welcome: happy }
+    say: "Welcome, dear friends! A long time ago, something sad happened in the city of Constantinople. Around the year 730, Emperor Leo the Third said, take the icons down! He and his helpers were afraid that icons were idols. They remembered what God had said:"
+    cues:
+      - { at: 0, camera: art-talk, card: none, show: [mom, kid], mom: wave, kid: hands-back }
+      - { at: A long time, mom: { pose: stand, mouth: straight }, kid: stand }
+      - { at: Around the, go: down, camera: wide, leo: stand, kd: { eyes: sad, mouth: sad }, sis: { eyes: sad, mouth: sad }, mk: { eyes: sad, mouth: sad } }
+      - { at: take the, leo: point, ml: reach, mr: reach, light: icon.down }
+      - { at: He and, leo: think, mk: { head: down }, sis: pray-standing }
+      - { at: They remembered, ml: hands-back, mr: hands-back, leo: hands-back }
+
+  - id: quote-1
+    say: "You shall not make for yourself an idol"
+    quote: { cite: "Exodus 20:4", highlight: "an idol" }
+    cues:
+      - { at: 0, card: quote, camera: card, ease: 2, mom: { walk: host, pose: stand }, kid: { walk: kid, pose: stand }, show: [board] }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: "That commandment is true! We must never worship a thing. But an icon is not an idol. The people who broke icons are called iconoclasts. That means image breakers."
+    cues:
+      - { at: 0, go: home, camera: talk }
+      - { at: We must, mom: hands-back, kid: think }
+      - { at: But an, mom: point, kid: stand, picture: art, image: chludov }
+      - { at: The people, camera: art }
+      - { at: That means, picture: art, image: chludov-close }
+
+  - id: breaker-q
+    say: "What does the word iconoclast mean? Bell ringer, image painter, or image breaker?"
+    ask:
+      choose:
+        - { text: "Bell ringer", say: "Bell ringer" }
+        - { text: "Image painter", say: "image painter" }
+        - { text: "Image breaker", say: "image breaker" }
+      answer: 3
+      recap: { say: "What does the word iconoclast mean? Bell ringer, image painter, or image breaker?", q: "What does the word iconoclast mean?", cues: [{ at: 0, mom: stand, kid: hands-back }, { at: or image, s1: think }] }
+    cues:
+      - { at: 0, camera: answers, mom: hands-back, kid: think }
+
+  - id: lead-2
+    say: "Far away, near Jerusalem, there lived a monk named John. We call him Saint John of Damascus. The emperor could not reach him there. So John picked up his pen, and he wrote to defend the icons. God used to be unseen, he said. But now God has become man, so"
+    cues:
+      - { at: 0, go: john, camera: wide, jd: { head: up } }
+      - { at: We call, go: home, camera: art, picture: art, image: damascus }
+      - { at: The emperor, go: john, camera: near, ease: 6, jd: { head: ahead } }
+      - { at: So John, jd: { head: down } }
+      - { at: God used, jd: { head: up } }
+
+  - id: quote-2
+    say: "I can make an image of what I have seen of God"
+    quote: { cite: "Saint John of Damascus, in Catechism 1159", highlight: "an image of what I have seen" }
+    cues:
+      - { at: 0, card: quote, camera: card, ease: 2 }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: "His words traveled from hand to hand, and they gave people courage. Many monks and other Christians would not give up their icons. Some were put in prison, and some were killed."
+    cues:
+      - { at: 0, camera: wide, ease: 1.5, gu: { walk: guest, pose: hold-low }, show: [let], holds: { let: gu }, jd: { head: right } }
+      - { at: Many monks, go: jail, camera: wide, pm: { mouth: straight }, pw: { mouth: straight }, pn: { mouth: straight } }
+      - { at: and some, pm: { head: down }, pw: { head: down }, pn: { head: up } }
+
+  - id: john-q
+    say: "How did Saint John of Damascus defend the icons? He wrote about why Jesus can be painted, he hid them all in a cave, or he built a bigger army?"
+    ask:
+      choose:
+        - { text: "He wrote about why Jesus can be painted", say: "He wrote about why Jesus can be painted" }
+        - { text: "He hid them all in a cave", say: "he hid them all in a cave" }
+        - { text: "He built a bigger army", say: "he built a bigger army" }
+      answer: 1
+      recap: { say: "How did Saint John of Damascus defend the icons? He wrote about why Jesus can be painted, he hid them all in a cave, or he built a bigger army?", q: "How did Saint John of Damascus defend the icons?", cues: [{ at: 0, mom: hands-back, kid: stand }, { at: he hid, s2: think }] }
+    cues:
+      - { at: 0, go: home, camera: answers, mom: hands-back, kid: think }
+
+  - id: lead-3
+    say: "Then Empress Irene asked the bishops to meet. In the year 787, they came together in the city of Nicaea. They prayed, and they studied what Christians had always believed. And they said that"
+    cues:
+      - { at: 0, go: hall, camera: wide, irene: hold-out }
+      - { at: In the year, irene: stand, b-l1: { head: right }, b-r1: { head: left } }
+      - { at: They prayed, irene: pray-standing, b-l1: pray-standing, b-r2: pray-standing, b-l4: pray-standing, b-r3: pray-standing, b-r1: pray-standing }
+      - { at: and they studied, b-l1: point, b-r2: think, b-r3: hold-out, irene: hands-back }
+
+  - id: quote-3
+    say: "the honor rendered to an image passes to its prototype"
+    quote: { cite: "Catechism 2132", highlight: "passes to its prototype" }
+    cues:
+      - { at: 0, card: quote, camera: card, ease: 2 }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: "So we may honor icons, and we worship God alone. This was the Seventh Ecumenical Council. Catholics and Orthodox both hold on to it today!"
+    cues:
+      - { at: 0, go: home, camera: talk, mom: hold-out, kid: stand, picture: art, image: council }
+      - { at: and we worship, mom: pray-standing, kid: hands-back }
+      - { at: This was, camera: art, mom: stand }
+
+  - id: council-q
+    say: "What did the bishops at Nicaea say about icons? We must break them all, we may honor them, and worship only God, or we should worship them?"
+    ask:
+      choose:
+        - { text: "We must break them all", say: "We must break them all" }
+        - { text: "We may honor them, and worship only God", say: "we may honor them, and worship only God" }
+        - { text: "We should worship them", say: "we should worship them" }
+      answer: 2
+      recap: { say: "What did the bishops at Nicaea say about icons? We must break them all, we may honor them, and worship only God, or we should worship them?", q: "What did the bishops at Nicaea say about icons?", cues: [{ at: 0, mom: stand, kid: think }, { at: we may, s1: stand }] }
+    cues:
+      - { at: 0, camera: answers, mom: hands-back, kid: think }
+
+  - id: lead-4
+    voices: { Then Empress: happy }
+    say: "But the trouble came back! In 815, another emperor took the icons down again. It lasted almost thirty years. Then Empress Theodora ruled for her little boy, and she brought the icons home. In 843, on the first Sunday of Great Lent, the people carried them into Hagia Sophia, singing. Now we can look at an icon and remember that"
+    cues:
+      - { at: 0, camera: talk, mom: hands-back, kid: think }
+      - { at: In 815, mom: stand, picture: art, image: skylitzes }
+      - { at: another emperor, camera: art }
+      - { at: Then Empress, go: bright, camera: visitors, theo: stand, holds: { ia: pat, ib: mo, ic: g1, id: g3, ie: g4 } }
+      - { at: and she, theo: hold-out, mic: wave }
+      - { at: In 843, camera: wide, ease: 5, theo: pray-standing, mic: stand, show: [hy], pat: { mouth: sing }, mo: { mouth: sing }, g1: { mouth: sing }, g2: { mouth: sing }, g3: { mouth: sing }, g4: { mouth: sing } }
+      - { at: Now we, go: home, camera: art-quote, picture: art, image: triumph }
+
+  - id: quote-4
+    say: "To see God who lovingly gazes at us from the icon is a great gift"
+    quote: { cite: "Christ – Our Pascha 596", highlight: "lovingly gazes at us" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: "Byzantine Catholics still remember that day. On the first Sunday of Great Lent, children and grown-ups walk around the church, carrying their icons."
+    cues:
+      - { at: 0, go: sunday, camera: wide, show: [hz], holds: { ja: c1, jb: pr, jc: c2, jd2: c3, je: c4 }, c1: { walk: e1, speed: 0.85, pose: hold-low }, pr: { walk: e2, speed: 0.85, pose: hold-low }, c2: { walk: e3, speed: 0.85, pose: hold-low }, c3: { walk: e4, speed: 0.85, pose: hold-low }, c4: { walk: e5, speed: 0.85, pose: hold-low }, c5: { walk: e6, speed: 0.85, pose: pray-standing } }
+
+  - id: sunday-q
+    say: "What do Byzantine Christians carry on the first Sunday of Great Lent? Their swords, their baskets of eggs, or their icons?"
+    ask:
+      choose:
+        - { text: "Their swords", say: "Their swords" }
+        - { text: "Their baskets of eggs", say: "their baskets of eggs" }
+        - { text: "Their icons", say: "their icons" }
+      answer: 3
+      recap: { say: "What do Byzantine Christians carry on the first Sunday of Great Lent? Their swords, their baskets of eggs, or their icons?", q: "What do Byzantine Christians carry on the first Sunday of Great Lent?", cues: [{ at: 0, mom: hands-back, kid: hands-back }, { at: or their, s2: wave }] }
+    cues:
+      - { at: 0, go: home, camera: answers, mom: hands-back, kid: think }
+
+  - id: teach
+    voices: { Now you: happy }
+    say: "Now you're the teacher! What did we learn about icons? Which sentence goes on the board? Nobody ever argued about icons. Honoring an icon is not the same as worshipping an idol. Or, the bishops told everyone to break them."
+    ask:
+      choose:
+        - { text: "Nobody ever argued about icons.", say: "Nobody ever argued about icons" }
+        - { text: "Honoring an icon is not the same as worshipping an idol.", say: "Honoring an icon is not the same as worshipping an idol" }
+        - { text: "The bishops told everyone to break them.", say: "the bishops told everyone to break them" }
+      answer: 2
+      write: board
+      hold: 2.8
+      then: { kid: reach, s1: wave }
+    cues:
+      - { at: 0, camera: class, show: [s1, s2], mom: { walk: host-aside, pose: stand }, kid: { walk: board-side }, s1: hands-back, s2: stand }
+      - { at: Which sentence, camera: board, kid: { head: up }, mom: hands-back }
+      - { at: "Honoring an", s2: think }
+
+  - id: taught
+    voices: { Your class: happy, You: happy }
+    say: Your class learned it! You're a wonderful teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, mom: stand, s1: arms-crossed, s2: wave }
+      - { at: "You're a", mom: point, s2: stand }
+
+  - id: remember
+    say: Let's remember! Four quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, mom: stand }
+
+  - id: goodbye
+    say: "This week, say thank you to God for one holy picture that you love. God bless you!"
+    cues:
+      - { at: 0, camera: end, mom: { walk: end-host, pose: stand }, kid: stand, s1: { walk: end-a, speed: 1.7, pose: stand }, s2: { walk: class-c, speed: 1.2 } }
+      - { at: 1.4, s2: { walk: end-b, speed: 1.5, pose: hands-back } }
+      - { at: for one, mom: pray-standing, kid: hands-back }
+      - { at: God bless, mom: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: ccc-icons, label: "Catechism of the Catholic Church (holy images)", url: "https://www.vatican.va/archive/ENG0015/__P38.HTM" }
+  - { id: ccc-idols, label: "Catechism of the Catholic Church (the first commandment and images)", url: "https://www.vatican.va/archive/ENG0015/__P7F.HTM" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: "God forbade idols."
+    in: [lead-1, quote-1, explain-1]
+    quotes:
+      - { from: cop, cite: "Exodus 20:4", text: "You shall not make for yourself an idol" }
+  - says: "Saint John of Damascus defended icons because God became man."
+    in: [lead-2, quote-2, explain-2, john-q]
+    quotes:
+      - { from: ccc-icons, cite: "CCC 1159", text: "I can make an image of what I have seen of God" }
+  - says: "The Seventh Ecumenical Council (Nicaea, 787) taught that the honor goes to the person shown, and God alone is worshiped."
+    in: [lead-3, quote-3, explain-3, council-q, teach]
+    quotes:
+      - { from: ccc-idols, cite: "CCC 2132", text: "the honor rendered to an image passes to its prototype" }
+  - says: "The icons came back for good in 843, remembered on the first Sunday of Great Lent."
+    in: [lead-4, quote-4, explain-4, sunday-q]
+    quotes:
+      - { from: cop, cite: "Christ – Our Pascha 596", text: "To see God who lovingly gazes at us from the icon is a great gift" }
+    note: "Historians are not sure if it began in 726 or 730, so the lesson says around 730. The second ban ran from 815 to 843."

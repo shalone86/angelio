@@ -309,6 +309,7 @@ export const LESSON3D_PROPS = {
   "paint-easel": { slug: "lesson-paint-easel", file: "icons.js", needs: ["how-we-live.js", "history.js", "icon-screen.js", "mary.js", "mercy.js"] },
   "color-jars": { slug: "lesson-color-jars", file: "icons.js", needs: ["how-we-live.js", "history.js", "icon-screen.js", "mary.js", "mercy.js"] },
   "tile-stove": { slug: "lesson-tile-stove", file: "icons.js", needs: ["how-we-live.js", "history.js", "icon-screen.js", "mary.js", "mercy.js"] },
+  "john-letter": { slug: "lesson-john-letter", file: "icon-places.js", needs: ["how-we-live.js", "party.js", "party-live.js", "middle-benedict.js", "middle-friars.js", "history.js", "icon-screen.js", "mary.js", "mercy.js", "icons.js"] },
   "paint-brush": { slug: "lesson-paint-brush", file: "icons.js", needs: ["how-we-live.js", "history.js", "icon-screen.js", "mary.js", "mercy.js"] },
   "pancake-stack": { slug: "lesson-pancake-stack", file: "morning-and-night.js", needs: ["how-we-live.js"] },
   "milk-jug": { slug: "lesson-milk-jug", file: "morning-and-night.js", needs: ["how-we-live.js"] },

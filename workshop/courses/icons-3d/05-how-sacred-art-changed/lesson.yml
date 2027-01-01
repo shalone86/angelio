@@ -1,0 +1,290 @@
+# Icons and Sacred Art, lesson 5 (Jan 1, 2027). Nearly all real pictures; it visits a monk copying an icon, his church, a porch in Tuscany and a wooden church of the Carpathians.
+title: "How Sacred Art Stayed the Same, and Changed"
+slug: how-sacred-art-changed
+status: draft
+course: icons-3d
+number: 5
+excerpt: >-
+  One picture, the Virgin Mary with her Child, painted again and again, in East and West. For kids.
+watch_id: how-sacred-art-changed-3d
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, easter-vigil-night, soldiers, saints, brave-martyrs, teachers-monks, history-saints, clean-monday, teachers-monks-2, knights-friars, middle-benedict, middle-sophia, middle-gregory, middle-slavs, middle-friars, church-walk, knights-friars-2, history-saints, whole-world, whole-world-2, whole-world-3, missions-voyages, missions-lima, modern-carmel, modern-grotto, modern-hidden, what-is-prayer, icons, icon-places]
+kicker: Icons and Sacred Art · Lesson 5
+voice:
+  speaker: "qwen:wife-e"
+  cast: { happy: { speaker: "qwen:wife-x", host: true } }   # her excited voice, a few lines
+  respell: { Byzantine: Bizenteen, "1300": thirteen hundred, "1700s": seventeen hundreds }
+music: { song: holy-god, volume: 0.08 }
+thumb:
+  bg: ["#8a3414", "#e07a2e", "#ffe6b0"]
+  title: "How Sacred Art Changed"
+  cam: [0.0, 0.05, 1.0]
+  zoom: 1.3
+  lower: 12
+  hero:
+    - { kit: art-frame, image: mosaic, w: 1.35, h: 1.8, pos: [-1.0, 1.05, -0.2], face: 0.12 }
+    - { kit: art-frame, image: raphael, w: 1.35, h: 1.8, pos: [1.0, 1.05, -0.2], face: -0.12 }
+    - { figure: child-girl-idle, size: 0.85, pos: [0, 0, 0.5], face: 0, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a36", dress: "#3f8a94", belt: "#2a5a62", shoes: "#3a2a20" } }
+
+images:
+  vladimir: { file: images/vladimir.jpg, credit: "Our Lady of Vladimir, icon (1100s), made brighter. Wikimedia Commons, public domain" }
+  priscilla-close: { file: images/priscilla-close.jpg, credit: "The Virgin and Child, catacomb of Priscilla, Rome, detail. Wikimedia Commons, public domain" }
+  mosaic: { file: images/mosaic.jpg, credit: "The Virgin and Child, mosaic in Hagia Sophia (800s). Photo: Myrabella, Wikimedia Commons, public domain" }
+  salus: { file: images/salus.jpg, credit: "Salus Populi Romani, Rome. Wikimedia Commons, public domain" }
+  salus-eyes: { file: images/salus-eyes.jpg, credit: "Salus Populi Romani, Rome, detail. Wikimedia Commons, public domain" }
+  nicholas: { file: images/nicholas.jpg, credit: "Saint Nicholas, icon (early 1200s), Saint Catherine's Monastery. Wikimedia Commons, public domain" }
+  raphael: { file: images/raphael.jpg, credit: "Raphael, the Small Cowper Madonna (about 1505). Wikimedia Commons, public domain" }
+  raphael-faces: { file: images/raphael-faces.jpg, credit: "Raphael, the Small Cowper Madonna (about 1505), detail. Wikimedia Commons, public domain" }
+  raphael-hills: { file: images/raphael-hills.jpg, credit: "Raphael, the Small Cowper Madonna (about 1505), detail. Wikimedia Commons, public domain" }
+  four: { file: images/four.jpg, credit: "Catacomb of Priscilla; Our Lady of Vladimir; Raphael; and our own picture. Wikimedia Commons, public domain" }
+
+stage:
+  mouths: true
+  host: mom
+  set: icon-studio
+  cast:
+    mom: { body: woman, figure: host-mom-idle, mark: art-side, hidden: true, poses: { sheet: host-mom-poses }, look: { hair: "#1b1719", eyes: "#120d0b", skin: "#bd9068" } }
+    kid: { body: child-girl, figure: child-girl-idle, mark: art-kid, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a36", dress: "#d88a2a", shoes: "#3a2a20" } }
+    s1: { body: child, figure: child-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#c8505a", shoes: "#3a2a20" } }
+    s2: { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#3f8a94", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, hidden: true, title: "Sacred Art" }
+    art: { kit: art-frame, mark: art, image: vladimir }
+  away:
+    copy:
+      set: john-cell
+      paint: true
+      props:
+        can: { kit: easel-picture, mark: easel, image: nicholas }
+        br: { kit: paint-brush, mark: painter }
+      cast:
+        pn: { body: man-beard, figure: monk-orthodox-skufia-idle, mark: painter, look: { hair: "#8a8078", eyes: "#2a1a10", skin: "#c89060" } }
+        pu: { body: man, figure: monk-black-idle, mark: pupil, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#a8703e" } }
+    wall:
+      set: icon-wall
+      cast: {}
+    porch:
+      set: florence-loggia
+      props:
+        can2: { kit: easel-picture, mark: pic, image: raphael }
+      cast:
+        pa: { body: man, figure: painter-florence-idle, mark: painter, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c" } }
+        mo: { body: woman, figure: woman-veil-idle, mark: mother, pose: sit, recolor: { "#f4efe6": "#e8dcc0" }, look: { hair: "#8a5a30", eyes: "#2a1a10", skin: "#f0c69a", dress: "#a83a3a", belt: "#3a2a20", shoes: "#5a4030" } }
+        ch: { body: child, figure: samuel-idle, mark: child, recolor: { "#3a5fa0": "#3f6a9a", "#d9c7a0": "#e8dcc0" }, look: { hair: "#c8903a", eyes: "#2a1a10", skin: "#f0c69a" } }
+    wood:
+      set: tserkva-inside
+      paint: true
+      props:
+        can3: { kit: easel-picture, mark: pic, icon: theotokos-icon, flowers: true }
+        br3: { kit: paint-brush, mark: painter }
+      cast:
+        pp: { body: man-beard, figure: man-beard-idle, mark: painter, recolor: { "#3399cc": skin }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e0b48c", shirt: "#f0e8d8", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        pk: { body: child-girl, figure: kerchief-girl-idle, mark: pupil, look: { hair: "#c8903a", eyes: "#2a1a10", skin: "#f0c69a" } }
+
+sections:
+  - id: title
+    hold: 2.4
+    cues:
+      - { at: 0, camera: title, card: title }
+
+  - id: lead-1
+    voices: { Welcome: happy }
+    say: "Welcome, dear friends! Today we'll look at one picture, painted many times. It is the Virgin Mary with the baby Jesus. This one is very old. For hundreds of years, holy pictures in the East and the West looked very much alike. There were large eyes, still faces, and shining gold. Christians believed that"
+    cues:
+      - { at: 0, camera: art-talk, card: none, show: [mom, kid], mom: wave, kid: hands-back }
+      - { at: It is the, mom: point, kid: stand, camera: art }
+      - { at: This one, picture: art, image: priscilla-close }
+      - { at: For hundreds, picture: art, image: mosaic }
+      - { at: and the West, picture: art, image: salus }
+      - { at: There were, picture: art, image: salus-eyes }
+      - { at: and shining, picture: art, image: mosaic }
+      - { at: Christians believed, camera: art-quote, mom: { walk: host, pose: stand }, kid: { walk: kid, pose: stand } }
+
+  - id: quote-1
+    say: "icons and icon veneration accord with the apostolic faith"
+    quote: { cite: "Christ – Our Pascha 590", highlight: "the apostolic faith" }
+    cues:
+      - { at: 0, card: quote, show: [board] }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: "That means that the apostles' faith and holy pictures go together."
+    cues:
+      - { at: 0, camera: talk, mom: hold-out, kid: hands-back }
+
+  - id: alike-q
+    say: "What did holy pictures in the East and the West look like at first? Like cartoons, very much alike, or nobody made any?"
+    ask:
+      choose:
+        - { text: "Like cartoons", say: "Like cartoons" }
+        - { text: "Very much alike", say: "very much alike" }
+        - { text: "Nobody made any", say: "nobody made any" }
+      answer: 2
+      recap: { say: "What did holy pictures in the East and the West look like at first? Like cartoons, very much alike, or nobody made any?", q: "What did holy pictures in the East and the West look like at first?", cues: [{ at: 0, mom: stand, kid: hands-back }, { at: nobody, s1: think }] }
+    cues:
+      - { at: 0, camera: answers, mom: hands-back, kid: think }
+
+  - id: lead-2
+    say: "In the East, painters kept to the old patterns. An icon"
+    cues:
+      - { at: 0, go: copy, camera: wide, holds: { br: pn }, pn: hold-out, pu: { head: right } }
+
+  - id: quote-2
+    say: "should be written not arbitrarily but only according to iconographic canons"
+    quote: { cite: "Christ – Our Pascha 591", highlight: "iconographic canons" }
+    cues:
+      - { at: 0, card: quote, camera: card, ease: 2 }
+      - { at: end, card: none }
+
+  - id: explain-2
+    voices: { So you can: happy }
+    say: "Canons are rules, handed down from teacher to student. So you can walk into a Byzantine church anywhere in the world, and you will know Saint Nicholas right away!"
+    cues:
+      - { at: 0, camera: easel, ease: 2, pu: hands-back, pn: { head: left } }
+      - { at: So you, go: wall, camera: both }
+      - { at: and you will, camera: nicholas, ease: 3 }
+
+  - id: pattern-q
+    say: "Why do icon painters follow old patterns? Because they have only two colors, because they are in a hurry, or so we can recognize each holy person?"
+    ask:
+      choose:
+        - { text: "Because they have only two colors", say: "Because they have only two colors" }
+        - { text: "Because they are in a hurry", say: "because they are in a hurry" }
+        - { text: "So we can recognize each holy person", say: "so we can recognize each holy person" }
+      answer: 3
+      recap: { say: "Why do icon painters follow old patterns? Because they have only two colors, because they are in a hurry, or so we can recognize each holy person?", q: "Why do icon painters follow old patterns?", cues: [{ at: 0, mom: hands-back, kid: stand }, { at: because they are, s2: think }] }
+    cues:
+      - { at: 0, go: home, camera: answers, mom: hands-back, kid: think, picture: art, image: nicholas }
+
+  - id: lead-3
+    say: "In the West, after about the year 1300, painters began to try new things. They painted soft shadows, and hills far away. The Virgin Mary began to look like a mother you might meet in the street. It was still the same mother, and the same Jesus! The Catechism says that"
+    cues:
+      - { at: 0, go: porch, camera: wide, pa: reach, ch: { head: left } }
+      - { at: They painted, go: home, camera: art, picture: art, image: raphael-faces }
+      - { at: and hills, picture: art, image: raphael-hills }
+      - { at: The Virgin Mary, go: porch, camera: near, ch: wave, mo: { head: right }, pa: hands-back }
+      - { at: It was still, go: home, camera: art, picture: art, image: raphael }
+      - { at: The Catechism, camera: art-quote, mom: stand }
+
+  - id: quote-3
+    say: "Genuine sacred art draws man to adoration, to prayer, and to the love of God"
+    quote: { cite: "Catechism 2502", highlight: "to prayer, and to the love of God" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: "Genuine means real. That is the test for a holy picture. Does it help us to love God?"
+    cues:
+      - { at: 0, camera: talk, mom: hold-out, kid: stand }
+      - { at: Does it, mom: pray-standing, kid: pray-standing }
+
+  - id: test-q
+    say: "How can we tell if art is truly sacred? It leads us to pray and to love God, it has the most gold on it, or it is the biggest?"
+    ask:
+      choose:
+        - { text: "It leads us to pray and to love God", say: "It leads us to pray and to love God" }
+        - { text: "It has the most gold on it", say: "it has the most gold on it" }
+        - { text: "It is the biggest", say: "it is the biggest" }
+      answer: 1
+      recap: { say: "How can we tell if art is truly sacred? It leads us to pray and to love God, it has the most gold on it, or it is the biggest?", q: "How can we tell if art is truly sacred?", cues: [{ at: 0, mom: stand, kid: think }, { at: it is the, s1: think }] }
+    cues:
+      - { at: 0, camera: answers, mom: hands-back, kid: think }
+
+  - id: lead-4
+    say: "But the East changed, too! In the Carpathian Mountains, in the 1700s, Byzantine painters borrowed soft shadows and bright flowers from the West. In our own time, many churches have gone back to the older way. Now look at all four together. They are different, but they tell us one thing:"
+    cues:
+      - { at: 0, go: wood, camera: wide, holds: { br3: pp }, pp: hold-out, pk: { head: right } }
+      - { at: Byzantine painters, camera: easel, ease: 4, pk: point }
+      - { at: In our own, go: wall, camera: theotokos }
+      - { at: Now look, go: home, camera: art, picture: art, image: four }
+      - { at: but they tell, camera: art-quote, mom: stand, kid: stand }
+
+  - id: quote-4
+    say: "And the Word became flesh and lived among us"
+    quote: { cite: "John 1:14", highlight: "lived among us" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: "God came to us as a little child. That part never changes."
+    cues:
+      - { at: 0, camera: talk, mom: hold-close, kid: stand }
+      - { at: That part, mom: stand, kid: hands-back }
+
+  - id: same-q
+    say: "What stayed the same in all four pictures? The color of the frame, God the Son became a child for us, or the hills in the back?"
+    ask:
+      choose:
+        - { text: "The color of the frame", say: "The color of the frame" }
+        - { text: "God the Son became a child for us", say: "God the Son became a child for us" }
+        - { text: "The hills in the back", say: "the hills in the back" }
+      answer: 2
+      recap: { say: "What stayed the same in all four pictures? The color of the frame, God the Son became a child for us, or the hills in the back?", q: "What stayed the same in all four pictures?", cues: [{ at: 0, mom: hands-back, kid: hands-back }, { at: the hills, s2: think }] }
+    cues:
+      - { at: 0, camera: answers, mom: hands-back, kid: think }
+
+  - id: teach
+    voices: { Now you: happy }
+    say: "Now you're the teacher! What did we learn about sacred art? Which sentence goes on the board? New pictures are always better than old ones. The styles changed, but the faith is the same. Or, East and West believe in a different Jesus."
+    ask:
+      choose:
+        - { text: "New pictures are always better than old ones.", say: "New pictures are always better than old ones" }
+        - { text: "The styles changed, but the faith is the same.", say: "The styles changed, but the faith is the same" }
+        - { text: "East and West believe in a different Jesus.", say: "East and West believe in a different Jesus" }
+      answer: 2
+      write: board
+      hold: 2.8
+      then: { kid: reach, s1: wave }
+    cues:
+      - { at: 0, camera: class, show: [s1, s2], mom: { walk: host-aside, pose: stand }, kid: { walk: board-side }, s1: hands-back, s2: stand }
+      - { at: Which sentence, camera: board, kid: { head: up }, mom: hands-back }
+      - { at: "The styles", s2: think }
+
+  - id: taught
+    voices: { Your class: happy, You: happy }
+    say: Your class learned it! You're a wonderful teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, mom: stand, s1: arms-crossed, s2: wave }
+      - { at: "You're a", mom: point, s2: stand }
+
+  - id: remember
+    say: Let's remember! Four quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, mom: stand }
+
+  - id: goodbye
+    say: "This week, draw the Virgin Mary with Jesus in your own way. God bless you!"
+    cues:
+      - { at: 0, camera: end, mom: { walk: end-host, pose: stand }, kid: stand, s1: { walk: end-a, speed: 1.7, pose: stand }, s2: { walk: class-c, speed: 1.2 } }
+      - { at: 1.4, s2: { walk: end-b, speed: 1.5, pose: hands-back } }
+      - { at: in your own, mom: point, kid: hands-back }
+      - { at: God bless, mom: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: ccc-art, label: "Catechism of the Catholic Church (truth, beauty and sacred art)", url: "https://www.vatican.va/archive/ENG0015/__P8N.HTM" }
+  - { id: jn1, label: "John 1 (NRSV-CE)", url: "https://www.biblegateway.com/passage/?search=John+1%3A14&version=NRSVCE" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: "Holy pictures go together with the faith of the apostles."
+    in: [lead-1, quote-1, explain-1, alike-q]
+    quotes:
+      - { from: cop, cite: "Christ – Our Pascha 590", text: "icons and icon veneration accord with the apostolic faith" }
+  - says: "Icon painters follow rules handed down, so each holy person can be known."
+    in: [lead-2, quote-2, explain-2, pattern-q]
+    quotes:
+      - { from: cop, cite: "Christ – Our Pascha 591", text: "should be written not arbitrarily but only according to iconographic canons" }
+  - says: "Real sacred art leads us to pray and to love God."
+    in: [lead-3, quote-3, explain-3, test-q]
+    quotes:
+      - { from: ccc-art, cite: "CCC 2502", text: "Genuine sacred art draws man to adoration, to prayer, and to the love of God" }
+  - says: "God the Son became a child; every picture says it."
+    in: [lead-4, quote-4, explain-4, same-q, teach]
+    quotes:
+      - { from: jn1, cite: "John 1:14", text: "And the Word became flesh and lived among us" }
+    note: "The fourth picture is our own drawing until he says yes to a real Carpathian icon of the 1700s."

@@ -1,0 +1,302 @@
+# Icons and Sacred Art, lesson 4 (Jan 1, 2027). It goes down to the catacombs, to a church of colored glass, to Giotto's blue chapel and to a sculptor's shop; the real works are in the frame.
+title: "Sacred Art in the West"
+slug: sacred-art-in-the-west
+status: draft
+course: icons-3d
+number: 4
+excerpt: >-
+  Catacombs, stained glass, Giotto and Michelangelo, and how Roman Catholics have shown the faith. For kids.
+watch_id: sacred-art-in-the-west-3d
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, easter-vigil-night, soldiers, saints, brave-martyrs, teachers-monks, history-saints, clean-monday, teachers-monks-2, knights-friars, middle-benedict, middle-sophia, middle-gregory, middle-slavs, middle-friars, church-walk, knights-friars-2, history-saints, whole-world, whole-world-2, whole-world-3, missions-voyages, missions-lima, modern-carmel, modern-grotto, modern-hidden, what-is-prayer, icons, icon-places]
+kicker: Icons and Sacred Art · Lesson 4
+voice:
+  speaker: "qwen:wife-e"
+  cast: { happy: { speaker: "qwen:wife-x", host: true } }   # her excited voice, a few lines
+  respell: { Giotto: Jotto, "200s": two hundreds, "1144": eleven forty four, "1305": thirteen oh five, "1499": fourteen ninety nine }
+music: { song: holy-god, volume: 0.08 }
+thumb:
+  bg: ["#8a3414", "#e07a2e", "#ffe6b0"]
+  title: "Sacred Art in the West"
+  cam: [0.0, 0.05, 1.0]
+  zoom: 1.3
+  lower: 12
+  hero:
+    - { kit: art-frame, image: shepherd, w: 1.45, h: 1.85, pos: [0, 1.0, -0.2], face: 0 }
+    - { figure: painter-giotto-idle, size: 1.25, pos: [-1.25, 0, 0.2], face: 0.45, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#e0b48c" } }
+    - { figure: sculptor-michelangelo-idle, size: 1.25, pos: [1.3, 0, 0.2], face: -0.45, look: { hair: "#2a1c14", eyes: "#2a1a10", skin: "#d8a878" } }
+
+images:
+  shepherd: { file: images/shepherd.jpg, credit: "The Good Shepherd, catacomb painting (200s), Rome. Wikimedia Commons, public domain" }
+  shepherd-close: { file: images/shepherd-close.jpg, credit: "The Good Shepherd, catacomb painting (200s), Rome, detail. Wikimedia Commons, public domain" }
+  bread: { file: images/bread.jpg, credit: "The bread and the fish, catacomb painting, Rome. Photo: David Macchi, Wikimedia Commons, public domain" }
+  noah: { file: images/noah.jpg, credit: "The Noah window, Chartres (1200s). Photo: Micheletb, Wikimedia Commons, public domain" }
+  noah-ark: { file: images/noah-ark.jpg, credit: "The Noah window, Chartres (1200s), detail. Photo: Micheletb, Wikimedia Commons, public domain" }
+  lament: { file: images/lament.jpg, credit: "Giotto, the Lamentation (about 1305), Padua. Wikimedia Commons, public domain" }
+  lament-angels: { file: images/lament-angels.jpg, credit: "Giotto, the Lamentation (about 1305), Padua, detail. Wikimedia Commons, public domain" }
+  lament-hug: { file: images/lament-hug.jpg, credit: "Giotto, the Lamentation (about 1305), Padua, detail. Wikimedia Commons, public domain" }
+  lament-backs: { file: images/lament-backs.jpg, credit: "Giotto, the Lamentation (about 1305), Padua, detail. Wikimedia Commons, public domain" }
+  chapel: { file: images/chapel.jpg, credit: "Giotto's chapel in Padua. Photo: Derbrauni, Wikimedia Commons, CC BY-SA 4.0" }
+  pieta: { file: images/pieta.jpg, credit: "Michelangelo, the Pietà (1499). Photo: Jebulon, Wikimedia Commons, CC0" }
+  pieta-face: { file: images/pieta-face.jpg, credit: "Michelangelo, the Pietà (1499), detail. Photo: Jebulon, Wikimedia Commons, CC0" }
+
+stage:
+  mouths: true
+  host: mom
+  set: icon-studio
+  cast:
+    mom: { body: woman, figure: host-mom-idle, mark: art-side, hidden: true, poses: { sheet: host-mom-poses }, look: { hair: "#1b1719", eyes: "#120d0b", skin: "#bd9068" } }
+    kid: { body: child-girl, figure: child-girl-idle, mark: art-kid, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a36", dress: "#8a5ab0", shoes: "#3a2a20" } }
+    s1: { body: child, figure: child-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#3f8a94", shoes: "#3a2a20" } }
+    s2: { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#e0a030", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, hidden: true, title: "Sacred Art in the West" }
+    art: { kit: art-frame, mark: art, image: shepherd }
+  away:
+    cata:
+      set: catacomb
+      props:
+        wall: { kit: wall-picture, mark: pic, image: shepherd, w: 1.5, h: 1.72 }
+      cast:
+        c1: { body: man-beard, figure: joseph-idle, mark: c1, recolor: { "#b8863b": "#a8683a", "#3f6b4a": "#e0d0a8" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        c2: { body: child, figure: samuel-idle, mark: c2, recolor: { "#3a5fa0": "#c8783a", "#d9c7a0": "#e8dcc0" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        c3: { body: woman, figure: woman-veil-idle, mark: c3, recolor: { "#f4efe6": "#e0c890" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e", dress: "#3f7a6a", belt: "#3a2a20", shoes: "#5a4030" } }
+        c4: { body: child-girl, figure: manna-girl-idle, mark: c4, look: { hair: "#141014", eyes: "#2a1a10", skin: "#b08a5a" } }
+    glass:
+      set: gothic-light
+      cast:
+        f1: { body: man-beard, figure: joseph-idle, mark: f1, recolor: { "#b8863b": "#3f5f8a", "#3f6b4a": "#a8483a" }, look: { hair: "#8a5a30", eyes: "#2a1a10", skin: "#e0b48c" } }
+        f2: { body: woman, figure: woman-veil-idle, mark: f2, recolor: { "#f4efe6": "#f0ead8" }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#5a7a4a", belt: "#3a2a20", shoes: "#5a4030" } }
+        f3: { body: child, figure: samuel-idle, mark: f3, recolor: { "#3a5fa0": "#a83a3a", "#d9c7a0": "#d8b060" }, look: { hair: "#c8903a", eyes: "#2a1a10", skin: "#f0c69a" } }
+        f4: { body: child, figure: samuel-idle, mark: f4, recolor: { "#3a5fa0": "#3f7a5a", "#d9c7a0": "#d8c8a0" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e0b48c" } }
+        f5: { body: woman, figure: grandmother-veil-idle, mark: f5, look: { eyes: "#2a1a10", skin: "#e8c0a0", dress: "#6a4a7a", belt: "#3a2a20", shoes: "#5a4030" } }
+    padua:
+      set: padua-chapel
+      props:
+        fres: { kit: wall-picture, mark: pic, image: lament, w: 2.55, h: 1.9 }
+      cast:
+        gio: { body: man, figure: painter-giotto-idle, mark: giotto, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#e0b48c" } }
+        hel: { body: child, figure: samuel-idle, mark: helper, recolor: { "#3a5fa0": "#5a7a4a", "#d9c7a0": "#e8dcc0" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878" } }
+        w1: { body: man-beard, figure: joseph-idle, mark: v1, recolor: { "#b8863b": "#3f5f8a", "#3f6b4a": "#c8a868" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        w2: { body: woman, figure: woman-veil-idle, mark: v2, recolor: { "#f4efe6": "#c8b080" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e0b48c", dress: "#a8483a", belt: "#3a2a20", shoes: "#5a4030" } }
+    shop:
+      set: marble-shop
+      cast:
+        mich: { body: man-beard, figure: sculptor-michelangelo-idle, mark: sculptor, look: { hair: "#2a1c14", eyes: "#2a1a10", skin: "#d8a878" } }
+        app: { body: child, figure: samuel-idle, mark: boy, recolor: { "#3a5fa0": "#8a5a3a", "#d9c7a0": "#d8c8a0" }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#e0b48c" } }
+
+sections:
+  - id: title
+    hold: 2.4
+    cues:
+      - { at: 0, camera: title, card: title }
+
+  - id: lead-1
+    voices: { Welcome: happy }
+    say: "Welcome, dear friends! Let's go down, under the city of Rome. These tunnels are called catacombs. Christians buried their dead here in the 200s, and they painted on the walls. They painted a fish, a boat, and a young shepherd with a lamb on his shoulders. Who is he? Jesus told us!"
+    cues:
+      - { at: 0, camera: art-talk, card: none, show: [mom, kid], mom: wave, kid: hands-back }
+      - { at: "Let's go", go: cata, camera: wide }
+      - { at: Christians buried, c1: pray-standing, c3: pray-standing, c2: { head: left } }
+      - { at: They painted a, camera: room, ease: 4, c2: point, c4: { head: up } }
+      - { at: and a young, camera: pic, ease: 3 }
+      - { at: Who is, camera: room, ease: 2, c2: think }
+
+  - id: quote-1
+    say: "I am the good shepherd."
+    quote: { cite: "John 10:11", highlight: "the good shepherd" }
+    cues:
+      - { at: 0, card: quote, camera: card, ease: 2, c2: stand, mom: { walk: host, pose: stand }, kid: { walk: kid, pose: stand }, show: [board] }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: "They painted him near the people they loved, because he carries us safely home."
+    cues:
+      - { at: 0, go: home, camera: art, picture: art, image: bread }
+      - { at: because he, picture: art, image: shepherd-close }
+
+  - id: shepherd-q
+    say: "Whom does the shepherd in the catacombs show? King David's brother, a farmer from Rome, or Jesus?"
+    ask:
+      choose:
+        - { text: "King David's brother", say: "King David's brother" }
+        - { text: "A farmer from Rome", say: "a farmer from Rome" }
+        - { text: "Jesus", say: "Jesus" }
+      answer: 3
+      recap: { say: "Whom does the shepherd in the catacombs show? King David's brother, a farmer from Rome, or Jesus?", q: "Whom does the shepherd in the catacombs show?", cues: [{ at: 0, mom: stand, kid: hands-back }, { at: a farmer, s1: think }] }
+    cues:
+      - { at: 0, camera: answers, mom: hands-back, kid: think }
+
+  - id: lead-2
+    voices: { Now look: happy }
+    say: "Now look up! In 1144, a church near Paris opened a bright new part, with tall windows of colored glass. Soon there were churches like it all over Europe. Many people could not read. But they could read the windows! There were Noah and the ark, and Jesus and his apostles."
+    cues:
+      - { at: 0, go: glass, camera: floor, f1: { head: up }, f2: { head: up }, f3: { head: up }, f4: { head: up }, f5: { head: up } }
+      - { at: with tall, camera: wide, ease: 4 }
+      - { at: Many people, f3: point, f4: think, f5: pray-standing }
+      - { at: But they, go: home, camera: art, picture: art, image: noah }
+      - { at: were Noah, picture: art, image: noah-ark }
+      - { at: and Jesus, go: glass, camera: glass }
+
+  - id: quote-2
+    say: "Image and word illuminate each other"
+    quote: { cite: "Catechism 1160", highlight: "illuminate each other" }
+    cues:
+      - { at: 0, card: quote, camera: card, mom: hands-back, kid: stand }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: "Illuminate means to light up. The pictures help us understand the Bible, and the Bible helps us understand the pictures."
+    cues:
+      - { at: 0, go: home, camera: talk, mom: hold-out, kid: hands-back }
+      - { at: and the Bible, mom: point, kid: stand }
+
+  - id: glass-q
+    say: "How did the windows help people who could not read? They told the stories of the Bible in pictures, they kept the birds out, or they showed what time it was?"
+    ask:
+      choose:
+        - { text: "They told the stories of the Bible in pictures", say: "They told the stories of the Bible in pictures" }
+        - { text: "They kept the birds out", say: "they kept the birds out" }
+        - { text: "They showed what time it was", say: "they showed what time it was" }
+      answer: 1
+      recap: { say: "How did the windows help people who could not read? They told the stories of the Bible in pictures, they kept the birds out, or they showed what time it was?", q: "How did the windows help people who could not read?", cues: [{ at: 0, mom: hands-back, kid: stand }, { at: they kept, s2: think }] }
+    cues:
+      - { at: 0, camera: answers, mom: hands-back, kid: think }
+
+  - id: lead-3
+    say: "In Italy, a painter named Giotto was painting a chapel in Padua. He finished it around 1305. The people in his pictures cry, and hug, and turn their backs, just as real people do. You feel as if you are standing there! The Catechism says that"
+    cues:
+      - { at: 0, go: padua, camera: wide, gio: reach }
+      - { at: He finished, camera: near, ease: 4, gio: { head: left }, hel: { head: up } }
+      - { at: The people in, go: home, camera: art, picture: art, image: lament-angels }
+      - { at: and hug, picture: art, image: lament-hug }
+      - { at: and turn, picture: art, image: lament-backs }
+      - { at: You feel, picture: art, image: lament }
+      - { at: The Catechism, camera: art-quote, mom: stand }
+
+  - id: quote-3
+    say: "art bears a certain likeness to God's activity in what he has created"
+    quote: { cite: "Catechism 2501", highlight: "a certain likeness" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-3
+    voices: { God makes: happy }
+    say: "God makes beautiful things, and he lets us make beautiful things, too."
+    cues:
+      - { at: 0, camera: talk, mom: hold-out, kid: stand, picture: art, image: chapel }
+      - { at: and he lets, mom: stand, kid: wave }
+
+  - id: giotto-q
+    say: "What was special about Giotto's people? They had no faces, they looked as if they had real feelings, or they were all giants?"
+    ask:
+      choose:
+        - { text: "They had no faces", say: "They had no faces" }
+        - { text: "They looked as if they had real feelings", say: "they looked as if they had real feelings" }
+        - { text: "They were all giants", say: "they were all giants" }
+      answer: 2
+      recap: { say: "What was special about Giotto's people? They had no faces, they looked as if they had real feelings, or they were all giants?", q: "What was special about Giotto's people?", cues: [{ at: 0, mom: stand, kid: think }, { at: they were, s1: think }] }
+    cues:
+      - { at: 0, camera: answers, mom: hands-back, kid: think, picture: art, image: lament }
+
+  - id: lead-4
+    say: "Western artists loved statues, too. In 1499, Michelangelo finished one from a single block of marble. It is the Virgin Mary, holding Jesus after he died on the Cross. It is called the Pietà. She is very sad, and very quiet. But do we pray to stone? No! Holy images"
+    cues:
+      - { at: 0, go: shop, camera: wide, mich: reach, app: { head: left } }
+      - { at: In 1499, camera: near, ease: 4 }
+      - { at: It is the, go: home, camera: art, picture: art, image: pieta }
+      - { at: She is, picture: art, image: pieta-face }
+      - { at: But do, camera: talk, mom: hands-back, kid: think }
+      - { at: Holy images, camera: art-quote, picture: art, image: pieta, mom: stand, kid: stand }
+
+  - id: quote-4
+    say: "are intended to awaken and nourish our faith in the mystery of Christ"
+    quote: { cite: "Catechism 1192", highlight: "awaken and nourish our faith" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: "Nourish means to feed. A holy statue feeds our faith. It is just like an icon: we honor the person, not the stone."
+    cues:
+      - { at: 0, camera: talk, mom: hold-out, kid: hands-back }
+      - { at: It is just, mom: pray-standing, kid: stand }
+
+  - id: statue-q
+    say: "What is a holy statue for? To be worshipped, to help our faith grow, or to scare people?"
+    ask:
+      choose:
+        - { text: "To be worshipped", say: "To be worshipped" }
+        - { text: "To help our faith grow", say: "to help our faith grow" }
+        - { text: "To scare people", say: "to scare people" }
+      answer: 2
+      recap: { say: "What is a holy statue for? To be worshipped, to help our faith grow, or to scare people?", q: "What is a holy statue for?", cues: [{ at: 0, mom: hands-back, kid: hands-back }, { at: to scare, s2: think }] }
+    cues:
+      - { at: 0, camera: answers, mom: hands-back, kid: think }
+
+  - id: teach
+    voices: { Now you: happy }
+    say: "Now you're the teacher! What did we learn about art in the West? Which sentence goes on the board? Only people who can read can learn about God. Statues are alive. Or, windows, paintings and statues can all lead us to Jesus."
+    ask:
+      choose:
+        - { text: "Only people who can read can learn about God.", say: "Only people who can read can learn about God" }
+        - { text: "Statues are alive.", say: "Statues are alive" }
+        - { text: "Windows, paintings and statues can all lead us to Jesus.", say: "windows, paintings and statues can all lead us to Jesus" }
+      answer: 3
+      write: board
+      hold: 2.8
+      then: { kid: reach, s1: wave }
+    cues:
+      - { at: 0, camera: class, show: [s1, s2], mom: { walk: host-aside, pose: stand }, kid: { walk: board-side }, s1: hands-back, s2: stand }
+      - { at: Which sentence, camera: board, kid: { head: up }, mom: hands-back }
+      - { at: "Statues are", s2: think }
+
+  - id: taught
+    voices: { Your class: happy, You: happy }
+    say: Your class learned it! You're a wonderful teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, mom: stand, s1: arms-crossed, s2: wave }
+      - { at: "You're a", mom: point, s2: stand }
+
+  - id: remember
+    say: Let's remember! Four quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, mom: stand }
+
+  - id: goodbye
+    say: "This week, look for a story from the Bible in a window, a painting or a statue. God bless you!"
+    cues:
+      - { at: 0, camera: end, mom: { walk: end-host, pose: stand }, kid: stand, s1: { walk: end-a, speed: 1.7, pose: stand }, s2: { walk: class-c, speed: 1.2 } }
+      - { at: 1.4, s2: { walk: end-b, speed: 1.5, pose: hands-back } }
+      - { at: in a window, mom: point, kid: hands-back }
+      - { at: God bless, mom: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: ccc-icons, label: "Catechism of the Catholic Church (holy images)", url: "https://www.vatican.va/archive/ENG0015/__P38.HTM" }
+  - { id: ccc-art, label: "Catechism of the Catholic Church (truth, beauty and sacred art)", url: "https://www.vatican.va/archive/ENG0015/__P8N.HTM" }
+  - { id: ccc-brief, label: "Catechism of the Catholic Church (in brief)", url: "https://www.vatican.va/archive/ENG0015/__P3B.HTM" }
+  - { id: glass, label: "The stained glass of the ambulatory of Saint-Denis (Ministry of Culture, France)", url: "https://www.culture.gouv.fr/en/Regions/Drac-Ile-de-France/News/Headline/The-stained-glass-windows-of-the-ambulatory-of-the-Basilica-of-Saint-Denis-will-once-again-shine" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: "The shepherd in the catacombs is Jesus."
+    in: [lead-1, quote-1, explain-1, shepherd-q]
+    quotes:
+      - { from: cop, cite: "John 10:11", text: "I am the good shepherd." }
+  - says: "Windows taught the stories of the Bible."
+    in: [lead-2, quote-2, explain-2, glass-q]
+    quotes:
+      - { from: ccc-icons, cite: "CCC 1160", text: "Image and word illuminate each other" }
+    note: "The new east end of Saint-Denis was built from 1140 to 1144."
+  - says: "We share in making beautiful things, because God made us."
+    in: [lead-3, quote-3, explain-3, giotto-q]
+    quotes:
+      - { from: ccc-art, cite: "CCC 2501", text: "art bears a certain likeness to God's activity in what he has created" }
+  - says: "Holy images feed our faith; we honor the person, not the stone."
+    in: [lead-4, quote-4, explain-4, statue-q, teach]
+    quotes:
+      - { from: ccc-brief, cite: "CCC 1192", text: "are intended to awaken and nourish our faith in the mystery of Christ" }

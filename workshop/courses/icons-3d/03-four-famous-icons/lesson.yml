@@ -1,0 +1,310 @@
+# Icons and Sacred Art, lesson 3 (Jan 1, 2027). Real pictures in the frame, with close looks at the clues; it goes to Sinai, to Abraham's oak, to the Cross and to the village of Pócs.
+title: "Four Famous Icons"
+slug: four-famous-icons
+status: draft
+course: icons-3d
+number: 3
+excerpt: >-
+  The Christ of Sinai, the Trinity, Our Lady of Perpetual Help, and the weeping icon of Máriapócs. For kids.
+watch_id: four-famous-icons-3d
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, easter-vigil-night, soldiers, saints, brave-martyrs, teachers-monks, history-saints, clean-monday, teachers-monks-2, knights-friars, middle-benedict, middle-sophia, middle-gregory, middle-slavs, middle-friars, church-walk, knights-friars-2, history-saints, whole-world, whole-world-2, whole-world-3, missions-voyages, missions-lima, modern-carmel, modern-grotto, modern-hidden, what-is-prayer, icons, icon-places]
+kicker: Icons and Sacred Art · Lesson 3
+voice:
+  speaker: "qwen:wife-e"
+  cast: { happy: { speaker: "qwen:wife-x", host: true } }   # her excited voice, a few lines
+  respell: { Hagia: Hahgya, Byzantine: Bizenteen, Máriapócs: Mahria Pohch, Pócs: Pohch, "500s": five hundreds, "1400s": fourteen hundreds, "1499": fourteen ninety nine, "1696": sixteen ninety six }
+music: { song: holy-god, volume: 0.08 }
+thumb:
+  bg: ["#8a3414", "#e07a2e", "#ffe6b0"]
+  title: "Four Famous Icons"
+  cam: [0.0, 0.05, 1.0]
+  zoom: 1.3
+  lower: 12
+  hero:
+    - { kit: art-frame, image: trinity, w: 1.5, h: 1.85, pos: [0, 1.0, -0.2], face: 0 }
+    - { figure: child-girl-idle, size: 1.0, pos: [-1.3, 0, 0.2], face: 0.45, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a36", dress: "#3f8a94", belt: "#2a5a62", shoes: "#3a2a20" } }
+    - { figure: host-mom-idle, size: 1.25, pos: [1.35, 0, 0.2], face: -0.4, look: { hair: "#1b1719", eyes: "#120d0b", skin: "#bd9068" } }
+
+images:
+  sinai: { file: images/sinai.jpg, credit: "Christ of Sinai, icon (500s), Saint Catherine's Monastery. Wikimedia Commons, public domain" }
+  sinai-face: { file: images/sinai-face.jpg, credit: "Christ of Sinai, icon (500s), Saint Catherine's Monastery, detail. Wikimedia Commons, public domain" }
+  sinai-gentle: { file: images/sinai-gentle.jpg, credit: "Christ of Sinai, icon (500s), Saint Catherine's Monastery, detail. Wikimedia Commons, public domain" }
+  sinai-strong: { file: images/sinai-strong.jpg, credit: "Christ of Sinai, icon (500s), Saint Catherine's Monastery, detail. Wikimedia Commons, public domain" }
+  trinity: { file: images/trinity.jpg, credit: "Saint Andrei Rublev, the Trinity (early 1400s). Wikimedia Commons, public domain" }
+  trinity-chalice: { file: images/trinity-chalice.jpg, credit: "Saint Andrei Rublev, the Trinity (early 1400s), with the space outlined by us. Wikimedia Commons, public domain" }
+  trinity-cup: { file: images/trinity-cup.jpg, credit: "Saint Andrei Rublev, the Trinity (early 1400s), detail. Wikimedia Commons, public domain" }
+  trinity-tree: { file: images/trinity-tree.jpg, credit: "Saint Andrei Rublev, the Trinity (early 1400s), detail. Wikimedia Commons, public domain" }
+  trinity-house: { file: images/trinity-house.jpg, credit: "Saint Andrei Rublev, the Trinity (early 1400s), detail. Wikimedia Commons, public domain" }
+  trinity-lean: { file: images/trinity-lean.jpg, credit: "Saint Andrei Rublev, the Trinity (early 1400s), detail. Wikimedia Commons, public domain" }
+  trinity-place: { file: images/trinity-place.jpg, credit: "Saint Andrei Rublev, the Trinity (early 1400s), detail. Wikimedia Commons, public domain" }
+  perpetual: { file: images/perpetual.jpg, credit: "Our Lady of Perpetual Help. Wikimedia Commons, public domain" }
+  perpetual-angels: { file: images/perpetual-angels.jpg, credit: "Our Lady of Perpetual Help, detail. Wikimedia Commons, public domain" }
+  perpetual-hands: { file: images/perpetual-hands.jpg, credit: "Our Lady of Perpetual Help, detail. Wikimedia Commons, public domain" }
+  perpetual-sandal: { file: images/perpetual-sandal.jpg, credit: "Our Lady of Perpetual Help, detail. Wikimedia Commons, public domain" }
+
+stage:
+  mouths: true
+  host: mom
+  set: icon-studio
+  cast:
+    mom: { body: woman, figure: host-mom-idle, mark: art-side, hidden: true, poses: { sheet: host-mom-poses }, look: { hair: "#1b1719", eyes: "#120d0b", skin: "#bd9068" } }
+    kid: { body: child-girl, figure: child-girl-idle, mark: art-kid, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a36", dress: "#c8505a", shoes: "#3a2a20" } }
+    s1: { body: child, figure: child-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4f9a48", shoes: "#3a2a20" } }
+    s2: { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#3f7ab0", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, hidden: true, title: "Four Famous Icons" }
+    art: { kit: art-frame, mark: art, image: sinai }
+  away:
+    sinai:
+      set: sinai-walls
+      cast:
+        m1: { body: man-beard, figure: monk-orthodox-skufia-idle, mark: m1, look: { hair: "#8a8078", eyes: "#2a1a10", skin: "#a8703e" } }
+        m2: { body: man, figure: monk-black-idle, mark: m2, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        tr: { body: man-beard, figure: joseph-idle, mark: trav-in, recolor: { "#b8863b": "#3f7a8a", "#3f6b4a": "#e0c890" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a36" } }
+    mamre:
+      set: mamre-table
+      cast:
+        a1: { body: man, figure: angel-halo-idle, mark: a1, pose: sit, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+        a2: { body: man, figure: angel-halo-idle, mark: a2, pose: sit, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        a3: { body: man, figure: angel-halo-idle, mark: a3, pose: sit, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#e0b48c" } }
+        abr: { body: man-beard, figure: abraham-idle, mark: abraham-in, look: { hair: "#c8c4bc", eyes: "#2a1a10", skin: "#b8804e" } }
+        sar: { body: woman, figure: woman-veil-idle, mark: sarah, recolor: { "#f4efe6": "#e0c890" }, look: { hair: "#5a4636", eyes: "#2a1a10", skin: "#c89060", dress: "#7a5a8a", belt: "#3a2a20", shoes: "#5a4030" } }
+    cross:
+      set: mary-cross
+      cast:
+        jx: { body: man-beard, figure: jesus-crucified, mark: cross-jesus, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        tl: { body: man, figure: thief-crucified, mark: cross-left, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
+        th: { body: man-beard, figure: thief-beard-crucified, mark: cross-right, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
+        mx: { body: woman, figure: mary-idle, mark: mary, pose: pray, poses: { kneel: mary-pray }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+        jo: { body: man, figure: john-fisherman-idle, mark: john, pose: pray-standing, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+    pocs:
+      set: tserkva-inside
+      cast:
+        fa: { body: man-beard, figure: east-priest-phelonion-idle, mark: priest, recolor: { "#000011": hair, "#ffff33": "#d4a436" }, look: { hair: "#8a8078", eyes: "#2a1a10", skin: "#e0b48c", chasuble: "#2f5fa0" } }
+        v1: { body: woman, figure: woman-veil-idle, mark: p1, pose: pray-standing, recolor: { "#f4efe6": "#f4f1e8" }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#8a3a4a", belt: "#3a2a20", shoes: "#5a4030" } }
+        v2: { body: child-girl, figure: kerchief-girl-idle, mark: p2, pose: pray-standing, look: { hair: "#c8903a", eyes: "#2a1a10", skin: "#f0c69a" } }
+        v3: { body: man-beard, figure: man-beard-idle, mark: p3, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e0b48c", shirt: "#f0e8d8", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        v4: { body: child, figure: child-idle, mark: p4, recolor: { "#3399cc": skin }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e0b48c", shirt: "#e8dcc4", shoes: "#3a2a20" } }
+        v5: { body: woman, figure: old-woman-idle, mark: p5, pose: pray-standing, look: { eyes: "#2a1a10", skin: "#e8c0a0", dress: "#4a5a7a", belt: "#3a2a4a", shoes: "#3a2a20" } }
+
+sections:
+  - id: title
+    hold: 2.4
+    cues:
+      - { at: 0, camera: title, card: title }
+
+  - id: lead-1
+    voices: { Welcome: happy }
+    say: "Welcome, dear friends! Today, let's visit four famous icons. Here is the first. It was painted in the 500s, about the time Hagia Sophia was built, and it lives in a monastery in the desert, at the foot of Mount Sinai. It was so far away that the image breakers never reached it! Look closely at his face. One side looks gentle. The other side looks strong. Many people say that this shows Jesus is man, and he is God. In Jesus,"
+    cues:
+      - { at: 0, camera: art-talk, card: none, show: [mom, kid], mom: wave, kid: hands-back }
+      - { at: Here is, mom: point, kid: stand, camera: art }
+      - { at: and it lives, go: sinai, camera: wide, tr: { walk: trav, pose: stand }, m1: wave }
+      - { at: It was so, m1: stand, m2: hold-out, tr: wave }
+      - { at: Look closely, go: home, camera: art, picture: art, image: sinai-face }
+      - { at: One side, picture: art, image: sinai-gentle }
+      - { at: The other, picture: art, image: sinai-strong }
+      - { at: Many people, picture: art, image: sinai-face }
+      - { at: In Jesus, camera: art-quote, mom: { walk: host, pose: stand }, kid: { walk: kid, pose: stand } }
+
+  - id: quote-1
+    say: "we see our God made visible"
+    quote: { cite: "Catechism 477", highlight: "our God made visible" }
+    cues:
+      - { at: 0, card: quote, show: [board], picture: art, image: sinai }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: "That means that when we look at Jesus, we see God."
+    cues:
+      - { at: 0, camera: talk, mom: hold-out, kid: hands-back }
+      - { at: we see God, mom: pray-standing }
+
+  - id: sinai-q
+    say: "Why did this icon survive the image breakers? It was made of iron, it was in a monastery far away in the desert, or it could fly?"
+    ask:
+      choose:
+        - { text: "It was made of iron", say: "It was made of iron" }
+        - { text: "It was in a monastery far away in the desert", say: "it was in a monastery far away in the desert" }
+        - { text: "It could fly", say: "it could fly" }
+      answer: 2
+      recap: { say: "Why did this icon survive the image breakers? It was made of iron, it was in a monastery far away in the desert, or it could fly?", q: "Why did this icon survive the image breakers?", cues: [{ at: 0, mom: stand, kid: hands-back }, { at: or it could, s1: think }] }
+    cues:
+      - { at: 0, camera: answers, mom: hands-back, kid: think }
+
+  - id: lead-2
+    voices: { Now look: happy }
+    say: "This one was painted by Saint Andrei Rublev, in the early 1400s. In the Book of Genesis, three visitors came to Abraham, and he gave them a meal. In the icon they are three angels around one table, and they help us think about the Father, the Son and the Holy Spirit. Now look closely, because this icon is full of clues! Look at the space between the angel on the left and the angel on the right. Many people see a big chalice there! And a real cup stands on the table. The tree behind them was the tree by Abraham's tent, and it makes us think of the wood of the Cross. The house makes us think of the Father's house. And see how they lean toward one another?"
+    cues:
+      - { at: 0, camera: art, picture: art, image: trinity }
+      - { at: In the Book, go: mamre, camera: wide, abr: { walk: abraham, pose: hold-out } }
+      - { at: and he gave, camera: near, ease: 4, a2: { head: left }, a1: { head: right }, a3: { head: left } }
+      - { at: In the icon, go: home, camera: art, mom: hands-back, kid: stand }
+      - { at: Now look, camera: talk, mom: point, kid: think }
+      - { at: Look at the space, camera: art }
+      - { at: Many people, picture: art, image: trinity-chalice }
+      - { at: And a real, picture: art, image: trinity-cup }
+      - { at: The tree, picture: art, image: trinity-tree }
+      - { at: The house, picture: art, image: trinity-house }
+      - { at: And see, picture: art, image: trinity-lean }
+
+  - id: quote-2
+    say: "God's very being is love."
+    quote: { cite: "Catechism 221", highlight: "love" }
+    cues:
+      - { at: 0, card: quote, camera: art-quote, picture: art, image: trinity, mom: pray-standing, kid: stand }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: "And look! The front of the table is open. There is a place for you."
+    cues:
+      - { at: 0, camera: art, picture: art, image: trinity-place, mom: stand }
+      - { at: There is, camera: talk, mom: hold-out, kid: hands-back }
+
+  - id: trinity-q
+    say: "Whom do the three angels help us think about? The Father, the Son and the Holy Spirit, the three Wise Men, or three hungry brothers?"
+    ask:
+      choose:
+        - { text: "The Father, the Son and the Holy Spirit", say: "The Father, the Son and the Holy Spirit" }
+        - { text: "The three Wise Men", say: "the three Wise Men" }
+        - { text: "Three hungry brothers", say: "three hungry brothers" }
+      answer: 1
+      recap: { say: "Whom do the three angels help us think about? The Father, the Son and the Holy Spirit, the three Wise Men, or three hungry brothers?", q: "Whom do the three angels help us think about?", cues: [{ at: 0, mom: hands-back, kid: stand }, { at: or three, s2: think }] }
+    cues:
+      - { at: 0, camera: answers, mom: hands-back, kid: think, picture: art, image: trinity }
+
+  - id: lead-3
+    say: "The third icon came to a church in Rome in 1499. We call her Our Lady of Perpetual Help. Two angels are showing the child Jesus the Cross. He is frightened, and he runs to his mother so fast that his sandal is falling off! She holds his hand. Many years later, from the Cross, Jesus said to his friend John,"
+    cues:
+      - { at: 0, camera: art, picture: art, image: perpetual, mom: hands-back, kid: stand }
+      - { at: Two angels, picture: art, image: perpetual-angels }
+      - { at: He is, picture: art, image: perpetual-hands }
+      - { at: so fast, picture: art, image: perpetual-sandal }
+      - { at: She holds, picture: art, image: perpetual-hands }
+      - { at: Many years, go: cross, camera: wide, mx: { eyes: sad, mouth: sad }, jo: { eyes: sad, mouth: sad } }
+
+  - id: quote-3
+    say: "Here is your mother."
+    quote: { cite: "John 19:27", highlight: "your mother" }
+    cues:
+      - { at: 0, card: quote, jo: { head: right } }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: "She is our mother, too. When you are afraid, you can run to her, and she brings you to Jesus."
+    cues:
+      - { at: 0, go: home, camera: talk, mom: hold-out, kid: pray-standing, picture: art, image: perpetual }
+      - { at: and she, mom: pray-standing, kid: hands-back }
+
+  - id: sandal-q
+    say: "Why is the sandal falling off? It was too big for him, he wanted to go swimming, or Jesus ran to his mother?"
+    ask:
+      choose:
+        - { text: "It was too big for him", say: "It was too big for him" }
+        - { text: "He wanted to go swimming", say: "he wanted to go swimming" }
+        - { text: "Jesus ran to his mother", say: "Jesus ran to his mother" }
+      answer: 3
+      recap: { say: "Why is the sandal falling off? It was too big for him, he wanted to go swimming, or Jesus ran to his mother?", q: "Why is the sandal falling off?", cues: [{ at: 0, mom: stand, kid: think }, { at: or Jesus, s1: stand }] }
+    cues:
+      - { at: 0, camera: answers, mom: hands-back, kid: think }
+
+  - id: lead-4
+    say: "The last one comes from a village of Byzantine Catholics, called Pócs, in Hungary. In 1696, people at the Divine Liturgy saw tears on the face of the Virgin Mary in the icon. They came from far away to pray there. The emperor took the icon to Vienna, and the village got a copy. Then people saw tears on the copy, too! Can wood and paint do that?"
+    cues:
+      - { at: 0, go: pocs, camera: wide, fa: hands-up }
+      - { at: saw tears, camera: icon, ease: 3.5, light: icon.tears }
+      - { at: They came, camera: wide, ease: 2.5, fa: pray-standing, v1: { head: up }, v4: pray-standing }
+      - { at: The emperor, v3: hands-back, v5: { head: right } }
+      - { at: Then people, v2: point, fa: { head: left } }
+      - { at: Can wood, v4: think }
+
+  - id: quote-4
+    say: "these miracles are not performed by the icon itself, but by the Lord God"
+    quote: { cite: "Christ – Our Pascha 598", highlight: "by the Lord God" }
+    cues:
+      - { at: 0, card: quote, camera: card, ease: 2, v4: pray-standing, v2: pray-standing }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: "God did it, and it helped people turn to him. Today the village is called Máriapócs, and pilgrims still go there."
+    cues:
+      - { at: 0, camera: wide, ease: 2, fa: hands-up }
+      - { at: Today the, fa: stand, v4: wave, v3: pray-standing }
+
+  - id: miracle-q
+    say: "Who works a miracle through an icon? The paint, God, or the painter?"
+    ask:
+      choose:
+        - { text: "The paint", say: "The paint" }
+        - { text: "God", say: "God" }
+        - { text: "The painter", say: "the painter" }
+      answer: 2
+      recap: { say: "Who works a miracle through an icon? The paint, God, or the painter?", q: "Who works a miracle through an icon?", cues: [{ at: 0, mom: hands-back, kid: hands-back }, { at: or the painter, s2: think }] }
+    cues:
+      - { at: 0, go: home, camera: answers, mom: hands-back, kid: think }
+
+  - id: teach
+    voices: { Now you: happy }
+    say: "Now you're the teacher! What did we learn about famous icons? Which sentence goes on the board? Each one tells us something true about God, and leads us to him. They are holy because they cost a lot of money. Or, the paint does magic."
+    ask:
+      choose:
+        - { text: "Each one tells us something true about God, and leads us to him.", say: "Each one tells us something true about God, and leads us to him" }
+        - { text: "They are holy because they cost a lot of money.", say: "They are holy because they cost a lot of money" }
+        - { text: "The paint does magic.", say: "the paint does magic" }
+      answer: 1
+      write: board
+      hold: 2.8
+      then: { kid: reach, s1: wave }
+    cues:
+      - { at: 0, camera: class, show: [s1, s2], mom: { walk: host-aside, pose: stand }, kid: { walk: board-side }, s1: hands-back, s2: stand }
+      - { at: Which sentence, camera: board, kid: { head: up }, mom: hands-back }
+      - { at: "They are", s2: think }
+
+  - id: taught
+    voices: { Your class: happy, You: happy }
+    say: Your class learned it! You're a wonderful teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, mom: stand, s1: arms-crossed, s2: wave }
+      - { at: "You're a", mom: point, s2: stand }
+
+  - id: remember
+    say: Let's remember! Four quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, mom: stand }
+
+  - id: goodbye
+    say: "This week, choose the one you like best, and tell somebody what it says. God bless you!"
+    cues:
+      - { at: 0, camera: end, mom: { walk: end-host, pose: stand }, kid: stand, s1: { walk: end-a, speed: 1.7, pose: stand }, s2: { walk: class-c, speed: 1.2 } }
+      - { at: 1.4, s2: { walk: end-b, speed: 1.5, pose: hands-back } }
+      - { at: and tell, mom: hold-out, kid: hands-back }
+      - { at: God bless, mom: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: ccc-visible, label: "Catechism of the Catholic Church (true God and true man)", url: "https://www.vatican.va/archive/ENG0015/__P1J.HTM" }
+  - { id: ccc-love, label: "Catechism of the Catholic Church (God is love)", url: "https://www.vatican.va/archive/ENG0015/__P16.HTM" }
+  - { id: jn19, label: "John 19 (NRSV-CE)", url: "https://www.biblegateway.com/passage/?search=John+19%3A27&version=NRSVCE" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: "In Jesus we see God made visible."
+    in: [lead-1, quote-1, explain-1]
+    quotes:
+      - { from: ccc-visible, cite: "CCC 477", text: "we see our God made visible" }
+  - says: "God is love; the three angels at Abraham's table help us think about the Holy Trinity."
+    in: [lead-2, quote-2, explain-2, trinity-q]
+    quotes:
+      - { from: ccc-love, cite: "CCC 221", text: "God's very being is love." }
+    note: "Genesis 18. The chalice in the space between the angels, the tree and the house are how many people read the icon; the lesson says many people see it."
+  - says: "Jesus gave us his mother from the Cross."
+    in: [lead-3, quote-3, explain-3, sandal-q]
+    quotes:
+      - { from: jn19, cite: "John 19:27", text: "Here is your mother." }
+  - says: "God works the miracles, not the icon. People at Pócs saw tears in 1696."
+    in: [lead-4, quote-4, explain-4, miracle-q]
+    quotes:
+      - { from: cop, cite: "Christ – Our Pascha 598", text: "these miracles are not performed by the icon itself, but by the Lord God" }
