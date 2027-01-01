@@ -36,7 +36,7 @@
   box.prepend(gl, ov);
   const renderer = new THREE.WebGLRenderer({ canvas: gl, antialias: true });
   renderer.shadowMap.enabled = true;
-  const pace = LessonCore.pace(THREE, renderer, { changed: () => fit() });   // soft shadows, or a TV's lighter picture
+  const pace = LessonCore.pace(THREE, renderer, { ease: !document.body.classList.contains("poster"), changed: () => fit() });   // soft shadows, or a lighter picture where they are too much (a thumbnail is always the best one)
   const stage = LessonCore.buildStage(THREE, LESSON, { images: IMAGES, makeCanvas: newCanvas });
   const TL = stage.timeline;
   const STEPS = TL.asks.flatMap((a) => a.steps.map((s) => ({ ...s, ask: a })));
