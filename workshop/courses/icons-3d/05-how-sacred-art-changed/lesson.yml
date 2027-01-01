@@ -27,6 +27,8 @@ thumb:
 
 images:
   vladimir: { file: images/vladimir.jpg, credit: "Our Lady of Vladimir, icon (1100s), made brighter. Wikimedia Commons, public domain" }
+  vladimir-close: { file: images/vladimir-close.jpg, credit: "Our Lady of Vladimir, icon (1100s), made brighter, detail. Wikimedia Commons, public domain" }
+  duccio: { file: images/duccio.jpg, credit: "Duccio, the Rucellai Madonna (1285). Wikimedia Commons, public domain" }
   priscilla-close: { file: images/priscilla-close.jpg, credit: "The Virgin and Child, catacomb of Priscilla, Rome, detail. Wikimedia Commons, public domain" }
   mosaic: { file: images/mosaic.jpg, credit: "The Virgin and Child, mosaic in Hagia Sophia (800s). Photo: Myrabella, Wikimedia Commons, public domain" }
   salus: { file: images/salus.jpg, credit: "Salus Populi Romani, Rome. Wikimedia Commons, public domain" }
@@ -92,6 +94,7 @@ sections:
     cues:
       - { at: 0, camera: art-talk, card: none, show: [mom, kid], mom: wave, kid: hands-back }
       - { at: It is the, mom: point, kid: stand, camera: art }
+      - { at: with the baby, picture: art, image: vladimir-close }
       - { at: This one, picture: art, image: priscilla-close }
       - { at: For hundreds, picture: art, image: mosaic }
       - { at: and the West, picture: art, image: salus }
@@ -158,7 +161,8 @@ sections:
   - id: lead-3
     say: "In the West, after about the year 1300, painters began to try new things. They painted soft shadows, and hills far away. The Virgin Mary began to look like a mother you might meet in the street. It was still the same mother, and the same Jesus! The Catechism says that"
     cues:
-      - { at: 0, go: porch, camera: wide, pa: reach, ch: { head: left } }
+      - { at: 0, camera: art, picture: art, image: duccio, mom: stand, kid: stand }
+      - { at: painters began, go: porch, camera: wide, pa: reach, ch: { head: left } }
       - { at: They painted, go: home, camera: art, picture: art, image: raphael-faces }
       - { at: and hills, picture: art, image: raphael-hills }
       - { at: The Virgin Mary, go: porch, camera: near, ch: wave, mo: { head: right }, pa: hands-back }
