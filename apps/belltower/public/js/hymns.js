@@ -140,67 +140,54 @@ export const HYMNS = [
     ],
   },
   {
-    // The Paschal troparion for the Songbook, whole, with the first and last of its four Easter psalm verses
-    // ("Let God arise…", "This is the day…"; two verses at most, for kids) that come
-    // before it each time. Both read from Bokšay & Malinič, Cerkovnoje Prostopinije (Uzhhorod, 1906), page 74 (G major,
-    // so do is G), with the Church Slavonic words one per note. The book prints verse 1 note for note (pages 74-75) and
-    // says the other verses are sung the same way, each followed by the troparion: verses 2-4 keep verse 1's chant
-    // (start on ti, do; say the words on re; its turn and its ending), with their words as that book prints them on
-    // pages 84-85. English: Isabel F. Hapgood's Service Book (1906), fitted to the same notes by ear.
+    // The Paschal troparion for the Songbook, whole, with the first and last of its four Easter psalm verses ("Let God
+    // arise…", "This is the day…"; two verses at most, for kids) that come before it each time. Both read from Bokšay &
+    // Malinič, Cerkovnoje Prostopinije (Uzhhorod, 1906), page 74 (G major, so do is G), with the Church Slavonic words one per
+    // note. The book prints verse 1 note for note (pages 74-75) and says the other verses are sung the same way, each followed
+    // by the troparion: verses 2-4 keep verse 1's chant (start on ti, do; say the words on re; its turn and its ending), with
+    // their words as that book prints them on pages 84-85. Slavonic only (his pick, Jan 1, 2027): the public-domain English is
+    // too far from the words his church sings (mci.archpitt.org).
     id: "christ-risen-1906", key: "G", title: "Christ Is Risen", tune: "Paschal troparion (Prostopinije)",
-    credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906. English: Isabel F. Hapgood, Service Book, 1906.",
-    bpm: 92, seasons: ["pascha"], eastern: true, songbook: true,
+    credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906.",
+    bpm: 92, seasons: ["pascha"], eastern: true, songbook: true, lang: "cu",
     lines: [
-      { n: "ti, do re re re re re mi fa mi re re re re", w: "Let God a- rise, and let his en- _ e- mies be scat- tered," },
-      { n: "ti, do re re re re re re do mi re do:2", w: "and let them al- so that hate him flee be- fore him." },
-      { n: "sol, do re mi:2 re:2 sol:2 fa:2 fa:2 mi fa mi re", w: "Christ _ is ris- en from the dead, _ _ _ _" },
-      { n: "mi:2 sol sol fa mi re:2", w: "tram- pling down Death by death," },
-      { n: "mi fa:2 sol sol:.5 fa:.5 mi re:2", w: "and up- on those in the tomb" },
-      { n: "sol:2 fa:2 mi mi re:2", w: "be- stow- _ ing life." },
+      { n: "ti, do re re re re re mi fa mi re re re re", w: "Da vo- skri- snit Boh, i ras- to- čat- sja vra- zi je- ho," },
+      { n: "ti, do re re re re re re re re re re re do mi re do:2", w: "i da bi- žat ot li- ca je- ho ne- na- vi- dja- šči- ji je- ho." },
+      { n: "sol, do re mi:2 re:2 sol:2 fa:2 fa:2 mi fa mi re", w: "Chri- stos _ vo- skre- se iz mer- tvych, _ _ _" },
+      { n: "mi:2 sol sol fa mi re:2", w: "smer- ti- ju smerť po- prav," },
+      { n: "mi fa:2 sol sol:.5 fa:.5 mi re:2", w: "i su- ščim vo _ hro- bich" },
+      { n: "sol:2 fa:2 mi mi re:2", w: "ži- vot da- ro- vav." },
     ],
     verses: [
       [
-        { n: "ti, do re re re re mi fa mi re", w: "This is the day which the Lord _ hath made:" },
-        { n: "ti, do re re re do mi re do:2", w: "we will re- joice and be glad in it." },
-        { w: "Christ _ is ris- en from the dead, _ _ _ _" }, { w: "tram- pling down Death by death," },
-        { w: "and up- on those in the tomb" }, { w: "be- stow- _ ing life." },
+        { n: "ti, do re re re re mi fa mi re", w: "Sej deň je- ho- že so- tvo- ri Ho- spoď," },
+        { n: "ti, do re re re re re re do mi re do:2", w: "voz- ra- du- jem- sja i voz- ve- se- lim- sja v~oň." },
+        { w: "Chri- stos _ vo- skre- se iz mer- tvych, _ _ _" },
+        { w: "smer- ti- ju smerť po- prav," },
+        { w: "i su- ščim vo _ hro- bich" },
+        { w: "ži- vot da- ro- vav." },
       ],
     ],
-    langs: {
-      cu: { verses: [
-        [
-          "Da vo- skri- snit Boh, i ras- to- čat- sja vra- zi je- ho,",
-          { n: "ti, do re re re re re re re re re re re do mi re do:2", w: "i da bi- žat ot li- ca je- ho ne- na- vi- dja- šči- ji je- ho." },
-          "Chri- stos _ vo- skre- se iz mer- tvych, _ _ _", "smer- ti- ju smerť po- prav,",
-          "i su- ščim vo _ hro- bich", "ži- vot da- ro- vav.",
-        ],
-        [
-          { n: "ti, do re re re re mi fa mi re", w: "Sej deň je- ho- že so- tvo- ri Ho- spoď," },
-          { n: "ti, do re re re re re re do mi re do:2", w: "voz- ra- du- jem- sja i voz- ve- se- lim- sja v~oň." },
-          "Chri- stos _ vo- skre- se iz mer- tvych, _ _ _", "smer- ti- ju smerť po- prav,",
-          "i su- ščim vo _ hro- bich", "ži- vot da- ro- vav.",
-        ],
-      ] },
-    },
   },
   {
     // The Trisagion ("Thrice-Holy") for the Songbook: chant No. 1 read note for note from Bokšay & Malinič, Cerkovnoje
     // Prostopinije (Uzhhorod, 1906), page 160 (D major, so do is D), with its Church Slavonic words one per note.
     // The book sings it three times; its "Glory… now and ever…" part is left out for now.
-    // English: Isabel F. Hapgood's Service Book (1906), fitted to the same notes by ear.
+    // English: Orthodox Daily Prayers (St. Tikhon's, 1982; public domain in the US, gutenberg.org/ebooks/34981), because it is
+    // closer to what his church sings than Hapgood (his pick, Jan 1, 2027).
     id: "trisagion", key: "D", title: "Holy God (Trisagion)", tune: "Trisagion No. 1 (Prostopinije)",
-    credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906. English: Isabel F. Hapgood, Service Book, 1906.",
+    credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906. English: Orthodox Daily Prayers, 1982.",
     bpm: 84, seasons: null, eastern: true, songbook: true,
     lines: [
-      { n: "sol:2 mi fa:2 mi:2", w: "O Ho- ly God," },
+      { n: "sol:2 mi fa:2 mi:2", w: "Ho- ly God, _" },
       { n: "re mi fa:2 mi:2", w: "Ho- ly Might- y," },
-      { n: "re mi fa sol sol la:2", w: "Ho- ly Im- mor- tal One," },
-      { n: "sol sol sol fa fa mi:2", w: "have mer- cy up- on us." },
+      { n: "re mi fa sol la:2 la", w: "Ho- _ ly Im- mor- tal," },
+      { n: "sol sol:2 fa fa mi:2", w: "have mer- cy on us." },
     ],
     langs: {
       cu: { verses: [[
-        "Svja- tyj Bo- že,",
-        "svja- tyj krip- kij,",
+        { n: "sol:2 mi fa:2 mi:2", w: "Svja- tyj Bo- že," },
+        { n: "re mi fa:2 mi:2", w: "svja- tyj krip- kij," },
         { n: "re mi fa sol la:2", w: "svja- tyj bez- smert- nyj," },
         { n: "sol:2 fa fa mi:2", w: "po- mi- luj nas." },
       ]] },
@@ -667,35 +654,24 @@ export const HYMNS = [
     ],
   },
   {
-    // The Theophany troparion (January 6). Tone 1 troparion melody read from Cerkovnoje Prostopinije (Uzhhorod, 1906), page 1, 2 flats
-    // ending on G, so do is B flat; its B natural and F sharp (do# and sol,#) only the Songbook sings. The book gives the tone once, with
-    // its sample words; each phrase here keeps its notes and sings the reciting note as often as these words need. English: Hapgood's
-    // Service Book (1906), the Hymn of the Feast, as printed. Slavonic: the usual church text, Rusyn spelling.
+    // The Theophany troparion (January 6). Tone 1 troparion melody read from Cerkovnoje Prostopinije (Uzhhorod, 1906), page 1,
+    // 2 flats ending on G, so do is B flat; its B natural and F sharp (do# and sol,#) only the Songbook sings. The book gives
+    // the tone once, with its sample words; each phrase here keeps its notes and sings the reciting note as often as these
+    // words need. Slavonic: the usual church text, Rusyn spelling. Slavonic only (his pick, Jan 1, 2027): the public-domain
+    // English is too far from the words his church sings (mci.archpitt.org).
     id: "theophany-troparion", key: "Bb", title: "When in Jordan (Theophany)", tune: "Tone 1 troparion (Prostopinije)",
-    credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906. English: Isabel F. Hapgood, Service Book, 1906.",
-    bpm: 104, seasons: null, shelf: "christmas", eastern: true, songbook: true,
+    credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906.",
+    bpm: 104, seasons: null, shelf: "christmas", eastern: true, songbook: true, lang: "cu",
     lines: [
-      { n: "la, ti, do ti, do re mi mi re do# re:2", w: "When in Jor- dan thou wast bap- tized, O _ Lord," },
-      { n: "mi re:2 do ti, do re mi mi mi mi re do ti,:3", w: "the wor- ship of the Trin- i- ty was made man- i- fest." },
-      { n: "do do re:2 do ti, do re re mi:2 re re re re:2", w: "For the voice of the Fa- ther bare wit- ness un- to thee," },
-      { n: "mi:2 re do ti, la, ti,:2 ti, ti,:2", w: "call- ing thee his be- lov- ed Son," },
-      { n: "la, ti, do ti, do re mi:2 mi re do# re:2", w: "and the Spir- it, in the form of a _ Dove," },
-      { n: "mi mi:2 re do ti, do re do ti,:3", w: "con- firmed the stead- fast- ness of that word:" },
-      { n: "do do:2 re re:2 re re do:1.5 ti,:.5 la, do ti,:2 la,:2", w: "O Christ our God, who didst man- i- fest thy- _ self," },
-      { n: "re re re mi:2 mi mi mi:2 re do ti,:2 la, sol,# la,:2", w: "and dost en- light- en the world, glo- ry to _ _ thee." },
+      { n: "la, ti, do ti, do re mi mi mi mi mi mi re do# re:2", w: "Vo Jor- da- ňi kre- šča- ju- šču- sja Te- bi, Ho- spo- _ di," },
+      { n: "re:2 do ti, do re mi mi mi mi re do ti,:3", w: "Troj- če- sko- je ja- vi- sja po- klo- ne- ni- je:" },
+      { n: "do re:2 do ti, do re:2 re mi mi mi mi mi re:2 re", w: "ro- di- te- ľev bo hlas svi- di- teľ- stvo- va- še Te- bi," },
+      { n: "mi mi:2 re do do do do:2 ti, la, la, ti,:2 ti,", w: "voz- ľub- len- na- ho Ťa Sy- na i- me- nu- ja," },
+      { n: "la, ti, do ti, re mi re do# re:2", w: "i Duch v~vi- ďi ho- lu- bi- _ ňi," },
+      { n: "mi mi:2 re do ti, do re re mi mi re do ti,:3", w: "iz- vi- stvo- va- še slo- ve- se u- tver- žde- ni- je:" },
+      { n: "do do:2 re do:1.5 ti,:.5 la, do ti,:2 la,:2", w: "jav- lej- sja Chri- _ ste Bo- _ že," },
+      { n: "re re:2 re mi mi:2 re do ti,:2 la, sol,# la,:2", w: "i mir pro- svi- ščej, sla- va Te- _ _ bi." },
     ],
-    langs: {
-      cu: { verses: [[
-        { n: "la, ti, do ti, do re mi mi mi mi mi mi re do# re:2", w: "Vo Jor- da- ňi kre- šča- ju- šču- sja Te- bi, Ho- spo- _ di," },
-        { n: "re:2 do ti, do re mi mi mi mi re do ti,:3", w: "Troj- če- sko- je ja- vi- sja po- klo- ne- ni- je:" },
-        { n: "do re:2 do ti, do re:2 re mi mi mi mi mi re:2 re", w: "ro- di- te- ľev bo hlas svi- di- teľ- stvo- va- še Te- bi," },
-        { n: "mi mi:2 re do do do do:2 ti, la, la, ti,:2 ti,", w: "voz- ľub- len- na- ho Ťa Sy- na i- me- nu- ja," },
-        { n: "la, ti, do ti, re mi re do# re:2", w: "i Duch v~vi- ďi ho- lu- bi- _ ňi," },
-        { n: "mi mi:2 re do ti, do re re mi mi re do ti,:3", w: "iz- vi- stvo- va- še slo- ve- se u- tver- žde- ni- je:" },
-        { n: "do do:2 re do:1.5 ti,:.5 la, do ti,:2 la,:2", w: "jav- lej- sja Chri- _ ste Bo- _ že," },
-        { n: "re re:2 re mi mi:2 re do ti,:2 la, sol,# la,:2", w: "i mir pro- svi- ščej, sla- va Te- _ _ bi." },
-      ]] },
-    },
   },
   {
     // Boh predvičnyj, the Carpatho-Rusyn Christmas carol, the one song here that is not from before 1931: he chose it
@@ -802,54 +778,36 @@ export const HYMNS = [
   {
     // Tone 8 troparion from Cerkovnoje Prostopinije (Uzhhorod, 1906), page 38, F major, so do is F. The book gives the tone
     // once, with its sample words; this keeps its lines' notes and sings the repeated (reciting) note more or fewer times so
-    // these words fit, and some short lines leave out the short climb before the ending. English: Hapgood's Service Book
-    // (1906), page 247, as printed. Slavonic: the usual church text (the troparion itself is centuries old), Rusyn spelling.
+    // these words fit, and some short lines leave out the short climb before the ending. Slavonic: the usual church text (the
+    // troparion itself is centuries old), Rusyn spelling. Slavonic only (his pick, Jan 1, 2027): the public-domain English is
+    // too far from the words his church sings (mci.archpitt.org).
     id: "blessed-are-you", key: "F", title: "Blessed Are You, O Christ Our God", tune: "Tone 8 troparion (Prostopinije)",
-    credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906 (tone 8). English: Isabel F. Hapgood, Service Book, 1906.",
-    bpm: 96, seasons: ["pentecost"], eastern: true, songbook: true,
+    credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906 (tone 8).",
+    bpm: 96, seasons: ["pentecost"], eastern: true, songbook: true, lang: "cu",
     lines: [
-      // A (the book's first line), sung once to "re" and with no "sol" recitation
-      { n: "do:2 mi:2 re:2 mi fa sol fa mi:2 sol:2 fa:2 mi:2", w: "Bless- ed art _ _ thou, _ O Christ our God," },
-      // C (the book's third line)
-      { n: "mi:2 re:2 mi:2 fa:2 fa:2 fa:2 sol:2 fa:2 mi:2", w: "who hast re- vealed fish- ers most wise, _" },
-      // B (the book's second line), without its short climb
-      { n: "mi:2 re:2 mi:2 fa:2 fa:2 fa:2 fa:2 sol fa mi re do mi re:2 do:2", w: "send- ing down up- on them the Ho- _ ly _ Spir- _ it, _" },
-      // C again
-      { n: "mi:2 re:2 mi:2 fa:2 fa:2 fa:2 fa:2 fa:2 fa:2 fa:2 sol:2 fa:2 mi:2", w: "and there- by catch- ing the u- ni- verse as in a net." },
-      // D (the book's last line)
-      { n: "mi:2 re:2 mi:2 fa:2 fa:2 fa:2 fa:2 sol:2 sol fa mi re do mi re:2 do:2", w: "O Christ our God, who lov- est man- kind, _ glo- _ ry _ to thee." },
+      { n: "do:2 mi:2 re:2 re:2 mi fa sol fa mi:2 sol:2 fa:2 mi:2", w: "Bla- ho- slo- ven je- si, Chri- _ ste Bo- že naš," },
+      { n: "mi:2 re:2 mi:2 fa:2 fa:2 fa:2 sol:2 fa:2 mi:2", w: "i- že pre- mu- dry lov- cy jav- lej," },
+      { n: "mi:2 re:2 mi:2 fa:2 sol fa mi re do mi re:2 do:2", w: "ni- spo- slav im Du- _ cha _ Svja- _ ta- ho," },
+      { n: "mi:2 re:2 mi:2 fa:2 fa:2 fa:2 fa:2 fa:2 sol:2 fa:2 mi:2", w: "i ti- mi u- lo- vi- vyj vse- len- nu- ju," },
+      { n: "mi:2 re:2 mi:2 fa:2 sol:2 sol fa mi re do mi re:2 do:2", w: "Če- lo- vi- ko- ljub- če, _ sla- _ va _ Te- bi." },
     ],
-    langs: {
-      cu: { verses: [[
-        { n: "do:2 mi:2 re:2 re:2 mi fa sol fa mi:2 sol:2 fa:2 mi:2", w: "Bla- ho- slo- ven je- si, Chri- _ ste Bo- že naš," },
-        { n: "mi:2 re:2 mi:2 fa:2 fa:2 fa:2 sol:2 fa:2 mi:2", w: "i- že pre- mu- dry lov- cy jav- lej," },
-        { n: "mi:2 re:2 mi:2 fa:2 sol fa mi re do mi re:2 do:2", w: "ni- spo- slav im Du- _ cha _ Svja- _ ta- ho," },
-        { n: "mi:2 re:2 mi:2 fa:2 fa:2 fa:2 fa:2 fa:2 sol:2 fa:2 mi:2", w: "i ti- mi u- lo- vi- vyj vse- len- nu- ju," },
-        { n: "mi:2 re:2 mi:2 fa:2 sol:2 sol fa mi re do mi re:2 do:2", w: "Če- lo- vi- ko- ljub- če, _ sla- _ va _ Te- bi." },
-      ]] },
-    },
   },
   {
     // Tone 6 sticheron from Cerkovnoje Prostopinije (Uzhhorod, 1906), page 32, 2 flats ending on G, so do is B flat. Fitted
-    // the same way as Blessed Are You; the book's third line needs a B natural, which the bells don't have, so it is left
-    // out. English: Hapgood's Service Book (1906), page 250, as printed. Slavonic: the usual church text, Rusyn spelling.
+    // the same way as Blessed Are You; the book's third line needs a B natural, which the bells don't have, so it is left out.
+    // Slavonic: the usual church text, Rusyn spelling.
+    // English: Orthodox Daily Prayers (St. Tikhon's, 1982; public domain in the US, gutenberg.org/ebooks/34981), because it is
+    // closer to what his church sings than Hapgood (his pick, Jan 1, 2027).
     id: "heavenly-king", key: "Bb", title: "O Heavenly King", tune: "Tone 6 sticheron (Prostopinije)",
-    credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906 (tone 6). English: Isabel F. Hapgood, Service Book, 1906.",
+    credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906 (tone 6). English: Orthodox Daily Prayers, 1982.",
     bpm: 92, seasons: ["pentecost"], eastern: true, songbook: true,
     lines: [
-      // A (the book's first line)
       { n: "fa sol la la la sol ti ti la:2", w: "O heav- en- ly King, the Com- fort- er," },
-      // D (the book's fourth line)
-      { n: "do' re' do' ti la:2", w: "Spir- _ it of Truth," },
-      // B (the book's second line)
-      { n: "ti do' re' re' re' re' re' mi' re':2 re' do' ti:2", w: "who art in all pla- ces and fill- est all _ things;" },
-      // D
-      { n: "do' do' do' do' do' do' re' re' do' ti la:2", w: "Treas- u- ry of good things and Giv- er of life:" },
-      // B (as the book's fifth line)
-      { n: "ti do' re' re' re' re' mi' re':2 re' do' ti:2", w: "Come, and take up thine a- bode in us, _ _" },
-      // D
-      { n: "do' do' do' re' re' do' ti la:2", w: "and cleanse us from ev- er- y stain;" },
-      // F (the book's last line)
+      { n: "do' re' do' ti la:2", w: "the Spir- it of Truth," },
+      { n: "ti do' re' re' re' re' mi' re':2 re' do' ti:2", w: "who art ev- ery- where and fill- est all _ things," },
+      { n: "do' do' do' do' do' do' do' re' do' ti la:2", w: "Treas- u- ry of bless- ings and Giv- er of life:" },
+      { n: "ti do' re' mi' re':2 re' do' ti:2", w: "Come and a- bide in us, _ _" },
+      { n: "do' do' do' do' do' re' re' do' ti la:2", w: "and cleanse us from ev- ery im- pur- i- ty," },
       { n: "ti do' ti do' re' mi':2 re' do' ti do' la:2", w: "and save _ our souls, O Good _ _ _ One." },
     ],
     langs: {
@@ -979,114 +937,65 @@ export const HYMNS = [
     },
   },
   {
-    // Cherubic Hymn No. 1 read note for note from Cerkovnoje Prostopinije (Uzhhorod, 1906), page 164 (D major, so do is D), with its
-    // Church Slavonic words one per note, repeats and all. English: Hapgood's Service Book (1906), page 94, as printed, fitted by ear to
-    // the same phrases (it repeats words where the Slavonic does, and the line before "Alleluia" is sung twice to fit all its words).
+    // Cherubic Hymn No. 1 read note for note from Cerkovnoje Prostopinije (Uzhhorod, 1906), page 164 (D major, so do is D),
+    // with its Church Slavonic words one per note, repeats and all. Slavonic only (his pick, Jan 1, 2027): the public-domain
+    // English is too far from the words his church sings (mci.archpitt.org).
     id: "cherubic-hymn", key: "D", title: "The Cherubic Hymn", tune: "Cherubic Hymn No. 1 (Prostopinije)",
-    credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906. English: Isabel F. Hapgood, Service Book, 1906.",
-    bpm: 88, seasons: null, eastern: true, songbook: true,
+    credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906.",
+    bpm: 88, seasons: null, eastern: true, songbook: true, lang: "cu",
     lines: [
-      { n: "sol sol sol la:2 fa sol la sol:2", w: "Let us, the Cher- _ _ u- bim," },
-      { n: "mi:2 sol sol fa:2 mi mi re:2 re:2", w: "mys- ti- cal- ly rep- re- sent- ing," },
-      { n: "mi mi re re sol sol fa fa", w: "mys- ti- cal- ly rep- re- sent- ing," },
-      { n: "mi mi re re sol sol fa fa", w: "mys- ti- cal- ly rep- re- sent- ing," },
-      { n: "sol sol la ti do' ti la sol", w: "rep- re- sent- _ ing, _ _ _" },
-      { n: "sol la sol fa mi:2", w: "rep- re- sent- _ ing," },
-      { n: "sol sol sol sol la:2 fa sol la sol:2", w: "and un- to the Life-- _ _ giv- ing" },
-      { n: "mi:2 sol sol fa:2 mi:2 re:2 re:2", w: "Trin- i- ty the thrice-- ho- ly" },
-      { n: "mi mi re re sol:2 fa fa", w: "Trin- i- ty the thrice-- ho- ly" },
-      { n: "mi mi re re sol:2 fa fa", w: "Trin- i- ty the thrice-- ho- ly" },
-      { n: "sol:2 la ti do' ti la sol", w: "chant in- ton- ing, _ _ _" },
-      { n: "sol la sol fa mi:2", w: "chant _ in- ton- ing," },
-      { n: "sol sol sol la:2 fa sol la sol:2", w: "all cares ter- res- _ _ tri- al" },
-      { n: "mi:2 sol:2 fa:2 mi:2 re:2 re:2", w: "all cares ter- res- tri- al" },
-      { n: "mi:2 re re sol:2 fa fa", w: "all cares ter- res- tri- al" },
-      { n: "mi:2 re re sol:2 fa fa", w: "all cares ter- res- tri- al" },
-      { n: "sol:2 la ti do' ti la sol", w: "now lay a- side, _ _ _" },
-      { n: "sol la sol fa mi:2", w: "now lay a- side. _" },
-      { n: "sol sol sol la fa sol la sol:2", w: "That we may raise _ _ on high" },
-      { n: "mi sol fa mi re:4", w: "the King _ of all," },
-      { n: "mi mi re re sol sol fa fa", w: "like con- quer- or on shield and spears," },
-      { n: "mi mi re:2 sol sol fa:2 mi re:2 sol sol fa fa:2", w: "by the An- gel- ic Hosts in- vis- i- bly up- borne." },
-      { n: "sol sol la ti do' ti la sol", w: "Al- le- lu- ia, al- le- lu- ia," },
-      { n: "sol la sol fa:2 mi:2", w: "al- _ le- lu- ia." },
+      { n: "sol sol sol la:2 fa sol la sol:2", w: "I- že Che- ru- vi- _ _ mi" },
+      { n: "mi:2 sol:2 fa:2 mi:2 re:2 re:2", w: "Che- ru- vi- mi taj- no," },
+      { n: "mi mi re re sol sol fa fa", w: "Che- ru- vi- mi taj- no, taj- no," },
+      { n: "mi mi re re sol sol fa fa", w: "Che- ru- vi- mi taj- no, taj- no," },
+      { n: "sol sol la ti do' ti la sol", w: "ob- ra- zu- ju- šče, _ _ _" },
+      { n: "sol la sol fa mi:2", w: "ob- ra- zu- ju- šče," },
+      { n: "sol sol sol la:2 fa sol la sol:2", w: "i ži- vo- tvo- rja- _ _ ščej" },
+      { n: "mi:2 sol:2 fa:2 mi:2 re:2 re:2", w: "Troj- ci tri- svja- tu- ju" },
+      { n: "mi mi re re sol sol fa fa", w: "Troj- ci, Troj- ci tri- svja- tu- ju" },
+      { n: "mi mi re re sol sol fa fa", w: "Troj- ci, Troj- ci tri- svja- tu- ju" },
+      { n: "sol sol la ti do' ti la sol", w: "pisň pri- no- sja- šče, _ _ _" },
+      { n: "sol la sol fa mi:2", w: "pisň pri- no- sja- šče," },
+      { n: "sol:2 sol la:2 fa sol la sol:2", w: "vsja- ku- ju ny- _ _ ňi" },
+      { n: "mi:2 sol:2 fa:2 mi:2 re:2 re:2", w: "ny- ňi ži- tej- sku- ju" },
+      { n: "mi mi re re sol sol fa fa", w: "ny- ňi, ny- ňi ži- tej- sku- ju" },
+      { n: "mi mi re re sol sol fa fa", w: "ny- ňi, ny- ňi ži- tej- sku- ju" },
+      { n: "sol sol la ti do' ti la sol", w: "ot- ver- žim pe- čaľ, _ _ _" },
+      { n: "sol la sol fa mi:2", w: "ot- ver- žim pe- čaľ." },
+      { n: "sol:2 sol la fa sol la sol:2", w: "Ja- ko da Ca- _ _ rja," },
+      { n: "mi sol fa mi re:2 re:2", w: "Ca- rja vsich pod- i- mem," },
+      { n: "mi mi re re sol sol fa fa", w: "an- hel- ski- mi ne- vi- di- mo" },
+      { n: "mi mi re:2 sol sol fa fa", w: "do- ri- no- si- ma čin- mi." },
+      { n: "sol sol la ti do' ti la sol", w: "Al- li- lu- ja, al- li- lu- ja," },
+      { n: "sol la sol fa:2 mi:2", w: "al- _ li- lu- ja." },
     ],
-    langs: {
-      cu: { verses: [[
-        { n: "sol sol sol la:2 fa sol la sol:2", w: "I- že Che- ru- vi- _ _ mi" },
-        { n: "mi:2 sol:2 fa:2 mi:2 re:2 re:2", w: "Che- ru- vi- mi taj- no," },
-        { n: "mi mi re re sol sol fa fa", w: "Che- ru- vi- mi taj- no, taj- no," },
-        { n: "mi mi re re sol sol fa fa", w: "Che- ru- vi- mi taj- no, taj- no," },
-        { n: "sol sol la ti do' ti la sol", w: "ob- ra- zu- ju- šče, _ _ _" },
-        { n: "sol la sol fa mi:2", w: "ob- ra- zu- ju- šče," },
-        { n: "sol sol sol la:2 fa sol la sol:2", w: "i ži- vo- tvo- rja- _ _ ščej" },
-        { n: "mi:2 sol:2 fa:2 mi:2 re:2 re:2", w: "Troj- ci tri- svja- tu- ju" },
-        { n: "mi mi re re sol sol fa fa", w: "Troj- ci, Troj- ci tri- svja- tu- ju" },
-        { n: "mi mi re re sol sol fa fa", w: "Troj- ci, Troj- ci tri- svja- tu- ju" },
-        { n: "sol sol la ti do' ti la sol", w: "pisň pri- no- sja- šče, _ _ _" },
-        { n: "sol la sol fa mi:2", w: "pisň pri- no- sja- šče," },
-        { n: "sol:2 sol la:2 fa sol la sol:2", w: "vsja- ku- ju ny- _ _ ňi" },
-        { n: "mi:2 sol:2 fa:2 mi:2 re:2 re:2", w: "ny- ňi ži- tej- sku- ju" },
-        { n: "mi mi re re sol sol fa fa", w: "ny- ňi, ny- ňi ži- tej- sku- ju" },
-        { n: "mi mi re re sol sol fa fa", w: "ny- ňi, ny- ňi ži- tej- sku- ju" },
-        { n: "sol sol la ti do' ti la sol", w: "ot- ver- žim pe- čaľ, _ _ _" },
-        { n: "sol la sol fa mi:2", w: "ot- ver- žim pe- čaľ." },
-        { n: "sol:2 sol la fa sol la sol:2", w: "Ja- ko da Ca- _ _ rja," },
-        { n: "mi sol fa mi re:2 re:2", w: "Ca- rja vsich pod- i- mem," },
-        { n: "mi mi re re sol sol fa fa", w: "an- hel- ski- mi ne- vi- di- mo" },
-        { n: "mi mi re:2 sol sol fa fa", w: "do- ri- no- si- ma čin- mi." },
-        { n: "sol sol la ti do' ti la sol", w: "Al- li- lu- ja, al- li- lu- ja," },
-        { n: "sol la sol fa:2 mi:2", w: "al- _ li- lu- ja." },
-      ]] },
-    },
   },
   {
-    // The second setting of "Jedinorodnyj" read note for note from Cerkovnoje Prostopinije (Uzhhorod, 1906), page 158 (D major, so do is
-    // D), with its Church Slavonic words one per note. English: Hapgood's Service Book (1906), as printed, fitted by ear to the same
-    // phrases: notes added or dropped where the words need it.
+    // The second setting of "Jedinorodnyj" read note for note from Cerkovnoje Prostopinije (Uzhhorod, 1906), page 158 (D
+    // major, so do is D), with its Church Slavonic words one per note. Slavonic only (his pick, Jan 1, 2027): the
+    // public-domain English is too far from the words his church sings (mci.archpitt.org).
     id: "only-begotten", key: "D", title: "O Only-begotten Son", tune: "Only-begotten Son, second setting (Prostopinije)",
-    credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906. English: Isabel F. Hapgood, Service Book, 1906.",
-    bpm: 104, seasons: null, eastern: true, songbook: true,
+    credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906.",
+    bpm: 104, seasons: null, eastern: true, songbook: true, lang: "cu",
     lines: [
-      { n: "do re mi mi mi:2 mi mi re mi fa sol:2", w: "Glo- ry to the Fa- ther, and to the _ Son," },
-      { n: "re re re sol:2 fa:2 mi:2 re:2 do:2", w: "and to the Ho- ly Spir- _ it," },
-      { n: "mi:2 mi mi re mi fa sol:2", w: "now, and ev- _ _ _ er," },
-      { n: "re re re la:2 fa:2 mi fa:2 mi:2 re:2 do:2", w: "and un- to a- ges of a- ges. A- men." },
-      { n: "re re re re sol:2 re do ti, la,:2 sol,:2", w: "O On- ly-- be- got- _ _ _ _ ten" },
-      { n: "sol:3 sol sol:2 fa:2 mi:2", w: "Son, and Word of God!" },
-      { n: "re:2 mi re ti, re:2 re re re mi re do re mi:2 mi:2", w: "Thou who art im- mor- tal yet didst deign for our sal- va- tion" },
-      { n: "sol sol sol:2 fa fa:3 mi:2", w: "to be- come in- car- nate" },
-      { n: "re mi re mi fa:2 mi fa sol:2 fa fa fa mi:2", w: "of the Ho- ly Birth-- _ _ _ giv- er of God" },
-      { n: "re:2 mi re re mi fa:2 mi fa sol:2 fa mi:2", w: "and ev- er-- vir- gin Mar- _ _ _ _ y;" },
-      { n: "re mi re re:2 ti, do re mi mi mi:3", w: "and with- out change of es- sence wast made man;" },
-      { n: "sol sol:2 sol fa mi:2 mi mi re re:3", w: "who al- so wast cru- ci- fied for us," },
-      { n: "mi mi:3 la, la,:3", w: "O Christ our God," },
-      { n: "mi:2 mi mi mi:2 mi mi:2", w: "tram- pling down Death by death;" },
-      { n: "sol sol sol:2 sol sol sol la sol fa mi:2", w: "who art one of the Ho- ly Trin- i- ty" },
-      { n: "fa fa fa:2 mi sol sol sol fa:2 mi:2", w: "and art glo- ri- fied with the Fa- ther" },
-      { n: "mi mi sol sol fa mi sol:3 fa mi:2", w: "and the Ho- ly Spir- it: Save _ us." },
+      { n: "do re mi:2 mi:2 mi re mi fa sol:2", w: "Sla- va Ot- cu, i _ _ Sy- nu," },
+      { n: "re:2 sol:2 fa:2 mi:2 re:2 do:2", w: "i svja- to- mu Du- chu," },
+      { n: "mi:2 mi:2 mi:2 mi re mi fa sol:2", w: "i ny- ňi, i _ _ pri- sno," },
+      { n: "re:2 la:2 fa:2 mi:2 fa:2 mi:2 re:2 do:2", w: "i vo vi- ki vi- kov, a- miň." },
+      { n: "re:2 re re sol:2 re do ti, la,:2 sol,:2", w: "Je- di- no- rod- _ _ _ _ nyj" },
+      { n: "sol:2 sol sol sol:2 fa fa mi:2", w: "Sy- ne, i Slo- ve Bo- žij," },
+      { n: "re:2 mi re re ti, do re:2 re re re mi re re re:2 do re mi:2 mi:2", w: "bez- smer- ten syj, i iz- vo- li- vyj spa- se- ni- ja na- še- ho ra- di" },
+      { n: "sol:2 sol:2 fa:3 fa mi:2", w: "vo- plo- ti- ti- sja" },
+      { n: "re:2 mi re re re mi fa:2 mi fa sol:2 fa mi:2", w: "ot svja- ty- ja Bo- ho- ro- _ _ _ di- cy" },
+      { n: "re:2 mi re re mi fa:2 mi fa sol:2 fa mi:2", w: "i pri- sno- ďi- vy Ma- _ _ _ ri- i," },
+      { n: "re:2 mi re re re ti, do re mi:2 mi mi mi:2", w: "ne- pre- lož- no vo- _ če- lo- vi- či- vyj- sja," },
+      { n: "sol sol:3 fa:2 mi mi:3 re re:2", w: "ras- pnyj- sja, ras- pnyj- sja že," },
+      { n: "mi:3 mi mi:3 la, la,:2", w: "Chri- ste Bo- že naš," },
+      { n: "mi:2 mi mi mi:2 mi mi:2", w: "smer- ti- ju smerť po- prav," },
+      { n: "sol:2 sol:2 sol:2 sol la sol fa mi", w: "je- din syj svja- ty- ja Troj- cy," },
+      { n: "fa:2 fa:2 mi sol sol fa mi:2", w: "spro- slav- ľa- je- myj Ot- cu" },
+      { n: "mi:2 mi:2 sol sol fa mi sol:3 fa mi:2", w: "i svja- to- mu Du- chu, spa- si nas." },
     ],
-    langs: {
-      cu: { verses: [[
-        { n: "do re mi:2 mi:2 mi re mi fa sol:2", w: "Sla- va Ot- cu, i _ _ Sy- nu," },
-        { n: "re:2 sol:2 fa:2 mi:2 re:2 do:2", w: "i svja- to- mu Du- chu," },
-        { n: "mi:2 mi:2 mi:2 mi re mi fa sol:2", w: "i ny- ňi, i _ _ pri- sno," },
-        { n: "re:2 la:2 fa:2 mi:2 fa:2 mi:2 re:2 do:2", w: "i vo vi- ki vi- kov, a- miň." },
-        { n: "re:2 re re sol:2 re do ti, la,:2 sol,:2", w: "Je- di- no- rod- _ _ _ _ nyj" },
-        { n: "sol:2 sol sol sol:2 fa fa mi:2", w: "Sy- ne, i Slo- ve Bo- žij," },
-        { n: "re:2 mi re re ti, do re:2 re re re mi re re re:2 do re mi:2 mi:2", w: "bez- smer- ten syj, i iz- vo- li- vyj spa- se- ni- ja na- še- ho ra- di" },
-        { n: "sol:2 sol:2 fa:3 fa mi:2", w: "vo- plo- ti- ti- sja" },
-        { n: "re:2 mi re re re mi fa:2 mi fa sol:2 fa mi:2", w: "ot svja- ty- ja Bo- ho- ro- _ _ _ di- cy" },
-        { n: "re:2 mi re re mi fa:2 mi fa sol:2 fa mi:2", w: "i pri- sno- ďi- vy Ma- _ _ _ ri- i," },
-        { n: "re:2 mi re re re ti, do re mi:2 mi mi mi:2", w: "ne- pre- lož- no vo- _ če- lo- vi- či- vyj- sja," },
-        { n: "sol sol:3 fa:2 mi mi:3 re re:2", w: "ras- pnyj- sja, ras- pnyj- sja že," },
-        { n: "mi:3 mi mi:3 la, la,:2", w: "Chri- ste Bo- že naš," },
-        { n: "mi:2 mi mi mi:2 mi mi:2", w: "smer- ti- ju smerť po- prav," },
-        { n: "sol:2 sol:2 sol:2 sol la sol fa mi", w: "je- din syj svja- ty- ja Troj- cy," },
-        { n: "fa:2 fa:2 mi sol sol fa mi:2", w: "spro- slav- ľa- je- myj Ot- cu" },
-        { n: "mi:2 mi:2 sol sol fa mi sol:3 fa mi:2", w: "i svja- to- mu Du- chu, spa- si nas." },
-      ]] },
-    },
   },
   {
     // Svjat: "Holy, holy, holy", the first melody in Cerkovnoje Prostopinije (1906), page 176, note for note (G major, so do is G).
@@ -1121,55 +1030,49 @@ export const HYMNS = [
   },
   {
     // Tebe pojem, the first melody in Cerkovnoje Prostopinije (1906), page 177, note for note (G major, so do is G). The book
-    // sings the rest ("and we pray unto thee") to the Cherubic Hymn's melody, so this stops at "O Lord". English: Hapgood (1906).
+    // sings the rest ("and we pray unto thee") to the Cherubic Hymn's melody, so this stops at "O Lord". Slavonic only (his
+    // pick, Jan 1, 2027): the public-domain English is too far from the words his church sings (mci.archpitt.org).
     id: "we-praise-thee", key: "G", title: "We Praise Thee", tune: "Tebe pojem (Prostopinije)",
-    credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906. English: Isabel F. Hapgood, Service Book, 1906.",
-    bpm: 96, seasons: null, eastern: true, songbook: true,
+    credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906.",
+    bpm: 96, seasons: null, eastern: true, songbook: true, lang: "cu",
     lines: [
-      { n: "do do re mi:2", w: "We _ praise thee," },
-      { n: "re mi fa mi re:2 do:2", w: "we _ bless _ thee, _" },
-      { n: "do re mi mi re mi", w: "we give thanks un- to thee," },
-      { n: "fa:2 mi:2 re do ti, do re:2 mi fa:2 mi re:2 do:2", w: "O _ _ _ _ _ _ _ Lord. _ _ _" },
+      { n: "do do re mi:2", w: "Te- be po- jem," },
+      { n: "re mi fa mi re:2 do:2", w: "Te- be bla- ho- slo- vim," },
+      { n: "do re mi mi re mi", w: "Te- bi bla- ho- da- rim," },
+      { n: "fa:2 mi:2 re do ti, do re:2 mi fa:2 mi re:2 do:2", w: "Ho- _ _ _ _ _ _ _ spo- _ _ di." },
     ],
-    langs: {
-      cu: { verses: [[
-        "Te- be po- jem,",
-        "Te- be bla- ho- slo- vim,",
-        "Te- bi bla- ho- da- rim,",
-        "Ho- _ _ _ _ _ _ _ spo- _ _ di.",
-      ]] },
-    },
   },
   {
-    // Dostojno jest', read note for note from Bokšay & Malinič, Cerkovnoje Prostopinije (Uzhhorod, 1906), page 177 (G major, so do
-    // is G), with its Church Slavonic words one per note. The book raises two notes a half step (a C sharp and a G sharp): written
-    // fa# and do# here, which only the Songbook sings. English: Hapgood's Service Book (1906), page 63, as printed, fitted by
-    // singing the repeated (reciting) note more or fewer times.
+    // Dostojno jest', read note for note from Bokšay & Malinič, Cerkovnoje Prostopinije (Uzhhorod, 1906), page 177 (G major,
+    // so do is G), with its Church Slavonic words one per note. The book raises two notes a half step (a C sharp and a G
+    // sharp): written fa# and do# here, which only the Songbook sings.
+    // English: Orthodox Daily Prayers (St. Tikhon's, 1982; public domain in the US, gutenberg.org/ebooks/34981), because it is
+    // closer to what his church sings than Hapgood (his pick, Jan 1, 2027).
     id: "truly-proper", key: "G", title: "It Is Truly Proper", tune: "Dostojno jesť (Prostopinije)",
-    credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906. English: Isabel F. Hapgood, Service Book, 1906.",
+    credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906. English: Orthodox Daily Prayers, 1982.",
     bpm: 108, seasons: null, eastern: true, songbook: true,
     lines: [
-      { n: "ti, do re mi re re do mi mi re:2", w: "Meet is it in ver- y truth to bless thee," },
-      { n: "mi fa sol la sol:2 sol fa mi:2", w: "O Birth-- _ giv- _ er of God," },
-      { n: "la:2 sol sol sol sol sol sol fa# sol la sol fa mi:2", w: "ev- er-- bless- ed and all-- un- de- filed _ _ One, _" },
+      { n: "ti, do re re re do mi re:2", w: "It is tru- ly meet to bless you," },
+      { n: "mi fa sol la sol:2 sol fa mi:2", w: "O _ The- o- to- _ _ kos," },
+      { n: "la:2 sol sol sol sol fa# sol la sol fa mi:2", w: "ev- er-- bless- ed and most pure, _ _ _ _" },
       { n: "fa fa fa:2 sol sol fa mi re:2", w: "and _ the Moth- er of our God." },
-      { n: "sol la:2 sol sol sol sol sol fa mi re:2", w: "More hon- our- a- ble than the Cher- u- bim," },
-      { n: "sol sol la:2 sol sol sol sol sol sol sol sol fa mi re:2", w: "and be- yond com- pare more glo- ri- ous than the Ser- a- phim," },
-      { n: "re mi mi fa:2 fa fa mi fa fa mi re do#", w: "thou who with- out cor- rup- tion bar- est God the Word," },
-      { n: "re:2 re mi fa:2 fa mi fa sol la sol la", w: "true Birth-- _ giv- er _ of _ God, _ _" },
-      { n: "mi:2 fa sol fa:2 mi:2 re:2", w: "we mag- ni- fy _ thee." },
+      { n: "sol la:2 sol sol sol sol sol fa mi re:2", w: "More hon- or- a- ble than the Cher- u- bim," },
+      { n: "sol sol la:2 sol sol sol sol sol sol sol sol fa mi re:2", w: "and more glo- ri- ous be- yond com- pare than the Ser- a- phim:" },
+      { n: "re mi mi fa:2 fa fa mi fa fa mi re do#", w: "with- out de- file- ment you gave birth to God the Word:" },
+      { n: "re:2 re mi fa:2 fa mi fa sol la sol la", w: "true The- o- to- _ _ _ _ _ kos, _" },
+      { n: "mi:2 fa sol fa:2 mi:2 re:2", w: "we mag- ni- fy _ you." },
     ],
     langs: {
       cu: { verses: [[
-        "Do- stoj- no jesť ja- ko vo- i- stin- nu",
+        { n: "ti, do re mi re re do mi mi re:2", w: "Do- stoj- no jesť ja- ko vo- i- stin- nu" },
         { n: "mi fa sol sol sol la sol:2 sol fa mi:2", w: "bla- ži- ti Tja Bo- ho- ro- di- _ cu," },
         { n: "la:2 sol sol sol sol sol sol sol fa# sol la sol fa mi:2", w: "pri- sno- bla- žen- nu- ju, i pre- ne- po- _ roč- nu- ju," },
         { n: "fa fa:2 sol sol sol fa mi re:2", w: "i Ma- ter Bo- ha na- še- ho." },
         { n: "sol la:2 sol sol fa mi re:2", w: "Čest- nij- šu- ju Che- ru- vim," },
         { n: "sol sol la:2 sol sol sol sol sol sol sol fa mi re:2", w: "i slav- nij- šu- ju bez srav- ne- ni- ja Se- ra- fim," },
         { n: "re mi fa:2 fa mi fa mi re do#", w: "bez ist- li- ni- ja Bo- ha Slo- va" },
-        "rožd- šu- ju, su- šču- ju Bo- ho- ro- di- cu",
-        "Tja ve- li- ča- _ jem.",
+        { n: "re:2 re mi fa:2 fa mi fa sol la sol la", w: "rožd- šu- ju, su- šču- ju Bo- ho- ro- di- cu" },
+        { n: "mi:2 fa sol fa:2 mi:2 re:2", w: "Tja ve- li- ča- _ jem." },
       ]] },
     },
   },

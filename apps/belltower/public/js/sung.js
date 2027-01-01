@@ -12,7 +12,7 @@ export function fromStudio(doc) {
   for (const [id, langs] of Object.entries(doc && typeof doc === "object" ? doc : {})) {
     for (const [lang, v] of Object.entries(langs && typeof langs === "object" ? langs : {})) {
       if (!v || typeof v !== "object") continue;
-      (out[id] ??= {})[lang] = { src: `/api/hymns/audio?id=${encodeURIComponent(id)}&lang=${encodeURIComponent(lang)}&v=${encodeURIComponent(v.saved ?? "")}`, lead: Number(v.lead) || 0, ...(v.synthetic === true ? { synthetic: true } : {}), ...(Number.isInteger(v.do) ? { do: v.do } : {}) };
+      (out[id] ??= {})[lang] = { src: `/api/hymns/audio?id=${encodeURIComponent(id)}&lang=${encodeURIComponent(lang)}&v=${encodeURIComponent(v.saved ?? "")}`, lead: Number(v.lead) || 0, saved: String(v.saved ?? ""), ...(v.synthetic === true ? { synthetic: true } : {}), ...(Number.isInteger(v.do) ? { do: v.do } : {}) };
     }
   }
   return out;
@@ -32,6 +32,10 @@ export function loadSung(get = globalThis.fetch) {
   })();
   return asked;
 }
+
+/** The free chants got the rhythm of speech on this day (chant-pace.js): one recorded before it was sung to a steady beat. */
+export const SPEECH_SINCE = "2027-01-01T14:00:00.000Z";
+export const isSteady = (rec) => !!rec && !((rec.saved ?? "") >= SPEECH_SINCE);
 
 /** The recording of a hymn in one language, { src, lead }, or null when nobody has sung it yet. */
 export const sungFor = (hymnId, lang = "en", all = live) => all?.[hymnId]?.[lang] ?? null;

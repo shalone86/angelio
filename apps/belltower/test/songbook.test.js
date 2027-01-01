@@ -3,6 +3,10 @@ import { parseLine } from "../public/js/notes.js";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { singableHymns, buildTrack, noteWords, HOLD, VERSE_GAP, lineSpan, noteShape, staffY, STAFF, LOOKS, looksFor, bookShift, KEYS, ledgersAt, shelvesFor, shelfOf, markSung, lineEnds } from "../public/js/songbook.js";
+import { PACE } from "../public/js/chant-pace.js";
+import { isSteady } from "../public/js/sung.js";
+import { build, OUT } from "../../../tools/chant-pace.mjs";
+import { readFileSync } from "node:fs";
 import { HYMNS, languagesOf, syllables, versesOf } from "../public/js/hymns.js";
 
 test("singableHymns includes lyrical hymns and excludes wordless chimes", () => {
@@ -43,16 +47,11 @@ test("a hymn with no other language sings English, and an unknown language falls
   assert.equal(buildTrack(h, 0.78, "cu").events.length, buildTrack(h, 0.78).events.length);
 });
 
-test("Christ Is Risen: the Songbook sings the 1906 troparion after its first and last psalm verses, in English and Slavonic, the bells keep theirs", () => {
+test("Christ Is Risen: the Songbook sings the 1906 troparion after its first and last psalm verses, in Slavonic, the bells keep theirs", () => {
   const ids = singableHymns().map((h) => h.id);
   assert.ok(ids.includes("christ-risen-1906") && !ids.includes("christ-risen"));
   const h = singableHymns().find((x) => x.id === "christ-risen-1906");
-  const troparion = ["Christ is risen from the dead,", "trampling down Death by death,", "and upon those in the tomb", "bestowing life."];
-  const en = buildTrack(h, 0.78);
-  assert.equal(en.verses, 2);
-  assert.equal(en.events.filter((e) => e.isWordStart).map((e) => e.text).join(" "), [
-    "Let God arise, and let his enemies be scattered,", "and let them also that hate him flee before him.", ...troparion,
-    "This is the day which the Lord hath made:", "we will rejoice and be glad in it.", ...troparion].join(" "));
+  assert.deepEqual(languagesOf(h), ["cu"], "Slavonic only (his pick, Jan 1, 2027)");
   const cu = buildTrack(h, 0.78, "cu");
   assert.equal(cu.verses, 2);
   const words = cu.events.filter((e) => e.isWordStart).map((e) => e.text).join(" ");
@@ -60,9 +59,23 @@ test("Christ Is Risen: the Songbook sings the 1906 troparion after its first and
   assert.equal(words.split("Christos voskrese iz mertvych,").length - 1, 2);
   assert.ok(words.endsWith("voskrese iz mertvych, smertiju smerť poprav, i suščim vo hrobich život darovav."), words);
   assert.ok(cu.words.flat().some((w) => w.text === "v oň."), "two words on one note show with their space");
-  // The troparion is the same notes in both languages, each time (the psalm verses say the reciting note as often as their words need).
-  const trop = (tr, v) => tr.events.filter((e) => e.verse === v && e.line % tr.perVerse >= 2).map((e) => e.d);
-  for (const t of [trop(en, 1), trop(cu, 0), trop(cu, 1)]) assert.deepEqual(t, trop(en, 0));
+  const trop = (v) => cu.events.filter((e) => e.verse === v && e.line % cu.perVerse >= 2).map((e) => e.d);
+  assert.deepEqual(trop(1), trop(0));
+});
+
+test("free chants go in the rhythm of speech, unless their recording was sung to a steady beat; hymns keep their beats", () => {
+  assert.equal(readFileSync(OUT, "utf8"), build(), "out of date: run node tools/chant-pace.mjs");
+  for (const [id, langs] of Object.entries(PACE)) for (const [lang, rows] of Object.entries(langs)) {
+    const h = HYMNS.find((x) => x.id === id), lines = versesOf(h, lang).flat();
+    assert.deepEqual(rows.map((r) => r.length), lines.map((l) => parseLine(l.n).length + 1), `${id} (${lang}): run node tools/chant-pace.mjs`);
+    const said = buildTrack(h, 0.5, lang), steady = buildTrack(h, 0.5, lang, { steady: true });
+    assert.ok(said.free && !steady.free && Math.abs(said.totalSec - 2 * rows.flat().reduce((a, b) => a + b, 0) - VERSE_GAP * said.beatSec * (said.verses - 1)) < 0.01, id);
+    assert.deepEqual(said.events.map((e) => [e.d, e.beats, e.text]), steady.events.map((e) => [e.d, e.beats, e.text]), "the same notes and words");
+  }
+  const god = buildTrack(HYMNS.find((h) => h.id === "trisagion"), 1).events; // "Ho-ly Might-y": the strong syllables last longer
+  assert.ok(god[4].t1 - god[4].t0 > god[5].t1 - god[5].t0 && god[6].t1 - god[6].t0 > god[4].t1 - god[4].t0);
+  assert.ok(!buildTrack(HYMNS.find((h) => h.id === "blessed-are-you"), 1, "cu").free && !buildTrack(HYMNS.find((h) => h.id === "holy-god"), 1).free);
+  assert.ok(isSteady({ saved: "2026-12-31T00:00:00.000Z" }) && !isSteady({ saved: "2027-01-02T00:00:00.000Z" }) && !isSteady(null));
 });
 
 test("Boh predvičnyj: the 1958 carol at Christmas, line 1 then lines 2 to 4 twice, verses 1 and 10, in its own language only", () => {

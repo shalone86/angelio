@@ -4,7 +4,7 @@
 import sys,json,re,os,subprocess
 D=os.path.dirname(os.path.abspath(__file__)); W='/tmp/claude-0/s/860197431913/scratchpad/soulx/'
 exec(open(D+'/hymn.py').read().split("h=json.loads(")[0])
-EXTRA.update(resound='R IH0 Z AW1 N D',lead='L IY1 D',ardour='AA1 R D ER0',overpast='OW2 V ER0 P AE1 S T',entreat='EH0 N T R IY1 T',redeemer='R IH0 D IY1 M ER0',bereavd='B IH0 R IY1 V IH0 D',grievd='G R IY1 V IH0 D',didst='D IH1 D S T',fount='F AW1 N T',enthrond='EH0 N TH R OW1 N D',lovest='L AH1 V IH0 S T',fillest='F IH1 L IH0 S T',
+EXTRA.update(theotokos='TH IY0 AH0 T OW1 K OW0 S',honorable='AA1 N ER0 AH0 B AH0 L',treasury='T R EH1 ZH ER0 IY0',blessings='B L EH1 S IH0 NG Z',comforter='K AH1 M F ER0 T ER0',impurity='IH0 M P Y UH1 R AH0 T IY0',defilement='D IH0 F AY1 L M AH0 N T',abide='AH0 B AY1 D',every='EH1 V R IY0',resound='R IH0 Z AW1 N D',lead='L IY1 D',ardour='AA1 R D ER0',overpast='OW2 V ER0 P AE1 S T',entreat='EH0 N T R IY1 T',redeemer='R IH0 D IY1 M ER0',bereavd='B IH0 R IY1 V IH0 D',grievd='G R IY1 V IH0 D',didst='D IH1 D S T',fount='F AW1 N T',enthrond='EH0 N TH R OW1 N D',lovest='L AH1 V IH0 S T',fillest='F IH1 L IH0 S T',
  sabaoth='S AE1 B EY0 AO0 TH',cometh='K AH1 M IH0 TH',hosanna='HH OW0 Z AE1 N AH0',maria='M AH0 R IY1 AH0',salve='S AA1 L V EY0',regina='R EY0 JH IY1 N AA0',cherubim='CH EH1 R AH0 B IH0 M',seraphim='S EH1 R AH0 F IH0 M',clement='K L EH1 M AH0 N T',
  wast='W AH1 S T',amen='AA1 M EH1 N',beloved='B IH0 L AH1 V AH0 D',mystically='M IH1 S T IH0 K AH0 L IY0',invisibly='IH0 N V IH1 Z AH0 B L IY0',upborne='AH0 P B AO1 R N',enthrone='EH0 N TH R OW1 N',dreamless='D R IY1 M L AH0 S',shineth='SH AY1 N AH0 TH',powr='P AW1 R',rejoiced='R IH0 JH OY1 S AH0 D',afeeding='AH0 F IY1 D IH0 NG',bethlem='B EH1 TH L AH0 M',blessd='B L EH1 S AH0 D',evry='EH1 V R IY0',follwing='F AA1 L W IH0 NG',matchless='M AE1 CH L AH0 S',scepter='S EH1 P T ER0',pierced='P IH1 R S AH0 D',flowrs='F L AW1 R Z',tempests='T EH1 M P AH0 S T S',biddeth='B IH1 D AH0 TH',turneth='T ER1 N AH0 TH',whirlwinds='W ER1 L W IH2 N D Z',assuaging='AH0 S W EY1 JH IH0 NG',trembling='T R EH1 M B L IH0 NG',descendeth='D IH0 S EH1 N D AH0 TH',wingd='W IH1 NG AH0 D',seraph='S EH1 R AH0 F',nicholas='N IH1 K L AH0 S',theodora='TH IY2 AH0 D AO1 R AH0',trinity='T R IH1 N AH0 T IY0',baptized='B AE1 P T AY0 Z D',created='K R IY0 EY1 T AH0 D',creation='K R IY0 EY1 SH AH0 N',animals='AE1 N AH0 M AH0 L Z',
  honourable='AA1 N ER0 AH0 B AH0 L',undefiled='AH0 N D IH0 F AY1 L D',barest='B EH1 R AH0 S T',magnify='M AE1 G N AH0 F AY2',corruption='K ER0 AH1 P SH AH0 N',
@@ -29,14 +29,14 @@ H=dict(holy=('holy-full',44,'ps','e-holy','dt1-holy'),grace=('amazing-grace',48,
  # his own songs, his words exactly (Dec 31: "let's try the clone and see"); the echo uses the leader's take
  saints=('who-are-the-saints',41,'ps',None,None),sign=('sign-of-the-cross',48,'ps',None,None),created=('god-created-it-all',48,'ps',None,None))
 SAME=dict(gloria='angels')   # sung once: this hymn's lines are all in that one
-JS='''import {HYMNS,versesOf} from "/home/user/angelio/apps/belltower/public/js/hymns.js";import {buildTrack} from "/home/user/angelio/apps/belltower/public/js/songbook.js";
-const h=HYMNS.find(x=>x.id==="%s"),t=buildTrack(h,1,"en");const at=[];for(const e of t.events)at[e.line]??=e.t0;console.log(JSON.stringify({lines:versesOf(h,"en").flat(),at,beat:t.beatSec,total:t.totalSec}))'''
+JS='''import {HYMNS,versesOf} from "/home/user/angelio/apps/belltower/public/js/hymns.js";import {buildTrack} from "/home/user/angelio/apps/belltower/public/js/songbook.js";import {PACE} from "/home/user/angelio/apps/belltower/public/js/chant-pace.js";
+const h=HYMNS.find(x=>x.id==="%s"),t=buildTrack(h,1,"en");const at=[];for(const e of t.events)at[e.line]??=e.t0;console.log(JSON.stringify({lines:versesOf(h,"en").flat(),at,beat:t.beatSec,total:t.totalSec,pace:PACE[h.id]?.en??null}))'''
 def hymn(id): return json.loads(subprocess.run(['node','--input-type=module','-e',JS%id],capture_output=True,text=True,check=True).stdout)
 def last(out):   # a syllable held over several notes: its closing consonants only on the last one (lo-o-ord), heard clearer
     for a,b in zip(out,out[1:]):
         if b[4]==3 and a[2]!='<SP>': a[2]=re.sub(r'(\d).*$',r'\1',a[2])
     return out
-def line(l,do,beat):
+def line(l,do,beat,pace=None):   # pace: seconds per note, then the quiet after (a free chant, tools/chant-pace.mjs)
     toks=l['w'].split(); words=[];new=True
     for k in toks:
         if k=='_': continue
@@ -56,6 +56,9 @@ def line(l,do,beat):
                 else: raise SystemExit(f'{full}: {S} for {words[wi]}')
             cur=(re.sub('[^a-z]','',full.lower()),'en_'+S[si]); new=not(k.endswith('-') and not k.endswith('--'))
         q=p.rstrip("',#"); out.append([float(b)*beat,cur[0],cur[1],do+SC[q]+12*(p.count("'")-p.count(','))+p.count('#'),ty])
+    if pace:
+        for x,d in zip(out,pace): x[0]=d
+        return [[.2,'<SP>','<SP>',0,1]]+last(out)+[[max(.1,pace[-1]-.2),'<SP>','<SP>',0,1]]
     if out[-1][3]==0: return [[.2,'<SP>','<SP>',0,1]]+last(out)             # ends on a written rest: that is the breath
     r=min(.3,max(0,out[-1][0]-.45)); out[-1][0]-=r                    # a breath at the end, inside the last note's own time
     return [[.2,'<SP>','<SP>',0,1]]+last(out)+[[max(r,.1),'<SP>','<SP>',0,1]]
@@ -69,13 +72,14 @@ if sys.argv[1]=='make':
         EXTRA['close']='K L OW1 Z' if name=='emmanuel' else 'K L OW1 S'   # close the path; close by Thee
         if name=='proper': EXTRA['glorious']='G L AO1 R IY0 AH0 S'   # three syllables here, two in Long-Expected
         else: EXTRA['glorious']='G L AO1 R Y AH0 S'
+        if name=='king': EXTRA['everywhere']='EH1 V R IY0 W EH2 R'   # ev-ery-where
         h=hymn(id); have=seen[name]=dict(seen.get(SAME.get(name),{})); new=[]; t=0; rows=[]
         A=json.load(open(W+ap+'.json')) if ap else []
         for i,l in enumerate(h['lines']):
-            k=(l['n'],re.sub(r"[^a-z_ -]",'',l['w'].lower()))
+            pc=h['pace'] and h['pace'][i]; k=(l['n'],str(pc),re.sub(r"[^a-z_ -]",'',l['w'].lower()))
             if i<len(A): have.setdefault(k,('old',i)); rows.append(('old',i)); continue
             if k not in have:
-                new.append(meta(line(l,do,h['beat']),t)); t=new[-1]['time'][1]/1000; have[k]=('new',len(new)-1)
+                new.append(meta(line(l,do,h['beat'],pc),t)); t=new[-1]['time'][1]/1000; have[k]=('new',len(new)-1)
             rows.append(have[k])
         plan[name]=dict(id=id,sample=smp,at=h['at'],beat=h['beat'],total=h['total'],rows=rows,new=len(new),src=SAME.get(name,name))
         if new: json.dump(new,open(W+f'v-{name}.json','w'))

@@ -41,7 +41,7 @@ export const HYMN_CARDS = [
    ["#2a9fd6", 35.3, 12.7, 40.3],
    ["#f2c230", 50, 42, 54.3]]
  },
- { "id": "christ-risen-1906", "title": "Christ Is Risen", "kind": "eastern", "shelf": "easter", "seasons": ["easter"], "slavonic": true, "first": "Let God arise, and let his enemies be scattered,", "notes": [
+ { "id": "christ-risen-1906", "title": "Christ Is Risen", "kind": "eastern", "shelf": "easter", "seasons": ["easter"], "slavonic": false, "first": "Da voskrisnit Boh, i rastočatsja vrazi jeho,", "notes": [
    ["#9b4fd1", 6, 10.6, 53],
    ["#e5484d", 18.6, 10.6, 46],
    ["#f08a24", 31.1, 10.6, 39],
@@ -50,7 +50,7 @@ export const HYMN_CARDS = [
    ["#f08a24", 68.9, 10.6, 39],
    ["#f08a24", 81.4, 10.6, 39]]
  },
- { "id": "trisagion", "title": "Holy God (Trisagion)", "kind": "eastern", "shelf": "eastern", "seasons": [], "slavonic": true, "first": "O Holy God,", "notes": [
+ { "id": "trisagion", "title": "Holy God (Trisagion)", "kind": "eastern", "shelf": "eastern", "seasons": [], "slavonic": true, "first": "Holy God,", "notes": [
    ["#2a9fd6", 6, 23.1, 33.3],
    ["#f2c230", 31.1, 10.6, 47.3],
    ["#3fae5a", 43.7, 23.1, 40.3],
@@ -212,7 +212,7 @@ export const HYMN_CARDS = [
    ["#e5484d", 74.4, 7.8, 41],
    ["#9b4fd1", 84.2, 7.8, 48]]
  },
- { "id": "theophany-troparion", "title": "When in Jordan (Theophany)", "kind": "eastern", "shelf": "christmas", "seasons": [], "slavonic": true, "first": "When in Jordan thou wast baptized, O Lord,", "notes": [
+ { "id": "theophany-troparion", "title": "When in Jordan (Theophany)", "kind": "eastern", "shelf": "christmas", "seasons": [], "slavonic": false, "first": "Vo Jordaňi kreščajuščusja Tebi, Hospodi,", "notes": [
    ["#4b5fd1", 6, 10.6, 55],
    ["#9b4fd1", 18.6, 10.6, 48],
    ["#e5484d", 31.1, 10.6, 41],
@@ -257,14 +257,14 @@ export const HYMN_CARDS = [
    ["#f08a24", 68.9, 10.6, 38],
    ["#f08a24", 81.4, 10.6, 38]]
  },
- { "id": "blessed-are-you", "title": "Blessed Are You, O Christ Our God", "kind": "eastern", "shelf": "easter", "seasons": ["easter"], "slavonic": true, "first": "Blessed art thou, O Christ our God,", "notes": [
-   ["#e5484d", 6, 15.6, 57],
-   ["#f2c230", 23.6, 15.6, 43],
-   ["#f08a24", 41.2, 15.6, 50],
-   ["#f2c230", 58.8, 6.8, 43],
-   ["#3fae5a", 67.6, 6.8, 36],
-   ["#2a9fd6", 76.4, 6.8, 29],
-   ["#3fae5a", 85.2, 6.8, 36]]
+ { "id": "blessed-are-you", "title": "Blessed Are You, O Christ Our God", "kind": "eastern", "shelf": "easter", "seasons": ["easter"], "slavonic": false, "first": "Blahosloven jesi, Christe Bože naš,", "notes": [
+   ["#e5484d", 6, 14, 55],
+   ["#f2c230", 22, 14, 41],
+   ["#f08a24", 38, 14, 48],
+   ["#f08a24", 54, 14, 48],
+   ["#f2c230", 70, 6, 41],
+   ["#3fae5a", 78, 6, 34],
+   ["#2a9fd6", 86, 6, 27]]
  },
  { "id": "heavenly-king", "title": "O Heavenly King", "kind": "eastern", "shelf": "easter", "seasons": ["easter"], "slavonic": true, "first": "O heavenly King, the Comforter,", "notes": [
    ["#3fae5a", 6, 10.6, 53],
@@ -309,7 +309,7 @@ export const HYMN_CARDS = [
    ["#2a9fd6", 58.8, 15.6, 38],
    ["#2a9fd6", 76.4, 15.6, 38]]
  },
- { "id": "cherubic-hymn", "title": "The Cherubic Hymn", "kind": "eastern", "shelf": "eastern", "seasons": [], "slavonic": true, "first": "Let us, the Cherubim,", "notes": [
+ { "id": "cherubic-hymn", "title": "The Cherubic Hymn", "kind": "eastern", "shelf": "eastern", "seasons": [], "slavonic": false, "first": "Iže Cheruvimi", "notes": [
    ["#2a9fd6", 6, 9, 43],
    ["#2a9fd6", 17, 9, 43],
    ["#2a9fd6", 28, 9, 43],
@@ -318,14 +318,14 @@ export const HYMN_CARDS = [
    ["#2a9fd6", 72, 9, 43],
    ["#4b5fd1", 83, 9, 36]]
  },
- { "id": "only-begotten", "title": "O Only-begotten Son", "kind": "eastern", "shelf": "eastern", "seasons": [], "slavonic": true, "first": "Glory to the Father, and to the Son,", "notes": [
-   ["#e5484d", 6, 9, 53],
-   ["#f08a24", 17, 9, 46],
-   ["#f2c230", 28, 9, 39],
-   ["#f2c230", 39, 9, 39],
-   ["#f2c230", 50, 20, 39],
-   ["#f2c230", 72, 9, 39],
-   ["#f2c230", 83, 9, 39]]
+ { "id": "only-begotten", "title": "O Only-begotten Son", "kind": "eastern", "shelf": "eastern", "seasons": [], "slavonic": false, "first": "Slava Otcu, i Synu,", "notes": [
+   ["#e5484d", 6, 7.8, 52],
+   ["#f08a24", 15.8, 7.8, 45],
+   ["#f2c230", 25.6, 17.6, 38],
+   ["#f2c230", 45.1, 17.6, 38],
+   ["#f2c230", 64.7, 7.8, 38],
+   ["#f08a24", 74.4, 7.8, 45],
+   ["#f2c230", 84.2, 7.8, 38]]
  },
  { "id": "holy-lord-of-sabaoth", "title": "Holy, Holy, Holy, Lord of Sabaoth", "kind": "eastern", "shelf": "eastern", "seasons": [], "slavonic": true, "first": "Holy, Holy,", "notes": [
    ["#e5484d", 6, 15.6, 45],
@@ -336,20 +336,20 @@ export const HYMN_CARDS = [
    ["#f08a24", 67.6, 6.8, 38],
    ["#e5484d", 76.4, 15.6, 45]]
  },
- { "id": "we-praise-thee", "title": "We Praise Thee", "kind": "eastern", "shelf": "eastern", "seasons": [], "slavonic": true, "first": "We praise thee,", "notes": [
+ { "id": "we-praise-thee", "title": "We Praise Thee", "kind": "eastern", "shelf": "eastern", "seasons": [], "slavonic": false, "first": "Tebe pojem,", "notes": [
    ["#e5484d", 6, 15.6, 47.3],
    ["#e5484d", 23.6, 15.6, 47.3],
    ["#f08a24", 41.2, 15.6, 40.3],
    ["#f2c230", 58.8, 33.2, 33.3]]
  },
- { "id": "truly-proper", "title": "It Is Truly Proper", "kind": "eastern", "shelf": "eastern", "seasons": [], "slavonic": true, "first": "Meet is it in very truth to bless thee,", "notes": [
+ { "id": "truly-proper", "title": "It Is Truly Proper", "kind": "eastern", "shelf": "eastern", "seasons": [], "slavonic": true, "first": "It is truly meet to bless you,", "notes": [
    ["#9b4fd1", 6, 10.6, 53],
    ["#e5484d", 18.6, 10.6, 46],
    ["#f08a24", 31.1, 10.6, 39],
-   ["#f2c230", 43.7, 10.6, 32],
+   ["#f08a24", 43.7, 10.6, 39],
    ["#f08a24", 56.3, 10.6, 39],
-   ["#f08a24", 68.9, 10.6, 39],
-   ["#e5484d", 81.4, 10.6, 46]]
+   ["#e5484d", 68.9, 10.6, 46],
+   ["#f2c230", 81.4, 10.6, 32]]
  },
  { "id": "blessed-be-the-name", "title": "Blessed Be the Name of the Lord", "kind": "eastern", "shelf": "eastern", "seasons": [], "slavonic": true, "first": "Blessed be the Name of the Lord,", "notes": [
    ["#e5484d", 6, 17.6, 60],

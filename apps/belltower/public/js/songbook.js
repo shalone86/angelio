@@ -5,8 +5,9 @@ import { HYMNS, notesOf, wordsOf, syllables, versesOf, languagesOf, LANG_NAMES }
 import { colorOf, nameOf, staffPos, parseLine } from "./notes.js";
 import { churchYear } from "./church.js";
 import { ownSongs, withOwn, loadSongs, songsAnswered, fromStudio, PREVIEW_ID } from "./songs.js";
+import { PACE } from "./chant-pace.js";
 import * as A from "./audio.js";
-import { sungFor, clipTime, voicesFor, loadSung, VOICE_LABELS, SYNTHETIC_NOTE, bellDo, keepUp } from "./sung.js";
+import { sungFor, clipTime, voicesFor, loadSung, VOICE_LABELS, SYNTHETIC_NOTE, bellDo, keepUp, isSteady } from "./sung.js";
 
 const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ESC[c]);
@@ -134,14 +135,18 @@ export function spreadWords(text, notes) {
 /** Whose turn a line is (hymns.js `turn`): the words on its badge. "answer": the kids sing something else back. */
 export const TURNS = { call: "🎤 Leader", echo: "🙌 Echo", answer: "🙌 Kids" };
 
-/** Flatten a hymn (every verse, in one language) into a monotonic timeline of notes aligned with their lyric words. */
-export function buildTrack(hymn, speed = 0.78, lang = "en") {
+/**
+ * Flatten a hymn (every verse, in one language) into a monotonic timeline of notes aligned with their lyric words.
+ * A free chant goes in the rhythm of speech (chant-pace.js); `steady` keeps its written beats, for a recording sung that way.
+ */
+export function buildTrack(hymn, speed = 0.78, lang = "en", { steady = false } = {}) {
   const bpm = Math.max(30, Number(hymn?.bpm) || 80);
   const beatSec = 60 / (bpm * speed);
   const verses = versesOf(hymn, lang);
   const perVerse = hymn.lines.length || 1;
   const lines = verses.flat();
   const notes = notesOf({ ...hymn, lines });
+  const pace = steady ? null : PACE[hymn?.id]?.[lang] ?? null;
   const words = lines.map((l) => wordsOf(l));
   const under = lines.map((l) => noteWords(l) ?? spreadWords(l.t, parseLine(l.n).length));
   const events = [];
@@ -150,7 +155,8 @@ export function buildTrack(hymn, speed = 0.78, lang = "en") {
   for (let i = 0; i < notes.length; i++) {
     const n = notes[i];
     if (i > 0 && n.line !== notes[i - 1].line && n.line % perVerse === 0) t += VERSE_GAP * beatSec;
-    const dur = n.beats * beatSec;
+    const said = pace?.[n.line];
+    const dur = said ? said[n.at] / speed : n.beats * beatSec;
     const lineWords = words[n.line] ?? [];
     const wordIdx = n.d == null ? -1 : lineWords.findIndex((w) => n.at >= w.from && n.at <= w.to);
     const wordKey = wordIdx >= 0 ? `${n.line}-${wordIdx}` : "";
@@ -176,10 +182,11 @@ export function buildTrack(hymn, speed = 0.78, lang = "en") {
       name: n.d == null ? "" : nameOf(n.d) + (n.sharp ? "♯" : ""),
     });
     t += dur;
+    if (said && notes[i + 1]?.line !== n.line) t += said[said.length - 1] / speed; // a breath after the phrase
   }
   const labels = lines.map((l) => l.label ?? ""); // small headings over a line ("Tone 4")
   const turns = lines.map((l) => l.turn ?? ""); // "call", "echo" or nothing
-  return { events, words, labels, turns, verses: verses.length, perVerse, totalSec: t, beatSec };
+  return { events, words, labels, turns, verses: verses.length, perVerse, totalSec: t, beatSec, free: !!pace };
 }
 
 /** Where one line of the track starts and ends (seconds), for "repeat a line"; null when the line has no notes. */
@@ -275,7 +282,8 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
   const moved = () => (look === "book" && book ? book : null); // "As in the book": notes and sound move to the printed key
   let look = savedLook(hymn); // how the notes are drawn (LOOKS): colors unless the child picked another
   const speedK = () => (SPEEDS.find((s) => s.id === speedId) ?? SPEEDS[1]).k;
-  let track = buildTrack(hymn, speedK(), lang);
+  const makeTrack = () => buildTrack(hymn, speedK(), lang, { steady: isSteady(sungFor(hymn.id, lang)) });
+  let track = makeTrack();
   let curTime = 0;
   let playing = false;
   let audioZero = 0;
@@ -598,7 +606,7 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
     setPlaying(false);
     speedId = id;
     app.querySelectorAll("[data-speed]").forEach((x) => x.classList.toggle("on", x.dataset.speed === id));
-    track = buildTrack(hymn, speedK(), lang);
+    track = makeTrack();
     ends = lineEnds(track);
     curTime = loopSpan()?.t0 ?? ratio * track.totalSec;
     buildLane();
@@ -661,7 +669,7 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
     paintSynthetic();
     loopLine = -1;
     app.querySelectorAll("[data-lang]").forEach((x) => x.classList.toggle("on", x === b));
-    track = buildTrack(hymn, speedK(), lang);
+    track = makeTrack();
     ends = lineEnds(track);
     sung.clear();
     curTime = 0;
@@ -679,6 +687,16 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
   paintSynthetic();
   loadSung().then(() => {
     if (alive) paintSynthetic();
+    if (alive && track.free && isSteady(sungFor(hymn.id, lang))) { // the recording keeps a steady beat: so do the notes
+      const was = playing, ratio = curTime / (track.totalSec || 1);
+      setPlaying(false);
+      track = makeTrack();
+      ends = lineEnds(track);
+      curTime = ratio * track.totalSec;
+      buildLane();
+      paintFrame();
+      if (was) setPlaying(true);
+    }
     if (!alive || playing || voicePicked || !sungFor(hymn.id, lang)) return;
     voice = voicesFor(hymn, lang)[0];
     voiceBtn.textContent = VOICE_LABELS[voice];
