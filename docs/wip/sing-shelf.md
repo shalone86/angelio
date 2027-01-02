@@ -15,6 +15,19 @@
 - **Cards are a made copy:** after changing a hymn in `apps/belltower/public/js/hymns.js`, run `node tools/hymn-cards.mjs`
   (`npm test` fails until you do). The local pictures show an empty Jesse Tree card: only the local stand-in.
 
+## Verse 1, then "Now you sing!" (his pick, Jan 1, 2027)
+
+**Status:** built; merged into `claude/zen-newton-8qjmg8` (Jan 2), live Jan 2. **Next step:** he brings in his first verse 1 recording on the Studio's Hymns page.
+
+![Now you sing!](../img/songbook-now-you-sing.png)
+
+- **Does:** a recording can sing verse 1 only (`verses: 1` in `sung.json`). After it, the bells play the tune's closing phrase, "Now you sing!" shows,
+  and the bells carry the other verses. Studio → Hymns has "Verse 1 only / All verses", and a key for a recording brought in from elsewhere.
+- **Starts on bells** until a child picks another way on a song with a recording; then every such song starts that way for that child.
+- **Doesn't:** say "Now you sing!" out loud; change hymns whose recording sings every verse, or hymns with one verse.
+- **Not checked:** a real iPhone; how the turnarounds sound on each tune (his ear decides).
+- **Code:** `turnaroundOf` and `buildTrack({ voiced })` in `songbook.js`, `sungVerses` in `sung.js`; the recording keeps its place because verse 1's times don't move.
+
 ## Song Maker: he writes the songs himself (his ask, Dec 26, 2026)
 
 **Status:** live at angelio.org/songs (Dec 27, 2026); it can go on the home screen. **Next step:** he writes one on his phone and says what's slow or confusing.
