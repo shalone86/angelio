@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { SUNG, sungFor, clipTime, voicesFor, fromStudio, loadSung, bellDo, keepUp, sungVerses, VOICE_LABELS } from "../public/js/sung.js";
 import { HYMNS, languagesOf } from "../public/js/hymns.js";
-import { buildTrack, singableHymns, TURN_MAX } from "../public/js/songbook.js";
+import { buildTrack, singableHymns, samePlace, TURN_MAX } from "../public/js/songbook.js";
 
 test("a recording keeps step with the sing-along at every speed", () => {
   const sung = { src: "sung/x-en.m4a", lead: 2.5 };
@@ -79,6 +79,12 @@ test("a recording of verse 1 only: the bells play a turnaround, then the kids' v
     assert.ok(t.turn.t1 - t.turn.t0 <= TURN_MAX + 2, `${h.id} ${lang}: ${(t.turn.t1 - t.turn.t0).toFixed(1)} s is short enough`);
     assert.ok(t.turn.t0 > first.at(-1).t1 && rest[0].t0 > t.turn.t1, `${h.id}: between the verses`);
     assert.equal(t.turn.notes.at(-1).d, first.filter((e) => e.d != null).at(-1).d, `${h.id}: it ends on the tune's last note`);
+    const off = buildTrack(h, 1, lang, { voiced: 1, turnaround: false });
+    assert.equal(off.turn, null);
+    assert.deepEqual(off.events, plain.events, `${h.id}: without the turnaround the verses follow as they always did`);
+    assert.equal(samePlace(t, off, 1), 1, "in verse 1, nothing moves");
+    assert.ok(Math.abs(samePlace(t, off, t.turn.t0 + 1) - off.part.next) < 1e-6, "switched off during it: on to verse 2");
+    assert.ok(Math.abs(samePlace(off, t, off.part.next + 3) - (t.part.next + 3)) < 1e-6, "switched on in verse 2: the same note");
     assert.equal(buildTrack(h, 1, lang, { only: 1 }).totalSec, first.at(-1).t1, `${h.id}: the Studio's guide for verse 1 stops there`);
   }
 });

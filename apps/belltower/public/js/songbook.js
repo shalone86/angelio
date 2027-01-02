@@ -60,6 +60,8 @@ export function ledgersAt(p) {
   return out;
 }
 const LOOK_KEY = "belltower:songlook";
+const TURN_KEY = "belltower:turnaround";
+const savedTurn = () => { try { return localStorage.getItem(TURN_KEY) !== "off"; } catch { return true; } };
 const savedLook = (hymn) => { try { const v = localStorage.getItem(LOOK_KEY); return looksFor(hymn).some((l) => l.id === v) ? v : v === "book" ? "ink" : "colors"; } catch { return "colors"; } };
 /** The staff in the ribbon, in pixels: the top line's height and the gap of one step (line to space). */
 export const STAFF = { top: 34, step: 7 };
@@ -122,6 +124,10 @@ export function turnaroundOf(line, beatSec, max = TURN_MAX) {
   return { notes: evs.slice(from).map((e) => ({ d: e.d, ...(e.sharp ? { sharp: true } : {}), t0: e.t0 - at, t1: Math.min(e.t1, end) - at })), dur: end - at };
 }
 
+/** The same place in the song after the turnaround comes in or goes: `old` and `track` are the two tracks (buildTrack), t the time in `old`. */
+export const samePlace = (old, track, t) => (!old.part || !track.part || t < Math.min(old.part.next, track.part.next) - 1e-6 ? t
+  : t >= old.part.next - 1e-6 ? t + track.part.next - old.part.next : track.part.next);
+
 /** What a held note shows under it: the syllable before is stretched over this note too. */
 export const HOLD = "—";
 /**
@@ -156,9 +162,9 @@ export const TURNS = { call: "🎤 Leader", echo: "🙌 Echo", answer: "🙌 Kid
  * Flatten a hymn (every verse, in one language) into a monotonic timeline of notes aligned with their lyric words.
  * A free chant goes in the rhythm of speech (chant-pace.js); `steady` keeps its written beats, for a recording sung that way.
  * `only`: just the first verses. `voiced`: a recording that sings only the first verses (sung.js sungVerses): the bells' turnaround
- * comes after them (`turn`: { verse, t0, t1, notes, voiceEnd }), then the kids sing the rest.
+ * comes after them (`turn`: { t0, t1, notes }; none with `turnaround: false`), then the kids sing the rest (`part`: { verse, voiceEnd, next }).
  */
-export function buildTrack(hymn, speed = 0.78, lang = "en", { steady = false, only = 0, voiced = 0 } = {}) {
+export function buildTrack(hymn, speed = 0.78, lang = "en", { steady = false, only = 0, voiced = 0, turnaround = true } = {}) {
   const bpm = Math.max(30, Number(hymn?.bpm) || 80);
   const beatSec = 60 / (bpm * speed);
   const verses = versesOf(hymn, lang).slice(0, only || undefined);
@@ -169,7 +175,7 @@ export function buildTrack(hymn, speed = 0.78, lang = "en", { steady = false, on
   const words = lines.map((l) => wordsOf(l));
   const under = lines.map((l) => noteWords(l) ?? spreadWords(l.t, parseLine(l.n).length));
   const events = [];
-  let turn = null;
+  let turn = null, part = null;
   let t = 0;
   let lastWordKey = "";
   for (let i = 0; i < notes.length; i++) {
@@ -178,9 +184,12 @@ export function buildTrack(hymn, speed = 0.78, lang = "en", { steady = false, on
       const voiceEnd = t;
       t += VERSE_GAP * beatSec;
       if (voiced && n.line / perVerse === voiced) {
-        const { notes: ring, dur } = turnaroundOf(events.filter((e) => e.line === n.line - 1), beatSec, TURN_MAX / speed);
-        turn = { verse: voiced, voiceEnd, t0: t, t1: t + dur, notes: ring.map((r) => ({ ...r, t0: r.t0 + t, t1: r.t1 + t })) };
-        t += dur + VERSE_GAP * beatSec;
+        if (turnaround) {
+          const { notes: ring, dur } = turnaroundOf(events.filter((e) => e.line === n.line - 1), beatSec, TURN_MAX / speed);
+          turn = { t0: t, t1: t + dur, notes: ring.map((r) => ({ ...r, t0: r.t0 + t, t1: r.t1 + t })) };
+          t += dur + VERSE_GAP * beatSec;
+        }
+        part = { verse: voiced, voiceEnd, next: t };
       }
     }
     const said = pace?.[n.line];
@@ -214,7 +223,7 @@ export function buildTrack(hymn, speed = 0.78, lang = "en", { steady = false, on
   }
   const labels = lines.map((l) => l.label ?? ""); // small headings over a line ("Tone 4")
   const turns = lines.map((l) => l.turn ?? ""); // "call", "echo" or nothing
-  return { events, words, labels, turns, verses: verses.length, perVerse, totalSec: t, beatSec, free: !!pace, turn };
+  return { events, words, labels, turns, verses: verses.length, perVerse, totalSec: t, beatSec, free: !!pace, turn, part };
 }
 
 /** Where one line of the track starts and ends (seconds), for "repeat a line"; null when the line has no notes. */
@@ -321,8 +330,9 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
   let look = savedLook(hymn); // how the notes are drawn (LOOKS): colors unless the child picked another
   const speedK = () => (SPEEDS.find((s) => s.id === speedId) ?? SPEEDS[1]).k;
   const rec = () => sungFor(hymn.id, lang);
-  const makeTrack = () => buildTrack(hymn, speedK(), lang, { steady: isSteady(rec()), voiced: sungVerses(rec(), versesOf(hymn, lang).length) });
+  const makeTrack = () => buildTrack(hymn, speedK(), lang, { steady: isSteady(rec()), voiced: sungVerses(rec(), versesOf(hymn, lang).length), turnaround: withVoice() && turnOn });
   const withVoice = () => voice === "sung" || voice === "both"; // his recording is what sounds
+  let turnOn = savedTurn(); // "I don't want the turnaround" (his question, Jan 2, 2027): off, the bells go straight into the next verse
   let track = makeTrack();
   let curTime = 0;
   let playing = false;
@@ -373,6 +383,7 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
           ${SPEEDS.map((s) => `<button type="button" class="sing-pill${s.id === speedId ? " on" : ""}" data-speed="${s.id}">${s.label}</button>`).join("")}
         </div>
         <button type="button" class="sing-pill" data-voice-mode>${VOICE_LABELS[voice]}</button>
+        <button type="button" class="sing-pill" data-turnaround aria-pressed="true" hidden>🙌 Turnaround</button>
         <button type="button" class="sing-pill" data-look aria-label="How the notes look"></button>
         ${langs.length > 1 ? `<div class="sing-pills" role="group" aria-label="Language">
           ${langs.map((l) => `<button type="button" class="sing-pill${l === lang ? " on" : ""}" data-lang="${l}">${esc(LANG_NAMES[l] ?? l)}</button>`).join("")}
@@ -421,9 +432,26 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
     paintTurns();
     paintLoop();
   };
+  const turnBtn = app.querySelector("[data-turnaround]");
   const yourTurnEl = app.querySelector("[data-yourturn]");
   /** The verses nobody has recorded yet say so, while his voice is what sounds. */
-  const paintTurns = () => { for (const s of lyricsEl.querySelectorAll("[data-kids]")) s.hidden = !(withVoice() && track.turn && Number(s.dataset.kids) >= track.turn.verse); };
+  const paintTurns = () => { for (const s of lyricsEl.querySelectorAll("[data-kids]")) s.hidden = !(withVoice() && track.part && Number(s.dataset.kids) >= track.part.verse);
+    turnBtn.hidden = !(withVoice() && track.part);
+    turnBtn.classList.toggle("on", turnOn);
+    turnBtn.setAttribute("aria-pressed", String(turnOn)); };
+  /** The voice or the turnaround was switched: the track again, from the same place in the song. */
+  const retrack = () => {
+    const old = track, was = playing;
+    track = makeTrack();
+    if (!track.part || !old.turn === !track.turn) { paintTurns(); if (was) seek(curTime); return; }
+    setPlaying(false);
+    ends = lineEnds(track);
+    curTime = samePlace(old, track, curTime);
+    paintTurns();
+    buildLane();
+    paintFrame();
+    if (was) setPlaying(true);
+  };
   const paintSynthetic = () => { app.querySelector("[data-synthetic]").hidden = !sungFor(hymn.id, lang)?.synthetic; };
   const hintEl = app.querySelector("[data-loop-hint]");
   const paintLoop = () => {
@@ -509,8 +537,8 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
     let activeNote = "";
     let verse = 0, line = 0;
     for (const ev of track.events) { if (ev.t0 > now) break; verse = ev.verse; line = ev.line; }
-    const turning = !!track.turn && now >= track.turn.t0 && verse < track.turn.verse;
-    if (turning) verse = track.turn.verse; // the next verse's words are up before it starts
+    const turning = !!track.turn && now >= track.turn.t0 && verse < track.part.verse;
+    if (turning) verse = track.part.verse; // the next verse's words are up before it starts
     yourTurnEl.hidden = !(turning && withVoice());
     if (track.turns[line] && line !== shownLine) {
       // Call and echo: many short lines, so the words follow line by line.
@@ -544,7 +572,7 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
   const syncClip = () => {
     const sung = withVoice() ? rec() : null;
     if (!sung || !playing) { stopClip(); return; }
-    if (track.turn && curTime >= track.turn.voiceEnd + 0.9) { stopClip(); return; } // he has sung his verses: the kids' turn, with the bells
+    if (track.part && curTime >= track.part.voiceEnd + 0.9) { stopClip(); return; } // he has sung his verses: the kids' turn, with the bells
     if (clipSrc !== sung.src) { stopClip(); clip = new Audio(sung.src); clip.preload = "auto"; clipSrc = sung.src; }
     const span = loopSpan();
     if (span && curTime >= span.t1) { stopClip(); return; } // the breath before a repeated line starts again
@@ -573,7 +601,7 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
       if (ev.d == null || ev.t0 < curTime - 0.05) continue;
       if (loopLine >= 0 && ev.line !== loopLine) continue;
       const at = audioZero + ev.t0;
-      const kids = !!track.turn && ev.verse >= track.turn.verse; // a verse with no recording: the bells carry it
+      const kids = !!track.part && ev.verse >= track.part.verse; // a verse with no recording: the bells carry it
       if (voice === "sung" && !kids) continue; // the recording sings; no coded notes on top
       if (withVoice()) { A.ring(ev.d, { at, vol: 0.62, tonic: recDo(ev) }); continue; }
       const base = 261.63 / (ev.turn === "call" ? 2 : 1); // the leader's call sounds an octave lower than the kids' echo
@@ -698,9 +726,13 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
     voicePicked = true;
     voice = all[(all.indexOf(voice) + 1) % all.length];
     voiceBtn.textContent = VOICE_LABELS[voice];
-    paintTurns();
-    if (playing) seek(curTime); // the other voice takes over from this spot
+    retrack(); // the other voice takes over from this spot
     syncClip();
+  });
+  turnBtn.addEventListener("click", () => {
+    turnOn = !turnOn;
+    try { localStorage.setItem(TURN_KEY, turnOn ? "on" : "off"); } catch { /* not kept */ }
+    retrack();
   });
   const paintLook = () => {
     lookBtn.textContent = (LOOKS.find((l) => l.id === look) ?? LOOKS[0]).label;
@@ -747,7 +779,7 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
   paintSynthetic();
   loadSung().then(() => {
     if (alive) paintSynthetic();
-    const steady = track.free && isSteady(rec()), part = !track.turn && sungVerses(rec(), track.verses);
+    const steady = track.free && isSteady(rec()), part = !track.part && sungVerses(rec(), track.verses);
     if (alive && (steady || part)) { // the recording keeps a steady beat: so do the notes; or it sings only the first verses: the turnaround comes in
       const was = playing, ratio = curTime / (track.totalSec || 1);
       setPlaying(false);
@@ -762,7 +794,7 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
     if (!alive || playing || voicePicked || !sungFor(hymn.id, lang)) return;
     voice = voicesFor(hymn, lang)[0];
     voiceBtn.textContent = VOICE_LABELS[voice];
-    paintTurns();
+    retrack();
   });
 
   return () => { alive = false; setPlaying(false); cancelAnimationFrame(raf); };
