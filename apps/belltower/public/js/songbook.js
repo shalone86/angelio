@@ -406,7 +406,7 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
           ${KID_SOUNDS.map((s) => `<button type="button" class="sing-choice" data-sound="${s.id}"><i aria-hidden="true">${s.pic}</i>${s.word}</button>`).join("")}
         </div>
         <div class="sing-kid notes" role="group" aria-label="Notes">
-          <button type="button" class="sing-choice" data-notes="names"><i class="sing-dots" aria-hidden="true">${[0, 1, 2].map((d, i) => `<b style="background:${colorOf(d)};margin-bottom:${i * 6}px"></b>`).join("")}</i>Do re mi</button>
+          <button type="button" class="sing-choice" data-notes="names"><i class="sing-dots" aria-hidden="true">${[0, 1, 2].map((d, i) => `<b style="background:${colorOf(d)};margin-bottom:${i * 4.5}px"></b>`).join("")}</i>Do re mi</button>
           <button type="button" class="sing-choice" data-notes="notes"><i aria-hidden="true">🎼</i>Real notes</button>
         </div>
         <div class="sing-more card" id="sing-more" role="dialog" aria-label="More choices" data-more hidden>

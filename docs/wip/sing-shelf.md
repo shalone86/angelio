@@ -24,6 +24,7 @@
 - **Why:** nine small buttons looked messy. His words: "this is for kids, so I dunno if menu diving is the best way": kids want play, bells or choir, and do re mi or real notes, "but not every kid wants that last one".
 - **Always out:** ▶ Sing Along; Bells, Choir (and Voice on a song with a recording); Do re mi, Real notes. Tap the lit notes button again for plain colors.
 - **Behind ⚙️:** speed, language, which real notes (in color, in black, as in the book), Voice + Bells, Restart.
+- **Size:** he liked the look but found the first buttons huge: "20-30% smaller". Now about 25% off (Sing Along 48 px tall, was 64); a finger can still hit at least 44 px around each.
 - **Title:** ‹ › are the songs before and after; ◀ goes back to all songs, so the bottom row is gone.
 - **Practice a line:** still slows down by itself, and now goes back to the speed before when the line is tapped again.
 - **Notes are kept per child** now (`belltower-songlook:v1`), as the voice is; a child starts from the device's older pick.

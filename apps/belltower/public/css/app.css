@@ -396,31 +396,36 @@ body.bell-game .topbar { display: none; }
 .sing-rword.hold { opacity: .7; } /* a held note: the syllable before stretches over it */
 
 /* What kids use is always out: play, then the sound, then the notes. Everything else is behind ⚙️ (songbook.js). */
-.sing-controls { width: 100%; max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
-.sing-play { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; gap: 10px; }
-.sing-play [data-toggle] { grid-column: 2; min-height: 64px; padding-inline: 12px; font-size: 1.45rem; }
-.sing-kid { display: flex; gap: 10px; }
-.sing-choice { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 64px; padding: 6px 8px; cursor: pointer;
-  border: 3px solid var(--border); border-radius: 20px; background: var(--surface); color: var(--text); font: 800 1.15rem/1.1 var(--font-display); touch-action: manipulation; }
+/* Not huge (his note, Jan 2, 2027: "20-30% smaller"). What's drawn is smaller than what a finger can hit: ::after reaches past the edge to at least 44px. */
+.sing-controls { width: 100%; max-width: 430px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+.sing-play { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; justify-items: center; gap: 8px; }
+.sing-play [data-toggle] { grid-column: 2; width: 100%; min-height: 48px; padding: 8px 9px; font-size: 1.1rem; }
+.sing-play [data-gear] { width: 34px; height: 34px; border-radius: 11px; font-size: .95rem; }
+.sing-kid { display: flex; gap: 8px; }
+.sing-choice, .sing-play [data-gear], .sing-more .sing-pill, .sing-more [data-restart] { position: relative; }
+.sing-choice::after, .sing-play [data-gear]::after, .sing-more .sing-pill::after, .sing-more [data-restart]::after { content: ""; position: absolute; inset: -6px -3px; }
+.sing-play [data-gear]::after { inset: -7px; }
+.sing-choice { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; padding: 4px 6px; cursor: pointer;
+  border: 2px solid var(--border); border-radius: 15px; background: var(--surface); color: var(--text); font: 800 .88rem/1.1 var(--font-display); touch-action: manipulation; }
 .sing-choice[hidden] { display: none; }
-.sing-choice i { font-style: normal; font-size: 1.7rem; line-height: 1; }
+.sing-choice i { font-style: normal; font-size: 1.3rem; line-height: 1; }
 .sing-choice.on, .sing-pill.on { border-color: #d97706; background: #fef3c7; color: #78350f; }
-.sing-kid.notes .sing-choice { min-height: 50px; font-size: 1rem; border-radius: 16px; }
-.sing-kid.notes .sing-choice i { font-size: 1.35rem; }
-.sing-choice .sing-dots { display: flex; align-items: flex-end; gap: 3px; height: 24px; } /* do, re, mi: three notes climbing, in the ribbon's own colors */
-.sing-dots b { width: 15px; height: 11px; border-radius: 99px; }
+.sing-kid.notes .sing-choice { min-height: 38px; font-size: .8rem; border-radius: 12px; }
+.sing-kid.notes .sing-choice i { font-size: 1rem; }
+.sing-choice .sing-dots { display: flex; align-items: flex-end; gap: 2px; height: 18px; } /* do, re, mi: three notes climbing, in the ribbon's own colors */
+.sing-dots b { width: 11px; height: 8px; border-radius: 99px; }
 .sing-more { padding: 10px 14px 16px; display: flex; flex-direction: column; align-items: stretch; gap: 12px; }
 .sing-more[hidden], .sing-row[hidden] { display: none; }
 .sing-more-top { display: flex; align-items: center; justify-content: space-between; font: 800 1.1rem var(--font-display); }
-.sing-more [data-restart] { align-self: flex-start; min-height: 44px; }
+.sing-more [data-restart] { align-self: flex-start; min-height: 34px; }
 .sing-row > b { display: block; margin: 0 0 5px; font: 800 .88rem var(--font-body); color: var(--muted); }
-.sing-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.sing-pills { display: flex; gap: 10px 8px; flex-wrap: wrap; }
 .sing-pill { border: 2px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: 6px 12px;
   font: 800 .88rem var(--font-body); cursor: pointer; }
-.sing-more .sing-pill { padding: 6px 14px; min-height: 44px; font-size: .95rem; }
+.sing-more .sing-pill { padding: 4px 11px; min-height: 34px; font-size: .84rem; }
 @media (max-width: 480px) { /* a phone: the picture over the word, so three sounds still fit side by side */
-  .sing-kid:not(.notes) .sing-choice { flex-direction: column; gap: 3px; min-height: 72px; font-size: 1.05rem; }
-  .sing-more .sing-pills { gap: 6px; } .sing-more .sing-pill { padding: 6px 10px; }
+  .sing-kid:not(.notes) .sing-choice { flex-direction: column; gap: 2px; min-height: 54px; }
+  .sing-play { width: 100%; max-width: 280px; margin: 0 auto; } .sing-kid { width: 100%; max-width: 264px; margin: 0 auto; } /* (the gear's box keeps the whole width) */
 }
 .sing-head a:focus-visible, .sing-controls button:focus-visible { outline: 3px solid #d97706; outline-offset: 2px; }
 
