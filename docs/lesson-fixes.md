@@ -444,3 +444,6 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - **Nobody stands in the slope of `beatitude-hill`** (his note, Dec 28): right of x -0.3 the grass is flat; left of it, take the height from the hill.
 - **The risen Jesus is calm, with a smile at warm moments** (his picks, Dec 28): cue `mouth: smile` when he says "Mary!", "Peace be with you", "I am with you always", or rises; `mouth: auto` or straight for the marks in his hands and serious words. Never a smile all the time.
 - **Animal sounds stay soft** (his note, Dec 28): the sheep was too loud, now 0.4.
+- **On the cross, everybody's head is bowed and their faces are sad, but Jesus does not cry** (his notes on Four Famous Icons, Jan 2): `head: [0.42, 0.14], eyes: grave, mouth: sad` for Jesus (`grave`: the sad eyes with no tear), `eyes: sad` for the others.
+- **A pen leans out to the side and toward us**, never up into the writer's beard, also when his head dips (Saint John of Damascus, Jan 2): look from close up every second or so.
+- **The words before a quotation run straight on into it** (Jan 2): `pad:` on the line before, about 0.3 s. When a sentence is split between the line and its quotation ("An icon" / "should be written…"), record it as one sentence and cut it, or the first part is drawn out and sounds strange.

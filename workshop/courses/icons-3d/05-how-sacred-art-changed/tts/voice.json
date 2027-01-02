@@ -641,124 +641,124 @@
    "key": "qwen:wife-e|1.0|In the East, painters kept to the old patterns. An icon",
    "words": [
     [
-     0.255,
-     0.451,
+     -0.095,
+     0.395,
      "In"
     ],
     [
-     0.464,
-     0.66,
+     0.395,
+     0.535,
      "the"
     ],
     [
-     0.672,
-     0.944,
+     0.535,
+     0.975,
      "East,"
     ],
     [
-     1.395,
-     1.603,
+     1.215,
+     1.615,
      "painters"
     ],
     [
-     1.616,
-     1.742,
+     1.615,
+     2.095,
      "kept"
     ],
     [
-     1.75,
-     1.821,
+     2.095,
+     2.295,
      "to"
     ],
     [
-     1.826,
-     1.897,
+     2.295,
+     2.415,
      "the"
     ],
     [
-     1.902,
-     2.028,
+     2.415,
+     2.815,
      "old"
     ],
     [
-     2.036,
-     2.216,
+     2.815,
+     3.375,
      "patterns."
     ],
     [
-     2.952,
-     3.558,
+     3.985,
+     4.54,
      "An"
     ],
     [
-     3.596,
-     4.9,
+     4.54,
+     4.82,
      "icon"
     ]
    ],
-   "dur": 5.438
+   "dur": 5.32
   },
   "quote-2": {
    "text": "should be written not arbitrarily but only according to iconographic canons",
    "key": "qwen:wife-e|0.9|should be written not arbitrarily but only according to iconographic canons",
    "words": [
     [
-     0.278,
-     0.557,
+     0.2,
+     0.68,
      "should"
     ],
     [
-     0.574,
-     0.776,
+     0.68,
+     0.86,
      "be"
     ],
     [
-     0.789,
-     1.145,
+     0.86,
+     1.2,
      "written"
     ],
     [
-     1.168,
-     1.447,
+     1.2,
+     1.82,
      "not"
     ],
     [
-     1.464,
-     2.363,
+     1.82,
+     2.82,
      "arbitrarily"
     ],
     [
-     2.42,
-     2.699,
+     2.82,
+     3.2,
      "but"
     ],
     [
-     2.717,
-     3.151,
+     3.2,
+     3.64,
      "only"
     ],
     [
-     3.178,
-     3.767,
+     3.64,
+     4.06,
      "according"
     ],
     [
-     3.805,
-     4.006,
+     4.06,
+     4.36,
      "to"
     ],
     [
-     4.019,
-     4.995,
+     4.36,
+     5.28,
      "iconographic"
     ],
     [
-     5.057,
-     5.568,
+     5.28,
+     6.53,
      "canons"
     ]
    ],
-   "dur": 6.25
+   "dur": 7.06
   },
   "explain-2": {
    "text": "Canons are rules, handed down from teacher to student. So you can walk into a Byzantine church anywhere in the world, and you will know Saint Nicholas right away!",

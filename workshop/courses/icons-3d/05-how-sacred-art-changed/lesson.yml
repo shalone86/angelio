@@ -130,7 +130,7 @@ sections:
       - { at: 0, camera: answers, mom: hands-back, kid: think }
 
   - id: lead-2
-    pad: -0.04
+    pad: -0.25
     say: "In the East, painters kept to the old patterns. An icon"
     cues:
       - { at: 0, go: copy, camera: wide, holds: { br: pn }, pn: hold-out, pu: { head: right } }

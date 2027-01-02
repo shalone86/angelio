@@ -191,7 +191,7 @@ sections:
       - { at: He is, picture: art, image: perpetual-hands }
       - { at: so fast, picture: art, image: perpetual-sandal }
       - { at: She holds, picture: art, image: perpetual-hands }
-      - { at: Many years, go: cross, camera: wide, mx: { eyes: sad, mouth: sad }, jo: { eyes: sad, mouth: sad }, jx: { head: [0.42, 0.14], eyes: sad, mouth: sad }, tl: { head: [0.42, -0.12], eyes: sad, mouth: sad }, th: { head: [0.42, 0.12], eyes: sad, mouth: sad } }
+      - { at: Many years, go: cross, camera: wide, mx: { eyes: sad, mouth: sad }, jo: { eyes: sad, mouth: sad }, jx: { head: [0.42, 0.14], eyes: grave, mouth: sad }, tl: { head: [0.42, -0.12], eyes: sad, mouth: sad }, th: { head: [0.42, 0.12], eyes: sad, mouth: sad } }
 
   - id: quote-3
     say: "Here is your mother."

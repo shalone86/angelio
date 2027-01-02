@@ -1020,7 +1020,7 @@
         if (typeof v === "string") { prev = pose; pose = v; poseAt = c.t; continue; }
         if (v.pose) { prev = pose; pose = v.pose; poseAt = c.t; }
         if (v.tilt != null) { tiltFrom = tilt; tilt = v.tilt; tiltAt = c.t; }
-        if (v.eyes != null) { if ((v.eyes === "angry") !== (eyeLook === "angry")) madAt = c.t; eyeLook = v.eyes; }                            // `eyes: sad` (a tear runs down), `eyes: closed` (asleep: the lids stay down), `eyes: angry` (tilted down to the middle, dark brows, a red face; his note, Dec 24), `eyes: normal`
+        if (v.eyes != null) { if ((v.eyes === "angry") !== (eyeLook === "angry")) madAt = c.t; eyeLook = v.eyes; }                            // `eyes: sad` (a tear runs down), `eyes: grave` (the same sad eyes with no tear: Jesus on the cross; his note, Jan 2), `eyes: closed` (asleep: the lids stay down), `eyes: angry` (tilted down to the middle, dark brows, a red face; his note, Dec 24), `eyes: normal`
         if (v.mouth != null) mouthLook = v.mouth === "auto" ? null : v.mouth;   // `mouth: smile` (a name of MOUTHS), until `mouth: auto`: his feelings choose it again
         if (v.burned) burnAt = c.t;                                      // `burned: true`: his face turns red, until he is healed
         if (v.sick != null) { if (v.sick) { if (!sickLook || wellAt != null) sickAt = c.t; sickLook = v.sick; wellAt = null; } else if (wellAt == null) wellAt = c.t; }   // `sick: true` (or a look of SICK): he is sick, until `heal: true` or `sick: false`
@@ -1879,7 +1879,7 @@
     function eyes(mode, t) {
       for (const e of eyeList) {
         // asleep: the block itself is the lid (the lid's color all the way round), so no dark edge shows from the side
-        const mad = mode === "angry", sadNow = mode === "sad" || mad, shut = mode === "closed";   // the angry eye is the sad one tilted the other way, under a brow, with no tear
+        const mad = mode === "angry", sadNow = mode === "sad" || mode === "grave" || mad, shut = mode === "closed";   // the angry eye is the sad one tilted the other way, under a brow, with no tear
         if (sadNow) e.sad.rotation.z = mad ? e.tilt : -e.tilt; e.brow.visible = mad;
         if (!!e.shut !== shut) { e.shut = shut; illNow = -1; e.shine.visible = !shut; if (e.mode === sadNow) { shut ? col.set(e.skin).multiplyScalar(0.86) : col.set(e.dark); for (const j of e.idx) e.mesh.setColorAt(j, col); if (e.mesh.instanceColor) e.mesh.instanceColor.needsUpdate = true; } }
         if (e.mode !== sadNow) {
@@ -1893,7 +1893,7 @@
         const big = mode === "wide";
         if (!!e.big !== big) { e.big = big; e.wide.visible = big; e.shine.visible = !shut;   // a blink right then had hidden the shine, and nothing brought it back (his note on Saint Maximilian, Dec 26)
           const k = big ? 0.42 : 0.3; e.shine.scale.set(k * e.w * V, k * e.h * V, 1); e.shine.position.y = (e.y0 + (big ? 1.02 : 0.74) * e.h) * V; }
-        if (e.tear) { e.tear.visible = sadNow && !mad; if (sadNow && !mad) { const p = (t * 0.45) % 1; e.tear.position.y = (e.y0 + (-0.2 - p * 0.6) * e.h) * V; e.tear.material.opacity = p < 0.85 ? 1 : (1 - p) / 0.15; } }
+        if (e.tear) { e.tear.visible = mode === "sad"; if (mode === "sad") { const p = (t * 0.45) % 1; e.tear.position.y = (e.y0 + (-0.2 - p * 0.6) * e.h) * V; e.tear.material.opacity = p < 0.85 ? 1 : (1 - p) / 0.15; } }
       }
     }
     // His face turns red and back (his note, Dec 24: the emperor's burned face): k 0 (his own skin) to 1 (red). Only the head's skin.
