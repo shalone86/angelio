@@ -110,6 +110,10 @@ a.stage:active { transform: translateY(2px); box-shadow: none; }
 .finish .finish-links .btn.world-link { flex: 1 1 140px; justify-content: center; padding: 8px 12px; font-size: .88rem; border-radius: 14px; background: transparent; border: 1.5px solid var(--border); box-shadow: none; color: var(--muted); }
 .finish .finish-links .btn.world-link:hover { color: var(--text); border-color: var(--text); }
 .games-link-top { margin-left: -4px; background: linear-gradient(#7b4fd6, #b98cff); box-shadow: 0 2px 0 #5a35a8; }
+/* A song opened from Sing: the two feathers look just as they do on the Sing page (hub.css .section-feather), not on a Games tile. */
+.from-sing .topbar { gap: 8px; }
+.from-sing .topbar .hub-link { width: 44px; height: 44px; margin: 0; border-radius: 13px; background: #fff; box-shadow: none; }
+.from-sing .topbar .hub-link img { width: 34px; height: 34px; }
 
 @media (max-width: 440px) {
   .topbar { gap: 6px; padding: 6px max(8px, env(safe-area-inset-left)); }

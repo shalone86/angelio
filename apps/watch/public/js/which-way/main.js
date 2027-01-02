@@ -57,11 +57,11 @@ function clear() {
 }
 function build(scene) {
   clear();
-  stage = window.LessonCore.buildStage(THREE, lessonOf(scene, data), { images: {} }); set = last.set; clock = 0; fit(); gl.shadowMap.needsUpdate = true; draw();
+  stage = window.LessonCore.buildStage(THREE, lessonOf(scene, data), { images: {} }); set = last.set; clock = 0; fit(); draw();
 }
 function photo() {
   const c = document.createElement("canvas"), w = 640, h = 400, k = Math.max(w / W, h / H); c.width = w; c.height = h;
-  gl.shadowMap.needsUpdate = true; draw(); c.getContext("2d").drawImage(view, (w - W * k) / 2, (h - H * k) * 0.35, W * k, H * k); return c.toDataURL("image/jpeg", 0.82);
+  draw(); c.getContext("2d").drawImage(view, (w - W * k) / 2, (h - H * k) * 0.35, W * k, H * k); return c.toDataURL("image/jpeg", 0.82);
 }
 
 // ───────── a church bell, and soft music under it all (the lessons' own music, js/lesson3d/music.js) ─────────
@@ -77,7 +77,7 @@ async function music() {
     for (const f of ["boba-synth", "vcsl-pack", "music"]) await script(`js/lesson3d/${f}.js`);
     const m = await window.LessonMusic.render("joyful-bossa", { sampleRate: 24000, engine: window.VcslPack ? "vcsl" : "boba" }), c = audio(), b = c.createBuffer(m.channels.length, m.channels[0].length, m.sampleRate);
     m.channels.forEach((x, i) => b.copyToChannel(x, i)); const s = c.createBufferSource(); gain = c.createGain(); gain.gain.value = 0; s.buffer = b; s.loop = true; s.connect(gain).connect(c.destination); s.start();
-    setInterval(() => gain.gain.setTargetAtTime(!isVoiceActive() || document.hidden ? 0 : isTalking() ? 0.05 : 0.1, c.currentTime, 0.4), 250);
+    let now = -1; setInterval(() => { const v = !isVoiceActive() || document.hidden ? 0 : isTalking() ? 0.05 : 0.1; if (v !== now) gain.gain.setTargetAtTime(now = v, c.currentTime, 0.4); }, 250);   // only when it changes, or they pile up (scratchy on iPad)
   } catch { /* the game is fine without music */ }
 }
 
