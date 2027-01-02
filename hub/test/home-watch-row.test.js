@@ -3,7 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { lessonsOfTheDay, isClassic, TOPICS } from "../public/js/day-picks.js";
-import { seasonOn, matchesSeason, seasonsOf } from "../public/js/season.js";
+import { seasonOn, matchesSeason, seasonsOf, holyDayOn } from "../public/js/season.js";
 import * as watch from "../../apps/watch/public/js/classic.js";
 
 const LIB = JSON.parse(fs.readFileSync(new URL("../../apps/watch/public/data/library.json", import.meta.url)));
@@ -12,11 +12,12 @@ const days = Array.from({ length: 366 }, (_, i) => new Date(Date.UTC(2027, 0, 1 
 
 test("every day: six different new lessons, one a topic, none from another season", () => {
   for (const day of days) {
-    const row = lessonsOfTheDay(lessons, LIB.courses, day), se = seasonOn(day), from = row.map((l) => l.from);
+    const row = lessonsOfTheDay(lessons, LIB.courses, day), se = seasonOn(day), holy = holyDayOn(lessons, day), from = row.map((l) => l.from);
     assert.equal(new Set(row.map((l) => l.id)).size, 6, day);
     assert.equal(new Set(from).size, 6, `${day} ${from}`);
     assert.ok(from.includes("Saints") && from.includes("History"), day);
-    if (se.id !== "ordinary") assert.equal(from[0], se.label, day);
+    if (holy) { assert.equal(row[0].id, holy.lesson.id, day); assert.equal(from[0], holy.label); row.shift(); }
+    else if (se.id !== "ordinary") assert.equal(from[0], se.label, day);
     for (const l of row) {
       assert.ok(!isClassic(l), `${day} ${l.id}`);
       if (se.id !== "ordinary") assert.ok(matchesSeason(l, se.id) || !seasonsOf(l).length, `${day} ${l.id}`);

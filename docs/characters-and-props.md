@@ -2512,7 +2512,7 @@ lesson wants it and uses a stand-in until it's made.
 - `usher-tetrapod`: Tetrapod (built in code; Mass Usher, Sticker World, Voxel Diorama)
 - `voyage-window`: Voyage window (built in code; Lesson: The Council of Trent and the Missionaries (history-missions-3d))
 - `wake-tap`: Wake tap (built in code; Lesson: The Days After Christmas (celebrate-3d))
-- `wall-picture`: Wall picture (built in code; Lesson: Sacred Art in the West (icons-3d))
+- `wall-picture`: Wall picture (built in code; Lesson: Four Famous Icons (icons-3d), Lesson: Sacred Art in the West (icons-3d))
 - `water-blessing`: Water blessing (built in code; Lesson: What Is Theophany? (celebrate-3d))
 
 ## Places (661)

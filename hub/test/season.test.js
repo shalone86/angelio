@@ -110,3 +110,24 @@ test("christmasComing: Dec 17 through Christmas Eve", async () => {
   const { christmasComing } = await import("../public/js/season.js");
   assert.deepEqual(["2026-12-16", "2026-12-17", "2026-12-24", "2026-12-25", "2027-01-03"].map((d) => christmasComing(d)), [false, true, true, false, false]);
 });
+
+test("a holy day's lesson is out from a week before until the day is over, and every one gets its days", async () => {
+  const { holyDayOn, HOLY_DAYS } = await import("../public/js/season.js");
+  const L = HOLY_DAYS.map((h) => ({ id: h.lesson })), at = (d, list = L) => { const h = holyDayOn(list, d); return h && `${h.lesson.id} ${h.label}`; };
+  const only = (id) => [{ id }];
+  // 2027: Ash Wednesday is February 10, Easter March 28, the Ascension May 6 (or Sunday, May 9), Pentecost May 16
+  const ash = only("what-is-ash-wednesday-3d");
+  assert.deepEqual(["2027-02-02", "2027-02-03", "2027-02-10", "2027-02-11"].map((d) => at(d, ash)), [null, "what-is-ash-wednesday-3d Get ready for Ash Wednesday", "what-is-ash-wednesday-3d Today is Ash Wednesday", null]);
+  const asc = only("what-is-the-ascension");
+  assert.deepEqual(["2027-04-28", "2027-04-29", "2027-05-06", "2027-05-09", "2027-05-10"].map((d) => at(d, asc)?.replace("what-is-the-ascension ", "") ?? null), [null, "Get ready for the Ascension", "Today is the Ascension", "Celebrate the Ascension", null]);
+  // New Year's Day starts in the old year; Christmas Day itself belongs to Christmas
+  assert.equal(at("2026-12-25"), "what-is-christmas-3d Today is Christmas");
+  assert.equal(at("2026-12-26"), "new-years-day-3d Get ready for New Year's Day");
+  assert.equal(at("2027-07-15"), null);
+  assert.equal(holyDayOn([{ id: "what-is-christmas-3d", hidden: true }], "2026-12-25"), null);   // hidden or not in the library: never
+  for (const y of [2027, 2028, 2035]) { // each is up on its own day (unless two share it) and on at least three days in all
+    const days = Array.from({ length: 365 }, (_, i) => new Date(Date.UTC(y - 1, 11, 26 + i)).toISOString().slice(0, 10)), n = {};
+    for (const d of days) { const h = holyDayOn(L, d); if (h) n[h.name] = (n[h.name] ?? 0) + 1; }
+    for (const h of HOLY_DAYS) assert.ok(n[h.name] >= 3, `${y} ${h.name} ${n[h.name]}`);
+  }
+});

@@ -1,6 +1,6 @@
 // The home page's "of the day" picks: by date, and season-aware (Advent shows Advent things, never Lent's).
 // Pure functions, no DOM. Same season tags and keyword guess as Watch & Sing (season.js).
-import { seasonOn, matchesSeason, seasonsOf } from "./season.js";
+import { seasonOn, matchesSeason, seasonsOf, holyDayOn } from "./season.js";
 
 /** The day number the picks rotate on (a Date's local day, or "YYYY-MM-DD"). */
 export function dayNumber(date = new Date()) {
@@ -35,7 +35,8 @@ export const TOPICS = [
 
 /**
  * One new lesson for each topic, the next one in it every day: the season's first (when there is one), then a saint, history and the four parts
- * of the Catechism. Always six: in a season the four parts take turns, three a day. Never another season's lesson. Each gets `from`, its label.
+ * of the Catechism. In the week before a holy day, and on it, that day's lesson comes first instead (season.js HOLY_DAYS).
+ * Always six: in a season or near a holy day the four parts take turns, three a day. Never another season's lesson. Each gets `from`, its label.
  */
 export function lessonsOfTheDay(lessons, courses, date = new Date()) {
   const day = dayNumber(date), se = seasonOn(date), now = new Map(lessons.filter((l) => !isClassic(l)).map((l) => [l.id, l]));
@@ -45,11 +46,12 @@ export function lessonsOfTheDay(lessons, courses, date = new Date()) {
     const pool = list.filter((l) => l && !used.has(l.id)); if (!pool.length) return;
     const l = pool[day % pool.length]; used.add(l.id); out.push({ ...l, from });
   };
-  const inSeason = se.id !== "ordinary";
-  if (inSeason) add([...now.values()].filter((l) => matchesSeason(l, se.id)), se.label);
+  const inSeason = se.id !== "ordinary", holy = holyDayOn([...now.values()], date);
+  if (holy) add([holy.lesson], holy.label);
+  else if (inSeason) add([...now.values()].filter((l) => matchesSeason(l, se.id)), se.label);
   let part = 0;
   for (const t of TOPICS) {
-    const mine = courses.filter(t.has); if (!mine.length || (t.catechism && inSeason && part++ === day % 4)) continue;
+    const mine = courses.filter(t.has); if (!mine.length || (t.catechism && (inSeason || holy) && part++ === day % 4)) continue;
     const list = [...new Set(mine.flatMap((c) => c.items ?? []))].map((id) => now.get(id));
     add(list.filter((l) => l && (!seasonsOf(l).length || !inSeason || matchesSeason(l, se.id))), t.label ?? mine[0].title);
   }

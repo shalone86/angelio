@@ -22,7 +22,7 @@ import { quizTip, QUIZ_TIP } from "./quiz-tip.js";
 import { SCENES, sceneIdForCourse } from "./course-scenes.js";
 import { mountScene } from "./scene-hero.js";
 import { HOME_ROWS, mixCourses, oneRow, showSeasonBox } from "./home-rows.js";
-import { seasonOn, matchesSeason, jesseTreeShows, storyOrder, christmasComing, COMING, SEASONS, seasonLessons } from "./season.js";
+import { seasonOn, matchesSeason, jesseTreeShows, storyOrder, christmasComing, COMING, SEASONS, seasonLessons, holyDayOn } from "./season.js";
 import { vary } from "./kit/vary.js";
 import { todayStep } from "./kit/today.js";
 import { whatsLeft, lessonStars } from "./today.js";
@@ -318,7 +318,7 @@ function viewHome() {
   // in a church season (Advent, Christmas, Lent…), the lesson and song of the day come from that season's own, when it has some (his ask, Dec 17)
   const se = seasonOn(seasonToday()), inSeason = (list) => { const fit = se ? list.filter((x) => matchesSeason(x, se.id)) : []; return fit.length ? fit : list; };
   const mine = inSeason(LIB.lessons), fresh = mine.filter((l) => !isClassic(l));   // a new lesson when the season has one, else a classic
-  const lesson = ofTheDay(fresh.length ? fresh : mine, 0), song = ofTheDay(inSeason(LIB.songs), 3);
+  const holy = holyDayOn(LIB.lessons, seasonToday()), lesson = holy?.lesson ?? ofTheDay(fresh.length ? fresh : mine, 0), song = ofTheDay(inSeason(LIB.songs), 3);
   const today = (href, label, item, extra = "") => `<a class="today-card" href="${href}">
         <span class="today-label">${label}</span>
         <span class="thumb"><img src="${esc(item.poster ?? "")}" alt=""></span>
@@ -330,7 +330,7 @@ function viewHome() {
     </section>
     ${searchBar()}
     <section class="today">
-      ${lesson ? today(`#/lesson/${lesson.id}`, "📚 Lesson of the day", lesson, lesson.quiz ? `<span class="tag">📝 Quiz ${starsHtml(S.progress(lesson.id).stars)}</span>` : "") : ""}
+      ${lesson ? today(`#/lesson/${lesson.id}`, holy ? `📚 ${esc(holy.label)}` : "📚 Lesson of the day", lesson, lesson.quiz ? `<span class="tag">📝 Quiz ${starsHtml(S.progress(lesson.id).stars)}</span>` : "") : ""}
       ${song ? today(`#/song/${song.id}`, "🎵 Song of the day", song) : ""}
     </section>
     ${seasonShelf()}

@@ -138,3 +138,33 @@ export function christmasComing(date = new Date()) {
   const y = new Date(t).getUTCFullYear();
   return t >= utc(y, 12, 17) && t <= utc(y, 12, 24);
 }
+
+/** Holy days with a lesson of their own (his ask, Jan 2, 2027): the lesson is the lesson of the day from a week before the
+ *  day, so families can learn about it first, until the day is over. `on(year, Easter)` is the day; `until`, when a feast is
+ *  kept on a later day too (the Ascension: Thursday, or the Sunday after in most of the United States). A new lesson about a holy day
+ *  gets a line here; a line whose lesson isn't in the library yet does nothing. */
+export const HOLY_DAYS = [
+  { lesson: "new-years-day-3d", name: "New Year's Day", on: (y) => utc(y, 1, 1) },
+  { lesson: "what-is-epiphany-3d", name: "Epiphany", on: (y) => utc(y, 1, 2) + ((7 - dow(utc(y, 1, 2))) % 7) * DAY }, // the Sunday from Jan 2 to 8
+  { lesson: "what-is-theophany-3d", name: "Theophany", on: (y) => utc(y, 1, 6) },
+  { lesson: "history-patrick-3d", name: "Saint Patrick's Day", on: (y) => utc(y, 3, 17) },
+  { lesson: "clean-monday-and-great-lent-3d", name: "Clean Monday", on: (y, e) => e - 48 * DAY },
+  { lesson: "what-is-ash-wednesday-3d", name: "Ash Wednesday", on: (y, e) => e - 46 * DAY },
+  { lesson: "what-is-easter-3d", name: "Easter", on: (y, e) => e },
+  { lesson: "what-is-the-ascension", name: "the Ascension", on: (y, e) => e + 39 * DAY, until: (y, e) => e + 42 * DAY },
+  { lesson: "history-pentecost-3d", name: "Pentecost", on: (y, e) => e + 49 * DAY },
+  { lesson: "who-is-saint-nicholas-3d", name: "Saint Nicholas Day", on: (y) => utc(y, 12, 6) },
+  { lesson: "history-guadalupe-3d", name: "Our Lady of Guadalupe", on: (y) => utc(y, 12, 12) },
+  { lesson: "what-is-christmas-3d", name: "Christmas", on: (y) => utc(y, 12, 25) },
+];
+/** The holy day whose lesson is out on a day: { lesson, name, label }, or null. On the day itself it wins; two that are coming take turns, a day each.
+ *  `lessons`: the library's list (a hidden or missing lesson is never picked). */
+export function holyDayOn(lessons, date = new Date()) {
+  const t = dayOf(date); if (t == null) return null;
+  const y = new Date(t).getUTCFullYear(), there = new Map(lessons.filter((l) => l && !l.hidden).map((l) => [l.id, l]));
+  const out = HOLY_DAYS.filter((h) => there.has(h.lesson)).flatMap((h) => [y, y + 1].map((yr) => { const e = easter(yr), on = h.on(yr, e); return { h, on, until: h.until?.(yr, e) ?? on }; }))
+    .filter((x) => t >= x.on - 7 * DAY && t <= x.until).map((x) => ({ ...x, wait: Math.max(0, x.on - t) }));
+  if (!out.length) return null;
+  const now = out.filter((x) => !x.wait), near = now.length ? now : out, { h, wait, on } = near[(t / DAY) % near.length];
+  return { lesson: there.get(h.lesson), name: h.name, label: wait ? `Get ready for ${h.name}` : t === on ? `Today is ${h.name}` : `Celebrate ${h.name}` };
+}

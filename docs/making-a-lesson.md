@@ -26,3 +26,6 @@ Read `lesson-fixes.md` first (every line there is a note he already gave), then 
 13. Ask "what would he write a note about here?", fix it, and look again. One full round of this saves most of the notes.
 14. When he gives a note, look for the same thing in every other lesson, and fix it where it comes from.
 15. Two thumbnails that show what the lesson is about, not a row of people.
+
+**A lesson about a holy day** gets one line in `HOLY_DAYS` (`hub/public/js/season.js`, and its copy in `apps/watch`): it is then the lesson of the
+day by itself from a week before until the day is over, every year. See another day with `?date=2027-02-08`.
