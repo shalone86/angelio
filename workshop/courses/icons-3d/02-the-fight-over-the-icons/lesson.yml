@@ -12,7 +12,7 @@ kicker: Icons and Sacred Art · Lesson 2
 voice:
   speaker: "qwen:wife-e"
   cast: { happy: { speaker: "qwen:wife-x", host: true } }   # her excited voice, a few lines
-  respell: { Hagia: Hahgya, Byzantine: Bizenteen, "730": seven thirty, "787": seven eighty seven, "815": eight fifteen, "843": eight forty three }
+  respell: { Hagia: Hahgeea, Byzantine: Bizenteen, "730": seven thirty, "787": seven eighty seven, "815": eight fifteen, "843": eight forty three }
 music: { song: holy-god, volume: 0.08 }
 thumb:
   bg: ["#8a3414", "#e07a2e", "#ffe6b0"]
@@ -178,8 +178,8 @@ sections:
       - { at: 0, go: john, camera: wide, jd: { head: up } }
       - { at: We call, go: home, camera: art, picture: art, image: damascus }
       - { at: The emperor, go: john, camera: near, ease: 6, jd: { head: ahead } }
-      - { at: So John, jd: { head: down } }
-      - { at: God used, jd: { head: up } }
+      - { at: So John, jd: { head: nod }, light: john.write }
+      - { at: and he wrote, camera: write, ease: 2.5, jd: { head: down } }
 
   - id: quote-2
     say: "I can make an image of what I have seen of God"

@@ -32,23 +32,35 @@
 
   // ───────── props ─────────
   // a camel resting on its folded legs, a woven saddle cloth and two bags on its back. It looks to -x; the ground is y 0
-  const camelVox = () => {
-    const v = new Vox(), coat = (x, y, z) => pick(["#c99a5c", "#c09152", "#d1a468"], x, y, z), dark = "#8e6434", pale = "#e0bd86";
+  const camelParts = () => {
+    const v = new Vox(), h = new Vox(), ears = [new Vox(), new Vox()], tail = new Vox(), coat = (x, y, z) => pick(["#c99a5c", "#c09152", "#d1a468"], x, y, z), dark = "#8e6434", pale = "#e0bd86";
     const ball = (cx, cy, cz, rx, ry, rz, c) => { for (let x = Math.floor(cx - rx); x <= cx + rx; x++) for (let y = Math.max(0, Math.floor(cy - ry)); y <= cy + ry; y++) for (let z = Math.floor(cz - rz); z <= cz + rz; z++) if (((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 + ((z - cz) / rz) ** 2 <= 1) v.set(x, y, z, c(x, y, z)); };
     ball(4, 8, 0, 15.5, 7.6, 8.4, coat); ball(5, 16, 0, 6.6, 7.6, 5.2, coat);                                         // the body and the hump
     for (const s of [-1, 1]) { v.box(-10, 0, s * 6 - 1, 0, 2, s * 6 + 1, coat); v.box(-12, 0, s * 6 - 1, -11, 1, s * 6 + 1, dark); v.box(8, 0, s * 7 - 1, 18, 3, s * 7 + 1, coat); v.box(5, 0, s * 7 - 1, 7, 1, s * 7 + 1, dark); }
-    for (let k = 0; k <= 15; k++) { const x = -10 - Math.round(k * 0.45 + Math.sin(k / 15 * 3.1) * 2.2), w = k < 4 ? 3 : 2; for (let a = -w; a <= w; a++) for (let z = -w; z <= w; z++) if (Math.abs(a) + Math.abs(z) < w * 2) v.set(x + a, 8 + k, z, coat(x + a, k, z)); if (k > 1 && k < 13 && k % 2) v.set(x - w, 8 + k, 0, dark); }
-    v.box(-23, 23, -3, -15, 29, 3, coat); v.box(-28, 22, -2, -22, 26, 2, coat); v.box(-29, 21, -3, -26, 25, 3, pale); v.box(-19, 30, -2, -15, 30, 2, dark);
+    for (let k = 0; k <= 15; k++) { const x = -10 - Math.round(k * 0.45 + Math.sin(k / 15 * 3.1) * 2.2), w = k < 4 ? 3 : 2; for (let a = -w; a <= w; a++) for (let z = -w; z <= w; z++) if (Math.abs(a) + Math.abs(z) < w * 2) h.set(x + a, 8 + k, z, coat(x + a, k, z)); if (k > 1 && k < 13 && k % 2) h.set(x - w, 8 + k, 0, dark); }
+    h.box(-23, 23, -3, -15, 29, 3, coat); h.box(-28, 22, -2, -22, 26, 2, coat); h.box(-29, 21, -3, -26, 25, 3, pale); h.box(-19, 30, -2, -15, 30, 2, dark);
     for (const s of [-1, 1]) {
-      v.box(-22, 25, s * 4, -20, 27, s * 4, "#1c1410"); v.set(-22, 27, s * 4, "#ffffff"); v.box(-23, 28, s * 4, -19, 28, s * 4, dark); v.set(-30, 24, s * 2, "#5a3e20"); v.box(-15, 29, s * 4, -14, 32, s * 4, coat); v.set(-15, 30, s * 4, "#d8a890");
-      v.box(-25, 22, s * 3, -25, 27, s * 3, "#a8322c"); v.box(-24, 24, s * 4, -16, 24, s * 4, "#a8322c"); v.set(-18, 23, s * 4, "#e8c25a");
+      h.box(-22, 25, s * 4, -20, 27, s * 4, "#1c1410"); h.set(-22, 27, s * 4, "#ffffff"); h.box(-23, 28, s * 4, -19, 28, s * 4, dark); h.set(-30, 24, s * 2, "#5a3e20"); const e = ears[s > 0 ? 0 : 1]; e.box(-15, 29, s * 4, -14, 32, s * 4, coat); e.set(-15, 30, s * 4, "#d8a890");
+      h.box(-25, 22, s * 3, -25, 27, s * 3, "#a8322c"); h.box(-24, 24, s * 4, -16, 24, s * 4, "#a8322c"); h.set(-18, 23, s * 4, "#e8c25a");
     }
-    v.box(-29, 22, -3, -29, 22, 3, "#a5783e"); v.box(18, 6, 0, 19, 11, 0, coat); v.box(18, 4, -1, 19, 5, 1, dark);
+    h.box(-29, 22, -3, -29, 22, 3, "#a5783e"); tail.box(18, 6, 0, 19, 11, 0, coat); tail.box(18, 4, -1, 19, 5, 1, dark);
     const BAND = ["#a8322c", "#e8c25a", "#2f5a8a", "#f0e4c8", "#2f5a8a", "#e8c25a"];
     for (let x = -3; x <= 13; x++) for (let z = -10; z <= 10; z++) { let top = -1; for (let y = 26; y >= 0; y--) if (v.m.has(`${x},${y},${z}`)) { top = y; break; } if (top > 6) { v.set(x, top + 1, z, x === -3 || x === 13 ? "#7a2420" : BAND[(z + 60) % 6]); } }
     for (const s of [-1, 1]) { v.box(1, 5, s * 9 - 1, 10, 13, s * 9 + 1, (x, y, z) => (y === 13 || y === 9 ? "#6a4a2a" : pick(["#8a5a3a", "#94643f"], x, y, z))); for (let x = 1; x <= 10; x += 2) v.set(x, 4, s * 9, "#e8c25a"); }
-    return v;
+    return { body: v, head: h, ears, tail };
   };
+  const camelVox = () => { const { body, head, ears, tail } = camelParts(); for (const w of [head, ...ears, tail]) for (const [x, y, z, c] of w.m.values()) body.set(x, y, z, c); return body; };
+  // alive (core.js voxBeast): it chews, looks round, nods, shakes its head and calls; its ears flick, its tail swishes, it blinks. Its folded legs stay under it. `face`: as the still one, 0 looks to -x
+  const camelIn = (THREE, scene, x, z, face, size = 0.042, acts = [["look", 3.4], ["chew", 5], ["nod", 2.6], ["chew", 3.5], ["look", 3], ["shake", 1.7], ["call", 2.6], ["chew", 4]]) => {
+    const { body, head, ears, tail } = camelParts(), turned = (v, dx, dy, dz, only = () => true) => { const o = new Vox(); for (const [a, b, c, q] of v.m.values()) if (only(a, b, c)) o.set(c - dx, b - dy, -a - dz, q); return o; }, jawOf = (a, b) => a <= -24 && b <= 21;
+    const r = root.LessonCore.voxBeast(THREE, "camel", { body: turned(body, 0, 0, 0), head: turned(head, 0, 8, 10, (a, b) => !jawOf(a, b)), tail: turned(tail, 0, 11, -18), ears: ears.map((e, k) => turned(e, k ? -4 : 4, 29, 15)), legs: [] }, { D: size, at: { head: [0, 8, 10], tail: [0, 11, -18], ears: [[4, 21, 5], [-4, 21, 5]] }, s: 5, belly: 0, middle: 8, acts, lids: [-4, 4].map((q) => [q, 18.5, 11.5, 1.16, 3.1, 3.1, "#a87c46"]) });
+    const chin = turned(head, 0, 8, 10, jawOf); for (let a = -2; a <= 2; a++) for (let d = 15; d <= 18; d++) chin.set(a, 14, d, "#6a3a30");   // the inside of its mouth, so nothing shows through when it opens
+    const jaw = chin.mesh(THREE, 1); r.head.add(jaw); const at0 = jaw.position.clone(), T = acts.reduce((n, a) => n + a[1], 0);
+    r.group.position.set(x, 0, z); r.group.rotation.y = face - Math.PI / 2; scene.add(r.group);
+    return { g: r.group, tick: (idle, i = 0) => { r.tick(idle, i); let t = (((idle + i * 7.3 + 1) % T) + T) % T, n = 0; while (t > acts[n][1]) { t -= acts[n][1]; n++; } const e = Math.min(1, t / 0.5, (acts[n][1] - t) / 0.5), act = acts[n][0]; jaw.position.set(at0.x + (act === "chew" ? Math.sin(t * 5.5) * 0.7 * e : 0), at0.y - (act === "chew" ? (0.4 + Math.cos(t * 5.5) * 0.4) * e : act === "call" ? 0.95 * e : 0), at0.z); } };
+  };
+  root.LessonCore.camelIn = camelIn;
+
   const loaf = (v, cx, y, cz, r, seed = 0) => { for (let x = -r; x <= r; x++) for (let z = -r; z <= r; z++) { const d = Math.hypot(x, z); if (d > r + 0.3) continue; const h = d < r * 0.65 ? 2 : 1; for (let k = 0; k <= h; k++) v.set(cx + x, y + k, cz + z, k === h ? ((x === 0 || z === 0) && d < r * 0.8 ? "#a8682c" : pick(["#dca050", "#d49545", "#e4ac5e"], x + seed, z)) : "#b87834"); } };
   // a woven basket with round loaves and a bunch of grapes
   const basketVox = () => {
@@ -133,7 +145,7 @@
     for (let x = B.r(-3.25); x < B.r(-1.85); x++) for (let z = B.r(-0.65); z < B.r(0.65); z++) for (let y = 0; y < 9; y++) { const e = x === B.r(-3.25) || x === B.r(-1.85) - 1 || z === B.r(0.65) - 1; if (y === 8 || e) B.set(x, y, z, y === 8 ? (e ? "#fbf4e0" : pick(["#ece0c0", "#e6d8b6"], x >> 2, z >> 2)) : y === 7 || y === 0 ? "#e2d2aa" : pick(STONE, x >> 3, y >> 2, z >> 3)); }
     const stone = A.mesh(THREE), fine = aside(B.mesh(THREE), 0.5); scene.add(stone, fine);
     // travelers' things: the camel, jars, sacks and a rolled rug; palms in the corners
-    put(THREE, scene, camelVox(), 0.04, 3.1, 0, -0.1, 0.22); put(THREE, scene, jar(), 0.04, -4.5, 0, 0.1); put(THREE, scene, sack(), 0.045, -4.0, 0, 0.62, 0.4); put(THREE, scene, jar(["#d8c09a", "#cfb68e", "#e0caa6"], "#3f6a8a"), 0.034, -5.0, 0, 0.75);
+    const camel = camelIn(THREE, scene, 3.1, -0.1, 0.22, 0.04); put(THREE, scene, jar(), 0.04, -4.5, 0, 0.1); put(THREE, scene, sack(), 0.045, -4.0, 0, 0.62, 0.4); put(THREE, scene, jar(["#d8c09a", "#cfb68e", "#e0caa6"], "#3f6a8a"), 0.034, -5.0, 0, 0.75);
     put(THREE, scene, palm(62, 5), 0.075, -6.3, 0, -0.1); put(THREE, scene, palm(56, -5), 0.075, 6.6, 0, -0.2, 0.5);
     clouds(THREE, scene, 9.2, -24);
     scene.add(new THREE.HemisphereLight("#eef4ff", "#b8a47c", 0.76));
@@ -151,7 +163,7 @@
       shots: { wide: { pos: [0.05, 2.8, 6.4], look: [0.05, 1.42, -1.6] }, card: { pos: [0.1, 3.0, 8.3], look: [0.1, 2.25, -1.6] } },
       parts: { "nations.hear": { fade: 6.5, set(v) { hear = v; } } },
       tick(t, idle) {
-        birds(idle);
+        birds(idle); camel.tick(idle);
         lights.forEach(([g, s], i) => { const m = crowd[i].pos, k = smooth((hear * 1.6 - i * 0.05) / 1), here = Math.min(1, hear * 8) * (1 - smooth((k - 0.93) / 0.07)), up = Math.sin(k * Math.PI) * 0.9; g.visible = here > 0.001; g.position.set(P[0] + (m[0] - P[0]) * k, 1.75 + (m[1] + 1.3 - 1.75) * k + up, P[2] + (m[2] - P[2]) * k); g.scale.setScalar(0.85 + 0.12 * Math.sin(idle * 2 + i)); g.material.uniforms.amt.value = here * 0.7; s.visible = g.visible; s.position.copy(g.position); s.rotation.y = idle * 0.8 + i; s.scale.setScalar(Math.max(0.001, here)); });
       },
     };

@@ -2997,7 +2997,7 @@
     const group = new THREE.Group(), body = new THREE.Group(), box = [], piece = (v, into, p, what = "body") => { const g = new THREE.Group(), L = fine1(v); if (p) g.position.set(...p); if (L) { g.add(L.mesh); box.push([L.mesh, L.pts, what]); } into.add(g); return g; }, fine1 = (v) => { if (!v?.m.size) return null; const L = root.LessonCore.voxels.fineLayer(1); for (const [x, y, z, c] of v.m.values()) L.set(x, y, z, c); const mesh = L.mesh(THREE, { under: true }); mesh.position.x = -0.5; return { mesh, pts: supports([...v.m.values()]) }; };
     body.scale.setScalar(D); group.add(body); piece(V.body, body); const head = piece(V.head, body, at.head, "head"), ears = (V.ears || []).map((v, k) => piece(v, head, at.ears[k], "head")), legs = V.legs.map((v, k) => piece(v, body, at.legs[k], "leg")), tail = V.tail ? piece(V.tail, body, at.tail) : null;
     const shut = lids.map(([x, y, z, w, h, d, c]) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshLambertMaterial({ color: c })); m.position.set(x, y, z); m.visible = false; head.add(m); return m; });
-    const tick = alive(THREE, { group, body, u: D, s, kind, voxel: true, rider, reach, dip, tailUp, legs, L0: legs.map((l) => l.position.y), tail, head, H: [at.head[1], at.head[2]], ears, lids: shut, belly, C: middle, box }, { acts, still }); return { group, tick };
+    const tick = alive(THREE, { group, body, u: D, s, kind, voxel: true, rider, reach, dip, tailUp, legs, L0: legs.map((l) => l.position.y), tail, head, H: [at.head[1], at.head[2]], ears, lids: shut, belly, C: middle, box }, { acts, still }); return { group, tick, head };
   }
 
   // ───────── 4d. critters: one or two animals that come by now and then outside (his note, Dec 18) ─────────

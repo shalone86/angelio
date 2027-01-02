@@ -12,7 +12,7 @@ kicker: Icons and Sacred Art · Lesson 3
 voice:
   speaker: "qwen:wife-e"
   cast: { happy: { speaker: "qwen:wife-x", host: true } }   # her excited voice, a few lines
-  respell: { Hagia: Hahgya, Byzantine: Bizenteen, Máriapócs: Mahria Pohch, Pócs: Pohch, "500s": five hundreds, "1400s": fourteen hundreds, "1499": fourteen ninety nine, "1696": sixteen ninety six }
+  respell: { Hagia: Hahgeea, Byzantine: Bizenteen, Máriapócs: Mahria Pohch, Pócs: Pohch, "500s": five hundreds, "1400s": fourteen hundreds, "1499": fourteen ninety nine, "1696": sixteen ninety six }
 music: { song: holy-god, volume: 0.08 }
 thumb:
   bg: ["#8a3414", "#e07a2e", "#ffe6b0"]
@@ -140,7 +140,6 @@ sections:
       - { at: 0, camera: answers, mom: hands-back, kid: think }
 
   - id: lead-2
-    voices: { Now look: happy }
     say: "This one was painted by Saint Andrei Rublev, in the early 1400s. In the Book of Genesis, three visitors came to Abraham, and he gave them a meal. In the icon they are three angels around one table, and they help us think about the Father, the Son and the Holy Spirit. Now look closely, because this icon is full of clues! Look at the space between the angel on the left and the angel on the right. Many people see a big chalice there! And a real cup stands on the table. The tree behind them was the tree by Abraham's tent, and it makes us think of the wood of the Cross. The house makes us think of the Father's house. And see how they lean toward one another?"
     cues:
       - { at: 0, camera: art, picture: art, image: trinity }
@@ -190,7 +189,7 @@ sections:
       - { at: He is, picture: art, image: perpetual-hands }
       - { at: so fast, picture: art, image: perpetual-sandal }
       - { at: She holds, picture: art, image: perpetual-hands }
-      - { at: Many years, go: cross, camera: wide, mx: { eyes: sad, mouth: sad }, jo: { eyes: sad, mouth: sad } }
+      - { at: Many years, go: cross, camera: wide, mx: { eyes: sad, mouth: sad }, jo: { eyes: sad, mouth: sad }, jx: { head: [0.42, 0.14], eyes: sad, mouth: sad }, tl: { head: [0.42, -0.12], eyes: sad, mouth: sad }, th: { head: [0.42, 0.12], eyes: sad, mouth: sad } }
 
   - id: quote-3
     say: "Here is your mother."
