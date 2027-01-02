@@ -91,6 +91,7 @@ sections:
       - { at: 0, camera: title, card: title }
 
   - id: lead-1
+    pad: -0.17
     voices: { Welcome: happy }
     say: "Welcome, dear friends! Today we'll look at one picture, painted many times. It is the Virgin Mary with the baby Jesus. This one is very old. For hundreds of years, holy pictures in the East and the West looked very much alike. There were large eyes, still faces, and shining gold. Christians believed that"
     cues:
@@ -129,6 +130,7 @@ sections:
       - { at: 0, camera: answers, mom: hands-back, kid: think }
 
   - id: lead-2
+    pad: -0.04
     say: "In the East, painters kept to the old patterns. An icon"
     cues:
       - { at: 0, go: copy, camera: wide, holds: { br: pn }, pn: hold-out, pu: { head: right } }
@@ -161,6 +163,7 @@ sections:
       - { at: 0, go: home, camera: answers, mom: hands-back, kid: think, picture: art, image: nicholas }
 
   - id: lead-3
+    pad: -0.2
     say: "In the West, after about the year 1300, painters began to try new things. They painted soft shadows, and hills far away. The Virgin Mary began to look like a mother you might meet in the street. It was still the same mother, and the same Jesus! The Catechism says that"
     cues:
       - { at: 0, camera: art, picture: art, image: duccio, mom: stand, kid: stand }
@@ -197,6 +200,7 @@ sections:
       - { at: 0, camera: answers, mom: hands-back, kid: think }
 
   - id: lead-4
+    pad: 0.03
     say: "But the East changed, too! In the Carpathian Mountains, in the 1700s, Byzantine painters borrowed soft shadows and bright flowers from the West. In our own time, many churches have gone back to the older way. Now look at all four together. They are different, but they tell us one thing:"
     cues:
       - { at: 0, go: wood, camera: wide, holds: { br3: pp }, pp: hold-out, pk: { head: right } }

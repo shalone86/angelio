@@ -127,7 +127,6 @@ sections:
       - { at: 0, camera: answers, mom: hands-back, kid: think }
 
   - id: lead-2
-    voices: { Now look: happy }
     say: "Now look up! In 1144, a church near Paris opened a bright new part, with tall windows of colored glass. Soon there were churches like it all over Europe. Many people could not read. But they could read the windows! There were Noah and the ark, and Jesus and his apostles."
     cues:
       - { at: 0, go: glass, camera: floor, f1: { head: up }, f2: { head: up }, f3: { head: up }, f4: { head: up }, f5: { head: up } }
@@ -163,6 +162,7 @@ sections:
       - { at: 0, camera: answers, mom: hands-back, kid: think }
 
   - id: lead-3
+    pad: 0.05
     say: "In Italy, a painter named Giotto was painting a chapel in Padua. He finished it around 1305. The people in his pictures cry, and hug, and turn their backs, just as real people do. You feel as if you are standing there! The Catechism says that"
     cues:
       - { at: 0, go: padua, camera: wide, gio: reach }
@@ -200,6 +200,7 @@ sections:
       - { at: 0, camera: answers, mom: hands-back, kid: think, picture: art, image: lament }
 
   - id: lead-4
+    pad: -0.08
     say: "Western artists loved statues, too. In 1499, Michelangelo finished one from a single block of marble. It is the Virgin Mary, holding Jesus after he died on the Cross. It is called the Pietà. She is very sad, and very quiet. But do we pray to stone? No! Holy images"
     cues:
       - { at: 0, go: shop, camera: wide, mich: reach, app: { head: left } }

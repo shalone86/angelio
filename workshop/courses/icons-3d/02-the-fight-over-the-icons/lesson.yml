@@ -134,6 +134,7 @@ sections:
       - { at: 0, camera: title, card: title }
 
   - id: lead-1
+    pad: 0.14
     voices: { Welcome: happy }
     say: "Welcome, dear friends! A long time ago, something sad happened in the city of Constantinople. Around the year 730, Emperor Leo the Third said, take the icons down! He and his helpers were afraid that icons were idols. They remembered what God had said:"
     cues:
@@ -173,6 +174,7 @@ sections:
       - { at: 0, camera: answers, mom: hands-back, kid: think }
 
   - id: lead-2
+    pad: -0.12
     say: "Far away, near Jerusalem, there lived a monk named John. We call him Saint John of Damascus. The emperor could not reach him there. So John picked up his pen, and he wrote to defend the icons. God used to be unseen, he said. But now God has become man, so"
     cues:
       - { at: 0, go: john, camera: wide, jd: { head: up } }
@@ -208,6 +210,7 @@ sections:
       - { at: 0, go: home, camera: answers, mom: hands-back, kid: think }
 
   - id: lead-3
+    pad: 0.17
     say: "Then Empress Irene asked the bishops to meet. In the year 787, they came together in the city of Nicaea. They prayed, and they studied what Christians had always believed. And they said that"
     cues:
       - { at: 0, go: hall, camera: wide, irene: hold-out }
@@ -242,6 +245,7 @@ sections:
       - { at: 0, camera: answers, mom: hands-back, kid: think }
 
   - id: lead-4
+    pad: -0.14
     voices: { Then Empress: happy }
     say: "But the trouble came back! In 815, another emperor took the icons down again. It lasted almost thirty years. Then Empress Theodora ruled for her little boy, and she brought the icons home. In 843, on the first Sunday of Great Lent, the people carried them into Hagia Sophia, singing. Now we can look at an icon and remember that"
     cues:

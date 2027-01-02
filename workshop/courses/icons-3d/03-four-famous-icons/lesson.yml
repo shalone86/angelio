@@ -99,6 +99,7 @@ sections:
       - { at: 0, camera: title, card: title }
 
   - id: lead-1
+    pad: -0.1
     voices: { Welcome: happy }
     say: "Welcome, dear friends! Today, let's visit four famous icons. Here is the first. It was painted in the 500s, about the time Hagia Sophia was built, and it lives in a monastery in the desert, at the foot of Mount Sinai. It was so far away that the image breakers never reached it! Look closely at his face. One side looks gentle. The other side looks strong. Many people say that this shows Jesus is man, and he is God. In Jesus,"
     cues:
@@ -182,6 +183,7 @@ sections:
       - { at: 0, camera: answers, mom: hands-back, kid: think, picture: art, image: trinity }
 
   - id: lead-3
+    pad: -0.02
     say: "The third icon came to a church in Rome in 1499. We call her Our Lady of Perpetual Help. Two angels are showing the child Jesus the Cross. He is frightened, and he runs to his mother so fast that his sandal is falling off! She holds his hand. Many years later, from the Cross, Jesus said to his friend John,"
     cues:
       - { at: 0, camera: art, picture: art, image: perpetual, mom: hands-back, kid: stand }
