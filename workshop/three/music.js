@@ -453,6 +453,24 @@
         { m: "D4 3, D4 .5, E4 .5", c: "D 4" },
       ],
     },
+    "bright-beautiful-square": {
+      title: "All Things Bright and Beautiful", style: "Painters' Square Dance", vibe: "Sunny 100 BPM · accordion, harp, bass, soft drums and a tambourine (the party of Icons and Sacred Art)",
+      bpm: 100, beats: 4, key: "G", lead: "accordion", accent: "kalimba", keys: "harp", bass: "bassGuitar", drums: "square", reverb: "room", swing: 0, free: 0.12,
+      bars: [   // Cecil F. Alexander, 1848; the old English tune Royal Oak (1600s), arranged by Martin Shaw, 1915; the notes as in Bell Tower's hymns.js (`all-things-bright`), in G: refrain, verse, refrain
+        { m: "D5 .5, B4 .5, C5 .5, B4 .5, A4 .25, G4 .25, F#4 .25, E4 .25, D4 .5, B4 .5", c: "G 2, D 1, G 1" },
+        { m: "C5 .5, E4 .5, F#4 .5, E4 .25, F#4 .25, G4 2", c: "Am 1, D7 1, G 2" },
+        { m: "D5 .5, B4 .5, C5 .5, B4 .5, A4 .25, G4 .25, F#4 .25, E4 .25, D4 .5, B4 .5", c: "G 2, D 1, Em 1" },
+        { m: "C5 .5, E4 .5, F#4 .5, E4 .25, F#4 .25, G4 1.5, D4 .5", c: "Am 1, D7 1, G 2" },
+        { m: "B3 .5, D4 .5, D4 .5, C4 .25, B3 .25, C4 .5, E4 1, E4 .5", c: "G 2, C 2" },
+        { m: "F#4 .25, G4 .25, A4 .5, F#4 .25, G4 .25, A4 .5, D4 1.5, G4 .25, A4 .25", c: "D 2, D7 2" },
+        { m: "B4 .5, A4 .5, G4 .5, A4 .25, B4 .25, C5 .75, B4 .25, A4 .5, B4 .25, C5 .25", c: "G 2, C 1, D 1" },
+        { m: "D5 .5, E4 .5, F#4 .5, E4 .25, F#4 .25, G4 2", c: "G 1, D7 1, G 2" },
+        { m: "D5 .5, B4 .5, C5 .5, B4 .5, A4 .25, G4 .25, F#4 .25, E4 .25, D4 .5, B4 .5", c: "G 2, D 1, G 1" },
+        { m: "C5 .5, E4 .5, F#4 .5, E4 .25, F#4 .25, G4 2", c: "Am 1, D7 1, G 2" },
+        { m: "D5 .5, B4 .5, C5 .5, B4 .5, A4 .25, G4 .25, F#4 .25, E4 .25, D4 .5, B4 .5", c: "G 2, D 1, Em 1" },
+        { m: "C5 .5, E4 .5, F#4 .5, E4 .25, F#4 .25, G4 2", c: "Am 1, D7 1, G 2" },
+      ],
+    },
     "amazing-grace-lofi": {
       title: "Amazing Grace", style: "Neo-Soul Lofi Hip-Hop", vibe: "Chill 84 BPM · e-piano + soft choir + Grape soda kit",
       bpm: 84, beats: 4, key: "G", lead: "epiano", accent: "choir", keys: "epiano", pad: "choir", bass: "bassGuitar", drums: "grape", reverb: "hall", swing: 0.1,
@@ -733,11 +751,20 @@
         o.connect(lp); lp.connect(g); g.connect(bus); o.start(ts); o.stop(end + 0.3); }
     };
 
+    // an accordion: two reeds a hair apart, so they shimmer, a soft third one an octave below; the bellows swell a little on long notes
+    const playAccordion = (m, ts, dur, vel, bus) => {
+      const f = 440 * 2 ** ((m - 69) / 12), g = ctx.createGain(), lp = ctx.createBiquadFilter(), end = ts + Math.max(0.08, dur * 0.93), v = vel * 0.27;
+      lp.type = "lowpass"; lp.Q.value = 0.5; lp.frequency.value = Math.min(4200, f * 5);
+      g.gain.setValueAtTime(0, ts); g.gain.linearRampToValueAtTime(v, ts + 0.022); g.gain.linearRampToValueAtTime(v * (dur > 0.6 ? 1.25 : 0.95), Math.max(ts + 0.03, ts + dur * 0.5)); g.gain.setTargetAtTime(0, end, 0.028); lp.connect(g); g.connect(bus);
+      for (const [k, a, off] of [[1, 1, 0.9975], [1, 0.9, 1.0032], [0.5, 0.34, 1]]) for (const [type, w] of [["sawtooth", 0.62], ["square", 0.3]]) { const o = ctx.createOscillator(), h = ctx.createGain(); o.type = type; o.frequency.value = f * k * off; h.gain.value = a * w; o.connect(h); h.connect(lp); o.start(ts); o.stop(end + 0.25); }
+    };
+
     const playNote = (inst, m, t, dur, vel, bus, role = "lead") => {
       const ts = Math.max(0.005, t);
       if (role === "lead" && leadId === "whistle") return playWhistle(m, ts, dur, vel, bus);
       if (role === "lead" && leadId === "steelpan") return playSteelPan(m, ts, dur, vel, bus);
       if (role === "lead" && leadId === "trumpets") return playTrumpets(m, ts, dur, vel, bus);
+      if (role === "lead" && leadId === "accordion") return playAccordion(m, ts, dur, vel, bus);
       if (role === "lead" && leadId === "panflute") return playPanFlute(m, ts, dur, vel, bus);
       if (usePack && role === "keys" && keysId === "harp") return playSample("harp", m, ts, dur, vel, bus, 4800, 0.4, 0.95);
       if (usePack) {
@@ -1116,6 +1143,13 @@
           at([1, 3], "tomHi", 0.34); at([2.5], "tomHi", 0.22); at([3.5], "tomLo", 0.42); if (bar % 2) at([1.5, 2], "tomLo", 0.3);
           if (bar % 4 === 3) at([3, 3.25, 3.75], "tomHi", 0.36);
           hitDrum("shake1", t, 0.28); hitDrum("shake2", t + 0.5 * spb, 0.24);
+        }
+      } else if (song.drums === "square") {
+        // a dance on a town square: a soft deep drum on one and three, a brush and a tambourine on two and four, light strokes between, a small roll into every fifth bar
+        for (let b = 0; b < nBars * 4; b++) if (inR(b)) {
+          const bar = Math.floor(b / 4), inBar = b % 4, t = t0 + b * spb, at = (list, name, vol) => { for (const c of list) if (Math.floor(c) === inBar) hitDrum(name, t + (c - inBar) * spb, vol); };
+          at([0, 2], "kick2", 0.52); at([1, 3], "snare3", 0.3); at([1, 3], "tamb", 0.24); at([0.5, 1.5, 2.5, 3.5], "shake2", 0.26); at([0, 1, 2, 3], "shake1", 0.16); if (bar % 2) at([2.5], "rim", 0.24);
+          if (bar % 4 === 3) at([3, 3.25, 3.5, 3.75], "tomHi", 0.28);
         }
       } else if (song.drums === "tabor") {
         // a court dance: the deep side of a tabor on one and three, light sticks between, finger cymbals, a roll at the end of each four bars

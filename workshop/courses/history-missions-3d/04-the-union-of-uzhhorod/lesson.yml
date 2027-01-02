@@ -279,11 +279,11 @@ sections:
       - { at: 0, go: ship, camera: wide, d-dad: hands-back }
       - { at: many families, d-k1: point, d-k2: wave, d-mom: { head: right } }
       - { at: They worked, go: town, camera: wide, t1: wave }
-      - { at: and they built, camera: domes, ease: 4 }
-      - { at: In 1924, camera: wide, ease: 3, takach: { walk: bishop, speed: 1.15, pose: bless }, t1: { head: left }, t2: { head: left }, t5: wave }
-      - { at: And in, camera: near, ease: 4, t3: hands-back, t6: hands-up }
+      - { at: and they built, camera: front, ease: 12 }
+      - { at: In 1924, takach: { walk: bishop, speed: 1.15, pose: bless }, t1: { head: left }, t2: { head: left }, t5: wave }
+      - { at: And in, t3: hands-back, t6: hands-up }
       - { at: for all, takach: stand, t2: pray-standing }
-      - { at: Ukrainian, camera: wide, ease: 4, t6: stand, t7: wave }
+      - { at: Ukrainian, t6: stand, t7: wave }
 
   - id: quote-4
     say: "What unites us is much greater than what divides us"
