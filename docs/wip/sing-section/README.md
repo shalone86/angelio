@@ -1,5 +1,9 @@
 # Sing: its own section? (his ideas, Jan 1, 2027)
 
+**Voices, Jan 2, 2027 (his words):** "I'm going to be recording at least the first verse of all these songs… so let's put up new songs in bells only for now and I'll slowly start replacing all the first verses."
+No more cloned singing for new songs. Deck the Halls, Jolly Old St. Nicholas, Baa Baa Black Sheep and Wayfaring Stranger stay bells and choir. 42 songs have a voice now.
+Still missing: the Studio's Hymns page records every verse in one take; it can't take a first verse only yet, and the Songbook has no rule for what plays after it.
+
 **Status:** live (Jan 1, 2027). "Watch & Sing" is now "Faith" (his pick), with no hymns on its page; the TV menu keeps its hymns. **Next step:** chords.
 
 - Page: `hub/public/sing/`; shelves and cards: `hub/public/js/sing-cards.js`; songs: still Bell Tower's `hymns.js` (then `node tools/hymn-cards.mjs`).
