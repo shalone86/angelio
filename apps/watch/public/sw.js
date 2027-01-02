@@ -1,7 +1,7 @@
 // Offline support: network first for the app (updates show right away), cache first for fonts
 // and voice clips. Bump VERSION when you change files, and list new files in ASSETS.
 
-const VERSION = "v273";
+const VERSION = "v274";
 // Cache names start with the app id: several apps can share one site (angelio.org/regroup/, /snap/…),
 // and each must only clean up its own caches.
 const APP = new URL("./", self.location.href).pathname === "/faith/" ? "faith" : "watch"; // one app at two addresses (angelio.org/faith/, and /watch/ for old home screens): each keeps its own files
