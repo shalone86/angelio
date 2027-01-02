@@ -93,7 +93,7 @@ $("saveBtn").onclick = async () => {
   version = j.version; saved = JSON.stringify(lib); notes.clear();
   savedIds = new Set(["lessons", "songs", "courses", "albums"].flatMap((k) => lib[k].map((x) => `${k}:${x.id}`)));
   try { localStorage.removeItem(DRAFT); } catch { /* ignore */ }
-  state(); toast("Saved. It's live on angelio.org/watch ✓");
+  state(); toast("Saved. It's live on angelio.org/faith ✓");
 };
 addEventListener("beforeunload", (e) => { if (lib && dirty()) e.preventDefault(); });
 $("backupBtn").onclick = async () => {
@@ -116,14 +116,14 @@ $("backupBtn").onclick = async () => {
 // ───────── preview ─────────
 const hashFor = () => (!sel ? "#/" : { lessons: `#/lesson/${sel}`, songs: `#/song/${sel}`, courses: `#/course/${sel}`, albums: `#/album/${sel}` }[tab]);
 let previewReady = false;
-function startPreview() { previewReady = false; $("frame").src = `/watch/?studio=1${hashFor()}`; }
+function startPreview() { previewReady = false; $("frame").src = `/faith/?studio=1${hashFor()}`; }
 addEventListener("message", (e) => { if (e.origin === location.origin && e.data?.type === "studio-ready") { previewReady = true; sendPreview(); } });
 function sendPreview(extra) {
   if (!previewReady) return;
   $("frame").contentWindow.postMessage({ type: "studio", library: extra ?? lib, go: hashFor() }, location.origin);
 }
 $("wideBtn").onclick = () => $("frame").classList.toggle("wide");
-$("openLive").onclick = () => open(`/watch/${hashFor()}`, "_blank");
+$("openLive").onclick = () => open(`/faith/${hashFor()}`, "_blank");
 
 // ───────── the list ─────────
 document.querySelectorAll("[data-tab]").forEach((b) => b.onclick = () => {

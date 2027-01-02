@@ -34,7 +34,7 @@ test("every live app, the Games page and the hub's pages each get their service 
   for (const a of live) {
     const x = w.find((y) => y.id === a.path);
     assert.deepEqual([x.script, x.scope], [`/${a.path}/sw.js`, `/${a.path}/`]);
-    assert.ok(fs.existsSync(new URL(`../../apps/${a.path}/public/sw.js`, import.meta.url)), `${a.path} has a sw.js`);
+    assert.ok(fs.existsSync(new URL(`../../apps/${a.path === "faith" ? "watch" : a.path}/public/sw.js`, import.meta.url)), `${a.path} has a sw.js`);
   }
 });
 

@@ -11,7 +11,7 @@ import { TODAY_APPS, GRADE_LABELS } from "./today.js";
 /** Apps with no today.js: they are one result each ("Speech sounds → Articulate"). */
 export const WHOLE_APPS = [
   { app: "articulate", emoji: "🗣️", name: "Articulate", title: "Speech sounds", about: "Say a word, hear it back, and see which sounds came through. Speech practice for r, s, th, l, sh and more.", words: "articulation speech therapy pronunciation talking sounds lisp stutter r s th l" },
-  { app: "watch", emoji: "🎵", name: "Faith", title: "Songs & lessons", about: "Songs, sing-alongs and short video lessons for kids, with the words that light up.", words: "songs videos sing music lessons rosary prayers catholic faith hymns" },
+  { app: "watch", path: "/faith/", emoji: "🎵", name: "Faith", title: "Songs & lessons", about: "Songs, sing-alongs and short video lessons for kids, with the words that light up.", words: "songs videos sing music lessons rosary prayers catholic faith hymns" },
   { app: "sing", path: "/sing/", emoji: "🎵", name: "Sing", title: "Sing-along songs", about: "Hymns, carols, chants and nursery rhymes to sing along with: the notes and words glide by.", words: "songs sing hymns carols chant nursery rhymes music sing-along karaoke" },
   { app: "regroup", path: "/regroup/#/show", emoji: "🔢", name: "Big Number Board", title: "Show a number", about: "Show a number in standard, expanded and word form, for teaching place value.", words: "place value expanded form number words board parent tool" },
   { app: "regroup", path: "/regroup/#/numbers", emoji: "🔢", name: "Number Sense", title: "Place value practice", about: "Read numbers in standard, expanded and word form, find each digit's place, compare with greater and less than, and decimals to thousandths. Grades 1 to 5.", words: "place value number sense expanded form number words compare greater less than order big numbers decimals tenths hundredths thousandths ten times" },
@@ -316,18 +316,18 @@ export function watchEntries(lib) {
   const short = (t) => String(t ?? "").replace(/\s+/g, " ").trim().slice(0, 110);
   for (const c of list(lib.courses).filter((c) => (c.items ?? []).some((id) => lessonIds.has(id)))) {
     const first = c.items.find((id) => lessonIds.has(id));
-    out.push({ ...base, id: `course:${c.id}`, kind: "watch", emoji: "🎓", title: c.title, about: short(c.about) || "A course of video lessons, one after another.", label: "Faith · Course", href: `/watch/#/course/${c.id}`, firstLesson: first, extra: "course lessons videos" });
+    out.push({ ...base, id: `course:${c.id}`, kind: "watch", emoji: "🎓", title: c.title, about: short(c.about) || "A course of video lessons, one after another.", label: "Faith · Course", href: `/faith/#/course/${c.id}`, firstLesson: first, extra: "course lessons videos" });
   }
   for (const l of lessons) {
     const c = courseOf.get(l.id);
-    out.push({ ...base, id: `lesson:${l.id}`, kind: "watch", emoji: "🎬", title: l.title, about: short(l.about) || (c ? `Video lesson in the course ${c.title}.` : "Video lesson."), label: `Faith · Lesson${c ? ` · ${c.title}` : ""}`, href: c ? `/watch/#/course/${c.id}/${l.id}` : `/watch/#/lesson/${l.id}`, extra: `lesson video ${c?.title ?? ""} ${tagWords(l)} ${l.quiz?.length ? "quiz" : ""}` });
+    out.push({ ...base, id: `lesson:${l.id}`, kind: "watch", emoji: "🎬", title: l.title, about: short(l.about) || (c ? `Video lesson in the course ${c.title}.` : "Video lesson."), label: `Faith · Lesson${c ? ` · ${c.title}` : ""}`, href: c ? `/faith/#/course/${c.id}/${l.id}` : `/faith/#/lesson/${l.id}`, extra: `lesson video ${c?.title ?? ""} ${tagWords(l)} ${l.quiz?.length ? "quiz" : ""}` });
   }
   for (const s of songs) {
     const a = albumOf.get(s.id);
-    out.push({ ...base, id: `song:${s.id}`, kind: "watch", emoji: "🎵", title: s.title, about: short(s.about) || (a ? `Song on the album ${a.title}.` : "Song to sing along with."), label: `Faith · Song${a ? ` · ${a.title}` : ""}`, href: a ? `/watch/#/album/${a.id}/${s.id}` : `/watch/#/song/${s.id}`, extra: `song sing music ${a?.title ?? ""} ${tagWords(s)} ${credit(s)}` });
+    out.push({ ...base, id: `song:${s.id}`, kind: "watch", emoji: "🎵", title: s.title, about: short(s.about) || (a ? `Song on the album ${a.title}.` : "Song to sing along with."), label: `Faith · Song${a ? ` · ${a.title}` : ""}`, href: a ? `/faith/#/album/${a.id}/${s.id}` : `/faith/#/song/${s.id}`, extra: `song sing music ${a?.title ?? ""} ${tagWords(s)} ${credit(s)}` });
   }
   for (const a of list(lib.albums).filter((a) => (a.items ?? []).some((id) => songIds.has(id)))) {
-    out.push({ ...base, id: `album:${a.id}`, kind: "watch", emoji: "💿", title: a.title, about: "An album of songs that play one after another.", label: "Faith · Album", href: `/watch/#/album/${a.id}`, extra: "album songs music sing" });
+    out.push({ ...base, id: `album:${a.id}`, kind: "watch", emoji: "💿", title: a.title, about: "An album of songs that play one after another.", label: "Faith · Album", href: `/faith/#/album/${a.id}`, extra: "album songs music sing" });
   }
   return out;
 }

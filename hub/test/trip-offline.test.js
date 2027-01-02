@@ -13,6 +13,7 @@ const APPS = fs.readdirSync("apps");
 
 // ───────── the site, served from disk (as the hub's worker routes it) ─────────
 function fileFor(pathname) {
+  pathname = pathname.replace(/^\/faith\//, "/watch/"); // the Faith app, at its new address and its old one
   const app = /^\/([^/]+)\//.exec(pathname)?.[1];
   let f = app && APPS.includes(app) ? `apps/${app}/public/${pathname.slice(app.length + 2)}` : `hub/public${pathname}`;
   if (f.endsWith("/")) f += "index.html";
@@ -79,6 +80,7 @@ function load(script) {
 
 const workers = { hub: load("/sw.js"), games: load("/games/sw.js") };
 for (const a of APPS) workers[a] = load(`/${a}/sw.js`);
+workers.faith = load("/faith/sw.js");
 
 test("every worker installs: each file it saves is on the site", async () => {
   for (const [id, w] of Object.entries(workers)) await assert.doesNotReject(w.install(), `${id} installs`);

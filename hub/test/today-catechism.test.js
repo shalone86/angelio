@@ -91,9 +91,9 @@ test("hidden lessons and older videos are never picked; no library, no plan", ()
 
 const step = { app: "watch", stage: "who-is-god", title: "Who Is God?" };
 test("the running plan: opens at #/lesson/<id>, is on only there, and Next is Finish; its step is kept as done", () => {
-  const ses = mem(), store = mem(), loc = (hash, pathname = "/watch/") => ({ pathname, hash });
+  const ses = mem(), store = mem(), loc = (hash, pathname = "/faith/") => ({ pathname, hash });
   const p = { track: "catechism", grade: "2", steps: [step] };
-  assert.equal(stageHref(step), "/watch/#/lesson/who-is-god");
+  assert.equal(stageHref(step), "/faith/#/lesson/who-is-god");
   savePlan(store, p); startPlan(p, ses);
   assert.ok(todayStep(loc("#/lesson/who-is-god"), ses));
   for (const h of ["#/", "#/play/who-is-god", "#/lesson/what-is-heaven", "#/course/believe/who-is-god"]) assert.equal(todayStep(loc(h), ses), null, h);

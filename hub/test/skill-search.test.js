@@ -86,8 +86,8 @@ test("Watch & Sing's lessons, songs, courses and albums are indexed, with routes
   const lessonIds = new Set(LIB.lessons.map((l) => l.id)), songIds = new Set(LIB.songs.map((s) => s.id));
   const courseIds = new Set(LIB.courses.map((c) => c.id)), albumIds = new Set(LIB.albums.map((a) => a.id));
   for (const e of watchItems) {
-    assert.ok(e.title && e.emoji && e.label && e.href.startsWith("/watch/#/"), e.id);
-    const p = e.href.slice("/watch/#/".length).split("/");
+    assert.ok(e.title && e.emoji && e.label && e.href.startsWith("/faith/#/"), e.id);
+    const p = e.href.slice("/faith/#/".length).split("/");
     if (p[0] === "lesson") assert.ok(lessonIds.has(p[1]));
     else if (p[0] === "song") assert.ok(songIds.has(p[1]));
     else if (p[0] === "course") { assert.ok(courseIds.has(p[1])); if (p[2]) assert.ok(lessonIds.has(p[2])); }
@@ -99,7 +99,7 @@ test("Watch & Sing's lessons, songs, courses and albums are indexed, with routes
 });
 
 test("Watch lessons are found by their words, and hidden or broken entries are left out", () => {
-  assert.ok(wids("advent")[0].href === "/watch/#/course/advent/what-is-advent" || wids("advent").some((e) => e.href === "/watch/#/course/advent/what-is-advent"));
+  assert.ok(wids("advent")[0].href === "/faith/#/course/advent/what-is-advent" || wids("advent").some((e) => e.href === "/faith/#/course/advent/what-is-advent"));
   assert.ok(wids("christmas tree").some((e) => e.id === "lesson:what-is-a-the-history-of-the-christmas-tree"));
   assert.ok(wids("jesse tree").some((e) => e.id === "lesson:what-is-a-jesse-tree"));
   if (LIB.lessons.concat(LIB.songs).some((x) => /rosary/i.test(x.title))) assert.ok(wids("rosary").length);
@@ -107,7 +107,7 @@ test("Watch lessons are found by their words, and hidden or broken entries are l
   const lib = { lessons: [{ id: "a", title: "Visible Zebra" }, { id: "b", title: "Hidden Zebra", hidden: true }, { id: "bad id!", title: "Broken Zebra" }, { title: "No id Zebra" }, null], songs: "oops", courses: [{ id: "c", title: "Zebras", items: ["a", "gone"] }] };
   const idx = buildIndex({}, lib);
   assert.deepEqual(search(idx, "zebra").filter((e) => e.kind === "watch").map((e) => e.id).sort(), ["course:c", "lesson:a"]);
-  assert.equal(search(idx, "visible zebra")[0].href, "/watch/#/course/c/a");
+  assert.equal(search(idx, "visible zebra")[0].href, "/faith/#/course/c/a");
   assert.ok(buildIndex({}, null).every((e) => e.kind === "app"));
 });
 

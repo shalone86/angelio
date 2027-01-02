@@ -202,9 +202,11 @@ export function startPlan(plan, store = session(), i = 0) {
 }
 export function endToday(store = session()) { try { store?.removeItem(PLAN_KEY); } catch { /* ignore */ } }
 /** Where a step lives: the app's normal address for opening that stage. */
-export const stageHref = (step) => `/${step.app}/#/${TODAY_APPS[step.app]?.page ?? "play"}/${step.stage}`;
+/** The Faith app answers at two addresses: /faith/, and /watch/, its old one (kept for home screens). Everywhere else an app's name is its address. */
+export const addressOf = (app) => (app === "watch" ? "faith" : app);
+export const stageHref = (step) => `/${addressOf(step.app)}/#/${TODAY_APPS[step.app]?.page ?? "play"}/${step.stage}`;
 
-const pathOf = (loc) => { const m = String(loc?.pathname ?? "").match(/^\/([\w-]+)\//); return m ? m[1] : ""; };
+const pathOf = (loc) => { const m = String(loc?.pathname ?? "").match(/^\/([\w-]+)\//); return m ? (m[1] === "faith" ? "watch" : m[1]) : ""; };
 /** The plan's current step, but only while this page really is that step (the right app, opened on that stage). */
 export function todayStep(loc = typeof location !== "undefined" ? location : null, store = session()) {
   const plan = readPlan(store);

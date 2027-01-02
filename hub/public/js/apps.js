@@ -60,7 +60,7 @@ export const APP_LIST = [
     blurb: "Build, fix, and type sentences on the keyboard, write friendly letters, organize paragraphs, summarize, and plan essays.",
   },
   {
-    name: "Faith", path: "watch", subject: "faith", grades: "All ages", emoji: "🎬",
+    name: "Faith", path: "faith", subject: "faith", grades: "All ages", emoji: "🎬",
     blurb: "Catholic video lessons with little quizzes, and songs to sing along with.",
   },
   {
@@ -105,7 +105,7 @@ export const APP_LIST = [
   },
   {
     // lives inside Watch & Sing (it uses the 3D lessons' places), so it has a page (`href`) and no `path`
-    name: "Which Way, Lord?", href: "/watch/which-way/", icon: "/watch/which-way/icon.svg", subject: "games", grades: "All ages", emoji: "🛤️",
+    name: "Which Way, Lord?", href: "/faith/which-way/", icon: "/watch/which-way/icon.svg", subject: "games", grades: "All ages", emoji: "🛤️",
     blurb: "Live a whole life & find your calling",
     say: "Which Way, Lord? Grow up, choose a job, and follow the road God made for you, all the way home to Heaven.",
   },

@@ -56,7 +56,7 @@ test("every fact is one short sentence, with a working link or the Skill Search 
     assert.match(h, /Did you know\?/);
     if (f.skill) { assert.match(h, /data-skill-open/); continue; }
     const page = f.href.split("#")[0];
-    const file = page === "/watch/" ? "../../apps/watch/public/index.html" : `../public${page}index.html`;
+    const file = page === "/faith/" ? "../../apps/watch/public/index.html" : `../public${page}index.html`;
     assert.ok(fs.existsSync(new URL(file, import.meta.url)), `${f.id}: ${f.href} is a real page`);
   }
 });
