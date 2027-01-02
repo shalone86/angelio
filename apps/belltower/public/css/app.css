@@ -399,6 +399,10 @@ body.bell-game .topbar { display: none; }
 .sing-turn { display: inline-block; font: 800 .8rem/1.5 var(--font-body); padding: 1px 9px; border-radius: 99px; background: #e0e7ff; color: #312e81; white-space: nowrap; }
 .sing-turn.turn-echo, .turn-echo .sing-turn, .sing-turn.turn-answer, .turn-answer .sing-turn { background: #fde047; color: #1f1606; }
 .sing-turn.on-lane { position: absolute; top: 6px; z-index: 1; }
+.sing-yourturn { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 3; padding: 10px 24px; border-radius: 99px; background: #fde047; color: #1f1606; border: 3px solid #f0b429; font: 800 clamp(1.3rem, 6vw, 2rem)/1.2 var(--font-display); white-space: nowrap; animation: yourturn .4s cubic-bezier(.3, 1.6, .5, 1); }
+.sing-yourturn[hidden] { display: none; }
+@keyframes yourturn { from { transform: translate(-50%, -50%) scale(.4); } }
+@media (prefers-reduced-motion: reduce) { .sing-yourturn { animation: none; } }
 .sing-verse { transition: opacity .2s; }
 .sing-verse:not(.now) { opacity: .6; }
 .sing-verse:only-child { opacity: 1; }

@@ -3,6 +3,7 @@
 // He records them in the Studio (angelio.org/studio/hymns/); the list comes from /api/hymns/sung (loadSung below).
 // SUNG holds any that ship with the app instead (`node tools/sung-add.mjs`, never by hand); the Studio's win.
 // lead: seconds of the recording before the first note (the guide's count-in). No DOM.
+// verses: how many verses it sings, when not all of them (his pick, Jan 1, 2027: he sings verse 1, a bell turnaround, then the kids sing).
 
 export const SUNG = {};
 
@@ -12,7 +13,7 @@ export function fromStudio(doc) {
   for (const [id, langs] of Object.entries(doc && typeof doc === "object" ? doc : {})) {
     for (const [lang, v] of Object.entries(langs && typeof langs === "object" ? langs : {})) {
       if (!v || typeof v !== "object") continue;
-      (out[id] ??= {})[lang] = { src: `/api/hymns/audio?id=${encodeURIComponent(id)}&lang=${encodeURIComponent(lang)}&v=${encodeURIComponent(v.saved ?? "")}`, lead: Number(v.lead) || 0, saved: String(v.saved ?? ""), ...(v.synthetic === true ? { synthetic: true } : {}), ...(Number.isInteger(v.do) ? { do: v.do } : {}) };
+      (out[id] ??= {})[lang] = { src: `/api/hymns/audio?id=${encodeURIComponent(id)}&lang=${encodeURIComponent(lang)}&v=${encodeURIComponent(v.saved ?? "")}`, lead: Number(v.lead) || 0, saved: String(v.saved ?? ""), ...(v.synthetic === true ? { synthetic: true } : {}), ...(Number.isInteger(v.do) ? { do: v.do } : {}), ...(Number.isInteger(v.verses) && v.verses > 0 ? { verses: v.verses } : {}) };
     }
   }
   return out;
@@ -39,6 +40,9 @@ export const isSteady = (rec) => !!rec && !((rec.saved ?? "") >= SPEECH_SINCE);
 
 /** The recording of a hymn in one language, { src, lead }, or null when nobody has sung it yet. */
 export const sungFor = (hymnId, lang = "en", all = live) => all?.[hymnId]?.[lang] ?? null;
+
+/** How many of a hymn's verses the recording sings, when it stops before the last one; 0 when it sings them all (or there is none). */
+export const sungVerses = (rec, verses) => (Number.isInteger(rec?.verses) && rec.verses > 0 && rec.verses < verses ? rec.verses : 0);
 
 /**
  * Where in the recording the sing-along's time t falls. The recording is sung at the hymn's own speed; the sing-along
