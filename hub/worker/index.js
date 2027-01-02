@@ -19,7 +19,8 @@ export const APPS = {
   read: "READALOUD", // Read Aloud (readaloud Worker)
   spell: "SPELLING", // Spelling (spelling Worker)
   write: "WRITING", // Writing Skills (writing Worker)
-  watch: "WATCH", // Watch & Sing (watch Worker): the kids video lessons, quizzes and songs
+  faith: "WATCH", // Faith, was Watch & Sing (watch Worker): the kids video lessons, quizzes and songs
+  watch: "WATCH", // its old address (his ask, Jan 2, 2027): works as before, no redirect, for home screens, saved trips and the TV app
   // Articulate also keeps its own address (articulate.shalonely.com): both work, no redirect.
   articulate: "ARTICULATE", // Articulate (articulation Worker)
   candles: "CANDLES", // Candle Rack (candles Worker): the game of getting the church ready before Mass

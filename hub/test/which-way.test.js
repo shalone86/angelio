@@ -141,7 +141,7 @@ test("it works offline, and Games and Watch & Sing both open it", () => {
   for (const f of ["which-way/", "css/which-way.css", ...["main", "story", "people", "stage"].map((f) => `js/which-way/${f}.js`), "data/which-way/people.json", "data/which-way/places.json", "js/lesson3d/core.js", "vendor/three-r128.min.js", ...places.kits.map((k) => `js/lesson3d/kits/${k}.js`)]) assert.ok(sw.includes(`"${f}"`), f);
   for (const m of read("js/which-way/main.js").matchAll(/from "\.\.\/(kit\/[\w-]+\.js)"/g)) assert.ok(sw.includes(`"js/${m[1]}"`), m[1]);
   assert.match(html, /<base href="\.\.\/">/); assert.match(read("js/app.js"), /href="which-way\/"/);
-  assert.match(fs.readFileSync(new URL("../public/js/apps.js", import.meta.url), "utf8"), /name: "Which Way, Lord\?", href: "\/watch\/which-way\/"/);
+  assert.match(fs.readFileSync(new URL("../public/js/apps.js", import.meta.url), "utf8"), /name: "Which Way, Lord\?", href: "\/faith\/which-way\/"/);
 });
 
 test("large families (his ask, Dec 27: \"my kids have 6 siblings\"): babies, twins and adopted children, up to twelve, and everybody is there", () => {

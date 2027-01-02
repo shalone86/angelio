@@ -16,6 +16,7 @@
 // "fa#" is a half step up, where the book prints a sharp the key doesn't have (songbook: true only; the tower has no such bell).
 // chant: a Latin chant: the choir hums it first, not the bells (Eastern songs do this by themselves).
 // carol: a Christmas carol (an Eastern one shows as a carol in the Songbook, not as chant).
+// fun: a Christmas song or nursery rhyme that isn't about God: its own color, never the Hymn of the day.
 // spiritual: an African American spiritual (its own tag in the Songbook).
 // catechism: one of his Catechism songs, sung call and echo (his words and tune, not public domain; made with turns() below).
 // turn on a line: "call" (the leader sings, an octave lower) or "echo" (the kids sing it back). Every call has its echo.
@@ -140,69 +141,56 @@ export const HYMNS = [
     ],
   },
   {
-    // The Paschal troparion for the Songbook, whole, with the first and last of its four Easter psalm verses
-    // ("Let God arise…", "This is the day…"; two verses at most, for kids) that come
-    // before it each time. Both read from Bokšay & Malinič, Cerkovnoje Prostopinije (Uzhhorod, 1906), page 74 (G major,
-    // so do is G), with the Church Slavonic words one per note. The book prints verse 1 note for note (pages 74-75) and
-    // says the other verses are sung the same way, each followed by the troparion: verses 2-4 keep verse 1's chant
-    // (start on ti, do; say the words on re; its turn and its ending), with their words as that book prints them on
-    // pages 84-85. English: Isabel F. Hapgood's Service Book (1906), which lights up a line at a time.
+    // The Paschal troparion for the Songbook, whole, with the first and last of its four Easter psalm verses ("Let God
+    // arise…", "This is the day…"; two verses at most, for kids) that come before it each time. Both read from Bokšay &
+    // Malinič, Cerkovnoje Prostopinije (Uzhhorod, 1906), page 74 (G major, so do is G), with the Church Slavonic words one per
+    // note. The book prints verse 1 note for note (pages 74-75) and says the other verses are sung the same way, each followed
+    // by the troparion: verses 2-4 keep verse 1's chant (start on ti, do; say the words on re; its turn and its ending), with
+    // their words as that book prints them on pages 84-85. Slavonic only (his pick, Jan 1, 2027): the public-domain English is
+    // too far from the words his church sings (mci.archpitt.org).
     id: "christ-risen-1906", key: "G", title: "Christ Is Risen", tune: "Paschal troparion (Prostopinije)",
-    credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906. English: Isabel F. Hapgood, Service Book, 1906.",
-    bpm: 92, seasons: ["pascha"], eastern: true, songbook: true,
+    credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906.",
+    bpm: 92, seasons: ["pascha"], eastern: true, songbook: true, lang: "cu",
     lines: [
-      { n: "ti, do re re re re re mi fa mi re re re re", t: "Let God arise, and let his enemies be scattered," },
-      { n: "ti, do re re re re re re re re re re re do mi re do:2", t: "and let them also that hate him flee before him." },
-      { n: "sol, do re mi:2 re:2 sol:2 fa:2 fa:2 mi fa mi re", t: "Christ is risen from the dead," },
-      { n: "mi:2 sol sol fa mi re:2", t: "trampling down Death by death," },
-      { n: "mi fa:2 sol sol:.5 fa:.5 mi re:2", t: "and upon those in the tomb" },
-      { n: "sol:2 fa:2 mi mi re:2", t: "bestowing life." },
+      { n: "ti, do re re re re re mi fa mi re re re re", w: "Da vo- skri- snit Boh, i ras- to- čat- sja vra- zi je- ho," },
+      { n: "ti, do re re re re re re re re re re re do mi re do:2", w: "i da bi- žat ot li- ca je- ho ne- na- vi- dja- šči- ji je- ho." },
+      { n: "sol, do re mi:2 re:2 sol:2 fa:2 fa:2 mi fa mi re", w: "Chri- stos _ vo- skre- se iz mer- tvych, _ _ _" },
+      { n: "mi:2 sol sol fa mi re:2", w: "smer- ti- ju smerť po- prav," },
+      { n: "mi fa:2 sol sol:.5 fa:.5 mi re:2", w: "i su- ščim vo _ hro- bich" },
+      { n: "sol:2 fa:2 mi mi re:2", w: "ži- vot da- ro- vav." },
     ],
     verses: [
       [
-        { n: "ti, do re re re re mi fa mi re", t: "This is the day which the Lord hath made:" },
-        { n: "ti, do re re re re re re do mi re do:2", t: "we will rejoice and be glad in it." },
-        { t: "Christ is risen from the dead," }, { t: "trampling down Death by death," },
-        { t: "and upon those in the tomb" }, { t: "bestowing life." },
+        { n: "ti, do re re re re mi fa mi re", w: "Sej deň je- ho- že so- tvo- ri Ho- spoď," },
+        { n: "ti, do re re re re re re do mi re do:2", w: "voz- ra- du- jem- sja i voz- ve- se- lim- sja v~oň." },
+        { w: "Chri- stos _ vo- skre- se iz mer- tvych, _ _ _" },
+        { w: "smer- ti- ju smerť po- prav," },
+        { w: "i su- ščim vo _ hro- bich" },
+        { w: "ži- vot da- ro- vav." },
       ],
     ],
-    langs: {
-      cu: { verses: [
-        [
-          "Da vo- skri- snit Boh, i ras- to- čat- sja vra- zi je- ho,",
-          "i da bi- žat ot li- ca je- ho ne- na- vi- dja- šči- ji je- ho.",
-          "Chri- stos _ vo- skre- se iz mer- tvych, _ _ _", "smer- ti- ju smerť po- prav,",
-          "i su- ščim vo _ hro- bich", "ži- vot da- ro- vav.",
-        ],
-        [
-          { n: "ti, do re re re re mi fa mi re", w: "Sej deň je- ho- že so- tvo- ri Ho- spoď," },
-          { n: "ti, do re re re re re re do mi re do:2", w: "voz- ra- du- jem- sja i voz- ve- se- lim- sja v~oň." },
-          "Chri- stos _ vo- skre- se iz mer- tvych, _ _ _", "smer- ti- ju smerť po- prav,",
-          "i su- ščim vo _ hro- bich", "ži- vot da- ro- vav.",
-        ],
-      ] },
-    },
   },
   {
     // The Trisagion ("Thrice-Holy") for the Songbook: chant No. 1 read note for note from Bokšay & Malinič, Cerkovnoje
     // Prostopinije (Uzhhorod, 1906), page 160 (D major, so do is D), with its Church Slavonic words one per note.
     // The book sings it three times; its "Glory… now and ever…" part is left out for now.
-    // English: Isabel F. Hapgood's Service Book (1906), a line at a time.
+    // English: Orthodox Daily Prayers (St. Tikhon's, 1982; public domain in the US, gutenberg.org/ebooks/34981), because it is
+    // closer to what his church sings than Hapgood (his pick, Jan 1, 2027).
     id: "trisagion", key: "D", title: "Holy God (Trisagion)", tune: "Trisagion No. 1 (Prostopinije)",
-    credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906. English: Isabel F. Hapgood, Service Book, 1906.",
+    credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906. English: Orthodox Daily Prayers, 1982.",
     bpm: 84, seasons: null, eastern: true, songbook: true,
     lines: [
-      { n: "sol:2 mi fa:2 mi:2", t: "O Holy God," },
-      { n: "re mi fa:2 mi:2", t: "Holy Mighty," },
-      { n: "re mi fa sol la:2", t: "Holy Immortal One," },
-      { n: "sol:2 fa fa mi:2", t: "have mercy upon us." },
+      { n: "sol:2 mi fa:2 mi:2", w: "Ho- ly God, _" },
+      { n: "re mi fa:2 mi:2", w: "Ho- ly Might- y," },
+      { n: "re mi fa sol la:2 la", w: "Ho- _ ly Im- mor- tal," },
+      { n: "sol sol:2 fa fa mi:2", w: "have mer- cy on us." },
     ],
     langs: {
       cu: { verses: [[
-        "Svja- tyj Bo- že,",
-        "svja- tyj krip- kij,",
-        "svja- tyj bez- smert- nyj,",
-        "po- mi- luj nas.",
+        { n: "sol:2 mi fa:2 mi:2", w: "Svja- tyj Bo- že," },
+        { n: "re mi fa:2 mi:2", w: "svja- tyj krip- kij," },
+        { n: "re mi fa sol la:2", w: "svja- tyj bez- smert- nyj," },
+        { n: "sol:2 fa fa mi:2", w: "po- mi- luj nas." },
       ]] },
     },
   },
@@ -214,10 +202,10 @@ export const HYMNS = [
     credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906. English: Isabel F. Hapgood, Service Book, 1906.",
     bpm: 84, seasons: null, eastern: true, songbook: true,
     lines: [
-      { n: "do:2 re:2 do:2", t: "Amen." },
-      { n: "re:2 re re mi re:2 do:2", t: "Lord, have mercy." },
-      { n: "mi:2 fa sol:2 mi fa mi re:2 do:2", t: "Lord, have mercy." },
-      { n: "do mi:2 re:2 re do:2", t: "To thee, O Lord." },
+      { n: "do:2 re:2 do:2", w: "A- _ men." },
+      { n: "re:2 re re mi re:2 do:2", w: "Lord, _ _ have mer- cy." },
+      { n: "mi:2 fa sol:2 mi fa mi re:2 do:2", w: "Lord, _ have mer- _ _ _ cy." },
+      { n: "do mi:2 re:2 re do:2", w: "To thee, O _ Lord." },
     ],
     langs: {
       cu: { verses: [[
@@ -227,6 +215,74 @@ export const HYMNS = [
         "Te- bi Ho- spo- di.",
       ]] },
     },
+  },
+  {
+    // Notes and words: Open Hymnal Project (openhymnal.org, public domain) from Church Praise (1885), hymn 91.
+    // Verses 1 and 4 (first and last there).
+    id: "risen-today", key: "C", title: "Jesus Christ Is Risen Today", tune: "EASTER HYMN", credit: "Words: Latin, 14th century, tr. 1749; last verse Charles Wesley, 1740. Tune: Lyra Davidica, 1708.",
+    bpm: 120, seasons: ["easter"], songbook: true,
+    lines: [
+      { n: "do mi sol do fa la la sol mi:.5 fa:.5 sol:.5 do:.5 fa mi:.5 fa:.5 mi re do:2", w: "Je- sus Christ is ris'n to- day, _ Al- _ _ _ _ le- _ lu- _ ia!" },
+      { n: "fa sol la sol fa mi mi re mi:.5 fa:.5 sol:.5 do:.5 fa mi:.5 fa:.5 mi re do:2", w: "Our tri- um- phant ho- ly day, _ Al- _ _ _ _ le- _ lu- _ ia!" },
+      { n: "ti do' re' sol do' re' mi':2 ti:.5 do':.5 re':.5 sol:.5 do' ti:.5 do':.5 ti la sol:2", w: "Who did once, up- on the cross, Al- _ _ _ _ le- _ lu- _ ia!" },
+      { n: "sol:.5 la:.5 ti:.5 sol:.5 do' mi fa la la sol do':.5 ti:.5 do':.5 sol:.5 la:.5 ti:.5 do':.5 re':.5 do' ti do':2", w: "Suf- _ fer _ to re- deem our loss, _ Al- _ _ _ _ _ le- _ lu- _ ia!" },
+    ],
+    verses: [
+      [
+        "Sing we to our God a- bove, _ Al- _ _ _ _ le- _ lu- _ ia!",
+        "Praise e- ter- nal as His love, _ Al- _ _ _ _ le- _ lu- _ ia!",
+        "Praise Him, all you heav'n- ly host, Al- _ _ _ _ le- _ lu- _ ia!",
+        "Fa- _ ther, _ Son, and Ho- ly Ghost, _ Al- _ _ _ _ _ le- _ lu- _ ia!",
+      ],
+    ],
+  },
+  {
+    // Notes and words: Open Hymnal Project (openhymnal.org, public domain) from John Roberts's setting (1837).
+    // Printed sharps, so only the Songbook sings it. Verses 1 and 5 (first and last there).
+    id: "christ-lord-risen", key: "F", title: "Christ the Lord Is Risen Today", tune: "LLANFAIR", credit: "Words: Charles Wesley, 1739. Tune: Robert Williams, 1817.",
+    bpm: 120, seasons: null, shelf: "easter", songbook: true,
+    lines: [
+      { n: "do do mi mi sol fa:.5 mi:.5 re:2 sol:1.5 fa:.5 mi fa:.5 mi:.5 re:2 do:2", w: "Christ, the Lord, is risen to- _ day, Al- _ _ le- _ lu- ia!" },
+      { n: "do do mi mi sol fa:.5 mi:.5 re:2 sol:1.5 fa:.5 mi fa:.5 mi:.5 re:2 do:2", w: "Sons of men and an- gels _ say, Al- _ _ le- _ lu- ia!" },
+      { n: "mi mi sol sol la:.5 sol:.5 fa:.5 mi:.5 re:2 mi:1.5 re:.5 mi fa# sol:2 sol:2", w: "Raise your joys and tri- _ umphs _ high, Al- _ _ le- lu- ia!" },
+      { n: "do do mi mi sol fa:.5 mi:.5 re:2 sol:1.5 fa:.5 mi fa:.5 mi:.5 re:2 do:2", w: "Sing, ye heavens, and earth, re- _ ply, Al- _ _ le- _ lu- ia!" },
+    ],
+    verses: [
+      [
+        "Soar we now where Christ hath _ led, Al- _ _ le- _ lu- ia!",
+        "Fol- l'wing our ex- al- ted _ Head, Al- _ _ le- _ lu- ia!",
+        "Made like Him, like Him _ we _ rise, Al- _ _ le- lu- ia!",
+        "Ours the cross, the grave, the _ skies, Al- _ _ le- _ lu- ia!",
+      ],
+    ],
+  },
+  {
+    // Notes and words: Open Hymnal Project (openhymnal.org, public domain) from the Appendix to Hymns Ancient and Modern (1869), hymn 318.
+    // Printed sharps, so only the Songbook sings it. Verses 1 and 5 (first and last there).
+    id: "crown-him", key: "D", title: "Crown Him with Many Crowns", tune: "DIADEMATA", credit: "Words: Matthew Bridges, 1852. Tune: George J. Elvey, 1868.",
+    bpm: 110, seasons: null, shelf: "easter", songbook: true,
+    lines: [
+      { n: "do do:.5 do:.5 mi mi la:3", w: "Crown Him with man- y crowns," },
+      { n: "la sol do fa mi re:3", w: "the Lamb up- on His throne." },
+      { n: "re mi sol la sol fa# mi:.5 re:.5 sol", w: "Hark! How the heav'n- ly an- them _ drowns" },
+      { n: "do' ti do' la la sol:3", w: "all mu- sic but its own." },
+      { n: "sol sol mi re do la:3", w: "A- wake, my soul, and sing" },
+      { n: "la la fa# mi re ti:3", w: "of Him who died for thee," },
+      { n: "ti do':1.5 ti:.5 la sol fa re mi", w: "And hail Him as thy match- less King" },
+      { n: "sol fa mi re re do:4", w: "through all e- ter- ni- ty." },
+    ],
+    verses: [
+      [
+        "Crown Him the Lord of peace,",
+        "Whose pow'r a scep- ter sways",
+        "From pole to pole, that wars may _ cease,",
+        "and all be prayer and praise.",
+        "His reign shall know no end,",
+        "and round His pierc- ed feet",
+        "Fair flow'rs of pa- ra- dise ex- tend",
+        "their fra- grance ev- er sweet.",
+      ],
+    ],
   },
   {
     // VENI EMMANUEL read note for note from the public-domain score on hymnary.org (G major, so do is G).
@@ -417,6 +473,208 @@ export const HYMNS = [
     ],
   },
   {
+    // Notes and words: Open Hymnal Project (openhymnal.org, public domain) from The Methodist Sunday School Hymnal (1911), hymn 66.
+    // Verses 1 and 5 (first and last there).
+    id: "first-noel", key: "D", title: "The First Noel", tune: "THE FIRST NOWELL", credit: "Traditional English carol.",
+    bpm: 100, seasons: ["christmas"], songbook: true,
+    lines: [
+      { n: "mi:.5 re:.5 do:1.5 re:.5 mi:.5 fa:.5 sol:2 la:.5 ti:.5 do' ti la sol:2", w: "The _ first _ No- _ el the _ an- gel did say" },
+      { n: "la:.5 ti:.5 do' ti la sol la ti do' sol fa mi:2", w: "Was to cer- tain poor shep- herds in fields as they lay;" },
+      { n: "mi:.5 re:.5 do:1.5 re:.5 mi:.5 fa:.5 sol:2 la:.5 ti:.5 do' ti la sol:2", w: "In _ fields _ where _ they lay _ tend- ing their sheep," },
+      { n: "la:.5 ti:.5 do' ti la sol la ti do' sol fa mi:2", w: "On a cold win- ter's night _ that was _ so deep." },
+      { n: "mi:.5 re:.5 do:1.5 re:.5 mi:.5 fa:.5 sol:2 do':.5 ti:.5 la:2 la sol:3", w: "No- _ el, _ No- _ el, No- _ el, No- el," },
+      { n: "do' ti la sol la ti do' sol fa mi:2", w: "Born is the King _ of Is- _ ra- el." },
+    ],
+    verses: [
+      [
+        "Then _ did _ they _ know as- _ sur- _ ed- ly",
+        "With- _ in _ that house _ the King _ did lie;",
+        "One _ en- _ tered _ in then _ for _ to see,",   // our source misprints this "it them"
+        "And _ found _ the Babe _ in pov- _ er- ty.",
+        "No- _ el, _ No- _ el, No- _ el, No- el,",
+        "Born is the King _ of Is- _ ra- el.",
+      ],
+    ],
+  },
+  {
+    // Notes and words: Open Hymnal Project (openhymnal.org, public domain) from Hymnal for American Youth (1919), hymn 84.
+    // Verses 1 and 3 (first and last there).
+    id: "away-manger", key: "F", title: "Away in a Manger", tune: "MUELLER", credit: "Words: Philadelphia, 1885; last verse John T. McFarland. Tune: James R. Murray, 1887.",
+    bpm: 100, seasons: ["christmas"], songbook: true,
+    lines: [
+      { n: "sol sol:1.5 fa:.5 mi mi:1.5 re:.5 do do ti, la, sol,:2", w: "A- way in a man- ger, no crib for a bed," },
+      { n: "sol, sol,:1.5 la,:.5 sol, sol, re ti, la, sol, do mi:2", w: "The lit- tle Lord Je- sus laid down His sweet head." },
+      { n: "sol sol:1.5 fa:.5 mi mi:1.5 re:.5 do do ti, la, sol,:2", w: "The stars in the sky _ looked down where He lay," },
+      { n: "sol, fa:1.5 mi:.5 re mi re do re la, ti, do:2", w: "The lit- tle Lord Je- sus, a- sleep on the hay." },
+    ],
+    verses: [
+      [
+        "Be near me, Lord Je- sus, I ask Thee to stay",
+        "Close by me for- ev- er, and love me, I pray;",
+        "Bless all the dear chil- dren in Thy ten- der care,",
+        "And fit us for Hea- ven to live with Thee there.",
+      ],
+    ],
+  },
+  {
+    // Notes and words: Open Hymnal Project (openhymnal.org, public domain) from The Chapel Hymnal (1898).
+    // Printed sharps, so only the Songbook sings it. Verses 1 and 5 (first and last there).
+    id: "little-town", key: "F", title: "O Little Town of Bethlehem", tune: "ST. LOUIS", credit: "Words: Phillips Brooks, 1867. Tune: Lewis H. Redner, 1868.",
+    bpm: 100, seasons: null, shelf: "christmas", songbook: true,
+    lines: [
+      { n: "mi mi mi re# mi sol fa la,", w: "O lit- tle town of Beth- le- hem," },
+      { n: "re do ti,:.5 do:.5 re sol, mi:3", w: "how still we _ see thee lie!" },
+      { n: "mi mi mi la sol sol fa la,", w: "A- bove thy deep and dream- less sleep" },
+      { n: "re do ti,:.5 do:.5 mi re do:3", w: "the si- lent _ stars go by." },
+      { n: "mi mi mi re do ti,:2 ti,", w: "Yet in thy dark streets shin- eth" },
+      { n: "ti, la, ti, do re mi:3", w: "the ev- er- last- ing Light;" },
+      { n: "mi mi mi re# mi sol fa la,", w: "The hopes and fears of all the years" },
+      { n: "la sol do mi:1.5 re:.5 do:3", w: "are met in thee to- night." },
+    ],
+    verses: [
+      [
+        "O ho- ly Child of Beth- le- hem,",
+        "de- scend to _ us, we pray;",
+        "Cast out our sin, and en- ter in,",
+        "be born in _ us to- day.",
+        "We hear the Christ- mas an- gels",
+        "the great glad tid- ings tell;",
+        "O come to us, a- bide with us,",
+        "our Lord Em- man- u- el!",
+      ],
+    ],
+  },
+  {
+    // Notes and words: Open Hymnal Project (openhymnal.org, public domain) from The Sunday School Hymnal and Service Book (1871).
+    // Printed sharps, so only the Songbook sings it. Verses 1 and 3 (first and last there).
+    id: "what-child", key: "D", title: "What Child Is This?", tune: "GREENSLEEVES", credit: "Words: William C. Dix, 1865. Tune: English, 16th century.",
+    bpm: 80, seasons: null, shelf: "christmas", songbook: true,
+    lines: [
+      { n: "re:.5 fa sol:.5 la:.75 la#:.25 la:.5 sol mi:.5 do:.75 re:.25", w: "What Child is this _ who, laid to rest _" },
+      { n: "mi:.5 fa re:.5 re:.75 do#:.25 re:.5 mi:1.5 la,", w: "On Ma- ry's lap _ is sleep- ing?" },
+      { n: "re:.5 fa sol:.5 la:.75 la#:.25 la:.5 sol mi:.5 do:.75 re:.25", w: "Whom an- gels greet _ with an- thems sweet, _" },
+      { n: "mi:.5 fa:.75 mi:.25 re:.5 do#:.75 ti,:.25 do#:.5 re:1.5 re:1.5", w: "While shep- _ herds watch _ are keep- ing?" },
+      { n: "do':1.5 do':.75 ti:.25 la:.5 sol mi:.5 do:.75 re:.25", w: "This, this _ is Christ the King, _" },
+      { n: "mi:.5 fa re:.5 re:.75 do#:.25 re:.5 mi do:.5 la,:1.5", w: "Whom shep- herds guard _ and an- gels sing;" },
+      { n: "do':1.5 do':.75 ti:.25 la:.5 sol mi:.5 do:.75 re:.25", w: "Haste, haste, _ to bring Him laud, _" },
+      { n: "mi:.5 fa:.75 mi:.25 re:.5 do#:.75 ti,:.25 do#:.5 re:1.5 re", w: "The Babe, _ the Son _ of Ma- ry." },
+    ],
+    verses: [
+      [
+        "So bring Him in- _ cense, gold and myrrh, _",
+        "Come pea- sant, king _ to own Him;",
+        "The King of kings _ sal- va- tion brings, _",
+        "Let lov- _ ing hearts _ en- throne Him.",
+        "Raise, raise _ a song on high, _",
+        "The vir- gin sings _ her lul- la- by.",
+        "Joy, joy _ for Christ is born, _",
+        "The Babe, _ the Son _ of Ma- ry.",
+      ],
+    ],
+  },
+  {
+    // Notes and words: Open Hymnal Project (openhymnal.org, public domain) from Carols Old and Carols New (1918 printing), carol 722.
+    // Verses 1 and 5 (first and last there).
+    id: "god-rest-ye", key: "G", title: "God Rest Ye Merry, Gentlemen", tune: "GOD REST YE MERRY", credit: "Traditional English carol.",
+    bpm: 160, seasons: ["christmas"], songbook: true,
+    lines: [
+      { n: "la, la, mi mi re do ti, la,", w: "God rest ye mer- ry, gen- tle- men," },
+      { n: "sol, la, ti, do re mi:3", w: "let no- thing you dis- may," },
+      { n: "la, la, mi mi re do ti, la,", w: "Re- mem- ber Christ our Sa- _ vior" },
+      { n: "sol, la, ti, do re mi:3", w: "was born on Christ- mas Day;" },
+      { n: "mi fa re mi fa sol la mi", w: "To save us all from Sa- tan's pow'r" },
+      { n: "re do la, ti, do re:2", w: "when we were gone a- stray." },
+      { n: "do re mi:2 fa mi mi re do ti, la,:2", w: "O _ ti- dings of com- _ fort and joy," },
+      { n: "do:.5 ti,:.5 la, re:2", w: "com- fort and joy;" },
+      { n: "do re mi fa sol la mi re do ti, la,:3", w: "O _ ti- _ dings of com- _ fort and joy." },
+    ],
+    verses: [
+      [
+        "The shep- herds at those ti- _ dings",
+        "re- joic- ed much in mind,",
+        "And left their flocks a- feed- _ ing",
+        "in tem- pest, storm and wind,",
+        "And went to Beth- l'em straight- a- way",
+        "this bless- èd Babe to find.",
+        "O _ ti- dings of com- _ fort and joy,",
+        "com- fort and joy;",
+        "O _ ti- _ dings of com- _ fort and joy.",
+      ],
+    ],
+  },
+  {
+    // Notes and words: Open Hymnal Project (openhymnal.org, public domain) from Lowell Mason's setting.
+    // Verses 1 and 4 (first and last there).
+    id: "joy-world-full", key: "D", title: "Joy to the World", tune: "ANTIOCH", credit: "Words: Isaac Watts, 1719. Tune: arranged by Lowell Mason, 1836.",
+    bpm: 80, seasons: ["christmas"], songbook: true,
+    lines: [
+      { n: "do' ti:.75 la:.25 sol:1.5 fa:.5 mi re do:1.5", w: "Joy to the world, the Lord is come!" },
+      { n: "sol:.5 la:1.5 la:.5 ti:1.5 ti:.5 do':1.5", w: "Let earth re- ceive her King;" },
+      { n: "do':.5 do':.5 ti:.5 la:.5 sol:.5 sol:.75 fa:.25 mi:.5 do':.5 do':.5 ti:.5 la:.5 sol:.5 sol:.75 fa:.25 mi:.5", w: "Let ev- _ 'ry _ heart _ _ pre- pare _ Him _ room, _ _" },
+      { n: "mi:.5 mi:.5 mi:.5 mi:.5 mi:.25 fa:.25 sol:1.5", w: "And Heav'n and na- ture _ sing," },
+      { n: "fa:.25 mi:.25 re:.5 re:.5 re:.5 re:.25 mi:.25 fa:1.5", w: "And _ Heav'n and na- ture _ sing," },
+      { n: "mi:.25 re:.25 do:.5 do' la:.5 sol:.75 fa:.25 mi:.5 fa:.5 mi re do:2", w: "And _ Heav'n, _ and Heav'n, _ _ and na- ture sing." },
+    ],
+    verses: [
+      [
+        "He rules the world with truth and grace,",
+        "And makes the na- tions prove",
+        "The glo- _ ries _ of _ _ His right- _ eous- _ ness, _ _",
+        "And won- ders of His _ love,",
+        "And _ won- ders of His _ love,",
+        "And _ won- _ ders, won- _ _ ders, of His love.",
+      ],
+    ],
+  },
+  {
+    // KINGS OF ORIENT read note for note from the Elmhurst Hymnal (1921, hymn 83, archive.org), in 3/8, G major (so do is G):
+    // a beat here is a quarter note. The refrain's first "O" is held, as its fermata asks. Verses 1 and 5 (first and last there).
+    id: "three-kings", key: "G", title: "We Three Kings", tune: "KINGS OF ORIENT", credit: "Words and tune: John H. Hopkins, 1862.",
+    bpm: 84, seasons: ["christmas"], songbook: true,
+    lines: [
+      { n: "mi re:.5 do la,:.5 ti,:.5 do:.5 ti,:.5 la,:1.5", w: "We three kings of O- ri- ent are," },
+      { n: "mi re:.5 do la,:.5 ti,:.5 do:.5 ti,:.5 la,:1.5", w: "Bear- ing gifts we trav- erse a- far" },
+      { n: "do do:.5 re re:.5 mi mi:.5 sol:.5 fa:.5 mi:.5", w: "Field and foun- tain, moor and moun- _ tain," },
+      { n: "re:.5 mi:.5 re:.5 do ti,:.5 la,:1.5", w: "Fol- low- ing yon- der star." },
+      { n: "ti,:2 re do do:.5 do sol,:.5 do la,:.5 do:1.5", w: "O _ star of won- der, star of night," },
+      { n: "do do:.5 do sol,:.5 do la,:.5 do:1.5", w: "Star with roy- al beau- ty bright," },
+      { n: "do do:.5 re mi:.5 fa mi:.5 re mi:.5", w: "West- ward lead- ing, still pro- ceed- ing," },
+      { n: "do do:.5 do sol,:.5 do la,:.5 do:1.5", w: "Guide us to thy per- fect light." },
+    ],
+    verses: [
+      [
+        "Glo- rious now be- hold Him a- rise,",
+        "King and God and Sac- _ ri- fice;",
+        "Al- le- lu- ia, al- le- lu- _ ia!",
+        "Earth _ to heav'n re- plies.",
+        "O _ star of won- der, star of night,",
+        "Star with roy- al beau- ty bright,",
+        "West- ward lead- ing, still pro- ceed- ing,",
+        "Guide us to thy per- fect light.",
+      ],
+    ],
+  },
+  {
+    // The Theophany troparion (January 6). Tone 1 troparion melody read from Cerkovnoje Prostopinije (Uzhhorod, 1906), page 1,
+    // 2 flats ending on G, so do is B flat; its B natural and F sharp (do# and sol,#) only the Songbook sings. The book gives
+    // the tone once, with its sample words; each phrase here keeps its notes and sings the reciting note as often as these
+    // words need. Slavonic: the usual church text, Rusyn spelling. Slavonic only (his pick, Jan 1, 2027): the public-domain
+    // English is too far from the words his church sings (mci.archpitt.org).
+    id: "theophany-troparion", key: "Bb", title: "When in Jordan (Theophany)", tune: "Tone 1 troparion (Prostopinije)",
+    credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906.",
+    bpm: 104, seasons: null, shelf: "christmas", eastern: true, songbook: true, lang: "cu",
+    lines: [
+      { n: "la, ti, do ti, do re mi mi mi mi mi mi re do# re:2", w: "Vo Jor- da- ňi kre- šča- ju- šču- sja Te- bi, Ho- spo- _ di," },
+      { n: "re:2 do ti, do re mi mi mi mi re do ti,:3", w: "Troj- če- sko- je ja- vi- sja po- klo- ne- ni- je:" },
+      { n: "do re:2 do ti, do re:2 re mi mi mi mi mi re:2 re", w: "ro- di- te- ľev bo hlas svi- di- teľ- stvo- va- še Te- bi," },
+      { n: "mi mi:2 re do do do do:2 ti, la, la, ti,:2 ti,", w: "voz- ľub- len- na- ho Ťa Sy- na i- me- nu- ja," },
+      { n: "la, ti, do ti, re mi re do# re:2", w: "i Duch v~vi- ďi ho- lu- bi- _ ňi," },
+      { n: "mi mi:2 re do ti, do re re mi mi re do ti,:3", w: "iz- vi- stvo- va- še slo- ve- se u- tver- žde- ni- je:" },
+      { n: "do do:2 re do:1.5 ti,:.5 la, do ti,:2 la,:2", w: "jav- lej- sja Chri- _ ste Bo- _ že," },
+      { n: "re re:2 re mi mi:2 re do ti,:2 la, sol,# la,:2", w: "i mir pro- svi- ščej, sla- va Te- _ _ bi." },
+    ],
+  },
+  {
     // Boh predvičnyj, the Carpatho-Rusyn Christmas carol, the one song here that is not from before 1931: he chose it
     // ("Use the tune as printed in 1958", Dec 14, 2026), so the 1958 notes and words may not be free to use. Read note
     // for note from the soprano of Kacan, Kolady (Bridgeport, 1958), page 10 (G major, 2/4, so do is G), which matches
@@ -521,54 +779,36 @@ export const HYMNS = [
   {
     // Tone 8 troparion from Cerkovnoje Prostopinije (Uzhhorod, 1906), page 38, F major, so do is F. The book gives the tone
     // once, with its sample words; this keeps its lines' notes and sings the repeated (reciting) note more or fewer times so
-    // these words fit, and some short lines leave out the short climb before the ending. English: Hapgood's Service Book
-    // (1906), page 247, as printed. Slavonic: the usual church text (the troparion itself is centuries old), Rusyn spelling.
+    // these words fit, and some short lines leave out the short climb before the ending. Slavonic: the usual church text (the
+    // troparion itself is centuries old), Rusyn spelling. Slavonic only (his pick, Jan 1, 2027): the public-domain English is
+    // too far from the words his church sings (mci.archpitt.org).
     id: "blessed-are-you", key: "F", title: "Blessed Are You, O Christ Our God", tune: "Tone 8 troparion (Prostopinije)",
-    credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906 (tone 8). English: Isabel F. Hapgood, Service Book, 1906.",
-    bpm: 96, seasons: ["pentecost"], eastern: true, songbook: true,
+    credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906 (tone 8).",
+    bpm: 96, seasons: ["pentecost"], eastern: true, songbook: true, lang: "cu",
     lines: [
-      // A (the book's first line), sung once to "re" and with no "sol" recitation
-      { n: "do:2 mi:2 re:2 mi fa sol fa mi:2 sol:2 fa:2 mi:2", w: "Bless- ed art _ _ thou, _ O Christ our God," },
-      // C (the book's third line)
-      { n: "mi:2 re:2 mi:2 fa:2 fa:2 fa:2 sol:2 fa:2 mi:2", w: "who hast re- vealed fish- ers most wise, _" },
-      // B (the book's second line), without its short climb
-      { n: "mi:2 re:2 mi:2 fa:2 fa:2 fa:2 fa:2 sol fa mi re do mi re:2 do:2", w: "send- ing down up- on them the Ho- _ ly _ Spir- _ it, _" },
-      // C again
-      { n: "mi:2 re:2 mi:2 fa:2 fa:2 fa:2 fa:2 fa:2 fa:2 fa:2 sol:2 fa:2 mi:2", w: "and there- by catch- ing the u- ni- verse as in a net." },
-      // D (the book's last line)
-      { n: "mi:2 re:2 mi:2 fa:2 fa:2 fa:2 fa:2 sol:2 sol fa mi re do mi re:2 do:2", w: "O Christ our God, who lov- est man- kind, _ glo- _ ry _ to thee." },
+      { n: "do:2 mi:2 re:2 re:2 mi fa sol fa mi:2 sol:2 fa:2 mi:2", w: "Bla- ho- slo- ven je- si, Chri- _ ste Bo- že naš," },
+      { n: "mi:2 re:2 mi:2 fa:2 fa:2 fa:2 sol:2 fa:2 mi:2", w: "i- že pre- mu- dry lov- cy jav- lej," },
+      { n: "mi:2 re:2 mi:2 fa:2 sol fa mi re do mi re:2 do:2", w: "ni- spo- slav im Du- _ cha _ Svja- _ ta- ho," },
+      { n: "mi:2 re:2 mi:2 fa:2 fa:2 fa:2 fa:2 fa:2 sol:2 fa:2 mi:2", w: "i ti- mi u- lo- vi- vyj vse- len- nu- ju," },
+      { n: "mi:2 re:2 mi:2 fa:2 sol:2 sol fa mi re do mi re:2 do:2", w: "Če- lo- vi- ko- ljub- če, _ sla- _ va _ Te- bi." },
     ],
-    langs: {
-      cu: { verses: [[
-        { n: "do:2 mi:2 re:2 re:2 mi fa sol fa mi:2 sol:2 fa:2 mi:2", w: "Bla- ho- slo- ven je- si, Chri- _ ste Bo- že naš," },
-        { n: "mi:2 re:2 mi:2 fa:2 fa:2 fa:2 sol:2 fa:2 mi:2", w: "i- že pre- mu- dry lov- cy jav- lej," },
-        { n: "mi:2 re:2 mi:2 fa:2 sol fa mi re do mi re:2 do:2", w: "ni- spo- slav im Du- _ cha _ Svja- _ ta- ho," },
-        { n: "mi:2 re:2 mi:2 fa:2 fa:2 fa:2 fa:2 fa:2 sol:2 fa:2 mi:2", w: "i ti- mi u- lo- vi- vyj vse- len- nu- ju," },
-        { n: "mi:2 re:2 mi:2 fa:2 sol:2 sol fa mi re do mi re:2 do:2", w: "Če- lo- vi- ko- ljub- če, _ sla- _ va _ Te- bi." },
-      ]] },
-    },
   },
   {
     // Tone 6 sticheron from Cerkovnoje Prostopinije (Uzhhorod, 1906), page 32, 2 flats ending on G, so do is B flat. Fitted
-    // the same way as Blessed Are You; the book's third line needs a B natural, which the bells don't have, so it is left
-    // out. English: Hapgood's Service Book (1906), page 250, as printed. Slavonic: the usual church text, Rusyn spelling.
+    // the same way as Blessed Are You; the book's third line needs a B natural, which the bells don't have, so it is left out.
+    // Slavonic: the usual church text, Rusyn spelling.
+    // English: Orthodox Daily Prayers (St. Tikhon's, 1982; public domain in the US, gutenberg.org/ebooks/34981), because it is
+    // closer to what his church sings than Hapgood (his pick, Jan 1, 2027).
     id: "heavenly-king", key: "Bb", title: "O Heavenly King", tune: "Tone 6 sticheron (Prostopinije)",
-    credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906 (tone 6). English: Isabel F. Hapgood, Service Book, 1906.",
+    credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906 (tone 6). English: Orthodox Daily Prayers, 1982.",
     bpm: 92, seasons: ["pentecost"], eastern: true, songbook: true,
     lines: [
-      // A (the book's first line)
       { n: "fa sol la la la sol ti ti la:2", w: "O heav- en- ly King, the Com- fort- er," },
-      // D (the book's fourth line)
-      { n: "do' re' do' ti la:2", w: "Spir- _ it of Truth," },
-      // B (the book's second line)
-      { n: "ti do' re' re' re' re' re' mi' re':2 re' do' ti:2", w: "who art in all pla- ces and fill- est all _ things;" },
-      // D
-      { n: "do' do' do' do' do' do' re' re' do' ti la:2", w: "Treas- u- ry of good things and Giv- er of life:" },
-      // B (as the book's fifth line)
-      { n: "ti do' re' re' re' re' mi' re':2 re' do' ti:2", w: "Come, and take up thine a- bode in us, _ _" },
-      // D
-      { n: "do' do' do' re' re' do' ti la:2", w: "and cleanse us from ev- er- y stain;" },
-      // F (the book's last line)
+      { n: "do' re' do' ti la:2", w: "the Spir- it of Truth," },
+      { n: "ti do' re' re' re' re' mi' re':2 re' do' ti:2", w: "who art ev- ery- where and fill- est all _ things," },
+      { n: "do' do' do' do' do' do' do' re' do' ti la:2", w: "Treas- u- ry of bless- ings and Giv- er of life:" },
+      { n: "ti do' re' mi' re':2 re' do' ti:2", w: "Come and a- bide in us, _ _" },
+      { n: "do' do' do' do' do' re' re' do' ti la:2", w: "and cleanse us from ev- ery im- pur- i- ty," },
       { n: "ti do' ti do' re' mi':2 re' do' ti do' la:2", w: "and save _ our souls, O Good _ _ _ One." },
     ],
     langs: {
@@ -698,6 +938,67 @@ export const HYMNS = [
     },
   },
   {
+    // Cherubic Hymn No. 1 read note for note from Cerkovnoje Prostopinije (Uzhhorod, 1906), page 164 (D major, so do is D),
+    // with its Church Slavonic words one per note, repeats and all. Slavonic only (his pick, Jan 1, 2027): the public-domain
+    // English is too far from the words his church sings (mci.archpitt.org).
+    id: "cherubic-hymn", key: "D", title: "The Cherubic Hymn", tune: "Cherubic Hymn No. 1 (Prostopinije)",
+    credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906.",
+    bpm: 88, seasons: null, eastern: true, songbook: true, lang: "cu",
+    lines: [
+      { n: "sol sol sol la:2 fa sol la sol:2", w: "I- že Che- ru- vi- _ _ mi" },
+      { n: "mi:2 sol:2 fa:2 mi:2 re:2 re:2", w: "Che- ru- vi- mi taj- no," },
+      { n: "mi mi re re sol sol fa fa", w: "Che- ru- vi- mi taj- no, taj- no," },
+      { n: "mi mi re re sol sol fa fa", w: "Che- ru- vi- mi taj- no, taj- no," },
+      { n: "sol sol la ti do' ti la sol", w: "ob- ra- zu- ju- šče, _ _ _" },
+      { n: "sol la sol fa mi:2", w: "ob- ra- zu- ju- šče," },
+      { n: "sol sol sol la:2 fa sol la sol:2", w: "i ži- vo- tvo- rja- _ _ ščej" },
+      { n: "mi:2 sol:2 fa:2 mi:2 re:2 re:2", w: "Troj- ci tri- svja- tu- ju" },
+      { n: "mi mi re re sol sol fa fa", w: "Troj- ci, Troj- ci tri- svja- tu- ju" },
+      { n: "mi mi re re sol sol fa fa", w: "Troj- ci, Troj- ci tri- svja- tu- ju" },
+      { n: "sol sol la ti do' ti la sol", w: "pisň pri- no- sja- šče, _ _ _" },
+      { n: "sol la sol fa mi:2", w: "pisň pri- no- sja- šče," },
+      { n: "sol:2 sol la:2 fa sol la sol:2", w: "vsja- ku- ju ny- _ _ ňi" },
+      { n: "mi:2 sol:2 fa:2 mi:2 re:2 re:2", w: "ny- ňi ži- tej- sku- ju" },
+      { n: "mi mi re re sol sol fa fa", w: "ny- ňi, ny- ňi ži- tej- sku- ju" },
+      { n: "mi mi re re sol sol fa fa", w: "ny- ňi, ny- ňi ži- tej- sku- ju" },
+      { n: "sol sol la ti do' ti la sol", w: "ot- ver- žim pe- čaľ, _ _ _" },
+      { n: "sol la sol fa mi:2", w: "ot- ver- žim pe- čaľ." },
+      { n: "sol:2 sol la fa sol la sol:2", w: "Ja- ko da Ca- _ _ rja," },
+      { n: "mi sol fa mi re:2 re:2", w: "Ca- rja vsich pod- i- mem," },
+      { n: "mi mi re re sol sol fa fa", w: "an- hel- ski- mi ne- vi- di- mo" },
+      { n: "mi mi re:2 sol sol fa fa", w: "do- ri- no- si- ma čin- mi." },
+      { n: "sol sol la ti do' ti la sol", w: "Al- li- lu- ja, al- li- lu- ja," },
+      { n: "sol la sol fa:2 mi:2", w: "al- _ li- lu- ja." },
+    ],
+  },
+  {
+    // The second setting of "Jedinorodnyj" read note for note from Cerkovnoje Prostopinije (Uzhhorod, 1906), page 158 (D
+    // major, so do is D), with its Church Slavonic words one per note. Slavonic only (his pick, Jan 1, 2027): the
+    // public-domain English is too far from the words his church sings (mci.archpitt.org).
+    id: "only-begotten", key: "D", title: "O Only-begotten Son", tune: "Only-begotten Son, second setting (Prostopinije)",
+    credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906.",
+    bpm: 104, seasons: null, eastern: true, songbook: true, lang: "cu",
+    lines: [
+      { n: "do re mi:2 mi:2 mi re mi fa sol:2", w: "Sla- va Ot- cu, i _ _ Sy- nu," },
+      { n: "re:2 sol:2 fa:2 mi:2 re:2 do:2", w: "i svja- to- mu Du- chu," },
+      { n: "mi:2 mi:2 mi:2 mi re mi fa sol:2", w: "i ny- ňi, i _ _ pri- sno," },
+      { n: "re:2 la:2 fa:2 mi:2 fa:2 mi:2 re:2 do:2", w: "i vo vi- ki vi- kov, a- miň." },
+      { n: "re:2 re re sol:2 re do ti, la,:2 sol,:2", w: "Je- di- no- rod- _ _ _ _ nyj" },
+      { n: "sol:2 sol sol sol:2 fa fa mi:2", w: "Sy- ne, i Slo- ve Bo- žij," },
+      { n: "re:2 mi re re ti, do re:2 re re re mi re re re:2 do re mi:2 mi:2", w: "bez- smer- ten syj, i iz- vo- li- vyj spa- se- ni- ja na- še- ho ra- di" },
+      { n: "sol:2 sol:2 fa:3 fa mi:2", w: "vo- plo- ti- ti- sja" },
+      { n: "re:2 mi re re re mi fa:2 mi fa sol:2 fa mi:2", w: "ot svja- ty- ja Bo- ho- ro- _ _ _ di- cy" },
+      { n: "re:2 mi re re mi fa:2 mi fa sol:2 fa mi:2", w: "i pri- sno- ďi- vy Ma- _ _ _ ri- i," },
+      { n: "re:2 mi re re re ti, do re mi:2 mi mi mi:2", w: "ne- pre- lož- no vo- _ če- lo- vi- či- vyj- sja," },
+      { n: "sol sol:3 fa:2 mi mi:3 re re:2", w: "ras- pnyj- sja, ras- pnyj- sja že," },
+      { n: "mi:3 mi mi:3 la, la,:2", w: "Chri- ste Bo- že naš," },
+      { n: "mi:2 mi mi mi:2 mi mi:2", w: "smer- ti- ju smerť po- prav," },
+      { n: "sol:2 sol:2 sol:2 sol la sol fa mi", w: "je- din syj svja- ty- ja Troj- cy," },
+      { n: "fa:2 fa:2 mi sol sol fa mi:2", w: "spro- slav- ľa- je- myj Ot- cu" },
+      { n: "mi:2 mi:2 sol sol fa mi sol:3 fa mi:2", w: "i svja- to- mu Du- chu, spa- si nas." },
+    ],
+  },
+  {
     // Svjat: "Holy, holy, holy", the first melody in Cerkovnoje Prostopinije (1906), page 176, note for note (G major, so do is G).
     // The English is Hapgood's Service Book (1906), fitted to those notes ("the" and "Hosanna in the" add a repeated note).
     id: "holy-lord-of-sabaoth", key: "G", title: "Holy, Holy, Holy, Lord of Sabaoth", tune: "Svjat (Prostopinije)",
@@ -730,55 +1031,49 @@ export const HYMNS = [
   },
   {
     // Tebe pojem, the first melody in Cerkovnoje Prostopinije (1906), page 177, note for note (G major, so do is G). The book
-    // sings the rest ("and we pray unto thee") to the Cherubic Hymn's melody, so this stops at "O Lord". English: Hapgood (1906).
+    // sings the rest ("and we pray unto thee") to the Cherubic Hymn's melody, so this stops at "O Lord". Slavonic only (his
+    // pick, Jan 1, 2027): the public-domain English is too far from the words his church sings (mci.archpitt.org).
     id: "we-praise-thee", key: "G", title: "We Praise Thee", tune: "Tebe pojem (Prostopinije)",
-    credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906. English: Isabel F. Hapgood, Service Book, 1906.",
-    bpm: 96, seasons: null, eastern: true, songbook: true,
+    credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906.",
+    bpm: 96, seasons: null, eastern: true, songbook: true, lang: "cu",
     lines: [
-      { n: "do do re mi:2", w: "We _ praise thee," },
-      { n: "re mi fa mi re:2 do:2", w: "we _ bless _ thee, _" },
-      { n: "do re mi mi re mi", w: "we give thanks un- to thee," },
-      { n: "fa:2 mi:2 re do ti, do re:2 mi fa:2 mi re:2 do:2", w: "O _ _ _ _ _ _ _ Lord. _ _ _" },
+      { n: "do do re mi:2", w: "Te- be po- jem," },
+      { n: "re mi fa mi re:2 do:2", w: "Te- be bla- ho- slo- vim," },
+      { n: "do re mi mi re mi", w: "Te- bi bla- ho- da- rim," },
+      { n: "fa:2 mi:2 re do ti, do re:2 mi fa:2 mi re:2 do:2", w: "Ho- _ _ _ _ _ _ _ spo- _ _ di." },
     ],
-    langs: {
-      cu: { verses: [[
-        "Te- be po- jem,",
-        "Te- be bla- ho- slo- vim,",
-        "Te- bi bla- ho- da- rim,",
-        "Ho- _ _ _ _ _ _ _ spo- _ _ di.",
-      ]] },
-    },
   },
   {
-    // Dostojno jest', read note for note from Bokšay & Malinič, Cerkovnoje Prostopinije (Uzhhorod, 1906), page 177 (G major, so do
-    // is G), with its Church Slavonic words one per note. The book raises two notes a half step (a C sharp and a G sharp): written
-    // fa# and do# here, which only the Songbook sings. English: Hapgood's Service Book (1906), page 63, as printed, fitted by
-    // singing the repeated (reciting) note more or fewer times.
+    // Dostojno jest', read note for note from Bokšay & Malinič, Cerkovnoje Prostopinije (Uzhhorod, 1906), page 177 (G major,
+    // so do is G), with its Church Slavonic words one per note. The book raises two notes a half step (a C sharp and a G
+    // sharp): written fa# and do# here, which only the Songbook sings.
+    // English: Orthodox Daily Prayers (St. Tikhon's, 1982; public domain in the US, gutenberg.org/ebooks/34981), because it is
+    // closer to what his church sings than Hapgood (his pick, Jan 1, 2027).
     id: "truly-proper", key: "G", title: "It Is Truly Proper", tune: "Dostojno jesť (Prostopinije)",
-    credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906. English: Isabel F. Hapgood, Service Book, 1906.",
+    credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906. English: Orthodox Daily Prayers, 1982.",
     bpm: 108, seasons: null, eastern: true, songbook: true,
     lines: [
-      { n: "ti, do re mi re re do mi mi re:2", w: "Meet is it in ver- y truth to bless thee," },
-      { n: "mi fa sol la sol:2 sol fa mi:2", w: "O Birth-- _ giv- _ er of God," },
-      { n: "la:2 sol sol sol sol sol sol fa# sol la sol fa mi:2", w: "ev- er-- bless- ed and all-- un- de- filed _ _ One, _" },
+      { n: "ti, do re re re do mi re:2", w: "It is tru- ly meet to bless you," },
+      { n: "mi fa sol la sol:2 sol fa mi:2", w: "O _ The- o- to- _ _ kos," },
+      { n: "la:2 sol sol sol sol fa# sol la sol fa mi:2", w: "ev- er-- bless- ed and most pure, _ _ _ _" },
       { n: "fa fa fa:2 sol sol fa mi re:2", w: "and _ the Moth- er of our God." },
-      { n: "sol la:2 sol sol sol sol sol fa mi re:2", w: "More hon- our- a- ble than the Cher- u- bim," },
-      { n: "sol sol la:2 sol sol sol sol sol sol sol sol fa mi re:2", w: "and be- yond com- pare more glo- ri- ous than the Ser- a- phim," },
-      { n: "re mi mi fa:2 fa fa mi fa fa mi re do#", w: "thou who with- out cor- rup- tion bar- est God the Word," },
-      { n: "re:2 re mi fa:2 fa mi fa sol la sol la", w: "true Birth-- _ giv- er _ of _ God, _ _" },
-      { n: "mi:2 fa sol fa:2 mi:2 re:2", w: "we mag- ni- fy _ thee." },
+      { n: "sol la:2 sol sol sol sol sol fa mi re:2", w: "More hon- or- a- ble than the Cher- u- bim," },
+      { n: "sol sol la:2 sol sol sol sol sol sol sol sol fa mi re:2", w: "and more glo- ri- ous be- yond com- pare than the Ser- a- phim:" },
+      { n: "re mi mi fa:2 fa fa mi fa fa mi re do#", w: "with- out de- file- ment you gave birth to God the Word:" },
+      { n: "re:2 re mi fa:2 fa mi fa sol la sol la", w: "true The- o- to- _ _ _ _ _ kos, _" },
+      { n: "mi:2 fa sol fa:2 mi:2 re:2", w: "we mag- ni- fy _ you." },
     ],
     langs: {
       cu: { verses: [[
-        "Do- stoj- no jesť ja- ko vo- i- stin- nu",
+        { n: "ti, do re mi re re do mi mi re:2", w: "Do- stoj- no jesť ja- ko vo- i- stin- nu" },
         { n: "mi fa sol sol sol la sol:2 sol fa mi:2", w: "bla- ži- ti Tja Bo- ho- ro- di- _ cu," },
         { n: "la:2 sol sol sol sol sol sol sol fa# sol la sol fa mi:2", w: "pri- sno- bla- žen- nu- ju, i pre- ne- po- _ roč- nu- ju," },
         { n: "fa fa:2 sol sol sol fa mi re:2", w: "i Ma- ter Bo- ha na- še- ho." },
         { n: "sol la:2 sol sol fa mi re:2", w: "Čest- nij- šu- ju Che- ru- vim," },
         { n: "sol sol la:2 sol sol sol sol sol sol sol fa mi re:2", w: "i slav- nij- šu- ju bez srav- ne- ni- ja Se- ra- fim," },
         { n: "re mi fa:2 fa mi fa mi re do#", w: "bez ist- li- ni- ja Bo- ha Slo- va" },
-        "rožd- šu- ju, su- šču- ju Bo- ho- ro- di- cu",
-        "Tja ve- li- ča- _ jem.",
+        { n: "re:2 re mi fa:2 fa mi fa sol la sol la", w: "rožd- šu- ju, su- šču- ju Bo- ho- ro- di- cu" },
+        { n: "mi:2 fa sol fa:2 mi:2 re:2", w: "Tja ve- li- ča- _ jem." },
       ]] },
     },
   },
@@ -958,6 +1253,101 @@ export const HYMNS = [
     ],
   },
   {
+    // ROYAL OAK read note for note from Songs of Praise (1925, hymn 203, archive.org; the tune's setting is from 1915): 2/4, a
+    // flat major, written an octave up here so it stays on the bells. The refrain, its first verse, and its last, each with
+    // the refrain after it. No key: the book's look would show the wrong octave.
+    id: "all-things-bright", title: "All Things Bright and Beautiful", tune: "ROYAL OAK", credit: "Words: Cecil F. Alexander, 1848. Tune: English, 17th century, arr. Martin Shaw, 1915.",
+    bpm: 80, seasons: null, songbook: true,
+    lines: [
+      { n: "sol':.5 mi':.5 fa':.5 mi':.5 re':.25 do':.25 ti:.25 la:.25 sol:.5 mi':.5 fa':.5 la:.5 ti:.5 la:.25 ti:.25 do':2", w: "All things bright and beau- _ ti- _ ful, All crea- tures great and _ small," },
+      { n: "sol':.5 mi':.5 fa':.5 mi':.5 re':.25 do':.25 ti:.25 la:.25 sol:.5 mi':.5 fa':.5 la:.5 ti:.5 la:.25 ti:.25 do':1.5", w: "All things wise and won- _ der- _ ful, The Lord God made them _ all." },
+      { n: "sol:.5 mi:.5 sol:.5 sol:.5 fa:.25 mi:.25 fa:.5 la la:.5 ti:.25 do':.25 re':.5 ti:.25 do':.25 re':.5 sol:1.5", w: "Each lit- tle flower that _ o- pens, Each lit- _ tle bird _ that sings," },
+      { n: "do':.25 re':.25 mi':.5 re':.5 do':.5 re':.25 mi':.25 fa':.75 mi':.25 re':.5 mi':.25 fa':.25 sol':.5 la:.5 ti:.5 la:.25 ti:.25 do':2", w: "He _ made their glow- ing _ col- _ ours, He _ made their ti- ny _ wings:" },
+      { n: "sol':.5 mi':.5 fa':.5 mi':.5 re':.25 do':.25 ti:.25 la:.25 sol:.5 mi':.5 fa':.5 la:.5 ti:.5 la:.25 ti:.25 do':2", w: "All things bright and beau- _ ti- _ ful, All crea- tures great and _ small," },
+      { n: "sol':.5 mi':.5 fa':.5 mi':.5 re':.25 do':.25 ti:.25 la:.25 sol:.5 mi':.5 fa':.5 la:.5 ti:.5 la:.25 ti:.25 do':1.5", w: "All things wise and won- _ der- _ ful, The Lord God made them _ all." },
+    ],
+    verses: [
+      [
+        { n: "sol:.5 mi:.5 sol:.5 sol:.5 fa:.25 mi:.25 fa:.5 la", w: "He gave us eyes to _ see them," },
+        { n: "la:.5 ti:.25 do':.25 re':.5 ti:.25 do':.25 re':.5 sol:1.5", w: "And lips _ that we _ might tell" },
+        { n: "do':.25 re':.25 mi':.5 re':.5 do':.5 re':.25 mi':.25 fa':.75 mi':.25 re':.5", w: "How _ great is God Al- _ might- _ y," },
+        { n: "mi':.25 fa':.25 sol':.5 la:.5 ti:.5 la:.25 ti:.25 do':2", w: "Who _ has made all things _ well." },
+        { n: "sol':.5 mi':.5 fa':.5 mi':.5 re':.25 do':.25 ti:.25 la:.25 sol:.5 mi':.5 fa':.5 la:.5 ti:.5 la:.25 ti:.25 do':2", w: "All things bright and beau- _ ti- _ ful, All crea- tures great and _ small," },
+        { n: "sol':.5 mi':.5 fa':.5 mi':.5 re':.25 do':.25 ti:.25 la:.25 sol:.5 mi':.5 fa':.5 la:.5 ti:.5 la:.25 ti:.25 do':1.5", w: "All things wise and won- _ der- _ ful, The Lord God made them _ all." },
+      ],
+    ],
+  },
+  {
+    // Notes and words: Open Hymnal Project (openhymnal.org, public domain) from The Chorale Book for England (1863), hymn 9.
+    // Verses 1 and 5 (first and last there).
+    id: "praise-to-the-lord", key: "G", title: "Praise to the Lord, the Almighty", tune: "LOBE DEN HERREN", credit: "Words: Joachim Neander, 1680, tr. Catherine Winkworth, 1863. Tune: 1665.",
+    bpm: 120, seasons: null, songbook: true,
+    lines: [
+      { n: "do do sol mi:1.5 re:.5 do ti, la,", w: "Praise to the Lord, the Al- might- y," },
+      { n: "sol, la, ti, do re:3 do:3", w: "the King of cre- a- tion!" },
+      { n: "do do sol mi:1.5 re:.5 do ti, la,", w: "O my soul, praise Him, for He is" },
+      { n: "sol, la, ti, do re:3 do:3", w: "thy health and sal- va- tion!" },
+      { n: "sol sol sol la:3", w: "All ye who hear," },
+      { n: "mi:1.5 fa:.5 sol sol:1.5 fa:.5 mi re:3", w: "now to His tem- ple draw near;" },
+      { n: "sol, la, ti, do re mi re:3 do:3", w: "Praise Him in glad a- dor- a- tion." },
+    ],
+    verses: [
+      [
+        "Praise to the Lord, Who, when tem- pests",
+        "their war- fare are wa- ging,",
+        "Who, when the e- le- ments mad- ly",
+        "a- round thee are ra- ging,",
+        "Bid- deth them cease,",
+        "turn- eth their fu- ry to peace,",
+        "Whirl- winds and wa- ters as- suag- ing.",
+      ],
+    ],
+  },
+  {
+    // Notes and words: Open Hymnal Project (openhymnal.org, public domain) from The English Hymnal (1906).
+    // Verses 1 and 10 (first and last there).
+    id: "all-the-saints", key: "G", title: "For All the Saints", tune: "SINE NOMINE", credit: "Words: William W. How, 1864. Tune: Ralph Vaughan Williams, 1906.",
+    bpm: 130, seasons: null, songbook: true,
+    lines: [
+      { n: "sol mi re do:3 sol, la, do re sol, mi:4", w: "For all the saints, who from their la- bors rest," },
+      { n: "re:2 re do ti,:2 ti,:2 do re ti, la, sol,:3", w: "Who Thee by faith be- fore the world con- fessed," },
+      { n: "sol, do:2 do:2 sol:3 sol fa sol fa:.5 mi:.5 re:.5 do:.5 re:2", w: "Thy Name, O Je- sus, be for- ev- _ er _ blessed." },
+      { n: "sol:2 la sol:.5 fa:.5 sol:2 do:3 re:.5 mi:.5 fa mi re:2 do:4", w: "Al- _ le- _ lu- ia, Al- _ _ le- lu- ia!" },
+    ],
+    verses: [
+      [
+        { n: "sol mi re do:3 sol, la, do re sol, mi:3", w: "But lo! there breaks a yet more glo- rious day;" },
+        { n: "mi re:2 re do ti,:2 ti,:2 do re ti, la, sol,:3", w: "The saints _ tri- um- phant rise in bright ar- ray;" },
+        "The King of glo- ry pass- es on _ His _ way.",
+        "Al- _ le- _ lu- ia, Al- _ _ le- lu- ia!",
+      ],
+    ],
+  },
+  {
+    // Notes and words: Open Hymnal Project (openhymnal.org, public domain) from The English Hymnal (1906), hymn 318.
+    // Verses 1 and 4 (first and last there).
+    id: "mortal-flesh", key: "F", title: "Let All Mortal Flesh Keep Silence", tune: "PICARDY", credit: "Words: Liturgy of St. James, tr. Gerard Moultrie, 1864. Tune: French carol.",
+    bpm: 120, seasons: null, songbook: true,
+    lines: [
+      { n: "la, ti, do re mi:2 mi re mi:2 mi:2", w: "Let all mor- tal flesh keep _ si- lence," },
+      { n: "mi mi fa sol fa:2 mi re mi:4", w: "And with fear and trem- bling _ stand;" },
+      { n: "la, ti, do re mi:2 mi re mi:2 mi:2", w: "Pon- der no- thing earth- ly _ mind- ed," },
+      { n: "mi mi fa sol fa:2 mi re mi:4", w: "For with bles- sing in His _ hand," },
+      { n: "mi mi la mi re:3 do la, do mi do ti,:4", w: "Christ our God to earth de- scend- _ _ _ eth," },
+      { n: "mi mi la mi re:2 ti, do la,:4", w: "Our full hom- age to de- _ mand." },
+    ],
+    verses: [
+      [
+        "At His feet the six wing- èd ser- aph,",
+        "Che- ru- bim with sleep- less _ eye,",
+        "Veil their fa- ces to the _ pre- sence,",
+        "As with cease- less voice they _ cry:",
+        "Al- le- lu- _ ia, Al- le- _ lu- _ ia",
+        "Al- le- lu- ia, Lord Most _ High!",
+      ],
+    ],
+  },
+  {
     // Read note for note (top voice) from Religious Folk Songs of the Negro, as Sung on the Plantations (Hampton Institute, 1909), page 174
     // (F major, so do is F). The last bar of the verse follows the lower notes that climb into the chorus. The book spells the
     // words in dialect ("de", "Dat"); they are spelled plainly here. Order as printed: verse, then chorus; verses 1 and 2.
@@ -1116,6 +1506,372 @@ export const HYMNS = [
       { label: "Chorus", n: "sol,:.5 la,:.5 do:.5 la,:.5 sol,:.5 mi:2 -:3.5", w: "God cre- a- ted it all _" },
       { n: "sol,:.5 la,:.5 do:.5 mi:1 mi:.5 mi:1 mi:.5 fa:.5 sol:.5 mi:.5 re:.5 do:1.5", w: "And we should take care of His _ cre- a- tion _" },
     ]),
+  },
+  // --- Songs to sing together that aren't hymns, and folk hymns (his ask, Jan 1, 2027) ---
+  // Tunes checked note for note against flutetunes.com and Wikipedia's printed scores; all public domain (before 1931).
+  // Rudolph (1949) and Frosty (1950) are still under copyright: not here. fun: true gives a song its own color and the "Just for fun"
+  // tag, and keeps it out of the Hymn of the day; the Christmas ones sit last on the Christmas shelf, the rest on "Just for fun".
+  {
+    // The first day, then the twelfth with every gift: first and last, like his rule for verses.
+    id: "twelve-days", key: "F", title: "The Twelve Days of Christmas", tune: "TWELVE DAYS", fun: true, shelf: "christmas",
+    credit: "Words: English, 1780. Tune: traditional, as set by Frederic Austin, 1909.",
+    bpm: 104, seasons: null, songbook: true,
+    lines: [
+      { n: "sol,:.5 sol,:.5 sol, do:.5 do:.5 do ti,:.5 do:.5 re:.5 mi:.5 fa:.5 re:.5 mi:1.5", w: "On the first day of Christ- mas my true love gave to me:" },
+      { n: "fa:.5 sol la:.5 fa:.5 mi:.5 do:.5 re do:3", w: "a par- tridge _ in a pear tree." },
+      { n: "sol,:.5 sol,:.5 sol, do:.5 do:.5 do ti,:.5 do:.5 re:.5 mi:.5 fa:.5 re:.5 mi:2", w: "On the twelfth day of Christ- mas my true love gave to me:" },
+      { n: "sol re:.5 mi:.5 fa:.5 re:.5", w: "twelve drum- mers drum- ming," },
+      { n: "sol:.5 sol:.5 re:.5 mi:.5 fa:.5 re:.5", w: "'lev- en pi- pers pi- ping," },
+      { n: "sol re:.5 mi:.5 fa:.5 re:.5", w: "ten lords a-- leap- ing," },
+      { n: "sol re:.5 mi:.5 fa:.5 re:.5", w: "nine la- dies danc- ing," },
+      { n: "sol re:.5 mi:.5 fa:.5 re:.5", w: "eight maids a-- milk- ing," },
+      { n: "sol:.5 sol:.5 re:.5 mi:.5 fa:.5 re:.5", w: "sev- en swans a-- swim- ming," },
+      { n: "sol re:.5 mi:.5 fa:.5 re:.5", w: "six geese a-- lay- ing," },
+      { n: "sol:2 la:.5 fa#:1.5 sol:4", w: "five gold- en rings!" },
+      { n: "sol:.5 fa:.5 mi:.5 re:.5 do fa la, do", w: "Four _ call- ing birds, three French hens," },
+      { n: "re:.5 do:.5 ti,:.5 la,:.5 sol,", w: "two _ tur- tle doves," },
+      { n: "mi:.5 fa:.5 sol la:.5 fa:.5 mi:.5 do:.5 re do:4", w: "and a par- tridge _ in a pear tree!" },
+    ],
+  },
+  {
+    id: "jingle-bells", key: "G", title: "Jingle Bells", tune: "JINGLE BELLS", fun: true, shelf: "christmas",
+    credit: "Words and tune: James Lord Pierpont, 1857.",
+    bpm: 92, seasons: null, songbook: true,
+    lines: [
+      { n: "sol,:.5 mi:.5 re:.5 do:.5 sol,:1.5", w: "Dash- ing through the snow" },
+      { n: "sol,:.25 sol,:.25 sol,:.5 mi:.5 re:.5 do:.5 la,:2", w: "in a one-- horse o- pen sleigh," },
+      { n: "la,:.5 fa:.5 mi:.5 re:.5 ti,:2", w: "O'er the fields we go," },
+      { n: "sol:.5 sol:.5 fa:.5 re:.5 mi:2", w: "laugh- ing all the way." },
+      { n: "sol,:.5 mi:.5 re:.5 do:.5 sol,:2", w: "Bells on bob- tail ring," },
+      { n: "sol,:.5 mi:.5 re:.5 do:.5 la,:1.5", w: "mak- ing spir- its bright;" },
+      { n: "la,:.5 la,:.5 fa:.5 mi:.5 re:.5 sol:.5 sol:.5 sol:.5 sol:.5 la:.5 sol:.5 fa:.5 re:.5 do sol", w: "what fun it is to ride and sing a sleigh- ing song to- night! Oh," },
+      { n: "mi:.5 mi:.5 mi mi:.5 mi:.5 mi mi:.5 sol:.5 do:.75 re:.25 mi:2", w: "Jin- gle bells, jin- gle bells, jin- gle all the way!" },
+      { n: "fa:.5 fa:.5 fa:.75 fa:.25 fa:.5 mi:.5 mi:.5 mi:.25 mi:.25 mi:.5 re:.5 re:.5 mi:.5 re sol", w: "Oh, what fun it is to ride in a one-- horse o- pen sleigh, hey!" },
+      { n: "mi:.5 mi:.5 mi mi:.5 mi:.5 mi mi:.5 sol:.5 do:.75 re:.25 mi:2", w: "Jin- gle bells, jin- gle bells, jin- gle all the way!" },
+      { n: "fa:.5 fa:.5 fa:.75 fa:.25 fa:.5 mi:.5 mi:.5 mi:.25 mi:.25 sol:.5 sol:.5 fa:.5 re:.5 do:2", w: "Oh, what fun it is to ride in a one-- horse o- pen sleigh!" },
+    ],
+  },
+  {
+    id: "deck-the-halls", key: "F", title: "Deck the Halls", tune: "NOS GALAN", fun: true, shelf: "christmas",
+    credit: "Words: Thomas Oliphant, 1862. Tune: Welsh, 16th century.",
+    bpm: 112, seasons: null, songbook: true,
+    lines: [
+      { n: "sol:1.5 fa:.5 mi re do re mi do", w: "Deck the halls with boughs of hol- ly," },
+      { n: "re:.5 mi:.5 fa:.5 re:.5 mi:1.5 re:.5 do ti, do:2", w: "Fa la la la la la la la la!" },
+      { n: "sol:1.5 fa:.5 mi re do re mi do", w: "'Tis the sea- son to be jol- ly," },
+      { n: "re:.5 mi:.5 fa:.5 re:.5 mi:1.5 re:.5 do ti, do:2", w: "Fa la la la la la la la la!" },
+      { n: "re:1.5 mi:.5 fa re mi:1.5 fa:.5 sol re", w: "Don we now our gay ap- par- el," },
+      { n: "mi:.5 fa#:.5 sol la:.5 ti:.5 do' ti la sol:2", w: "Fa la la la la la la la la!" },
+      { n: "sol:1.5 fa:.5 mi re do re mi do", w: "Troll the an- cient Yule- tide car- ol," },
+      { n: "la:.5 la:.5 la:.5 la:.5 sol:1.5 fa:.5 mi re do:2", w: "Fa la la la la la la la la!" },
+    ],
+    verses: [
+      [
+        "Fast a- way the old year pass- es,",
+        "Fa la la la la la la la la!",
+        "Hail the new, ye lads and lass- es,",
+        "Fa la la la la la la la la!",
+        "Sing we joy- ous, all to- geth- er,",
+        "Fa la la la la la la la la!",
+        "Heed- less of the wind and weath- er,",
+        "Fa la la la la la la la la!",
+      ],
+    ],
+  },
+  {
+    id: "merry-christmas", key: "G", title: "We Wish You a Merry Christmas", tune: "WE WISH YOU", fun: true, shelf: "christmas",
+    credit: "Traditional English carol.",
+    bpm: 138, seasons: null, songbook: true,
+    lines: [
+      { n: "sol, do do:.5 re:.5 do:.5 ti,:.5 la, la,", w: "We wish you a mer- ry Christ- mas," },
+      { n: "la, re re:.5 mi:.5 re:.5 do:.5 ti, sol,", w: "We wish you a mer- ry Christ- mas," },
+      { n: "sol, mi mi:.5 fa:.5 mi:.5 re:.5 do la, sol,:.5 sol,:.5 la, re ti, do:2", w: "We wish you a mer- ry Christ- mas and a hap- py New Year!" },
+      { n: "sol, do do do ti,:2 ti, do ti, la, sol,:2", w: "Good ti- dings we bring to you and your kin;" },
+      { n: "re mi re:.5 re:.5 do:.5 do:.5 sol sol, sol,:.5 sol,:.5 la, re ti, do:3", w: "We wish you a mer- ry Christ- mas and a hap- py New Year!" },
+    ],
+  },
+  {
+    id: "up-on-the-housetop", key: "Eb", title: "Up on the Housetop", tune: "HANBY", fun: true, shelf: "christmas",
+    credit: "Words and tune: Benjamin Hanby, 1864.",
+    bpm: 132, seasons: null, songbook: true,
+    lines: [
+      { n: "sol sol:.5 la:.5 sol mi do mi sol:2", w: "Up on the house- top rein- deer pause," },
+      { n: "la la sol mi re sol sol:2", w: "Out jumps good old San- ta Claus;" },
+      { n: "sol sol:.5 la:.5 sol mi:.5 re:.5 do mi sol:2", w: "Down through the chim- ney with lots of toys," },
+      { n: "la la:.5 la:.5 sol mi:.5 mi:.5 re sol do:2", w: "All for the lit- tle ones' Christ- mas joys." },
+      { n: "fa fa la:2 sol sol:.5 sol:.5 mi:2", w: "Ho, ho, ho! Who would- n't go?" },
+      { n: "re fa fa:2 mi sol:.5 sol:.5 do:2", w: "Ho, ho, ho! Who would- n't go?" },
+      { n: "sol sol:.5 la:.5 sol mi fa sol la:2", w: "Up on the house- top, click, click, click," },
+      { n: "sol sol:.5 la:.5 sol mi:.5 mi:.5 re sol do:2", w: "Down through the chim- ney with good Saint Nick!" },
+    ],
+    verses: [
+      [
+        { n: "sol sol:.5 la:.5 sol mi:.5 re:.5 do mi sol:2", w: "First comes the stock- ing of lit- tle Nell;" },
+        "Oh, dear San- ta, fill it well!",
+        "Give her a dol- ly that laughs and cries,",
+        "One that will o- pen and shut her eyes.",
+        "Ho, ho, ho! Who would- n't go?",
+        "Ho, ho, ho! Who would- n't go?",
+        "Up on the house- top, click, click, click,",
+        "Down through the chim- ney with good Saint Nick!",
+      ],
+    ],
+  },
+  {
+    id: "jolly-old-st-nicholas", key: "G", title: "Jolly Old Saint Nicholas", tune: "ST. NICHOLAS", fun: true, shelf: "christmas",
+    credit: "Words: Emily Huntington Miller, 1865. Tune: 1874.",
+    bpm: 92, seasons: null, songbook: true,
+    lines: [
+      { n: "mi:.5 mi:.5 mi:.5 mi:.5 re:.5 re:.5 re", w: "Jol- ly old Saint Nich- o- las," },
+      { n: "do:.5 do:.5 do:.5 do:.5 mi:2", w: "lean your ear this way!" },
+      { n: "la,:.5 la,:.5 la,:.5 la,:.5 sol,:.5 sol,:.5 do", w: "Don't you tell a sin- gle soul" },
+      { n: "ti,:.5 do:.5 re:.5 mi:.5 re:2", w: "what I'm going to say:" },
+      { n: "mi:.5 mi:.5 mi:.5 mi:.5 re:.5 re:.5 re", w: "Christ- mas Eve is com- ing soon;" },
+      { n: "do:.5 do:.5 do:.5 do:.5 mi:2", w: "now, you dear old man," },
+      { n: "la,:.5 la,:.5 la,:.5 la,:.5 sol,:.5 sol,:.5 do", w: "Whis- per what you'll bring to me;" },
+      { n: "re:.5 do:.5 re:.5 mi:.5 do:2", w: "tell me if you can." },
+    ],
+    verses: [
+      [
+        "When the clock is strik- ing twelve,",
+        "when I'm fast a- sleep,",
+        "Down the chim- ney broad and black",
+        "with your pack you'll creep;",
+        "All the stock- ings you will find",
+        "hang- ing in a row;",
+        "Mine will be the short- est one,",
+        "you'll be sure to know.",
+      ],
+    ],
+  },
+  {
+    id: "twinkle", key: "C", title: "Twinkle, Twinkle, Little Star", tune: "AH! VOUS DIRAI-JE", fun: true,
+    credit: "Words: Jane Taylor, 1806. Tune: French, 1761.",
+    bpm: 100, seasons: null, songbook: true,
+    lines: [
+      { n: "do do sol sol la la sol:2", w: "Twin- kle, twin- kle, lit- tle star," },
+      { n: "fa fa mi mi re re do:2", w: "How I won- der what you are!" },
+      { n: "sol sol fa fa mi mi re:2", w: "Up a- bove the world so high," },
+      { n: "sol sol fa fa mi mi re:2", w: "Like a dia- mond in the sky." },
+      { n: "do do sol sol la la sol:2", w: "Twin- kle, twin- kle, lit- tle star," },
+      { n: "fa fa mi mi re re do:2", w: "How I won- der what you are!" },
+    ],
+    verses: [
+      [
+        "When the bla- zing sun is gone,",
+        "When he noth- ing shines up- on,",
+        "Then you show your lit- tle light,",
+        "Twin- kle, twin- kle, all the night.",
+        "Twin- kle, twin- kle, lit- tle star,",
+        "How I won- der what you are!",
+      ],
+    ],
+  },
+  {
+    id: "row-your-boat", key: "C", title: "Row, Row, Row Your Boat", tune: "ROW YOUR BOAT", fun: true,
+    credit: "Words: 1852. Tune: Eliphalet Oram Lyte, 1881.",
+    bpm: 112, seasons: null, songbook: true,
+    lines: [
+      { n: "do:1.5 do:1.5 do re:.5 mi:1.5", w: "Row, row, row your boat" },
+      { n: "mi re:.5 mi fa:.5 sol:3", w: "gent- ly down the stream," },
+      { n: "do':.5 do':.5 do':.5 sol:.5 sol:.5 sol:.5 mi:.5 mi:.5 mi:.5 do:.5 do:.5 do:.5", w: "mer- ri- ly, mer- ri- ly, mer- ri- ly, mer- ri- ly," },
+      { n: "sol fa:.5 mi re:.5 do:3", w: "life is but a dream!" },
+    ],
+  },
+  {
+    id: "old-macdonald", key: "G", title: "Old MacDonald Had a Farm", tune: "OLD MACDONALD", fun: true,
+    credit: "Traditional, in print by 1917.",
+    bpm: 126, seasons: null, songbook: true,
+    lines: [
+      { n: "do do do sol, la, la, sol,:2", w: "Old Mac- Don- ald had a farm," },
+      { n: "mi mi re re do:3", w: "E-- I-- E-- I-- O!" },
+      { n: "sol, do do do sol, la, la, sol,:2", w: "And on that farm he had a cow," },
+      { n: "mi mi re re do:3", w: "E-- I-- E-- I-- O!" },
+      { n: "sol,:.5 sol,:.5 do do do sol,:.5 sol,:.5 do do do:2", w: "With a moo, moo here, and a moo, moo there," },
+      { n: "do:.5 do:.5 do do:.5 do:.5 do do:.5 do:.5 do:.5 do:.5 do do", w: "Here a moo, there a moo, ev- 'ry- where a moo, moo," },
+      { n: "do do do sol, la, la, sol,:2", w: "Old Mac- Don- ald had a farm," },
+      { n: "mi mi re re do:4", w: "E-- I-- E-- I-- O!" },
+    ],
+    verses: [
+      [
+        "Old Mac- Don- ald had a farm,",
+        "E-- I-- E-- I-- O!",
+        "And on that farm he had a duck,",
+        "E-- I-- E-- I-- O!",
+        "With a quack, quack here, and a quack, quack there,",
+        "Here a quack, there a quack, ev- 'ry- where a quack, quack,",
+        "Old Mac- Don- ald had a farm,",
+        "E-- I-- E-- I-- O!",
+      ],
+    ],
+  },
+  {
+    id: "baa-black-sheep", key: "D", title: "Baa, Baa, Black Sheep", tune: "BAA BAA BLACK SHEEP", fun: true,
+    credit: "Words: English, 1744. Tune: after a French tune, 1761.",
+    bpm: 104, seasons: null, songbook: true,
+    lines: [
+      { n: "do do sol sol la:.5 ti:.5 do':.5 la:.5 sol:2", w: "Baa, baa, black sheep, have you an- y wool?" },
+      { n: "fa fa mi mi re re do:2", w: "Yes, sir, yes, sir, three bags full;" },
+      { n: "sol sol:.5 sol:.5 fa fa:.5 fa:.5 mi mi:.5 mi:.5 re:1.5", w: "One for the mas- ter, and one for the dame," },
+      { n: "re:.5 sol sol:.5 sol:.5 fa:.5 sol:.5 la:.5 fa:.5 mi re:.5 re:.5 do:2", w: "And one for the lit- tle boy who lives down the lane." },
+    ],
+  },
+  {
+    id: "london-bridge", key: "F", title: "London Bridge Is Falling Down", tune: "LONDON BRIDGE", fun: true,
+    credit: "Words: English, 1744. Tune: 1879.",
+    bpm: 120, seasons: null, songbook: true,
+    lines: [
+      { n: "sol:1.5 la:.5 sol fa mi fa sol:2", w: "Lon- don Bridge is fall- ing down," },
+      { n: "re mi fa:2", w: "fall- ing down," },
+      { n: "mi fa sol:2", w: "fall- ing down," },
+      { n: "sol:1.5 la:.5 sol fa mi fa sol:2", w: "Lon- don Bridge is fall- ing down," },
+      { n: "re:2 sol:2 mi do:3", w: "my fair la- dy." },
+    ],
+    verses: [
+      [
+        "Build it up with wood and clay,",
+        "wood and clay,",
+        "wood and clay,",
+        "Build it up with wood and clay,",
+        "my fair la- dy.",
+      ],
+    ],
+  },
+  {
+    id: "hickory-dickory", key: "D", title: "Hickory Dickory Dock", tune: "HICKORY DICKORY DOCK", fun: true,
+    credit: "Words: English, 1744. Tune: James William Elliott, 1870.",
+    bpm: 100, seasons: null, songbook: true,
+    lines: [
+      { n: "mi:.5 fa:.5 sol:.5 sol:.5 la:.5 ti:.5 do':2.5", w: "Hick- o- ry, dick- o- ry, dock," },
+      { n: "sol:.5 mi sol:.5 sol ti:.5 do':2.5", w: "the mouse ran up the clock;" },
+      { n: "sol:.5 do' do':.5 ti ti:.5 la la:.5 sol:1.5", w: "The clock struck one, the mouse ran down," },
+      { n: "sol:.5 la:.5 sol:.5 fa:.5 mi:.5 re:.5 do:3", w: "hick- o- ry, dick- o- ry, dock!" },
+    ],
+  },
+  {
+    id: "come-thou-fount", key: "D", title: "Come, Thou Fount of Every Blessing", tune: "NETTLETON",
+    credit: "Words: Robert Robinson, 1758. Tune: Wyeth's Repository, 1813.",
+    bpm: 84, seasons: null, songbook: true,
+    lines: [
+      { n: "mi:.5 re:.5 do do mi:.5 sol:.5 re re", w: "Come, Thou Fount of ev- 'ry bless- ing," },
+      { n: "mi:.5 sol:.5 la sol mi:.5 re:.5 do:2", w: "Tune my heart to sing Thy grace;" },
+      { n: "mi:.5 re:.5 do do mi:.5 sol:.5 re re", w: "Streams of mer- cy, nev- er ceas- ing," },
+      { n: "mi:.5 sol:.5 la sol mi:.5 re:.5 do:2", w: "Call for songs of loud- est praise." },
+      { n: "sol:.5 la:.25 ti:.25 do' ti la:.5 sol:.5 la:.5 sol:.5 mi", w: "Teach me _ some me- lo- dious son- _ net," },
+      { n: "sol:.5 la:.25 ti:.25 do' ti la:.5 sol:.5 do':2", w: "Sung by _ flam- ing tongues a- bove;" },
+      { n: "mi:.5 re:.5 do do mi:.5 sol:.5 re re", w: "Praise the mount! I'm fixed up- on it," },
+      { n: "mi:.5 sol:.5 la sol mi:.5 re:.5 do:2", w: "Mount of Thy re- deem- ing love." },
+    ],
+    verses: [
+      [
+        "O to grace how great a debt- or",
+        "Dai- ly I'm con- strained to be!",
+        "Let Thy good- ness, like a fet- ter,",
+        "Bind my wan- d'ring heart to Thee.",
+        "Prone to _ wan- der, Lord, I feel _ it,",
+        "Prone to _ leave the God I love;",
+        "Here's my heart, O take and seal it,",
+        "Seal it for Thy courts a- bove.",
+      ],
+    ],
+  },
+  {
+    id: "simple-gifts", key: "F", title: "Simple Gifts", tune: "SIMPLE GIFTS",
+    credit: "Shaker song: words and tune by Joseph Brackett, 1848.",
+    bpm: 104, seasons: null, songbook: true,
+    lines: [
+      { n: "sol,:.5 sol,:.5 do do:.5 re:.5 mi:.5 do:.5 mi:.5 fa:.5 sol sol:.5 fa:.5 mi", w: "'Tis the gift to be sim- ple, 'tis the gift to be free," },
+      { n: "re:.5 do:.5 re re re do re:.5 mi:.5 re:.5 ti,:.5 sol,", w: "'Tis the gift to come down where we ought to be," },
+      { n: "sol, do do:.5 re:.5 mi:.5 do:.5 mi:.5 fa:.5 sol sol:.5 fa:.5 mi", w: "And when we find our- selves in the place just _ right," },
+      { n: "re:.5 do:.5 re re mi mi:.5 re:.5 do do:.5 re:.5 do:2", w: "'Twill be in the val- ley of love and de- light." },
+      { n: "sol:2 mi:1.5 re:.5 mi:.5 fa:.5 mi:.5 re:.5 do", w: "When true sim- plic- i- ty is gained," },
+      { n: "do:.5 re:.5 mi mi:.5 fa:.5 sol fa:.5 mi:.5 re re:.5 mi:.5 re", w: "To _ bow and to bend we _ shan't be a- shamed;" },
+      { n: "sol, do:.5 ti,:.5 do:.5 re:.5 mi:.5 do:.5 mi:.5 fa:.5 sol", w: "To turn, _ turn _ will be our de- light," },
+      { n: "sol:.5 fa:.5 mi mi:.5 re:.5 re re mi mi:.5 re:.5 do:1.5 re:.5 do:2", w: "Till by turn- ing, _ turn- ing we come _ round _ right." },
+    ],
+  },
+  {
+    // In the minor: it starts and ends on la.
+    id: "wayfaring-stranger", key: "F", title: "Wayfaring Stranger", tune: "WAYFARING STRANGER",
+    credit: "American folk hymn: words, 1858; tune traditional.",
+    bpm: 92, seasons: null, songbook: true,
+    lines: [
+      { n: "la,:.5 la,:.5 mi:.5 mi:2.5 re:.5 mi:.5 re:.5 do:.5 la,:2", w: "I am a poor way- far- ing stran- ger," },
+      { n: "la,:.5 la,:.5 mi:.5 re:2.5 la,:.5 do:.5 re:.5 mi:2.5", w: "While trav- 'ling through this world of woe," },
+      { n: "la,:.5 la,:.5 mi:.5 mi:2.5 re:.5 mi:.5 re:.5 do:.5 la,:2", w: "Yet there's no sick- ness, toil nor dan- ger" },
+      { n: "la,:.5 la,:.5 mi:.5 re:2.5 do:.5 la,:.5 sol,:.5 la,:2.5", w: "In that bright world to which I go." },
+      { n: "mi:.5 mi:.5 sol:.5 la:2.5 sol:.5 la:.5 sol:.5 fa:.5 mi:2", w: "I'm go- ing there to see my Fa- ther;" },
+      { n: "mi:.5 mi:.5 sol:.5 la:2.5 sol:.5 la:.5 sol:.5 mi:2.5", w: "I'm go- ing there no more to roam;" },
+      { n: "mi:.5 fa:.5 sol:.5 mi:2.5 do:.5 re:.5 mi:.5 do:.5 la,:2", w: "I'm just a-- go- ing o- ver Jor- dan," },
+      { n: "la,:.5 la,:.5 mi:.5 re:2.5 do:.5 ti,:.5 sol,:.5 la,:2.5", w: "I'm just a-- go- ing o- ver home." },
+    ],
+  },
+  {
+    id: "gather-at-the-river", key: "D", title: "Shall We Gather at the River", tune: "HANSON PLACE",
+    credit: "Words and tune: Robert Lowry, 1864.",
+    bpm: 92, seasons: null, songbook: true,
+    lines: [
+      { n: "mi mi mi:.75 re:.25 mi:.75 fa:.25 sol:2 mi:2", w: "Shall we gath- er at the riv- er," },
+      { n: "fa fa fa:.75 sol:.25 fa:.75 mi:.25 re:4", w: "Where bright an- gel feet have trod," },
+      { n: "mi mi mi:.75 re:.25 mi:.75 fa:.25 sol:2 mi:1", w: "With its crys- tal tide for- ev- er" },
+      { n: "mi:.5 fa:.5 re re:.5 mi:.5 fa mi:.5 re:.5 do:4", w: "Flow- ing by the _ throne of _ God?" },
+      { n: "la la do':.75 ti:.25 do':.75 la:.25 sol:2 mi:1.5", w: "Yes, we'll gath- er at the riv- er," },
+      { n: "mi:.5 fa:.75 mi:.25 fa:.75 mi:.25 fa:.75 mi:.25 fa:.5 re:.5 mi:2 sol:2", w: "The beau- ti- ful, the beau- ti- ful _ riv- er;" },
+      { n: "la:.75 la:.25 la:.75 la:.25 do':.75 ti:.25 do':.75 la:.25 sol:2 mi", w: "Gath- er with the saints _ at the riv- er" },
+      { n: "mi re re:.75 mi:.25 fa mi:.5 re:.5 do:4", w: "That flows by the throne of _ God." },
+    ],
+    verses: [
+      [
+        "Soon we'll reach the shin- ing riv- er,",
+        "Soon our pil- grim- age will cease;",
+        "Soon our hap- py hearts will quiv- er",
+        "With the mel- o- _ dy of _ peace.",
+        "Yes, we'll gath- er at the riv- er,",
+        "The beau- ti- ful, the beau- ti- ful _ riv- er;",
+        "Gath- er with the saints _ at the riv- er",
+        "That flows by the throne of _ God.",
+      ],
+    ],
+  },
+  {
+    id: "swing-low", key: "G", title: "Swing Low, Sweet Chariot", tune: "SWING LOW", spiritual: true,
+    credit: "African American spiritual, by Wallace Willis; Fisk Jubilee Singers, 1872.",
+    bpm: 80, seasons: null, songbook: true,
+    lines: [
+      { n: "mi do:3 mi do:1.5 do:.5 la,:.5 sol,:1.5", w: "Swing low, sweet char- i- ot, _" },
+      { n: "do:.5 do:.5 do:.5 do:.5 mi:.5 mi:.5 sol sol:3", w: "Com- ing for to car- ry me home," },
+      { n: "la:.5 sol:.5 mi:3 sol do:1.5 do:.5 la,:.5 sol,:1.5", w: "Swing _ low, sweet char- i- ot, _" },
+      { n: "do:.5 do:.5 do:.5 do:.5 mi:.5 mi:.5 re do:3", w: "Com- ing for to car- ry me home." },
+      { n: "mi sol do:.5 la,:.5 do do:.5 do:.5 do:.5 do:.5 do la,:.5 sol,:1.5", w: "I looked o- ver Jor- dan, and what did I see, _" },
+      { n: "do:.5 do:.5 do:.5 do:.5 mi:.5 mi:.5 sol sol:3", w: "Com- ing for to car- ry me home?" },
+      { n: "sol la:.5 sol:.5 mi mi do do:.5 do:.5 do la,:.5 sol,:1.5", w: "A band of an- gels com- ing af- ter me, _" },
+      { n: "do:.5 do:.5 do:.5 do:.5 mi:.5 mi:.5 re do:3", w: "Com- ing for to car- ry me home." },
+      { n: "mi do:3 mi do:1.5 do:.5 la,:.5 sol,:1.5", w: "Swing low, sweet char- i- ot, _" },
+      { n: "do:.5 do:.5 do:.5 do:.5 mi:.5 mi:.5 sol sol:3", w: "Com- ing for to car- ry me home," },
+      { n: "la:.5 sol:.5 mi:3 sol do:1.5 do:.5 la,:.5 sol,:1.5", w: "Swing _ low, sweet char- i- ot, _" },
+      { n: "do:.5 do:.5 do:.5 do:.5 mi:.5 mi:.5 re do:3", w: "Com- ing for to car- ry me home." },
+    ],
+  },
+  {
+    id: "when-the-saints", key: "G", title: "When the Saints Go Marching In", tune: "WHEN THE SAINTS", spiritual: true,
+    credit: "African American spiritual, traditional.",
+    bpm: 150, seasons: null, songbook: true,
+    lines: [
+      { n: "do mi fa sol:5", w: "Oh, when the saints" },
+      { n: "do mi fa sol:5", w: "go march- ing in," },
+      { n: "do mi fa sol:2 mi:2 do:2 mi:2 re:5", w: "Oh, when the saints go march- ing in," },
+      { n: "mi mi re do:3 do mi:2 sol sol sol fa:4", w: "Oh, Lord, I want to be in that num- ber," },
+      { n: "fa mi fa sol:2 mi:2 do:2 re:2 do:5", w: "Oh, when the saints go march- ing in." },
+    ],
+    verses: [
+      [
+        "Oh, when the sun",
+        "re- fuse to shine,",
+        "Oh, when the sun re- fuse to shine,",
+        "Oh, Lord, I want to be in that num- ber,",
+        "Oh, when the sun re- fuse to shine.",
+      ],
+    ],
   },
 ];
 

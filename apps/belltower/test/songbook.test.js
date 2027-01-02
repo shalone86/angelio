@@ -3,6 +3,11 @@ import { parseLine } from "../public/js/notes.js";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { singableHymns, buildTrack, noteWords, HOLD, VERSE_GAP, lineSpan, noteShape, staffY, STAFF, LOOKS, looksFor, bookShift, KEYS, ledgersAt, shelvesFor, shelfOf, markSung, lineEnds } from "../public/js/songbook.js";
+import { cardOf } from "../public/js/song-card.js";
+import { PACE } from "../public/js/chant-pace.js";
+import { isSteady } from "../public/js/sung.js";
+import { build, OUT } from "../../../tools/chant-pace.mjs";
+import { readFileSync } from "node:fs";
 import { HYMNS, languagesOf, syllables, versesOf } from "../public/js/hymns.js";
 
 test("singableHymns includes lyrical hymns and excludes wordless chimes", () => {
@@ -43,17 +48,11 @@ test("a hymn with no other language sings English, and an unknown language falls
   assert.equal(buildTrack(h, 0.78, "cu").events.length, buildTrack(h, 0.78).events.length);
 });
 
-test("Christ Is Risen: the Songbook sings the 1906 troparion after its first and last psalm verses, in English and Slavonic, the bells keep theirs", () => {
+test("Christ Is Risen: the Songbook sings the 1906 troparion after its first and last psalm verses, in Slavonic, the bells keep theirs", () => {
   const ids = singableHymns().map((h) => h.id);
   assert.ok(ids.includes("christ-risen-1906") && !ids.includes("christ-risen"));
   const h = singableHymns().find((x) => x.id === "christ-risen-1906");
-  const troparion = ["Christ is risen from the dead,", "trampling down Death by death,", "and upon those in the tomb", "bestowing life."];
-  const en = buildTrack(h, 0.78);
-  assert.equal(en.verses, 2);
-  const lines = en.events.filter((e) => e.isWordStart).map((e) => e.text);
-  assert.deepEqual(lines.slice(0, 6), ["Let God arise, and let his enemies be scattered,", "and let them also that hate him flee before him.", ...troparion]);
-  assert.equal(lines.filter((l) => l === "Christ is risen from the dead,").length, 2);
-  assert.equal(lines[6], "This is the day which the Lord hath made:");
+  assert.deepEqual(languagesOf(h), ["cu"], "Slavonic only (his pick, Jan 1, 2027)");
   const cu = buildTrack(h, 0.78, "cu");
   assert.equal(cu.verses, 2);
   const words = cu.events.filter((e) => e.isWordStart).map((e) => e.text).join(" ");
@@ -61,10 +60,23 @@ test("Christ Is Risen: the Songbook sings the 1906 troparion after its first and
   assert.equal(words.split("Christos voskrese iz mertvych,").length - 1, 2);
   assert.ok(words.endsWith("voskrese iz mertvych, smertiju smerť poprav, i suščim vo hrobich život darovav."), words);
   assert.ok(cu.words.flat().some((w) => w.text === "v oň."), "two words on one note show with their space");
-  // Both languages sing the same notes, the troparion the same each time.
-  assert.deepEqual(cu.events.map((e) => e.d), en.events.map((e) => e.d));
-  const trop = (v) => en.events.filter((e) => e.verse === v && e.line % en.perVerse >= 2).map((e) => e.d);
+  const trop = (v) => cu.events.filter((e) => e.verse === v && e.line % cu.perVerse >= 2).map((e) => e.d);
   assert.deepEqual(trop(1), trop(0));
+});
+
+test("free chants go in the rhythm of speech, unless their recording was sung to a steady beat; hymns keep their beats", () => {
+  assert.equal(readFileSync(OUT, "utf8"), build(), "out of date: run node tools/chant-pace.mjs");
+  for (const [id, langs] of Object.entries(PACE)) for (const [lang, rows] of Object.entries(langs)) {
+    const h = HYMNS.find((x) => x.id === id), lines = versesOf(h, lang).flat();
+    assert.deepEqual(rows.map((r) => r.length), lines.map((l) => parseLine(l.n).length + 1), `${id} (${lang}): run node tools/chant-pace.mjs`);
+    const said = buildTrack(h, 0.5, lang), steady = buildTrack(h, 0.5, lang, { steady: true });
+    assert.ok(said.free && !steady.free && Math.abs(said.totalSec - 2 * rows.flat().reduce((a, b) => a + b, 0) - VERSE_GAP * said.beatSec * (said.verses - 1)) < 0.01, id);
+    assert.deepEqual(said.events.map((e) => [e.d, e.beats, e.text]), steady.events.map((e) => [e.d, e.beats, e.text]), "the same notes and words");
+  }
+  const god = buildTrack(HYMNS.find((h) => h.id === "trisagion"), 1).events; // "Ho-ly Might-y": the strong syllables last longer
+  assert.ok(god[4].t1 - god[4].t0 > god[5].t1 - god[5].t0 && god[6].t1 - god[6].t0 > god[4].t1 - god[4].t0);
+  assert.ok(!buildTrack(HYMNS.find((h) => h.id === "blessed-are-you"), 1, "cu").free && !buildTrack(HYMNS.find((h) => h.id === "holy-god"), 1).free);
+  assert.ok(isSteady({ saved: "2026-12-31T00:00:00.000Z" }) && !isSteady({ saved: "2027-01-02T00:00:00.000Z" }) && !isSteady(null));
 });
 
 test("Boh predvičnyj: the 1958 carol at Christmas, line 1 then lines 2 to 4 twice, verses 1 and 10, in its own language only", () => {
@@ -162,7 +174,17 @@ test("the Liturgy, Catholic and spiritual shelves: the songs he asked for are he
   const ids = singableHymns().map((h) => h.id);
   for (const id of ["our-father-tone", "god-is-the-lord-tones", "come-let-us-worship", "holy-lord-of-sabaoth", "we-praise-thee", "blessed-be-the-name", "many-years",
     "holy-god", "hail-holy-queen", "faith-of-our-fathers", "go-tell-it", "were-you-there", "lord-i-want", "jacobs-ladder", "amazing-grace"]) assert.ok(ids.includes(id), id);
-  assert.equal(singableHymns().filter((h) => h.spiritual).length, 4);
+  assert.equal(singableHymns().filter((h) => h.spiritual).length, 6);
+});
+
+test("songs just for fun (Jan 1, 2027): Christmas ones last on the Christmas shelf, nursery rhymes on their own, with their own kind", () => {
+  const all = singableHymns(), fun = all.filter((h) => h.fun), on = (id) => fun.filter((h) => shelfOf(h) === id).map((h) => h.id);
+  assert.deepEqual(on("christmas"), ["twelve-days", "jingle-bells", "deck-the-halls", "merry-christmas", "up-on-the-housetop", "jolly-old-st-nicholas"]);
+  assert.deepEqual(on("fun"), ["twinkle", "row-your-boat", "old-macdonald", "baa-black-sheep", "london-bridge", "hickory-dickory"]);
+  const carols = all.filter((h) => shelfOf(h) === "christmas");
+  assert.ok(carols.slice(-6).every((h) => h.fun), "the carols come first");
+  for (const h of fun) assert.equal(cardOf(h, shelfOf(h)).kind, "fun", h.id);
+  for (const id of ["come-thou-fount", "simple-gifts", "wayfaring-stranger", "gather-at-the-river"]) assert.equal(shelfOf(all.find((h) => h.id === id)), "hymns", id);
 });
 
 test("a Catechism song is call and echo all the way: every leader line is sung back, word for word", () => {
@@ -192,7 +214,7 @@ test("the Songbook's sections: every song in exactly one, Christmas carols first
   assert.equal(shelvesFor("easter")[0].id, "easter");
   assert.equal(shelvesFor("ordinary")[0].id, "echo");
   const carols = singableHymns().filter((h) => shelfOf(h) === "christmas").map((h) => h.id);
-  for (const id of ["hark-herald", "adeste", "gloria-in-excelsis", "silent-night", "angels-heard", "joy-world"]) assert.ok(carols.includes(id), id);
+  for (const id of ["hark-herald", "adeste", "gloria-in-excelsis", "silent-night", "angels-heard", "joy-world-full", "first-noel", "away-manger", "little-town"]) assert.ok(carols.includes(id), id);
 });
 
 test("Silent Night and O Come, All Ye Faithful: every line has one syllable a note, to the very end", () => {

@@ -199,7 +199,7 @@ test("the page: ?go=catechism opens the day's lesson in Watch & Sing; the done p
   const store = mem();
   store.setItem("today:v1", JSON.stringify({ grade: "1" }));
   await page(store, "?go=catechism");
-  assert.match(globalThis.location.href, /^\/watch\/#\/lesson\/[\w-]+$/);
+  assert.match(globalThis.location.href, /^\/faith\/#\/lesson\/[\w-]+$/);
   assert.equal(readSaved("catechism", store).steps.length, 1);
   store.removeItem("today:v1"); store.setItem("today:v1", JSON.stringify({ grade: "1" }));
   watchToday(store);

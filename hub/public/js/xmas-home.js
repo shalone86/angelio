@@ -1,7 +1,7 @@
 // The season card on the home page, beside Today's Lesson. Dec 17 to Christmas Eve: "Christmas is coming!" (the
 // lessons to know before the feast); Christmas Day through the Baptism of the Lord: "It's Christmas!"; then
 // "It's Lent!", "It's Holy Week!" and "It's Easter!" (to Pentecost). Advent has the Jesse Tree card instead.
-// Each opens that season's lessons as a course in Watch & Sing (/watch/#/course/<id>, built there from season.js:
+// Each opens that season's lessons as a course in Watch & Sing (/faith/#/course/<id>, built there from season.js:
 // Shalone, Dec 21, "make sure they actually go to their course areas"). A season with no lessons shows no card.
 // ?season=2027-03-01 previews a day.
 import { seasonOn, christmasComing, seasonLessons, COMING } from "./season.js";
@@ -29,7 +29,7 @@ if (banner) {
     document.getElementById("xmas-title").textContent = card.title;
     document.getElementById("xmas-line").textContent = card.line;
     banner.dataset.season = card.course;
-    banner.href = `/watch/${preview ? `?date=${encodeURIComponent(preview)}` : ""}#/course/${card.course}`;
+    banner.href = `/faith/${preview ? `?date=${encodeURIComponent(preview)}` : ""}#/course/${card.course}`;
     banner.hidden = false;
   };
   if (card && !card.needs) show();

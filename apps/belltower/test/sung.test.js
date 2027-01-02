@@ -1,8 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { SUNG, sungFor, clipTime, voicesFor, fromStudio, loadSung, bellDo, keepUp, VOICE_LABELS } from "../public/js/sung.js";
-import { HYMNS } from "../public/js/hymns.js";
+import { SUNG, sungFor, clipTime, voicesFor, startVoice, keepVoice, PICK_KEY, fromStudio, loadSung, bellDo, keepUp, sungVerses, VOICE_LABELS } from "../public/js/sung.js";
+import { HYMNS, languagesOf } from "../public/js/hymns.js";
+import { buildTrack, singableHymns, TURN_MAX } from "../public/js/songbook.js";
 
 test("a recording keeps step with the sing-along at every speed", () => {
   const sung = { src: "sung/x-en.m4a", lead: 2.5 };
@@ -60,4 +61,36 @@ test("bells along with the voice ring in the key it was sung in, from middle C u
   near(bellDo(null), 60);
   assert.equal(fromStudio({ a: { en: { saved: "s", do: 48 } } }).a.en.do, 48);
   assert.ok(keepUp(0.78, 0.1) > 0.78 && keepUp(0.78, -0.1) < 0.78 && keepUp(1, 5) <= 1.08);
+});
+
+test("a recording of verse 1 only: the bells play a turnaround, then the kids' verses follow", () => {
+  assert.equal(fromStudio({ a: { en: { saved: "s", verses: 1 } } }).a.en.verses, 1);
+  assert.equal(sungVerses({ verses: 1 }, 2), 1);
+  assert.equal(sungVerses({ verses: 2 }, 2), 0, "it sings them all");
+  assert.equal(sungVerses({}, 2), 0);
+  assert.equal(sungVerses(null, 2), 0);
+  for (const h of singableHymns()) for (const lang of languagesOf(h)) {
+    const plain = buildTrack(h, 1, lang), n = plain.verses;
+    assert.equal(plain.turn, null, `${h.id}: no turnaround without a partial recording`);
+    if (n < 2) continue;
+    const t = buildTrack(h, 1, lang, { voiced: 1 }), first = t.events.filter((e) => e.verse === 0), rest = t.events.filter((e) => e.verse > 0);
+    assert.deepEqual(first, plain.events.filter((e) => e.verse === 0), `${h.id}: verse 1 keeps its times, so the recording still fits`);
+    assert.ok(t.turn.notes.length >= 2, `${h.id} has a turnaround`);
+    assert.ok(t.turn.t1 - t.turn.t0 <= TURN_MAX + 2, `${h.id} ${lang}: ${(t.turn.t1 - t.turn.t0).toFixed(1)} s is short enough`);
+    assert.ok(t.turn.t0 > first.at(-1).t1 && rest[0].t0 > t.turn.t1, `${h.id}: between the verses`);
+    assert.equal(t.turn.notes.at(-1).d, first.filter((e) => e.d != null).at(-1).d, `${h.id}: it ends on the tune's last note`);
+    assert.equal(buildTrack(h, 1, lang, { only: 1 }).totalSec, first.at(-1).t1, `${h.id}: the Studio's guide for verse 1 stops there`);
+  }
+});
+
+test("a song with a recording starts the way this child last set one; bells until they pick", async () => {
+  const { isKidKey } = await import("../public/js/kit/kids.js").catch(() => import("../../../kit/kids.js"));
+  assert.ok(isKidKey(PICK_KEY), "each child keeps their own");
+  const m = new Map(), store = { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) }, all = { a: { en: { src: "a" } }, b: { en: { src: "b" } } };
+  assert.equal(startVoice({ id: "a" }, "en", all, store), "bells");
+  keepVoice({ id: "x" }, "en", "choir", all, store); assert.equal(m.size, 0, "no recording, nothing kept");
+  keepVoice({ id: "a" }, "en", "sung", all, store);
+  assert.equal(startVoice({ id: "b" }, "en", all, store), "sung");
+  assert.equal(startVoice({ id: "x", chant: true }, "en", all, store), "choir", "no recording: as before");
+  m.set(PICK_KEY, "junk"); assert.equal(startVoice({ id: "a" }, "en", all, store), "bells");
 });

@@ -110,6 +110,10 @@ a.stage:active { transform: translateY(2px); box-shadow: none; }
 .finish .finish-links .btn.world-link { flex: 1 1 140px; justify-content: center; padding: 8px 12px; font-size: .88rem; border-radius: 14px; background: transparent; border: 1.5px solid var(--border); box-shadow: none; color: var(--muted); }
 .finish .finish-links .btn.world-link:hover { color: var(--text); border-color: var(--text); }
 .games-link-top { margin-left: -4px; background: linear-gradient(#7b4fd6, #b98cff); box-shadow: 0 2px 0 #5a35a8; }
+/* A song opened from Sing: the two feathers look just as they do on the Sing page (hub.css .section-feather), not on a Games tile. */
+.from-sing .topbar { gap: 8px; }
+.from-sing .topbar .hub-link { width: 44px; height: 44px; margin: 0; border-radius: 13px; background: #fff; box-shadow: none; }
+.from-sing .topbar .hub-link img { width: 34px; height: 34px; }
 
 @media (max-width: 440px) {
   .topbar { gap: 6px; padding: 6px max(8px, env(safe-area-inset-left)); }
@@ -321,6 +325,8 @@ body.bell-game .topbar { display: none; }
 .songbook-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; margin: 12px 0 18px; }
 .song-card { display: flex; flex-direction: column; gap: 5px; text-decoration: none; color: var(--text); padding: 12px 14px; }
 .song-tag { font-size: .78rem; font-weight: 800; color: var(--muted); }
+.song-card.fun { background: #ffe9f3; border-color: #f29ac2; color: #3d1a2c; }   /* songs for fun, not hymns (his ask, Jan 1, 2027) */
+.song-card.fun :is(.song-tag, .song-preview) { color: #96215a; }
 .song-preview { flex: 1; }
 .song-star { float: right; font-size: 1.3rem; line-height: 1; }
 .song-stars { margin: 4px 0; font-size: 1.1rem; }
@@ -393,6 +399,10 @@ body.bell-game .topbar { display: none; }
 .sing-turn { display: inline-block; font: 800 .8rem/1.5 var(--font-body); padding: 1px 9px; border-radius: 99px; background: #e0e7ff; color: #312e81; white-space: nowrap; }
 .sing-turn.turn-echo, .turn-echo .sing-turn, .sing-turn.turn-answer, .turn-answer .sing-turn { background: #fde047; color: #1f1606; }
 .sing-turn.on-lane { position: absolute; top: 6px; z-index: 1; }
+.sing-yourturn { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 3; padding: 10px 24px; border-radius: 99px; background: #fde047; color: #1f1606; border: 3px solid #f0b429; font: 800 clamp(1.3rem, 6vw, 2rem)/1.2 var(--font-display); white-space: nowrap; animation: yourturn .4s cubic-bezier(.3, 1.6, .5, 1); }
+.sing-yourturn[hidden] { display: none; }
+@keyframes yourturn { from { transform: translate(-50%, -50%) scale(.4); } }
+@media (prefers-reduced-motion: reduce) { .sing-yourturn { animation: none; } }
 .sing-verse { transition: opacity .2s; }
 .sing-verse:not(.now) { opacity: .6; }
 .sing-verse:only-child { opacity: 1; }
@@ -420,3 +430,6 @@ body.bell-game .topbar { display: none; }
   .sing-rword.on { background: #f59e0b; color: #1c1204; }
   .sing-lyrics span.on { background: #f59e0b; color: #1c1204; }
 }
+
+/* A song opened from angelio.org/sing/ (songbook.js singBar): no tower name, menu or 🏠, just the way back to Sing */
+.from-sing .topbar :is(.brand, .nav), .from-sing .songbook-home { display: none; }

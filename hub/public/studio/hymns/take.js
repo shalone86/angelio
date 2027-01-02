@@ -22,7 +22,7 @@ export function tonicHz(key = "C", octave = 0) {
 }
 
 /**
- * What the guide plays, in seconds from its start: `ticks` (the count-in, then one on every beat when `click`),
+ * What the guide plays, in seconds from its start: `ticks` (the count-in, then one on every beat when `click`, but never in a free chant),
  * `tones` (the tune's notes when `tune`), `lead` (when the first note comes) and `total` (when the last note ends).
  * track: the Songbook's buildTrack(hymn, 1, lang), every verse at the hymn's own speed.
  */
@@ -30,7 +30,7 @@ export function guidePlan(track, hymn, { click = true, tune = true, octave = 0, 
   const beat = track.beatSec, lead = countIn ? COUNT_IN * beat : 0, do0 = tonicHz(hymn?.key, octave);
   const ticks = [];
   if (countIn) for (let b = 0; b < COUNT_IN; b++) ticks.push({ t: b * beat, accent: b === 0, count: b + 1 });
-  if (click) for (let t = 0; t < track.totalSec - 1e-6; t += beat) ticks.push({ t: lead + t, accent: false });
+  if (click && !track.free) for (let t = 0; t < track.totalSec - 1e-6; t += beat) ticks.push({ t: lead + t, accent: false });
   const tones = tune ? track.events.filter((e) => e.d != null).map((e) => ({ t: lead + e.t0, dur: (e.t1 - e.t0) * 0.95, hz: do0 * 2 ** ((semisOf(e.d) + (e.sharp ? 1 : 0)) / 12) })) : [];
   return { ticks, tones, lead, total: lead + track.totalSec };
 }

@@ -15,6 +15,19 @@
 - **Cards are a made copy:** after changing a hymn in `apps/belltower/public/js/hymns.js`, run `node tools/hymn-cards.mjs`
   (`npm test` fails until you do). The local pictures show an empty Jesse Tree card: only the local stand-in.
 
+## Verse 1, then "Now you sing!" (his pick, Jan 1, 2027)
+
+**Status:** built; merged into `claude/zen-newton-8qjmg8` (Jan 2), live Jan 2. **Next step:** he brings in his first verse 1 recording on the Studio's Hymns page.
+
+![Now you sing!](../img/songbook-now-you-sing.png)
+
+- **Does:** a recording can sing verse 1 only (`verses: 1` in `sung.json`). After it, the bells play the tune's closing phrase, "Now you sing!" shows,
+  and the bells carry the other verses. Studio → Hymns has "Verse 1 only / All verses", and a key for a recording brought in from elsewhere.
+- **Starts on bells** until a child picks another way on a song with a recording; then every such song starts that way for that child.
+- **Doesn't:** say "Now you sing!" out loud; change hymns whose recording sings every verse, or hymns with one verse.
+- **Not checked:** a real iPhone; how the turnarounds sound on each tune (his ear decides).
+- **Code:** `turnaroundOf` and `buildTrack({ voiced })` in `songbook.js`, `sungVerses` in `sung.js`; the recording keeps its place because verse 1's times don't move.
+
 ## Song Maker: he writes the songs himself (his ask, Dec 26, 2026)
 
 **Status:** live at angelio.org/songs (Dec 27, 2026); it can go on the home screen. **Next step:** he writes one on his phone and says what's slow or confusing.
@@ -172,6 +185,24 @@ One button in the sing-along steps through them and remembers the last:
 - **Voice + Bells** (his ask, Dec 30: "The bells give you the best melodic idea to match, the voice gives you an idea of how the words should
   sound"): the sound button goes Bells, Voice + Bells, Voice, Choir. The bells ring in the voice's key (`do` in `sung.json`, else the printed key), from
   middle C up: lower ones muddied Silent Night.
+- **Dec 31:** 31 live, Our Father redone from sample prompt3 (his pick, C), Emmanuel with the 3-beat hold, O Sacred Head. blessed-are-you and stabat-mater approved.
+  No voice yet (12): christ-risen-1906, trisagion, lord-have-mercy, truly-proper (English, can be cloned); salve-regina (Latin); boh-predvicnyj, god-is-the-lord-tones,
+  many-years (Slavonic, he records); who-are-the-saints, sign-of-the-cross, god-created-it-all (his own songs); guido.
+  Every new hymn now passes four checks: `words.py`, `slips.py` (off-pitch notes; `unslip.py` moves just those), `rude.py` ("emotion" once sounded like something awful), then `golive.py`.
+- **New songs (Dec 31, his pick: all four groups), on the branch, not live:** The First Noel, Away in a Manger, O Little Town, What Child, God Rest Ye, Joy to the World (whole),
+  We Three Kings; Jesus Christ Is Risen Today, Christ the Lord Is Risen Today, Crown Him; All Things Bright, Praise to the Lord, For All the Saints, Let All Mortal Flesh.
+  Sources: Open Hymnal Project text (`newhymns/abc.py`, `add.py`) and two scans on archive.org (in the notes in `hymns.js`). First and last printed verse.
+  **Next:** the clone sings them (`clone/songs.sh`, safe to run again), then live with his yes. Then from the 1906 Prostopinije scan (mci.archpitt.org/books/Bokshai/):
+  Only-begotten Son (p. 157-159), Cherubic Hymn (No. 1, p. 164: fits the bells). The Theophany troparion isn't in it (only the canon, p. 120).
+- **His three Catechism songs:** he wants to hear the clone try them ("But I might end up recording them"). Send him the mp3s; don't put them up without his yes.
+- **Eastern chants (Jan 1, 2027):** he picked the **rhythm of speech** (strong syllables longer, small words quick, a breath after each phrase). It is in the Songbook for the free
+  chants: `node tools/chant-pace.mjs` writes `chant-pace.js`; voice, bells and words all follow it. Recordings from before keep the old beat (`isSteady` in `sung.js`).
+- **Words, checked against his church's pew book** (MCI, © 2006, so not copied): most tunes match, the 1906 English often doesn't.
+  English kept: Our Father, Lord Have Mercy, Holy Lord of Sabaoth, Come Let Us Worship, Blessed Be the Name. English from *Orthodox Daily Prayers* (1982, public domain in the US,
+  gutenberg.org/ebooks/34981), much closer: Truly Proper, O Heavenly King, Holy God. **Slavonic only:** Cherubic Hymn, Christ Is Risen, When in Jordan, Only-begotten Son, Blessed Are You,
+  We Praise Thee. He does not want to ask for permission. **Going live:** put up the new voice for Our Father, Come Let Us Worship, Holy Lord, Blessed Be the Name and O Heavenly King
+  right after the deploy (O Heavenly King's old recording sings the old words).
+- **His songs:** God Created It All is live (32). The Sign of the Cross: no, he didn't pick the clone. Who Are the Saints: "Theodora" still unclear.
 - **His voice stays out of the repo** and off outside services unless he says so.
 
 ## Stand-in until he records: the tune on "la" or "doo" (his idea, Dec 21): no

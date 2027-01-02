@@ -19,7 +19,8 @@ await loadSongs(); // the songs he wrote in the Song Maker, once they are on the
 const hymns = singableHymns();
 let sung = {};            // the saved list: { [id]: { [lang]: { lead, saved, bytes } } }
 let hymn = null, lang = "en", track = null;
-let take = null;          // { pcm, rate, lead, fresh, lead0 }: fresh = not saved yet; lead0 = the lead it came with
+let only = 0;             // 1: verse 1 only (the Songbook's bells lead the kids into the rest); 0: every verse
+let take = null;          // { pcm, rate, lead, fresh, lead0 }: fresh = not saved yet; brought: from a file; lead0 = the lead it came with
 let ac = null;            // the page's sound, made on the first press
 let busy = null;          // what is sounding now: { stop() }
 let stream = null;
@@ -145,6 +146,7 @@ function setTake(t) {
   $("remove").hidden = t.fresh || !sung[hymn.id]?.[lang];
   $("open").hidden = !sung[hymn.id]?.[lang];
   $("open").href = `/belltower/#/songs/${hymn.id}`;
+  $("keyRow").hidden = !(t.fresh && t.brought);
   paintNudge();
 }
 const paintNudge = () => {
@@ -193,6 +195,11 @@ async function studio(path, init, again) {
   if (!r.ok) throw new Error(j.error || `HTTP ${r.status}`);
   return j;
 }
+// A recording brought in from elsewhere may be in another key than the printed one: the Songbook's bells follow it.
+const KEYS = ["C", "D♭", "D", "E♭", "E", "F", "F♯", "G", "A♭", "A", "B♭", "B"];
+const printed = () => ({ C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 })[(hymn?.key ?? "C")[0]] + (hymn?.key?.[1] === "b" ? -1 : hymn?.key?.[1] === "#" ? 1 : 0);
+const sungKey = () => (take?.brought && Number($("sungKey").value) !== printed() ? `&do=${48 + Number($("sungKey").value)}` : "");
+$("sungKey").replaceChildren(...KEYS.map((k, i) => new Option(k, i)));
 async function save() {
   if (!take) return;
   stopAll();
@@ -202,7 +209,7 @@ async function save() {
       say("Saving…");
       const cut = cutTake(take.pcm, take.rate, take.lead, track.totalSec);
       const wav = encodeWav(await resample(cut.pcm, take.rate, SAVE_RATE), SAVE_RATE);
-      j = await studio(`/hymns/audio?id=${hymn.id}&lang=${lang}&lead=${cut.lead}`, { method: "POST", headers: { "content-type": "audio/wav" }, body: wav }, save);
+      j = await studio(`/hymns/audio?id=${hymn.id}&lang=${lang}&lead=${cut.lead}${only ? `&verses=${only}` : ""}${sungKey()}`, { method: "POST", headers: { "content-type": "audio/wav" }, body: wav }, save);
       if (!j) return;
       // What is saved is the cut take, so that is what he hears and nudges from now on.
       take = { pcm: cut.pcm, rate: take.rate, lead: cut.lead, lead0: cut.lead, fresh: false };
@@ -251,7 +258,8 @@ $("file").onchange = async (e) => {
     const buf = await sound().decodeAudioData(await f.arrayBuffer());
     const pcm = mixMono(Array.from({ length: buf.numberOfChannels }, (_, c) => buf.getChannelData(c)));
     const lead = COUNT_IN * track.beatSec; // sung along with the guide from its very start
-    setTake({ pcm: new Float32Array(pcm), rate: buf.sampleRate, lead, lead0: lead, fresh: true });
+    setTake({ pcm: new Float32Array(pcm), rate: buf.sampleRate, lead, lead0: lead, fresh: true, brought: true });
+    $("sungKey").value = String(printed());
     say("Brought in. Listen with the tune: if they aren't together, move your voice earlier or later, then save.");
   } catch { say("I couldn't read that file as sound. A WAV, M4A or MP3 works.", true); }
 };
@@ -270,9 +278,16 @@ function drawList() {
     return b;
   }));
 }
-async function pick(h, l) {
+/** How much to sing: what was asked for; else what his own saved recording has; else what he picked last (verse 1 to begin with). */
+const onlyFor = (h, l) => { const s = sung[h.id]?.[l]; return s && !s.synthetic ? s.verses ?? 0 : store.get("angelio:studio-only") === "0" ? 0 : 1; };
+async function pick(h, l, want = onlyFor(h, l)) {
   stopAll();
-  hymn = h; lang = l; track = buildTrack(h, 1, l);
+  const all = versesOf(h, l).length;
+  only = want > 0 && want < all ? want : 0;
+  hymn = h; lang = l; track = buildTrack(h, 1, l, { only });
+  $("howmany").hidden = all < 2;
+  $("howmany").querySelectorAll("[data-only]").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.only) === only)));
+  $("onlyNote").textContent = only ? "Then the bells play a turnaround and the kids sing verse 2." : "";
   store.set("angelio:studio-hymn", h.id);
   $("work").hidden = false;
   $("title").textContent = h.title;
@@ -283,7 +298,7 @@ async function pick(h, l) {
     b.onclick = () => pick(h, x);
     return b;
   }) : []));
-  const secs = Math.round(COUNT_IN * track.beatSec + track.totalSec), verses = versesOf(h, l);
+  const secs = Math.round(COUNT_IN * track.beatSec + track.totalSec), verses = versesOf(h, l).slice(0, only || undefined);
   $("about").textContent = `${verses.length} verse${verses.length === 1 ? "" : "s"} in one take, about ${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}. Four clicks, then sing. ${h.key ? `Key of ${h.key}. ` : ""}${h.credit ?? ""}`;
   $("words").replaceChildren(...verses.flatMap((v, i) => {
     const head = document.createElement("h3");
@@ -299,7 +314,7 @@ async function pick(h, l) {
   setTake(null);
   say("");
   const saved = sung[h.id]?.[l];
-  if (!saved) return;
+  if (!saved || (saved.verses ?? 0) !== only) return; // it sings another number of verses: nothing to lay against this tune
   // His saved recording, to hear again or move against the tune.
   try {
     say("Loading your recording…");
@@ -316,6 +331,13 @@ $("sounds").append(...SOUNDS.map(([a, b, like]) => { const d = document.createEl
 const sayOn = () => store.get("angelio:studio-say") !== "off";
 function paintSay() { $("words").classList.toggle("nosay", !sayOn()); $("optSay").checked = sayOn(); }
 $("optSay").onchange = () => { store.set("angelio:studio-say", $("optSay").checked ? "on" : "off"); paintSay(); };
+$("howmany").onclick = (e) => {
+  const b = e.target.closest("[data-only]");
+  if (!b || Number(b.dataset.only) === only) return;
+  if (take?.fresh && !confirm("Your new take isn't saved yet. Leave it?")) return;
+  store.set("angelio:studio-only", b.dataset.only);
+  pick(hymn, lang, Number(b.dataset.only));
+};
 $("optLow").onclick = () => $("optLow").setAttribute("aria-pressed", String($("optLow").getAttribute("aria-pressed") !== "true"));
 addEventListener("beforeunload", (e) => { if (take?.fresh) e.preventDefault(); });
 

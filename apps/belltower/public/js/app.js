@@ -195,7 +195,7 @@ function viewHome(menu = false) {
     ${togetherChip()}
     <div class="book-row">
       <a class="book-link card" href="#/book"><span class="book-icon">📖</span><span><b>The Bell Ringer's Book</b><br><span class="muted small">${pages} of ${PAGES.length} pages found</span></span><span class="daily-cta">Read →</span></a>
-      <a class="book-link songs-link card" href="#/songs"><span class="book-icon">🎵</span><span><b>Songbook</b><br><span class="muted small">Sing along — notes &amp; words</span></span><span class="daily-cta">Sing →</span></a>
+      <a class="book-link songs-link card" href="/sing/"><span class="book-icon">🎵</span><span><b>Songbook</b><br><span class="muted small">Sing along — notes &amp; words</span></span><span class="daily-cta">Sing →</span></a>
     </div>
     ${stickerBook({ byStars: true })}
     ${gamesLink}`;

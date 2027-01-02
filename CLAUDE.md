@@ -64,6 +64,9 @@
   shows one small line a few times, then it's gone (✕ closes it). Used on Today's Lesson (lesson builder on "change"; "Moved up a grade").
   Watch & Sing's quiz has its own (`apps/watch/public/js/quiz-tip.js`, 🎬 on quizzes 2 to 4). For grown-ups opens with one rotating
   "Did you know?" card: add a feature as one line in `FACTS` (`hub/public/js/did-you-know.js`).
+- **Sing** (Jan 2027, his ask): angelio.org/sing/ is the songs' home (`hub/public/sing/`, `hub/public/js/sing-cards.js`); the songs are Bell Tower's `hymns.js`, and a tap opens
+  its sing-along. After changing a song run `node tools/hymn-cards.mjs`. "Watch & Sing" is called **Faith** on the site (his pick, Jan 1, 2027; address /faith/ since Jan 2, his ask: link there. /watch/ is the same app with no redirect, for old home screens, saved trips and the TV app; media and data links stay /watch/; code stays in `apps/watch`, no hymns on it; his
+  own songs and albums stay there); "Watch & Sing" in the code and notes means `apps/watch`.
 - **Game controllers** (Dec 21, 2026, his wish: picking games "similar to Steam Big Picture"): one module, `kit/gamepad.js` (hub and
   Articulate carry copies via kit-sync). Menus move by a big highlight (A opens, B back, LB/RB jump sections, the first press only shows it).
   Mark a page with `data-gp-tile`, `data-gp-section`, `data-gp-autofocus`, `<body data-gp-hints>` (attributes listed at the top of the

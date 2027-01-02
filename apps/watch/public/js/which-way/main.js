@@ -77,7 +77,7 @@ async function music() {
     for (const f of ["boba-synth", "vcsl-pack", "music"]) await script(`js/lesson3d/${f}.js`);
     const m = await window.LessonMusic.render("joyful-bossa", { sampleRate: 24000, engine: window.VcslPack ? "vcsl" : "boba" }), c = audio(), b = c.createBuffer(m.channels.length, m.channels[0].length, m.sampleRate);
     m.channels.forEach((x, i) => b.copyToChannel(x, i)); const s = c.createBufferSource(); gain = c.createGain(); gain.gain.value = 0; s.buffer = b; s.loop = true; s.connect(gain).connect(c.destination); s.start();
-    setInterval(() => gain.gain.setTargetAtTime(!isVoiceActive() || document.hidden ? 0 : isTalking() ? 0.05 : 0.1, c.currentTime, 0.4), 250);
+    let now = -1; setInterval(() => { const v = !isVoiceActive() || document.hidden ? 0 : isTalking() ? 0.05 : 0.1; if (v !== now) gain.gain.setTargetAtTime(now = v, c.currentTime, 0.4); }, 250);   // only when it changes, or they pile up (scratchy on iPad)
   } catch { /* the game is fine without music */ }
 }
 
@@ -236,7 +236,7 @@ $("again").onclick = async () => {
 (async () => {
   fade.classList.add("on");
   try { await load(); } catch { fade.firstElementChild.textContent = navigator.onLine ? "This game couldn't load. Try again in a minute." : "Connect to the internet to play the first time."; fade.classList.add("age"); return; }
-  gl = new THREE.WebGLRenderer({ canvas: view, antialias: true }); gl.shadowMap.enabled = true; pace = window.LessonCore.pace(THREE, gl, { changed: () => fit() }); ortho = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 120);
+  gl = new THREE.WebGLRenderer({ canvas: view, antialias: true }); gl.shadowMap.enabled = true; pace = window.LessonCore.pace(THREE, gl, { ease: true, changed: () => fit() }); ortho = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 120);
   const saved = S.settings().life; try { L = saved?.v === 1 && !sceneOf(saved).end ? saved : newLife(); } catch { L = newLife(); }   // back in the middle of a life: right where it was
   window.WhichWay = { get life() { return L; }, jump(at, more = {}) { Object.assign(L, more, { at }); show(); }, at(t) { clock = t; draw(); }, get stage() { return stage; }, get clock() { return clock; } };
   requestAnimationFrame(frame); show();

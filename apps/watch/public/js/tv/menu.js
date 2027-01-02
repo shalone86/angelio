@@ -57,7 +57,7 @@ export function courseRows(tv) {
 }
 
 /** The hymns' sections, as on the site's Hymns page; the season's own stand first. */
-const SHELVES = [["christmas", "🎄", "Christmas carols"], ["advent", "🕯️", "Advent hymns"], ["lent", "✝️", "Lent and Holy Week hymns"], ["easter", "🌅", "Easter and Pentecost hymns"], ["hymns", "⛪", "Hymns"], ["eastern", "🎶", "Divine Liturgy and Eastern chant"], ["spiritual", "🙌", "Spirituals"], ["echo", "🗣️", "Sing and echo"], ["ours", "🎵", "More songs to sing"]];
+const SHELVES = [["christmas", "🎄", "Christmas carols"], ["advent", "🕯️", "Advent hymns"], ["lent", "✝️", "Lent and Holy Week hymns"], ["easter", "🌅", "Easter and Pentecost hymns"], ["hymns", "⛪", "Hymns"], ["eastern", "🎶", "Divine Liturgy and Eastern chant"], ["spiritual", "🙌", "Spirituals"], ["echo", "🗣️", "Sing and echo"], ["ours", "🎵", "More songs to sing"], ["fun", "🎈", "Just for fun"]];
 const shelfNow = (season) => ({ coming: ["christmas", "advent"], advent: ["christmas", "advent"], christmas: ["christmas"], lent: ["lent"], holyweek: ["lent"], easter: ["easter"] })[season?.id] ?? [];
 /** The rows below the lessons: the hymns to sing along with, his songs, his older videos. `hymns`: hymn-cards.js. */
 export function moreRows(tv, hymns = [], season = null) {
@@ -69,9 +69,9 @@ export function moreRows(tv, hymns = [], season = null) {
   ].filter((r) => r.items.length);
 }
 export const MORE = [{ id: "hymns", title: "Hymns", emoji: "🎶" }, { id: "songs", title: "Songs", emoji: "🎵" }, { id: "old", title: "Older", say: "Older videos", emoji: "🎬" }];
-/** The hymn on the top line: one of the season's, or an all-year one; another each day. Never a call-and-echo song. */
+/** The hymn on the top line: one of the season's, or an all-year one; another each day. Never a call-and-echo song or one just for fun. */
 export function hymnToday(hymns, season, dayNo = 0) {
-  const now = shelfNow(season), all = hymns.filter((h) => !["echo", "ours"].includes(h.shelf)), mine = all.filter((h) => now.includes(h.shelf)), list = mine.length ? mine : all.filter((h) => !h.seasons.length);
+  const now = shelfNow(season), all = hymns.filter((h) => h.kind !== "fun" && !["echo", "ours"].includes(h.shelf)), mine = all.filter((h) => now.includes(h.shelf)), list = mine.length ? mine : all.filter((h) => !h.seasons.length);
   return list.length ? list[dayNo % list.length] : null;
 }
 /** What comes after a song, hymn or older video in its row, or null at the end. */

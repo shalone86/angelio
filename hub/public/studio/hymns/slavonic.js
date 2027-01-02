@@ -21,7 +21,11 @@ const BOOK = `dostójno voístinnu blažíti bohoródicu prisnoblažénnuju pren
 const ALSO = `abý bižát blahích bláže bóžemu carjú dúše dúšy ispolňájaj javléj licá lovcý narodílsja nebésnyj nenavídjaščiji nisposláv nášim
   otdájmo očísti podáteľu poklón predvíčny premúdry pridíte prijdét prijdí prijšól rastočátsja savaót skvérny sokróvišče sotvorí spásu
   súščim tími ulovívyj utíšilsja utíšiteľu vezdí voskrísnit vovedí hóspoď vozveselímsja vrazí vselénnuju vselísja vsjákija zaspivájme ístiny
-  čelovikoljúbče`;
+  čelovikoljúbče
+  carjá cheruvími trójci ánhelskimi dorinosíma nevídimo nýňi obrazújušče otvéržim pečáľ podímem prinosjášče tájno trisvjatúju vsjákuju čínmi
+  žitéjskuju životvorjáščej bohoródicy dúchu jedinoródnyj márii otcú slóve trójcy bezsmérten izvólivyj jedín neprelóžno prísno prisnoďívy rádi
+  ráspnyjsja spasénija sproslavľájemyj svjatómu svjatýja víki vikóv voplotítisja vočelovíčivyjsja jordáňi sýna trójčeskoje holubíňi imenúja
+  izvístvovaše javléjsja kreščájuščusja poklonénije prosviščéj rodíteľev slovesé svidíteľstvovaše utverždénije víďi vozľúblennaho`;
 const ACUTE = { á: "a", é: "e", í: "i", ó: "o", ú: "u", ý: "y" };
 const strong = new Map();
 for (const w of `${ALSO} ${BOOK}`.trim().split(/\s+/)) {

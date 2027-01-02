@@ -34,6 +34,15 @@
 
   /** The file, from any cache on the site: the exact address first, then (not for the API) without its ?query. */
   async function saved(req) {
+    const hit = await savedAt(req), twin = hit ? null : otherAddress(req.url);
+    return hit ?? (twin ? savedAt(new Request(twin)) : undefined);
+  }
+  /** The Faith app answers at /faith/ and at /watch/, its old address: what was saved at one is good at the other. */
+  function otherAddress(href) {
+    const u = new URL(href), m = /^\/(faith|watch)(\/.*)$/.exec(u.pathname);
+    return m ? `${u.origin}/${m[1] === "faith" ? "watch" : "faith"}${m[2]}${u.search}` : null;
+  }
+  async function savedAt(req) {
     const exact = await caches.match(req);
     if (exact) return exact;
     const u = new URL(req.url);
@@ -50,7 +59,7 @@
   }
 
   async function media(req) {
-    const hit = await (await caches.open(MEDIA)).match(req.url);
+    const hit = await (await caches.open(MEDIA)).match(req.url.replace("/faith/media/", "/watch/media/"));   // (videos are saved under /watch/, whichever address asks)
     if (hit) return ranged(hit, req.headers.get("range"));
     return fetch(req); // not downloaded: straight from the server, as before
   }
@@ -75,7 +84,7 @@
     if (req.method !== "GET") return null;
     const url = new URL(req.url);
     if (url.origin !== self.location.origin) return null;
-    if (url.pathname.startsWith("/watch/media/")) return media(req);
+    if (/^\/(faith|watch)\/media\//.test(url.pathname)) return media(req);
     if (url.pathname === "/api/clip") return cacheFirst(req, VOICE);
     if (DATA_PATHS.has(url.pathname)) return networkFirst(req, DATA);
     return null;

@@ -42,7 +42,7 @@ export const TODAY_APPS = {
   measure: { name: "Measure", say: "Measure, Time and Money", emoji: "📏", save: "measure:v1", track: "math" },
   maps: { name: "Maps & Grids", say: "Maps and Grids", emoji: "🗺️", save: "maps:v1", track: "math" },
   // its lessons open at #/lesson/<id>, and one is done when it was watched through (settings.watched), not when it has stars
-  watch: { name: "Watch & Sing", say: "Watch and Sing", emoji: "📺", save: "watch:v1", track: "catechism", page: "lesson", watched: true },
+  watch: { name: "Faith", say: "Faith", emoji: "📺", save: "watch:v1", track: "catechism", page: "lesson", watched: true },
 };
 export const TRACKS = {
   language: { id: "language", title: "Language", emoji: "📖", order: ["letters", "read", "grammar", "spell", "write"] },
@@ -202,9 +202,11 @@ export function startPlan(plan, store = session(), i = 0) {
 }
 export function endToday(store = session()) { try { store?.removeItem(PLAN_KEY); } catch { /* ignore */ } }
 /** Where a step lives: the app's normal address for opening that stage. */
-export const stageHref = (step) => `/${step.app}/#/${TODAY_APPS[step.app]?.page ?? "play"}/${step.stage}`;
+/** The Faith app answers at two addresses: /faith/, and /watch/, its old one (kept for home screens). Everywhere else an app's name is its address. */
+export const addressOf = (app) => (app === "watch" ? "faith" : app);
+export const stageHref = (step) => `/${addressOf(step.app)}/#/${TODAY_APPS[step.app]?.page ?? "play"}/${step.stage}`;
 
-const pathOf = (loc) => { const m = String(loc?.pathname ?? "").match(/^\/([\w-]+)\//); return m ? m[1] : ""; };
+const pathOf = (loc) => { const m = String(loc?.pathname ?? "").match(/^\/([\w-]+)\//); return m ? (m[1] === "faith" ? "watch" : m[1]) : ""; };
 /** The plan's current step, but only while this page really is that step (the right app, opened on that stage). */
 export function todayStep(loc = typeof location !== "undefined" ? location : null, store = session()) {
   const plan = readPlan(store);

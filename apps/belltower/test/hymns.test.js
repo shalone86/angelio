@@ -43,7 +43,7 @@ test("every line parses, stays on the Carillon's bells and has words for the sin
 
 test("a printed sharp is only in Songbook songs that never ring in the tower", () => {
   const sharp = HYMNS.filter((h) => languagesOf(h).some((l) => versesOf(h, l).flat().some((x) => parseLine(x.n).some((n) => n.sharp))));
-  assert.deepEqual(sharp.map((h) => h.id), ["truly-proper"]);
+  assert.deepEqual(sharp.map((h) => h.id).sort(), ["christ-lord-risen", "crown-him", "deck-the-halls", "little-town", "theophany-troparion", "truly-proper", "twelve-days", "what-child"]);
   for (const h of sharp) assert.ok(h.songbook && !h.seasons, h.id);
 });
 
@@ -55,7 +55,7 @@ test("the Marian hymns he asked for (Dec 29, 2026): Salve Regina in Latin first,
   assert.equal(versesOf(salve, "en")[0].map((l) => l.t).join(" "),
     "Hail, holy Queen, Mother of mercy; our life, our sweetness, and our hope. To thee do we cry, poor banished children of Eve; to thee do we send up our sighs, mourning and weeping in this valley of tears. Turn, then, most gracious Advocate, thine eyes of mercy towards us; and after this our exile, show unto us the blessed fruit of thy womb, Jesus; O clement, O pious, O sweet Virgin Mary.");
   assert.equal(versesOf(proper, "en")[0].map((l) => wordsOf(l).map((w) => w.text).join(" ")).join(" "),
-    "Meet is it in very truth to bless thee, O Birth-giver of God, ever-blessed and all-undefiled One, and the Mother of our God. More honourable than the Cherubim, and beyond compare more glorious than the Seraphim, thou who without corruption barest God the Word, true Birth-giver of God, we magnify thee.");
+    "It is truly meet to bless you, O Theotokos, ever-blessed and most pure, and the Mother of our God. More honorable than the Cherubim, and more glorious beyond compare than the Seraphim: without defilement you gave birth to God the Word: true Theotokos, we magnify you.");
 });
 
 test("the Westminster changes are four notes each, on the clock's bells", () => {
