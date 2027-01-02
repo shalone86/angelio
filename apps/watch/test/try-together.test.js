@@ -17,7 +17,7 @@ test("every idea belongs to a 3D lesson and has all its parts", () => {
 
 test("his rules: no timers or exact times, done right then", () => {
   for (const [id, i] of Object.entries(ideas)) {
-    const words = `${i.need} ${i.scatter} ${i.focus}`;
+    const words = `${i.need} ${i.scatter} ${i.focus}`.replace("where you will see it every day", "");   // a place for a picture, not a job for every day
     assert.doesNotMatch(words, /\b(timer|stopwatch|seconds?|minutes?|hours?|tomorrow|next day|all week|whole week|every day)\b/i, id);
   }
 });

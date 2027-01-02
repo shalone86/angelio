@@ -1,6 +1,6 @@
 {
  "source": "Angelio Studio",
- "built": "2026-12-30",
+ "built": "2027-01-02",
  "courses": [
   {
    "id": "intro-to-byzantine-rite",
@@ -359,6 +359,18 @@
     "history-vatican-ii-3d",
     "history-john-paul-and-teresa-3d",
     "history-today-3d"
+   ]
+  },
+  {
+   "id": "icons",
+   "title": "Icons and Sacred Art",
+   "emoji": "🎨",
+   "items": [
+    "what-is-an-icon-3d",
+    "the-fight-over-the-icons-3d",
+    "four-famous-icons-3d",
+    "sacred-art-in-the-west-3d",
+    "how-sacred-art-changed-3d"
    ]
   }
  ],
@@ -24139,6 +24151,742 @@
     ]
    ],
    "date": "2026-12-29"
+  },
+  {
+   "id": "what-is-an-icon-3d",
+   "title": "What Is an Icon?",
+   "lesson3d": "media/studio/2027/01/click-along-2f027a.json",
+   "poster": "media/studio/2027/01/poster-a5bcce.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "Why can we make an icon of Jesus? Because painters are very clever, because he became man, and people saw him, or because he was never really here?",
+     "choices": [
+      "Because painters are very clever",
+      "Because he became man, and people saw him",
+      "Because he was never really here"
+     ],
+     "answer": 1,
+     "why": "Because God the Son became man, his human face can be shown in pictures."
+    },
+    {
+     "type": "choice",
+     "q": "When we kiss an icon of Saint Nicholas, whom are we honoring? The painter, the piece of wood, or Saint Nicholas himself?",
+     "choices": [
+      "The painter",
+      "The piece of wood",
+      "Saint Nicholas himself"
+     ],
+     "answer": 2,
+     "why": "The honor given to an icon goes to the person it shows. God alone is worshiped."
+    },
+    {
+     "type": "choice",
+     "q": "What does the gold in an icon show us? The light of God, that the saint was rich, or that it was a sunny day?",
+     "choices": [
+      "The light of God",
+      "That the saint was rich",
+      "That it was a sunny day"
+     ],
+     "answer": 0,
+     "why": "Christ's red tunic shows that he is God, and the blue mantle shows that he became man."
+    },
+    {
+     "type": "choice",
+     "q": "What is the best thing to do in front of an icon? Hurry past it, pray, or count the colors, and go home?",
+     "choices": [
+      "Hurry past it",
+      "Pray",
+      "Count the colors, and go home"
+     ],
+     "answer": 1,
+     "why": "Icons are painted in prayer and for prayer."
+    },
+    {
+     "type": "choice",
+     "q": "Now you're the teacher! What is an icon? Which sentence goes on the board? A picture we worship instead of God. A decoration, just to fill up a wall. Or, a holy picture that helps us honor the real person, and pray?",
+     "choices": [
+      "A picture we worship instead of God.",
+      "A decoration, just to fill up a wall.",
+      "A holy picture that helps us honor the real person, and pray."
+     ],
+     "answer": 2,
+     "why": "The honor given to an icon goes to the person it shows. God alone is worshiped."
+    }
+   ],
+   "transcript": [
+    "Welcome, dear friends! Look at this picture. It is called an icon. The word icon means image. Long ago, God told his people not to make idols, and nobody had ever seen God. So nobody could paint him. But then God the Son became man! People saw his face, and heard his voice, and held his hand. So now, the Catechism says,",
+    "“the human face of Jesus can be portrayed” (Catechism 476)",
+    "Portrayed means shown in a picture. We can make icons of Jesus because he truly became one of us.",
+    "Why can we make an icon of Jesus? Because painters are very clever, because he became man, and people saw him, or because he was never really here?",
+    "Look, she is kissing the icon. Is she in love with the paint and the wood? No! When you kiss a photo of your grandma, you are not kissing paper. You are loving your grandma. Saint John of Damascus said it this way:",
+    "“the honour that we render unto the image belongs to the Prototype” (Saint John of Damascus, in Christ – Our Pascha 591)",
+    "The prototype is the real person in the icon. We worship God alone. We honor the saints, and their icons help us do it.",
+    "When we kiss an icon of Saint Nicholas, whom are we honoring? The painter, the piece of wood, or Saint Nicholas himself?",
+    "Icons speak with colors! In many icons, Jesus wears a red tunic, and a blue cloak over it.",
+    "“The royal red of the tunic signifies the divine nature of Christ” (Christ – Our Pascha 593)",
+    "The red says he is God. The blue says he became man. Now look at the Virgin Mary. Her blue dress says she is human, like us. Her red veil says that God filled her with his grace. And the gold all around? That is the light of God.",
+    "What does the gold in an icon show us? The light of God, that the saint was rich, or that it was a sunny day?",
+    "An icon is not only for looking at. We light a lamp in front of it. We become quiet. We look at Jesus, and we remember that he is looking at us.",
+    "“An icon is written (painted) in prayer and for prayer.” (Christ – Our Pascha 592)",
+    "The painter prays while painting it. And you pray when you look at it!",
+    "What is the best thing to do in front of an icon? Hurry past it, pray, or count the colors, and go home?",
+    "Now you're the teacher! What is an icon? Which sentence goes on the board? A picture we worship instead of God. A decoration, just to fill up a wall. Or, a holy picture that helps us honor the real person, and pray?",
+    "Your class learned it! You're a wonderful teacher.",
+    "Let's remember! Four quick questions.",
+    "This week, find an icon or a holy picture. Stand in front of it, and be quiet for a while. God bless you!"
+   ],
+   "sources": [
+    {
+     "label": "Catechism of the Catholic Church (true God and true man)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P1J.HTM"
+    },
+    {
+     "label": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
+     "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+    }
+   ],
+   "refs": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+     1
+    ]
+   ],
+   "date": "2027-01-02"
+  },
+  {
+   "id": "the-fight-over-the-icons-3d",
+   "title": "The Fight over the Icons",
+   "lesson3d": "media/studio/2027/01/click-along-a97564.json",
+   "poster": "media/studio/2027/01/poster-54de28.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "What does the word iconoclast mean? Bell ringer, image painter, or image breaker?",
+     "choices": [
+      "Bell ringer",
+      "Image painter",
+      "Image breaker"
+     ],
+     "answer": 2,
+     "why": "Image breaker."
+    },
+    {
+     "type": "choice",
+     "q": "How did Saint John of Damascus defend the icons? He wrote about why Jesus can be painted, he hid them all in a cave, or he built a bigger army?",
+     "choices": [
+      "He wrote about why Jesus can be painted",
+      "He hid them all in a cave",
+      "He built a bigger army"
+     ],
+     "answer": 0,
+     "why": "Saint John of Damascus defended icons because God became man."
+    },
+    {
+     "type": "choice",
+     "q": "What did the bishops at Nicaea say about icons? We must break them all, we may honor them, and worship only God, or we should worship them?",
+     "choices": [
+      "We must break them all",
+      "We may honor them, and worship only God",
+      "We should worship them"
+     ],
+     "answer": 1,
+     "why": "The Seventh Ecumenical Council (Nicaea, 787) taught that the honor goes to the person shown, and God alone is worshiped."
+    },
+    {
+     "type": "choice",
+     "q": "What do Byzantine Christians carry on the first Sunday of Great Lent? Their swords, their baskets of eggs, or their icons?",
+     "choices": [
+      "Their swords",
+      "Their baskets of eggs",
+      "Their icons"
+     ],
+     "answer": 2,
+     "why": "The icons came back for good in 843, remembered on the first Sunday of Great Lent."
+    },
+    {
+     "type": "choice",
+     "q": "Now you're the teacher! What did we learn about icons? Which sentence goes on the board? Nobody ever argued about icons. Honoring an icon is not the same as worshipping an idol. Or, the bishops told everyone to break them.",
+     "choices": [
+      "Nobody ever argued about icons.",
+      "Honoring an icon is not the same as worshipping an idol.",
+      "The bishops told everyone to break them."
+     ],
+     "answer": 1,
+     "why": "The Seventh Ecumenical Council (Nicaea, 787) taught that the honor goes to the person shown, and God alone is worshiped."
+    }
+   ],
+   "transcript": [
+    "Welcome, dear friends! A long time ago, something sad happened in the city of Constantinople. Around the year 730, Emperor Leo the Third said, take the icons down! He and his helpers were afraid that icons were idols. They remembered what God had said:",
+    "“You shall not make for yourself an idol” (Exodus 20:4)",
+    "That commandment is true! We must never worship a thing. But an icon is not an idol. The people who broke icons are called iconoclasts. That means image breakers.",
+    "What does the word iconoclast mean? Bell ringer, image painter, or image breaker?",
+    "Far away, near Jerusalem, there lived a monk named John. We call him Saint John of Damascus. The emperor could not reach him there. So John picked up his pen, and he wrote to defend the icons. God used to be unseen, he said. But now God has become man, so",
+    "“I can make an image of what I have seen of God” (Saint John of Damascus, in Catechism 1159)",
+    "His words traveled from hand to hand, and they gave people courage. Many monks and other Christians would not give up their icons. Some were put in prison, and some were killed.",
+    "How did Saint John of Damascus defend the icons? He wrote about why Jesus can be painted, he hid them all in a cave, or he built a bigger army?",
+    "Then Empress Irene asked the bishops to meet. In the year 787, they came together in the city of Nicaea. They prayed, and they studied what Christians had always believed. And they said that",
+    "“the honor rendered to an image passes to its prototype” (Catechism 2132)",
+    "So we may honor icons, and we worship God alone. This was the Seventh Ecumenical Council. Catholics and Orthodox both hold on to it today!",
+    "What did the bishops at Nicaea say about icons? We must break them all, we may honor them, and worship only God, or we should worship them?",
+    "But the trouble came back! In 815, another emperor took the icons down again. It lasted almost thirty years. Then Empress Theodora ruled for her little boy, and she brought the icons home. In 843, on the first Sunday of Great Lent, the people carried them into Hagia Sophia, singing. Now we can look at an icon and remember that",
+    "“To see God who lovingly gazes at us from the icon is a great gift” (Christ – Our Pascha 596)",
+    "Byzantine Catholics still remember that day. On the first Sunday of Great Lent, children and grown-ups walk around the church, carrying their icons.",
+    "What do Byzantine Christians carry on the first Sunday of Great Lent? Their swords, their baskets of eggs, or their icons?",
+    "Now you're the teacher! What did we learn about icons? Which sentence goes on the board? Nobody ever argued about icons. Honoring an icon is not the same as worshipping an idol. Or, the bishops told everyone to break them.",
+    "Your class learned it! You're a wonderful teacher.",
+    "Let's remember! Four quick questions.",
+    "This week, say thank you to God for one holy picture that you love. God bless you!"
+   ],
+   "sources": [
+    {
+     "label": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
+     "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+    },
+    {
+     "label": "Catechism of the Catholic Church (holy images)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P38.HTM"
+    },
+    {
+     "label": "Catechism of the Catholic Church (the first commandment and images)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P7F.HTM"
+    }
+   ],
+   "refs": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "date": "2027-01-02"
+  },
+  {
+   "id": "four-famous-icons-3d",
+   "title": "Four Famous Icons",
+   "lesson3d": "media/studio/2027/01/click-along-ab5df1.json",
+   "poster": "media/studio/2027/01/poster-74e3ce.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "Why did this icon survive the image breakers? It was made of iron, it was in a monastery far away in the desert, or it could fly?",
+     "choices": [
+      "It was made of iron",
+      "It was in a monastery far away in the desert",
+      "It could fly"
+     ],
+     "answer": 1,
+     "why": "It was in a monastery far away in the desert."
+    },
+    {
+     "type": "choice",
+     "q": "Whom do the three angels help us think about? The Father, the Son and the Holy Spirit, the three Wise Men, or three hungry brothers?",
+     "choices": [
+      "The Father, the Son and the Holy Spirit",
+      "The three Wise Men",
+      "Three hungry brothers"
+     ],
+     "answer": 0,
+     "why": "God is love; the three angels at Abraham's table help us think about the Holy Trinity."
+    },
+    {
+     "type": "choice",
+     "q": "Why is the sandal falling off? It was too big for him, he wanted to go swimming, or Jesus ran to his mother?",
+     "choices": [
+      "It was too big for him",
+      "He wanted to go swimming",
+      "Jesus ran to his mother"
+     ],
+     "answer": 2,
+     "why": "Jesus gave us his mother from the Cross."
+    },
+    {
+     "type": "choice",
+     "q": "Who works a miracle through an icon? The paint, God, or the painter?",
+     "choices": [
+      "The paint",
+      "God",
+      "The painter"
+     ],
+     "answer": 1,
+     "why": "God works the miracles, not the icon. People at Pócs saw tears in 1696."
+    },
+    {
+     "type": "choice",
+     "q": "Now you're the teacher! What did we learn about famous icons? Which sentence goes on the board? Each one tells us something true about God, and leads us to him. They are holy because they cost a lot of money. Or, the paint does magic.",
+     "choices": [
+      "Each one tells us something true about God, and leads us to him.",
+      "They are holy because they cost a lot of money.",
+      "The paint does magic."
+     ],
+     "answer": 0,
+     "why": "Each one tells us something true about God, and leads us to him."
+    }
+   ],
+   "transcript": [
+    "Welcome, dear friends! Today, let's visit four famous icons. Here is the first. It was painted in the 500s, about the time Hagia Sophia was built, and it lives in a monastery in the desert, at the foot of Mount Sinai. It was so far away that the image breakers never reached it! Look closely at his face. One side looks gentle. The other side looks strong. Many people say that this shows Jesus is man, and he is God. In Jesus,",
+    "“we see our God made visible” (Catechism 477)",
+    "That means that when we look at Jesus, we see God.",
+    "Why did this icon survive the image breakers? It was made of iron, it was in a monastery far away in the desert, or it could fly?",
+    "This one was painted by Saint Andrei Rublev, in the early 1400s. In the Book of Genesis, three visitors came to Abraham, and he gave them a meal. In the icon they are three angels around one table, and they help us think about the Father, the Son and the Holy Spirit. Now look closely, because this icon is full of clues! Look at the space between the angel on the left and the angel on the right. Many people see a big chalice there! And a real cup stands on the table. The tree behind them was the tree by Abraham's tent, and it makes us think of the wood of the Cross. The house makes us think of the Father's house. And see how they lean toward one another?",
+    "“God's very being is love.” (Catechism 221)",
+    "And look! The front of the table is open. There is a place for you.",
+    "Whom do the three angels help us think about? The Father, the Son and the Holy Spirit, the three Wise Men, or three hungry brothers?",
+    "The third icon came to a church in Rome in 1499. We call her Our Lady of Perpetual Help. Two angels are showing the child Jesus the Cross. He is frightened, and he runs to his mother so fast that his sandal is falling off! She holds his hand. Many years later, from the Cross, Jesus said to his friend John,",
+    "“Here is your mother.” (John 19:27)",
+    "She is our mother, too. When you are afraid, you can run to her, and she brings you to Jesus.",
+    "Why is the sandal falling off? It was too big for him, he wanted to go swimming, or Jesus ran to his mother?",
+    "The last one comes from a village of Byzantine Catholics, called Pócs, in Hungary. In 1696, people at the Divine Liturgy saw tears on the face of the Virgin Mary in the icon. They came from far away to pray there. The emperor took the icon to Vienna, and the village got a copy. Then people saw tears on the copy, too! Can wood and paint do that?",
+    "“these miracles are not performed by the icon itself, but by the Lord God” (Christ – Our Pascha 598)",
+    "God did it, and it helped people turn to him. Today the village is called Máriapócs, and pilgrims still go there.",
+    "Who works a miracle through an icon? The paint, God, or the painter?",
+    "Now you're the teacher! What did we learn about famous icons? Which sentence goes on the board? Each one tells us something true about God, and leads us to him. They are holy because they cost a lot of money. Or, the paint does magic.",
+    "Your class learned it! You're a wonderful teacher.",
+    "Let's remember! Four quick questions.",
+    "This week, choose the one you like best, and tell somebody what it says. God bless you!"
+   ],
+   "sources": [
+    {
+     "label": "Catechism of the Catholic Church (true God and true man)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P1J.HTM"
+    },
+    {
+     "label": "Catechism of the Catholic Church (God is love)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P16.HTM"
+    },
+    {
+     "label": "John 19 (NRSV-CE)",
+     "url": "https://www.biblegateway.com/passage/?search=John+19%3A27&version=NRSVCE"
+    },
+    {
+     "label": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
+     "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+    }
+   ],
+   "refs": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [],
+    [
+     3
+    ],
+    [
+     3
+    ],
+    [
+     3
+    ],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "date": "2027-01-02"
+  },
+  {
+   "id": "sacred-art-in-the-west-3d",
+   "title": "Sacred Art in the West",
+   "lesson3d": "media/studio/2027/01/click-along-6b31d4.json",
+   "poster": "media/studio/2027/01/poster-26fb7f.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "Whom does the shepherd in the catacombs show? King David's brother, a farmer from Rome, or Jesus?",
+     "choices": [
+      "King David's brother",
+      "A farmer from Rome",
+      "Jesus"
+     ],
+     "answer": 2,
+     "why": "The shepherd in the catacombs is Jesus."
+    },
+    {
+     "type": "choice",
+     "q": "How did the windows help people who could not read? They told the stories of the Bible in pictures, they kept the birds out, or they showed what time it was?",
+     "choices": [
+      "They told the stories of the Bible in pictures",
+      "They kept the birds out",
+      "They showed what time it was"
+     ],
+     "answer": 0,
+     "why": "Windows taught the stories of the Bible."
+    },
+    {
+     "type": "choice",
+     "q": "What was special about Giotto's people? They had no faces, they looked as if they had real feelings, or they were all giants?",
+     "choices": [
+      "They had no faces",
+      "They looked as if they had real feelings",
+      "They were all giants"
+     ],
+     "answer": 1,
+     "why": "We share in making beautiful things, because God made us."
+    },
+    {
+     "type": "choice",
+     "q": "What is a holy statue for? To be worshipped, to help our faith grow, or to scare people?",
+     "choices": [
+      "To be worshipped",
+      "To help our faith grow",
+      "To scare people"
+     ],
+     "answer": 1,
+     "why": "Holy images feed our faith; we honor the person, not the stone."
+    },
+    {
+     "type": "choice",
+     "q": "Now you're the teacher! What did we learn about art in the West? Which sentence goes on the board? Only people who can read can learn about God. Statues are alive. Or, windows, paintings and statues can all lead us to Jesus.",
+     "choices": [
+      "Only people who can read can learn about God.",
+      "Statues are alive.",
+      "Windows, paintings and statues can all lead us to Jesus."
+     ],
+     "answer": 2,
+     "why": "Holy images feed our faith; we honor the person, not the stone."
+    }
+   ],
+   "transcript": [
+    "Welcome, dear friends! Let's go down, under the city of Rome. These tunnels are called catacombs. Christians buried their dead here in the 200s, and they painted on the walls. They painted a fish, a boat, and a young shepherd with a lamb on his shoulders. Who is he? Jesus told us!",
+    "“I am the good shepherd.” (John 10:11)",
+    "They painted him near the people they loved, because he carries us safely home.",
+    "Whom does the shepherd in the catacombs show? King David's brother, a farmer from Rome, or Jesus?",
+    "Now look up! In 1144, a church near Paris opened a bright new part, with tall windows of colored glass. Soon there were churches like it all over Europe. Many people could not read. But they could read the windows! There were Noah and the ark, and Jesus and his apostles.",
+    "“Image and word illuminate each other” (Catechism 1160)",
+    "Illuminate means to light up. The pictures help us understand the Bible, and the Bible helps us understand the pictures.",
+    "How did the windows help people who could not read? They told the stories of the Bible in pictures, they kept the birds out, or they showed what time it was?",
+    "In Italy, a painter named Giotto was painting a chapel in Padua. He finished it around 1305. The people in his pictures cry, and hug, and turn their backs, just as real people do. You feel as if you are standing there! The Catechism says that",
+    "“art bears a certain likeness to God's activity in what he has created” (Catechism 2501)",
+    "God makes beautiful things, and he lets us make beautiful things, too.",
+    "What was special about Giotto's people? They had no faces, they looked as if they had real feelings, or they were all giants?",
+    "Western artists loved statues, too. In 1499, Michelangelo finished one from a single block of marble. It is the Virgin Mary, holding Jesus after he died on the Cross. It is called the Pietà. She is very sad, and very quiet. But do we pray to stone? No! Holy images",
+    "“are intended to awaken and nourish our faith in the mystery of Christ” (Catechism 1192)",
+    "Nourish means to feed. A holy statue feeds our faith. It is just like an icon: we honor the person, not the stone.",
+    "What is a holy statue for? To be worshipped, to help our faith grow, or to scare people?",
+    "Now you're the teacher! What did we learn about art in the West? Which sentence goes on the board? Only people who can read can learn about God. Statues are alive. Or, windows, paintings and statues can all lead us to Jesus.",
+    "Your class learned it! You're a wonderful teacher.",
+    "Let's remember! Four quick questions.",
+    "This week, look for a story from the Bible in a window, a painting or a statue. God bless you!"
+   ],
+   "sources": [
+    {
+     "label": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
+     "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+    },
+    {
+     "label": "Catechism of the Catholic Church (holy images)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P38.HTM"
+    },
+    {
+     "label": "Catechism of the Catholic Church (truth, beauty and sacred art)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P8N.HTM"
+    },
+    {
+     "label": "Catechism of the Catholic Church (in brief)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P3B.HTM"
+    }
+   ],
+   "refs": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [],
+    [
+     3
+    ],
+    [
+     3
+    ],
+    [
+     3
+    ],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "date": "2027-01-02"
+  },
+  {
+   "id": "how-sacred-art-changed-3d",
+   "title": "How Sacred Art Stayed the Same, and Changed",
+   "lesson3d": "media/studio/2027/01/click-along-cbe365.json",
+   "poster": "media/studio/2027/01/poster-9f8a12.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "What did holy pictures in the East and the West look like at first? Like cartoons, very much alike, or nobody made any?",
+     "choices": [
+      "Like cartoons",
+      "Very much alike",
+      "Nobody made any"
+     ],
+     "answer": 1,
+     "why": "Holy pictures go together with the faith of the apostles."
+    },
+    {
+     "type": "choice",
+     "q": "Why do icon painters follow old patterns? Because they have only two colors, because they are in a hurry, or so we can recognize each holy person?",
+     "choices": [
+      "Because they have only two colors",
+      "Because they are in a hurry",
+      "So we can recognize each holy person"
+     ],
+     "answer": 2,
+     "why": "Icon painters follow rules handed down, so each holy person can be known."
+    },
+    {
+     "type": "choice",
+     "q": "How can we tell if art is truly sacred? It leads us to pray and to love God, it has the most gold on it, or it is the biggest?",
+     "choices": [
+      "It leads us to pray and to love God",
+      "It has the most gold on it",
+      "It is the biggest"
+     ],
+     "answer": 0,
+     "why": "Real sacred art leads us to pray and to love God."
+    },
+    {
+     "type": "choice",
+     "q": "What stayed the same in all four pictures? The color of the frame, God the Son became a child for us, or the hills in the back?",
+     "choices": [
+      "The color of the frame",
+      "God the Son became a child for us",
+      "The hills in the back"
+     ],
+     "answer": 1,
+     "why": "God the Son became a child; every picture says it."
+    },
+    {
+     "type": "choice",
+     "q": "Now you're the teacher! What did we learn about sacred art? Which sentence goes on the board? New pictures are always better than old ones. The styles changed, but the faith is the same. Or, East and West believe in a different Jesus.",
+     "choices": [
+      "New pictures are always better than old ones.",
+      "The styles changed, but the faith is the same.",
+      "East and West believe in a different Jesus."
+     ],
+     "answer": 1,
+     "why": "God the Son became a child; every picture says it."
+    }
+   ],
+   "transcript": [
+    "Welcome, dear friends! Today we'll look at one picture, painted many times. It is the Virgin Mary with the baby Jesus. This one is very old. For hundreds of years, holy pictures in the East and the West looked very much alike. There were large eyes, still faces, and shining gold. Christians believed that",
+    "“icons and icon veneration accord with the apostolic faith” (Christ – Our Pascha 590)",
+    "That means that the apostles' faith and holy pictures go together.",
+    "What did holy pictures in the East and the West look like at first? Like cartoons, very much alike, or nobody made any?",
+    "In the East, painters kept to the old patterns. An icon",
+    "“should be written not arbitrarily but only according to iconographic canons” (Christ – Our Pascha 591)",
+    "Canons are rules, handed down from teacher to student. So you can walk into a Byzantine church anywhere in the world, and you will know Saint Nicholas right away!",
+    "Why do icon painters follow old patterns? Because they have only two colors, because they are in a hurry, or so we can recognize each holy person?",
+    "In the West, after about the year 1300, painters began to try new things. They painted soft shadows, and hills far away. The Virgin Mary began to look like a mother you might meet in the street. It was still the same mother, and the same Jesus! The Catechism says that",
+    "“Genuine sacred art draws man to adoration, to prayer, and to the love of God” (Catechism 2502)",
+    "Genuine means real. That is the test for a holy picture. Does it help us to love God?",
+    "How can we tell if art is truly sacred? It leads us to pray and to love God, it has the most gold on it, or it is the biggest?",
+    "But the East changed, too! In the Carpathian Mountains, in the 1700s, Byzantine painters borrowed soft shadows and bright flowers from the West. In our own time, many churches have gone back to the older way. Now look at all four together. They are different, but they tell us one thing:",
+    "“And the Word became flesh and lived among us” (John 1:14)",
+    "God came to us as a little child. That part never changes.",
+    "What stayed the same in all four pictures? The color of the frame, God the Son became a child for us, or the hills in the back?",
+    "Now you're the teacher! What did we learn about sacred art? Which sentence goes on the board? New pictures are always better than old ones. The styles changed, but the faith is the same. Or, East and West believe in a different Jesus.",
+    "Your class learned it! You're a wonderful teacher.",
+    "Let's remember! Four quick questions.",
+    "This week, draw the Virgin Mary with Jesus in your own way. God bless you!"
+   ],
+   "sources": [
+    {
+     "label": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
+     "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+    },
+    {
+     "label": "Catechism of the Catholic Church (truth, beauty and sacred art)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P8N.HTM"
+    },
+    {
+     "label": "John 1 (NRSV-CE)",
+     "url": "https://www.biblegateway.com/passage/?search=John+1%3A14&version=NRSVCE"
+    }
+   ],
+   "refs": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "date": "2027-01-02"
   }
  ],
  "songs": [
