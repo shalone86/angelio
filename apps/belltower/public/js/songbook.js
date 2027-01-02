@@ -25,8 +25,8 @@ export const SPEEDS = [
 export const LOOKS = [
   { id: "colors", label: "🎨 Colors" },
   { id: "names", label: "🎨 do re mi" },
-  { id: "staff", label: "🎼 Color notes" },
-  { id: "ink", label: "🎼 Notes" },
+  { id: "staff", label: "🎨 In color" },
+  { id: "ink", label: "🎼 In black" },
   { id: "book", label: "📖 As in the book" }, // only for a hymn whose printed key we know (hymn.key)
 ];
 /** The looks a hymn can wear: "As in the book" needs the key its source prints (hymns.js `key`, never guessed). */
@@ -410,7 +410,7 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
           <button type="button" class="sing-choice" data-notes="notes"><i aria-hidden="true">🎼</i>Real notes</button>
         </div>
         <div class="sing-more card" id="sing-more" role="dialog" aria-label="More choices" data-more hidden>
-          <button type="button" class="icon-btn" data-close aria-label="Close">✕</button>
+          <div class="sing-more-top"><b>For grown-ups</b><button type="button" class="icon-btn" data-close aria-label="Close">✕</button></div>
           ${moreRow("Speed", SPEEDS.map((s) => pill(`data-speed="${s.id}"`, s.label)))}
           ${langs.length > 1 ? moreRow("Words", langs.map((l) => pill(`data-lang="${l}"`, esc(LANG_NAMES[l] ?? l)))) : ""}
           ${moreRow("Real notes", myLooks.filter((l) => KINDS.includes(l.id)).map((l) => pill(`data-kind="${l.id}"`, l.label)))}

@@ -398,7 +398,7 @@ body.bell-game .topbar { display: none; }
 /* What kids use is always out: play, then the sound, then the notes. Everything else is behind ⚙️ (songbook.js). */
 .sing-controls { width: 100%; max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
 .sing-play { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; gap: 10px; }
-.sing-play [data-toggle] { grid-column: 2; min-height: 64px; font-size: 1.45rem; }
+.sing-play [data-toggle] { grid-column: 2; min-height: 64px; padding-inline: 12px; font-size: 1.45rem; }
 .sing-kid { display: flex; gap: 10px; }
 .sing-choice { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 64px; padding: 6px 8px; cursor: pointer;
   border: 3px solid var(--border); border-radius: 20px; background: var(--surface); color: var(--text); font: 800 1.15rem/1.1 var(--font-display); touch-action: manipulation; }
@@ -409,14 +409,19 @@ body.bell-game .topbar { display: none; }
 .sing-kid.notes .sing-choice i { font-size: 1.35rem; }
 .sing-choice .sing-dots { display: flex; align-items: flex-end; gap: 3px; height: 24px; } /* do, re, mi: three notes climbing, in the ribbon's own colors */
 .sing-dots b { width: 15px; height: 11px; border-radius: 99px; }
-.sing-more { position: relative; padding: 14px 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.sing-more { padding: 10px 14px 16px; display: flex; flex-direction: column; align-items: stretch; gap: 12px; }
 .sing-more[hidden], .sing-row[hidden] { display: none; }
-.sing-more > [data-close] { position: absolute; top: 8px; right: 8px; }
+.sing-more-top { display: flex; align-items: center; justify-content: space-between; font: 800 1.1rem var(--font-display); }
+.sing-more [data-restart] { align-self: flex-start; min-height: 44px; }
 .sing-row > b { display: block; margin: 0 0 5px; font: 800 .88rem var(--font-body); color: var(--muted); }
 .sing-pills { display: flex; gap: 8px; flex-wrap: wrap; }
 .sing-pill { border: 2px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: 6px 12px;
   font: 800 .88rem var(--font-body); cursor: pointer; }
 .sing-more .sing-pill { padding: 6px 14px; min-height: 44px; font-size: .95rem; }
+@media (max-width: 480px) { /* a phone: the picture over the word, so three sounds still fit side by side */
+  .sing-kid:not(.notes) .sing-choice { flex-direction: column; gap: 3px; min-height: 72px; font-size: 1.05rem; }
+  .sing-more .sing-pills { gap: 6px; } .sing-more .sing-pill { padding: 6px 10px; }
+}
 .sing-head a:focus-visible, .sing-controls button:focus-visible { outline: 3px solid #d97706; outline-offset: 2px; }
 
 .sing-synthetic { text-align: center; margin: 10px 12px; }
@@ -447,8 +452,7 @@ body.bell-game .topbar { display: none; }
   .sing-ribbon { background: linear-gradient(180deg, #1b2236 0%, #222b44 68%, #2a2417 100%); }
   .sing-staff i { background: rgb(255 255 255 / .14); }
   .sing-ribbon.staffy { --ink: #f6e7c8; }
-  .sing-ribbon.staffy .sing-staff i, .sing-clef [data-keysig] { position: absolute; left: 40px; top: 0; }
-.sing-clef [data-keysig] b { position: absolute; font: 700 22px/1 "Noto Music", "Apple Symbols", "Segoe UI Symbol", serif; transform: translateY(-50%); }
+  .sing-ribbon.staffy .sing-staff i { background: rgb(255 255 255 / .5); }
 .sing-ribbon.staffy .sing-ledger { background: rgb(255 255 255 / .5); }
   .sing-ribbon.staffy .sing-clef { background: linear-gradient(90deg, #1b2236 70%, transparent); }
   .sing-rword { color: #f6e7c8; }
