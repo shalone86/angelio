@@ -7,7 +7,7 @@ import { churchYear } from "./church.js";
 import { ownSongs, withOwn, loadSongs, songsAnswered, fromStudio, PREVIEW_ID } from "./songs.js";
 import { PACE } from "./chant-pace.js";
 import * as A from "./audio.js";
-import { sungFor, clipTime, voicesFor, loadSung, VOICE_LABELS, SYNTHETIC_NOTE, bellDo, keepUp, isSteady, sungVerses } from "./sung.js";
+import { sungFor, clipTime, voicesFor, startVoice, keepVoice, loadSung, VOICE_LABELS, SYNTHETIC_NOTE, bellDo, keepUp, isSteady, sungVerses } from "./sung.js";
 
 const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ESC[c]);
@@ -314,7 +314,7 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
   let speedId = "easy";
   const langs = languagesOf(hymn);
   let lang = langs[0];
-  let voice = voicesFor(hymn, lang)[0]; // the first way it can sound (sung.js)
+  let voice = startVoice(hymn, lang); // the first way it can sound (sung.js)
   let voicePicked = false;
   const myLooks = looksFor(hymn), book = bookShift(hymn);
   const moved = () => (look === "book" && book ? book : null); // "As in the book": notes and sound move to the printed key
@@ -697,6 +697,7 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
     const all = voicesFor(hymn, lang);
     voicePicked = true;
     voice = all[(all.indexOf(voice) + 1) % all.length];
+    keepVoice(hymn, lang, voice); // the next song starts this way too
     voiceBtn.textContent = VOICE_LABELS[voice];
     paintTurns();
     if (playing) seek(curTime); // the other voice takes over from this spot
@@ -724,7 +725,7 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
     if (b.dataset.lang === lang) return;
     setPlaying(false);
     lang = b.dataset.lang;
-    if (!voicePicked || !voicesFor(hymn, lang).includes(voice)) voice = voicesFor(hymn, lang)[0];
+    if (!voicePicked || !voicesFor(hymn, lang).includes(voice)) voice = startVoice(hymn, lang);
     voiceBtn.textContent = VOICE_LABELS[voice];
     paintSynthetic();
     loopLine = -1;
@@ -760,7 +761,7 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
       if (was) setPlaying(true);
     }
     if (!alive || playing || voicePicked || !sungFor(hymn.id, lang)) return;
-    voice = voicesFor(hymn, lang)[0];
+    voice = startVoice(hymn, lang);
     voiceBtn.textContent = VOICE_LABELS[voice];
     paintTurns();
   });
