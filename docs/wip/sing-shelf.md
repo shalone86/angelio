@@ -17,7 +17,7 @@
 
 ## Verse 1, then "Now you sing!" (his pick, Jan 1, 2027)
 
-**Status:** built on branch `sing-turnaround`, not live. **Next step:** he looks at the branch; once it's merged, bring in his first verse 1 recording on the Studio's Hymns page.
+**Status:** built; merged into `claude/zen-newton-8qjmg8` (Jan 2), not live. **Next step:** his OK to go live, then bring in his first verse 1 recording on the Studio's Hymns page.
 
 ![Now you sing!](../img/songbook-now-you-sing.png)
 
