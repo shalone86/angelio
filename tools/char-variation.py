@@ -3179,6 +3179,11 @@ SOLDIERS = {
     # Martyrs under communism (Dec 2026): a guard of the state, about 1950: a gray-green coat with a belt, a peaked cap with a blue band
     "state-guard": dict(helmet=lambda x, y, d: "#2f4f8f" if d == 0 else None, armor=lambda x, y, z: "#2c2620" if z == 1 else "#d8b04a" if (x, z) == (3, 2) and y <= 3 else "#6f7862" if x % 2 else "#68715c", sleeve="#6f7862", legs="#26221e",
                         extra=lambda top: {**{(x, y, top): "#2f4f8f" for x in range(1, 6) for y in range(2, 6)}, **{(x, y, top + 1): "#6f7862" if (x + y) % 2 else "#68715c" for x in range(1, 6) for y in range(2, 6)}, **{(x, 1, top): "#1a1a1e" for x in range(2, 5)}}),
+    # The Union of Uzhhorod (Jan 2, 2027; "We'll need some Soviet military"): a Soviet soldier about 1945: a khaki tunic with a leather belt and a
+    # brass buckle, small dark red collar tabs, black boots, and the folded side cap. No star (his rule).
+    "soviet-soldier": dict(helmet=lambda x, y, d: "#77744a" if d == 0 else "#6a6740" if d == 1 and y <= 1 and 2 <= x <= 4 else None,
+                           armor=lambda x, y, z: ("#d8b04a" if x == 3 and y <= 3 else "#4e3420") if z == 1 else "#8a3038" if z == 3 and x in (2, 4) and y <= 3 else "#858253" if (x + z) % 2 else "#7d7a4c", sleeve="#7d7a4c", legs="#1e1c1e",
+                           extra=lambda top: {(3, y, top + 1): "#858253" if y % 2 else "#77744a" for y in range(1, 7)}),
     # prisoners in the cold north: a padded coat with stitched lines and a cap of gray fur; with a beard for the priests
     "north-prisoner": dict(helmet=lambda x, y, d: ("#8a8076" if (x + y) % 2 else "#7c7268") if d <= 1 else None, armor=lambda x, y, z: "#4a4e58" if x % 2 else "#565b66", sleeve="#50545f", legs="#3a322a"),
     "north-prisoner-beard": dict(body="man-beard", helmet=lambda x, y, d: ("#8a8076" if (x + y) % 2 else "#7c7268") if d <= 1 else None, armor=lambda x, y, z: "#4a4e58" if x % 2 else "#565b66", sleeve="#50545f", legs="#3a322a"),
@@ -4258,6 +4263,15 @@ MAKERS.update({"emperor-leo-idle": emperor_leo})
 MAKERS.update({"john-damascus-idle": john_damascus, "john-damascus-writing": lambda: john_damascus("writing"), "john-damascus-walk": lambda: john_damascus("walk"),
                "boy-emperor-idle": boy_emperor, "boy-emperor-walk": lambda: boy_emperor("walk"), "painter-giotto-idle": painter, "painter-florence-idle": lambda: painter(robe="#3f5f8a", cap="#2c3a5a"),
                "sculptor-michelangelo-idle": sculptor})
+
+
+# The Union of Uzhhorod (Jan 2, 2027). Blessed Theodore Romzha, as his photographs show him: a young bishop (35), dark hair, a short beard, a black
+# cassock with a purple sash, a gold cross on its chain. Bishop Basil Takach of Pittsburgh (1924): no beard, gray hair under the bishop's small
+# cap; his round glasses are drawn by the lesson (`glasses: true` on his cast line).
+CHAIN = {**CROSS, (2, 3, 3): GOLD, (4, 3, 3): GOLD}
+MAKERS.update({f"{_n}-{_q}": _f for _q in ("idle", "walk") for _n, _f in {
+    "bishop-romzha": lambda q=_q: clergy([CASSOCK] * 4, PURPLE, chest=CHAIN, beard=True, pose=q),
+    "bishop-takach": lambda q=_q: with_hat(lambda: clergy([CASSOCK] * 4, PURPLE, trim=PURPLE, chest=CHAIN, pose=q), "zucchetto-purple")}.items()})
 
 
 if __name__ == "__main__":

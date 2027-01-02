@@ -38,7 +38,7 @@ export const TOPICS = [
  * of the Catechism. In the week before a holy day, and on it, that day's lesson comes first instead (season.js HOLY_DAYS).
  * Always six: in a season or near a holy day the four parts take turns, three a day. Never another season's lesson. Each gets `from`, its label.
  */
-export function lessonsOfTheDay(lessons, courses, date = new Date()) {
+export function lessonsOfTheDay(lessons, courses, date = new Date(), { holyDays = true } = {}) {
   const day = dayNumber(date), se = seasonOn(date), now = new Map(lessons.filter((l) => !isClassic(l)).map((l) => [l.id, l]));
   if (new Date(day * 86400000).getUTCMonth() !== 9) for (const l of [...now.values()]) if (/halloween/i.test(l.title ?? "")) now.delete(l.id); // October only
   const used = new Set(), out = [];
@@ -46,7 +46,7 @@ export function lessonsOfTheDay(lessons, courses, date = new Date()) {
     const pool = list.filter((l) => l && !used.has(l.id)); if (!pool.length) return;
     const l = pool[day % pool.length]; used.add(l.id); out.push({ ...l, from });
   };
-  const inSeason = se.id !== "ordinary", holy = holyDayOn([...now.values()], date);
+  const inSeason = se.id !== "ordinary", holy = holyDays && holyDayOn([...now.values()], date);
   if (holy) add([holy.lesson], holy.label);
   else if (inSeason) add([...now.values()].filter((l) => matchesSeason(l, se.id)), se.label);
   let part = 0;

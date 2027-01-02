@@ -3,6 +3,7 @@
 import { SUBJECTS, APP_LIST } from "./apps.js";
 import { jingleOnce } from "./jingle.js";
 import { ofTheDay, lessonsOfTheDay } from "./day-picks.js";
+import { holyDaysShow } from "./season.js";
 import { inProgress, doneToday, TRACKS } from "./today.js";
 import { initGamepad } from "./gamepad.js";
 import "./say.js"; // 🔊 on the tiles
@@ -56,7 +57,7 @@ const faithTiles = document.querySelector("#faith .tiles");
 if (faithTiles) fetch("/watch/data/library.json").then((r) => r.json()).then((lib) => {
   const lessons = lib.lessons.filter((x) => !x.hidden), song = ofTheDay(lib.songs.filter((x) => !x.hidden), 3, today);
   faithTiles.insertAdjacentHTML("beforeend",
-    lessonsOfTheDay(lessons, lib.courses, today).map((l) => dayTile(`/faith/#/lesson/${l.id}`, l.from || "Lesson", l.title, l.poster)).join("")
+    lessonsOfTheDay(lessons, lib.courses, today, { holyDays: holyDaysShow() }).map((l) => dayTile(`/faith/#/lesson/${l.id}`, l.from || "Lesson", l.title, l.poster)).join("")
     + (song ? dayTile(`/faith/#/song/${song.id}`, "A song to watch", song.title, song.poster) : ""));
 }).catch(() => {});
 

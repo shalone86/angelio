@@ -1,0 +1,378 @@
+# Missions and Reform, lesson 4 (Jan 2027). Home base is Grandpa's study. It cuts away to a green valley in the Carpathians, the castle of Uzhhorod and its chapel, the same valley after the war, a village with its church locked, a kitchen at night, the doors open again, a steamship, and a steel town. The words are the ones he approved. Computer voices.
+title: "The Union of Uzhhorod"
+slug: the-union-of-uzhhorod
+status: draft
+course: history-missions-3d
+number: 4
+excerpt: >-
+  How the Byzantine Catholics of the Carpathian Mountains came into communion with Rome, and how they came to America. For kids.
+watch_id: history-union-of-uzhhorod-3d
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, easter-vigil-night, soldiers, saints, brave-martyrs, teachers-monks, history-saints, clean-monday, teachers-monks-2, knights-friars, middle-benedict, middle-sophia, middle-gregory, middle-slavs, middle-friars, knights-friars-2, history-saints, whole-world, missions-mexico, missions-voyages, whole-world-3, modern-hidden, missions-carpathians]
+kicker: Missions and Reform · Lesson 4
+voice:
+  speaker: "qwen:history"
+  speed: 0.9
+  respell: { Byzantine: Bizenteen, Takach: Tahkach, Blessed: Blessid, "1646": sixteen forty six, "1947": nineteen forty seven, "1949": nineteen forty nine, "1989": nineteen eighty nine, "1924": nineteen twenty four, "1969": nineteen sixty nine }
+  cast:
+    jesus: { speaker: "qwen:jesus", speed: 0.9 }
+    jp: { speaker: "qwen:men-saints", speed: 0.92 }
+    john: { speaker: "qwen:saint-john-old", speed: 0.92 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#17467a", "#3f8fc0", "#ffe2a0"]
+  lead: "The Union of"
+  title: "Uzhhorod"
+  cam: [0.0, 0.06, 1.0]
+  zoom: 1.4
+  lower: 20
+  hero:
+    - { kit: domes-window, scale: 1.0, pos: [0, -0.3, -1.2] }
+    - { figure: east-priest-cassock-idle, size: 1.5, pos: [-0.8, -0.14, 0.2], face: 0.3, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a" } }
+    - { kit: signed-letter, scale: 1.3, pos: [0.72, -0.05, 0.4] }
+
+stage:
+  set: grandpas-study
+  mouths: true               # small block mouths (his yes, Dec 28)
+  cast:
+    grandpa: { body: old-man, figure: old-man-idle, mark: host, hidden: true, poses: { sheet: old-man-poses }, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#8a5638", shirt: "#8c3b46", belt: "#3a2820", shoes: "#3a2a20" } }
+    kid: { body: child-girl, figure: child-girl-idle, mark: kid, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#f0c69a", dress: "#4a8ab8", shoes: "#3a2a20" } }
+    s1: { body: child, figure: child-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36", shirt: "#d8a030", shoes: "#3a2a20" } }
+    s2: { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a", dress: "#8a5ab0", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, hidden: true, title: "One in Jesus" }
+  away:
+    valley:
+      set: carpathian-valley
+      cast:
+        fr-v: { body: man-beard, figure: east-priest-cassock-idle, mark: priest, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#f0c69a" } }
+        v1: { body: woman, figure: woman-veil-idle, mark: f1, recolor: { "#f4efe6": "#f4efe6" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#f0c69a", dress: "#b8404a", belt: "#3a2a20", shoes: "#5a4030" } }
+        v2: { body: man-beard, figure: man-beard-idle, mark: f2, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a", shirt: "#f0e8d8", belt: "#5a3020", shoes: "#5a4030" } }
+        v3: { body: child-girl, figure: kerchief-girl-idle, mark: f5, recolor: { "#e8e4dc": "#e8c050", "#d8d0c0": "#5a7a5a" }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a" } }
+        v4: { body: old-man, figure: old-man-idle, mark: f3, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#e0b48c", shirt: "#f0e8d8", belt: "#4a3a2a", shoes: "#5a4030" } }
+        v5: { body: child, figure: child-idle, mark: f4, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#f0c69a", shirt: "#5a8a5a", shoes: "#3a2a20" } }
+      props:
+        song: { kit: song-notes, mark: priest, wide: 2.6, hidden: true }
+    castle:
+      set: uzhhorod-castle
+      cast:
+        c1: { body: man-beard, figure: east-priest-cassock-idle, mark: p1-in, walks: true, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#f0c69a" } }
+        c2: { body: man-beard, figure: east-priest-cassock-idle, mark: p2-in, walks: true, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c" } }
+        c3: { body: man-beard, figure: east-priest-cassock-idle, mark: p3-in, walks: true, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#f0c69a" } }
+        c4: { body: man-beard, figure: east-priest-cassock-idle, mark: p4-in, walks: true, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a" } }
+        c5: { body: man-beard, figure: east-priest-cassock-idle, mark: p5-in, walks: true, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#e0b48c" } }
+        c6: { body: man-beard, figure: east-priest-cassock-idle, mark: p6-in, walks: true, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#f0c69a" } }
+    chapel:
+      set: castle-chapel
+      cast:
+        bp-c: { body: man-beard, figure: east-bishop-idle, mark: bishop, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#e0b48c" } }
+        k1: { body: man-beard, figure: east-priest-cassock-idle, mark: signer, walks: true, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#f0c69a" } }
+        k2: { body: man-beard, figure: east-priest-cassock-idle, mark: q1, walks: true, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c" } }
+        k3: { body: man-beard, figure: east-priest-cassock-idle, mark: q2, walks: true, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#f0c69a" } }
+        k4: { body: man-beard, figure: east-priest-cassock-idle, mark: q3, walks: true, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a" } }
+    grow:
+      set: carpathian-valley
+      cast:
+        fr-g: { body: man-beard, figure: east-priest-cassock-idle, mark: priest, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c" } }
+        g1: { body: woman, figure: woman-veil-idle, mark: f1, recolor: { "#f4efe6": "#e8d8a8" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#f0c69a", dress: "#3f7a6a", belt: "#3a2a20", shoes: "#5a4030" } }
+        g2: { body: man-beard, figure: man-beard-idle, mark: f2, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c", shirt: "#f0e8d8", belt: "#5a3020", shoes: "#5a4030" } }
+        g3: { body: child-girl, figure: kerchief-girl-idle, mark: f5, recolor: { "#e8e4dc": "#d8584a", "#d8d0c0": "#4a6a8a" }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a" } }
+        g4: { body: man, figure: man-idle, mark: f3, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#f0c69a", shirt: "#e6dcc8", belt: "#5a3020", shoes: "#5a4030" } }
+        g5: { body: woman, figure: woman-veil-idle, mark: f4, recolor: { "#f4efe6": "#f4efe6" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c", dress: "#7a4a7a", belt: "#3a2a20", shoes: "#5a4030" } }
+    war:
+      set: carpathian-valley
+      late: true
+      cast:
+        romzha: { body: man-beard, figure: bishop-romzha-idle, mark: romzha, look: { eyes: "#2a1a10", hair: "#2e1c12", skin: "#f0c69a" } }
+        so1: { body: man, figure: soviet-soldier-idle, mark: s1-in, walks: true, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#f0c69a" } }
+        so2: { body: man, figure: soviet-soldier-idle, mark: s2-in, walks: true, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#e0b48c" } }
+        so3: { body: man, figure: soviet-soldier-idle, mark: s3, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c" } }
+        w1: { body: woman, figure: woman-veil-idle, mark: f3, recolor: { "#f4efe6": "#b8584a" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#f0c69a", dress: "#5a5a6a", belt: "#3a2a20", shoes: "#5a4030" } }
+        w2: { body: man, figure: man-idle, mark: f4, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c", shirt: "#6a7a8a", belt: "#5a3020", shoes: "#5a4030" } }
+    village:
+      set: tserkva-shut
+      cast:
+        father-v: { body: man-beard, figure: east-priest-cassock-idle, mark: priest-out, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a" } }
+        mom-v: { body: woman, figure: woman-veil-idle, mark: mom-out, recolor: { "#f4efe6": "#d8584a" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#f0c69a", dress: "#7a4a5a", belt: "#3a2a20", shoes: "#5a4030" } }
+        dad-v: { body: man, figure: man-idle, mark: dad-out, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c", shirt: "#6a7a8a", belt: "#5a3020", shoes: "#5a4030" } }
+        kid-v: { body: child-girl, figure: kerchief-girl-idle, mark: k1-out, recolor: { "#e8e4dc": "#c84a4a", "#d8d0c0": "#4a6a8a" }, look: { hair: "#c8903a", eyes: "#2a1a10", skin: "#f0c69a" } }
+        guard-1: { body: man, figure: state-guard-idle, mark: g1, pose: arms-crossed, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a" } }
+        guard-2: { body: man, figure: state-guard-idle, mark: g2, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e0b48c" } }
+    prayer:
+      set: hidden-room
+      cast:
+        pavlo-a: { body: man-beard, figure: man-beard-idle, mark: monk, walks: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c", shirt: "#6a6a5a", belt: "#5a3020", shoes: "#5a4030" } }
+        f-1: { body: woman, figure: woman-veil-idle, mark: f1, hidden: true, pose: pray-standing, recolor: { "#f4efe6": "#c85a4a" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#f0c69a", dress: "#5a6a4a", belt: "#3a2a20", shoes: "#5a4030" } }
+        f-2: { body: man, figure: man-idle, mark: f2, hidden: true, pose: pray-standing, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c", shirt: "#5a5a74", belt: "#5a3020", shoes: "#5a4030" } }
+        f-3: { body: old-man, figure: old-man-idle, mark: f3, hidden: true, pose: pray-standing, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#f0c69a", shirt: "#6a5a4a", belt: "#4a3a2a", shoes: "#5a4030" } }
+        f-4: { body: child-girl, figure: kerchief-girl-idle, mark: f4, hidden: true, pose: pray-standing, recolor: { "#e8e4dc": "#e8c050", "#d8d0c0": "#5a7a5a" }, look: { hair: "#c8903a", eyes: "#2a1a10", skin: "#f0c69a" } }
+        father-p: { body: man-beard, figure: east-priest-phelonion-idle, mark: priest, hidden: true, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a" } }
+      props:
+        board: { kit: loose-board, mark: board }
+        altar: { kit: secret-altar, mark: table, hidden: true }
+        notes: { kit: song-notes, mark: f1, wide: 2.4, hidden: true }
+    free:
+      set: tserkva-free
+      cast:
+        father-f: { body: man-beard, figure: east-priest-phelonion-idle, mark: priest, look: { hair: "#c8c6c2", eyes: "#2a1a10", skin: "#f0c69a" } }
+        mom-f: { body: woman, figure: woman-veil-idle, mark: mom, recolor: { "#f4efe6": "#f4efe4" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#f0c69a", dress: "#c85a4a", belt: "#3a2a20", shoes: "#5a4030" } }
+        dad-f: { body: man, figure: man-idle, mark: dad, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c", shirt: "#f0e8d8", belt: "#5a3020", shoes: "#5a4030" } }
+        k-f1: { body: child, figure: child-idle, mark: k1, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a", shirt: "#4a8ab0", shoes: "#3a2a20" } }
+        k-f2: { body: child-girl, figure: kerchief-girl-idle, mark: k2, recolor: { "#e8e4dc": "#f0c040", "#d8d0c0": "#c84a4a" }, look: { hair: "#c8903a", eyes: "#2a1a10", skin: "#f0c69a" } }
+        pavlo-f: { body: man-beard, figure: monk-orthodox-skufia-idle, mark: monk, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#e0b48c" } }
+      props:
+        song-f: { kit: song-notes, mark: priest, wide: 3.2, hidden: true }
+    ship:
+      set: steamer-deck
+      cast:
+        d-dad: { body: man, figure: man-idle, mark: dad, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#f0c69a", shirt: "#7a6a50", belt: "#5a3020", shoes: "#5a4030" } }
+        d-mom: { body: woman, figure: woman-veil-idle, mark: mom, recolor: { "#f4efe6": "#e8e2d4" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#f0c69a", dress: "#4a6a8a", belt: "#3a2a20", shoes: "#5a4030" } }
+        d-k1: { body: child, figure: child-idle, mark: k1, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a", shirt: "#b85a3a", shoes: "#3a2a20" } }
+        d-k2: { body: child-girl, figure: kerchief-girl-idle, mark: k2, recolor: { "#e8e4dc": "#d8584a", "#d8d0c0": "#4a7a5a" }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a" } }
+        d-gran: { body: grandmother, figure: grandmother-veil-idle, mark: gran, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#e0b48c", dress: "#6a4a6a" } }
+        d-man: { body: man-beard, figure: man-beard-idle, mark: man, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c", shirt: "#4a5a4a", belt: "#5a3020", shoes: "#5a4030" } }
+    town:
+      set: steel-town
+      cast:
+        takach: { body: man, figure: bishop-takach-idle, mark: bishop-in, walks: true, glasses: true, look: { eyes: "#2a1a10", hair: "#a8a49c", skin: "#f0c69a" } }
+        t1: { body: man, figure: man-idle, mark: w1, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#f0c69a", shirt: "#5a6a80", belt: "#5a3020", shoes: "#5a4030" } }
+        t2: { body: woman, figure: woman-veil-idle, mark: w2, recolor: { "#f4efe6": "#d8c8e0" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#f0c69a", dress: "#8a5a7a", belt: "#3a2a20", shoes: "#5a4030" } }
+        t3: { body: man-beard, figure: man-beard-idle, mark: w3, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c", shirt: "#6a5040", belt: "#5a3020", shoes: "#5a4030" } }
+        t4: { body: woman, figure: woman-hat-idle, mark: w4, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#f0c69a", dress: "#3f7a7a", belt: "#3a2820", shoes: "#2e2420" } }
+        t5: { body: old-man, figure: old-man-idle, mark: w5, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#f0c69a", shirt: "#6a5a4a", belt: "#4a3a2a", shoes: "#5a4030" } }
+        t6: { body: child-girl, figure: child-girl-idle, mark: kid1, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a", dress: "#e0a040", shoes: "#3a2a20" } }
+        t7: { body: child, figure: child-idle, mark: kid2, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c", shirt: "#4a8a6a", shoes: "#3a2a20" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: title, card: title }
+
+  - id: lead-1
+    say: "Welcome, dear friends! Do you see these mountains? They are called the Carpathians. The people here learned the faith from the East, in the tradition of Saints Cyril and Methodius. They sang the Divine Liturgy, and they loved their icons. But in those days, East and West were apart. People remembered that Jesus had prayed"
+    pad: -0.15
+    cues:
+      - { at: 0, camera: wide, card: none, show: [grandpa, kid, board], grandpa: wave, kid: hands-back }
+      - { at: Do you, go: valley, camera: hills }
+      - { at: The people here, camera: wide, ease: 4, fr-v: bless, v5: { head: right } }
+      - { at: They sang, camera: near, ease: 4, show: [song], fr-v: hands-up, v1: { sing: true }, v2: { sing: true }, v3: { sing: true } }
+      - { at: and they loved, v4: cross-east, v3: pray-standing }
+      - { at: But in, hide: [song], camera: wide, ease: 4, fr-v: { pose: stand, head: down }, v1: { sing: false, head: down }, v2: { sing: false }, v3: { sing: false } }
+      - { at: People remembered, fr-v: { pose: pray-standing, head: ahead }, v1: { head: ahead } }
+
+  - id: quote-1
+    say: "that they may all be one"
+    voices: { "that they": jesus }
+    quote: { cite: "John 17:21", highlight: "all be one" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: card, ease: 4 }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: "And some of the priests in these mountains wanted that, too."
+    pad: 0.15
+    cues:
+      - { at: 0, camera: wide, ease: 3, fr-v: { pose: stand, head: nod }, v2: hands-back }
+
+  - id: pray-q
+    say: "How did the people of the Carpathians pray? In the Byzantine way, with the Divine Liturgy? Only in Latin? Or they did not know how to pray?"
+    ask:
+      choose:
+        - { text: "In the Byzantine way, with the Divine Liturgy", say: "In the Byzantine way, with the Divine Liturgy" }
+        - { text: "Only in Latin", say: "Only in Latin" }
+        - { text: "They did not know how to pray", say: "Or they did not know how to pray" }
+      answer: 1
+      recap: { say: "How did the people of the Carpathians pray? In the Byzantine way, with the Divine Liturgy? Only in Latin? Or they did not know how to pray?", q: "How did the people of the Carpathians pray?", cues: [{ at: 0, grandpa: hands-back, kid: stand }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }
+
+  - id: lead-2
+    say: "On April 24, 1646, sixty-three priests walked up to the castle in a city called Uzhhorod. They went into the church there. They promised to be one with the Pope, and they signed their names. And they went on praying in the Byzantine way! Pope Saint John Paul the Second said that this day"
+    pad: -0.15
+    cues:
+      - { at: 0, go: castle, camera: wide, c1: { walk: p1, speed: 0.62 }, c2: { walk: p2, speed: 0.62 }, c3: { walk: p3, speed: 0.62 }, c4: { walk: p4, speed: 0.62 }, c5: { walk: p5, speed: 0.62 }, c6: { walk: p6, speed: 0.62 } }
+      - { at: They went, go: chapel, camera: wide, bp-c: bless, k2: pray-standing, k3: pray-standing }
+      - { at: They promised, bp-c: stand, k1: pray-standing }
+      - { at: and they signed, camera: table, ease: 3, light: sign.names, k1: { pose: hold-low, head: down } }
+      - { at: And they went, camera: wide, ease: 3, k1: { walk: d1, pose: stand } }
+      - { at: Pope Saint, k2: { walk: signer, pose: hold-low }, k3: stand }
+
+  - id: quote-2
+    say: "was the mustard seed of the Gospel which grew with time into a tree"
+    voices: { "was the": jp }
+    quote: { cite: "Pope Saint John Paul the Second, 1996", highlight: "mustard seed" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: card, ease: 4 }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: "A mustard seed is tiny. At first it was only a few priests, and not everybody agreed. But slowly, year after year, more parishes joined them."
+    pad: 0.15
+    cues:
+      - { at: 0, go: grow, camera: wide, fr-g: hold-out, g4: arms-crossed }
+      - { at: and not, g4: { head: left }, g2: think }
+      - { at: But slowly, fr-g: bless, g2: hands-back, g1: pray-standing, g3: hands-up }
+      - { at: more parishes, g4: { pose: stand, head: ahead }, g5: wave }
+
+  - id: castle-q
+    say: "How many priests came to the castle? One million? Sixty-three? Or two?"
+    ask:
+      choose:
+        - { text: "One million", say: "One million" }
+        - { text: "Sixty-three", say: "Sixty-three" }
+        - { text: "Two", say: "Or two" }
+      answer: 2
+      recap: { say: "How many priests came to the castle? One million? Sixty-three? Or two?", q: "How many priests came to the castle?", cues: [{ at: 0, grandpa: think, kid: hands-back }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }
+
+  - id: lead-3
+    say: "The tree grew strong. But then came a hard time. After the Second World War, the Soviet army held these mountains, and the Communist government wanted this Church to disappear. Bishop Theodore Romzha would not leave the Pope, or his people. In 1947, he was killed for it. We call him Blessed Theodore. In 1949, the churches were taken away. So people prayed in secret, for forty years! And God helped them"
+    pad: -0.15
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: But then, kid: { eyes: sad }, grandpa: { mouth: straight } }
+      - { at: After the, go: war, camera: wide, so1: { walk: s1, speed: 0.7 }, so2: { walk: s2, speed: 0.7 }, w1: { eyes: sad, mouth: sad }, w2: { mouth: straight }, romzha: { mouth: straight } }
+      - { at: Bishop Theodore, camera: near, ease: 4, romzha: hold-out, so3: arms-crossed }
+      - { at: or his, romzha: bless }
+      - { at: In 1947, romzha: { pose: pray-standing }, w2: { head: down } }
+      - { at: We call, romzha: { head: up } }
+      - { at: In 1949, go: village, camera: wide, guard-1: point, mom-v: { eyes: sad, mouth: sad }, kid-v: { eyes: sad, mouth: sad }, dad-v: { head: down } }
+      - { at: So people, go: prayer, camera: wide, show: [f-1, f-2, f-3, f-4, father-p, altar], light: prayer.curtains }
+      - { at: And God, father-p: hands-up, pavlo-a: pray-standing }
+
+  - id: quote-3
+    say: "to preserve the wealth of their Eastern tradition"
+    voices: { "to preserve": jp }
+    quote: { cite: "Pope Saint John Paul the Second, 1996", highlight: "Eastern tradition" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: card, ease: 4 }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: "In 1989, they could pray in the open again."
+    pad: 1.2
+    cues:
+      - { at: 0, go: free, camera: wide, light: [free.doors, free.bells], show: [song-f], father-f: hands-up, k-f1: hands-up, k-f2: hands-up, toll: 1, sfx: door }
+
+  - id: secret-q
+    say: "What did the people do when their churches were taken away? They forgot about God? They prayed in secret? Or they all became sailors?"
+    ask:
+      choose:
+        - { text: "They forgot about God", say: "They forgot about God" }
+        - { text: "They prayed in secret", say: "They prayed in secret" }
+        - { text: "They all became sailors", say: "Or they all became sailors" }
+      answer: 2
+      recap: { say: "What did the people do when their churches were taken away? They forgot about God? They prayed in secret? Or they all became sailors?", q: "What did the people do when their churches were taken away?", cues: [{ at: 0, grandpa: hands-back, kid: stand }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: { pose: think, eyes: normal } }
+
+  - id: lead-4
+    say: "Long before that, many families had crossed the ocean to America. They worked in the mines and the steel mills, and they built churches with three-bar crosses. In 1924, they were given their own bishop, Basil Takach. And in 1969, the bishop in Pittsburgh became an archbishop, for all the Byzantine Catholics in America whose families came from these mountains. Ukrainian Catholics have an archbishop too, in Philadelphia."
+    pad: 0.15
+    cues:
+      - { at: 0, go: ship, camera: wide, d-dad: hands-back }
+      - { at: many families, d-k1: point, d-k2: wave, d-mom: { head: right } }
+      - { at: They worked, go: town, camera: wide, t1: wave }
+      - { at: and they built, camera: domes, ease: 4 }
+      - { at: In 1924, camera: wide, ease: 3, takach: { walk: bishop, speed: 1.15, pose: bless }, t1: { head: left }, t2: { head: left }, t5: wave }
+      - { at: And in, camera: near, ease: 4, t3: hands-back, t6: hands-up }
+      - { at: for all, takach: stand, t2: pray-standing }
+      - { at: Ukrainian, camera: wide, ease: 4, t6: stand, t7: wave }
+
+  - id: quote-4
+    say: "What unites us is much greater than what divides us"
+    voices: { "What unites": john }
+    quote: { cite: "Pope Saint John the Twenty-third", highlight: "What unites us" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: card, ease: 4 }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: "And our Orthodox brothers and sisters, who come from the same mountains, love Jesus, too. We pray that one day we will all be one."
+    pad: 0.15
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: hold-out, kid: stand }
+      - { at: We pray, grandpa: pray-standing, kid: pray-standing }
+
+  - id: city-q
+    say: "Where is the archbishop for the families from these mountains? Hollywood? The North Pole? Or Pittsburgh?"
+    ask:
+      choose:
+        - { text: "Hollywood", say: "Hollywood" }
+        - { text: "The North Pole", say: "The North Pole" }
+        - { text: "Pittsburgh", say: "Or Pittsburgh" }
+      answer: 3
+      recap: { say: "Where is the archbishop for the families from these mountains? Hollywood? The North Pole? Or Pittsburgh?", q: "Where is the archbishop for the families from these mountains?", cues: [{ at: 0, grandpa: think, kid: stand }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }
+
+  - id: teach
+    say: "Now you're the teacher. What did we learn about the Union of Uzhhorod? Which sentence goes on the board? It was the name of a train. They had to stop singing the Divine Liturgy. Or, we can be one with the Pope, and still pray in the Byzantine way?"
+    ask:
+      choose:
+        - { text: "It was the name of a train.", say: "It was the name of a train" }
+        - { text: "They had to stop singing the Divine Liturgy.", say: "They had to stop singing the Divine Liturgy" }
+        - { text: "We can be one with the Pope, and still pray in the Byzantine way.", say: "we can be one with the Pope, and still pray in the Byzantine way" }
+      answer: 3
+      write: board
+      hold: 4
+      then: { kid: reach, s1: wave }
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], grandpa: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: hands-back, s2: stand }
+      - { at: What did, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board, kid: { head: up }, grandpa: hands-back }
+      - { at: They had, s2: think }
+
+  - id: taught
+    say: Your class learned it! You're a wonderful teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, grandpa: stand, s1: arms-crossed, s2: wave }
+      - { at: "You're a", grandpa: point, s2: stand }
+
+  - id: remember
+    say: Let's remember! Three quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, grandpa: stand }
+
+  - id: goodbye
+    say: "Great remembering! This week, pray an Our Father for all Christians in the East. God bless you! See you next time!"
+    cues:
+      - { at: 0, camera: end, grandpa: { walk: end-host, pose: stand }, kid: stand, s1: { walk: end-a, speed: 1.7, pose: stand }, s2: { walk: class-c, speed: 1.2 } }
+      - { at: 1.4, s2: { walk: end-b, speed: 1.5, pose: hands-back } }
+      - { at: This week, grandpa: point, kid: hands-back }
+      - { at: See you, grandpa: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: jpu, label: "Pope Saint John Paul II: Apostolic Letter for the 350th anniversary of the Union of Uzhorod, 1996", url: "https://www.vatican.va/content/john-paul-ii/en/apost_letters/1996/documents/hf_jp-ii_apl_19960418_union-uzhorod.html" }
+  - { id: jn17, label: "John 17 (NRSV-CE)", url: "https://www.biblegateway.com/passage/?search=John+17&version=NRSVCE" }
+  - { id: uus, label: "Pope Saint John Paul II: Ut Unum Sint, 1995", url: "https://www.vatican.va/content/john-paul-ii/en/encyclicals/documents/hf_jp-ii_enc_25051995_ut-unum-sint.html" }
+  - { id: pit, label: "The Byzantine Catholic Archeparchy of Pittsburgh: our history", url: "https://www.archpitt.net/archeparchy-of-pittsburgh-history/" }
+  - { id: phl, label: "The Ukrainian Catholic Archeparchy of Philadelphia: our history", url: "https://ukrcatholic.org/our-faith/our-history/history-of-the-archeparchy-of-philadelphia" }
+
+claims:
+  - says: "The people of the Carpathians had the faith from the East, in the tradition of Saints Cyril and Methodius, and some of their priests wanted communion with Rome."
+    in: [lead-1, quote-1, explain-1, pray-q]
+    quotes:
+      - { from: jn17, cite: "John 17:21", text: "that they may all be one" }
+  - says: "On April 24, 1646, sixty-three priests were received into communion with Rome in the church of Uzhhorod's castle; the Union grew slowly."
+    in: [lead-2, quote-2, explain-2, castle-q, teach]
+    quotes:
+      - { from: jpu, cite: "Letter for the Union of Uzhorod, 1", text: "in the church of the Castle of Uzhorod, 63 Byzantine-rite priests" }
+      - { from: jpu, cite: "Letter for the Union of Uzhorod", text: "was the mustard seed of the Gospel which grew with time into a tree" }
+  - says: "Blessed Theodore Romzha gave his life in 1947; the Church was suppressed in 1949, prayed in secret, and came into the open again in 1989."
+    in: [lead-3, quote-3, explain-3, secret-q]
+    quotes:
+      - { from: jpu, cite: "Letter for the Union of Uzhorod", text: "did not hesitate to offer his life for the sheep of his flock" }
+      - { from: jpu, cite: "Letter for the Union of Uzhorod", text: "to preserve the wealth of their Eastern tradition" }
+  - says: "Families came to America; Bishop Basil Takach was named in 1924, and Pittsburgh became an archeparchy in 1969. Philadelphia has the Ukrainian archbishop."
+    in: [lead-4, quote-4, explain-4, city-q, goodbye]
+    quotes:
+      - { from: uus, cite: "Ut Unum Sint 20", text: "What unites us is much greater than what divides us" }

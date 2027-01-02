@@ -867,7 +867,7 @@
     // the cast: his characters. Stand-ins are built here only until his <body>-poses.vox files are loaded instead.
     const cast = {};
     for (const [name, c] of Object.entries(lesson.stage.cast || {})) {
-      const fig = (opts.figures && opts.figures[name]) || (c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), false, c.poseCells, { bob: c.bob, ash: c.ash, tattoo: c.tattoo, walks: c.walks || tl.cues.some((q) => q[name]?.walk), lamp: c.halo !== "add", halo: (c.halo === "add" ? true : c.halo) ?? (isAngel(c) || undefined), angel: isAngel(c), robe: risenRobe(c), glow, eyes: c.look?.eyes ?? "#0066ff", hair: c.look?.hair ?? "#255359", skin: c.look?.skin, crown: c.crown, up: c.pose === "hands-up" || tl.cues.some((q) => q[name] === "hands-up" || q[name]?.pose === "hands-up"), uses: usesOf(name, c) }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name));
+      const fig = (opts.figures && opts.figures[name]) || (c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), false, c.poseCells, { bob: c.bob, ash: c.ash, tattoo: c.tattoo, glasses: c.glasses, walks: c.walks || tl.cues.some((q) => q[name]?.walk), lamp: c.halo !== "add", halo: (c.halo === "add" ? true : c.halo) ?? (isAngel(c) || undefined), angel: isAngel(c), robe: risenRobe(c), glow, eyes: c.look?.eyes ?? "#0066ff", hair: c.look?.hair ?? "#255359", skin: c.look?.skin, crown: c.crown, up: c.pose === "hands-up" || tl.cues.some((q) => q[name] === "hands-up" || q[name]?.pose === "hands-up"), uses: usesOf(name, c) }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name));
       const mark = set.marks[c.mark];
       fig.group.position.set(...mark.pos);
       fig.group.rotation.y = mark.face ?? 0;
@@ -876,7 +876,7 @@
     }
     // people in an away scene (`stage.away.<name>.cast`): his characters there, on that scene's marks (`lie: true` lies down)
     for (const a of Object.values(away)) for (const [name, c] of Object.entries(a.spec.cast || {})) {
-      const fig = c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), c.lie, c.poseCells, { bob: c.bob, ash: c.ash, tattoo: c.tattoo, walks: c.walks || tl.cues.some((q) => q[name]?.walk), lamp: c.halo !== "add", halo: (c.halo === "add" ? true : c.halo) ?? (isAngel(c) || undefined), angel: isAngel(c), robe: risenRobe(c), glow, eyes: c.look?.eyes ?? "#0066ff", hair: c.look?.hair ?? "#255359", skin: c.look?.skin, crown: c.crown, up: c.pose === "hands-up" || tl.cues.some((q) => q[name] === "hands-up" || q[name]?.pose === "hands-up"), uses: usesOf(name, c) }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name);
+      const fig = c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), c.lie, c.poseCells, { bob: c.bob, ash: c.ash, tattoo: c.tattoo, glasses: c.glasses, walks: c.walks || tl.cues.some((q) => q[name]?.walk), lamp: c.halo !== "add", halo: (c.halo === "add" ? true : c.halo) ?? (isAngel(c) || undefined), angel: isAngel(c), robe: risenRobe(c), glow, eyes: c.look?.eyes ?? "#0066ff", hair: c.look?.hair ?? "#255359", skin: c.look?.skin, crown: c.crown, up: c.pose === "hands-up" || tl.cues.some((q) => q[name] === "hands-up" || q[name]?.pose === "hands-up"), uses: usesOf(name, c) }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name);
       a.scene.add(fig.group); glowFigure(THREE, fig, c.glow, c.glowAmount);
       cast[name] = { ...fig, spec: c, home: c.mark, marks: a.set.marks, solids: a.set.solids, ground: a.set.ground, place: Object.keys(away).find((k) => away[k] === a) };
     }
@@ -1020,7 +1020,7 @@
         if (typeof v === "string") { prev = pose; pose = v; poseAt = c.t; continue; }
         if (v.pose) { prev = pose; pose = v.pose; poseAt = c.t; }
         if (v.tilt != null) { tiltFrom = tilt; tilt = v.tilt; tiltAt = c.t; }
-        if (v.eyes != null) { if ((v.eyes === "angry") !== (eyeLook === "angry")) madAt = c.t; eyeLook = v.eyes; }                            // `eyes: sad` (a tear runs down), `eyes: closed` (asleep: the lids stay down), `eyes: angry` (tilted down to the middle, dark brows, a red face; his note, Dec 24), `eyes: normal`
+        if (v.eyes != null) { if ((v.eyes === "angry") !== (eyeLook === "angry")) madAt = c.t; eyeLook = v.eyes; }                            // `eyes: sad` (a tear runs down), `eyes: grave` (the same sad eyes with no tear: Jesus on the cross; his note, Jan 2), `eyes: closed` (asleep: the lids stay down), `eyes: angry` (tilted down to the middle, dark brows, a red face; his note, Dec 24), `eyes: normal`
         if (v.mouth != null) mouthLook = v.mouth === "auto" ? null : v.mouth;   // `mouth: smile` (a name of MOUTHS), until `mouth: auto`: his feelings choose it again
         if (v.burned) burnAt = c.t;                                      // `burned: true`: his face turns red, until he is healed
         if (v.sick != null) { if (v.sick) { if (!sickLook || wellAt != null) sickAt = c.t; sickLook = v.sick; wellAt = null; } else if (wellAt == null) wellAt = c.t; }   // `sick: true` (or a look of SICK): he is sick, until `heal: true` or `sick: false`
@@ -1872,6 +1872,9 @@
         const chin = cells.filter((c) => Math.abs(c[0] - xmid) <= 0.5 * big && Math.abs(c[1] - ymid + big) <= 0.5 * big && c[2] >= zf - big && c[2] <= zf + 1.5 * big).sort((a, b) => b[2] - a[2])[0];
         if (chin) mouthSpots.push({ host, x: xmid, y: ymid - big - oy, z: chin[2] + 0.5 - oz, big, on: chin[3], skin: near ? near[3] : chin[3], baby: !!baby });
       }
+      // `glasses: true` on a cast entry (or a color): thin round frames before both eyes, a bridge, and the bars to his ears, riding on the head (Bishop Takach, Jan 2)
+      if (opts.glasses) { const c = typeof opts.glasses === "string" ? opts.glasses : "#c9a24a", zg = (zf + 0.5 - oz) * V + 0.07 * big * V, bar = (x, y, w, h, d = 0.07, z = zg) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w * big * V, h * big * V, d * big * V), new THREE.MeshLambertMaterial({ color: c })); m.position.set((xmid + x * big) * V, (ymid + y * big - oy) * V, z); m.userData.ignoreBounds = true; host.add(m); }, T = 0.085;
+        for (const g of groups) { const x = (g.reduce((a, q) => a + q[0], 0) / g.length - xmid) / big, R = 0.66, s = Math.sign(x); for (const k of [-1, 1]) { bar(x, k * R, 0.8, T); bar(x + k * R, 0, T, 0.8); for (const j of [-1, 1]) { bar(x + k * 0.47, j * 0.57, 0.2, T); bar(x + k * 0.57, j * 0.47, T, 0.2); } } bar(s * (Math.abs(x) + R + 0.42), 0.18, 0.84, T); } bar(0, 0.1, Math.max(0.1, 2 * (Math.abs(groups[0].reduce((a, q) => a + q[0], 0) / groups[0].length - xmid) / big - 0.66)), T); }
       // Ash Wednesday (`ash: true` on a cast entry): a small smudged cross of ashes on the forehead, over the eyes, riding on the head
       if (opts.ash) for (const [x, y, k] of ASH) { const m = new THREE.Mesh(plane, flatMat(k ? "#3c3734" : "#5a504a", 2)); m.scale.set(ASH_V * big * V, ASH_V * big * V, 1); m.position.set((xmid + x * ASH_V * big) * V, (ymid + (1 + y * ASH_V) * big - oy) * V, (zf + 0.5 - oz) * V + 0.02 * V); m.userData.ignoreBounds = true; host.add(m); }
     }
@@ -1879,7 +1882,7 @@
     function eyes(mode, t) {
       for (const e of eyeList) {
         // asleep: the block itself is the lid (the lid's color all the way round), so no dark edge shows from the side
-        const mad = mode === "angry", sadNow = mode === "sad" || mad, shut = mode === "closed";   // the angry eye is the sad one tilted the other way, under a brow, with no tear
+        const mad = mode === "angry", sadNow = mode === "sad" || mode === "grave" || mad, shut = mode === "closed";   // the angry eye is the sad one tilted the other way, under a brow, with no tear
         if (sadNow) e.sad.rotation.z = mad ? e.tilt : -e.tilt; e.brow.visible = mad;
         if (!!e.shut !== shut) { e.shut = shut; illNow = -1; e.shine.visible = !shut; if (e.mode === sadNow) { shut ? col.set(e.skin).multiplyScalar(0.86) : col.set(e.dark); for (const j of e.idx) e.mesh.setColorAt(j, col); if (e.mesh.instanceColor) e.mesh.instanceColor.needsUpdate = true; } }
         if (e.mode !== sadNow) {
@@ -1893,7 +1896,7 @@
         const big = mode === "wide";
         if (!!e.big !== big) { e.big = big; e.wide.visible = big; e.shine.visible = !shut;   // a blink right then had hidden the shine, and nothing brought it back (his note on Saint Maximilian, Dec 26)
           const k = big ? 0.42 : 0.3; e.shine.scale.set(k * e.w * V, k * e.h * V, 1); e.shine.position.y = (e.y0 + (big ? 1.02 : 0.74) * e.h) * V; }
-        if (e.tear) { e.tear.visible = sadNow && !mad; if (sadNow && !mad) { const p = (t * 0.45) % 1; e.tear.position.y = (e.y0 + (-0.2 - p * 0.6) * e.h) * V; e.tear.material.opacity = p < 0.85 ? 1 : (1 - p) / 0.15; } }
+        if (e.tear) { e.tear.visible = mode === "sad"; if (mode === "sad") { const p = (t * 0.45) % 1; e.tear.position.y = (e.y0 + (-0.2 - p * 0.6) * e.h) * V; e.tear.material.opacity = p < 0.85 ? 1 : (1 - p) / 0.15; } }
       }
     }
     // His face turns red and back (his note, Dec 24: the emperor's burned face): k 0 (his own skin) to 1 (red). Only the head's skin.
@@ -3020,7 +3023,7 @@
     const group = new THREE.Group(), body = new THREE.Group(), box = [], piece = (v, into, p, what = "body") => { const g = new THREE.Group(), L = fine1(v); if (p) g.position.set(...p); if (L) { g.add(L.mesh); box.push([L.mesh, L.pts, what]); } into.add(g); return g; }, fine1 = (v) => { if (!v?.m.size) return null; const L = root.LessonCore.voxels.fineLayer(1); for (const [x, y, z, c] of v.m.values()) L.set(x, y, z, c); const mesh = L.mesh(THREE, { under: true }); mesh.position.x = -0.5; return { mesh, pts: supports([...v.m.values()]) }; };
     body.scale.setScalar(D); group.add(body); piece(V.body, body); const head = piece(V.head, body, at.head, "head"), ears = (V.ears || []).map((v, k) => piece(v, head, at.ears[k], "head")), legs = V.legs.map((v, k) => piece(v, body, at.legs[k], "leg")), tail = V.tail ? piece(V.tail, body, at.tail) : null;
     const shut = lids.map(([x, y, z, w, h, d, c]) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshLambertMaterial({ color: c })); m.position.set(x, y, z); m.visible = false; head.add(m); return m; });
-    const tick = alive(THREE, { group, body, u: D, s, kind, voxel: true, rider, reach, dip, tailUp, legs, L0: legs.map((l) => l.position.y), tail, head, H: [at.head[1], at.head[2]], ears, lids: shut, belly, C: middle, box }, { acts, still }); return { group, tick };
+    const tick = alive(THREE, { group, body, u: D, s, kind, voxel: true, rider, reach, dip, tailUp, legs, L0: legs.map((l) => l.position.y), tail, head, H: [at.head[1], at.head[2]], ears, lids: shut, belly, C: middle, box }, { acts, still }); return { group, tick, head };
   }
 
   // ───────── 4d. critters: one or two animals that come by now and then outside (his note, Dec 18) ─────────

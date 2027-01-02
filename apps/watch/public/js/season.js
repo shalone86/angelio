@@ -158,6 +158,9 @@ export const HOLY_DAYS = [
   { lesson: "history-guadalupe-3d", name: "Our Lady of Guadalupe", on: (y) => utc(y, 12, 12) },
   { lesson: "what-is-christmas-3d", name: "Christmas", on: (y) => utc(y, 12, 25) },
 ];
+/** Off until he has seen it: till then the week before a holy day shows only with `?date=2027-03-24` in the address. */
+export const HOLY_DAYS_LIVE = false;
+export const holyDaysShow = () => HOLY_DAYS_LIVE || (typeof location !== "undefined" && new URLSearchParams(location.search).has("date"));
 /** The holy day whose lesson is out on a day: { lesson, name, label }, or null. On the day itself it wins; two that are coming take turns, a day each.
  *  `lessons`: the library's list (a hidden or missing lesson is never picked). */
 export function holyDayOn(lessons, date = new Date()) {

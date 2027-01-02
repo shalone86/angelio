@@ -7,8 +7,8 @@ export const HISTORY = { emoji: "🏰", title: "History", blurb: "The story of t
 export const HISTORY_COURSES = ["early-church", "middle-ages", "missions-and-reform", "modern"];
 export const isHistoryCourse = (c) => HISTORY_COURSES.includes(c?.id);
 
-/** The order the courses are learned in: the four parts of the catechism (what we believe, celebrate, live and pray), then the two great seasons. */
-export const LEARNING = ["believe", "celebrate", "live", "pray", "advent-christmas", "lent-easter"];
+/** The order the courses are learned in: the four parts of the catechism (what we believe, celebrate, live and pray), then the two great seasons, then holy art. */
+export const LEARNING = ["believe", "celebrate", "live", "pray", "advent-christmas", "lent-easter", "icons"];
 
 /** The two season courses go through the Church's year, not in the order the videos were made. A lesson not named here keeps its place at the end. */
 export const YEAR = {

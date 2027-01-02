@@ -167,6 +167,8 @@
       head.position.set(0, 3 - 1.05 * nap - 0.5 * lick, 1.2 + 0.35 * nap + 0.3 * lick); head.rotation.set(Math.sin(idle * 0.9) * 0.03 + lick * (0.55 + Math.sin(idle * 9) * 0.12), (w(2, 5) - w(7, 10)) * 0.5 + lick * 0.35, 0); P.leg3.rotation.x = -Math.PI / 2 + 0.06 - lick * (0.45 + Math.sin(idle * 9) * 0.08); P.tail.rotation.set(-1.92, Math.sin(idle * 1.3) * 0.4 + Math.sin(idle * 0.6) * 0.2, 0); } };
   }
 
+  root.LessonCore.studyTools = { bookcase, put, glowAt, chairCat, asProp, WALNUT, GOLD, OAK, DARK };   // for the other classroom (icons.js)
+
   /** The hill town outside the round window: a dome church and a church with a bell tower side by side, houses, cypresses, far blue hills. */
   function town(THREE, scene) {
     const L = fineLayer(0.1), far = fineLayer(0.3), CZ = -13;

@@ -692,11 +692,11 @@
     ],
     [
      4.54,
-     4.82,
+     5.175,
      "icon"
     ]
    ],
-   "dur": 5.32
+   "dur": 5.675
   },
   "quote-2": {
    "text": "should be written not arbitrarily but only according to iconographic canons",
@@ -704,61 +704,61 @@
    "words": [
     [
      0.2,
-     0.68,
+     0.325,
      "should"
     ],
     [
-     0.68,
-     0.86,
+     0.325,
+     0.505,
      "be"
     ],
     [
-     0.86,
-     1.2,
+     0.505,
+     0.845,
      "written"
     ],
     [
-     1.2,
-     1.82,
+     0.845,
+     1.465,
      "not"
     ],
     [
-     1.82,
-     2.82,
+     1.465,
+     2.465,
      "arbitrarily"
     ],
     [
-     2.82,
-     3.2,
+     2.465,
+     2.845,
      "but"
     ],
     [
-     3.2,
-     3.64,
+     2.845,
+     3.285,
      "only"
     ],
     [
-     3.64,
-     4.06,
+     3.285,
+     3.705,
      "according"
     ],
     [
-     4.06,
-     4.36,
+     3.705,
+     4.005,
      "to"
     ],
     [
-     4.36,
-     5.28,
+     4.005,
+     4.925,
      "iconographic"
     ],
     [
-     5.28,
-     6.53,
+     4.925,
+     6.175,
      "canons"
     ]
    ],
-   "dur": 7.06
+   "dur": 6.705
   },
   "explain-2": {
    "text": "Canons are rules, handed down from teacher to student. So you can walk into a Byzantine church anywhere in the world, and you will know Saint Nicholas right away!",

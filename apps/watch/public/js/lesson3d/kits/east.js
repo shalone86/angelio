@@ -256,7 +256,8 @@
     const az = -4.25;
     box(0.95, 0.8, 0.72, "#f2ead6", 0, 0.4, az); box(0.98, 0.06, 0.76, "#d8a840", 0, 0.82, az);
     box(0.24, 0.06, 0.32, "#d8a840", 0, 0.88, az + 0.05, { emissive: new THREE.Color("#3a2a08") });
-    box(0.04, 0.5, 0.04, "#d8a840", 0, 1.3, az - 0.25); box(0.24, 0.04, 0.04, "#d8a840", 0, 1.42, az - 0.25);
+    // the altar cross stands on the Holy Table on its own foot, with its three bars (it floated 20 cm above it: his note, Jan 1, 2027)
+    { const L = root.LessonCore.voxels.fineLayer(0.0125), G = ["#d8a840", "#cc9a34", "#e4b850"], g = (x, y, z) => G[(x * 5 + y * 3 + z + 600) % 3]; for (const [x0, y0, z0, x1, y1, z1] of [[-6, 0, -4, 6, 2, 4], [-4, 2, -3, 4, 4, 3], [-2, 4, -2, 2, 56, 2], [-5, 48, -1, 5, 51, 1], [-10, 39, -1, 10, 42, 1]]) for (let x = x0; x < x1; x++) for (let y = y0; y < y1; y++) for (let z = z0; z < z1; z++) L.set(x, y, z, g(x, y, z)); for (let x = -6; x < 6; x++) for (let y = 0; y < 3; y++) for (let z = -1; z < 1; z++) L.set(x, 20 - Math.round(x * 0.45) + y, z, g(x, y, z)); const m = L.mesh(THREE, { under: true, mat: { emissive: new THREE.Color("#3a2a08") } }); m.position.set(0, 0.85, az - 0.25); scene.add(m); }
     const altarFlames = [];
     for (const x of [-0.32, 0.32]) {
       box(0.04, 0.22, 0.04, "#f2e2b0", x, 0.96, az - 0.2);
@@ -287,7 +288,7 @@
     [-2.2, 0, 2.2].forEach((x, idx) => addWallIcon(["icon-nativity", "icon-resurrection", "icon-pentecost"][idx], x, 3.35, dz - 0.12, Math.PI, idx + 2, 0.8, 1.15, 1.45, false));
 
     box(2.0, 0.35, 0.1, "#d8a840", 0, 1.95, -2.84, { emissive: new THREE.Color("#3a2a08") });
-    box(0.08, 0.7, 0.08, "#d8a840", 0, 3.55, -2.9); box(0.42, 0.08, 0.08, "#d8a840", 0, 3.68, -2.9);
+    box(0.08, 0.86, 0.08, "#d8a840", 0, 3.47, -2.9); box(0.42, 0.08, 0.08, "#d8a840", 0, 3.68, -2.9);
     // behind the doors: the altar's warm glow + overhead dome light shafts pouring from the dome opening
     const altarL = new THREE.PointLight("#ffcc80", 1.05, 5); altarL.position.set(0, 1.4, -4.1); scene.add(altarL);
     domeBeam(THREE, scene, [-1.4, 6.8, -1.5], [-0.8, 0.1, -1.2]);

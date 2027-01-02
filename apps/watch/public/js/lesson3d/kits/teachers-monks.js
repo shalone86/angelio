@@ -67,7 +67,7 @@
     for (let z = -D; z <= 0; z++) for (let y = 0; y <= H; y++) for (const s of [-X, X]) { const win = mod(z, 22) > 8 && mod(z, 22) < 14 && y > 18 && y < 32; v.set(s - (win ? Math.sign(s) : 0), y, z, win ? "#f6dc92" : y === H || y < 3 ? "#5a3d22" : W(z + 70, y)); }
     for (let k = 0; k <= 50; k++) for (let z = -D - 5; z <= 5; z++) { const x = Math.round((X + 5) * (1 - k / 50)), y = H - 6 + k; for (const s of [-1, 1]) for (let t = 0; t < 3; t++) v.set(s * Math.max(0, x - t), y, z, k % 5 === 4 ? "#5c4a3a" : hash(z >> 2, k, s + 3) > 0.9 ? "#8a9a5a" : pick(["#85705a", "#7a6650", "#907a64"], (z + (Math.floor(k / 5) & 1) * 3) >> 2, Math.floor(k / 5), s)); }
     const cross = (cx, cy, z, s, c) => { for (let k = -5 * s; k <= 5 * s; k++) for (let t = 0; t < 2; t++) { v.set(cx + t, cy + k, z, c); if (Math.abs(k) <= 3 * s + 1) v.set(cx + k, cy + s + t, z, c); } for (let x = -6; x <= 6; x++) for (let y = -6; y <= 6; y++) { const d = Math.hypot(x, y); if (d <= 3.6 && d > 2.5) v.set(cx + x, cy + s + y, z, c); } };
-    cross(0, H + 58, 3, 2, "#e2b85a"); cross(0, 43, 1, 1, "#e2b85a"); for (let x = -13; x <= 13; x++) for (let z = 1; z <= 6; z++) v.set(x, 0, z, pick(GREY, x >> 2, z >> 1));
+    cross(0, H + 53, 3, 2, "#e2b85a"); cross(0, 43, 1, 1, "#e2b85a"); for (let x = -13; x <= 13; x++) for (let z = 1; z <= 6; z++) v.set(x, 0, z, pick(GREY, x >> 2, z >> 1));
     return v;
   };
   // Brigid's cross of green rushes: a woven square, four arms each a step to the side, their ends tied

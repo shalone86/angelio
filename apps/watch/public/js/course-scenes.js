@@ -567,6 +567,30 @@ export const SCENES = {
       for (const [x, y, c] of [[11, 6, "#e8486a"], [21, 6, "#ff9ab8"]]) rose(v, x, y, 2, 3, c);
     },
   },
+  icons: {
+    label: "Icons and Sacred Art", note: "A gold icon with a three-bar cross on a painter's easel, a stained glass rose window in a stone arch, pots of paint, brushes in a jar, and a candle.",
+    sky: ["#8a3414", "#ffcf94"], props: ["icon on an easel", "stained glass window", "paint pots", "brushes", "candle"],
+    build(v) {
+      plate(v, "#d8b48a", { edge: "#8a5a30" });
+      const gold = tex("#f0c048", 0.06), frame = tex("#a8642c", 0.08), wood = tex("#7a4a26", 0.08), stone = tex("#e6dcc6", 0.05), red = tex("#9c2a2a", 0.06);
+      // the stone arch with its rose window and two tall lights, at the back on the right
+      for (let x = 17; x <= 30; x++) for (let z = 2; z <= 27; z++) { const d = Math.hypot(x - 23.5, z - 20); if (z > 20 ? d <= 7 : true) v.box(x, 24, z, x, 26, z, stone); }
+      const GL = ["#d8304a", "#2f6fd0", "#f2b430", "#3f9a5a", "#7a4ac0", "#e8703a"];
+      for (let x = 18; x <= 29; x++) for (let z = 15; z <= 26; z++) { const a = x - 23.5, b = z - 20, d = Math.hypot(a, b); if (d > 4.9) continue; const k = Math.floor((Math.atan2(b, a) / (2 * Math.PI) + 1) * 12) % 12; v.set(x, 24, z, d < 1.2 ? "#ffe08a" : d > 2.6 && d < 3.3 ? "#3a3440" : GL[(k + (d > 3 ? 2 : 0)) % 6]); for (const y of [25, 26]) v.del(x, y, z); }
+      for (const x0 of [19, 25]) for (let x = x0; x < x0 + 3; x++) for (let z = 4; z <= 12; z++) { if (z === 12 && x !== x0 + 1) continue; v.set(x, 24, z, z % 4 === 0 ? "#3a3440" : GL[(x + (z >> 2) * 2) % 6]); for (const y of [25, 26]) v.del(x, y, z); }
+      v.box(16, 23, 2, 31, 27, 3, tex("#cfc2a6", 0.05));
+      // the easel
+      v.line([3, 12, 2], [6, 15, 25], wood, 1); v.line([17, 12, 2], [14, 15, 25], wood, 1); v.line([10, 23, 2], [10, 16, 24], wood, 1); v.box(3, 11, 8, 17, 13, 8, wood);
+      // the icon: a wooden frame, a gold field, the three-bar cross
+      v.box(4, 12, 9, 16, 13, 24, frame); v.box(5, 11, 10, 15, 11, 23, gold); for (let x = 5; x <= 15; x++) for (let z = 10; z <= 23; z++) if (x === 5 || x === 15 || z === 10 || z === 23) v.set(x, 11, z, red);
+      v.box(10, 11, 11, 10, 11, 22, "#5a1a1a"); v.box(9, 11, 21, 11, 11, 21, "#5a1a1a"); v.box(7, 11, 18, 13, 11, 18, "#5a1a1a"); for (const [x, z] of [[8, 15], [9, 14], [10, 14], [11, 13], [12, 13]]) v.set(x, 11, z, "#5a1a1a");
+      for (const [x, z] of [[7, 21], [13, 21]]) v.box(x, 11, z, x, 11, z, "#2f6fd0");
+      // pots of paint in front, a jar of brushes, a candle
+      [[7, 7, "#d8304a"], [12, 5, "#2f6fd0"], [17, 5, "#f2b430"]].forEach(([x, y, c]) => { v.disc(x, y, 2, 2, tex("#f4ead8", 0.04)); v.disc(x, y, 3, 2, tex("#f4ead8", 0.04)); v.disc(x, y, 4, 2, tex("#e0d2b8", 0.04)); v.disc(x, y, 4, 1.2, c); });
+      v.cone(21, 10, 2, 7, 2.2, 2.2, tex("#4a7a9a", 0.06)); for (const [dx, dy, h, c] of [[-1, 0, 8, "#d8304a"], [1, 0, 9, "#3f9a5a"], [0, 1, 11, "#2f6fd0"]]) { v.line([21, 10, 7], [21 + dx * 2, 10 + dy, 7 + h - 2], "#c08a4a"); v.box(21 + dx * 2, 10 + dy, 6 + h, 21 + dx * 2, 10 + dy, 7 + h, c); }
+      candle(v, 27, 9, 2, 7, "#fffdf2"); v.box(25, 8, 2, 29, 10, 2, gold);
+    },
+  },
 };
 
 /** The checklist slug of a scene. */
@@ -583,7 +607,7 @@ export const COURSE_SCENE_ITEMS = Object.entries(SCENES).map(([id, s]) => ({
 // Which course gets which scene: by its id, else by words in its id and title.
 const BY_ID = { advent: "advent", "advent-christmas": "christmas", "lent-easter": "easter", celebrate: "sacraments", lent: "lent", easter: "easter", prayer: "prayer", angels: "angels", "intro-to-byzantine-rite": "byzantine", "all-about-popes": "popes",
   "catholic-saints-for-boys": "saints-boys", "catholic-saints-for-girls": "saints-girls", "catholic-comics": "comics", believe: "believe",
-  live: "live", "early-church": "early-church", "middle-ages": "middle-ages", "missions-and-reform": "missions", modern: "modern" };
+  live: "live", "early-church": "early-church", "middle-ages": "middle-ages", "missions-and-reform": "missions", modern: "modern", icons: "icons" };
 const WORDS = [[/celebrate|feast|liturgical year/, "celebrate"], [/advent/, "advent"], [/christmas|nativity/, "christmas"], [/lent\b|ash wednesday/, "lent"], [/easter|holy week|resurrection|tomb/, "easter"],
   [/pray|rosary|mary|marian/, "prayer"], [/angel/, "angels"], [/byzantine|eastern|iconostasis|liturgy/, "byzantine"], [/pope|papacy|peter/, "popes"],
   [/saint.*(girl|women|sister)|(girl|women|sister).*saint/, "saints-girls"], [/saint.*(boy|men|brother)|(boy|men|brother).*saint/, "saints-boys"], [/saint/, "saints"],
