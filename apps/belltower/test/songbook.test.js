@@ -2,10 +2,11 @@ import { parseLine } from "../public/js/notes.js";
 // Songbook tests: lyrical hymns filtered cleanly and monotonic beat-aligned note timelines.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { singableHymns, buildTrack, noteWords, HOLD, VERSE_GAP, lineSpan, noteShape, staffY, STAFF, LOOKS, looksFor, bookShift, KEYS, ledgersAt, shelvesFor, shelfOf, markSung, lineEnds } from "../public/js/songbook.js";
+import { singableHymns, buildTrack, noteWords, HOLD, VERSE_GAP, lineSpan, noteShape, staffY, STAFF, LOOKS, looksFor, bookShift, KEYS, ledgersAt, shelvesFor, shelfOf, markSung, lineEnds, savedLook, keepLook, lookOf, LOOK_KEY, KID_SOUNDS } from "../public/js/songbook.js";
 import { cardOf } from "../public/js/song-card.js";
 import { PACE } from "../public/js/chant-pace.js";
-import { isSteady } from "../public/js/sung.js";
+import { isSteady, voicesFor } from "../public/js/sung.js";
+import { isKidKey } from "../public/js/kit/kids.js";
 import { build, OUT } from "../../../tools/chant-pace.mjs";
 import { readFileSync } from "node:fs";
 import { HYMNS, languagesOf, syllables, versesOf } from "../public/js/hymns.js";
@@ -232,4 +233,21 @@ test("the gold star: every line sung to its end, in any order; a line passed ove
   const skipped = new Set();
   for (let t = ends[6] + 1; t <= track.totalSec + 0.5; t += 1 / 60) markSung(skipped, ends, t);
   assert.deepEqual([...skipped], [7]);
+});
+
+test("the song screen: kids' buttons in view, the rest behind the gear, and each child keeps their own notes", () => {
+  const store = (init = {}) => { const m = new Map(Object.entries(init)); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) }; };
+  assert.ok(isKidKey(LOOK_KEY), "each child keeps their own");
+  assert.deepEqual(savedLook(store()), { on: "", kind: "staff" }, "plain colors until a child picks");
+  assert.deepEqual(savedLook(store({ "belltower:songlook": "ink" })), { on: "notes", kind: "ink" }, "the device's older pick still counts");
+  assert.deepEqual(savedLook(store({ "belltower:songlook": "names" })), { on: "names", kind: "staff" });
+  assert.deepEqual(savedLook(store({ "belltower:songlook": "colors" })), { on: "", kind: "staff" });
+  for (const junk of ["{", "null", "7", '{"on":"x","kind":4}']) assert.deepEqual(savedLook(store({ [LOOK_KEY]: junk })), { on: "", kind: "staff" }, junk);
+  const s = store({ "belltower:songlook": "ink" }); keepLook({ on: "", kind: "book" }, s);
+  assert.deepEqual(savedLook(s), { on: "", kind: "book" }, "a child's pick wins over the older one");
+  assert.equal(lookOf({ on: "notes", kind: "book" }, { key: "G" }), "book");
+  assert.equal(lookOf({ on: "notes", kind: "book" }, {}), "ink", "no printed key: plain notes");
+  assert.equal(lookOf({ on: "", kind: "ink" }, {}), "colors");
+  const ids = voicesFor({ id: "x" }, "en", { x: { en: { src: "a" } } }).filter((v) => v !== "both").sort();
+  assert.deepEqual(KID_SOUNDS.map((k) => k.id).sort(), ids, "every sound has a kid's button (the two at once is behind the gear)");
 });

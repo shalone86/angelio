@@ -43,9 +43,9 @@ export async function start(win = globalThis) {
   await null; await document.fonts?.ready;
   const [a, b] = SKY[hymn.fun ? "fun" : shelfOf(hymn)] ?? ["#1d4f68", "#4a8fa8"]; document.body.style.background = `linear-gradient(${a}, ${b}) fixed`;
 
-  const toggle = $("[data-toggle]"), voiceBtn = $("[data-voice-mode]");
-  const lang = () => $("[data-lang].on")?.dataset.lang ?? languagesOf(hymn)[0], voice = () => Object.keys(VOICE_LABELS).find((v) => VOICE_LABELS[v] === voiceBtn.textContent);
-  const sound = (v) => { for (let n = 0; n < 5 && voice() !== v; n++) voiceBtn.click(); };        // the Songbook's own button goes through them all
+  const toggle = $("[data-toggle]");
+  const lang = () => $("[data-lang].on")?.dataset.lang ?? languagesOf(hymn)[0], voice = () => $(".sing-stage").dataset.voiceNow;
+  const sound = (v) => { if (voice() !== v) $(`[data-sound="${v}"]`).click(); };                   // the Songbook's own buttons, one for each
   const pace = (slow) => $(`[data-speed="${slow ? "slow" : "easy"}"]`).click();
   const play = (yes) => { if (yes !== on) toggle.click(); on = yes; draw(); show(); };
   const settle = () => { const all = tvVoices(hymn, lang()); sound(all.includes(kept.sound) ? kept.sound : all[0]); };
