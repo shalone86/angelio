@@ -685,37 +685,36 @@
    *  HD ("really low poly", his next note); slow, one step lighter, and that sharp isn't tried again. Anywhere else nothing changes.
    *  Lighter that isn't quicker goes back (then it's not the picture that is slow). ?fps=1 shows the numbers in a corner, ?fps=0 hides them.
    *  `ease` (Which Way, Lord? and the lessons, slow on his iPad, Jan 1, 2027): a phone, tablet or computer starts at its best picture, and only when it can't keep up
-   *  goes a step down EASE: fewer pixels, then quick shadows (the soft ones are about 3/4 of the work), drawn every other frame, then fewer pixels again. It stays there for the visit (no going back and
-   *  forth). When even the last step is no quicker, the picture isn't what is slow (a battery saver holds it at 30): back to the best one.
+   *  goes a step down EASE: no shadows and fewer pixels, then fewer pixels again ("do we even need shadows?", Jan 2: no, and they are most of the work).
+   *  It stays there (no going back and forth) and starts there next time, for a week. When even the last step is no quicker, the picture isn't what is slow (a battery saver holds it at 30): back to the best one.
    *  ready(now, scene): draw this frame? ratio(h, most): pixels per page pixel. took(think, draw): how long they took, for the corner. */
   const PACE = [{ h: 1080, every: 2 }, { h: 900, every: 2 }, { h: 720, every: 2 }, { h: 540, every: 3 }, { h: 432, every: 0 }], PACE0 = 2;
-  const EASE = [{ k: 1, every: 1 }, { k: 0.8, every: 1 }, { k: 0.8, every: 2, quick: true }, { k: 0.6, every: 2, quick: true }], EASE_LOW = 0.75;   // never under 3/4 of a page pixel
+  const EASE = [{ k: 1, shadows: true }, { k: 0.8, shadows: false }, { k: 0.6, shadows: false }], EASED = "angelio-ease2", EASE_LOW = 0.75;   // never under 3/4 of a page pixel
   function pace(THREE, renderer, { tv = onTv(), ease = false, changed = () => {} } = {}) {
-    const keep = (k, v) => { try { const at = k === "angelio-pace5" ? localStorage : sessionStorage; if (v !== undefined) at.setItem(k, v); return at.getItem(k); } catch { return null; } };   // how sharp it got is remembered for next time
+    const keep = (k, v) => { try { const at = k === "angelio-pace5" || k === EASED ? localStorage : sessionStorage; if (v !== undefined) at.setItem(k, v); return at.getItem(k); } catch { return null; } };   // how sharp it got is remembered for next time
     const ask = typeof location === "undefined" ? null : /[?&]fps=([01])/.exec(location.search)?.[1]; if (ask) keep("angelio-fps", ask);
     let level = tv ? Math.min(PACE.length - 1, Math.max(0, Number(keep("angelio-pace5") ?? PACE0) || 0)) : -1, top = 0, last = 0, n = 0, sum = 0, before = 0, settled = false, scene = null, since = 0, count = 0, tag = null, seen = 0, seenAt = 0, think = 0, draw = 0, frames = 0, framesAt = 0, tall = 0;
     const lighter = () => PACE[level], shadows = () => { renderer.shadowMap.enabled = !!lighter().every; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true; };
     if (tv) { quick = true; renderer.shadowMap.type = THREE.BasicShadowMap; renderer.debug.checkShaderErrors = false; shadows(); } else renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    let step = 0, slow = 0, gaps = [], eased = tv || !ease;                       // slow: how slow it was at the best picture; eased: done trying
-    const madeFor = new WeakMap();                                      // each scene's shadows, as they were last made: a lesson's other rooms change when it cuts to them
-    function freshen(sc) { const type = renderer.shadowMap.type; if ((madeFor.get(sc) ?? THREE.PCFSoftShadowMap) !== type) sc.traverse((o) => { for (const x of [].concat(o.material ?? [])) x.needsUpdate = true; }); madeFor.set(sc, type); }
-    function easeTo(to, sc) {
-      step = to; keep("angelio-ease", to); const e = EASE[to], m = renderer.shadowMap, type = e.quick ? THREE.BasicShadowMap : THREE.PCFSoftShadowMap;
-      m.autoUpdate = e.every === 1; m.needsUpdate = true;
-      m.type = type; if (sc) freshen(sc);
-      gaps = []; since = last; changed();
-    }
+    let step = 0, slow = 0, gaps = [], eased = tv || !ease;            // slow: how slow it was at the best picture; eased: done trying
+    const madeFor = new WeakMap();                                      // was each scene last made with shadows? A lesson's other rooms change when it cuts to them
+    function freshen(sc) { if (!sc) return; const on = renderer.shadowMap.enabled; if ((madeFor.get(sc) ?? true) !== on) sc.traverse((o) => { for (const x of [].concat(o.material ?? [])) x.needsUpdate = true; }); madeFor.set(sc, on); }
+    const setStep = (to) => { step = to; renderer.shadowMap.enabled = EASE[to].shadows; };
+    function easeTo(to, sc) { setStep(to); keep(EASED, `${to} ${Date.now()}`); freshen(sc); gaps = []; since = last; changed(); }
     function easing(now, sc) {
-      if (sc !== scene) { scene = sc; since = now; gaps = []; count = 0; freshen(sc); }
-      const gap = now - last; last = now; if (EASE[step].every > 1 && count++ % EASE[step].every === 0) renderer.shadowMap.needsUpdate = true;
-      if (eased || now - since < 1500 || gap > 1000) return;             // a scene just built, or the page was away
+      if (sc !== scene) { scene = sc; since = now; gaps = []; freshen(sc); }
+      const gap = now - last; last = now;
+      if (eased || now - since < 1500 || gap > 1000) return;            // a scene just built, or the page was away
       gaps.push(gap); if (gaps.length < 50 && (gaps.length < 8 || now - since < 4000)) return;
       const even = gaps.sort((a, b) => a - b).slice(0, Math.floor(gaps.length * 0.9)), is = even.reduce((a, b) => a + b) / even.length;   // without the odd hiccup
       gaps = []; if (is < 21) return;                                   // 48 a second or more is fine
       if (!step) slow = is;
-      if (step < EASE.length - 1) easeTo(step + 1, sc); else { eased = true; if (slow && is > slow * 0.92) easeTo(0, sc); }
+      if (step < EASE.length - 1) easeTo(step + 1, sc); else { eased = true; if (slow && is > slow * 0.92) { easeTo(0, sc); keep(EASED, `held ${Date.now()}`); } }
     }
-    if (!eased) { const was = Number(keep("angelio-ease")) || 0; if (EASE[was] && was) easeTo(was); }
+    if (!eased) {                                                       // how it went last time: a slow one starts light for a week, a held one isn't tried again for an hour
+      const [was, at] = (keep(EASED) ?? "").split(" "), ago = Date.now() - Number(at);
+      if (was === "held") eased = ago < 36e5; else if (EASE[was] && ago < 7 * 864e5) setStep(Number(was));   // (only noted: the page isn't ready to be told yet)
+    }
     function go(to, sc) {
       const had = renderer.shadowMap.enabled; level = to; keep("angelio-pace5", level); shadows();
       if (had !== renderer.shadowMap.enabled) sc?.traverse((o) => { for (const m of [].concat(o.material ?? [])) m.needsUpdate = true; });

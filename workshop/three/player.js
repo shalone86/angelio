@@ -741,12 +741,12 @@
   }
   function stopAudio() { if (!src) return; const run = src; src = null; for (const n of run.nodes) { try { n.stop(); } catch (e) {} n.disconnect(); } }
   // the music, live: its own loop that keeps going through questions; only pause (or the end) stops it
-  let mus = null, musGain = null;
+  let mus = null, musGain = null, musAt = -1;
   function startMusic() {
     if (mus || !actx || !musicLoop) return;
     const buf = actx.createBuffer(2, musicLoop.channels[0].length, musicLoop.sampleRate);
     musicLoop.channels.forEach((d, ch) => buf.getChannelData(ch).set(d));
-    musGain = actx.createGain(); musGain.gain.setValueAtTime(0, actx.currentTime); musGain.connect(actx.destination);
+    musAt = -1; musGain = actx.createGain(); musGain.gain.setValueAtTime(0, actx.currentTime); musGain.connect(actx.destination);
     mus = actx.createBufferSource(); mus.buffer = buf; mus.loop = true; mus.connect(musGain);
     mus.start(0, intoMusic());
   }
@@ -754,6 +754,7 @@
   function duckMusic() {                                                // under the voice while words are spoken, up a little between
     if (!musGain) return;
     const v = (MUSIC.volume ?? 0.3) * (speaking(t) && !waiting ? 1 : MUSIC.lift ?? 1.5);
+    if (v === musAt) return; musAt = v;                                 // only when it changes: one a picture piled up by the thousand (scratchy on his iPad, Jan 2)
     musGain.gain.setTargetAtTime(v, actx.currentTime, 0.25);
   }
   // How much of the lesson was really played (in pieces of 5 seconds, up to the quiz), so Watch & Sing can tell watching from skipping to the
