@@ -17,13 +17,14 @@
 
 ## Verse 1, then "Now you sing!" (his pick, Jan 1, 2027)
 
-**Status:** built on branch `sing-turnaround`, not live. **Next step:** he looks at the branch; once it's merged, bring in his first verse 1 recording on the Studio's Hymns page.
+**Status:** built; merged into `claude/zen-newton-8qjmg8` (Jan 2), live Jan 2. **Next step:** he brings in his first verse 1 recording on the Studio's Hymns page.
 
 ![Now you sing!](../img/songbook-now-you-sing.png)
 
 - **Does:** a recording can sing verse 1 only (`verses: 1` in `sung.json`). After it, the bells play the tune's closing phrase, "Now you sing!" shows,
   and the bells carry the other verses. Studio → Hymns has "Verse 1 only / All verses", and a key for a recording brought in from elsewhere.
-- **Don't want it?** 🙌 Turnaround (beside the sound button, remembered) goes straight into the next verse. Bells or Choir alone never have it.
+- **Starts on bells** until a child picks another way on a song with a recording; then every such song starts that way for that child.
+- **Don't want it?** 🙌 Turnaround (beside the sound button, remembered for each child; on branch `sing-turnaround`, not live yet) goes straight into the next verse. Bells or Choir alone never have it.
 - **Doesn't:** say "Now you sing!" out loud; change hymns whose recording sings every verse, or hymns with one verse.
 - **Not checked:** a real iPhone; how the turnarounds sound on each tune (his ear decides).
 - **Code:** `turnaroundOf` and `buildTrack({ voiced })` in `songbook.js`, `sungVerses` in `sung.js`; the recording keeps its place because verse 1's times don't move.

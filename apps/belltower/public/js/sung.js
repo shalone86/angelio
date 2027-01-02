@@ -71,6 +71,21 @@ export const voicesFor = (hymn, lang = "en", all = live) => {
   const coded = hymn?.eastern || hymn?.chant ? ["choir", "bells"] : ["bells", "choir"];
   return sungFor(hymn?.id, lang, all) ? ["bells", "both", "sung", "choir"] : coded;
 };
+/**
+ * Each child's own pick (Jan 2, 2027: Dad likes the bells first, his daughter the voice): a song with a recording starts the way
+ * this child last set one. The key ends in ":v1", so "Who's playing?" keeps one for each kid (kit/kids.js).
+ */
+export const PICK_KEY = "belltower-songvoice:v1";
+const box = () => { try { return globalThis.localStorage ?? null; } catch { return null; } };
+export function startVoice(hymn, lang = "en", all = live, store = box()) {
+  const ways = voicesFor(hymn, lang, all);
+  if (!sungFor(hymn?.id, lang, all)) return ways[0];
+  try { const { voice } = JSON.parse(store.getItem(PICK_KEY)) ?? {}; return ways.includes(voice) ? voice : ways[0]; } catch { return ways[0]; }
+}
+/** Only a pick made on a song with a recording counts: elsewhere there is no voice to choose. */
+export function keepVoice(hymn, lang, voice, all = live, store = box()) {
+  if (sungFor(hymn?.id, lang, all)) try { store.setItem(PICK_KEY, JSON.stringify({ voice })); } catch { /* not kept */ }
+}
 /** For grown-ups, under a hymn whose voice is a clone (his ask, Dec 29, 2026). A hymn he records himself doesn't show it. */
 export const SYNTHETIC_NOTE = "For grown-ups: the vocals on this hymn are synthetic and for reference only.";
 export const VOICE_LABELS = { sung: "🎤 Voice", both: "🎤🔔 Voice + Bells", choir: "🎶 Choir", bells: "🔔 Bells" };

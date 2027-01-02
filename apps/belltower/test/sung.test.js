@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { SUNG, sungFor, clipTime, voicesFor, fromStudio, loadSung, bellDo, keepUp, sungVerses, VOICE_LABELS } from "../public/js/sung.js";
+import { SUNG, sungFor, clipTime, voicesFor, startVoice, keepVoice, PICK_KEY, fromStudio, loadSung, bellDo, keepUp, sungVerses, VOICE_LABELS } from "../public/js/sung.js";
 import { HYMNS, languagesOf } from "../public/js/hymns.js";
 import { buildTrack, singableHymns, samePlace, TURN_MAX } from "../public/js/songbook.js";
 
@@ -87,4 +87,16 @@ test("a recording of verse 1 only: the bells play a turnaround, then the kids' v
     assert.ok(Math.abs(samePlace(off, t, off.part.next + 3) - (t.part.next + 3)) < 1e-6, "switched on in verse 2: the same note");
     assert.equal(buildTrack(h, 1, lang, { only: 1 }).totalSec, first.at(-1).t1, `${h.id}: the Studio's guide for verse 1 stops there`);
   }
+});
+
+test("a song with a recording starts the way this child last set one; bells until they pick", async () => {
+  const { isKidKey } = await import("../public/js/kit/kids.js").catch(() => import("../../../kit/kids.js"));
+  assert.ok(isKidKey(PICK_KEY), "each child keeps their own");
+  const m = new Map(), store = { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) }, all = { a: { en: { src: "a" } }, b: { en: { src: "b" } } };
+  assert.equal(startVoice({ id: "a" }, "en", all, store), "bells");
+  keepVoice({ id: "x" }, "en", "choir", all, store); assert.equal(m.size, 0, "no recording, nothing kept");
+  keepVoice({ id: "a" }, "en", "sung", all, store);
+  assert.equal(startVoice({ id: "b" }, "en", all, store), "sung");
+  assert.equal(startVoice({ id: "x", chant: true }, "en", all, store), "choir", "no recording: as before");
+  m.set(PICK_KEY, "junk"); assert.equal(startVoice({ id: "a" }, "en", all, store), "bells");
 });
