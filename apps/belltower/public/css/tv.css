@@ -2,8 +2,9 @@
 .tv-sing { height: 100vh; overflow: hidden; color: #fff; }
 .tv-sing #app { padding: 0; margin: 0; max-width: none; }
 .tv-sing .sing-stage { max-width: none; margin: 0; gap: 0; display: block; }
-.tv-sing .sing-controls, .tv-sing .sing-nav, .tv-sing .sing-hint, .tv-sing .sing-done, .tv-sing .sing-head .icon-btn, .tv-sing .sing-vnum { display: none !important; }
+.tv-sing .sing-controls, .tv-sing .sing-hint, .tv-sing .sing-done, .tv-sing .sing-head .icon-btn, .tv-sing .sing-vnum { display: none !important; }
 .tv-sing .sing-head { position: absolute; left: 40px; right: 40px; top: 18px; }
+.tv-sing .sing-head, .tv-sing .sing-title-box { display: block; } .tv-sing .sing-head::after { display: none; }
 .tv-sing .sing-title-box { text-align: left; }
 .tv-sing .sing-title-box h1 { font-size: 27px; color: #ffd257; }
 .tv-sing .sing-title-box p { font-size: 13px; color: #ffffffa8; max-width: 860px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

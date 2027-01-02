@@ -18,13 +18,15 @@ export const SPEEDS = [
   { id: "normal", label: "🐇 Normal", k: 0.95 },
 ];
 
-// Four looks for the notes, from easiest to a hymnal's: one button steps through them and the tower remembers the last.
+// The looks for the notes, from easiest to a hymnal's. Kids have two buttons, Do re mi and Real notes (neither: plain colors);
+// which real notes (color, black, as in the book) is set behind the gear (his words, Jan 2, 2027: "this is for kids, so I dunno if menu
+// diving is the best way": play, bells or choir, do re mi or real notes, "but not every kid wants that last one").
 // The staff looks are written in C (do is always the note under the staff), with real note shapes for how long each lasts.
 export const LOOKS = [
   { id: "colors", label: "🎨 Colors" },
   { id: "names", label: "🎨 do re mi" },
-  { id: "staff", label: "🎼 Color notes" },
-  { id: "ink", label: "🎼 Notes" },
+  { id: "staff", label: "🎨 In color" },
+  { id: "ink", label: "🎼 In black" },
   { id: "book", label: "📖 As in the book" }, // only for a hymn whose printed key we know (hymn.key)
 ];
 /** The looks a hymn can wear: "As in the book" needs the key its source prints (hymns.js `key`, never guessed). */
@@ -59,8 +61,21 @@ export function ledgersAt(p) {
   for (let q = 10; q <= p; q += 2) out.push(q);
   return out;
 }
-const LOOK_KEY = "belltower:songlook";
-const savedLook = (hymn) => { try { const v = localStorage.getItem(LOOK_KEY); return looksFor(hymn).some((l) => l.id === v) ? v : v === "book" ? "ink" : "colors"; } catch { return "colors"; } };
+/** Each child's own pick: { on: "" | "names" | "notes", kind: "staff" | "ink" | "book" }. The key ends in ":v1", so "Who's playing?"
+ *  keeps one for each kid (kit/kids.js). Before Jan 2, 2027 the whole device had one look, under OLD_LOOK: a child starts from it. */
+export const LOOK_KEY = "belltower-songlook:v1";
+const OLD_LOOK = "belltower:songlook", KINDS = ["staff", "ink", "book"];
+const box = () => { try { return globalThis.localStorage ?? null; } catch { return null; } };
+export function savedLook(store = box()) {
+  let v = null, old = null;
+  try { v = JSON.parse(store.getItem(LOOK_KEY)); } catch { /* junk, or no storage */ }
+  try { old = store.getItem(OLD_LOOK); } catch { /* no storage */ }
+  if (!v || typeof v !== "object") v = { on: old === "names" ? "names" : KINDS.includes(old) ? "notes" : "", kind: old };
+  return { on: ["names", "notes"].includes(v.on) ? v.on : "", kind: KINDS.includes(v.kind) ? v.kind : "staff" };
+}
+export function keepLook({ on, kind }, store = box()) { try { store.setItem(LOOK_KEY, JSON.stringify({ on, kind })); } catch { /* not kept */ } }
+/** The look (LOOKS id) a pick gives this hymn: with no printed key, "As in the book" is the plain black notes. */
+export const lookOf = ({ on, kind }, hymn) => (on === "names" ? "names" : on !== "notes" ? "colors" : looksFor(hymn).some((l) => l.id === kind) ? kind : "ink");
 /** The staff in the ribbon, in pixels: the top line's height and the gap of one step (line to space). */
 export const STAFF = { top: 34, step: 7 };
 /** Where a note sits on the ribbon's staff (px from the top): the top line is staff position 8. */
@@ -240,6 +255,14 @@ const MAKER = "/studio/songs/";
 /** Where ◀ leads: back to whoever opened the song. */
 const backTo = () => (fromStudio() ? [MAKER, "Back to the Song Maker"] : cameFrom() ?? ["#/songs", "All songs"]);
 
+/** The sounds a child picks from, always in this order, each with its picture. Voice shows only on a song with a recording. */
+export const KID_SOUNDS = [
+  { id: "bells", pic: "🔔", word: "Bells" },
+  { id: "sung", pic: "🎤", word: "Voice" },
+  { id: "choir", pic: "🎶", word: "Choir" },
+];
+const CHEVRON = (d) => `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
 const SEASON_TAG = {
   christmas: "🎄 Christmas", easter: "🌅 Easter", lent: "🌿 Lent", ordinary: "⛪ Hymn",
 };
@@ -316,9 +339,10 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
   let lang = langs[0];
   let voice = startVoice(hymn, lang); // the first way it can sound (sung.js)
   let voicePicked = false;
-  const myLooks = looksFor(hymn), book = bookShift(hymn);
+  const myLooks = looksFor(hymn), book = bookShift(hymn), preview = hymn.id === PREVIEW_ID;
   const moved = () => (look === "book" && book ? book : null); // "As in the book": notes and sound move to the printed key
-  let look = savedLook(hymn); // how the notes are drawn (LOOKS): colors unless the child picked another
+  let pick = savedLook();
+  let look = lookOf(pick, hymn); // how the notes are drawn (LOOKS): colors unless the child picked another
   const speedK = () => (SPEEDS.find((s) => s.id === speedId) ?? SPEEDS[1]).k;
   const rec = () => sungFor(hymn.id, lang);
   const makeTrack = () => buildTrack(hymn, speedK(), lang, { steady: isSteady(rec()), voiced: sungVerses(rec(), versesOf(hymn, lang).length) });
@@ -332,6 +356,7 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
   let raf = 0;
   let alive = true;
   let loopLine = -1; // the line being repeated ("tap a line to practice it"), or -1
+  let speedBefore = ""; // the speed to go back to after practicing a line (the speed buttons are behind the gear)
   const sung = new Set(); // the lines sung to their end since the song began
   let ends = lineEnds(track);
   const loopSpan = () => (loopLine < 0 ? null : lineSpan(track, loopLine));
@@ -345,14 +370,20 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
   let room = 0; // px a second that every word needs to stay clear of the next one (buildLane measures it)
   const pxPerSec = () => Math.max(115, room, track.turns.some(Boolean) ? perBeat / track.beatSec : 0);
 
+  // Behind the gear, for grown-ups: one labeled row for each choice, every choice by its name.
+  const pill = (attr, label) => `<button type="button" class="sing-pill" ${attr}>${label}</button>`;
+  const moreRow = (name, pills, attr = "") => `<div class="sing-row" ${attr} role="group" aria-label="${name}"><b aria-hidden="true">${name}</b><div class="sing-pills">${pills.join("")}</div></div>`;
+
   app.innerHTML = `
     <section class="sing-stage">
       <div class="sing-head">
-        <a class="icon-btn" href="${backTo()[0]}" aria-label="${backTo()[1]}">◀</a>
+        <a class="icon-btn sing-back" href="${backTo()[0]}" data-back aria-label="${backTo()[1]}">◀</a>
+        ${preview ? "" : `<a class="icon-btn sing-step prev" href="#/songs/${prev.id}" aria-label="Song before: ${esc(prev.title)}" title="${esc(prev.title)}">${CHEVRON("M15 5l-7 7 7 7")}</a>`}
         <div class="sing-title-box">
           <h1>🎵 ${esc(hymn.title)}</h1>
           <p class="muted small">${esc(hymn.credit ?? "Public domain hymn")} · Sing along!</p>
         </div>
+        ${preview ? "" : `<a class="icon-btn sing-step next" href="#/songs/${next.id}" aria-label="Next song: ${esc(next.title)}" title="${esc(next.title)}">${CHEVRON("M9 5l7 7-7 7")}</a>`}
         <a class="icon-btn songbook-home" href="#/menu" aria-label="Tower menu">🏠</a>
       </div>
 
@@ -367,36 +398,43 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
       <div class="sing-done card" data-done hidden></div>
 
       <div class="sing-controls">
-        <button type="button" class="btn primary big" data-toggle>▶ Sing Along</button>
-        <button type="button" class="btn small" data-restart>↺ Restart</button>
-        <div class="sing-pills" role="group" aria-label="Speed">
-          ${SPEEDS.map((s) => `<button type="button" class="sing-pill${s.id === speedId ? " on" : ""}" data-speed="${s.id}">${s.label}</button>`).join("")}
+        <div class="sing-play">
+          <button type="button" class="btn primary big" data-toggle>▶ Sing Along</button>
+          <button type="button" class="icon-btn" data-gear aria-label="More choices, for grown-ups" aria-expanded="false" aria-controls="sing-more">⚙️</button>
         </div>
-        <button type="button" class="sing-pill" data-voice-mode>${VOICE_LABELS[voice]}</button>
-        <button type="button" class="sing-pill" data-look aria-label="How the notes look"></button>
-        ${langs.length > 1 ? `<div class="sing-pills" role="group" aria-label="Language">
-          ${langs.map((l) => `<button type="button" class="sing-pill${l === lang ? " on" : ""}" data-lang="${l}">${esc(LANG_NAMES[l] ?? l)}</button>`).join("")}
-        </div>` : ""}
+        <div class="sing-kid" role="group" aria-label="Sound">
+          ${KID_SOUNDS.map((s) => `<button type="button" class="sing-choice" data-sound="${s.id}"><i aria-hidden="true">${s.pic}</i>${s.word}</button>`).join("")}
+        </div>
+        <div class="sing-kid notes" role="group" aria-label="Notes">
+          <button type="button" class="sing-choice" data-notes="names"><i class="sing-dots" aria-hidden="true">${[0, 1, 2].map((d, i) => `<b style="background:${colorOf(d)};margin-bottom:${i * 4.5}px"></b>`).join("")}</i>Do re mi</button>
+          <button type="button" class="sing-choice" data-notes="notes"><i aria-hidden="true">🎼</i>Real notes</button>
+        </div>
+        <div class="sing-more card" id="sing-more" role="dialog" aria-label="More choices" data-more hidden>
+          <div class="sing-more-top"><b>For grown-ups</b><button type="button" class="icon-btn" data-close aria-label="Close">✕</button></div>
+          ${moreRow("Speed", SPEEDS.map((s) => pill(`data-speed="${s.id}"`, s.label)))}
+          ${langs.length > 1 ? moreRow("Words", langs.map((l) => pill(`data-lang="${l}"`, esc(LANG_NAMES[l] ?? l)))) : ""}
+          ${moreRow("Real notes", myLooks.filter((l) => KINDS.includes(l.id)).map((l) => pill(`data-kind="${l.id}"`, l.label)))}
+          ${moreRow("Sound", [pill('data-sound="both"', VOICE_LABELS.both)], "data-both-row")}
+          <button type="button" class="btn small" data-restart>↺ Restart the song</button>
+        </div>
       </div>
 
       <p class="sing-hint muted small" data-loop-hint>🔁 Tap a line to practice it</p>
       <div class="sing-lyrics card" data-lyrics></div>
       <p class="sing-synthetic muted small" data-synthetic hidden>${SYNTHETIC_NOTE}</p>
 
-      ${hymn.own && hymn.id !== PREVIEW_ID ? `<p class="center"><a class="btn small ghosty" href="/leadsheet/?id=${encodeURIComponent(hymn.id)}">📄 Lead sheet</a></p>` : ""}
-      <div class="sing-nav"${hymn.id === PREVIEW_ID ? " hidden" : ""}>
-        <a class="btn small" href="#/songs/${prev.id}">◀ ${esc(prev.title)}</a>
-        <a class="btn small ghosty" href="${fromSing() ? "/sing/" : "#/songs"}">🎵 All Songs</a>
-        <a class="btn small" href="#/songs/${next.id}">${esc(next.title)} ▶</a>
-      </div>
+      ${hymn.own && !preview ? `<p class="center"><a class="btn small ghosty" href="/leadsheet/?id=${encodeURIComponent(hymn.id)}">📄 Lead sheet</a></p>` : ""}
     </section>`;
 
   const ribbonEl = app.querySelector(".sing-ribbon");
   const laneEl = app.querySelector("[data-lane]");
   const toggleBtn = app.querySelector("[data-toggle]");
   const restartBtn = app.querySelector("[data-restart]");
-  const voiceBtn = app.querySelector("[data-voice-mode]");
-  const lookBtn = app.querySelector("[data-look]");
+  const stageEl = app.querySelector(".sing-stage");
+  const gearBtn = app.querySelector("[data-gear]");
+  const moreEl = app.querySelector("[data-more]");
+  /** Light up the chosen buttons of one kind. */
+  const light = (sel, on) => app.querySelectorAll(sel).forEach((b) => { const yes = on(b); b.classList.toggle("on", yes); b.setAttribute("aria-pressed", String(yes)); });
   const keysigEl = app.querySelector("[data-keysig]");
   const lyricsEl = app.querySelector("[data-lyrics]");
   let lyricSpans = [];
@@ -589,7 +627,7 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
   const wholeSong = () => {
     doneEl.innerHTML = `<span class="sing-gold" aria-hidden="true">⭐</span><b>You sang the whole song!</b>`;
     doneEl.hidden = false;
-    if (hymn.id !== PREVIEW_ID) onSung(hymn.id); // trying a song in the Song Maker earns nothing
+    if (!preview) onSung(hymn.id); // trying a song in the Song Maker earns nothing
   };
 
   const step = () => {
@@ -628,7 +666,7 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
   const setPlaying = (on) => {
     if (on === playing) return;
     playing = on;
-    app.querySelector(".sing-stage")?.toggleAttribute("data-playing", on);
+    stageEl.toggleAttribute("data-playing", on);
     if (playing) {
       doneEl.hidden = true;
       A.ctx()?.resume?.();
@@ -655,8 +693,10 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
     curTime = loopSpan()?.t0 ?? 0;
     schedIdx = 0;
     paintFrame();
+    openMore(false);
     if (was) setPlaying(true);
   });
+  const paintSpeed = () => light("[data-speed]", (b) => b.dataset.speed === speedId);
   const setSpeed = (id) => {
     if (id === speedId) return;
     const was = playing;
@@ -664,7 +704,7 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
     const ratio = curTime / prevTotal;
     setPlaying(false);
     speedId = id;
-    app.querySelectorAll("[data-speed]").forEach((x) => x.classList.toggle("on", x.dataset.speed === id));
+    paintSpeed();
     track = makeTrack();
     ends = lineEnds(track);
     curTime = loopSpan()?.t0 ?? ratio * track.totalSec;
@@ -672,13 +712,16 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
     paintFrame();
     if (was) setPlaying(true);
   };
-  app.querySelectorAll("[data-speed]").forEach((b) => b.addEventListener("click", () => setSpeed(b.dataset.speed)));
+  app.querySelectorAll("[data-speed]").forEach((b) => b.addEventListener("click", () => { speedBefore = ""; setSpeed(b.dataset.speed); }));
+  paintSpeed();
 
-  // Repeat a line: tap a line and it plays slowly, over and over; tap it again and the song sings on from there.
+  // Repeat a line: tap a line and it plays slowly, over and over; tap it again and the song sings on from there,
+  // at the speed it had before.
   const pickLine = (p) => {
     const li = Number(p.dataset.line);
-    if (li === loopLine) { loopLine = -1; paintLoop(); if (playing) seek(curTime); return; }
+    if (li === loopLine) { loopLine = -1; paintLoop(); if (speedBefore) setSpeed(speedBefore); speedBefore = ""; if (playing) seek(curTime); return; }
     setPlaying(false);
+    if (loopLine < 0) speedBefore = speedId;
     loopLine = li;
     setSpeed("slow");
     const span = loopSpan();
@@ -693,18 +736,26 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
     const p = e.target.closest("[data-line]");
     if (p && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pickLine(p); }
   });
-  voiceBtn.addEventListener("click", () => {
-    const all = voicesFor(hymn, lang);
-    voicePicked = true;
-    voice = all[(all.indexOf(voice) + 1) % all.length];
-    keepVoice(hymn, lang, voice); // the next song starts this way too
-    voiceBtn.textContent = VOICE_LABELS[voice];
+  // Voice joins Bells and Choir when there is a recording; with "Voice + Bells" (behind the gear) both of those light up.
+  const paintSound = () => {
+    const ways = voicesFor(hymn, lang);
+    app.querySelectorAll("[data-sound]").forEach((b) => { b.hidden = !ways.includes(b.dataset.sound); });
+    app.querySelector("[data-both-row]").hidden = !ways.includes("both");
+    light("[data-sound]", (b) => b.dataset.sound === voice || (voice === "both" && ["bells", "sung"].includes(b.dataset.sound)));
+    stageEl.dataset.voiceNow = voice; // what the TV page reads
     paintTurns();
+  };
+  app.querySelectorAll("[data-sound]").forEach((b) => b.addEventListener("click", () => {
+    voicePicked = true;
+    voice = b.dataset.sound;
+    keepVoice(hymn, lang, voice); // the next song starts this way too
+    paintSound();
     if (playing) seek(curTime); // the other voice takes over from this spot
     syncClip();
-  });
+  }));
   const paintLook = () => {
-    lookBtn.textContent = (LOOKS.find((l) => l.id === look) ?? LOOKS[0]).label;
+    light("[data-notes]", (b) => b.dataset.notes === pick.on);
+    light("[data-kind]", (b) => b.dataset.kind === lookOf({ on: "notes", kind: pick.kind }, hymn));
     ribbonEl.classList.toggle("names", look === "names");
     ribbonEl.classList.toggle("staffy", look === "staff" || look === "ink" || look === "book");
     ribbonEl.classList.toggle("ink", look === "ink" || look === "book");
@@ -713,34 +764,51 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
     keysigEl.innerHTML = m ? [...m.sharps.map((p, i) => `<b style="left:${i * 11}px;top:${at(p)}px">♯</b>`), ...m.flats.map((p, i) => `<b style="left:${i * 10}px;top:${at(p) - 4}px">♭</b>`)].join("") : "";
     ribbonEl.style.setProperty("--sig", String(m ? m.sharps.length + m.flats.length : 0));
   };
-  lookBtn.addEventListener("click", () => {
+  const setLook = (next) => {
     const wasMoved = !!moved();
-    look = myLooks[(myLooks.findIndex((l) => l.id === look) + 1) % myLooks.length].id;
-    try { localStorage.setItem(LOOK_KEY, look); } catch { /* not kept */ }
+    pick = next;
+    look = lookOf(pick, hymn);
+    keepLook(pick);
     paintLook();
     if (wasMoved !== !!moved()) { buildLane(); paintFrame(); } // the notes sit at other heights in the printed key
-  });
+  };
+  app.querySelectorAll("[data-notes]").forEach((b) => b.addEventListener("click", () => setLook({ ...pick, on: pick.on === b.dataset.notes ? "" : b.dataset.notes }))); // tapped again: back to plain colors
+  app.querySelectorAll("[data-kind]").forEach((b) => b.addEventListener("click", () => setLook({ on: "notes", kind: b.dataset.kind })));
   paintLook();
+  const paintLang = () => light("[data-lang]", (b) => b.dataset.lang === lang);
+  paintLang();
   app.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => {
     if (b.dataset.lang === lang) return;
     setPlaying(false);
     lang = b.dataset.lang;
     if (!voicePicked || !voicesFor(hymn, lang).includes(voice)) voice = startVoice(hymn, lang);
-    voiceBtn.textContent = VOICE_LABELS[voice];
     paintSynthetic();
     loopLine = -1;
-    app.querySelectorAll("[data-lang]").forEach((x) => x.classList.toggle("on", x === b));
+    paintLang();
     track = makeTrack();
     ends = lineEnds(track);
     sung.clear();
     curTime = 0;
     schedIdx = 0;
     buildLyrics();
+    paintSound();
     buildLane();
     paintFrame();
   }));
 
+  // The gear: its choices open right here, under the kids' buttons. It is a (non-modal) dialog, so a controller stays inside it
+  // until B (✕) and then goes back to the gear (kit/gamepad.js); Escape closes it too.
+  const openMore = (open) => {
+    moreEl.hidden = !open;
+    gearBtn.setAttribute("aria-expanded", String(open));
+    (open ? moreEl.querySelector(".sing-pill.on") ?? moreEl.querySelector("button") : gearBtn).focus();
+  };
+  gearBtn.addEventListener("click", () => openMore(moreEl.hidden));
+  moreEl.querySelector("[data-close]").addEventListener("click", () => openMore(false));
+  moreEl.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); openMore(false); } });
+
   buildLyrics();
+  paintSound();
   buildLane();
   paintFrame();
   document.fonts?.ready.then(() => { if (alive) { buildLane(); paintFrame(); } }); // measured again in the real letters
@@ -760,10 +828,9 @@ function mountSongs(app, hymnId, seasonId, { starsOf = () => ({}), onSung = () =
       paintFrame();
       if (was) setPlaying(true);
     }
-    if (!alive || playing || voicePicked || !sungFor(hymn.id, lang)) return;
-    voice = startVoice(hymn, lang);
-    voiceBtn.textContent = VOICE_LABELS[voice];
-    paintTurns();
+    if (!alive) return;
+    if (!playing && !voicePicked && sungFor(hymn.id, lang)) voice = startVoice(hymn, lang);
+    paintSound(); // Voice shows up now, even while the song plays
   });
 
   return () => { alive = false; setPlaying(false); cancelAnimationFrame(raf); };
